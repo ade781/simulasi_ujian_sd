@@ -22,13 +22,12 @@
 - **Wikimapia:** https://wikimapia.org/1st/SD-Negeri-Cimpon
 
 ## 2. Daftar Foto Referensi Lokal Terkurasi (`raw_photos_private/sdn_cimpon/`)
-Hanya menyimpan **9 foto referensi arsitektur & tata letak terbaik** (resolusi layak & relevan untuk pemodelan 1:1):
+Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & relevan untuk pemodelan 1:1):
 
 | File | Resolusi | Isi / Kegunaan |
 |---|---|---|
 | `01_satelit_google_maps.jpg` | `1862×996` | Citra satelit Google Maps (scale bar `10 m`, dari user) |
 | `02_fasad_sayap_barat_pgri.jpg` | `1152×864` | Tampak depan lurus sayap barat, atap genteng, tiang bendera, pintu `R. TAMU`, paving segi enam |
-| `03_halaman_gerbang_mushola.jpg` | `640×480` | Satu-satunya tampak lebar halaman menghadap utara: sayap barat, mushola, gerbang utama & pagar timur |
 | `04_sudut_perpus_selasar.jpg` | `1080×607` | Sudut bangunan Perpustakaan, mural bawah jendela, selasar/lorong belakang, paving segi enam |
 | `05_eksterior_perpustakaan.jpg` | `1600×1066` | Tangga, kanopi lengkung & fasad Perpustakaan *Tunas Ilmu* |
 | `06_interior_perpustakaan.jpg` | `1600×1066` | Interior Perpustakaan (rak buku kayu, dinding hijau daun) |
@@ -36,7 +35,7 @@ Hanya menyimpan **9 foto referensi arsitektur & tata letak terbaik** (resolusi l
 | `08_interior_kelas_sekat.jpg` | `1600×900` | Interior kelas menghadap sekat antar-kelas & jendela 3-daun |
 | `09_interior_ruang_tamu_kantor.jpg` | `1600×1200` | Interior kantor / ruang tamu `R. TAMU` |
 
-*(17 file lain — termasuk thumbnail mikro `120×90` dari video YouTube KM8 2024, close-up kegiatan, dan kolase resolusi rendah — serta 1 foto **SD Tirtosari Kirobayan** sudah dihapus agar folder referensi tetap rapi dan akurat.)*
+*(Foto lama halaman banjir 2016 serta 17 file lain — termasuk thumbnail mikro `120×90` dari video YouTube KM8 2024, close-up kegiatan, kolase resolusi rendah, dan 1 foto **SD Tirtosari Kirobayan** — sudah dihapus agar folder referensi tetap rapi dan akurat.)*
 
 ## 3. Catatan Visual Arsitektur (Update 2024 vs Arsip 2014–2017)
 > **Status terbaru:** catatan pembaruan 2024 di bawah berasal dari pengecekan preview video publik `@Sdnegericimpon` (Kampus Mengajar 8, Sep–Des 2024), sedangkan foto mentahnya tidak disimpan karena resolusi thumbnail hanya `120×90 px`. Untuk warna cat & kondisi **2025–2026**, mohon konfirmasi ulang dengan foto/Street View terbaru.
