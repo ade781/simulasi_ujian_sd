@@ -38,6 +38,21 @@ Dokumen ini adalah panduan **self-contained** untuk melanjutkan pengembangan **S
 3. **Browser Testing Ban**: Jangan pernah gunakan browser otomatis untuk pengujian; seluruh verifikasi di VPS wajib berbasis CLI.
 4. **Konflik File**: Dalam satu fase, setiap file hanya boleh diedit oleh **tepat 1 subagent**.
 
+### Batasan Lingkungan VPS (HEADLESS — TANPA Roblox Studio)
+> **PENTING untuk AI Agent di VPS:** Kamu berjalan di **server Linux tanpa GUI dan tanpa Roblox Studio**. Jangan pernah membuang waktu mencoba memasang/menjalankan Roblox Studio, Wine, Xvfb, atau mencari koneksi MCP `Roblox_Studio`.
+
+| Tidak Bisa Dilakukan di VPS | Yang WAJIB Dilakukan Sebagai Gantinya |
+| :--- | :--- |
+| **MCP `Roblox_Studio`** (`execute_luau`, `screen_capture`, `start_stop_play`, `save_place`) | Edit langsung file `.luau` / `.json` / `.py` di repo dan validasi via CLI (`stylua`, `selene`, `validate_data.py --strict`, `rojo build`). |
+| **Bake peta ke `simulasi_ujian_sd.rbxl`** | JANGAN modifikasi file `.rbxl` biner dan JANGAN commit `*.rbxl`. `rojo build` hanya dipakai sementara di `build/` untuk cek kompilasi lalu dihapus. Bake dilakukan user nanti di laptop Windows. |
+| **Playtest (`F5`), inspeksi visual 3D/UI, Device Emulator (HP/PC)** | Tulis kode `--!strict` yang bersih & terukur secara matematis (derive dari `denah`, cek overlap koordinat lewat Python/static check), serta catat daftar hal yang perlu dicek visual oleh user di `docs/FINAL_RELEASE_CHECKLIST.md`. |
+| **Upload PNG / Audio ke Roblox Asset Manager** | Simpan hasil generator PNG (Aksara Jawa, diagram) di repo/manifest (`docs/references/generated_images_manifest.json`), biarkan `AssetIds.luau` kosong/placeholder dengan *graceful fallback* agar UI/audio tidak error saat ID belum diisi. |
+| **Uji `DataStoreService` / `OrderedDataStore` cloud asli** | Selalu bungkus dengan `pcall` dan siapkan fallback in-memory yang aman untuk Studio lokal. |
+| **Publish ke Roblox / aktifkan API Services** | Di luar cakupan VPS — cukup siapkan panduan lengkapnya di Fase 10 (`docs/FINAL_RELEASE_CHECKLIST.md`). |
+| **Browser otomatis** | Dilarang dipakai untuk pengujian/scraping. |
+
+**Prinsip kerja VPS:** Karena tidak ada runtime Roblox di VPS, **jangan mengklaim sudah diuji visual atau *playtest***. Laporkan hasil verifikasi secara jujur hanya dari output CLI (`stylua`, `selene`, `validate_data.py`, `py_compile`, `rojo build`), dan tulis catatan *pending manual verification* untuk diuji user di Roblox Studio Windows.
+
 ---
 
 ## 2. Setup VPS Linux & Cronjob (1 Jam Sekali)

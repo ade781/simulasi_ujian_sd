@@ -60,6 +60,7 @@ if git remote get-url origin >/dev/null 2>&1; then
 fi
 
 PROMPT="Read VPS_CRON_10_PHASE_PLAN.md and docs/vps_cron_state.json completely.
+IMPORTANT: You are running HEADLESS on a Linux VPS WITHOUT Roblox Studio, GUI, or Roblox_Studio MCP. Do NOT try to run Roblox Studio, Wine, Xvfb, screen_capture, playtest, or upload to Asset Manager; do NOT modify/commit *.rbxl. Validate strictly via CLI (stylua, selene, validate_data.py --strict, py_compile, rojo build) and record visual/Studio items for manual Windows verification.
 Execute ONLY Phase ${PHASE} ('${TITLE}') using 5 parallel subagents (SA-1 through SA-5) with non-overlapping file ownership.
 Follow all hard rules in the plan: no raw_photos_private/ or *.rbxl in git, no Enum.Material.Rubber/CorrugatedMetal, no BlurEffect, server-only QuestionsData, and tag unverified SE map coordinates with [ESTIMATED].
 When all 5 subagents finish, terminate them and stop cleanly — the wrapper script will run verification gates, update state, and commit/push ONLY if all gates pass."
