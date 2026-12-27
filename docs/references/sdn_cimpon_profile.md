@@ -28,12 +28,12 @@ Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & r
 |---|---|---|
 | `01_satelit_google_maps.jpg` | `1862×996` | Citra satelit Google Maps (scale bar `10 m`, dari user) |
 | `02_fasad_sayap_barat_pgri.jpg` | `1152×864` | Tampak depan lurus sayap barat, atap genteng, tiang bendera, pintu `R. TAMU`, paving segi enam |
-| `04_sudut_perpus_selasar.jpg` | `1080×607` | Sudut bangunan Perpustakaan, mural bawah jendela, selasar/lorong belakang, paving segi enam |
-| `05_eksterior_perpustakaan.jpg` | `1600×1066` | Tangga, kanopi lengkung & fasad Perpustakaan *Tunas Ilmu* |
-| `06_interior_perpustakaan.jpg` | `1600×1066` | Interior Perpustakaan (rak buku kayu, dinding hijau daun) |
-| `07_interior_kelas_depan.jpg` | `1600×900` | Interior kelas menghadap papan tulis depan, pintu kayu ganda, plafon eternit |
-| `08_interior_kelas_sekat.jpg` | `1600×900` | Interior kelas menghadap sekat antar-kelas & jendela 3-daun |
-| `09_interior_ruang_tamu_kantor.jpg` | `1600×1200` | Interior kantor / ruang tamu `R. TAMU` |
+| `03_sudut_perpus_selasar.jpg` | `1080×607` | Sudut bangunan Perpustakaan, mural bawah jendela, selasar/lorong belakang, paving segi enam |
+| `04_eksterior_perpustakaan.jpg` | `1600×1066` | Tangga, kanopi lengkung & fasad Perpustakaan *Tunas Ilmu* |
+| `05_interior_perpustakaan.jpg` | `1600×1066` | Interior Perpustakaan (rak buku kayu, dinding hijau daun) |
+| `06_interior_kelas_depan.jpg` | `1600×900` | Interior kelas menghadap papan tulis depan, pintu kayu ganda, plafon eternit |
+| `07_interior_kelas_sekat.jpg` | `1600×900` | Interior kelas menghadap sekat antar-kelas & jendela 3-daun |
+| `08_interior_ruang_tamu_kantor.jpg` | `1600×1200` | Interior kantor / ruang tamu `R. TAMU` |
 
 *(Foto lama halaman banjir 2016 serta 17 file lain — termasuk thumbnail mikro `120×90` dari video YouTube KM8 2024, close-up kegiatan, kolase resolusi rendah, dan 1 foto **SD Tirtosari Kirobayan** — sudah dihapus agar folder referensi tetap rapi dan akurat.)*
 
