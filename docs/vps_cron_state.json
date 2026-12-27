@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "project": "Simulasi Ujian SD (SD Negeri Cimpon)",
+  "plan_file": "VPS_CRON_10_PHASE_PLAN.md",
+  "subagents_per_phase": 5,
+  "current_phase": 1,
+  "completed": false,
+  "last_run_at": null,
+  "last_commit": "50c41fe",
+  "phases": [
+    { "phase": 1, "title": "Fondasi VPS, CI GitHub Actions & Skema Perluasan Map Tenggara", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 2, "title": "Bank Soal Penuh Bagian 1 (Kelas 1 & Kelas 2)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 3, "title": "Bank Soal Penuh Bagian 2 (Kelas 3 & Kelas 4)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 4, "title": "Bank Soal Penuh Bagian 3 (Kelas 5 + Kelas 6 Inti & TKA/TKAD)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 5, "title": "Bank Soal Penuh Bagian 4 (Kelas 6 Pelengkap & Audit Total K1-K6)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 6, "title": "Generator Aset 2D Otomatis (Aksara Jawa & Diagram Soal)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 7, "title": "Perluasan Besar Peta Dusun Cimpon (Toko Mbak Sati & Nana Pancing)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 8, "title": "Dunia Hidup & Suasana Pagi Desa Bantul", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 9, "title": "Fitur Gameplay Ujian & Analitik Rapor Tingkat Lanjut", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 10, "title": "Optimasi Performa 60 FPS Mobile, Audit Keamanan & Final Release", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null }
+  ]
+}
