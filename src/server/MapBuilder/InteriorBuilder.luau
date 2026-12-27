@@ -41,7 +41,11 @@ local BOOK_COLORS = {
 }
 
 local function getFloorY(z: ZoneDef): number
-	return (z.floor_elevation_m or 0) + 0.08
+	return (z.floor_elevation_m or Config.FLOOR_ELEVATION_M) + 0.08
+end
+
+local function getCeilingY(z: ZoneDef): number
+	return (z.floor_elevation_m or Config.FLOOR_ELEVATION_M) + z.height_m
 end
 
 local function makeRoomModel(parent: Folder, name: string): Model
@@ -170,12 +174,12 @@ local function addCeilingFan(parent: Instance, cxM: number, czM: number, ceiling
 	)
 end
 
-local function makeFramedPortrait(
+local function makeFramedPortraitSouthWall(
 	parent: Instance,
 	name: string,
-	wallXM: number,
+	centerXM: number,
 	centerYM: number,
-	centerZM: number,
+	wallZM: number,
 	widthM: number,
 	heightM: number,
 	label: string,
@@ -185,35 +189,35 @@ local function makeFramedPortrait(
 	model.Name = name
 	model.Parent = parent
 
-	-- Outer dark frame
+	-- Outer dark frame mounted on South interior wall facing North (-Z)
 	MapUtils.makePart(
 		model,
 		"Frame",
-		Vector3.new(0.04 * STUDS, heightM * STUDS, widthM * STUDS),
-		CFrame.new(wallXM * STUDS, centerYM * STUDS, centerZM * STUDS),
+		Vector3.new(widthM * STUDS, heightM * STUDS, 0.04 * STUDS),
+		CFrame.new(centerXM * STUDS, centerYM * STUDS, wallZM * STUDS),
 		FRAME_DARK,
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	-- Inner cream backing facing East (+X)
-	local innerX = wallXM + 0.025
+	-- Inner cream backing facing North (-Z)
+	local innerZ = wallZM - 0.025
 	MapUtils.makePart(
 		model,
 		"Canvas",
-		Vector3.new(0.02 * STUDS, (heightM - 0.06) * STUDS, (widthM - 0.06) * STUDS),
-		CFrame.new(innerX * STUDS, centerYM * STUDS, centerZM * STUDS),
+		Vector3.new((widthM - 0.06) * STUDS, (heightM - 0.06) * STUDS, 0.02 * STUDS),
+		CFrame.new(centerXM * STUDS, centerYM * STUDS, innerZ * STUDS),
 		if isEmblem then Color3.fromRGB(252, 246, 224) else PORTRAIT_BG,
 		SchoolPalette.Materials.Ceramic,
 		false
 	)
 
 	if isEmblem then
-		-- Stylized Garuda gold emblem placeholder
+		-- Stylized Garuda Pancasila gold emblem
 		MapUtils.makePart(
 			model,
 			"Wings",
-			Vector3.new(0.02 * STUDS, 0.20 * STUDS, 0.30 * STUDS),
-			CFrame.new((innerX + 0.015) * STUDS, (centerYM + 0.04) * STUDS, centerZM * STUDS),
+			Vector3.new(0.30 * STUDS, 0.20 * STUDS, 0.02 * STUDS),
+			CFrame.new(centerXM * STUDS, (centerYM + 0.04) * STUDS, (innerZ - 0.015) * STUDS),
 			GOLD_COLOR,
 			SchoolPalette.Materials.Silver,
 			false
@@ -221,8 +225,8 @@ local function makeFramedPortrait(
 		MapUtils.makePart(
 			model,
 			"Shield",
-			Vector3.new(0.025 * STUDS, 0.14 * STUDS, 0.12 * STUDS),
-			CFrame.new((innerX + 0.02) * STUDS, (centerYM + 0.01) * STUDS, centerZM * STUDS),
+			Vector3.new(0.12 * STUDS, 0.14 * STUDS, 0.025 * STUDS),
+			CFrame.new(centerXM * STUDS, (centerYM + 0.01) * STUDS, (innerZ - 0.02) * STUDS),
 			Color3.fromRGB(186, 46, 42),
 			SchoolPalette.Materials.Ceramic,
 			false
@@ -232,10 +236,10 @@ local function makeFramedPortrait(
 		makeCylinderM(
 			model,
 			"Head",
-			Vector3.new(innerX + 0.015, centerYM + 0.07, centerZM),
+			Vector3.new(centerXM, centerYM + 0.07, innerZ - 0.015),
 			0.02,
 			0.11,
-			CFrame.new(),
+			CFrame.Angles(0, math.rad(90), 0),
 			PORTRAIT_SKIN,
 			SchoolPalette.Materials.Ceramic,
 			false
@@ -243,33 +247,38 @@ local function makeFramedPortrait(
 		MapUtils.makePart(
 			model,
 			"Shoulders",
-			Vector3.new(0.02 * STUDS, 0.14 * STUDS, 0.20 * STUDS),
-			CFrame.new((innerX + 0.015) * STUDS, (centerYM - 0.06) * STUDS, centerZM * STUDS),
+			Vector3.new(0.20 * STUDS, 0.14 * STUDS, 0.02 * STUDS),
+			CFrame.new(centerXM * STUDS, (centerYM - 0.06) * STUDS, (innerZ - 0.015) * STUDS),
 			PORTRAIT_SUIT,
 			SchoolPalette.Materials.Ceramic,
 			false
 		)
 	end
 
-	-- Caption strip at bottom of frame
+	-- Caption strip at bottom of frame facing North (-Z)
 	MapUtils.makeSign(
 		model,
 		"Caption",
-		Vector3.new(0.02 * STUDS, 0.08 * STUDS, (widthM - 0.08) * STUDS),
+		Vector3.new((widthM - 0.08) * STUDS, 0.08 * STUDS, 0.02 * STUDS),
 		CFrame.new(
-			(innerX + 0.02) * STUDS,
+			centerXM * STUDS,
 			(centerYM - heightM / 2 + 0.07) * STUDS,
-			centerZM * STUDS
+			(innerZ - 0.02) * STUDS
 		),
 		FRAME_DARK,
 		Color3.fromRGB(246, 244, 236),
 		label,
-		Enum.NormalId.Right,
+		Enum.NormalId.Front,
 		Enum.Font.GothamBold
 	)
 end
 
-local function makeWallClock(parent: Instance, wallXM: number, centerYM: number, centerZM: number)
+local function makeWallClockSouthWall(
+	parent: Instance,
+	centerXM: number,
+	centerYM: number,
+	wallZM: number
+)
 	local clockModel = Instance.new("Model")
 	clockModel.Name = "WallClock"
 	clockModel.Parent = parent
@@ -277,10 +286,10 @@ local function makeWallClock(parent: Instance, wallXM: number, centerYM: number,
 	makeCylinderM(
 		clockModel,
 		"Rim",
-		Vector3.new(wallXM, centerYM, centerZM),
+		Vector3.new(centerXM, centerYM, wallZM),
 		0.05,
 		0.36,
-		CFrame.new(),
+		CFrame.Angles(0, math.rad(90), 0),
 		FRAME_DARK,
 		SchoolPalette.Materials.Wood,
 		false
@@ -288,10 +297,10 @@ local function makeWallClock(parent: Instance, wallXM: number, centerYM: number,
 	makeCylinderM(
 		clockModel,
 		"Face",
-		Vector3.new(wallXM + 0.02, centerYM, centerZM),
+		Vector3.new(centerXM, centerYM, wallZM - 0.02),
 		0.03,
 		0.30,
-		CFrame.new(),
+		CFrame.Angles(0, math.rad(90), 0),
 		CLOCK_FACE,
 		SchoolPalette.Materials.Ceramic,
 		false
@@ -301,8 +310,8 @@ local function makeWallClock(parent: Instance, wallXM: number, centerYM: number,
 		clockModel,
 		"HourHand",
 		Vector3.new(0.02 * STUDS, 0.09 * STUDS, 0.02 * STUDS),
-		CFrame.new((wallXM + 0.04) * STUDS, (centerYM - 0.02) * STUDS, (centerZM + 0.03) * STUDS)
-			* CFrame.Angles(math.rad(-60), 0, 0),
+		CFrame.new((centerXM + 0.03) * STUDS, (centerYM - 0.02) * STUDS, (wallZM - 0.04) * STUDS)
+			* CFrame.Angles(0, 0, math.rad(60)),
 		FRAME_DARK,
 		SchoolPalette.Materials.Iron,
 		false
@@ -310,8 +319,8 @@ local function makeWallClock(parent: Instance, wallXM: number, centerYM: number,
 	MapUtils.makePart(
 		clockModel,
 		"MinuteHand",
-		Vector3.new(0.02 * STUDS, 0.12 * STUDS, 0.015 * STUDS),
-		CFrame.new((wallXM + 0.045) * STUDS, (centerYM + 0.05) * STUDS, centerZM * STUDS),
+		Vector3.new(0.015 * STUDS, 0.12 * STUDS, 0.02 * STUDS),
+		CFrame.new(centerXM * STUDS, (centerYM + 0.05) * STUDS, (wallZM - 0.045) * STUDS),
 		FRAME_DARK,
 		SchoolPalette.Materials.Iron,
 		false
@@ -327,7 +336,7 @@ local function makeCabinet(
 	z2: number,
 	floorY: number,
 	heightM: number,
-	faceEast: boolean
+	facing: "East" | "West" | "North" | "South"
 )
 	local model = Instance.new("Model")
 	model.Name = name
@@ -353,35 +362,68 @@ local function makeCabinet(
 	)
 
 	-- Center door seam and handles
-	local midZ = (z1 + z2) / 2
-	local faceX = if faceEast then x2 + 0.01 else x1 - 0.01
-	MapUtils.makeBoxM(
-		model,
-		"DoorSeam",
-		faceX - 0.01,
-		midZ - 0.012,
-		faceX + 0.01,
-		midZ + 0.012,
-		floorY + 0.08,
-		heightM - 0.16,
-		FRAME_DARK,
-		mat,
-		false
-	)
-	for _, offsetZ in ipairs({ -0.06, 0.06 }) do
+	if facing == "East" or facing == "West" then
+		local midZ = (z1 + z2) / 2
+		local faceX = if facing == "East" then x2 + 0.01 else x1 - 0.01
 		MapUtils.makeBoxM(
 			model,
-			"Handle",
-			faceX - 0.02,
-			midZ + offsetZ - 0.015,
-			faceX + 0.02,
-			midZ + offsetZ + 0.015,
-			floorY + 0.92,
-			0.12,
-			GOLD_COLOR,
-			SchoolPalette.Materials.Silver,
+			"DoorSeam",
+			faceX - 0.01,
+			midZ - 0.012,
+			faceX + 0.01,
+			midZ + 0.012,
+			floorY + 0.08,
+			heightM - 0.16,
+			FRAME_DARK,
+			mat,
 			false
 		)
+		for _, offsetZ in ipairs({ -0.06, 0.06 }) do
+			MapUtils.makeBoxM(
+				model,
+				"Handle",
+				faceX - 0.02,
+				midZ + offsetZ - 0.015,
+				faceX + 0.02,
+				midZ + offsetZ + 0.015,
+				floorY + 0.92,
+				0.12,
+				GOLD_COLOR,
+				SchoolPalette.Materials.Silver,
+				false
+			)
+		end
+	else
+		local midX = (x1 + x2) / 2
+		local faceZ = if facing == "South" then z2 + 0.01 else z1 - 0.01
+		MapUtils.makeBoxM(
+			model,
+			"DoorSeam",
+			midX - 0.012,
+			faceZ - 0.01,
+			midX + 0.012,
+			faceZ + 0.01,
+			floorY + 0.08,
+			heightM - 0.16,
+			FRAME_DARK,
+			mat,
+			false
+		)
+		for _, offsetX in ipairs({ -0.06, 0.06 }) do
+			MapUtils.makeBoxM(
+				model,
+				"Handle",
+				midX + offsetX - 0.015,
+				faceZ - 0.02,
+				midX + offsetX + 0.015,
+				faceZ + 0.02,
+				floorY + 0.92,
+				0.12,
+				GOLD_COLOR,
+				SchoolPalette.Materials.Silver,
+				false
+			)
+		end
 	end
 end
 
@@ -469,7 +511,7 @@ local function makeTeacherDesk(
 	x2: number,
 	z2: number,
 	floorY: number,
-	faceEast: boolean
+	facing: "East" | "West" | "North" | "South"
 )
 	local model = Instance.new("Model")
 	model.Name = name
@@ -478,113 +520,206 @@ local function makeTeacherDesk(
 	local wood = SchoolPalette.Interior.DeskDarkWood
 	local mat = SchoolPalette.Materials.Wood
 	local deskH = 0.74
+	local midX = (x1 + x2) / 2
+	local midZ = (z1 + z2) / 2
 
 	-- Desktop
 	MapUtils.makeBoxM(model, "Top", x1, z1, x2, z2, floorY + deskH - 0.04, 0.04, wood, mat, true)
-	-- Side panels
-	MapUtils.makeBoxM(
-		model,
-		"SideN",
-		x1 + 0.02,
-		z1 + 0.02,
-		x2 - 0.02,
-		z1 + 0.07,
-		floorY,
-		deskH - 0.04,
-		wood,
-		mat,
-		true
-	)
-	MapUtils.makeBoxM(
-		model,
-		"SideS",
-		x1 + 0.02,
-		z2 - 0.07,
-		x2 - 0.02,
-		z2 - 0.02,
-		floorY,
-		deskH - 0.04,
-		wood,
-		mat,
-		true
-	)
-	-- Modesty panel on student-facing side
-	if faceEast then
-		MapUtils.makeBoxM(
-			model,
-			"ModestyPanel",
-			x2 - 0.08,
-			z1 + 0.05,
-			x2 - 0.03,
-			z2 - 0.05,
-			floorY + 0.06,
-			deskH - 0.10,
-			wood,
-			mat,
-			true
-		)
-	else
-		MapUtils.makeBoxM(
-			model,
-			"ModestyPanel",
-			x1 + 0.03,
-			z1 + 0.05,
-			x1 + 0.08,
-			z2 - 0.05,
-			floorY + 0.06,
-			deskH - 0.10,
-			wood,
-			mat,
-			true
-		)
-	end
-	-- Small stack of books on desktop
-	local midX = (x1 + x2) / 2
-	local midZ = (z1 + z2) / 2
-	MapUtils.makeBoxM(
-		model,
-		"Ledger",
-		midX - 0.14,
-		midZ + 0.12,
-		midX + 0.14,
-		midZ + 0.34,
-		floorY + deskH,
-		0.035,
-		Color3.fromRGB(48, 92, 146),
-		SchoolPalette.Materials.Ceramic,
-		false
-	)
-	MapUtils.makeBoxM(
-		model,
-		"Notebook",
-		midX - 0.12,
-		midZ + 0.15,
-		midX + 0.12,
-		midZ + 0.31,
-		floorY + deskH + 0.035,
-		0.025,
-		Color3.fromRGB(224, 212, 178),
-		SchoolPalette.Materials.Ceramic,
-		false
-	)
 
-	-- Chair behind desk
-	local chairX = if faceEast then x1 - 0.28 else x2 + 0.28
-	local chairDir = if faceEast then Vector3.new(1, 0, 0) else Vector3.new(-1, 0, 0)
-	makeChair(model, "TeacherChair", chairX, midZ, floorY, chairDir, 0.45)
+	if facing == "East" or facing == "West" then
+		-- Side panels (North & South)
+		MapUtils.makeBoxM(
+			model,
+			"SideN",
+			x1 + 0.02,
+			z1 + 0.02,
+			x2 - 0.02,
+			z1 + 0.07,
+			floorY,
+			deskH - 0.04,
+			wood,
+			mat,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"SideS",
+			x1 + 0.02,
+			z2 - 0.07,
+			x2 - 0.02,
+			z2 - 0.02,
+			floorY,
+			deskH - 0.04,
+			wood,
+			mat,
+			true
+		)
+		-- Modesty panel on student-facing side
+		if facing == "East" then
+			MapUtils.makeBoxM(
+				model,
+				"ModestyPanel",
+				x2 - 0.08,
+				z1 + 0.05,
+				x2 - 0.03,
+				z2 - 0.05,
+				floorY + 0.06,
+				deskH - 0.10,
+				wood,
+				mat,
+				true
+			)
+		else
+			MapUtils.makeBoxM(
+				model,
+				"ModestyPanel",
+				x1 + 0.03,
+				z1 + 0.05,
+				x1 + 0.08,
+				z2 - 0.05,
+				floorY + 0.06,
+				deskH - 0.10,
+				wood,
+				mat,
+				true
+			)
+		end
+		-- Small stack of books on desktop
+		MapUtils.makeBoxM(
+			model,
+			"Ledger",
+			midX - 0.14,
+			midZ + 0.12,
+			midX + 0.14,
+			midZ + 0.34,
+			floorY + deskH,
+			0.035,
+			Color3.fromRGB(48, 92, 146),
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"Notebook",
+			midX - 0.12,
+			midZ + 0.15,
+			midX + 0.12,
+			midZ + 0.31,
+			floorY + deskH + 0.035,
+			0.025,
+			Color3.fromRGB(224, 212, 178),
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+
+		-- Chair behind desk
+		local chairX = if facing == "East" then x1 - 0.28 else x2 + 0.28
+		local chairDir = if facing == "East" then Vector3.new(1, 0, 0) else Vector3.new(-1, 0, 0)
+		makeChair(model, "TeacherChair", chairX, midZ, floorY, chairDir, 0.45)
+	else
+		-- Side panels (West & East)
+		MapUtils.makeBoxM(
+			model,
+			"SideW",
+			x1 + 0.02,
+			z1 + 0.02,
+			x1 + 0.07,
+			z2 - 0.02,
+			floorY,
+			deskH - 0.04,
+			wood,
+			mat,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"SideE",
+			x2 - 0.07,
+			z1 + 0.02,
+			x2 - 0.02,
+			z2 - 0.02,
+			floorY,
+			deskH - 0.04,
+			wood,
+			mat,
+			true
+		)
+		-- Modesty panel on student-facing side
+		if facing == "North" then
+			MapUtils.makeBoxM(
+				model,
+				"ModestyPanel",
+				x1 + 0.05,
+				z1 + 0.03,
+				x2 - 0.05,
+				z1 + 0.08,
+				floorY + 0.06,
+				deskH - 0.10,
+				wood,
+				mat,
+				true
+			)
+		else
+			MapUtils.makeBoxM(
+				model,
+				"ModestyPanel",
+				x1 + 0.05,
+				z2 - 0.08,
+				x2 - 0.05,
+				z2 - 0.03,
+				floorY + 0.06,
+				deskH - 0.10,
+				wood,
+				mat,
+				true
+			)
+		end
+		-- Small stack of books on desktop
+		MapUtils.makeBoxM(
+			model,
+			"Ledger",
+			x1 + 0.12,
+			midZ - 0.14,
+			x1 + 0.36,
+			midZ + 0.14,
+			floorY + deskH,
+			0.035,
+			Color3.fromRGB(48, 92, 146),
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"Notebook",
+			x1 + 0.15,
+			midZ - 0.12,
+			x1 + 0.33,
+			midZ + 0.12,
+			floorY + deskH + 0.035,
+			0.025,
+			Color3.fromRGB(224, 212, 178),
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+
+		-- Chair behind desk
+		local chairZ = if facing == "North" then z2 + 0.28 else z1 - 0.28
+		local chairDir = if facing == "North" then Vector3.new(0, 0, -1) else Vector3.new(0, 0, 1)
+		makeChair(model, "TeacherChair", midX, chairZ, floorY, chairDir, 0.45)
+	end
 end
 
--- Build a double wooden student desk (facing West toward the whiteboard) with 2 ExamSeats
+-- Build a double wooden student desk (facing South +Z toward the whiteboard) with 2 ExamSeats
 local function makeStudentDoubleDesk(
 	parent: Instance,
 	deskName: string,
-	deskFrontXM: number,
-	centerZM: number,
+	centerXM: number,
+	deskFrontZM: number,
 	floorY: number,
 	grade: number,
 	roomId: string,
-	seatIndexNorth: number,
-	seatIndexSouth: number
+	seatIndexWest: number,
+	seatIndexEast: number
 )
 	local model = Instance.new("Model")
 	model.Name = deskName
@@ -601,10 +736,11 @@ local function makeStudentDoubleDesk(
 	local benchDepth = 0.26
 	local benchH = 0.42
 
-	local x1 = deskFrontXM
-	local x2 = deskFrontXM + deskDepth
-	local z1 = centerZM - deskWidth / 2
-	local z2 = centerZM + deskWidth / 2
+	-- Desktop sits on the South (+Z) side of the desk-bench unit
+	local x1 = centerXM - deskWidth / 2
+	local x2 = centerXM + deskWidth / 2
+	local z2 = deskFrontZM
+	local z1 = deskFrontZM - deskDepth
 
 	-- Desktop
 	MapUtils.makeBoxM(
@@ -620,14 +756,14 @@ local function makeStudentDoubleDesk(
 		mat,
 		true
 	)
-	-- Front modesty panel (facing West)
+	-- Front modesty panel (facing South +Z toward whiteboard)
 	MapUtils.makeBoxM(
 		model,
 		"ModestyPanel",
-		x1 + 0.02,
-		z1 + 0.04,
-		x1 + 0.055,
-		z2 - 0.04,
+		x1 + 0.04,
+		z2 - 0.055,
+		x2 - 0.04,
+		z2 - 0.02,
 		floorY + 0.24,
 		deskH - 0.275,
 		wood,
@@ -638,10 +774,10 @@ local function makeStudentDoubleDesk(
 	MapUtils.makeBoxM(
 		model,
 		"Shelf",
-		x1 + 0.05,
+		x1 + 0.04,
 		z1 + 0.04,
 		x2 - 0.04,
-		z2 - 0.04,
+		z2 - 0.05,
 		floorY + 0.54,
 		0.025,
 		wood,
@@ -667,37 +803,38 @@ local function makeStudentDoubleDesk(
 		end
 	end
 
-	-- Wooden bench behind the desk (East side)
-	local bx1 = x2 + gap
-	local bx2 = bx1 + benchDepth
+	-- Wooden bench behind the desk (North -Z side)
+	local bz2 = z1 - gap
+	local bz1 = bz2 - benchDepth
 	MapUtils.makeBoxM(
 		model,
 		"BenchTop",
-		bx1,
-		z1 + 0.02,
-		bx2,
-		z2 - 0.02,
+		x1 + 0.02,
+		bz1,
+		x2 - 0.02,
+		bz2,
 		floorY + benchH - 0.035,
 		0.035,
 		chairWood,
 		mat,
 		true
 	)
+	-- Backrest on the North edge of the bench
 	MapUtils.makeBoxM(
 		model,
 		"BenchBack",
-		bx2 - 0.03,
-		z1 + 0.04,
-		bx2,
-		z2 - 0.04,
+		x1 + 0.04,
+		bz1,
+		x2 - 0.04,
+		bz1 + 0.03,
 		floorY + benchH + 0.16,
 		0.14,
 		chairWood,
 		mat,
 		false
 	)
-	for _, lx in ipairs({ bx1 + 0.02, bx2 - 0.06 }) do
-		for _, lz in ipairs({ z1 + 0.06, z2 - 0.10 }) do
+	for _, lx in ipairs({ x1 + 0.06, x2 - 0.10 }) do
+		for _, lz in ipairs({ bz1 + 0.02, bz2 - 0.06 }) do
 			MapUtils.makeBoxM(
 				model,
 				"BenchLeg",
@@ -714,14 +851,14 @@ local function makeStudentDoubleDesk(
 		end
 	end
 	-- Backrest support posts
-	for _, lz in ipairs({ z1 + 0.06, z2 - 0.10 }) do
+	for _, lx in ipairs({ x1 + 0.06, x2 - 0.10 }) do
 		MapUtils.makeBoxM(
 			model,
 			"BackPost",
-			bx2 - 0.035,
-			lz,
-			bx2,
-			lz + 0.035,
+			lx,
+			bz1,
+			lx + 0.035,
+			bz1 + 0.035,
 			floorY + benchH,
 			0.28,
 			chairWood,
@@ -730,17 +867,17 @@ local function makeStudentDoubleDesk(
 		)
 	end
 
-	-- Two ExamSeats on the bench facing West (-X)
-	local seatCenterX = (bx1 + bx2) / 2
+	-- Two ExamSeats on the bench facing South (+Z) straight at the whiteboard
+	local seatCenterZ = (bz1 + bz2) / 2
 	local seatSpecs = {
-		{ offsetZ = -0.30, idx = seatIndexNorth },
-		{ offsetZ = 0.30, idx = seatIndexSouth },
+		{ offsetX = -0.29, idx = seatIndexWest },
+		{ offsetX = 0.29, idx = seatIndexEast },
 	}
 	for _, spec in ipairs(seatSpecs) do
 		local seatPos = Vector3.new(
-			seatCenterX * STUDS,
+			(centerXM + spec.offsetX) * STUDS,
 			(floorY + benchH + 0.04) * STUDS,
-			(centerZM + spec.offsetZ) * STUDS
+			seatCenterZ * STUDS
 		)
 		local seat = Instance.new("Seat")
 		seat.Name = "ExamSeat"
@@ -748,7 +885,7 @@ local function makeStudentDoubleDesk(
 		seat.CanCollide = false
 		seat.Transparency = 1
 		seat.Size = Vector3.new(0.40 * STUDS, 0.08 * STUDS, 0.40 * STUDS)
-		seat.CFrame = CFrame.lookAt(seatPos, seatPos + Vector3.new(-1, 0, 0))
+		seat.CFrame = CFrame.lookAt(seatPos, seatPos + Vector3.new(0, 0, 1))
 		seat:SetAttribute("IsExamDesk", true)
 		seat:SetAttribute("Grade", grade)
 		seat:SetAttribute("RoomId", roomId)
@@ -772,7 +909,7 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 
 	local xInnerMin = mt.x_min + WALL_MARGIN_M
 	local xInnerMax = mt.x_max - TERRACE_INSET_M - 0.20
@@ -781,8 +918,8 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	local cz = (zInnerMin + zInnerMax) / 2
 	local cx = (xInnerMin + xInnerMax) / 2
 
-	-- Whiteboard on West interior wall facing East (+X)
-	local wbX = xInnerMin + 0.05
+	-- Whiteboard on SOUTH interior wall (zInnerMax) facing North (-Z)
+	local wbZ = zInnerMax - 0.04
 	local wbW = 2.30
 	local wbH = 1.15
 	local wbCenterY = floorY + 1.52
@@ -791,138 +928,219 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	MapUtils.makePart(
 		model,
 		"WhiteboardFrame",
-		Vector3.new(0.05 * STUDS, (wbH + 0.08) * STUDS, (wbW + 0.08) * STUDS),
-		CFrame.new(wbX * STUDS, wbCenterY * STUDS, cz * STUDS),
+		Vector3.new((wbW + 0.08) * STUDS, (wbH + 0.08) * STUDS, 0.05 * STUDS),
+		CFrame.new(cx * STUDS, wbCenterY * STUDS, wbZ * STUDS),
 		SchoolPalette.Interior.WhiteboardAluminum,
 		SchoolPalette.Materials.Aluminum,
 		false
 	)
-	-- Whiteboard surface
+	-- Whiteboard surface facing North (-Z)
 	MapUtils.makeSign(
 		model,
 		"Whiteboard",
-		Vector3.new(0.03 * STUDS, wbH * STUDS, wbW * STUDS),
-		CFrame.new((wbX + 0.025) * STUDS, wbCenterY * STUDS, cz * STUDS),
+		Vector3.new(wbW * STUDS, wbH * STUDS, 0.03 * STUDS),
+		CFrame.new(cx * STUDS, wbCenterY * STUDS, (wbZ - 0.025) * STUDS),
 		SchoolPalette.Interior.WhiteboardSurface,
 		Color3.fromRGB(54, 72, 92),
 		"KELAS " .. tostring(grade) .. "\nSemangat Belajar & Ujian!",
-		Enum.NormalId.Right,
+		Enum.NormalId.Front,
 		Enum.Font.GothamMedium
 	)
-	-- Marker tray
+	-- Marker tray along bottom of whiteboard
+	local trayY = wbCenterY - wbH / 2 - 0.04
+	local trayZ = wbZ - 0.06
 	MapUtils.makePart(
 		model,
 		"MarkerTray",
-		Vector3.new(0.11 * STUDS, 0.035 * STUDS, wbW * STUDS),
-		CFrame.new((wbX + 0.06) * STUDS, (wbCenterY - wbH / 2 - 0.04) * STUDS, cz * STUDS),
+		Vector3.new(wbW * STUDS, 0.035 * STUDS, 0.11 * STUDS),
+		CFrame.new(cx * STUDS, trayY * STUDS, trayZ * STUDS),
 		SchoolPalette.Interior.WhiteboardAluminum,
 		SchoolPalette.Materials.Aluminum,
 		false
 	)
+	-- Colorful board markers & felt eraser resting on the tray
+	local trayTopY = trayY + 0.0175
+	local markerSpecs = {
+		{ name = "MarkerBlack", offsetX = -0.44, color = Color3.fromRGB(34, 36, 40) },
+		{ name = "MarkerBlue", offsetX = -0.24, color = Color3.fromRGB(36, 98, 184) },
+		{ name = "MarkerRed", offsetX = -0.04, color = Color3.fromRGB(198, 46, 46) },
+	}
+	for _, mSpec in ipairs(markerSpecs) do
+		makeCylinderM(
+			model,
+			mSpec.name,
+			Vector3.new(cx + mSpec.offsetX, trayTopY + 0.012, trayZ - 0.005),
+			0.14,
+			0.022,
+			CFrame.new(),
+			mSpec.color,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+	end
+	MapUtils.makePart(
+		model,
+		"WhiteboardEraserPad",
+		Vector3.new(0.14 * STUDS, 0.016 * STUDS, 0.055 * STUDS),
+		CFrame.new((cx + 0.30) * STUDS, (trayTopY + 0.008) * STUDS, (trayZ - 0.005) * STUDS),
+		Color3.fromRGB(54, 58, 62),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"WhiteboardEraserBody",
+		Vector3.new(0.14 * STUDS, 0.028 * STUDS, 0.055 * STUDS),
+		CFrame.new((cx + 0.30) * STUDS, (trayTopY + 0.030) * STUDS, (trayZ - 0.005) * STUDS),
+		Color3.fromRGB(48, 114, 178),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
 
-	-- Garuda (center), Presiden (left/north), Wapres (right/south) above whiteboard
+	-- Garuda Pancasila (center), Presiden (west/left), Wapres (east/right) above whiteboard on South wall
 	local portraitY = floorY + 2.48
-	makeFramedPortrait(model, "GarudaFrame", wbX, portraitY + 0.04, cz, 0.46, 0.50, "GARUDA", true)
-	makeFramedPortrait(
+	makeFramedPortraitSouthWall(
+		model,
+		"GarudaFrame",
+		cx,
+		portraitY + 0.04,
+		wbZ,
+		0.46,
+		0.50,
+		"GARUDA",
+		true
+	)
+	makeFramedPortraitSouthWall(
 		model,
 		"PresidenFrame",
-		wbX,
+		cx - 0.68,
 		portraitY,
-		cz - 0.68,
+		wbZ,
 		0.36,
 		0.44,
 		"PRESIDEN",
 		false
 	)
-	makeFramedPortrait(model, "WapresFrame", wbX, portraitY, cz + 0.68, 0.36, 0.44, "WAPRES", false)
-
-	-- Wall clock north of whiteboard
-	makeWallClock(model, wbX, floorY + 2.38, cz - 1.56)
-
-	-- Educational poster south of whiteboard
-	MapUtils.makeSign(
+	makeFramedPortraitSouthWall(
 		model,
-		"EduPoster",
-		Vector3.new(0.03 * STUDS, 0.62 * STUDS, 0.48 * STUDS),
-		CFrame.new((wbX + 0.02) * STUDS, (floorY + 1.62) * STUDS, (cz + 1.56) * STUDS),
-		Color3.fromRGB(238, 248, 236),
-		Color3.fromRGB(36, 98, 56),
-		"5S\nSenyum\nSalam\nSapa\nSopan\nSantun",
-		Enum.NormalId.Right,
-		Enum.Font.GothamBold
-	)
-
-	-- Teacher desk & chair at front-north corner (clear of center aisle and inter-classroom openings)
-	makeTeacherDesk(
-		model,
-		"TeacherDesk",
-		xInnerMin + 0.72,
-		zInnerMin + 0.28,
-		xInnerMin + 1.28,
-		zInnerMin + 1.32,
-		floorY,
-		true
-	)
-
-	-- Wooden corner cabinet (Lemari) in East-South corner (clear of door & center wall opening)
-	makeCabinet(
-		model,
-		"LemariKelas",
-		xInnerMax - 0.52,
-		zInnerMax - 0.96,
-		xInnerMax - 0.08,
-		zInnerMax - 0.12,
-		floorY,
-		1.82,
+		"WapresFrame",
+		cx + 0.68,
+		portraitY,
+		wbZ,
+		0.36,
+		0.44,
+		"WAPRES",
 		false
 	)
 
-	-- Student desks: 2 columns x 3 rows = 6 double desks = 12 ExamSeats
-	-- Seat indices 1 & 2 are the front-aisle seats reserved for the player (ForPlayer = true)
-	local colOffsetZ = if (zInnerMax - zInnerMin) >= 4.9 then 1.15 else 1.09
-	local rowFrontOffsetsX = { 1.50, 2.66, 3.82 }
-	local seatPlan = {
-		-- Row 1: inner aisle seats are 1 (north col south seat) and 2 (south col north seat)
-		{ colZ = cz - colOffsetZ, row = 1, nIdx = 3, sIdx = 1 },
-		{ colZ = cz + colOffsetZ, row = 1, nIdx = 2, sIdx = 4 },
-		-- Row 2
-		{ colZ = cz - colOffsetZ, row = 2, nIdx = 5, sIdx = 6 },
-		{ colZ = cz + colOffsetZ, row = 2, nIdx = 7, sIdx = 8 },
-		-- Row 3
-		{ colZ = cz - colOffsetZ, row = 3, nIdx = 9, sIdx = 10 },
-		{ colZ = cz + colOffsetZ, row = 3, nIdx = 11, sIdx = 12 },
-	}
-	for deskIdx, plan in ipairs(seatPlan) do
+	-- Wall clock mounted east of whiteboard on South wall (facing North -Z)
+	makeWallClockSouthWall(model, cx + 1.60, floorY + 2.38, wbZ)
+
+	-- Teacher desk & chair (MejaGuru) near South-West corner facing North (-Z), keeping East doorway clear
+	makeTeacherDesk(
+		model,
+		"MejaGuru",
+		xInnerMin + 0.43,
+		zInnerMax - 1.30,
+		xInnerMin + 1.47,
+		zInnerMax - 0.74,
+		floorY,
+		"North"
+	)
+
+	-- Wooden corner cabinet (LemariKelas) tucked neatly in NW corner facing South (+Z)
+	makeCabinet(
+		model,
+		"LemariKelas",
+		xInnerMin + 0.08,
+		zInnerMin + 0.06,
+		xInnerMin + 0.96,
+		zInnerMin + 0.48,
+		floorY,
+		1.82,
+		"South"
+	)
+
+	-- Educational poster (5S / Tata Tertib Kelas) on North interior wall facing South (+Z)
+	MapUtils.makeSign(
+		model,
+		"EduPoster",
+		Vector3.new(0.62 * STUDS, 0.76 * STUDS, 0.03 * STUDS),
+		CFrame.new((cx + 1.85) * STUDS, (floorY + 1.62) * STUDS, (zInnerMin + 0.04) * STUDS),
+		Color3.fromRGB(238, 248, 236),
+		Color3.fromRGB(36, 98, 56),
+		"5S & TATA TERTIB\nSenyum • Salam\nSapa • Sopan • Santun\nJaga Kebersihan Kelas",
+		Enum.NormalId.Back,
+		Enum.Font.GothamBold
+	)
+
+	-- Student double desks facing SOUTH (+Z): 2 columns E-W with generous ~1.28 m central N-S aisle
+	-- Larger rooms (depth_m >= 5.0: kelas_3, 4, 5) fit 3 rows (12 seats); smaller rooms (kelas_1, 2, 6) get 2 spacious rows (8 seats)
+	local colOffsetX = 1.25
+	local rowFrontZs: { number }
+	if mt.depth_m >= 5.0 then
+		rowFrontZs = { zInnerMax - 1.54, zInnerMax - 2.66, zInnerMax - 3.78 }
+	else
+		rowFrontZs = { zInnerMax - 1.56, zInnerMax - 2.78 }
+	end
+
+	-- Seat indices 1 & 2 are the front-row inner aisle seats reserved for the player (ForPlayer = true)
+	local deskIdx = 0
+	for rowIdx, frontZ in ipairs(rowFrontZs) do
+		local westWIdx, westEIdx, eastWIdx, eastEIdx
+		if rowIdx == 1 then
+			westWIdx, westEIdx = 3, 1
+			eastWIdx, eastEIdx = 2, 4
+		else
+			local base = (rowIdx - 1) * 4
+			westWIdx, westEIdx = base + 1, base + 2
+			eastWIdx, eastEIdx = base + 3, base + 4
+		end
+
+		deskIdx += 1
 		makeStudentDoubleDesk(
 			model,
 			"StudentDesk_" .. tostring(deskIdx),
-			xInnerMin + rowFrontOffsetsX[plan.row],
-			plan.colZ,
+			cx - colOffsetX,
+			frontZ,
 			floorY,
 			grade,
 			z.id,
-			plan.nIdx,
-			plan.sIdx
+			westWIdx,
+			westEIdx
+		)
+		deskIdx += 1
+		makeStudentDoubleDesk(
+			model,
+			"StudentDesk_" .. tostring(deskIdx),
+			cx + colOffsetX,
+			frontZ,
+			floorY,
+			grade,
+			z.id,
+			eastWIdx,
+			eastEIdx
 		)
 	end
 
-	-- Patrol waypoints along the center aisle and front whiteboard area for NpcService
+	-- Proctor patrol waypoints (Front-East -> Front-Center -> Mid-Aisle -> Back-Center)
+	-- Ordered along the unobstructed L-path so the proctor never clips desks while ping-ponging
 	local wpFolder = Instance.new("Folder")
 	wpFolder.Name = "PatrolWaypoints"
 	wpFolder.Parent = model
 
-	local waypointXs = {
-		xInnerMin + 1.05,
-		xInnerMin + 2.47,
-		xInnerMin + 3.63,
-		xInnerMin + 4.95,
+	local waypointPositions = {
+		Vector2.new(cx + 0.90, zInnerMax - 1.25),
+		Vector2.new(cx, zInnerMax - 1.25),
+		Vector2.new(cx, cz),
+		Vector2.new(cx, zInnerMin + 0.70),
 	}
-	for i, wx in ipairs(waypointXs) do
+	for i, wpPos in ipairs(waypointPositions) do
 		local wp = MapUtils.makePart(
 			wpFolder,
 			"WP_" .. tostring(i),
 			Vector3.new(0.4, 0.2, 0.4),
-			CFrame.new(wx * STUDS, (floorY + 0.25) * STUDS, cz * STUDS),
+			CFrame.new(wpPos.X * STUDS, (floorY + 0.12) * STUDS, wpPos.Y * STUDS),
 			Color3.fromRGB(255, 255, 0),
 			Enum.Material.SmoothPlastic,
 			false,
@@ -933,14 +1151,14 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 
 	-- Ceiling fan (center) & soft ceiling lamp
 	addCeilingFan(model, cx, cz, ceilingY - 0.08)
-	addCeilingLamp(model, "CeilingLamp", cx - 1.35, cz, ceilingY - 0.08, 0.9, 22)
+	addCeilingLamp(model, "CeilingLamp", cx - 1.35, cz, ceilingY - 0.08, 0.9, 26)
 end
 
 local function buildRuangGuru(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 
 	local xInnerMin = mt.x_min + WALL_MARGIN_M
 	local xInnerMax = mt.x_max - TERRACE_INSET_M - 0.20
@@ -1142,7 +1360,7 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 		xInnerMin + 1.42,
 		cz + 0.58,
 		floorY,
-		true
+		"East"
 	)
 
 	-- Guest sofa + coffee table + armchair (South-East area)
@@ -1204,7 +1422,7 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 		true
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.9, 22)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.9, 26)
 end
 
 local function buildBookshelf(
@@ -1284,7 +1502,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 	local cx = (mt.x_min + mt.x_max) / 2
 	local cz = (mt.z_min + mt.z_max) / 2
 
@@ -1452,15 +1670,15 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	)
 
 	addCeilingFan(model, cx, cz, ceilingY - 0.08)
-	addCeilingLamp(model, "CeilingLamp_N", cx - 1.5, cz - 1.6, ceilingY - 0.08, 0.9, 24)
-	addCeilingLamp(model, "CeilingLamp_S", cx + 1.2, cz + 1.8, ceilingY - 0.08, 0.9, 24)
+	addCeilingLamp(model, "CeilingLamp_N", cx - 1.5, cz - 1.6, ceilingY - 0.08, 0.9, 28)
+	addCeilingLamp(model, "CeilingLamp_S", cx + 1.2, cz + 1.8, ceilingY - 0.08, 0.9, 28)
 end
 
 local function buildMushola(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 
 	-- Keep carpet comfortably inside the enclosed prayer hall (leaving space for serambi timur)
 	local x1 = mt.x_min + 0.35
@@ -1612,14 +1830,14 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		true
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.25, 1.0, 26)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.25, 1.0, 30)
 end
 
 local function buildRuangAlatOlahraga(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 
 	local xInnerMin = mt.x_min + WALL_MARGIN_M
 	local xInnerMax = mt.x_max - TERRACE_INSET_M - 0.20
@@ -1771,14 +1989,14 @@ local function buildRuangAlatOlahraga(parent: Folder, z: ZoneDef)
 		)
 	end
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 18)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 22)
 end
 
 local function buildKantin(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 	local cx = (mt.x_min + mt.x_max) / 2
 	local cz = (mt.z_min + mt.z_max) / 2
 
@@ -1894,14 +2112,14 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		Enum.Font.GothamBold
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 18)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 22)
 end
 
 local function buildDapur(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 	local cx = (mt.x_min + mt.x_max) / 2
 	local cz = (mt.z_min + mt.z_max) / 2
 
@@ -1974,14 +2192,14 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 		false
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 16)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.8, 20)
 end
 
 local function buildToilet(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
-	local ceilingY = (z.floor_elevation_m or 0) + z.height_m
+	local ceilingY = getCeilingY(z)
 
 	-- Match SchoolBuilder: 4 cubicles on east side, covered 0.95 m corridor on west side
 	local corridorW = 0.95
@@ -2066,7 +2284,7 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		mt.z_min + mt.depth_m * 0.28,
 		ceilingY - 0.08,
 		0.75,
-		20
+		24
 	)
 	addCeilingLamp(
 		model,
@@ -2075,7 +2293,7 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		mt.z_min + mt.depth_m * 0.72,
 		ceilingY - 0.08,
 		0.75,
-		20
+		24
 	)
 end
 

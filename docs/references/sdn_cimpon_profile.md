@@ -80,6 +80,34 @@ Menyimpan **11 foto referensi arsitektur & tata letak** (resolusi layak & releva
 - **Perpustakaan (*Tunas Ilmu*):** teras dengan **kanopi lengkung beton hijau mint**, **3 anak tangga keramik abu-abu gelap**, mural kartun di dinding bawah jendela; interior dinding **hijau daun cerah** dengan lukisan pohon & rak buku kayu.
 - **Kantor / Ruang Tamu:** dinding krem penuh papan data (`Jadwal Kegiatan`, `Jadwal Kerja Kepsek`, `Data Induk Hidup`, `Program Kerja`), rak piala berlabel `R. TAMU`, piagam berbingkai, meja/kursi tamu.
 
-## 4. Data yang Masih Dibutuhkan untuk Finalisasi Denah 1:1
-- **Label ruangan pasti** pada citra satelit (`01_satelit_google_maps.jpg`): posisi **Kelas 1–6**, kantor guru/kepsek, lab, WC, UKS, kantin, dan tempat parkir sepeda.
-- *(Opsional)* Foto tampak belakang sayap barat (batas sawah) & interior WC/kantin jika ingin dimasuki.
+## 4. Kanon Visual Google Street View Juni 2026 (Terbaru)
+> **Sumber Lokal (Gitignored):** **10 tangkapan layar Google Street View Juni 2026** disimpan lokal di `raw_photos_private/sdn_cimpon/` (`Screenshot 2026-12-28 000758.png`, `000809.png`, `000816.png`, `000822.png`, `000830.png`, `000848.png`, `000858.png`, `000905.png`, `000914.png`, dan `000921.png`). Seluruh file tetap di-ignore Git demi privasi warga dan lingkungan sekitar.
+
+Kanon visual Juni 2026 ini menjadi acuan utama pemodelan 1:1 (menggantikan asumsi sementara arsip 2014–2017 & preview thumbnail 2024):
+
+### Skala & Elevasi Terkunci (`v3_streetview_2026`)
+- **Kalibrasi Citra:** `9.3 px/m` dari garis skala `10 m` Google Maps (`93 px`).
+- **Skala Roblox:** `4.2 studs/m` (seimbang antara `3.57` dan `5.0`) agar proporsi bangunan, lebar jalan, gerbang, dan ruang kelas akurat sekaligus lega bagi avatar R15.
+- **Elevasi Lantai Utama:** `0.65 m` (`4` anak tangga standar) untuk deretan ruang kelas, ruang guru, ruang alat olahraga, mushola, dan perpustakaan.
+
+### Pembaruan Arsitektur & Warna Sekolah (Juni 2026)
+- **Dinding & Pagar Depan Timur:** dicat **hijau lime cerah (vivid lime green)** dengan **lis/plint & tralis hitam** serta **panel aksen motif batik** pada bagian pagar depan.
+- **Gerbang Utama:** beratap **limasan/joglo genteng cokelat gelap** dilengkapi **papan LED running text hitam** di atas bukaan gerbang, serta **sayap lengkung hijau lime dengan 3 lubang vertikal**.
+- **Halaman Upacara:** permukaan **paving blok segi enam abu-abu polos** dengan **garis lapangan tipis**, **podium beton**, **tiang bendera**, serta **gazebo hijau** di depan Perpustakaan.
+- **Mushola (Sayap Utara):** atap **tajug 2 tingkat** dengan **kubah perak bulan-sabit**, **kanopi galvalum putih-abu lebar** menjorok hingga pagar timur, **talang PVC putih**, serta **menara toren biru beratap limasan**.
+- **Perpustakaan *Tunas Ilmu* (Sayap Selatan):** dinding luar bermural **bawah laut (lumba-lumba & terumbu karang)** lengkap dengan teks **`SD CIMPON`** di dinding timur menghadap jalan.
+- **Parkiran Sepeda (Selatan Perpustakaan):** bertembok timur **hijau lime dengan 4 celah ventilasi**, tembok selatan bertuliskan **`SELAMAT DATANG DI SDN CIMPON`**, **atap asbes miring**, dan berbatasan langsung dengan **selokan beton + rumpun pohon pisang**.
+- **Orientasi Interior Kelas 1–6:** **semua kelas menghadap SELATAN (`+Z`)** — papan tulis, lambang Garuda Pancasila, dan meja guru berada di **dinding Selatan**, sedangkan **pintu masuk diakses dari teras Timur**.
+- **Rumah Tetangga Utara (`bangunan_utara`):** terkonfirmasi sebagai **rumah warga di luar pagar utara sekolah** (bukan gudang sekolah) dengan dinding biru muda, halaman tanah, dan gerobak terpal biru (`exterior_only`).
+
+### Deretan Lingkungan Seberang Jalan Timur (Selatan → Utara)
+1. **Masjid Darussalam** *(selatan-timur jauh)* — landmark berkubah di kejauhan.
+2. **Lahan Kosong & Gang Timur** — lahan rumput/semak, jerami, pohon pisang, dan gang masuk timur di seberang selatan sekolah.
+3. **Rumah Kanopi Galvalum & Pagar Bambu** *(seberang Perpustakaan)* — pagar abu-putih, kanopi galvalum tinggi, pagar anyaman bambu, dan motor terparkir.
+4. **Rumah Pagar Baluster Terakota** *(seberang Gerbang Utama)* — pagar baluster merah bata dengan deretan pot bunga dan kanopi putih.
+5. **Rumah/Kios Pintu Lipat Marun** *(seberang Mushola)* — pintu lipat besi merah marun, pilar beton kasar, lantai keramik putih, dan pot bougenville.
+6. **Suro garage** *(utara-timur)* — bangunan bengkel/warung referensi Google Maps.
+
+## 5. Catatan Lanjutan
+- Denah utama (`data/map/sdn_cimpon_denah.json`) dan konfigurasi skala (`data/map/scale_config.json`, `src/shared/Config.luau`) sudah disinkronkan dengan kanon Street View Juni 2026.
+- *(Opsional)* Foto tampak belakang sayap barat (batas sawah) & interior WC/kantin dapat ditambahkan bila area belakang akan dimodelkan detail.

@@ -838,129 +838,512 @@ local function buildHandWashingStation(
 	return model
 end
 
--- Build a compact movable soccer goal + tidy cones along the edge of the court
-local function buildSoccerGoalAndCones(parent: Instance): Model
+-- Build a small green steel-frame garden gazebo / umbrella canopy with bench underneath
+-- (June 2026 Street View 000816.png, 000822.png — front-east garden corner of sayap_selatan)
+local function buildGardenGazebo(
+	parent: Instance,
+	name: string,
+	posX: number,
+	posZ: number,
+	baseY: number
+): Model
 	local model = Instance.new("Model")
-	model.Name = "MiniSoccerGoalAndCones"
+	model.Name = name
 	model.Parent = parent
 
-	local gx = -4.5
-	local gz = -13.95
-	local w = 2.0
-	local h = 1.35
-	local d = 0.75
-	local postT = 0.065
-	local white = SchoolPalette.SportEquipment.GoalPostWhite
-	local net = SchoolPalette.SportEquipment.GoalNetWhite
-	local coneOrange = SchoolPalette.SportEquipment.ConeOrange
+	local green = SchoolPalette.Exterior.GazeboGreen
+	local greenTrim = Color3.fromRGB(42, 108, 56)
+	local padColor = SchoolPalette.Courtyard.PodiumConcrete
+	local halfPost = 0.74
+	local postH = 2.05
+	local postT = 0.055
 
-	-- Goal posts facing South (+Z)
-	MapUtils.makePart(
+	-- Flush low paving stone pad under the gazebo
+	MapUtils.makeBoxM(
 		model,
-		"PostLeft",
-		Vector3.new(postT * STUDS, h * STUDS, postT * STUDS),
-		CFrame.new((gx - w / 2) * STUDS, (h / 2) * STUDS, (gz + d / 2) * STUDS),
-		white,
-		SchoolPalette.Materials.Aluminum,
-		true
+		"FloorPad",
+		posX - 0.84,
+		posZ - 0.84,
+		posX + 0.84,
+		posZ + 0.84,
+		baseY,
+		0.03,
+		padColor,
+		SchoolPalette.Materials.Plinth,
+		false
 	)
-	MapUtils.makePart(
-		model,
-		"PostRight",
-		Vector3.new(postT * STUDS, h * STUDS, postT * STUDS),
-		CFrame.new((gx + w / 2) * STUDS, (h / 2) * STUDS, (gz + d / 2) * STUDS),
-		white,
-		SchoolPalette.Materials.Aluminum,
-		true
-	)
-	MapUtils.makePart(
-		model,
-		"Crossbar",
-		Vector3.new((w + postT) * STUDS, postT * STUDS, postT * STUDS),
-		CFrame.new(gx * STUDS, h * STUDS, (gz + d / 2) * STUDS),
-		white,
-		SchoolPalette.Materials.Aluminum,
-		true
-	)
-	-- Back ground bar & side braces
-	MapUtils.makePart(
-		model,
-		"BackBottomBar",
-		Vector3.new((w + postT) * STUDS, postT * STUDS, postT * STUDS),
-		CFrame.new(gx * STUDS, (postT / 2) * STUDS, (gz - d / 2) * STUDS),
-		white,
-		SchoolPalette.Materials.Aluminum,
-		true
-	)
-	for _, side in ipairs({ -1, 1 }) do
-		MapUtils.makePart(
+
+	-- 4 slender green steel corner posts + base foot plates
+	local corners = {
+		{ tag = "NW", ox = -halfPost, oz = -halfPost },
+		{ tag = "NE", ox = halfPost, oz = -halfPost },
+		{ tag = "SW", ox = -halfPost, oz = halfPost },
+		{ tag = "SE", ox = halfPost, oz = halfPost },
+	}
+	for _, c in ipairs(corners) do
+		local px = posX + c.ox
+		local pz = posZ + c.oz
+		MapUtils.makeBoxM(
 			model,
-			if side < 0 then "SideBaseL" else "SideBaseR",
-			Vector3.new(postT * STUDS, postT * STUDS, d * STUDS),
-			CFrame.new((gx + side * w / 2) * STUDS, (postT / 2) * STUDS, gz * STUDS),
-			white,
-			SchoolPalette.Materials.Aluminum,
-			true
+			"Foot_" .. c.tag,
+			px - 0.06,
+			pz - 0.06,
+			px + 0.06,
+			pz + 0.06,
+			baseY + 0.03,
+			0.04,
+			greenTrim,
+			SchoolPalette.Materials.Iron,
+			false
 		)
 		MapUtils.makePart(
 			model,
-			if side < 0 then "SideStrutL" else "SideStrutR",
-			Vector3.new(0.04 * STUDS, 1.54 * STUDS, 0.04 * STUDS),
-			CFrame.new((gx + side * w / 2) * STUDS, (h / 2) * STUDS, gz * STUDS)
-				* CFrame.Angles(math.rad(29), 0, 0),
-			white,
-			SchoolPalette.Materials.Aluminum,
+			"Post_" .. c.tag,
+			Vector3.new(postT * STUDS, postH * STUDS, postT * STUDS),
+			CFrame.new(px * STUDS, (baseY + 0.03 + postH / 2) * STUDS, pz * STUDS),
+			green,
+			SchoolPalette.Materials.Iron,
+			true
+		)
+	end
+
+	-- Top perimeter steel tie rails + crisp valance trim along all 4 sides
+	local eaveY = baseY + 0.03 + postH
+	local railSpan = halfPost * 2 + postT
+	MapUtils.makePart(
+		model,
+		"TopRailNorth",
+		Vector3.new(railSpan * STUDS, 0.055 * STUDS, 0.045 * STUDS),
+		CFrame.new(posX * STUDS, (eaveY - 0.03) * STUDS, (posZ - halfPost) * STUDS),
+		green,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"TopRailSouth",
+		Vector3.new(railSpan * STUDS, 0.055 * STUDS, 0.045 * STUDS),
+		CFrame.new(posX * STUDS, (eaveY - 0.03) * STUDS, (posZ + halfPost) * STUDS),
+		green,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"TopRailWest",
+		Vector3.new(0.045 * STUDS, 0.055 * STUDS, railSpan * STUDS),
+		CFrame.new((posX - halfPost) * STUDS, (eaveY - 0.03) * STUDS, posZ * STUDS),
+		green,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"TopRailEast",
+		Vector3.new(0.045 * STUDS, 0.055 * STUDS, railSpan * STUDS),
+		CFrame.new((posX + halfPost) * STUDS, (eaveY - 0.03) * STUDS, posZ * STUDS),
+		green,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+
+	-- Outer umbrella eave valance skirt (~1.76 x 1.76 m)
+	local canopyW = 1.76
+	local valanceH = 0.11
+	local halfCanopy = canopyW / 2
+	MapUtils.makePart(
+		model,
+		"ValanceN",
+		Vector3.new(canopyW * STUDS, valanceH * STUDS, 0.03 * STUDS),
+		CFrame.new(posX * STUDS, (eaveY - 0.02) * STUDS, (posZ - halfCanopy) * STUDS),
+		greenTrim,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"ValanceS",
+		Vector3.new(canopyW * STUDS, valanceH * STUDS, 0.03 * STUDS),
+		CFrame.new(posX * STUDS, (eaveY - 0.02) * STUDS, (posZ + halfCanopy) * STUDS),
+		greenTrim,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"ValanceW",
+		Vector3.new(0.03 * STUDS, valanceH * STUDS, canopyW * STUDS),
+		CFrame.new((posX - halfCanopy) * STUDS, (eaveY - 0.02) * STUDS, posZ * STUDS),
+		greenTrim,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"ValanceE",
+		Vector3.new(0.03 * STUDS, valanceH * STUDS, canopyW * STUDS),
+		CFrame.new((posX + halfCanopy) * STUDS, (eaveY - 0.02) * STUDS, posZ * STUDS),
+		greenTrim,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+
+	-- Low green 4-sided pyramid / umbrella canopy (8 smooth tapered tiers + apex finial)
+	local roofH = 0.48
+	local tiers = 8
+	for i = 1, tiers do
+		local t = (i - 1) / tiers
+		local tierW = canopyW * (1 - t * 0.88)
+		local tierH = roofH / tiers
+		MapUtils.makePart(
+			model,
+			"CanopyTier_" .. tostring(i),
+			Vector3.new(tierW * STUDS, (tierH + 0.02) * STUDS, tierW * STUDS),
+			CFrame.new(posX * STUDS, (eaveY + (i - 0.5) * tierH) * STUDS, posZ * STUDS),
+			if i % 2 == 0 then green else greenTrim,
+			Enum.Material.SmoothPlastic,
 			false
 		)
 	end
-	-- Lightweight translucent net sheet
-	MapUtils.makePart(
+	makeBall(
 		model,
-		"GoalNetBack",
-		Vector3.new(w * STUDS, h * STUDS, 0.03 * STUDS),
-		CFrame.new(gx * STUDS, (h / 2) * STUDS, (gz - d / 2 + 0.02) * STUDS),
-		net,
-		Enum.Material.Fabric,
-		false,
-		0.62
+		"CanopyFinial",
+		0.13 * STUDS,
+		CFrame.new(posX * STUDS, (eaveY + roofH + 0.04) * STUDS, posZ * STUDS),
+		greenTrim,
+		SchoolPalette.Materials.Iron,
+		false
 	)
 
-	-- 4 neat orange training cones beside the goal
-	for i, cx in ipairs({ -2.95, -2.55, -2.15, -1.75 }) do
-		local cz = -13.85
+	-- Compact wooden garden bench tucked neatly underneath (facing North toward courtyard)
+	local benchOrigin = CFrame.new(posX * STUDS, (baseY + 0.03) * STUDS, (posZ + 0.24) * STUDS)
+	local benchLen = 1.08
+	local seatY = 0.42
+	for _, side in ipairs({ -0.42, 0.42 }) do
 		MapUtils.makePart(
 			model,
-			"ConeBase_" .. tostring(i),
-			Vector3.new(0.24 * STUDS, 0.03 * STUDS, 0.24 * STUDS),
-			CFrame.new(cx * STUDS, 0.015 * STUDS, cz * STUDS),
-			coneOrange,
+			if side < 0 then "BenchLegL" else "BenchLegR",
+			Vector3.new(0.05 * STUDS, seatY * STUDS, 0.34 * STUDS),
+			localCF(benchOrigin, side, seatY / 2, 0),
+			greenTrim,
+			SchoolPalette.Materials.Iron,
+			true
+		)
+	end
+	MapUtils.makePart(
+		model,
+		"BenchSeat",
+		Vector3.new(benchLen * STUDS, 0.05 * STUDS, 0.36 * STUDS),
+		localCF(benchOrigin, 0, seatY + 0.025, 0),
+		SchoolPalette.Exterior.WoodDoor,
+		SchoolPalette.Materials.WoodPlanks,
+		true
+	)
+
+	return model
+end
+
+-- Build south concrete irrigation ditch, culvert road bridge parapets & parked roadside motorbike
+-- (June 2026 Street View 000758.png, 000809.png)
+local function buildSouthIrrigationDitch(parent: Instance): Model
+	local model = Instance.new("Model")
+	model.Name = "SelokanSelatan"
+	model.Parent = parent
+
+	local wallCol = SchoolPalette.Exterior.WeatheredWallGrey
+	local parapetCol = SchoolPalette.Courtyard.PodiumConcrete
+	local bedCol = SchoolPalette.Exterior.StairConcreteRiser
+	local capCol = SchoolPalette.Exterior.StairConcreteTread
+	local waterCol = SchoolPalette.Surroundings.DitchWater
+
+	-- Open concrete channel segments West (-10.0..0.14) and East (4.34..12.0) of the road culvert
+	local segments = {
+		{ tag = "West", x1 = -10.0, x2 = 0.14, wallH = 0.28 },
+		{ tag = "East", x1 = 4.34, x2 = 12.0, wallH = 0.26 },
+	}
+	for _, seg in ipairs(segments) do
+		-- North and south concrete side retaining walls
+		MapUtils.makeBoxM(
+			model,
+			"WallNorth_" .. seg.tag,
+			seg.x1,
+			21.85,
+			seg.x2,
+			22.08,
+			-0.06,
+			seg.wallH,
+			wallCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"WallSouth_" .. seg.tag,
+			seg.x1,
+			22.84,
+			seg.x2,
+			23.07,
+			-0.06,
+			seg.wallH,
+			wallCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		-- Recessed channel floor bed
+		MapUtils.makeBoxM(
+			model,
+			"ChannelBed_" .. seg.tag,
+			seg.x1,
+			22.08,
+			seg.x2,
+			22.84,
+			-0.05,
+			0.04,
+			bedCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		-- Subtle recessed ditch water strip
+		MapUtils.makeBoxM(
+			model,
+			"DitchWater_" .. seg.tag,
+			seg.x1 + 0.04,
+			22.12,
+			seg.x2 - 0.04,
+			22.80,
+			-0.01,
+			0.04,
+			waterCol,
+			Enum.Material.Glass,
+			false,
+			0.25
+		)
+	end
+
+	-- Low concrete bridge parapet curb on West road edge (south end of bicycle shed, 000809.png)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeParapetWest",
+		-0.10,
+		21.75,
+		0.14,
+		23.22,
+		-0.05,
+		0.54,
+		parapetCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeParapetWestCap",
+		-0.12,
+		21.73,
+		0.16,
+		23.24,
+		0.49,
+		0.05,
+		capCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	-- Concrete wing abutment block on the southwest corner of the bridge (000809.png)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeWingSW",
+		-0.42,
+		22.88,
+		-0.10,
+		23.24,
+		-0.05,
+		0.36,
+		wallCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Matching low concrete bridge parapet curb on East road edge (000758.png, 000809.png)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeParapetEast",
+		4.32,
+		21.75,
+		4.56,
+		23.22,
+		-0.05,
+		0.40,
+		parapetCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeParapetEastCap",
+		4.30,
+		21.73,
+		4.58,
+		23.24,
+		0.35,
+		0.05,
+		capCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Dark culvert mouth shadows beneath the road bridge edges
+	MapUtils.makeBoxM(
+		model,
+		"CulvertMouthWest",
+		0.12,
+		22.12,
+		0.22,
+		22.80,
+		-0.02,
+		0.22,
+		SchoolPalette.Exterior.DarkCharcoalPlinth,
+		SchoolPalette.Materials.Plinth,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"CulvertMouthEast",
+		4.24,
+		22.12,
+		4.34,
+		22.80,
+		-0.02,
+		0.22,
+		SchoolPalette.Exterior.DarkCharcoalPlinth,
+		SchoolPalette.Materials.Plinth,
+		false
+	)
+
+	-- Flush concrete culvert deck edge seams across asphalt road
+	MapUtils.makeBoxM(
+		model,
+		"BridgeSeamNorth",
+		0.24,
+		21.82,
+		4.28,
+		21.92,
+		0.018,
+		0.010,
+		capCol,
+		SchoolPalette.Materials.Plinth,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"BridgeSeamSouth",
+		0.24,
+		23.00,
+		4.28,
+		23.10,
+		0.018,
+		0.010,
+		capCol,
+		SchoolPalette.Materials.Plinth,
+		false
+	)
+
+	-- 1 parked roadside motorbike near south-east corner of bike shed (000758.png)
+	buildScooter(
+		model,
+		"MotorPinggirJalan",
+		0.44,
+		22.00,
+		0.02,
+		math.rad(168),
+		Color3.fromRGB(46, 48, 52)
+	)
+
+	return model
+end
+
+-- Build crisp painted white 'X' cross markings flush on the front asphalt road
+-- (June 2026 Street View 000758, 000809, 000858, 000921)
+local function buildRoadXMarkings(parent: Instance): Model
+	local model = Instance.new("Model")
+	model.Name = "RoadXMarkings"
+	model.Parent = parent
+
+	local roadCenterX = 2.36
+	local markY = 0.03
+	local barLen = 1.38
+	local barW = 0.16
+	local barThick = 0.012
+	local markColor = SchoolPalette.Surroundings.RoadMarkingWhite
+
+	for i, zM in ipairs({ 21.0, -12.0, -24.0 }) do
+		MapUtils.makePart(
+			model,
+			"RoadX_" .. tostring(i) .. "_A",
+			Vector3.new(barW * STUDS, barThick * STUDS, barLen * STUDS),
+			CFrame.new(roadCenterX * STUDS, markY * STUDS, zM * STUDS)
+				* CFrame.Angles(0, math.rad(45), 0),
+			markColor,
 			Enum.Material.SmoothPlastic,
 			false
 		)
 		MapUtils.makePart(
 			model,
-			"ConeLower_" .. tostring(i),
-			Vector3.new(0.16 * STUDS, 0.14 * STUDS, 0.16 * STUDS),
-			CFrame.new(cx * STUDS, 0.10 * STUDS, cz * STUDS),
-			coneOrange,
+			"RoadX_" .. tostring(i) .. "_B",
+			Vector3.new(barW * STUDS, barThick * STUDS, barLen * STUDS),
+			CFrame.new(roadCenterX * STUDS, (markY + 0.002) * STUDS, zM * STUDS)
+				* CFrame.Angles(0, math.rad(-45), 0),
+			markColor,
 			Enum.Material.SmoothPlastic,
 			false
 		)
-		MapUtils.makePart(
+	end
+
+	return model
+end
+
+-- Build a standalone orange safety traffic cone with white reflective collar (000830.png)
+local function buildTrafficCone(
+	parent: Instance,
+	name: string,
+	posX: number,
+	posZ: number,
+	baseY: number
+): Model
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local orange = SchoolPalette.SportEquipment.ConeOrange
+	local white = SchoolPalette.Courtyard.FlagWhite
+	local baseCol = SchoolPalette.Gate.WroughtIronBlack
+
+	MapUtils.makeBoxM(
+		model,
+		"Base",
+		posX - 0.18,
+		posZ - 0.18,
+		posX + 0.18,
+		posZ + 0.18,
+		baseY,
+		0.05,
+		baseCol,
+		Enum.Material.Plastic,
+		false
+	)
+
+	local tiers = {
+		{ d = 0.26, h = 0.18, y = 0.05, col = orange },
+		{ d = 0.21, h = 0.14, y = 0.23, col = orange },
+		{ d = 0.17, h = 0.11, y = 0.37, col = white },
+		{ d = 0.13, h = 0.18, y = 0.48, col = orange },
+	}
+	for i, tier in ipairs(tiers) do
+		makeCylinder(
 			model,
-			"ConeStripe_" .. tostring(i),
-			Vector3.new(0.12 * STUDS, 0.06 * STUDS, 0.12 * STUDS),
-			CFrame.new(cx * STUDS, 0.20 * STUDS, cz * STUDS),
-			white,
-			Enum.Material.SmoothPlastic,
-			false
-		)
-		MapUtils.makePart(
-			model,
-			"ConeTip_" .. tostring(i),
-			Vector3.new(0.08 * STUDS, 0.11 * STUDS, 0.08 * STUDS),
-			CFrame.new(cx * STUDS, 0.285 * STUDS, cz * STUDS),
-			coneOrange,
+			"ConeTier_" .. tostring(i),
+			Vector3.new(tier.h * STUDS, tier.d * STUDS, tier.d * STUDS),
+			CFrame.new(posX * STUDS, (baseY + tier.y + tier.h / 2) * STUDS, posZ * STUDS)
+				* CFrame.Angles(0, 0, math.pi / 2),
+			tier.col,
 			Enum.Material.SmoothPlastic,
 			false
 		)
@@ -1076,8 +1459,8 @@ local function buildSchoolBell(parent: Instance): Model
 	model.Parent = parent
 
 	local postX = -9.12
-	local postZ = 1.55
-	local bellX = -8.68
+	local postZ = 1.58
+	local bellX = -8.80
 	local brassColor = Color3.fromRGB(206, 168, 72)
 	local ironColor = SchoolPalette.Gate.WroughtIronBlack
 
@@ -1104,8 +1487,8 @@ local function buildSchoolBell(parent: Instance): Model
 	MapUtils.makePart(
 		model,
 		"BellBracket",
-		Vector3.new(0.56 * STUDS, 0.07 * STUDS, 0.07 * STUDS),
-		CFrame.new(((postX + bellX) / 2 + 0.04) * STUDS, 2.58 * STUDS, postZ * STUDS),
+		Vector3.new(0.42 * STUDS, 0.07 * STUDS, 0.07 * STUDS),
+		CFrame.new(((postX + bellX) / 2 + 0.02) * STUDS, 2.58 * STUDS, postZ * STUDS),
 		ironColor,
 		SchoolPalette.Materials.Iron,
 		false
@@ -1113,8 +1496,8 @@ local function buildSchoolBell(parent: Instance): Model
 	MapUtils.makePart(
 		model,
 		"BellBrace",
-		Vector3.new(0.045 * STUDS, 0.48 * STUDS, 0.045 * STUDS),
-		CFrame.new((postX + 0.17) * STUDS, 2.41 * STUDS, postZ * STUDS)
+		Vector3.new(0.045 * STUDS, 0.36 * STUDS, 0.045 * STUDS),
+		CFrame.new((postX + 0.13) * STUDS, 2.45 * STUDS, postZ * STUDS)
 			* CFrame.Angles(0, 0, math.rad(-45)),
 		ironColor,
 		SchoolPalette.Materials.Iron,
@@ -1172,7 +1555,7 @@ local function buildBikeParking(parent: Instance, denah: any): Model
 	model.Parent = parent
 
 	local zone = MapUtils.getZoneById(denah, "parkiran_sepeda")
-	local baseY = if zone and zone.floor_elevation_m then zone.floor_elevation_m else 0.0
+	local baseY = (if zone and zone.floor_elevation_m then zone.floor_elevation_m else 0.0) + 0.06
 	local rackColor = SchoolPalette.Mushola.TowerSteel
 
 	-- Metal bike rack running East-West along the south edge (z = 20.55)
@@ -1267,15 +1650,15 @@ function PropBuilder.build(parent: Folder, denah: any)
 	-- 1. Teacher Motorcycles in selasar_tengah (Parkir Motor Guru)
 	local selasarFolder = MapUtils.ensureFolder(parent, "MotorGuru")
 	local selasarZone = MapUtils.getZoneById(denah, "selasar_tengah")
-	local selasarY = if selasarZone and selasarZone.floor_elevation_m
-		then selasarZone.floor_elevation_m
-		else 0.0
+	local selasarY = (
+		if selasarZone and selasarZone.floor_elevation_m then selasarZone.floor_elevation_m else 0.0
+	) + 0.05
 
-	-- Parked along NORTH (z = -2.35) and SOUTH (z = 0.42) walls, leaving >2m center lane open
+	-- Parked along NORTH (z = -2.35) and SOUTH (z = 0.42) edges, clear of west ramp & >2.1m center lane open
 	buildScooter(
 		selasarFolder,
 		"MotorGuru_Black",
-		-11.4,
+		-11.2,
 		-2.35,
 		selasarY,
 		math.pi / 2,
@@ -1284,7 +1667,7 @@ function PropBuilder.build(parent: Folder, denah: any)
 	buildScooter(
 		selasarFolder,
 		"MotorGuru_Maroon",
-		-14.1,
+		-13.3,
 		-2.35,
 		selasarY,
 		math.pi / 2,
@@ -1293,26 +1676,26 @@ function PropBuilder.build(parent: Folder, denah: any)
 	buildScooter(
 		selasarFolder,
 		"MotorGuru_Navy",
-		-12.7,
+		-12.2,
 		0.42,
 		selasarY,
 		math.pi / 2,
 		Color3.fromRGB(36, 58, 108)
 	)
 
-	-- 2. Student Bicycles in parkiran_sepeda
+	-- 2. Student Bicycles in parkiran_sepeda (clear of East lime wall & South weathered wall)
 	buildBikeParking(parent, denah)
 
-	-- 3. Terrace Props along Sayap Barat (between stair openings, facing courtyard)
+	-- 3. Terrace Props along Sayap Barat (clear of stairs, podium at (-7.5,-4.2) & Mushola canopy)
 	local terraceFolder = MapUtils.ensureFolder(parent, "TerraceProps")
 
 	local potPositions = {
-		{ name = "Pot_Kelas3North", x = -7.15, z = -14.85 },
+		{ name = "Pot_Kelas3North", x = -8.65, z = -12.95 },
 		{ name = "Pot_Bench1North", x = -7.15, z = -9.95 },
 		{ name = "Pot_Bench1South", x = -7.15, z = -7.25 },
-		{ name = "Pot_Kelas5South", x = -8.55, z = -5.45 },
+		{ name = "Pot_Kelas5South", x = -8.75, z = -6.95 },
 		{ name = "Pot_RuangGuruNorth", x = -7.15, z = 1.75 },
-		{ name = "Pot_MusholaCorner", x = -6.10, z = -14.70 },
+		{ name = "Pot_MusholaCorner", x = -4.25, z = -14.65 },
 	}
 	for _, pot in ipairs(potPositions) do
 		buildPottedPlant(terraceFolder, pot.name, pot.x, pot.z, 0.0)
@@ -1325,21 +1708,27 @@ function PropBuilder.build(parent: Folder, denah: any)
 	-- 4. Courtyard & School Props
 	local courtyardFolder = MapUtils.ensureFolder(parent, "CourtyardProps")
 
-	-- Trash bin stations near selasar_tengah and sayap_selatan (clear of ceremony podium)
-	buildTrashBinPair(courtyardFolder, "TrashBins_Selasar", -8.55, -2.55, 0.0, -math.pi / 2)
-	buildTrashBinPair(courtyardFolder, "TrashBins_Perpustakaan", -1.55, 7.15, 0.0, 0)
+	-- Trash bin stations near selasar_tengah and sayap_selatan (clear of ceremony podium & planters)
+	buildTrashBinPair(courtyardFolder, "TrashBins_Selasar", -8.90, -2.55, 0.0, -math.pi / 2)
+	buildTrashBinPair(courtyardFolder, "TrashBins_Perpustakaan", -6.70, 7.25, 0.0, 0)
 
-	-- Hand-washing sink station near terrace edge
-	buildHandWashingStation(courtyardFolder, "TempatCuciTangan", -7.05, -13.65, 0.0, -math.pi / 2)
+	-- Hand-washing sink station near west-north terrace edge (clear of Mushola canopy & stairs)
+	buildHandWashingStation(courtyardFolder, "TempatCuciTangan", -7.05, -13.35, 0.0, -math.pi / 2)
 
-	-- Compact soccer goal & cones neatly along north edge of sports court
-	buildSoccerGoalAndCones(courtyardFolder)
+	-- Small green garden gazebo / umbrella canopy in front-east corner of sayap_selatan (000816, 000822)
+	buildGardenGazebo(courtyardFolder, "GazeboTaman", -2.25, 6.00, 0.0)
 
 	-- Outdoor Papan Rapor & Info Sekolah beside the main gate
 	buildReportBoard(courtyardFolder)
 
 	-- 5. School Bell Prop mounted on terrace corner near ruang_guru
 	buildSchoolBell(terraceFolder)
+
+	-- 6. June 2026 Street View Roadside & South Ditch Props
+	local streetFolder = MapUtils.ensureFolder(parent, "StreetViewProps")
+	buildSouthIrrigationDitch(streetFolder)
+	buildRoadXMarkings(streetFolder)
+	buildTrafficCone(streetFolder, "GateTrafficCone", 0.75, 2.40, 0.02)
 end
 
 return PropBuilder

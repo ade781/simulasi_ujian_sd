@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "status": "locked_v2_scaled",
+  "status": "locked_v3_streetview_2026",
   "pixels_per_meter": 9.3,
-  "studs_per_meter": 5.0,
-  "note": "9.3 px/m diukur dari garis 10 m Google Maps; skala Roblox dikalibrasi 5.0 studs/m (+40% dari 3.57) agar proporsi gerbang, lapangan, pintu, dan ruang kelas lega & realistis terhadap karakter R15 (5.5 studs).",
-  "floor_elevation_m": 0.75,
-  "step_count_default": 5,
+  "studs_per_meter": 4.2,
+  "note": "9.3 px/m diukur dari garis skala 10 m Google Maps (93 px); skala Roblox seimbang 4.2 studs/m (antara 3.57 dan 5.0) agar proporsi bangunan, gerbang, dan ruang kelas presisi sekaligus nyaman bagi karakter R15, dengan elevasi lantai utama 0.65 m (4 anak tangga) sesuai Google Street View Juni 2026.",
+  "floor_elevation_m": 0.65,
+  "step_count_default": 4,
   "origin_px": [
     892.0,
     508.0

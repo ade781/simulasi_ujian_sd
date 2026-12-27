@@ -1,11 +1,13 @@
 --!strict
 
 -- Palette and material helpers derived from SD Negeri Cimpon reference photos (02-11),
--- 2024 visual notes, and the elevated plinth floor specification.
+-- 2024 visual notes, June 2026 Google Street View colors, and the elevated plinth floor specification.
 
 local Exterior = table.freeze({
 	MintWall = Color3.fromRGB(168, 208, 174),
 	MintWallShade = Color3.fromRGB(142, 186, 150),
+	VividLimeWall = Color3.fromRGB(112, 208, 52),
+	VividLimeShade = Color3.fromRGB(88, 178, 40),
 	DarkCharcoalPlinth = Color3.fromRGB(62, 66, 68),
 	StairConcreteTread = Color3.fromRGB(108, 112, 116),
 	StairConcreteRiser = Color3.fromRGB(82, 86, 90),
@@ -22,6 +24,26 @@ local Exterior = table.freeze({
 	SignBackground = Color3.fromRGB(246, 248, 246),
 	SignTextBlue = Color3.fromRGB(32, 72, 136),
 	WindowGlass = Color3.fromRGB(178, 212, 224),
+	FenceBlackTrim = Color3.fromRGB(36, 38, 40),
+	GateRoofDarkTile = Color3.fromRGB(122, 54, 44),
+	GateWoodFascia = Color3.fromRGB(152, 84, 44),
+	GateCapitalWhite = Color3.fromRGB(224, 228, 224),
+	LedSignBlack = Color3.fromRGB(22, 24, 26),
+	LedTextRed = Color3.fromRGB(255, 72, 58),
+	GalvalumSilver = Color3.fromRGB(204, 212, 220),
+	AsbestosGrey = Color3.fromRGB(112, 114, 112),
+	PvcWhite = Color3.fromRGB(238, 240, 242),
+	BatikBlue = Color3.fromRGB(62, 138, 212),
+	BatikPink = Color3.fromRGB(206, 128, 134),
+	BatikCream = Color3.fromRGB(226, 214, 188),
+	BatikCharcoal = Color3.fromRGB(54, 52, 50),
+	OceanMuralDeep = Color3.fromRGB(28, 112, 212),
+	OceanMuralLight = Color3.fromRGB(72, 162, 232),
+	DolphinDark = Color3.fromRGB(38, 48, 62),
+	CoralSand = Color3.fromRGB(218, 198, 168),
+	WeatheredWallGrey = Color3.fromRGB(182, 186, 180),
+	FadedRedText = Color3.fromRGB(148, 46, 40),
+	GazeboGreen = Color3.fromRGB(56, 138, 72),
 })
 
 local Interior = table.freeze({
@@ -57,12 +79,15 @@ local Courtyard = table.freeze({
 })
 
 local Gate = table.freeze({
-	MintGreen = Color3.fromRGB(160, 206, 170),
+	MintGreen = Color3.fromRGB(112, 208, 52),
 	TurquoiseFinial = Color3.fromRGB(42, 138, 122),
 	WroughtIronBlack = Color3.fromRGB(40, 42, 44),
 	PlinthBlack = Color3.fromRGB(54, 58, 60),
 	ArchTextBlue = Color3.fromRGB(28, 68, 134),
 	LampGlobe = Color3.fromRGB(248, 242, 214),
+	FinialWhiteBase = Color3.fromRGB(220, 224, 220),
+	FinialLimeTip = Color3.fromRGB(108, 188, 68),
+	ConcreteApron = Color3.fromRGB(168, 166, 160),
 })
 
 local Mushola = table.freeze({
@@ -72,6 +97,10 @@ local Mushola = table.freeze({
 	RoofTerracotta = Color3.fromRGB(156, 78, 52),
 	WaterTowerBlue = Color3.fromRGB(42, 118, 196),
 	TowerSteel = Color3.fromRGB(82, 88, 94),
+	WhiteCeramicFloor = Color3.fromRGB(232, 234, 232),
+	GalvalumCanopy = Color3.fromRGB(204, 212, 220),
+	AsbestosEave = Color3.fromRGB(108, 110, 108),
+	PvcGutter = Color3.fromRGB(238, 240, 242),
 })
 
 local Surroundings = table.freeze({
@@ -85,6 +114,18 @@ local Surroundings = table.freeze({
 	CoconutTrunk = Color3.fromRGB(108, 86, 62),
 	CoconutFrond = Color3.fromRGB(68, 122, 54),
 	MosqueDomeGreen = Color3.fromRGB(64, 148, 102),
+	MaroonFoldingDoor = Color3.fromRGB(132, 46, 42),
+	TerracottaBaluster = Color3.fromRGB(142, 74, 62),
+	RoughConcretePillar = Color3.fromRGB(146, 144, 138),
+	GreyFenceWall = Color3.fromRGB(178, 184, 180),
+	BambooFence = Color3.fromRGB(144, 114, 72),
+	NeighborLightBlue = Color3.fromRGB(164, 202, 214),
+	BlueTarp = Color3.fromRGB(48, 102, 178),
+	BougainvilleaPink = Color3.fromRGB(214, 86, 128),
+	BananaLeafGreen = Color3.fromRGB(98, 154, 48),
+	DryStraw = Color3.fromRGB(178, 158, 112),
+	RustyPole = Color3.fromRGB(122, 72, 52),
+	DitchWater = Color3.fromRGB(76, 92, 68),
 })
 
 local SportEquipment = table.freeze({

@@ -9,10 +9,13 @@ local Config = require(Shared:WaitForChild("Config"))
 local NpcService = {}
 
 local UPDATE_INTERVAL = 0.05 -- 20 Hz single loop for smooth, lightweight animation
-local TEACHER_SPEED = 2.5 -- studs/sec realistic slow proctor stroll
+local TEACHER_SPEED = 2.1 -- studs/sec calm proctor stroll at 4.2 studs/m
+local TEACHER_SCALE = 1.20 -- adult height (~5.34 studs) calibrated for 4.2 studs/m
+local TEACHER_WALK_PHASE_RATE = 3.8 -- stride cadence matched to 2.1 studs/sec
 local TEACHER_TURN_RATE = 4.5 -- rad/sec smooth turn toward movement direction
 local TEACHER_PAUSE_MIN = 1.2
 local TEACHER_PAUSE_MAX = 2.2
+local FLOOR_SLAB_OFFSET_M = 0.08 -- InteriorBuilder floor surface is floor_elevation_m + 0.08
 local SEED = 20400659 -- SD Negeri Cimpon NPSN for consistent atmospheric placement
 
 local SKIN_TONES = {
@@ -83,6 +86,7 @@ type TeacherState = {
 	walkPhase: number,
 	walkBlend: number,
 	bodyParts: { TeacherPartOffset },
+	headPivot: CFrame,
 	headParts: { TeacherPartOffset },
 	legLPivot: CFrame,
 	legLParts: { TeacherPartOffset },
@@ -110,7 +114,7 @@ local TEACHER_PROFILES: { [number]: TeacherProfile } = {
 }
 
 type DeskSurface = {
-	position: Vector3,
+	part: BasePart,
 	topY: number,
 }
 
@@ -262,9 +266,11 @@ local function collectDeskSurfaces(room: Instance): { DeskSurface }
 				or string.find(lower, "table") ~= nil
 				or string.find(lower, "meja") ~= nil
 				or lower == "top"
-			if isDeskLike and desc.Size.X >= 1.2 and desc.Size.Z >= 0.8 and desc.Size.Y <= 0.45 then
+			local maxHoriz = math.max(desc.Size.X, desc.Size.Z)
+			local minHoriz = math.min(desc.Size.X, desc.Size.Z)
+			if isDeskLike and maxHoriz >= 1.2 and minHoriz >= 0.8 and desc.Size.Y <= 0.55 then
 				table.insert(surfaces, {
-					position = desc.Position,
+					part = desc,
 					topY = desc.Position.Y + desc.Size.Y / 2,
 				})
 			end
@@ -273,51 +279,119 @@ local function collectDeskSurfaces(room: Instance): { DeskSurface }
 	return surfaces
 end
 
+local function clampPointOnPartTop(part: BasePart, worldPos: Vector3, topY: number): Vector3
+	local localPos = part.CFrame:PointToObjectSpace(worldPos)
+	local halfX = part.Size.X / 2
+	local halfZ = part.Size.Z / 2
+	local marginX = math.min(0.48, math.max(0.05, halfX - 0.1))
+	local marginZ = math.min(0.58, math.max(0.05, halfZ - 0.1))
+	local clampedX = if halfX > marginX
+		then math.clamp(localPos.X, -(halfX - marginX), halfX - marginX)
+		else 0
+	local clampedZ = if halfZ > marginZ
+		then math.clamp(localPos.Z, -(halfZ - marginZ), halfZ - marginZ)
+		else 0
+	local adjusted = part.CFrame:PointToWorldSpace(Vector3.new(clampedX, localPos.Y, clampedZ))
+	return Vector3.new(adjusted.X, topY, adjusted.Z)
+end
+
 local function findPaperCFrame(
+	room: Instance,
 	seatTopCF: CFrame,
 	deskSurfaces: { DeskSurface },
 	rng: Random
-): CFrame
-	local defaultCF = seatTopCF * CFrame.new(0, 0.84, -1.62)
-	local bestTopY: number? = nil
-	local bestDist = 3.2
+): (CFrame, number)
+	local studs = Config.STUDS_PER_METER
+	local flatLook = Vector3.new(seatTopCF.LookVector.X, 0, seatTopCF.LookVector.Z)
+	if flatLook.Magnitude < 0.01 then
+		flatLook = Vector3.new(0, 0, 1) -- South default (+Z)
+	else
+		flatLook = flatLook.Unit
+	end
+	local flatRight = flatLook:Cross(Vector3.yAxis).Unit
 
-	for _, surf in ipairs(deskSurfaces) do
-		local localPos = seatTopCF:PointToObjectSpace(surf.position)
-		if
-			localPos.Z <= -0.8
-			and localPos.Z >= -3.1
-			and math.abs(localPos.X) <= 1.35
-			and (surf.topY - seatTopCF.Position.Y) >= 0.35
-			and (surf.topY - seatTopCF.Position.Y) <= 1.6
-		then
-			local dist = math.abs(localPos.Z + 1.65) + math.abs(localPos.X)
-			if dist < bestDist then
-				bestDist = dist
-				bestTopY = surf.topY
+	local jitterX = rng:NextNumber(-0.07, 0.07)
+	local yaw = math.rad(rng:NextNumber(-7, 7))
+	local minDeskDy = 0.08 * studs
+	local maxDeskDy = 0.40 * studs
+
+	-- Primary: raycast straight down onto the wooden desk surface in front of the ExamSeat
+	local rayParams = RaycastParams.new()
+	rayParams.FilterType = Enum.RaycastFilterType.Include
+	rayParams.FilterDescendantsInstances = { room }
+	rayParams.IgnoreWater = true
+
+	local probeDistancesM = { 0.38, 0.44, 0.32, 0.50 }
+	local hitPos: Vector3? = nil
+	local hitTopY: number? = nil
+
+	for _, distM in ipairs(probeDistancesM) do
+		local probeXZ = seatTopCF.Position + flatRight * jitterX + flatLook * (distM * studs)
+		local rayOrigin = Vector3.new(probeXZ.X, seatTopCF.Position.Y + 0.45 * studs, probeXZ.Z)
+		local result = Workspace:Raycast(rayOrigin, Vector3.new(0, -0.55 * studs, 0), rayParams)
+		if result and result.Normal.Y > 0.7 and not result.Instance:IsA("Seat") then
+			local lowerName = string.lower(result.Instance.Name)
+			local dy = result.Position.Y - seatTopCF.Position.Y
+			if string.find(lowerName, "bench") == nil and dy >= minDeskDy and dy <= maxDeskDy then
+				local topY = result.Position.Y
+				hitTopY = topY
+				hitPos = clampPointOnPartTop(
+					result.Instance,
+					Vector3.new(probeXZ.X, topY, probeXZ.Z),
+					topY
+				)
+				break
 			end
 		end
 	end
 
-	local jitterX = rng:NextNumber(-0.08, 0.08)
-	local yaw = math.rad(rng:NextNumber(-7, 7))
-	if bestTopY ~= nil then
-		local pos = (seatTopCF * CFrame.new(jitterX, 0, -1.58)).Position
-		local flatLook = Vector3.new(seatTopCF.LookVector.X, 0, seatTopCF.LookVector.Z)
-		if flatLook.Magnitude < 0.01 then
-			flatLook = Vector3.new(0, 0, -1)
+	-- Secondary: orientation-independent part-bounds lookup across collected desk surfaces
+	if hitPos == nil or hitTopY == nil then
+		local probeWorld = seatTopCF.Position + flatRight * jitterX + flatLook * (0.38 * studs)
+		local bestDist = math.huge
+		local bestSurf: DeskSurface? = nil
+
+		for _, surf in ipairs(deskSurfaces) do
+			local dy = surf.topY - seatTopCF.Position.Y
+			if dy >= minDeskDy and dy <= maxDeskDy then
+				local inPart = surf.part.CFrame:PointToObjectSpace(probeWorld)
+				local halfX = surf.part.Size.X / 2
+				local halfZ = surf.part.Size.Z / 2
+				if math.abs(inPart.X) <= halfX + 0.35 and math.abs(inPart.Z) <= halfZ + 0.35 then
+					local overX = math.max(0, math.abs(inPart.X) - halfX)
+					local overZ = math.max(0, math.abs(inPart.Z) - halfZ)
+					local score = overX + overZ + math.abs(dy - 0.21 * studs)
+					if score < bestDist then
+						bestDist = score
+						bestSurf = surf
+					end
+				end
+			end
 		end
-		return CFrame.lookAt(
-			Vector3.new(pos.X, bestTopY + 0.02, pos.Z),
-			Vector3.new(pos.X, bestTopY + 0.02, pos.Z) + flatLook
-		) * CFrame.Angles(0, yaw, 0)
+
+		if bestSurf then
+			hitTopY = bestSurf.topY
+			hitPos = clampPointOnPartTop(bestSurf.part, probeWorld, bestSurf.topY)
+		end
 	end
 
-	return defaultCF * CFrame.new(jitterX, 0, 0) * CFrame.Angles(0, yaw, 0)
+	-- Tertiary: scale-aware geometric fallback directly in front of the ExamSeat
+	local finalTopY = hitTopY or (seatTopCF.Position.Y + 0.21 * studs)
+	local finalPos = hitPos
+		or (
+			Vector3.new(seatTopCF.Position.X, finalTopY, seatTopCF.Position.Z)
+			+ flatRight * jitterX
+			+ flatLook * (0.38 * studs)
+		)
+
+	local paperCenter = Vector3.new(finalPos.X, finalTopY + 0.015, finalPos.Z)
+	local paperCF = CFrame.lookAt(paperCenter, paperCenter + flatLook) * CFrame.Angles(0, yaw, 0)
+	return paperCF, finalTopY
 end
 
 local function spawnStudent(
 	parent: Folder,
+	room: Instance,
 	seat: Seat,
 	grade: number,
 	index: number,
@@ -328,7 +402,7 @@ local function spawnStudent(
 	local model = Instance.new("Model")
 	model.Name = string.format("Student_K%d_%02d", grade, index)
 
-	local scale = 0.85 + (math.clamp(grade, 1, 6) - 1) * 0.03
+	local scale = 0.94 + (math.clamp(grade, 1, 6) - 1) * 0.032
 	local isGirl = rng:NextNumber() < 0.5
 	local hasHijab = isGirl and rng:NextNumber() < 0.45
 	local skinColor = SKIN_TONES[rng:NextInteger(1, #SKIN_TONES)]
@@ -336,8 +410,8 @@ local function spawnStudent(
 
 	local seatTopCF = seat.CFrame * CFrame.new(0, seat.Size.Y / 2, 0)
 	local floorDrop = seatTopCF.Position.Y - expectedFloorY
-	local useFloorDrop = floorDrop > 0.7 and floorDrop < 2.2
-	local shoeBottomY = if useFloorDrop then -floorDrop else -1.12 * scale
+	local useFloorDrop = floorDrop > 0.7 and floorDrop < 3.0
+	local shoeBottomY = if useFloorDrop then -floorDrop else -0.48 * Config.STUDS_PER_METER
 
 	-- Hips & lower uniform (Indonesian SD red-maroon)
 	makeNpcPart(
@@ -362,8 +436,7 @@ local function spawnStudent(
 	local sockH = 0.26 * scale
 	local shoeCenterY = shoeBottomY + shoeH / 2
 	local sockCenterY = shoeBottomY + shoeH + sockH / 2
-	local kneeY = 0.12 * scale
-	local shinTopY = kneeY - 0.12 * scale
+	local shinTopY = 0.08 * scale
 	local shinBottomY = sockCenterY + sockH / 2
 	local shinH = math.max(0.18 * scale, shinTopY - shinBottomY)
 	local shinCenterY = (shinTopY + shinBottomY) / 2
@@ -475,23 +548,12 @@ local function spawnStudent(
 		Enum.Material.Fabric
 	)
 
-	-- Left forearm resting calmly toward paper
-	makeNpcPart(
-		model,
-		"ForearmL",
-		Vector3.new(0.26, 0.24, 0.72) * scale,
-		torsoCF
-			* CFrame.new(-0.56 * scale, 0.04 * scale, -0.52 * scale)
-			* CFrame.Angles(math.rad(-6), math.rad(-22), 0),
-		skinColor
-	)
-
-	-- Exam sheet & subtle printed header line on desk
-	local paperCF = findPaperCFrame(seatTopCF, deskSurfaces, rng)
+	-- Exam sheet & subtle printed header line grounded cleanly on the wooden desk
+	local paperCF, paperTopY = findPaperCFrame(room, seatTopCF, deskSurfaces, rng)
 	makeNpcPart(
 		model,
 		"ExamPaper",
-		Vector3.new(0.92, 0.025, 1.18),
+		Vector3.new(0.88, 0.025, 1.12),
 		paperCF,
 		SD_COLORS.PaperWhite,
 		Enum.Material.SmoothPlastic
@@ -499,10 +561,30 @@ local function spawnStudent(
 	makeNpcPart(
 		model,
 		"PaperHeader",
-		Vector3.new(0.74, 0.028, 0.14),
-		paperCF * CFrame.new(0, 0.004, -0.40),
+		Vector3.new(0.70, 0.028, 0.13),
+		paperCF * CFrame.new(0, 0.004, -0.38),
 		SD_COLORS.PaperLine,
 		Enum.Material.SmoothPlastic
+	)
+
+	-- Left forearm resting calmly on top of the desk beside the exam paper
+	local elbowLWorld = (torsoCF * CFrame.new(-0.68 * scale, 0.10 * scale, -0.14 * scale)).Position
+	local rawHandL = (paperCF * CFrame.new(-0.34, 0.11 * scale, 0.24)).Position
+	local handLDelta = rawHandL - elbowLWorld
+	local handLDist = handLDelta.Magnitude
+	local clampedLDist = math.clamp(handLDist, 0.55 * scale, 1.32 * scale)
+	local handLWorld = if handLDist > 0.01
+		then elbowLWorld + (handLDelta / handLDist) * clampedLDist
+		else elbowLWorld + seatTopCF.LookVector * (0.72 * scale)
+	handLWorld =
+		Vector3.new(handLWorld.X, math.max(handLWorld.Y, paperTopY + 0.11 * scale), handLWorld.Z)
+	local forearmLLen = math.clamp((handLWorld - elbowLWorld).Magnitude, 0.55 * scale, 1.25 * scale)
+	makeNpcPart(
+		model,
+		"ForearmL",
+		Vector3.new(0.24 * scale, 0.22 * scale, forearmLLen),
+		CFrame.lookAt((elbowLWorld + handLWorld) / 2, handLWorld),
+		skinColor
 	)
 
 	-- Animated head group
@@ -594,19 +676,50 @@ local function spawnStudent(
 		end
 	end
 
-	-- Animated right writing arm + yellow pencil
-	local armPivotCF = torsoCF * CFrame.new(0.64 * scale, 0.14 * scale, -0.18 * scale)
-	local forearmOff = CFrame.new(-0.10 * scale, -0.08 * scale, -0.34 * scale)
-		* CFrame.Angles(math.rad(-8), math.rad(20), 0)
-	local pencilOff = CFrame.new(-0.24 * scale, -0.12 * scale, -0.66 * scale)
-		* CFrame.Angles(math.rad(46), math.rad(16), math.rad(-18))
+	-- Animated right writing arm + yellow wooden pencil aligned directly onto the exam paper
+	local elbowRWorld = (torsoCF * CFrame.new(0.68 * scale, 0.10 * scale, -0.14 * scale)).Position
+	local rawHandR = (paperCF * CFrame.new(0.24, 0.13 * scale, 0.30)).Position
+	local handRDelta = rawHandR - elbowRWorld
+	local handRDist = handRDelta.Magnitude
+	local clampedRDist = math.clamp(handRDist, 0.55 * scale, 1.32 * scale)
+	local handRWorld = if handRDist > 0.01
+		then elbowRWorld + (handRDelta / handRDist) * clampedRDist
+		else elbowRWorld + seatTopCF.LookVector * (0.72 * scale)
+	handRWorld =
+		Vector3.new(handRWorld.X, math.max(handRWorld.Y, paperTopY + 0.12 * scale), handRWorld.Z)
+
+	local armPivotCF = CFrame.lookAt(elbowRWorld, handRWorld)
+	local forearmRLen = math.clamp((handRWorld - elbowRWorld).Magnitude, 0.55 * scale, 1.25 * scale)
+	local forearmOff = CFrame.new(0, 0, -forearmRLen * 0.5)
+
+	local paperLook = Vector3.new(paperCF.LookVector.X, 0, paperCF.LookVector.Z)
+	if paperLook.Magnitude < 0.01 then
+		paperLook = Vector3.new(0, 0, 1)
+	else
+		paperLook = paperLook.Unit
+	end
+	local paperRight = paperLook:Cross(Vector3.yAxis).Unit
+
+	local writeSpotWorld = (paperCF * CFrame.new(0.14, 0.035, 0.14)).Position
+	local pencilTopWorld = writeSpotWorld
+		+ paperRight * (0.16 * scale)
+		+ Vector3.new(0, 0.38 * scale, 0)
+		- paperLook * (0.28 * scale)
+	local pencilDir = (writeSpotWorld - pencilTopWorld).Unit
+	local pencilShaftLen = 0.46 * scale
+	local pencilTipLen = 0.10 * scale
+	local pencilShaftCenter = writeSpotWorld - pencilDir * (pencilTipLen + pencilShaftLen * 0.5)
+	local pencilTipCenter = writeSpotWorld - pencilDir * (pencilTipLen * 0.5)
+	local pencilShaftOff =
+		armPivotCF:ToObjectSpace(CFrame.lookAt(pencilShaftCenter, writeSpotWorld))
+	local pencilTipOff = armPivotCF:ToObjectSpace(CFrame.lookAt(pencilTipCenter, writeSpotWorld))
 
 	local armParts: { PartOffset } = {}
 	table.insert(armParts, {
 		part = makeNpcPart(
 			model,
 			"ForearmR",
-			Vector3.new(0.26, 0.24, 0.72) * scale,
+			Vector3.new(0.24 * scale, 0.22 * scale, forearmRLen),
 			armPivotCF * forearmOff,
 			skinColor
 		),
@@ -616,11 +729,21 @@ local function spawnStudent(
 		part = makeNpcPart(
 			model,
 			"Pencil",
-			Vector3.new(0.06, 0.06, 0.56) * scale,
-			armPivotCF * pencilOff,
+			Vector3.new(0.06, 0.06, pencilShaftLen),
+			armPivotCF * pencilShaftOff,
 			SD_COLORS.PencilYellow
 		),
-		offset = pencilOff,
+		offset = pencilShaftOff,
+	})
+	table.insert(armParts, {
+		part = makeNpcPart(
+			model,
+			"PencilTip",
+			Vector3.new(0.045, 0.045, pencilTipLen),
+			armPivotCF * pencilTipOff,
+			SD_COLORS.PencilWood
+		),
+		offset = pencilTipOff,
 	})
 
 	model.Parent = parent
@@ -648,6 +771,7 @@ local function extractSortedWaypoints(room: Instance, expectedFloorY: number): {
 		pos: Vector3,
 	}
 	local entries: { Entry } = {}
+	local snapTolerance = 0.5 * Config.STUDS_PER_METER
 
 	for _, child in ipairs(wpFolder:GetChildren()) do
 		local rawPos: Vector3? = nil
@@ -658,9 +782,16 @@ local function extractSortedWaypoints(room: Instance, expectedFloorY: number): {
 		end
 
 		if rawPos then
-			local numStr = string.match(child.Name, "%d+")
-			local order = if numStr then (tonumber(numStr) or 999) else 999
-			local y = if math.abs(rawPos.Y - expectedFloorY) <= 1.2
+			local attrOrder = child:GetAttribute("Order")
+			local order: number
+			if typeof(attrOrder) == "number" then
+				order = attrOrder
+			else
+				local numStr = string.match(child.Name, "%d+")
+				order = if numStr then (tonumber(numStr) or 999) else 999
+			end
+
+			local y = if math.abs(rawPos.Y - expectedFloorY) <= snapTolerance
 				then expectedFloorY
 				else rawPos.Y
 			table.insert(entries, {
@@ -682,6 +813,29 @@ local function extractSortedWaypoints(room: Instance, expectedFloorY: number): {
 	for _, entry in ipairs(entries) do
 		table.insert(result, entry.pos)
 	end
+
+	-- Guard endpoints against clipping into the classroom whiteboard / marker tray
+	local whiteboard = room:FindFirstChild("Whiteboard", true)
+	if whiteboard and whiteboard:IsA("BasePart") and #result >= 2 then
+		local minClearance = 0.45 * Config.STUDS_PER_METER
+		for _, endpointIdx in ipairs({ 1, #result }) do
+			local wp = result[endpointIdx]
+			local neighbor = result[if endpointIdx == 1 then 2 else #result - 1]
+			local inWb = whiteboard.CFrame:PointToObjectSpace(wp)
+			local halfX = whiteboard.Size.X / 2
+			local halfZ = whiteboard.Size.Z / 2
+			local nearX = math.abs(inWb.X) <= halfX + minClearance
+			local nearZ = math.abs(inWb.Z) <= halfZ + minClearance
+			if nearX and nearZ then
+				local toNeighbor = Vector3.new(neighbor.X - wp.X, 0, neighbor.Z - wp.Z)
+				if toNeighbor.Magnitude > 0.5 then
+					local pushDist = math.min(minClearance * 0.65, toNeighbor.Magnitude * 0.35)
+					result[endpointIdx] = wp + toNeighbor.Unit * pushDist
+				end
+			end
+		end
+	end
+
 	return result
 end
 
@@ -706,7 +860,7 @@ local function spawnTeacher(
 	end
 
 	local rootCF = CFrame.new(startPos) * CFrame.Angles(0, initialYaw, 0)
-	local s = 1.06
+	local s = TEACHER_SCALE
 
 	local bodyParts: { TeacherPartOffset } = {}
 	local headParts: { TeacherPartOffset } = {}
@@ -968,6 +1122,7 @@ local function spawnTeacher(
 		walkPhase = rng:NextNumber(0, math.pi * 2),
 		walkBlend = 0,
 		bodyParts = bodyParts,
+		headPivot = headBaseOff,
 		headParts = headParts,
 		legLPivot = legLPivot,
 		legLParts = legLParts,
@@ -1012,8 +1167,8 @@ local function updateLoop(myRunId: number)
 				moveCFrames[idx] = headCF * item.offset
 			end
 
-			local writeYaw = math.sin(elapsed * st.writeSpeed + st.phase) * 0.055
-			local writePitch = math.cos(elapsed * st.writeSpeed * 1.4 + st.phase) * 0.025
+			local writeYaw = math.sin(elapsed * st.writeSpeed + st.phase) * 0.042
+			local writePitch = math.cos(elapsed * st.writeSpeed * 1.4 + st.phase) * 0.016
 			local armCF = st.armPivotCF * CFrame.Angles(writePitch, writeYaw, 0)
 			for _, item in ipairs(st.armParts) do
 				idx += 1
@@ -1028,6 +1183,17 @@ local function updateLoop(myRunId: number)
 			if #t.waypoints >= 2 then
 				if t.pauseTimer > 0 then
 					t.pauseTimer = math.max(0, t.pauseTimer - dt)
+					-- Smoothly turn back toward the next aisle waypoint so proctor faces students
+					local nextTarget = t.waypoints[t.currentIndex]
+					local turnDelta = nextTarget - t.position
+					local turnFlat = Vector3.new(turnDelta.X, 0, turnDelta.Z)
+					if turnFlat.Magnitude > 0.05 then
+						local turnDir = turnFlat.Unit
+						local targetYaw = math.atan2(-turnDir.X, -turnDir.Z)
+						local diff = shortestAngleDiff(t.yaw, targetYaw)
+						local maxTurn = TEACHER_TURN_RATE * 0.75 * dt
+						t.yaw += math.clamp(diff, -maxTurn, maxTurn)
+					end
 				else
 					isMoving = true
 					local target = t.waypoints[t.currentIndex]
@@ -1069,7 +1235,7 @@ local function updateLoop(myRunId: number)
 			local blendTarget = if isMoving then 1 else 0
 			t.walkBlend += (blendTarget - t.walkBlend) * math.min(1, dt * 6)
 			if isMoving then
-				t.walkPhase += dt * 4.4
+				t.walkPhase += dt * TEACHER_WALK_PHASE_RATE
 			end
 
 			local swing = math.sin(t.walkPhase) * 0.22 * t.walkBlend
@@ -1085,7 +1251,7 @@ local function updateLoop(myRunId: number)
 
 			local scanYaw = math.sin(elapsed * 0.75 + t.scanPhase)
 				* (if isMoving then 0.08 else 0.24)
-			local headCF = rootCF * CFrame.new(0, 3.96 * 1.06, 0) * CFrame.Angles(-0.04, scanYaw, 0)
+			local headCF = rootCF * t.headPivot * CFrame.Angles(-0.04, scanYaw, 0)
 			for _, item in ipairs(t.headParts) do
 				idx += 1
 				moveParts[idx] = item.part
@@ -1173,10 +1339,17 @@ function NpcService.init(mapRoot: Folder?): ()
 	npcFolder.Parent = resolvedRoot
 	activeNpcFolder = npcFolder
 
-	local expectedFloorY = Config.FLOOR_ELEVATION_M * Config.STUDS_PER_METER
+	local expectedFloorY = (Config.FLOOR_ELEVATION_M + FLOOR_SLAB_OFFSET_M) * Config.STUDS_PER_METER
 	local rng = Random.new(SEED)
 
-	for roomId, grade in pairs(Config.ROOM_GRADE_MAP) do
+	local sortedRoomIds: { string } = {}
+	for roomId in pairs(Config.ROOM_GRADE_MAP) do
+		table.insert(sortedRoomIds, roomId)
+	end
+	table.sort(sortedRoomIds)
+
+	for _, roomId in ipairs(sortedRoomIds) do
+		local grade = Config.ROOM_GRADE_MAP[roomId]
 		local room = interiors:FindFirstChild(roomId)
 		if not room then
 			continue
@@ -1213,6 +1386,7 @@ function NpcService.init(mapRoot: Folder?): ()
 			for i = 1, count do
 				local anim = spawnStudent(
 					studentsFolder,
+					room,
 					nonPlayerSeats[i],
 					grade,
 					i,
