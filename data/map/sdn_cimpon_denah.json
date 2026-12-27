@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "school": "SD Negeri Cimpon",
+  "npsn": "20400659",
+  "source_image": "raw_photos_private/sdn_cimpon/01_satelit_google_maps.jpg",
+  "image_size_px": [
+    1862,
+    996
+  ],
+  "scale": {
+    "pixels_per_meter": 9.3,
+    "studs_per_meter": 3.57,
+    "note": "Default 9.3 px/m diukur dari scale bar 10 m Google Maps (93 px)."
+  },
+  "origin": {
+    "px": [
+      892.0,
+      508.0
+    ],
+    "description": "Titik (0, 0) di tengah Gerbang Utama; +X ke timur, +Z ke selatan."
+  },
+  "zones": [
+    {
+      "id": "sayap_barat_1",
+      "label": "Sayap Barat (Pecah jadi Kelas)",
+      "category": "kelas",
+      "color": "#22c55e",
+      "height_m": 3.4,
+      "build_mode": "interior",
+      "note": "Pecah/duplikat sesuai ruang Kelas 1-6, Kantor, dll.",
+      "px_rect": [
+        740.0,
+        300.0,
+        806.0,
+        480.0
+      ],
+      "meters": {
+        "x_min": -16.34,
+        "z_min": -22.37,
+        "x_max": -9.25,
+        "z_max": -3.01,
+        "width_m": 7.1,
+        "depth_m": 19.35,
+        "center_x_m": -12.8,
+        "center_z_m": -12.69
+      }
+    },
+    {
+      "id": "selasar_tengah",
+      "label": "Selasar Tengah (Bercermin)",
+      "category": "selasar",
+      "color": "#a3e635",
+      "height_m": 3.2,
+      "build_mode": "open_roof",
+      "note": "Lorong tembus ke belakang kelas (papan SD CIMPON BERCERMIN)",
+      "px_rect": [
+        740.0,
+        480.0,
+        806.0,
+        518.0
+      ],
+      "meters": {
+        "x_min": -16.34,
+        "z_min": -3.01,
+        "x_max": -9.25,
+        "z_max": 1.08,
+        "width_m": 7.1,
+        "depth_m": 4.09,
+        "center_x_m": -12.8,
+        "center_z_m": -0.97
+      }
+    },
+    {
+      "id": "sayap_barat_2",
+      "label": "Sayap Barat Selatan (Pecah)",
+      "category": "kelas",
+      "color": "#22c55e",
+      "height_m": 3.4,
+      "build_mode": "interior",
+      "note": "Pecah sesuai urutan ruang sebenarnya",
+      "px_rect": [
+        740.0,
+        518.0,
+        806.0,
+        688.0
+      ],
+      "meters": {
+        "x_min": -16.34,
+        "z_min": 1.08,
+        "x_max": -9.25,
+        "z_max": 19.35,
+        "width_m": 7.1,
+        "depth_m": 18.28,
+        "center_x_m": -12.8,
+        "center_z_m": 10.22
+      }
+    },
+    {
+      "id": "belakang_kelas",
+      "label": "Area Belakang (Toilet/Kantin?)",
+      "category": "toilet",
+      "color": "#0ea5e9",
+      "height_m": 2.8,
+      "build_mode": "interior",
+      "note": "Edit & pecah area belakang untuk toilet, kantin, gudang, dll.",
+      "px_rect": [
+        710.0,
+        310.0,
+        740.0,
+        650.0
+      ],
+      "meters": {
+        "x_min": -19.57,
+        "z_min": -21.29,
+        "x_max": -16.34,
+        "z_max": 15.27,
+        "width_m": 3.23,
+        "depth_m": 36.56,
+        "center_x_m": -17.96,
+        "center_z_m": -3.01
+      }
+    },
+    {
+      "id": "bangunan_utara",
+      "label": "Bangunan Utara (Cek Fungsi)",
+      "category": "gudang",
+      "color": "#78716c",
+      "height_m": 3.0,
+      "build_mode": "interior",
+      "note": "Atap terang di utara mushola — edit label sesuai fungsi asli",
+      "px_rect": [
+        756.0,
+        238.0,
+        845.0,
+        288.0
+      ],
+      "meters": {
+        "x_min": -14.62,
+        "z_min": -29.03,
+        "x_max": -5.05,
+        "z_max": -23.66,
+        "width_m": 9.57,
+        "depth_m": 5.38,
+        "center_x_m": -9.84,
+        "center_z_m": -26.34
+      }
+    },
+    {
+      "id": "mushola",
+      "label": "Mushola",
+      "category": "mushola",
+      "color": "#10b981",
+      "height_m": 4.2,
+      "build_mode": "interior",
+      "note": "Atap tajug tingkat 2 + menara toren air biru di sisi barat",
+      "px_rect": [
+        812.0,
+        298.0,
+        874.0,
+        366.0
+      ],
+      "meters": {
+        "x_min": -8.6,
+        "z_min": -22.58,
+        "x_max": -1.94,
+        "z_max": -15.27,
+        "width_m": 6.67,
+        "depth_m": 7.31,
+        "center_x_m": -5.27,
+        "center_z_m": -18.92
+      }
+    },
+    {
+      "id": "sayap_selatan",
+      "label": "Sayap Selatan (Perpus/R.Lain?)",
+      "category": "perpustakaan",
+      "color": "#06b6d4",
+      "height_m": 3.4,
+      "build_mode": "interior",
+      "note": "Bangunan dekat label SDN CIMPON & pagar depan selatan",
+      "px_rect": [
+        808.0,
+        580.0,
+        888.0,
+        666.0
+      ],
+      "meters": {
+        "x_min": -9.03,
+        "z_min": 7.74,
+        "x_max": -0.43,
+        "z_max": 16.99,
+        "width_m": 8.6,
+        "depth_m": 9.25,
+        "center_x_m": -4.73,
+        "center_z_m": 12.37
+      }
+    },
+    {
+      "id": "halaman",
+      "label": "Halaman Upacara",
+      "category": "halaman",
+      "color": "#cbd5e1",
+      "height_m": 0.0,
+      "build_mode": "ground",
+      "note": "Paving blok segi enam + podium + tiang bendera + lapangan",
+      "px_rect": [
+        806.0,
+        368.0,
+        890.0,
+        580.0
+      ],
+      "meters": {
+        "x_min": -9.25,
+        "z_min": -15.05,
+        "x_max": -0.22,
+        "z_max": 7.74,
+        "width_m": 9.03,
+        "depth_m": 22.8,
+        "center_x_m": -4.73,
+        "center_z_m": -3.66
+      }
+    },
+    {
+      "id": "gerbang_utama",
+      "label": "Gerbang Utama",
+      "category": "gerbang",
+      "color": "#14b8a6",
+      "height_m": 3.5,
+      "build_mode": "structure",
+      "note": "SELAMAT DATANG DI SDN CIMPON (pintu besi 2 daun)",
+      "px_rect": [
+        884.0,
+        486.0,
+        896.0,
+        526.0
+      ],
+      "meters": {
+        "x_min": -0.86,
+        "z_min": -2.37,
+        "x_max": 0.43,
+        "z_max": 1.94,
+        "width_m": 1.29,
+        "depth_m": 4.3,
+        "center_x_m": -0.22,
+        "center_z_m": -0.22
+      }
+    },
+    {
+      "id": "jalan_depan",
+      "label": "Jalan Depan",
+      "category": "jalan",
+      "color": "#475569",
+      "height_m": 0.0,
+      "build_mode": "ground",
+      "note": "Jalan aspal utara-selatan",
+      "px_rect": [
+        896.0,
+        180.0,
+        928.0,
+        760.0
+      ],
+      "meters": {
+        "x_min": 0.43,
+        "z_min": -35.27,
+        "x_max": 3.87,
+        "z_max": 27.1,
+        "width_m": 3.44,
+        "depth_m": 62.37,
+        "center_x_m": 2.15,
+        "center_z_m": -4.09
+      }
+    },
+    {
+      "id": "seberang_rumah_1",
+      "label": "Rumah Warga Seberang",
+      "category": "rumah_warga",
+      "color": "#d97706",
+      "height_m": 4.0,
+      "build_mode": "exterior_only",
+      "note": "Rumah warga timur seberang gerbang",
+      "px_rect": [
+        942.0,
+        300.0,
+        1020.0,
+        420.0
+      ],
+      "meters": {
+        "x_min": 5.38,
+        "z_min": -22.37,
+        "x_max": 13.76,
+        "z_max": -9.46,
+        "width_m": 8.39,
+        "depth_m": 12.9,
+        "center_x_m": 9.57,
+        "center_z_m": -15.91
+      }
+    },
+    {
+      "id": "suro_garage",
+      "label": "Suro garage",
+      "category": "warung",
+      "color": "#ea580c",
+      "height_m": 3.8,
+      "build_mode": "exterior_only",
+      "note": "Referensi Google Maps seberang utara-timur",
+      "px_rect": [
+        946.0,
+        200.0,
+        1018.0,
+        280.0
+      ],
+      "meters": {
+        "x_min": 5.81,
+        "z_min": -33.12,
+        "x_max": 13.55,
+        "z_max": -24.52,
+        "width_m": 7.74,
+        "depth_m": 8.6,
+        "center_x_m": 9.68,
+        "center_z_m": -28.82
+      }
+    },
+    {
+      "id": "sawah_barat",
+      "label": "Sawah Belakang",
+      "category": "sawah",
+      "color": "#65a30d",
+      "height_m": 0.0,
+      "build_mode": "ground",
+      "note": "Area persawahan berpetak di belakang sekolah",
+      "px_rect": [
+        620.0,
+        340.0,
+        710.0,
+        690.0
+      ],
+      "meters": {
+        "x_min": -29.25,
+        "z_min": -18.06,
+        "x_max": -19.57,
+        "z_max": 19.57,
+        "width_m": 9.68,
+        "depth_m": 37.63,
+        "center_x_m": -24.41,
+        "center_z_m": 0.75
+      }
+    }
+  ]
+}
