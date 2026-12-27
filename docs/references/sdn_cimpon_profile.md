@@ -21,36 +21,28 @@
 - **Blog Sekolah (arsip 2014–2017):** http://www.sdcimpon.blogspot.com
 - **Wikimapia:** https://wikimapia.org/1st/SD-Negeri-Cimpon
 
-## 2. Daftar Foto Referensi Lokal (`raw_photos_private/sdn_cimpon/`)
-### A. Terbaru (2024 — Kampus Mengajar 8 / `@Sdnegericimpon` & Satelit)
-- `01_satelit_google_maps.jpg` — Screenshot satelit Google Maps (scale bar `10 m`, dari user)
-- `2024_km8_01_3ja_-SVQl4I.jpg` — Halaman paving segi enam (Des 2024)
-- `2024_km8_akhir_f1.jpg`..`f3.jpg` — Preview video akhir penugasan (Des 2024; `f3` menunjukkan ruang karpet merah / pintu kayu)
-- `2024_km8_m5_f1.jpg`..`f3.jpg` — Preview minggu ke-5 (Okt 2024; **`f1` menunjukkan gerbang utama, pagar & lapangan hijau bergaris putih di halaman!**; `f2` lantai keramik krem kelas; `f3` dinding luar hijau mint & plint gelap)
-- `2024_km8_m4_f1.jpg`..`f3.jpg` — Preview minggu ke-4 (Okt 2024; `f2` interior perpustakaan dinding hijau daun; `f3` tampak luar jendela 3-daun cokelat)
-- `2024_km8_m3_f1.jpg`..`f3.jpg` — Preview minggu ke-3 (Sep 2024; `f1` interior kelas dinding hijau mint, lantai keramik krem, whiteboard, lemari kayu; `f3` detail meja & kursi kayu)
+## 2. Daftar Foto Referensi Lokal Terkurasi (`raw_photos_private/sdn_cimpon/`)
+Hanya menyimpan **9 foto referensi arsitektur & tata letak terbaik** (resolusi layak & relevan untuk pemodelan 1:1):
 
-### B. Arsip Pembanding (2014–2022)
-1. `02_2017_kartini_01.jpg` — Halaman paving segi enam & fasad teras luar sayap kelas (arsip 2017)
-2. `03_2017_kartini_02.jpg` — Dokumentasi kegiatan sekolah (arsip 2017)
-3. `04_2016_banjir_halaman.jpg` — Tampak lebar halaman menghadap utara: sayap barat, tiang bendera, mushola utara, gerbang utama & pagar timur (arsip 2016)
-4. `05_2016_hari_pertama_01.jpg` — Interior kelas menghadap papan tulis depan (arsip 2016)
-5. `06_2016_hari_pertama_02.jpg` — Interior kelas menghadap sekat antar-kelas & jendela (arsip 2016)
-6. `07_2016_bpbd_01.jpg` — Kanopi lengkung pintu Perpustakaan & pagar timur depan jalan (arsip 2016)
-7. `08_2016_bpbd_02.jpg` — Interior ruang kantor / ruang tamu `R. TAMU` (arsip 2016)
-8. `09_2014_perpustakaan_01.jpg` — Eksterior tangga & fasad Perpustakaan *Tunas Ilmu* (arsip 2014)
-9. `10_2014_perpustakaan_02.jpg` — Interior Perpustakaan (arsip 2014)
-10. `12_2016_pgri.jpg` — Dokumentasi kegiatan (arsip 2016)
-11. `13_2016_pengajian.jpg` — Dokumentasi kegiatan (arsip 2016)
-12. `14_2022_yt_wisuda_thumb.jpg` — Thumbnail YouTube wisuda 2022 (konfirmasi warna dinding interior masih hijau mint muda)
+| File | Resolusi | Isi / Kegunaan |
+|---|---|---|
+| `01_satelit_google_maps.jpg` | `1862×996` | Citra satelit Google Maps (scale bar `10 m`, dari user) |
+| `02_fasad_sayap_barat_pgri.jpg` | `1152×864` | Tampak depan lurus sayap barat, atap genteng, tiang bendera, pintu `R. TAMU`, paving segi enam |
+| `03_halaman_gerbang_mushola.jpg` | `640×480` | Satu-satunya tampak lebar halaman menghadap utara: sayap barat, mushola, gerbang utama & pagar timur |
+| `04_sudut_perpus_selasar.jpg` | `1080×607` | Sudut bangunan Perpustakaan, mural bawah jendela, selasar/lorong belakang, paving segi enam |
+| `05_eksterior_perpustakaan.jpg` | `1600×1066` | Tangga, kanopi lengkung & fasad Perpustakaan *Tunas Ilmu* |
+| `06_interior_perpustakaan.jpg` | `1600×1066` | Interior Perpustakaan (rak buku kayu, dinding hijau daun) |
+| `07_interior_kelas_depan.jpg` | `1600×900` | Interior kelas menghadap papan tulis depan, pintu kayu ganda, plafon eternit |
+| `08_interior_kelas_sekat.jpg` | `1600×900` | Interior kelas menghadap sekat antar-kelas & jendela 3-daun |
+| `09_interior_ruang_tamu_kantor.jpg` | `1600×1200` | Interior kantor / ruang tamu `R. TAMU` |
 
-*(Catatan: satu foto lomba gugus 2014 dari blog dihapus karena menampilkan **SD Tirtosari Kirobayan**, bukan bangunan SDN Cimpon.)*
+*(17 file lain — termasuk thumbnail mikro `120×90` dari video YouTube KM8 2024, close-up kegiatan, dan kolase resolusi rendah — serta 1 foto **SD Tirtosari Kirobayan** sudah dihapus agar folder referensi tetap rapi dan akurat.)*
 
 ## 3. Catatan Visual Arsitektur (Update 2024 vs Arsip 2014–2017)
-> **Status terbaru yang terkonfirmasi (Sep–Des 2024):** belum ditemukan foto publik terindeks dari 2025–2026; gunakan foto 2024 sebagai acuan utama warna & kondisi terkini, lalu verifikasi perubahan terbaru (jika ada) lewat Street View/foto langsung user.
+> **Status terbaru:** catatan pembaruan 2024 di bawah berasal dari pengecekan preview video publik `@Sdnegericimpon` (Kampus Mengajar 8, Sep–Des 2024), sedangkan foto mentahnya tidak disimpan karena resolusi thumbnail hanya `120×90 px`. Untuk warna cat & kondisi **2025–2026**, mohon konfirmasi ulang dengan foto/Street View terbaru.
 
-### Perubahan / Pembaruan Penting di Foto 2024
-- **Halaman tengah:** masih menggunakan **paving blok segi enam abu-abu**, namun **sudah terdapat area lapangan olahraga dicat hijau dengan garis putih** (`2024_km8_m5_f1.jpg`).
+### Perubahan / Pembaruan Penting di Video 2024
+- **Halaman tengah:** masih menggunakan **paving blok segi enam abu-abu**, namun **sudah terdapat area lapangan olahraga dicat hijau dengan garis putih**.
 - **Gerbang utama:** tetap **hijau mint muda** dengan mahkota ornamen hijau tua pada pilar.
 - **Pagar depan timur:** tampak berubah nuansa menjadi **hijau mint / abu-putih berpalang gelap** (tidak lagi terlihat pink salem seperti arsip 2016; perlu dicek di Street View terbaru).
 - **Interior ruang kelas:** dinding berubah dari krem pucat (2016) menjadi **hijau mint / hijau daun muda**, lantai **keramik krem terang kotak besar**, papan tulis **whiteboard putih** (arsip 2016 masih papan kapur hitam).
