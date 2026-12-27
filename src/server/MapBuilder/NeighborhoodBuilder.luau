@@ -4,28 +4,84 @@ local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+
 local MapUtils = require(script.Parent.MapUtils)
-local SchoolPalette =
-	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("SchoolPalette"))
 
 local NeighborhoodBuilder = {}
 
 local STUDS = MapUtils.m(1)
+local ROAD_Y: number = Config.ROAD_ELEVATION_M or 0.40
+local GROUND_Y: number = ROAD_Y - 0.03 -- 0.37 m village grass/earth just below road asphalt
+local SAWAH_Y: number = -0.25
+
+type LayoutBounds = {
+	roadX1: number,
+	roadX2: number,
+	roadCenterX: number,
+	schoolXMin: number,
+	schoolXMax: number,
+	schoolZMin: number,
+	schoolZMax: number,
+	halamanXMin: number,
+	halamanXMax: number,
+	halamanZMin: number,
+	halamanZMax: number,
+	gerbangZMin: number,
+	gerbangZMax: number,
+	musholaZMin: number,
+	musholaZMax: number,
+	perpusXMin: number,
+	perpusZMin: number,
+	perpusZMax: number,
+	parkiranZMax: number,
+	ditchZ1: number,
+	ditchZ2: number,
+	gangTimurZ1: number,
+	gangTimurZ2: number,
+	gangUtaraZ1: number,
+	gangUtaraZ2: number,
+	gangDalamX1: number,
+	gangDalamX2: number,
+}
+
+type HouseStyle = {
+	roofType: string, -- "gable" | "limasan"
+	ridgeAlongZ: boolean,
+	facing: string, -- "W" | "E" | "N" | "S"
+	wallColor: Color3,
+	roofColor: Color3?,
+	withYardWall: boolean?,
+	withMotorbike: boolean?,
+	withClothesline: boolean?,
+	withPots: boolean?,
+	floorOffsetM: number?,
+	wallHeightM: number?,
+}
 
 local PALETTE_EXTRA = table.freeze({
-	BaseGrass = Color3.fromRGB(98, 134, 72),
-	RoadShoulder = Color3.fromRGB(134, 126, 110),
-	AlleySurface = Color3.fromRGB(118, 114, 106),
+	BaseGrass = Color3.fromRGB(96, 134, 68),
+	KebunGrass = Color3.fromRGB(86, 126, 58),
+	RoadWheelWear = Color3.fromRGB(96, 94, 90),
+	RoadPatchLight = Color3.fromRGB(122, 118, 112),
+	RoadShoulder = Color3.fromRGB(136, 126, 108),
+	AlleySurface = Color3.fromRGB(144, 140, 132),
 	DirtPath = Color3.fromRGB(132, 110, 84),
-	DirtYardLight = Color3.fromRGB(148, 124, 94),
-	BundEarth = Color3.fromRGB(106, 88, 62),
-	PaddyWaterSheen = Color3.fromRGB(122, 152, 146),
+	DirtYardLight = Color3.fromRGB(150, 128, 98),
+	BundEarth = Color3.fromRGB(108, 88, 62),
 	UtilityPole = Color3.fromRGB(116, 118, 116),
 	PoleBandWhite = Color3.fromRGB(238, 238, 234),
 	PowerCable = Color3.fromRGB(36, 38, 40),
 	InsulatorWhite = Color3.fromRGB(224, 226, 228),
 	HouseWallWhite = Color3.fromRGB(240, 238, 230),
-	HouseWallSage = Color3.fromRGB(214, 222, 206),
+	HouseWallSage = Color3.fromRGB(206, 218, 198),
+	HouseWallPeach = Color3.fromRGB(236, 212, 190),
+	HouseWallBlueGrey = Color3.fromRGB(196, 210, 218),
+	HouseWallOchre = Color3.fromRGB(228, 210, 174),
+	HouseRoofAged = Color3.fromRGB(142, 74, 52),
+	HouseRoofDarkTile = Color3.fromRGB(124, 62, 46),
 	HousePlinth = Color3.fromRGB(96, 98, 96),
 	FenceCream = Color3.fromRGB(218, 214, 202),
 	BambooShade = Color3.fromRGB(124, 96, 58),
@@ -36,12 +92,11 @@ local PALETTE_EXTRA = table.freeze({
 	GarageBaseBand = Color3.fromRGB(88, 94, 98),
 	GarageRoof = Color3.fromRGB(116, 96, 84),
 	GarageSteel = Color3.fromRGB(64, 68, 72),
-	MosqueWhite = Color3.fromRGB(246, 246, 242),
-	MosqueTrimGreen = Color3.fromRGB(48, 132, 86),
-	MosqueFinialGold = Color3.fromRGB(218, 188, 86),
+	WorkshopBlue = Color3.fromRGB(38, 92, 158),
+	WorkshopYellow = Color3.fromRGB(232, 186, 46),
 	SignBlue = Color3.fromRGB(28, 84, 156),
-	FoliageLight = Color3.fromRGB(86, 144, 68),
-	FoliageDark = Color3.fromRGB(58, 108, 50),
+	FoliageLight = Color3.fromRGB(88, 146, 68),
+	FoliageDark = Color3.fromRGB(56, 106, 48),
 	BananaStem = Color3.fromRGB(124, 152, 76),
 	BananaMidrib = Color3.fromRGB(148, 182, 74),
 	PalmTrunkLight = Color3.fromRGB(154, 142, 122),
@@ -49,7 +104,7 @@ local PALETTE_EXTRA = table.freeze({
 	PalmCrownGreen = Color3.fromRGB(88, 138, 62),
 	CoconutColor = Color3.fromRGB(102, 78, 46),
 	BucketYellow = Color3.fromRGB(214, 186, 62),
-	TireRubber = Color3.fromRGB(34, 36, 38),
+	TireDark = Color3.fromRGB(34, 36, 38),
 	MetalChrome = Color3.fromRGB(196, 200, 204),
 	FlowerPurple = Color3.fromRGB(174, 92, 196),
 	FlowerRed = Color3.fromRGB(208, 62, 68),
@@ -57,7 +112,86 @@ local PALETTE_EXTRA = table.freeze({
 	PotTerracotta = Color3.fromRGB(168, 88, 62),
 	PotSage = Color3.fromRGB(118, 146, 128),
 	PotCharcoal = Color3.fromRGB(72, 74, 78),
+	ShirtBlue = Color3.fromRGB(76, 134, 198),
+	ShirtWhite = Color3.fromRGB(238, 240, 242),
+	ShirtRed = Color3.fromRGB(196, 72, 72),
+	PlankWood = Color3.fromRGB(158, 114, 72),
 })
+
+local function computeLayoutBounds(denah: any): LayoutBounds
+	local jalan = MapUtils.getZoneById(denah, "jalan_depan")
+	local halaman = MapUtils.getZoneById(denah, "halaman")
+	local gerbang = MapUtils.getZoneById(denah, "gerbang_utama")
+	local mushola = MapUtils.getZoneById(denah, "mushola")
+	local perpus = MapUtils.getZoneById(denah, "sayap_selatan")
+	local parkiran = MapUtils.getZoneById(denah, "parkiran_sepeda")
+	local dapur = MapUtils.getZoneById(denah, "dapur")
+	local kantin = MapUtils.getZoneById(denah, "kantin")
+	local toilet = MapUtils.getZoneById(denah, "toilet_belakang")
+	local r1 = MapUtils.getZoneById(denah, "seberang_rumah_1")
+	local sg = MapUtils.getZoneById(denah, "suro_garage")
+	local lk = MapUtils.getZoneById(denah, "lahan_kosong_selatan")
+
+	local roadX1 = if jalan then jalan.meters.x_min else 0.57
+	local roadX2 = if jalan then jalan.meters.x_max else 5.14
+	local minWest = -26.0
+	for _, z in ipairs({ dapur, kantin, toilet }) do
+		if z and z.meters.x_min < minWest then
+			minWest = z.meters.x_min
+		end
+	end
+
+	local musholaZMin = if mushola then mushola.meters.z_min else -30.0
+	local musholaZMax = if mushola then mushola.meters.z_max else -20.29
+	local parkiranZMax = if parkiran then parkiran.meters.z_max else 28.57
+	local schoolZMin = musholaZMin - 0.30
+	local schoolZMax = parkiranZMax + 0.30
+
+	local ditchZ1 = parkiranZMax + 0.14
+	local ditchZ2 = ditchZ1 + 1.18
+
+	-- Gang Timur branches East through lahan_kosong_selatan right opposite parkiran_sepeda
+	local lkZ1 = if lk then lk.meters.z_min else 18.14
+	local gangTimurZ1 = math.max(lkZ1 + 5.2, 23.6)
+	local gangTimurZ2 = gangTimurZ1 + 3.0
+
+	-- Gang Utara branches East between seberang_rumah_1 and suro_garage
+	local r1ZMin = if r1 then r1.meters.z_min else -29.71
+	local sgZMax = if sg then sg.meters.z_max else -32.57
+	local gangUtaraMid = (r1ZMin + sgZMax) / 2
+	local gangUtaraZ1 = gangUtaraMid - 1.1
+	local gangUtaraZ2 = gangUtaraMid + 1.1
+
+	return {
+		roadX1 = roadX1,
+		roadX2 = roadX2,
+		roadCenterX = (roadX1 + roadX2) / 2,
+		schoolXMin = minWest - 0.50,
+		schoolXMax = roadX1,
+		schoolZMin = schoolZMin,
+		schoolZMax = schoolZMax,
+		halamanXMin = if halaman then halaman.meters.x_min else -12.29,
+		halamanXMax = if halaman then halaman.meters.x_max else -0.29,
+		halamanZMin = if halaman then halaman.meters.z_min else -20.0,
+		halamanZMax = if halaman then halaman.meters.z_max else 10.29,
+		gerbangZMin = if gerbang then gerbang.meters.z_min else -3.14,
+		gerbangZMax = if gerbang then gerbang.meters.z_max else 2.57,
+		musholaZMin = musholaZMin,
+		musholaZMax = musholaZMax,
+		perpusXMin = if perpus then perpus.meters.x_min else -12.0,
+		perpusZMin = if perpus then perpus.meters.z_min else 10.29,
+		perpusZMax = if perpus then perpus.meters.z_max else 22.57,
+		parkiranZMax = parkiranZMax,
+		ditchZ1 = ditchZ1,
+		ditchZ2 = ditchZ2,
+		gangTimurZ1 = gangTimurZ1,
+		gangTimurZ2 = gangTimurZ2,
+		gangUtaraZ1 = gangUtaraZ1,
+		gangUtaraZ2 = gangUtaraZ2,
+		gangDalamX1 = 32.4,
+		gangDalamX2 = 34.8,
+	}
+end
 
 local function makeWedge(
 	parent: Instance,
@@ -96,7 +230,6 @@ local function makeCylinder(
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Shape = Enum.PartType.Cylinder
-	-- Roblox Cylinder axis is local X; rotate so axis aligns with local Y of `cframe`
 	p.Size = Vector3.new(heightStuds, diameterStuds, diameterStuds)
 	p.CFrame = cframe * CFrame.Angles(0, 0, math.pi / 2)
 	p.Anchored = true
@@ -134,6 +267,47 @@ local function makeBall(
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	p.Parent = parent
 	return p
+end
+
+-- Lightweight 4-part framed window for background kampung houses (saves ~50% parts vs MapUtils.makeWindow)
+local function makeSimpleWindow(
+	parent: Instance,
+	name: string,
+	cframe: CFrame,
+	widthM: number,
+	heightM: number
+): ()
+	local w = widthM * STUDS
+	local h = heightM * STUDS
+	local d = 0.16 * STUDS
+	MapUtils.makePart(
+		parent,
+		name .. "_Frame",
+		Vector3.new(w, h, d * 0.7),
+		cframe,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makePart(
+		parent,
+		name .. "_Glass",
+		Vector3.new(w * 0.84, h * 0.80, d),
+		cframe,
+		SchoolPalette.Exterior.WindowGlass,
+		SchoolPalette.Materials.Glass,
+		false,
+		0.4
+	)
+	MapUtils.makePart(
+		parent,
+		name .. "_MullionV",
+		Vector3.new(0.06 * STUDS, h * 0.84, d * 1.1),
+		cframe,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
 end
 
 -- Create solid triangular gable wall infills so pitched roofs close cleanly
@@ -247,6 +421,100 @@ local function makeGableInfill(
 	end
 end
 
+-- Authentic Javanese Limasan (4-sloped hipped) roof with crisp ridge cap (non-colliding for perf)
+local function makeLimasanRoof(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	eaveY: number,
+	pitchHeightM: number,
+	overhangM: number,
+	color: Color3,
+	ridgeColor: Color3
+): ()
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local ox1, ox2 = x1 - overhangM, x2 + overhangM
+	local oz1, oz2 = z1 - overhangM, z2 + overhangM
+	local cx = (ox1 + ox2) / 2
+	local cz = (oz1 + oz2) / 2
+	local spanX = ox2 - ox1
+	local spanZ = oz2 - oz1
+
+	local tiers = 5
+	local layerH = pitchHeightM / tiers
+	for i = 1, tiers do
+		local t = (i - 1) / tiers
+		local shrinkX = if spanX >= spanZ then 1 - t * 0.56 else 1 - t * 0.80
+		local shrinkZ = if spanZ > spanX then 1 - t * 0.56 else 1 - t * 0.80
+		MapUtils.makePart(
+			model,
+			"LimasanTier_" .. tostring(i),
+			Vector3.new(spanX * shrinkX * STUDS, (layerH + 0.06) * STUDS, spanZ * shrinkZ * STUDS),
+			CFrame.new(cx * STUDS, (eaveY + (i - 0.5) * layerH) * STUDS, cz * STUDS),
+			color,
+			SchoolPalette.Materials.Roof,
+			false
+		)
+	end
+
+	-- Crisp top ridge beam along the longer axis
+	local ridgeLenX = if spanX >= spanZ then spanX * 0.42 else 0.30
+	local ridgeLenZ = if spanZ > spanX then spanZ * 0.42 else 0.30
+	MapUtils.makePart(
+		model,
+		"LimasanRidge",
+		Vector3.new(ridgeLenX * STUDS, 0.22 * STUDS, ridgeLenZ * STUDS),
+		CFrame.new(cx * STUDS, (eaveY + pitchHeightM + 0.06) * STUDS, cz * STUDS),
+		ridgeColor,
+		SchoolPalette.Materials.Roof,
+		false
+	)
+end
+
+-- Non-colliding gable roof wrapper for neighborhood houses (saves physics cost on mobile)
+local function makeHouseGableRoof(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	eaveY: number,
+	pitchHeightM: number,
+	overhangM: number,
+	ridgeAlongZ: boolean,
+	color: Color3,
+	ridgeColor: Color3,
+	material: Enum.Material
+): ()
+	local roofModel = MapUtils.makeGableRoof(
+		parent,
+		name,
+		x1,
+		z1,
+		x2,
+		z2,
+		eaveY,
+		pitchHeightM,
+		overhangM,
+		ridgeAlongZ,
+		color,
+		ridgeColor,
+		material
+	)
+	for _, desc in ipairs(roofModel:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.CanCollide = false
+		end
+	end
+end
+
 local function makeCableSpan(
 	parent: Instance,
 	name: string,
@@ -293,59 +561,31 @@ local function makePottedPlant(
 
 	local potH = 0.24 * scale
 	local potD = 0.24 * scale
-	-- Tapered lower pot + rim
 	makeCylinder(
 		pot,
 		"PotBody",
 		potH * STUDS,
-		potD * 0.88 * STUDS,
+		potD * 0.92 * STUDS,
 		CFrame.new(xM * STUDS, (baseYM + potH / 2) * STUDS, zM * STUDS),
 		potColor,
 		Enum.Material.SmoothPlastic,
 		false
 	)
-	makeCylinder(
-		pot,
-		"PotRim",
-		0.05 * scale * STUDS,
-		potD * 1.05 * STUDS,
-		CFrame.new(xM * STUDS, (baseYM + potH - 0.02 * scale) * STUDS, zM * STUDS),
-		potColor,
-		Enum.Material.SmoothPlastic,
-		false
-	)
-	-- Foliage cluster
 	local foliageY = baseYM + potH + 0.14 * scale
 	makeBall(
 		pot,
-		"FoliageMain",
+		"Foliage",
 		0.34 * scale * STUDS,
 		CFrame.new(xM * STUDS, foliageY * STUDS, zM * STUDS),
 		SchoolPalette.Courtyard.TreeFoliage,
 		SchoolPalette.Materials.Grass,
 		false
 	)
-	makeBall(
-		pot,
-		"FoliageSide",
-		0.24 * scale * STUDS,
-		CFrame.new(
-			(xM - 0.09 * scale) * STUDS,
-			(foliageY + 0.06 * scale) * STUDS,
-			(zM + 0.08 * scale) * STUDS
-		),
-		PALETTE_EXTRA.FoliageLight,
-		SchoolPalette.Materials.Grass,
-		false
-	)
-
 	if flowerColor then
-		local bloomOffsets = {
-			{ ox = 0.08, oy = 0.14, oz = -0.05, d = 0.11 },
-			{ ox = -0.07, oy = 0.17, oz = 0.07, d = 0.10 },
-			{ ox = 0.01, oy = 0.20, oz = 0.01, d = 0.09 },
-		}
-		for i, bo in ipairs(bloomOffsets) do
+		for i, bo in ipairs({
+			{ ox = 0.08, oy = 0.14, oz = -0.05, d = 0.12 },
+			{ ox = -0.07, oy = 0.18, oz = 0.07, d = 0.11 },
+		}) do
 			makeBall(
 				pot,
 				"Bloom_" .. tostring(i),
@@ -375,7 +615,6 @@ local function makeBougainvilleaShrub(
 	shrub.Name = name
 	shrub.Parent = parent
 
-	-- Concrete/terracotta ground planter pot
 	makeCylinder(
 		shrub,
 		"Planter",
@@ -386,13 +625,10 @@ local function makeBougainvilleaShrub(
 		SchoolPalette.Materials.Plinth,
 		false
 	)
-	-- Green leafy base bush
-	local leafOffsets = {
+	for i, lo in ipairs({
 		{ ox = 0, oy = 0.50, oz = 0, d = 0.62, col = PALETTE_EXTRA.FoliageDark },
-		{ ox = -0.18, oy = 0.66, oz = 0.18, d = 0.48, col = SchoolPalette.Courtyard.TreeFoliage },
-		{ ox = 0.14, oy = 0.72, oz = -0.16, d = 0.46, col = PALETTE_EXTRA.FoliageLight },
-	}
-	for i, lo in ipairs(leafOffsets) do
+		{ ox = -0.16, oy = 0.68, oz = 0.16, d = 0.48, col = SchoolPalette.Courtyard.TreeFoliage },
+	}) do
 		makeBall(
 			shrub,
 			"Leaves_" .. tostring(i),
@@ -407,15 +643,12 @@ local function makeBougainvilleaShrub(
 			false
 		)
 	end
-	-- Vibrant pink bougainvillea blossom clusters (matching 000921.png)
-	local blooms = {
-		{ ox = -0.24, oy = 0.78, oz = 0.12, d = 0.24 },
-		{ ox = -0.14, oy = 0.92, oz = -0.14, d = 0.22 },
-		{ ox = 0.08, oy = 0.86, oz = 0.22, d = 0.23 },
-		{ ox = 0.18, oy = 0.70, oz = -0.04, d = 0.20 },
-		{ ox = -0.02, oy = 1.00, oz = 0.04, d = 0.21 },
-	}
-	for i, bl in ipairs(blooms) do
+	for i, bl in ipairs({
+		{ ox = -0.22, oy = 0.78, oz = 0.10, d = 0.25 },
+		{ ox = -0.12, oy = 0.94, oz = -0.12, d = 0.23 },
+		{ ox = 0.10, oy = 0.84, oz = 0.18, d = 0.24 },
+		{ ox = 0.02, oy = 0.98, oz = 0.02, d = 0.21 },
+	}) do
 		makeBall(
 			shrub,
 			"Bougainvillea_" .. tostring(i),
@@ -450,11 +683,9 @@ local function makeBicycle(
 		* CFrame.Angles(0, 0, math.rad(8))
 
 	local wheelR = 0.31
-	local wheelBase = 0.96
-	local rearZ = wheelBase / 2
-	local frontZ = -wheelBase / 2
+	local rearZ = 0.48
+	local frontZ = -0.48
 
-	-- Front & rear wheels (cylinders laid sideways along local X)
 	for _, w in ipairs({ { tag = "Front", z = frontZ }, { tag = "Rear", z = rearZ } }) do
 		local tire = Instance.new("Part")
 		tire.Name = w.tag .. "Tire"
@@ -463,14 +694,14 @@ local function makeBicycle(
 		tire.CFrame = rootCf * CFrame.new(0, wheelR * STUDS, w.z * STUDS)
 		tire.Anchored = true
 		tire.CanCollide = false
-		tire.Color = PALETTE_EXTRA.TireRubber
-		tire.Material = Enum.Material.Rubber
+		tire.Color = PALETTE_EXTRA.TireDark
+		tire.Material = Enum.Material.Plastic
 		tire.Parent = bike
 
 		local rim = Instance.new("Part")
 		rim.Name = w.tag .. "Rim"
 		rim.Shape = Enum.PartType.Cylinder
-		rim.Size = Vector3.new(0.07 * STUDS, wheelR * 1.45 * STUDS, wheelR * 1.45 * STUDS)
+		rim.Size = Vector3.new(0.07 * STUDS, wheelR * 1.42 * STUDS, wheelR * 1.42 * STUDS)
 		rim.CFrame = tire.CFrame
 		rim.Anchored = true
 		rim.CanCollide = false
@@ -479,7 +710,6 @@ local function makeBicycle(
 		rim.Parent = bike
 	end
 
-	-- Main diamond frame tubes
 	MapUtils.makePart(
 		bike,
 		"TopTube",
@@ -518,14 +748,13 @@ local function makeBicycle(
 		Enum.Material.Metal,
 		false
 	)
-	-- Saddle & handlebars
 	MapUtils.makePart(
 		bike,
 		"Saddle",
 		Vector3.new(0.14 * STUDS, 0.06 * STUDS, 0.24 * STUDS),
 		rootCf * CFrame.new(0, 0.90 * STUDS, 0.24 * STUDS),
-		PALETTE_EXTRA.TireRubber,
-		Enum.Material.SmoothPlastic,
+		PALETTE_EXTRA.TireDark,
+		Enum.Material.Plastic,
 		false
 	)
 	MapUtils.makePart(
@@ -565,8 +794,8 @@ local function makeMotorbike(
 		tire.CFrame = rootCf * CFrame.new(0, wheelR * STUDS, w.z * STUDS)
 		tire.Anchored = true
 		tire.CanCollide = false
-		tire.Color = PALETTE_EXTRA.TireRubber
-		tire.Material = Enum.Material.Rubber
+		tire.Color = PALETTE_EXTRA.TireDark
+		tire.Material = Enum.Material.Plastic
 		tire.Parent = moto
 
 		local rim = Instance.new("Part")
@@ -581,7 +810,6 @@ local function makeMotorbike(
 		rim.Parent = moto
 	end
 
-	-- Chassis, leg shield fairing, rear cowling, seat, handlebars & exhaust
 	MapUtils.makePart(
 		moto,
 		"Chassis",
@@ -589,7 +817,7 @@ local function makeMotorbike(
 		rootCf * CFrame.new(0, 0.48 * STUDS, 0.05 * STUDS),
 		bodyColor,
 		Enum.Material.SmoothPlastic,
-		true
+		false
 	)
 	MapUtils.makePart(
 		moto,
@@ -605,17 +833,8 @@ local function makeMotorbike(
 		"Seat",
 		Vector3.new(0.30 * STUDS, 0.14 * STUDS, 0.72 * STUDS),
 		rootCf * CFrame.new(0, 0.72 * STUDS, 0.24 * STUDS),
-		PALETTE_EXTRA.TireRubber,
-		Enum.Material.SmoothPlastic,
-		false
-	)
-	MapUtils.makePart(
-		moto,
-		"Headlight",
-		Vector3.new(0.22 * STUDS, 0.14 * STUDS, 0.18 * STUDS),
-		rootCf * CFrame.new(0, 0.98 * STUDS, -0.48 * STUDS),
-		PALETTE_EXTRA.HouseWallWhite,
-		Enum.Material.SmoothPlastic,
+		PALETTE_EXTRA.TireDark,
+		Enum.Material.Plastic,
 		false
 	)
 	MapUtils.makePart(
@@ -623,7 +842,7 @@ local function makeMotorbike(
 		"Handlebar",
 		Vector3.new(0.68 * STUDS, 0.05 * STUDS, 0.06 * STUDS),
 		rootCf * CFrame.new(0, 1.00 * STUDS, -0.40 * STUDS),
-		PALETTE_EXTRA.TireRubber,
+		PALETTE_EXTRA.TireDark,
 		Enum.Material.Metal,
 		false
 	)
@@ -640,10 +859,79 @@ local function makeMotorbike(
 	)
 end
 
+local function makeClothesline(
+	parent: Instance,
+	name: string,
+	xM: number,
+	baseYM: number,
+	zM: number,
+	alongZ: boolean
+): ()
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local span = 2.6
+	local h = 1.65
+	local half = span / 2
+	local p1 = if alongZ
+		then Vector3.new(xM, baseYM + h, zM - half)
+		else Vector3.new(xM - half, baseYM + h, zM)
+	local p2 = if alongZ
+		then Vector3.new(xM, baseYM + h, zM + half)
+		else Vector3.new(xM + half, baseYM + h, zM)
+
+	for i, pt in ipairs({ p1, p2 }) do
+		makeCylinder(
+			model,
+			"Pole_" .. tostring(i),
+			h * STUDS,
+			0.06 * STUDS,
+			CFrame.new(pt.X * STUDS, (baseYM + h / 2) * STUDS, pt.Z * STUDS),
+			SchoolPalette.Surroundings.BambooFence,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+	end
+
+	local lineSize = if alongZ
+		then Vector3.new(0.025 * STUDS, 0.025 * STUDS, span * STUDS)
+		else Vector3.new(span * STUDS, 0.025 * STUDS, 0.025 * STUDS)
+	MapUtils.makePart(
+		model,
+		"Line",
+		lineSize,
+		CFrame.new(xM * STUDS, (baseYM + h - 0.06) * STUDS, zM * STUDS),
+		PALETTE_EXTRA.HouseWallWhite,
+		Enum.Material.Plastic,
+		false
+	)
+
+	local clothes = { PALETTE_EXTRA.ShirtBlue, PALETTE_EXTRA.ShirtWhite, PALETTE_EXTRA.ShirtRed }
+	for i, col in ipairs(clothes) do
+		local t = -0.65 + (i - 1) * 0.65
+		local cx = if alongZ then xM else xM + t
+		local cz = if alongZ then zM + t else zM
+		local clothSize = if alongZ
+			then Vector3.new(0.05 * STUDS, 0.62 * STUDS, 0.46 * STUDS)
+			else Vector3.new(0.46 * STUDS, 0.62 * STUDS, 0.05 * STUDS)
+		MapUtils.makePart(
+			model,
+			"Laundry_" .. tostring(i),
+			clothSize,
+			CFrame.new(cx * STUDS, (baseYM + h - 0.39) * STUDS, cz * STUDS),
+			col,
+			Enum.Material.Fabric,
+			false
+		)
+	end
+end
+
 local function makeBananaCluster(
 	parent: Instance,
 	name: string,
 	xM: number,
+	baseYM: number,
 	zM: number,
 	scale: number,
 	seedYaw: number
@@ -653,14 +941,14 @@ local function makeBananaCluster(
 	cluster.Parent = parent
 
 	local stems = {
-		{ ox = 0.0, oz = 0.0, h = 2.65, d = 0.18, tilt = 0.05, yaw = seedYaw },
-		{ ox = 0.38, oz = 0.24, h = 2.15, d = 0.15, tilt = 0.14, yaw = seedYaw + 2.1 },
-		{ ox = -0.32, oz = 0.28, h = 1.85, d = 0.14, tilt = 0.16, yaw = seedYaw + 4.2 },
+		{ ox = 0.0, oz = 0.0, h = 2.65, d = 0.18, tilt = 0.06, yaw = seedYaw },
+		{ ox = 0.36, oz = 0.24, h = 2.05, d = 0.15, tilt = 0.15, yaw = seedYaw + 2.2 },
 	}
 
 	for sIdx, st in ipairs(stems) do
 		local stemH = st.h * scale
-		local basePos = Vector3.new((xM + st.ox * scale) * STUDS, 0, (zM + st.oz * scale) * STUDS)
+		local basePos =
+			Vector3.new((xM + st.ox * scale) * STUDS, baseYM * STUDS, (zM + st.oz * scale) * STUDS)
 		local leanDir = Vector3.new(math.cos(st.yaw), 0, math.sin(st.yaw))
 		local upDir = (Vector3.new(0, 1, 0) + leanDir * st.tilt).Unit
 		local topPos = basePos + upDir * (stemH * STUDS)
@@ -678,17 +966,16 @@ local function makeBananaCluster(
 			stemCf,
 			PALETTE_EXTRA.BananaStem,
 			SchoolPalette.Materials.Grass,
-			sIdx == 1
+			false
 		)
 
-		-- 6 wide curved drooping green banana leaf blades radiating from stem crown
-		local leafCount = 6
+		local leafCount = 5
 		for l = 1, leafCount do
-			local leafYaw = st.yaw + (l - 1) * (math.pi * 2 / leafCount) + (sIdx * 0.4)
+			local leafYaw = st.yaw + (l - 1) * (math.pi * 2 / leafCount) + (sIdx * 0.45)
 			local lDir = Vector3.new(math.cos(leafYaw), 0, math.sin(leafYaw))
-			local risePitch = if l % 2 == 0 then 0.52 else 0.28
-			local innerLen = (0.95 + (l % 2) * 0.22) * scale * STUDS
-			local outerLen = (0.85 + ((l + 1) % 2) * 0.18) * scale * STUDS
+			local risePitch = if l % 2 == 0 then 0.50 else 0.26
+			local innerLen = (0.95 + (l % 2) * 0.20) * scale * STUDS
+			local outerLen = (0.82 + ((l + 1) % 2) * 0.16) * scale * STUDS
 			local bladeW = 0.44 * scale * STUDS
 
 			local innerEnd = topPos
@@ -708,19 +995,7 @@ local function makeBananaCluster(
 				SchoolPalette.Materials.Grass,
 				false
 			)
-			-- Bright pale midrib along inner leaf
-			MapUtils.makePart(
-				cluster,
-				"Midrib_" .. tostring(sIdx) .. "_" .. tostring(l),
-				Vector3.new(0.055 * scale * STUDS, 0.06 * STUDS, innerLen * 0.96),
-				CFrame.lookAt(innerMid, innerEnd),
-				PALETTE_EXTRA.BananaMidrib,
-				Enum.Material.SmoothPlastic,
-				false
-			)
-
-			-- Outer drooping banana leaf tip
-			local droopPitch = -0.58
+			local droopPitch = -0.56
 			local outerEnd = innerEnd
 				+ (lDir * math.cos(droopPitch) + Vector3.new(0, math.sin(droopPitch), 0))
 					* outerLen
@@ -728,7 +1003,7 @@ local function makeBananaCluster(
 			MapUtils.makePart(
 				cluster,
 				"LeafOuter_" .. tostring(sIdx) .. "_" .. tostring(l),
-				Vector3.new(bladeW * 0.86, 0.04 * STUDS, outerLen),
+				Vector3.new(bladeW * 0.84, 0.04 * STUDS, outerLen),
 				CFrame.lookAt(outerMid, outerEnd),
 				SchoolPalette.Surroundings.BananaLeafGreen,
 				SchoolPalette.Materials.Grass,
@@ -742,6 +1017,7 @@ local function makeOrnamentalPalm(
 	parent: Instance,
 	name: string,
 	xM: number,
+	baseYM: number,
 	zM: number,
 	heightM: number,
 	yawSeed: number
@@ -750,24 +1026,22 @@ local function makeOrnamentalPalm(
 	palm.Name = name
 	palm.Parent = parent
 
-	-- Low circular concrete planter rim flush on courtyard
 	makeCylinder(
 		palm,
 		"PlanterRing",
 		0.18 * STUDS,
 		0.56 * STUDS,
-		CFrame.new(xM * STUDS, 0.09 * STUDS, zM * STUDS),
+		CFrame.new(xM * STUDS, (baseYM + 0.09) * STUDS, zM * STUDS),
 		SchoolPalette.Exterior.StairConcreteRiser,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	-- Slender ringed palm trunk (matching 000858.png & 000905.png)
 	local trunkH = heightM - 0.65
-	local segs = 6
+	local segs = 5
 	local segH = trunkH / segs
 	for i = 1, segs do
-		local yBase = (i - 1) * segH
+		local yBase = baseYM + (i - 1) * segH
 		local d = 0.16 - (i - 1) * 0.008
 		makeCylinder(
 			palm,
@@ -777,9 +1051,8 @@ local function makeOrnamentalPalm(
 			CFrame.new(xM * STUDS, (yBase + segH / 2) * STUDS, zM * STUDS),
 			PALETTE_EXTRA.PalmTrunkLight,
 			SchoolPalette.Materials.Wood,
-			i <= 2
+			i == 1
 		)
-		-- Distinct palm leaf-scar ring collar
 		makeCylinder(
 			palm,
 			"Ring_" .. tostring(i),
@@ -792,27 +1065,25 @@ local function makeOrnamentalPalm(
 		)
 	end
 
-	-- Smooth green crownshaft
 	makeCylinder(
 		palm,
 		"Crownshaft",
 		0.65 * STUDS,
 		0.13 * STUDS,
-		CFrame.new(xM * STUDS, (trunkH + 0.325) * STUDS, zM * STUDS),
+		CFrame.new(xM * STUDS, (baseYM + trunkH + 0.325) * STUDS, zM * STUDS),
 		PALETTE_EXTRA.PalmCrownGreen,
 		Enum.Material.SmoothPlastic,
 		false
 	)
 
-	-- 9 graceful slender radiating palm fronds
-	local crownPos = Vector3.new(xM * STUDS, (trunkH + 0.62) * STUDS, zM * STUDS)
-	local frondCount = 9
+	local crownPos = Vector3.new(xM * STUDS, (baseYM + trunkH + 0.62) * STUDS, zM * STUDS)
+	local frondCount = 8
 	for f = 1, frondCount do
 		local yaw = yawSeed + (f - 1) * (math.pi * 2 / frondCount)
 		local dir = Vector3.new(math.cos(yaw), 0, math.sin(yaw))
 		local pitchUp = if f % 3 == 0 then 0.72 elseif f % 2 == 0 then 0.48 else 0.24
 		local innerLen = 1.05 * STUDS
-		local outerLen = 0.95 * STUDS
+		local outerLen = 0.92 * STUDS
 		local col = if f % 2 == 0
 			then SchoolPalette.Surroundings.BananaLeafGreen
 			else PALETTE_EXTRA.FoliageLight
@@ -850,6 +1121,7 @@ local function makeShadeTree(
 	parent: Instance,
 	name: string,
 	xM: number,
+	baseYM: number,
 	zM: number,
 	scale: number,
 	leanYaw: number
@@ -859,8 +1131,8 @@ local function makeShadeTree(
 	tree.Parent = parent
 
 	local leanDir = Vector3.new(math.cos(leanYaw), 0, math.sin(leanYaw))
-	local trunkH = 2.6 * scale
-	local basePos = Vector3.new(xM * STUDS, 0, zM * STUDS)
+	local trunkH = 2.7 * scale
+	local basePos = Vector3.new(xM * STUDS, baseYM * STUDS, zM * STUDS)
 	local upDir = (Vector3.new(0, 1, 0) + leanDir * 0.14).Unit
 	local topPos = basePos + upDir * (trunkH * STUDS)
 	local midPos = (basePos + topPos) / 2
@@ -879,14 +1151,12 @@ local function makeShadeTree(
 		true
 	)
 
-	-- Spreading tropical leafy canopy domes
 	local blobs = {
-		{ ox = 0.0, oy = 1.15, oz = 0.0, d = 2.75, col = SchoolPalette.Courtyard.TreeFoliage },
-		{ ox = 1.05, oy = 0.85, oz = 0.55, d = 2.15, col = PALETTE_EXTRA.FoliageLight },
-		{ ox = -0.95, oy = 0.90, oz = 0.45, d = 2.10, col = PALETTE_EXTRA.FoliageDark },
-		{ ox = 0.25, oy = 0.80, oz = -1.05, d = 2.05, col = SchoolPalette.Courtyard.TreeFoliage },
-		{ ox = -0.45, oy = 1.65, oz = -0.35, d = 1.85, col = PALETTE_EXTRA.FoliageLight },
-		{ ox = 0.65, oy = 1.50, oz = 0.25, d = 1.70, col = PALETTE_EXTRA.FoliageDark },
+		{ ox = 0.0, oy = 1.15, oz = 0.0, d = 2.85, col = SchoolPalette.Courtyard.TreeFoliage },
+		{ ox = 1.10, oy = 0.85, oz = 0.55, d = 2.20, col = PALETTE_EXTRA.FoliageLight },
+		{ ox = -1.00, oy = 0.90, oz = 0.45, d = 2.15, col = PALETTE_EXTRA.FoliageDark },
+		{ ox = 0.25, oy = 0.82, oz = -1.05, d = 2.10, col = SchoolPalette.Courtyard.TreeFoliage },
+		{ ox = -0.35, oy = 1.65, oz = -0.25, d = 1.90, col = PALETTE_EXTRA.FoliageLight },
 	}
 	for i, b in ipairs(blobs) do
 		local pos = topPos
@@ -903,25 +1173,355 @@ local function makeShadeTree(
 	end
 end
 
-local function buildBaseGround(parent: Folder): ()
+-- Refined slender, naturally tapered Glodokan Tiang (Polyalthia longifolia) — graceful spire silhouette
+local function makeGlodokanTree(
+	parent: Instance,
+	name: string,
+	xM: number,
+	baseYM: number,
+	zM: number,
+	scale: number
+): ()
+	local tree = Instance.new("Model")
+	tree.Name = name
+	tree.Parent = parent
+
+	makeCylinder(
+		tree,
+		"PlanterCurb",
+		0.18 * STUDS,
+		0.76 * STUDS,
+		CFrame.new(xM * STUDS, (baseYM + 0.09) * STUDS, zM * STUDS),
+		SchoolPalette.Exterior.StairConcreteRiser,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	makeCylinder(
+		tree,
+		"PlanterSoil",
+		0.15 * STUDS,
+		0.60 * STUDS,
+		CFrame.new(xM * STUDS, (baseYM + 0.105) * STUDS, zM * STUDS),
+		PALETTE_EXTRA.BundEarth,
+		SchoolPalette.Materials.Earth,
+		false
+	)
+
+	local trunkH = 5.6 * scale
+	makeCylinder(
+		tree,
+		"Trunk",
+		trunkH * STUDS,
+		0.15 * scale * STUDS,
+		CFrame.new(xM * STUDS, (baseYM + trunkH / 2) * STUDS, zM * STUDS),
+		SchoolPalette.Courtyard.TreeTrunk,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+
+	-- 7 gracefully tapered narrow weeping tiers (organic rounded core + slender drooping sprays)
+	local tiers = {
+		{ y = 1.85, d = 0.86, h = 0.84, col = PALETTE_EXTRA.FoliageDark, spray = 4 },
+		{ y = 2.55, d = 0.94, h = 0.88, col = SchoolPalette.Courtyard.TreeFoliage, spray = 4 },
+		{ y = 3.28, d = 0.88, h = 0.86, col = PALETTE_EXTRA.FoliageLight, spray = 4 },
+		{ y = 4.00, d = 0.78, h = 0.82, col = SchoolPalette.Courtyard.TreeFoliage, spray = 3 },
+		{ y = 4.68, d = 0.64, h = 0.76, col = PALETTE_EXTRA.FoliageDark, spray = 3 },
+		{ y = 5.32, d = 0.48, h = 0.68, col = PALETTE_EXTRA.FoliageLight, spray = 3 },
+		{ y = 5.90, d = 0.30, h = 0.58, col = SchoolPalette.Courtyard.TreeFoliage, spray = 2 },
+	}
+	for i, tier in ipairs(tiers) do
+		local cy = (baseYM + tier.y * scale) * STUDS
+		local coreD = tier.d * scale * STUDS
+		-- Slightly elongated vertical ovoid core for slender cypress-like taper
+		local core = Instance.new("Part")
+		core.Name = "Core_" .. tostring(i)
+		core.Shape = Enum.PartType.Ball
+		core.Size = Vector3.new(coreD, coreD * 1.28, coreD)
+		core.CFrame = CFrame.new(xM * STUDS, cy, zM * STUDS)
+		core.Anchored = true
+		core.CanCollide = false
+		core.Color = tier.col
+		core.Material = SchoolPalette.Materials.Grass
+		core.Parent = tree
+
+		local yawBase = i * 0.85
+		for s = 1, tier.spray do
+			local yaw = yawBase + (s - 1) * (math.pi * 2 / tier.spray)
+			local dist = tier.d * 0.34 * scale * STUDS
+			local sx = xM * STUDS + math.cos(yaw) * dist
+			local sz = zM * STUDS + math.sin(yaw) * dist
+			local sprayCol = if (i + s) % 2 == 0
+				then PALETTE_EXTRA.FoliageLight
+				else SchoolPalette.Courtyard.TreeFoliage
+			local spray = Instance.new("Part")
+			spray.Name = "Droop_" .. tostring(i) .. "_" .. tostring(s)
+			spray.Shape = Enum.PartType.Ball
+			spray.Size = Vector3.new(
+				tier.d * 0.42 * scale * STUDS,
+				tier.h * 0.92 * scale * STUDS,
+				tier.d * 0.36 * scale * STUDS
+			)
+			spray.CFrame = CFrame.new(sx, cy - 0.14 * scale * STUDS, sz)
+				* CFrame.Angles(0, -yaw, math.rad(14))
+			spray.Anchored = true
+			spray.CanCollide = false
+			spray.Color = sprayCol
+			spray.Material = SchoolPalette.Materials.Grass
+			spray.Parent = tree
+		end
+	end
+end
+
+local function makeCoconutPalm(
+	parent: Instance,
+	name: string,
+	xM: number,
+	baseYM: number,
+	zM: number,
+	heightScale: number,
+	leanYaw: number,
+	leanAmount: number
+): ()
+	local palm = Instance.new("Model")
+	palm.Name = name
+	palm.Parent = parent
+
+	local segments = 5
+	local segLen = 1.75 * heightScale * STUDS
+	local basePos = Vector3.new(xM * STUDS, baseYM * STUDS, zM * STUDS)
+	local leanDir = Vector3.new(math.cos(leanYaw), 0, math.sin(leanYaw))
+
+	local curPos = basePos
+	for i = 1, segments do
+		local t = (i - 0.5) / segments
+		local tilt = leanAmount * (0.4 + t * 0.9)
+		local segDir = (Vector3.new(0, 1, 0) + leanDir * tilt).Unit
+		local nextPos = curPos + segDir * segLen
+		local mid = (curPos + nextPos) / 2
+		local diam = (0.38 - (i - 1) * 0.034) * STUDS
+		local up = segDir
+		local ref = if math.abs(up.Y) < 0.99 then Vector3.new(0, 1, 0) else Vector3.new(1, 0, 0)
+		local right = up:Cross(ref).Unit
+		local back = right:Cross(up).Unit
+		local cf = CFrame.fromMatrix(mid, right, up, back)
+
+		makeCylinder(
+			palm,
+			"TrunkSeg_" .. tostring(i),
+			segLen * 1.06,
+			diam,
+			cf,
+			SchoolPalette.Surroundings.CoconutTrunk,
+			SchoolPalette.Materials.Wood,
+			i == 1
+		)
+		curPos = nextPos
+	end
+
+	for c = 1, 3 do
+		local ang = (c - 1) * (math.pi * 2 / 3) + leanYaw
+		local offset = Vector3.new(math.cos(ang), -0.35, math.sin(ang)) * (0.35 * STUDS)
+		makeBall(
+			palm,
+			"Coconut_" .. tostring(c),
+			0.30 * STUDS,
+			CFrame.new(curPos + offset),
+			PALETTE_EXTRA.CoconutColor,
+			Enum.Material.SmoothPlastic,
+			false
+		)
+	end
+
+	local frondCount = 7
+	for f = 1, frondCount do
+		local yaw = (f - 1) * (math.pi * 2 / frondCount) + leanYaw * 0.5
+		local dir = Vector3.new(math.cos(yaw), 0, math.sin(yaw))
+		local frondPitch = if f % 2 == 0 then 0.34 else 0.16
+		local innerLen = 2.0 * heightScale * STUDS
+		local outerLen = 1.85 * heightScale * STUDS
+		local col = if f % 2 == 0
+			then SchoolPalette.Surroundings.CoconutFrond
+			else PALETTE_EXTRA.FoliageLight
+
+		local innerEnd = curPos
+			+ (dir * math.cos(frondPitch) + Vector3.new(0, math.sin(frondPitch), 0)) * innerLen
+		local innerMid = (curPos + innerEnd) / 2
+		MapUtils.makePart(
+			palm,
+			"FrondInner_" .. tostring(f),
+			Vector3.new(0.66 * STUDS, 0.08 * STUDS, innerLen),
+			CFrame.lookAt(innerMid, innerEnd),
+			col,
+			SchoolPalette.Materials.Grass,
+			false
+		)
+
+		local droopPitch = -0.38
+		local outerEnd = innerEnd
+			+ (dir * math.cos(droopPitch) + Vector3.new(0, math.sin(droopPitch), 0)) * outerLen
+		local outerMid = (innerEnd + outerEnd) / 2
+		MapUtils.makePart(
+			palm,
+			"FrondOuter_" .. tostring(f),
+			Vector3.new(0.44 * STUDS, 0.06 * STUDS, outerLen),
+			CFrame.lookAt(outerMid, outerEnd),
+			SchoolPalette.Surroundings.CoconutFrond,
+			SchoolPalette.Materials.Grass,
+			false
+		)
+	end
+end
+
+local function makeBushCluster(
+	parent: Instance,
+	name: string,
+	xM: number,
+	baseYM: number,
+	zM: number,
+	scale: number
+): ()
+	local bush = Instance.new("Model")
+	bush.Name = name
+	bush.Parent = parent
+
+	for i, b in ipairs({
+		{ ox = 0, oz = 0, d = 1.10, col = SchoolPalette.Courtyard.TreeFoliage },
+		{ ox = 0.50, oz = 0.24, d = 0.82, col = PALETTE_EXTRA.FoliageLight },
+		{ ox = -0.48, oz = -0.20, d = 0.88, col = PALETTE_EXTRA.FoliageDark },
+	}) do
+		local d = b.d * scale * STUDS
+		makeBall(
+			bush,
+			"Leaf_" .. tostring(i),
+			d,
+			CFrame.new(
+				(xM + b.ox * scale) * STUDS,
+				baseYM * STUDS + d * 0.34,
+				(zM + b.oz * scale) * STUDS
+			),
+			b.col,
+			SchoolPalette.Materials.Grass,
+			false
+		)
+	end
+end
+
+-- Base terrain with crisp cutout around the lower Y=0.0m school compound & lower Y=-0.25m western sawah!
+local function buildBaseGround(parent: Folder, bounds: LayoutBounds): ()
 	local folder = MapUtils.ensureFolder(parent, "BaseGround")
-	-- Top strictly at y = -0.05m so courtyard (0.0m) & road (0.02m) sit cleanly above
+
+	-- 1. School compound under-base strictly at top Y = -0.05 m (never buries Y = 0.0 m courtyard!)
 	MapUtils.makeBoxM(
 		folder,
-		"VillageGrassBase",
-		-80,
-		-80,
-		80,
-		80,
+		"SchoolCompoundUnderBase",
+		bounds.schoolXMin,
+		bounds.schoolZMin,
+		bounds.schoolXMax,
+		bounds.schoolZMax,
 		-1.25,
 		1.20,
 		PALETTE_EXTRA.BaseGrass,
 		SchoolPalette.Materials.Grass,
 		true
 	)
+
+	-- 2. East Village Ground (x = roadX2 .. 86, z = -86 .. 86) at top Y = GROUND_Y (0.37 m)
+	MapUtils.makeBoxM(
+		folder,
+		"EastVillageGround",
+		bounds.roadX2,
+		-86,
+		86,
+		86,
+		-1.25,
+		GROUND_Y + 1.25,
+		PALETTE_EXTRA.BaseGrass,
+		SchoolPalette.Materials.Grass,
+		true
+	)
+
+	-- 3. North Village Ground (West of road, North of school north wall) at top Y = GROUND_Y (0.37 m)
+	MapUtils.makeBoxM(
+		folder,
+		"NorthVillageGround",
+		bounds.schoolXMin,
+		-86,
+		bounds.roadX1,
+		bounds.schoolZMin,
+		-1.25,
+		GROUND_Y + 1.25,
+		PALETTE_EXTRA.BaseGrass,
+		SchoolPalette.Materials.Grass,
+		true
+	)
+
+	-- 4. South Village Ground (West of road, South of irrigation ditch) at top Y = GROUND_Y (0.37 m)
+	MapUtils.makeBoxM(
+		folder,
+		"SouthVillageGround",
+		bounds.schoolXMin,
+		bounds.ditchZ2,
+		bounds.roadX1,
+		86,
+		-1.25,
+		GROUND_Y + 1.25,
+		PALETTE_EXTRA.KebunGrass,
+		SchoolPalette.Materials.Grass,
+		true
+	)
+
+	-- 5. Under-ditch soil floor between school south edge and SouthVillageGround (top at Y = -0.15 m)
+	MapUtils.makeBoxM(
+		folder,
+		"SouthDitchBasinFloor",
+		bounds.schoolXMin,
+		bounds.schoolZMax,
+		bounds.roadX1,
+		bounds.ditchZ2,
+		-1.25,
+		1.10,
+		PALETTE_EXTRA.BundEarth,
+		SchoolPalette.Materials.Earth,
+		true
+	)
+
+	-- 6. West Sawah Basin (x = -86 .. schoolXMin, z = -86 .. 86) at top Y = SAWAH_Y (-0.25 m)
+	MapUtils.makeBoxM(
+		folder,
+		"WestSawahBasin",
+		-86,
+		-86,
+		bounds.schoolXMin,
+		86,
+		-1.45,
+		SAWAH_Y + 1.45,
+		PALETTE_EXTRA.BundEarth,
+		SchoolPalette.Materials.Earth,
+		true
+	)
+
+	-- Subtle earthen embankment transitions along the West edge of North & South elevated village ground
+	for idx, seg in ipairs({
+		{ z1 = -82, z2 = bounds.schoolZMin },
+		{ z1 = bounds.ditchZ2, z2 = 82 },
+	}) do
+		MapUtils.makeBoxM(
+			folder,
+			"WestEmbankment_" .. tostring(idx),
+			bounds.schoolXMin - 0.85,
+			seg.z1,
+			bounds.schoolXMin + 0.05,
+			seg.z2,
+			SAWAH_Y - 0.05,
+			0.35,
+			PALETTE_EXTRA.BundEarth,
+			SchoolPalette.Materials.Earth,
+			true
+		)
+	end
 end
 
-local function buildRoadSign(parent: Instance, xM: number, zM: number): ()
+local function buildRoadSign(parent: Instance, xM: number, baseYM: number, zM: number): ()
 	local sign = Instance.new("Model")
 	sign.Name = "RuralRoadSign"
 	sign.Parent = parent
@@ -931,7 +1531,7 @@ local function buildRoadSign(parent: Instance, xM: number, zM: number): ()
 		"Pole",
 		2.8 * STUDS,
 		0.08 * STUDS,
-		CFrame.new(xM * STUDS, 1.4 * STUDS, zM * STUDS),
+		CFrame.new(xM * STUDS, (baseYM + 1.4) * STUDS, zM * STUDS),
 		SchoolPalette.Mushola.TowerSteel,
 		Enum.Material.Metal,
 		true
@@ -940,7 +1540,7 @@ local function buildRoadSign(parent: Instance, xM: number, zM: number): ()
 		sign,
 		"Frame",
 		Vector3.new(0.08 * STUDS, 0.72 * STUDS, 1.68 * STUDS),
-		CFrame.new((xM - 0.04) * STUDS, 2.55 * STUDS, zM * STUDS),
+		CFrame.new((xM - 0.04) * STUDS, (baseYM + 2.55) * STUDS, zM * STUDS),
 		SchoolPalette.Exterior.SignBackground,
 		Enum.Material.SmoothPlastic,
 		false
@@ -949,7 +1549,7 @@ local function buildRoadSign(parent: Instance, xM: number, zM: number): ()
 		sign,
 		"Board",
 		Vector3.new(0.05 * STUDS, 0.62 * STUDS, 1.56 * STUDS),
-		CFrame.new((xM - 0.075) * STUDS, 2.55 * STUDS, zM * STUDS),
+		CFrame.new((xM - 0.075) * STUDS, (baseYM + 2.55) * STUDS, zM * STUDS),
 		PALETTE_EXTRA.SignBlue,
 		SchoolPalette.Exterior.SignBackground,
 		"DUSUN CIMPON\nTIRTOSARI - KRETEK",
@@ -962,6 +1562,7 @@ local function buildUtilityPole(
 	parent: Instance,
 	name: string,
 	poleX: number,
+	baseYM: number,
 	poleZ: number,
 	heightM: number,
 	isRustySteel: boolean,
@@ -979,7 +1580,6 @@ local function buildUtilityPole(
 		else SchoolPalette.Materials.Plinth
 	local diam = if isRustySteel then 0.16 else 0.22
 
-	-- Concrete collar base
 	MapUtils.makeBoxM(
 		poleModel,
 		"Base",
@@ -987,33 +1587,31 @@ local function buildUtilityPole(
 		poleZ - 0.14,
 		poleX + 0.14,
 		poleZ + 0.14,
-		-0.05,
-		0.36,
+		baseYM - 0.10,
+		0.38,
 		SchoolPalette.Exterior.StairConcreteRiser,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- Main shaft
 	makeCylinder(
 		poleModel,
 		"Shaft",
 		heightM * STUDS,
 		diam * STUDS,
-		CFrame.new(poleX * STUDS, (heightM / 2) * STUDS, poleZ * STUDS),
+		CFrame.new(poleX * STUDS, (baseYM + heightM / 2) * STUDS, poleZ * STUDS),
 		shaftCol,
 		shaftMat,
 		true
 	)
 
-	-- Iconic white band accents on rusty rural poles (matching 000816.png & 000914.png)
 	if isRustySteel then
-		for idx, bandY in ipairs({ 1.45, 1.85 }) do
+		for idx, bandOffset in ipairs({ 1.45, 1.88 }) do
 			makeCylinder(
 				poleModel,
 				"WhiteBand_" .. tostring(idx),
 				0.24 * STUDS,
 				(diam + 0.012) * STUDS,
-				CFrame.new(poleX * STUDS, bandY * STUDS, poleZ * STUDS),
+				CFrame.new(poleX * STUDS, (baseYM + bandOffset) * STUDS, poleZ * STUDS),
 				PALETTE_EXTRA.PoleBandWhite,
 				Enum.Material.SmoothPlastic,
 				false
@@ -1021,7 +1619,7 @@ local function buildUtilityPole(
 		end
 	end
 
-	local topY = heightM - 0.5
+	local topY = baseYM + heightM - 0.50
 	if withCrossarm then
 		MapUtils.makeBoxM(
 			poleModel,
@@ -1049,7 +1647,6 @@ local function buildUtilityPole(
 			)
 		end
 	else
-		-- Simple side bracket insulator for slender roadside cable pole
 		MapUtils.makeBoxM(
 			poleModel,
 			"TopBracket",
@@ -1066,173 +1663,241 @@ local function buildUtilityPole(
 	end
 end
 
-local function buildFrontRoad(parent: Folder): ()
+-- Plain weathered rural Bantul asphalt road at Y = +0.40 m (ZERO white center lines, ZERO "X" marks!)
+local function buildFrontRoadAndLanes(parent: Folder, bounds: LayoutBounds): ()
 	local folder = MapUtils.ensureFolder(parent, "JalanDepan")
+	local roadZMin = -80
+	local roadZMax = 74
 
-	-- Compacted gravel/dirt shoulders flanking the asphalt
-	MapUtils.makeBoxM(
-		folder,
-		"ShoulderWest",
-		-0.25,
-		-70,
-		0.43,
-		70,
-		-0.095,
-		0.10,
-		PALETTE_EXTRA.RoadShoulder,
-		SchoolPalette.Materials.Earth,
-		true
-	)
-	-- East shoulder split cleanly around Gang Timur (z = 21.5 .. 24.5)
-	MapUtils.makeBoxM(
-		folder,
-		"ShoulderEastNorth",
-		4.15,
-		-70,
-		5.05,
-		21.5,
-		-0.095,
-		0.10,
-		PALETTE_EXTRA.RoadShoulder,
-		SchoolPalette.Materials.Earth,
-		true
-	)
-	MapUtils.makeBoxM(
-		folder,
-		"ShoulderEastSouth",
-		4.15,
-		24.5,
-		5.05,
-		70,
-		-0.095,
-		0.10,
-		PALETTE_EXTRA.RoadShoulder,
-		SchoolPalette.Materials.Earth,
-		true
-	)
-
-	-- Main north-south asphalt road: x = 0.43 .. 4.15, z = -70 .. 70, top strictly at y = 0.02
+	-- Main north-south asphalt road: top strictly at Y = ROAD_Y (0.40 m)
 	MapUtils.makeBoxM(
 		folder,
 		"AsphaltRoad",
-		0.43,
-		-70,
-		4.15,
-		70,
-		-0.10,
-		0.12,
+		bounds.roadX1,
+		roadZMin,
+		bounds.roadX2,
+		roadZMax,
+		-0.25,
+		ROAD_Y + 0.25,
 		SchoolPalette.Surroundings.RoadAsphalt,
 		SchoolPalette.Materials.Asphalt,
 		true
 	)
 
-	-- East side alley (Gang Timur) branching east at z = 21.5 .. 24.5, x = 4.15 .. 35.0 (000758.png)
-	local alleyFolder = MapUtils.ensureFolder(folder, "GangTimur")
-	MapUtils.makeBoxM(
-		alleyFolder,
-		"AlleySurface",
-		4.15,
-		21.5,
-		35.0,
-		24.5,
-		-0.10,
-		0.115,
-		PALETTE_EXTRA.AlleySurface,
-		SchoolPalette.Materials.Asphalt,
-		true
-	)
-	MapUtils.makeBoxM(
-		alleyFolder,
-		"AlleyVergeNorth",
-		4.15,
-		21.1,
-		35.0,
-		21.5,
-		-0.095,
-		0.10,
-		PALETTE_EXTRA.RoadShoulder,
-		SchoolPalette.Materials.Earth,
-		true
-	)
-	MapUtils.makeBoxM(
-		alleyFolder,
-		"AlleyVergeSouth",
-		4.15,
-		24.5,
-		35.0,
-		24.9,
-		-0.095,
-		0.10,
-		PALETTE_EXTRA.RoadShoulder,
-		SchoolPalette.Materials.Earth,
-		true
-	)
-	-- Low concrete culvert edge lips at the alley junction (visible in 000758 & 000809)
-	MapUtils.makeBoxM(
-		alleyFolder,
-		"JunctionCulvertN",
-		4.20,
-		21.15,
-		4.78,
-		21.42,
-		-0.05,
-		0.22,
-		SchoolPalette.Exterior.StairConcreteRiser,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-	MapUtils.makeBoxM(
-		alleyFolder,
-		"JunctionCulvertS",
-		4.20,
-		24.58,
-		4.78,
-		24.85,
-		-0.05,
-		0.22,
-		SchoolPalette.Exterior.StairConcreteRiser,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-
-	-- Subtle dashed white center line
-	local centerX = (0.43 + 4.15) / 2
-	local dashesFolder = MapUtils.ensureFolder(folder, "CenterLineDashes")
-	local z = -67.5
-	local dashIdx = 1
-	while z < 66.5 do
+	-- Subtle rural wheel-wear tone variation (two soft darkened tire tracks + weathered patches, NO markings!)
+	local trackWidth = 0.62
+	local leftTrackX = bounds.roadX1 + (bounds.roadX2 - bounds.roadX1) * 0.28
+	local rightTrackX = bounds.roadX1 + (bounds.roadX2 - bounds.roadX1) * 0.72
+	for idx, tx in ipairs({ leftTrackX, rightTrackX }) do
 		MapUtils.makeBoxM(
-			dashesFolder,
-			"Dash_" .. tostring(dashIdx),
-			centerX - 0.05,
-			z,
-			centerX + 0.05,
-			z + 2.1,
-			0.021,
-			0.012,
-			SchoolPalette.Surroundings.RoadMarkingWhite,
-			Enum.Material.SmoothPlastic,
+			folder,
+			"WheelWearTrack_" .. tostring(idx),
+			tx - trackWidth / 2,
+			roadZMin + 2,
+			tx + trackWidth / 2,
+			roadZMax - 2,
+			ROAD_Y - 0.002,
+			0.006,
+			PALETTE_EXTRA.RoadWheelWear,
+			SchoolPalette.Materials.Asphalt,
 			false
 		)
-		z += 4.8
-		dashIdx += 1
+	end
+	local wearPatches = {
+		{ x1 = bounds.roadX1 + 0.4, x2 = bounds.roadX2 - 1.2, z1 = -26.0, z2 = -19.0 },
+		{ x1 = bounds.roadX1 + 1.1, x2 = bounds.roadX2 - 0.5, z1 = -6.0, z2 = 2.0 },
+		{ x1 = bounds.roadX1 + 0.6, x2 = bounds.roadX2 - 0.8, z1 = 16.0, z2 = 23.0 },
+		{ x1 = bounds.roadX1 + 0.9, x2 = bounds.roadX2 - 0.6, z1 = 31.0, z2 = 38.0 },
+	}
+	for i, wp in ipairs(wearPatches) do
+		MapUtils.makeBoxM(
+			folder,
+			"AsphaltPatch_" .. tostring(i),
+			wp.x1,
+			wp.z1,
+			wp.x2,
+			wp.z2,
+			ROAD_Y - 0.001,
+			0.005,
+			PALETTE_EXTRA.RoadPatchLight,
+			SchoolPalette.Materials.Asphalt,
+			false
+		)
 	end
 
-	-- East roadside utility poles + crossarms + overhead power cables (clear of Gang Timur)
+	-- Dusty sandy-earth shoulders on West side strictly outside school compound (never overlapping courtyard/gate!)
+	MapUtils.makeBoxM(
+		folder,
+		"ShoulderWestNorth",
+		bounds.roadX1 - 0.75,
+		roadZMin,
+		bounds.roadX1,
+		bounds.schoolZMin,
+		GROUND_Y - 0.04,
+		0.06,
+		PALETTE_EXTRA.RoadShoulder,
+		SchoolPalette.Materials.Earth,
+		true
+	)
+	MapUtils.makeBoxM(
+		folder,
+		"ShoulderWestSouth",
+		bounds.roadX1 - 0.75,
+		bounds.ditchZ2,
+		bounds.roadX1,
+		roadZMax,
+		GROUND_Y - 0.04,
+		0.06,
+		PALETTE_EXTRA.RoadShoulder,
+		SchoolPalette.Materials.Earth,
+		true
+	)
+
+	-- Dusty sandy-earth shoulders on East side split cleanly around Gang Utara & Gang Timur
+	local eastShoulderSpans = {
+		{ tag = "North", z1 = roadZMin, z2 = bounds.gangUtaraZ1 },
+		{ tag = "Mid", z1 = bounds.gangUtaraZ2, z2 = bounds.gangTimurZ1 },
+		{ tag = "South", z1 = bounds.gangTimurZ2, z2 = roadZMax },
+	}
+	for _, sp in ipairs(eastShoulderSpans) do
+		MapUtils.makeBoxM(
+			folder,
+			"ShoulderEast_" .. sp.tag,
+			bounds.roadX2,
+			sp.z1,
+			bounds.roadX2 + 0.88,
+			sp.z2,
+			GROUND_Y - 0.04,
+			0.06,
+			PALETTE_EXTRA.RoadShoulder,
+			SchoolPalette.Materials.Earth,
+			true
+		)
+	end
+
+	-- Concrete kampung village alleys branching East & weaving through Row 2/3 blocks
+	local lanesFolder = MapUtils.ensureFolder(folder, "GangKampung")
+
+	-- Gang Timur (main East village lane through lahan_kosong_selatan)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangTimurSurface",
+		bounds.roadX2,
+		bounds.gangTimurZ1,
+		58.0,
+		bounds.gangTimurZ2,
+		GROUND_Y - 0.06,
+		0.085,
+		PALETTE_EXTRA.AlleySurface,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	for idx, vz in ipairs({
+		{ z1 = bounds.gangTimurZ1 - 0.35, z2 = bounds.gangTimurZ1 },
+		{ z1 = bounds.gangTimurZ2, z2 = bounds.gangTimurZ2 + 0.35 },
+	}) do
+		MapUtils.makeBoxM(
+			lanesFolder,
+			"GangTimurVerge_" .. tostring(idx),
+			bounds.roadX2,
+			vz.z1,
+			58.0,
+			vz.z2,
+			GROUND_Y - 0.04,
+			0.055,
+			PALETTE_EXTRA.RoadShoulder,
+			SchoolPalette.Materials.Earth,
+			true
+		)
+	end
+	-- Concrete junction culvert lips at Gang Timur entrance (000758 & 000809)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangTimurCurbN",
+		bounds.roadX2 + 0.04,
+		bounds.gangTimurZ1 - 0.32,
+		bounds.roadX2 + 0.68,
+		bounds.gangTimurZ1 - 0.04,
+		GROUND_Y,
+		0.22,
+		SchoolPalette.Exterior.StairConcreteRiser,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangTimurCurbS",
+		bounds.roadX2 + 0.04,
+		bounds.gangTimurZ2 + 0.04,
+		bounds.roadX2 + 0.68,
+		bounds.gangTimurZ2 + 0.32,
+		GROUND_Y,
+		0.22,
+		SchoolPalette.Exterior.StairConcreteRiser,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Gang Utara (narrow concrete lane between seberang_rumah_1 and suro_garage leading to Bengkel LAS & Row 2/3)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangUtaraSurface",
+		bounds.roadX2,
+		bounds.gangUtaraZ1,
+		58.0,
+		bounds.gangUtaraZ2,
+		GROUND_Y - 0.06,
+		0.085,
+		PALETTE_EXTRA.AlleySurface,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Gang Dalam (North-South interior kampung lane separating Row 2 and Row 3 houses)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangDalamSurface",
+		bounds.gangDalamX1,
+		-64.0,
+		bounds.gangDalamX2,
+		56.0,
+		GROUND_Y - 0.06,
+		0.085,
+		PALETTE_EXTRA.AlleySurface,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Gang Tengah (narrow East-West lane bisecting Row 3 residential block)
+	MapUtils.makeBoxM(
+		lanesFolder,
+		"GangTengahSurface",
+		bounds.gangDalamX2,
+		-2.4,
+		58.0,
+		-0.2,
+		GROUND_Y - 0.06,
+		0.085,
+		PALETTE_EXTRA.AlleySurface,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Utility Poles & Sagging Overhead Power Cables along the elevated road (Y = ROAD_Y)
 	local polesFolder = MapUtils.ensureFolder(folder, "UtilityPoles")
-	local eastPoleX = 4.55
+	local eastPoleX = bounds.roadX2 + 0.48
 	local eastPoles = {
-		{ z = -56.0, rusty = false },
-		{ z = -40.0, rusty = true },
-		{ z = -23.6, rusty = false },
-		{ z = -8.2, rusty = true },
-		{ z = 4.3, rusty = false },
-		{ z = 20.6, rusty = true },
-		{ z = 36.5, rusty = false },
-		{ z = 54.0, rusty = true },
+		{ z = -66.0, rusty = false },
+		{ z = -48.5, rusty = true },
+		{ z = -33.2, rusty = false },
+		{ z = -15.0, rusty = true },
+		{ z = 4.6, rusty = false },
+		{ z = 22.8, rusty = true },
+		{ z = 39.0, rusty = false },
+		{ z = 58.0, rusty = true },
 	}
 	local eastHeight = 7.9
-	local eastWireY = eastHeight - 0.35
+	local eastWireY = ROAD_Y + eastHeight - 0.35
 	local wireOffsetsX = { -0.58, 0, 0.58 }
 
 	for i, ep in ipairs(eastPoles) do
@@ -1240,6 +1905,7 @@ local function buildFrontRoad(parent: Folder): ()
 			polesFolder,
 			"EastPole_" .. tostring(i),
 			eastPoleX,
+			ROAD_Y,
 			ep.z,
 			eastHeight,
 			ep.rusty,
@@ -1255,25 +1921,31 @@ local function buildFrontRoad(parent: Folder): ()
 					"EastCable_" .. tostring(i) .. "_" .. tostring(j),
 					a,
 					b,
-					1.25,
+					1.20,
 					4
 				)
 			end
 		end
 	end
 
-	-- West roadside rusty red-white utility poles (matching 000816.png & 000914.png!)
-	-- Placed right outside school wall corner (z = -23.0) & Perpustakaan fence (z = 9.8)
-	local westPoleX = 0.34
-	local westPoleZs = { -38.0, -23.0, 9.8, 25.5 }
+	-- West roadside rusty steel poles with white bands (000816 & 000914), strictly clear of gate & Mushola canopy!
+	local westPoleX = bounds.roadX1 - 0.14
+	local westPoleZs = {
+		-49.0,
+		bounds.musholaZMin - 0.55,
+		bounds.perpusZMin + 2.2,
+		bounds.ditchZ2 + 1.8,
+		52.0,
+	}
 	local westHeight = 7.0
-	local westWireY = westHeight - 0.52
+	local westWireY = ROAD_Y + westHeight - 0.52
 
 	for i, wz in ipairs(westPoleZs) do
 		buildUtilityPole(
 			polesFolder,
 			"WestRustyPole_" .. tostring(i),
 			westPoleX,
+			ROAD_Y,
 			wz,
 			westHeight,
 			true,
@@ -1289,106 +1961,283 @@ local function buildFrontRoad(parent: Folder): ()
 					"WestCable_" .. tostring(i) .. "_" .. tostring(j),
 					a,
 					b,
-					1.35,
+					1.30,
 					4
 				)
 			end
 		end
 	end
 
-	-- Rural Bantul road signboard (gate-edge traffic cone is built in PropBuilder)
-	buildRoadSign(folder, 4.72, -23.4)
+	-- Rural Dusun Cimpon road signboard on East verge north of seberang_rumah_1
+	buildRoadSign(folder, bounds.roadX2 + 0.58, ROAD_Y, bounds.gangUtaraZ1 - 0.9)
 end
 
-local function buildSawahBarat(parent: Folder): ()
-	local folder = MapUtils.ensureFolder(parent, "SawahBarat")
+-- Concrete East-West irrigation ditch (selokan) right south of parkiran_sepeda (000809.png)
+local function buildSouthIrrigationDitch(parent: Folder, bounds: LayoutBounds): ()
+	local model = Instance.new("Model")
+	model.Name = "SelokanSelatanNeighborhood"
+	model.Parent = parent
 
-	-- Narrow back dirt walkway between school back wall (x = -19.57) and sawah edge
+	local wallCol = SchoolPalette.Exterior.WeatheredWallGrey
+	local parapetCol = SchoolPalette.Courtyard.PodiumConcrete
+	local bedCol = SchoolPalette.Exterior.StairConcreteRiser
+	local capCol = SchoolPalette.Exterior.StairConcreteTread
+	local waterCol = SchoolPalette.Surroundings.DitchWater
+
+	local z1 = bounds.ditchZ1
+	local z2 = bounds.ditchZ2
+	local wallT = 0.20
+
+	-- Open concrete channel segments West (to sawah) and East (into kebun/lahan) of the road culvert
+	local segments = {
+		{ tag = "West", x1 = bounds.schoolXMin - 1.2, x2 = bounds.roadX1 - 0.04 },
+		{ tag = "East", x1 = bounds.roadX2 + 0.04, x2 = bounds.roadX2 + 13.5 },
+	}
+	for _, seg in ipairs(segments) do
+		-- North & South concrete retaining walls bridging down from ROAD_Y (0.40 m) to bed (-0.14 m)
+		MapUtils.makeBoxM(
+			model,
+			"WallNorth_" .. seg.tag,
+			seg.x1,
+			z1,
+			seg.x2,
+			z1 + wallT,
+			-0.16,
+			ROAD_Y + 0.14,
+			wallCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"WallSouth_" .. seg.tag,
+			seg.x1,
+			z2 - wallT,
+			seg.x2,
+			z2,
+			-0.16,
+			ROAD_Y + 0.14,
+			wallCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		-- Channel floor bed & recessed ditch water at Y = -0.05 m
+		MapUtils.makeBoxM(
+			model,
+			"Bed_" .. seg.tag,
+			seg.x1,
+			z1 + wallT,
+			seg.x2,
+			z2 - wallT,
+			-0.16,
+			0.06,
+			bedCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"Water_" .. seg.tag,
+			seg.x1 + 0.04,
+			z1 + wallT + 0.03,
+			seg.x2 - 0.04,
+			z2 - wallT - 0.03,
+			-0.10,
+			0.05,
+			waterCol,
+			Enum.Material.Glass,
+			false,
+			0.25
+		)
+	end
+
+	-- Concrete roadside culvert kerbs on West & East road edges over the ditch (matching 000809.png!)
+	for _, side in ipairs({
+		{ tag = "West", x1 = bounds.roadX1 - 0.24, x2 = bounds.roadX1 + 0.02 },
+		{ tag = "East", x1 = bounds.roadX2 - 0.02, x2 = bounds.roadX2 + 0.24 },
+	}) do
+		MapUtils.makeBoxM(
+			model,
+			"CulvertKerb_" .. side.tag,
+			side.x1,
+			z1 - 0.14,
+			side.x2,
+			z2 + 0.14,
+			ROAD_Y - 0.04,
+			0.36,
+			parapetCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"CulvertCap_" .. side.tag,
+			side.x1 - 0.02,
+			z1 - 0.16,
+			side.x2 + 0.02,
+			z2 + 0.16,
+			ROAD_Y + 0.32,
+			0.05,
+			capCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+	end
+	-- Southwest concrete wing abutment (visible at lower left of 000809.png)
+	MapUtils.makeBoxM(
+		model,
+		"CulvertWingSW",
+		bounds.roadX1 - 0.62,
+		z2 - 0.24,
+		bounds.roadX1 - 0.24,
+		z2 + 0.16,
+		ROAD_Y - 0.12,
+		0.32,
+		wallCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+end
+
+-- Authentic Kretek/Bantul agricultural fields West of school (ground Y = -0.25 m, textured crop rows & gubuk sawah)
+local function buildSawahBarat(parent: Folder, bounds: LayoutBounds): ()
+	local folder = MapUtils.ensureFolder(parent, "SawahBarat")
+	local sawahEastEdge = bounds.schoolXMin - 1.35
+
+	-- Back earthen service path & narrow irrigation stream right along school back wall
 	MapUtils.makeBoxM(
 		folder,
-		"BackDirtPath",
-		-20.95,
-		-32,
-		-19.55,
-		26,
-		-0.08,
-		0.09,
+		"BackEarthenPath",
+		bounds.schoolXMin - 0.60,
+		bounds.schoolZMin - 2.0,
+		bounds.schoolXMin + 0.05,
+		bounds.schoolZMax + 1.0,
+		SAWAH_Y - 0.02,
+		0.22,
 		PALETTE_EXTRA.DirtPath,
 		SchoolPalette.Materials.Earth,
 		true
 	)
+	MapUtils.makeBoxM(
+		folder,
+		"SawahIrrigationStream",
+		sawahEastEdge + 0.08,
+		-50.0,
+		bounds.schoolXMin - 0.62,
+		50.0,
+		SAWAH_Y - 0.04,
+		0.06,
+		SchoolPalette.Surroundings.DitchWater,
+		Enum.Material.Glass,
+		false,
+		0.30
+	)
+	-- Rustic wooden plank footbridge across the narrow sawah stream behind Selasar Tengah
+	MapUtils.makeBoxM(
+		folder,
+		"SawahFootbridge",
+		sawahEastEdge - 0.25,
+		-2.2,
+		bounds.schoolXMin - 0.35,
+		-0.5,
+		SAWAH_Y + 0.14,
+		0.09,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.WoodPlanks,
+		true
+	)
 
-	-- Terraced paddy grid: x = -55 .. -20.85, z = -45 .. 45
-	local cols = { -55.0, -46.5, -38.0, -29.5, -20.85 }
-	local rows = { -45.0, -30.0, -15.0, 0.0, 15.0, 30.0, 45.0 }
-	local bundWidth = 0.42
-	local colors = {
-		SchoolPalette.Surroundings.SawahGreenYoung,
-		SchoolPalette.Surroundings.SawahGreenDeep,
-		SchoolPalette.Surroundings.SawahEarthBrown,
-	}
+	-- Agricultural plot grid (matching 01_satelit_google_maps.jpg striped rice & shallot/vegetable beds!)
+	local cols = { -70.0, -59.5, -49.0, -38.5, sawahEastEdge }
+	local rows = { -50.0, -34.0, -18.0, -2.0, 14.0, 30.0, 48.0 }
+	local bundW = 0.52
 
 	local plotIdx = 1
 	for c = 1, #cols - 1 do
 		for r = 1, #rows - 1 do
 			local x1, x2 = cols[c], cols[c + 1]
 			local z1, z2 = rows[r], rows[r + 1]
-			local plotTopY = 0.04 + (c - 1) * 0.035 + ((r % 2) * 0.02)
-			local colorIndex = ((c * 2 + r) % 3) + 1
-			local plotColor = colors[colorIndex]
-			local isMuddy = colorIndex == 3
-			local mat = if isMuddy
-				then SchoolPalette.Materials.Earth
-				else SchoolPalette.Materials.Grass
+			local px1 = x1 + bundW / 2
+			local px2 = x2 - bundW / 2
+			local pz1 = z1 + bundW / 2
+			local pz2 = z2 - bundW / 2
+			local mode = (c * 2 + r) % 3 -- 0: young rice, 1: deep rice, 2: raised Bantul shallot/vegetable beds
+			local plotY = SAWAH_Y + 0.02 + ((c % 2) * 0.03)
 
-			MapUtils.makeBoxM(
-				folder,
-				"PaddyPlot_" .. tostring(plotIdx),
-				x1 + bundWidth / 2,
-				z1 + bundWidth / 2,
-				x2 - bundWidth / 2,
-				z2 - bundWidth / 2,
-				-0.12,
-				plotTopY + 0.12,
-				plotColor,
-				mat,
-				true
-			)
-
-			if isMuddy then
+			if mode == 2 then
+				-- Rich brown tilled soil base with raised lush green vegetable/shallot beds
 				MapUtils.makeBoxM(
 					folder,
-					"PaddyWater_" .. tostring(plotIdx),
-					x1 + bundWidth / 2 + 0.25,
-					z1 + bundWidth / 2 + 0.25,
-					x2 - bundWidth / 2 - 0.25,
-					z2 - bundWidth / 2 - 0.25,
-					plotTopY + 0.005,
-					0.02,
-					PALETTE_EXTRA.PaddyWaterSheen,
-					Enum.Material.Glass,
-					false,
-					0.55
+					"VegPlotBase_" .. tostring(plotIdx),
+					px1,
+					pz1,
+					px2,
+					pz2,
+					SAWAH_Y - 0.08,
+					(plotY - SAWAH_Y) + 0.08,
+					SchoolPalette.Surroundings.SawahEarthBrown,
+					SchoolPalette.Materials.Earth,
+					true
 				)
-			elseif c == #cols - 1 and r >= 2 and r <= 5 then
-				local stripColor = if colorIndex == 1
-					then SchoolPalette.Surroundings.SawahGreenDeep
-					else SchoolPalette.Surroundings.SawahGreenYoung
-				for s = 1, 3 do
-					local sz = z1 + (z2 - z1) * (s / 4)
+				local bedCount = 4
+				local dz = (pz2 - pz1 - 0.8) / bedCount
+				for b = 1, bedCount do
+					local bz1 = pz1 + 0.4 + (b - 1) * dz
+					local bz2 = bz1 + dz * 0.62
 					MapUtils.makeBoxM(
 						folder,
-						"PaddyRow_" .. tostring(plotIdx) .. "_" .. tostring(s),
-						x1 + 0.6,
-						sz - 0.32,
-						x2 - 0.6,
-						sz + 0.32,
-						plotTopY,
-						0.12,
-						stripColor,
+						"CropBed_" .. tostring(plotIdx) .. "_" .. tostring(b),
+						px1 + 0.45,
+						bz1,
+						px2 - 0.45,
+						bz2,
+						plotY,
+						0.16,
+						if (b + c) % 2 == 0
+							then SchoolPalette.Surroundings.SawahGreenYoung
+							else SchoolPalette.Surroundings.SawahGreenDeep,
 						SchoolPalette.Materials.Grass,
 						false
 					)
+				end
+			else
+				local baseCol = if mode == 0
+					then SchoolPalette.Surroundings.SawahGreenYoung
+					else SchoolPalette.Surroundings.SawahGreenDeep
+				local rowCol = if mode == 0
+					then SchoolPalette.Surroundings.SawahGreenDeep
+					else SchoolPalette.Surroundings.SawahGreenYoung
+				MapUtils.makeBoxM(
+					folder,
+					"RicePlot_" .. tostring(plotIdx),
+					px1,
+					pz1,
+					px2,
+					pz2,
+					SAWAH_Y - 0.08,
+					(plotY - SAWAH_Y) + 0.12,
+					baseCol,
+					SchoolPalette.Materials.Grass,
+					true
+				)
+				-- Add textured planted rice rows on the near & mid columns for crisp visual depth
+				if c >= 2 then
+					for s = 1, 3 do
+						local sz = pz1 + (pz2 - pz1) * (s / 4)
+						MapUtils.makeBoxM(
+							folder,
+							"RiceStrip_" .. tostring(plotIdx) .. "_" .. tostring(s),
+							px1 + 0.55,
+							sz - 0.42,
+							px2 - 0.55,
+							sz + 0.42,
+							plotY + 0.04,
+							0.14,
+							rowCol,
+							SchoolPalette.Materials.Grass,
+							false
+						)
+					end
 				end
 			end
 
@@ -1396,15 +2245,16 @@ local function buildSawahBarat(parent: Folder): ()
 		end
 	end
 
+	-- Raised earthen walking bunds (galengan) between plots
 	for i, bx in ipairs(cols) do
 		MapUtils.makeBoxM(
 			folder,
-			"BundNS_" .. tostring(i),
-			bx - bundWidth / 2,
-			-45.2,
-			bx + bundWidth / 2,
-			45.2,
-			-0.08,
+			"GalenganNS_" .. tostring(i),
+			bx - bundW / 2,
+			-50.2,
+			bx + bundW / 2,
+			48.2,
+			SAWAH_Y - 0.05,
 			0.34,
 			PALETTE_EXTRA.BundEarth,
 			SchoolPalette.Materials.Earth,
@@ -1414,47 +2264,125 @@ local function buildSawahBarat(parent: Folder): ()
 	for i, bz in ipairs(rows) do
 		MapUtils.makeBoxM(
 			folder,
-			"BundEW_" .. tostring(i),
-			-55.2,
-			bz - bundWidth / 2,
-			-20.65,
-			bz + bundWidth / 2,
-			-0.08,
+			"GalenganEW_" .. tostring(i),
+			-70.2,
+			bz - bundW / 2,
+			sawahEastEdge + 0.25,
+			bz + bundW / 2,
+			SAWAH_Y - 0.05,
 			0.34,
 			PALETTE_EXTRA.BundEarth,
 			SchoolPalette.Materials.Earth,
 			true
 		)
 	end
+
+	-- Rustic bamboo/wood farmer shelter (Gubuk / Saung Sawah) overlooking the paddies
+	local gubuk = Instance.new("Model")
+	gubuk.Name = "GubukSawah"
+	gubuk.Parent = folder
+	local gx1, gz1 = -39.6, 12.6
+	local gx2, gz2 = -36.8, 15.2
+	local gBaseY = SAWAH_Y + 0.12
+	local deckY = gBaseY + 0.72
+	local eaveY = deckY + 1.85
+
+	-- 4 bamboo stilts & slatted bamboo sitting platform
+	for idx, pt in ipairs({
+		{ x = gx1 + 0.15, z = gz1 + 0.15 },
+		{ x = gx2 - 0.15, z = gz1 + 0.15 },
+		{ x = gx1 + 0.15, z = gz2 - 0.15 },
+		{ x = gx2 - 0.15, z = gz2 - 0.15 },
+	}) do
+		makeCylinder(
+			gubuk,
+			"Stilt_" .. tostring(idx),
+			(eaveY - gBaseY) * STUDS,
+			0.11 * STUDS,
+			CFrame.new(pt.x * STUDS, ((gBaseY + eaveY) / 2) * STUDS, pt.z * STUDS),
+			SchoolPalette.Surroundings.BambooFence,
+			SchoolPalette.Materials.Wood,
+			true
+		)
+	end
+	MapUtils.makeBoxM(
+		gubuk,
+		"BambooDeck",
+		gx1,
+		gz1,
+		gx2,
+		gz2,
+		deckY - 0.10,
+		0.12,
+		SchoolPalette.Surroundings.BambooFence,
+		SchoolPalette.Materials.WoodPlanks,
+		true
+	)
+	MapUtils.makeBoxM(
+		gubuk,
+		"BackRail",
+		gx1,
+		gz1,
+		gx1 + 0.09,
+		gz2,
+		deckY + 0.42,
+		0.08,
+		PALETTE_EXTRA.BambooShade,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	makeHouseGableRoof(
+		gubuk,
+		"GubukRoof",
+		gx1,
+		gz1,
+		gx2,
+		gz2,
+		eaveY,
+		0.95,
+		0.45,
+		true,
+		PALETTE_EXTRA.HouseRoofAged,
+		SchoolPalette.Exterior.RoofTerracottaRidge,
+		SchoolPalette.Materials.Roof
+	)
 end
 
-local function buildVillageHouse(
+-- Versatile, authentic rural Javanese kampung house builder (supports gable & limasan roofs, all 4 facings, yard walls & props)
+local function buildKampungHouse(
 	parent: Instance,
 	name: string,
 	x1: number,
 	z1: number,
 	x2: number,
 	z2: number,
-	floorElev: number,
-	wallHeight: number,
-	frontFacingWest: boolean,
-	wallColor: Color3,
-	withFence: boolean
+	baseGroundY: number,
+	style: HouseStyle
 ): ()
 	local model = Instance.new("Model")
 	model.Name = name
 	model.Parent = parent
 
-	local verandaDepth = 1.45
-	local bodyX1 = if frontFacingWest then x1 + verandaDepth else x1
-	local bodyX2 = if frontFacingWest then x2 else x2 - verandaDepth
-	local frontX = if frontFacingWest then bodyX1 else bodyX2
-	local verandaEdgeX = if frontFacingWest then x1 else x2
-	local faceSign = if frontFacingWest then -1 else 1
-	local midZ = (z1 + z2) / 2
-	local roofEaveY = floorElev + wallHeight
-	local roofPitch = 1.75
+	local floorOffset = style.floorOffsetM or 0.24
+	local floorY = baseGroundY + floorOffset
+	local wallH = style.wallHeightM or 3.35
+	local verandaD = 1.40
+	local roofEaveY = floorY + wallH
+	local roofPitch = 1.70
+	local roofColor = style.roofColor or SchoolPalette.Surroundings.HouseRoofTerracotta
 
+	local bodyX1, bodyX2, bodyZ1, bodyZ2 = x1, x2, z1, z2
+	if style.facing == "W" then
+		bodyX1 = x1 + verandaD
+	elseif style.facing == "E" then
+		bodyX2 = x2 - verandaD
+	elseif style.facing == "N" then
+		bodyZ1 = z1 + verandaD
+	else
+		bodyZ2 = z2 - verandaD
+	end
+
+	-- Plinth + Main Body + Dark Base Skirt
 	MapUtils.makeBoxM(
 		model,
 		"Plinth",
@@ -1462,8 +2390,8 @@ local function buildVillageHouse(
 		z1,
 		x2,
 		z2,
-		-0.08,
-		floorElev + 0.08,
+		baseGroundY - 0.12,
+		floorOffset + 0.12,
 		PALETTE_EXTRA.HousePlinth,
 		SchoolPalette.Materials.Plinth,
 		true
@@ -1472,12 +2400,12 @@ local function buildVillageHouse(
 		model,
 		"Body",
 		bodyX1,
-		z1,
+		bodyZ1,
 		bodyX2,
-		z2,
-		floorElev,
-		wallHeight,
-		wallColor,
+		bodyZ2,
+		floorY,
+		wallH,
+		style.wallColor,
 		SchoolPalette.Materials.Wall,
 		true
 	)
@@ -1485,337 +2413,526 @@ local function buildVillageHouse(
 		model,
 		"BaseSkirt",
 		bodyX1 - 0.03,
-		z1 - 0.03,
+		bodyZ1 - 0.03,
 		bodyX2 + 0.03,
-		z2 + 0.03,
-		floorElev,
+		bodyZ2 + 0.03,
+		floorY,
 		0.45,
 		SchoolPalette.Exterior.StairConcreteRiser,
 		SchoolPalette.Materials.Plinth,
 		false
 	)
 
-	local colCount = 3
-	for i = 0, colCount - 1 do
-		local cz = z1 + 0.45 + (z2 - z1 - 0.9) * (i / (colCount - 1))
-		MapUtils.makeBoxM(
-			model,
-			"VerandaCol_" .. tostring(i + 1),
-			verandaEdgeX - 0.14,
-			cz - 0.14,
-			verandaEdgeX + 0.14,
-			cz + 0.14,
-			floorElev,
-			wallHeight - 0.15,
-			PALETTE_EXTRA.HouseWallWhite,
-			SchoolPalette.Materials.Wall,
-			true
-		)
-	end
-	MapUtils.makeBoxM(
-		model,
-		"VerandaBeam",
-		verandaEdgeX - 0.16,
-		z1,
-		verandaEdgeX + 0.16,
-		z2,
-		roofEaveY - 0.25,
-		0.25,
-		PALETTE_EXTRA.HouseWallWhite,
-		SchoolPalette.Materials.Wall,
-		false
-	)
+	-- Front Veranda Columns, Beam, Door, Entry Step & Framed Windows
+	local midX = (x1 + x2) / 2
+	local midZ = (z1 + z2) / 2
+	if style.facing == "W" or style.facing == "E" then
+		local edgeX = if style.facing == "W" then x1 + 0.14 else x2 - 0.14
+		local frontX = if style.facing == "W" then bodyX1 else bodyX2
+		local sign = if style.facing == "W" then -1 else 1
+		local winRot = if style.facing == "W" then math.pi / 2 else -math.pi / 2
 
-	MapUtils.makeBoxM(
-		model,
-		"EntryStep",
-		verandaEdgeX + faceSign * 0.25 - 0.22,
-		midZ - 0.85,
-		verandaEdgeX + faceSign * 0.25 + 0.22,
-		midZ + 0.85,
-		-0.05,
-		floorElev * 0.55 + 0.05,
-		SchoolPalette.Exterior.StairConcreteTread,
-		SchoolPalette.Materials.Stair,
-		true
-	)
-
-	local doorCf =
-		CFrame.new((frontX + faceSign * 0.04) * STUDS, (floorElev + 1.05) * STUDS, midZ * STUDS)
-	MapUtils.makePart(
-		model,
-		"FrontDoor",
-		Vector3.new(0.14 * STUDS, 2.1 * STUDS, 1.05 * STUDS),
-		doorCf,
-		SchoolPalette.Exterior.WoodDoor,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	local windowRot = if frontFacingWest then math.pi / 2 else -math.pi / 2
-	if (z2 - z1) >= 6.5 then
-		for _, offZ in ipairs({ -2.2, 2.2 }) do
-			if midZ + offZ > z1 + 0.9 and midZ + offZ < z2 - 0.9 then
-				MapUtils.makeWindow(
-					model,
-					"FrontWindow_" .. (if offZ < 0 then "N" else "S"),
-					CFrame.new(
-						(frontX + faceSign * 0.05) * STUDS,
-						(floorElev + 1.55) * STUDS,
-						(midZ + offZ) * STUDS
-					) * CFrame.Angles(0, windowRot, 0),
-					1.5,
-					1.2
-				)
-			end
-		end
-	end
-
-	MapUtils.makeGableRoof(
-		model,
-		"Roof",
-		x1,
-		z1,
-		x2,
-		z2,
-		roofEaveY,
-		roofPitch,
-		0.55,
-		true,
-		SchoolPalette.Surroundings.HouseRoofTerracotta,
-		SchoolPalette.Exterior.RoofTerracottaRidge,
-		SchoolPalette.Materials.Roof
-	)
-	makeGableInfill(
-		model,
-		"GableWall",
-		x1,
-		z1,
-		x2,
-		z2,
-		roofEaveY,
-		roofPitch,
-		true,
-		wallColor,
-		SchoolPalette.Materials.Wall
-	)
-
-	if withFence then
-		local fenceX = verandaEdgeX + faceSign * 0.45
-		local openingHalf = 1.15
-		if midZ - openingHalf > z1 + 0.2 then
+		for i = 0, 2 do
+			local cz = z1 + 0.45 + (z2 - z1 - 0.90) * (i / 2)
 			MapUtils.makeBoxM(
 				model,
-				"YardFenceNorth",
-				fenceX - 0.1,
-				z1,
-				fenceX + 0.1,
-				midZ - openingHalf,
-				-0.05,
-				0.95,
-				PALETTE_EXTRA.FenceCream,
-				SchoolPalette.Materials.Wall,
-				true
-			)
-		end
-		if z2 > midZ + openingHalf + 0.2 then
-			MapUtils.makeBoxM(
-				model,
-				"YardFenceSouth",
-				fenceX - 0.1,
-				midZ + openingHalf,
-				fenceX + 0.1,
-				z2,
-				-0.05,
-				0.95,
-				PALETTE_EXTRA.FenceCream,
-				SchoolPalette.Materials.Wall,
-				true
-			)
-		end
-		for _, pz in ipairs({ midZ - openingHalf, midZ + openingHalf }) do
-			MapUtils.makeBoxM(
-				model,
-				"FencePillar",
-				fenceX - 0.18,
-				pz - 0.18,
-				fenceX + 0.18,
-				pz + 0.18,
-				-0.05,
-				1.25,
+				"Col_" .. tostring(i + 1),
+				edgeX - 0.13,
+				cz - 0.13,
+				edgeX + 0.13,
+				cz + 0.13,
+				floorY,
+				wallH - 0.16,
 				PALETTE_EXTRA.HouseWallWhite,
 				SchoolPalette.Materials.Wall,
 				true
 			)
 		end
+		MapUtils.makeBoxM(
+			model,
+			"VerandaBeam",
+			edgeX - 0.15,
+			z1,
+			edgeX + 0.15,
+			z2,
+			roofEaveY - 0.24,
+			0.24,
+			PALETTE_EXTRA.HouseWallWhite,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"EntryStep",
+			edgeX + sign * 0.24 - 0.22,
+			midZ - 0.85,
+			edgeX + sign * 0.24 + 0.22,
+			midZ + 0.85,
+			baseGroundY - 0.05,
+			floorOffset * 0.55 + 0.05,
+			SchoolPalette.Exterior.StairConcreteTread,
+			SchoolPalette.Materials.Stair,
+			true
+		)
+		MapUtils.makePart(
+			model,
+			"FrontDoor",
+			Vector3.new(0.14 * STUDS, 2.05 * STUDS, 1.02 * STUDS),
+			CFrame.new((frontX + sign * 0.04) * STUDS, (floorY + 1.025) * STUDS, midZ * STUDS),
+			SchoolPalette.Exterior.WoodDoor,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+		if (z2 - z1) >= 6.2 then
+			for _, offZ in ipairs({ -2.15, 2.15 }) do
+				if midZ + offZ > z1 + 0.85 and midZ + offZ < z2 - 0.85 then
+					makeSimpleWindow(
+						model,
+						"Win_" .. (if offZ < 0 then "N" else "S"),
+						CFrame.new(
+							(frontX + sign * 0.05) * STUDS,
+							(floorY + 1.50) * STUDS,
+							(midZ + offZ) * STUDS
+						) * CFrame.Angles(0, winRot, 0),
+						1.45,
+						1.18
+					)
+				end
+			end
+		end
+
+		if style.withYardWall then
+			local fenceX = edgeX + sign * 1.15
+			local gap = 1.15
+			if midZ - gap > z1 + 0.2 then
+				MapUtils.makeBoxM(
+					model,
+					"YardWallN",
+					fenceX - 0.10,
+					z1,
+					fenceX + 0.10,
+					midZ - gap,
+					baseGroundY - 0.05,
+					1.02,
+					PALETTE_EXTRA.FenceCream,
+					SchoolPalette.Materials.Wall,
+					true
+				)
+			end
+			if z2 > midZ + gap + 0.2 then
+				MapUtils.makeBoxM(
+					model,
+					"YardWallS",
+					fenceX - 0.10,
+					midZ + gap,
+					fenceX + 0.10,
+					z2,
+					baseGroundY - 0.05,
+					1.02,
+					PALETTE_EXTRA.FenceCream,
+					SchoolPalette.Materials.Wall,
+					true
+				)
+			end
+			for idx, pz in ipairs({ midZ - gap, midZ + gap }) do
+				MapUtils.makeBoxM(
+					model,
+					"GatePost_" .. tostring(idx),
+					fenceX - 0.17,
+					pz - 0.17,
+					fenceX + 0.17,
+					pz + 0.17,
+					baseGroundY - 0.05,
+					1.28,
+					PALETTE_EXTRA.HouseWallWhite,
+					SchoolPalette.Materials.Plinth,
+					true
+				)
+			end
+		end
+
+		if style.withMotorbike then
+			makeMotorbike(
+				model,
+				"Scooter",
+				edgeX + sign * 0.72,
+				baseGroundY + 0.02,
+				z1 + 1.65,
+				if style.facing == "W" then math.rad(78) else math.rad(-78),
+				SchoolPalette.Surroundings.MaroonFoldingDoor
+			)
+		end
+		if style.withPots then
+			makePottedPlant(
+				model,
+				"PorchPot1",
+				edgeX - sign * 0.18,
+				floorY,
+				z1 + 1.35,
+				PALETTE_EXTRA.PotTerracotta,
+				PALETTE_EXTRA.FlowerRed,
+				0.95
+			)
+			makePottedPlant(
+				model,
+				"PorchPot2",
+				edgeX - sign * 0.18,
+				floorY,
+				z2 - 1.35,
+				PALETTE_EXTRA.PotSage,
+				SchoolPalette.Surroundings.BougainvilleaPink,
+				0.95
+			)
+		end
+		if style.withClothesline then
+			makeClothesline(model, "Jemuran", edgeX + sign * 1.45, baseGroundY, z2 - 2.0, true)
+		end
+	else
+		-- North or South facing house
+		local edgeZ = if style.facing == "N" then z1 + 0.14 else z2 - 0.14
+		local frontZ = if style.facing == "N" then bodyZ1 else bodyZ2
+		local sign = if style.facing == "N" then -1 else 1
+		local winRot = if style.facing == "N" then 0 else math.pi
+
+		for i = 0, 2 do
+			local cx = x1 + 0.45 + (x2 - x1 - 0.90) * (i / 2)
+			MapUtils.makeBoxM(
+				model,
+				"Col_" .. tostring(i + 1),
+				cx - 0.13,
+				edgeZ - 0.13,
+				cx + 0.13,
+				edgeZ + 0.13,
+				floorY,
+				wallH - 0.16,
+				PALETTE_EXTRA.HouseWallWhite,
+				SchoolPalette.Materials.Wall,
+				true
+			)
+		end
+		MapUtils.makeBoxM(
+			model,
+			"VerandaBeam",
+			x1,
+			edgeZ - 0.15,
+			x2,
+			edgeZ + 0.15,
+			roofEaveY - 0.24,
+			0.24,
+			PALETTE_EXTRA.HouseWallWhite,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"EntryStep",
+			midX - 0.85,
+			edgeZ + sign * 0.24 - 0.22,
+			midX + 0.85,
+			edgeZ + sign * 0.24 + 0.22,
+			baseGroundY - 0.05,
+			floorOffset * 0.55 + 0.05,
+			SchoolPalette.Exterior.StairConcreteTread,
+			SchoolPalette.Materials.Stair,
+			true
+		)
+		MapUtils.makePart(
+			model,
+			"FrontDoor",
+			Vector3.new(1.02 * STUDS, 2.05 * STUDS, 0.14 * STUDS),
+			CFrame.new(midX * STUDS, (floorY + 1.025) * STUDS, (frontZ + sign * 0.04) * STUDS),
+			SchoolPalette.Exterior.WoodDoor,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+		if (x2 - x1) >= 6.2 then
+			for _, offX in ipairs({ -2.15, 2.15 }) do
+				if midX + offX > x1 + 0.85 and midX + offX < x2 - 0.85 then
+					makeSimpleWindow(
+						model,
+						"Win_" .. (if offX < 0 then "W" else "E"),
+						CFrame.new(
+							(midX + offX) * STUDS,
+							(floorY + 1.50) * STUDS,
+							(frontZ + sign * 0.05) * STUDS
+						) * CFrame.Angles(0, winRot, 0),
+						1.45,
+						1.18
+					)
+				end
+			end
+		end
+
+		if style.withYardWall then
+			local fenceZ = edgeZ + sign * 1.15
+			local gap = 1.15
+			if midX - gap > x1 + 0.2 then
+				MapUtils.makeBoxM(
+					model,
+					"YardWallW",
+					x1,
+					fenceZ - 0.10,
+					midX - gap,
+					fenceZ + 0.10,
+					baseGroundY - 0.05,
+					1.02,
+					PALETTE_EXTRA.FenceCream,
+					SchoolPalette.Materials.Wall,
+					true
+				)
+			end
+			if x2 > midX + gap + 0.2 then
+				MapUtils.makeBoxM(
+					model,
+					"YardWallE",
+					midX + gap,
+					fenceZ - 0.10,
+					x2,
+					fenceZ + 0.10,
+					baseGroundY - 0.05,
+					1.02,
+					PALETTE_EXTRA.FenceCream,
+					SchoolPalette.Materials.Wall,
+					true
+				)
+			end
+			for idx, px in ipairs({ midX - gap, midX + gap }) do
+				MapUtils.makeBoxM(
+					model,
+					"GatePost_" .. tostring(idx),
+					px - 0.17,
+					fenceZ - 0.17,
+					px + 0.17,
+					fenceZ + 0.17,
+					baseGroundY - 0.05,
+					1.28,
+					PALETTE_EXTRA.HouseWallWhite,
+					SchoolPalette.Materials.Plinth,
+					true
+				)
+			end
+		end
+
+		if style.withMotorbike then
+			makeMotorbike(
+				model,
+				"Scooter",
+				x1 + 1.75,
+				baseGroundY + 0.02,
+				edgeZ + sign * 0.72,
+				if style.facing == "N" then math.rad(15) else math.rad(165),
+				PALETTE_EXTRA.WorkshopBlue
+			)
+		end
+		if style.withClothesline then
+			makeClothesline(model, "Jemuran", x2 - 2.0, baseGroundY, edgeZ + sign * 1.35, false)
+		end
+	end
+
+	-- Roof (Javanese Limasan or Terracotta Gable)
+	if style.roofType == "limasan" then
+		makeLimasanRoof(
+			model,
+			"Roof",
+			x1,
+			z1,
+			x2,
+			z2,
+			roofEaveY,
+			roofPitch + 0.15,
+			0.55,
+			roofColor,
+			SchoolPalette.Exterior.RoofTerracottaRidge
+		)
+	else
+		makeHouseGableRoof(
+			model,
+			"Roof",
+			x1,
+			z1,
+			x2,
+			z2,
+			roofEaveY,
+			roofPitch,
+			0.55,
+			style.ridgeAlongZ,
+			roofColor,
+			SchoolPalette.Exterior.RoofTerracottaRidge,
+			SchoolPalette.Materials.Roof
+		)
+		makeGableInfill(
+			model,
+			"GableWall",
+			x1,
+			z1,
+			x2,
+			z2,
+			roofEaveY,
+			roofPitch,
+			style.ridgeAlongZ,
+			style.wallColor,
+			SchoolPalette.Materials.Wall
+		)
 	end
 end
 
--- Block 1 (South-East, 000758.png): Open grassy & dry straw empty lot + wild bushes (NO solid house!)
+-- East Row 1 Block 1 (000758.png): Wild grass, dry straw patches, banana & coconut groves flanking Gang Timur
 local function buildLahanKosongSelatan(
 	parent: Instance,
 	x1: number,
 	z1: number,
 	x2: number,
-	_z2: number
+	z2: number,
+	bounds: LayoutBounds
 ): ()
 	local model = Instance.new("Model")
 	model.Name = "LahanKosongSelatan"
 	model.Parent = parent
 
-	-- Keep Gang Timur (z = 21.5 .. 24.5) strictly clear; main open lot occupies z = z1 .. 21.1
-	local lotZ1 = math.max(13.4, z1)
-	local lotZ2 = 21.1
-	local lotX1 = math.max(4.55, x1)
-	local lotX2 = math.max(15.6, x2)
+	local lotX1 = math.max(bounds.roadX2 + 0.55, x1)
+	local lotX2 = math.max(19.4, x2)
 
-	-- Base lush wild grass turf
+	-- North green strip between seberang_kanopi_galvalum and Gang Timur
+	local northZ2 = bounds.gangTimurZ1 - 0.36
+	if northZ2 > z1 + 0.5 then
+		MapUtils.makeBoxM(
+			model,
+			"NorthGrassLot",
+			lotX1,
+			z1,
+			lotX2,
+			northZ2,
+			GROUND_Y - 0.04,
+			0.10,
+			SchoolPalette.Surroundings.SawahGreenDeep,
+			SchoolPalette.Materials.Grass,
+			true
+		)
+		-- Low weathered boundary wall along north edge bordering seberang_kanopi_galvalum
+		MapUtils.makeBoxM(
+			model,
+			"NorthBoundaryWall",
+			lotX1 + 0.15,
+			z1 - 0.18,
+			lotX1 + 8.5,
+			z1 + 0.04,
+			GROUND_Y - 0.04,
+			1.12,
+			SchoolPalette.Exterior.WeatheredWallGrey,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+	end
+
+	-- Main South-East overgrown grass & dry straw lot (south of Gang Timur, 000758.png foreground!)
+	local southZ1 = bounds.gangTimurZ2 + 0.36
+	local southZ2 = math.max(southZ1 + 5.5, z2)
 	MapUtils.makeBoxM(
 		model,
-		"OvergrownGrassBase",
+		"SouthWildGrassBase",
 		lotX1,
-		lotZ1,
+		southZ1,
 		lotX2,
-		lotZ2,
-		-0.06,
-		0.11,
+		southZ2,
+		GROUND_Y - 0.04,
+		0.10,
 		SchoolPalette.Surroundings.SawahGreenDeep,
 		SchoolPalette.Materials.Grass,
 		true
 	)
 
-	-- Uneven green grass mounds & dry straw hay patches (matching 000758.png foreground)
-	local strawPatches = {
+	-- Dry straw hay patches & wild grass mounds (matching 000758.png)
+	local patches = {
 		{
-			x1 = 4.7,
-			z1 = 16.2,
-			x2 = 8.4,
-			z2 = 20.6,
+			x1 = lotX1 + 0.2,
+			z1 = southZ1 + 0.5,
+			x2 = lotX1 + 4.8,
+			z2 = southZ2 - 0.4,
 			h = 0.09,
-			col = SchoolPalette.Surroundings.DryStraw,
+			straw = true,
 		},
 		{
-			x1 = 5.4,
-			z1 = 14.3,
-			x2 = 9.2,
-			z2 = 16.9,
+			x1 = lotX1 + 4.2,
+			z1 = southZ1 + 1.8,
+			x2 = lotX1 + 8.4,
+			z2 = southZ2 - 0.8,
 			h = 0.08,
-			col = SchoolPalette.Surroundings.DryStraw,
+			straw = true,
 		},
 		{
-			x1 = 8.2,
-			z1 = 17.6,
-			x2 = 11.4,
-			z2 = 20.8,
-			h = 0.10,
-			col = SchoolPalette.Surroundings.DryStraw,
-		},
-		{
-			x1 = 7.4,
-			z1 = 14.0,
-			x2 = 13.8,
-			z2 = 17.8,
+			x1 = lotX1 + 6.5,
+			z1 = southZ1 + 0.4,
+			x2 = lotX2 - 0.4,
+			z2 = southZ2 - 0.5,
 			h = 0.13,
-			col = SchoolPalette.Surroundings.SawahGreenYoung,
-		},
-		{
-			x1 = 10.6,
-			z1 = 17.2,
-			x2 = 15.4,
-			z2 = 20.9,
-			h = 0.14,
-			col = SchoolPalette.Surroundings.SawahGreenDeep,
+			straw = false,
 		},
 	}
-	for i, sp in ipairs(strawPatches) do
-		local isStraw = sp.col == SchoolPalette.Surroundings.DryStraw
+	for i, sp in ipairs(patches) do
 		MapUtils.makeBoxM(
 			model,
-			(if isStraw then "DryStraw_" else "GrassPatch_") .. tostring(i),
+			(if sp.straw then "DryStraw_" else "WildGrass_") .. tostring(i),
 			sp.x1,
 			sp.z1,
 			sp.x2,
 			sp.z2,
-			0.02,
+			GROUND_Y + 0.04,
 			sp.h,
-			sp.col,
-			if isStraw then SchoolPalette.Materials.Earth else SchoolPalette.Materials.Grass,
+			if sp.straw
+				then SchoolPalette.Surroundings.DryStraw
+				else SchoolPalette.Surroundings.SawahGreenYoung,
+			if sp.straw then SchoolPalette.Materials.Earth else SchoolPalette.Materials.Grass,
 			false
 		)
 	end
 
-	-- Scattered dry straw clumps near the roadside edge
-	local strawClumps = {
-		{ x = 5.3, z = 19.6, d = 0.85 },
-		{ x = 6.5, z = 18.4, d = 0.95 },
-		{ x = 7.8, z = 19.9, d = 0.78 },
-		{ x = 6.2, z = 16.0, d = 0.72 },
-		{ x = 9.4, z = 19.1, d = 0.88 },
-	}
-	for i, cl in ipairs(strawClumps) do
+	for i, cl in ipairs({
+		{ x = lotX1 + 1.4, z = southZ1 + 2.4, d = 0.90 },
+		{ x = lotX1 + 3.1, z = southZ1 + 4.2, d = 0.98 },
+		{ x = lotX1 + 5.2, z = southZ1 + 3.0, d = 0.86 },
+		{ x = lotX1 + 2.5, z = southZ2 - 1.2, d = 0.82 },
+	}) do
 		makeBall(
 			model,
 			"StrawClump_" .. tostring(i),
 			cl.d * STUDS,
-			CFrame.new(cl.x * STUDS, 0.12 * STUDS, cl.z * STUDS),
+			CFrame.new(cl.x * STUDS, (GROUND_Y + 0.14) * STUDS, cl.z * STUDS),
 			SchoolPalette.Surroundings.DryStraw,
 			SchoolPalette.Materials.Grass,
 			false
 		)
 	end
 
-	-- Wild irregular shrubs across the overgrown plot
-	local wildShrubs = {
-		{ x = 8.4, z = 15.2, d = 1.35, col = SchoolPalette.Surroundings.SawahGreenDeep },
-		{ x = 9.6, z = 17.2, d = 1.50, col = PALETTE_EXTRA.FoliageDark },
-		{ x = 11.4, z = 15.0, d = 1.65, col = SchoolPalette.Courtyard.TreeFoliage },
-		{ x = 13.4, z = 17.6, d = 1.80, col = PALETTE_EXTRA.FoliageDark },
-		{ x = 14.5, z = 19.6, d = 1.55, col = SchoolPalette.Surroundings.SawahGreenDeep },
-		{ x = 7.2, z = 20.3, d = 0.95, col = PALETTE_EXTRA.FoliageLight },
-	}
-	for i, sh in ipairs(wildShrubs) do
+	for i, sh in ipairs({
+		{ x = lotX1 + 4.2, z = z1 + 2.2, d = 1.45, col = PALETTE_EXTRA.FoliageDark },
+		{ x = lotX1 + 8.8, z = z1 + 2.8, d = 1.65, col = SchoolPalette.Courtyard.TreeFoliage },
+		{ x = lotX1 + 7.5, z = southZ1 + 2.2, d = 1.60, col = PALETTE_EXTRA.FoliageDark },
+		{
+			x = lotX1 + 10.6,
+			z = southZ1 + 4.4,
+			d = 1.85,
+			col = SchoolPalette.Surroundings.SawahGreenDeep,
+		},
+		{
+			x = lotX1 + 12.2,
+			z = southZ2 - 1.6,
+			d = 1.70,
+			col = SchoolPalette.Courtyard.TreeFoliage,
+		},
+	}) do
 		makeBall(
 			model,
 			"WildBush_" .. tostring(i),
 			sh.d * STUDS,
-			CFrame.new(sh.x * STUDS, (sh.d * 0.30) * STUDS, sh.z * STUDS),
+			CFrame.new(sh.x * STUDS, (GROUND_Y + sh.d * 0.30) * STUDS, sh.z * STUDS),
 			sh.col,
 			SchoolPalette.Materials.Grass,
 			false
 		)
 	end
-
-	-- Low weathered concrete corner wall marking the north boundary with seberang_kanopi_galvalum
-	MapUtils.makeBoxM(
-		model,
-		"NorthLotBoundaryWall",
-		4.85,
-		13.28,
-		11.6,
-		13.48,
-		-0.05,
-		1.05,
-		SchoolPalette.Exterior.WeatheredWallGrey,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-
-	-- Narrow grass strip south of Gang Timur before Masjid Darussalam
-	MapUtils.makeBoxM(
-		model,
-		"SouthAlleyGrassStrip",
-		4.85,
-		24.9,
-		14.8,
-		25.75,
-		-0.06,
-		0.10,
-		SchoolPalette.Surroundings.SawahGreenDeep,
-		SchoolPalette.Materials.Grass,
-		true
-	)
 end
 
--- Block 2 (East, opposite Library — 000816 & 000822): Grey fence + tall galvalum carport canopy + bamboo fence + motorbike
+-- East Row 1 Block 2 (000816 & 000822): Grey plaster wall + tall galvalum carport canopy + bamboo fence + motorbike
 local function buildKanopiGalvalumHouse(
 	parent: Instance,
 	x1: number,
@@ -1829,15 +2946,16 @@ local function buildKanopiGalvalumHouse(
 	model.Name = "SeberangKanopiGalvalum"
 	model.Parent = parent
 
-	local fenceX = x1 + 0.08
-	local canopyX1 = x1 + 0.02
-	local canopyX2 = x1 + 4.95
+	local baseY = ROAD_Y
+	local houseFloorY = math.max(baseY + 0.15, floorElev)
+	local fenceX = x1
+	local canopyX1 = x1 - 0.05
+	local canopyX2 = x1 + 5.20
 	local canopyZ1 = z1 + 0.45
 	local canopyZ2 = z2 - 0.35
-	local houseX1 = canopyX2 - 0.25
-	local houseX2 = math.max(x2 + 0.6, houseX1 + 4.5)
+	local houseX1 = canopyX2 - 0.20
+	local houseX2 = math.max(x2 + 0.8, houseX1 + 6.2)
 
-	-- Compacted yard floor under carport
 	MapUtils.makeBoxM(
 		model,
 		"CarportYardFloor",
@@ -1845,14 +2963,14 @@ local function buildKanopiGalvalumHouse(
 		z1,
 		houseX1 + 0.1,
 		z2,
-		-0.06,
+		baseY - 0.08,
 		0.12,
 		PALETTE_EXTRA.DirtYardLight,
 		SchoolPalette.Materials.Earth,
 		true
 	)
 
-	-- Grey concrete perimeter wall along west road edge with dark grey pilasters (000816 & 000822)
+	-- Grey-white plaster perimeter wall with dark charcoal plinth & dark grey vertical bands (000816 & 000822)
 	MapUtils.makeBoxM(
 		model,
 		"GreyWallPlinth",
@@ -1860,8 +2978,8 @@ local function buildKanopiGalvalumHouse(
 		z1,
 		fenceX + 0.11,
 		z2,
-		-0.05,
-		0.30,
+		baseY - 0.06,
+		0.32,
 		SchoolPalette.Exterior.DarkCharcoalPlinth,
 		SchoolPalette.Materials.Plinth,
 		true
@@ -1873,33 +2991,33 @@ local function buildKanopiGalvalumHouse(
 		z1,
 		fenceX + 0.09,
 		z2,
-		0.25,
-		0.98,
+		baseY + 0.26,
+		1.02,
 		SchoolPalette.Surroundings.GreyFenceWall,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 	local pilasterCount = 5
 	for i = 0, pilasterCount - 1 do
-		local pz = z1 + 0.14 + (z2 - z1 - 0.28) * (i / (pilasterCount - 1))
+		local pz = z1 + 0.18 + (z2 - z1 - 0.36) * (i / (pilasterCount - 1))
 		MapUtils.makeBoxM(
 			model,
 			"DarkPilaster_" .. tostring(i + 1),
 			fenceX - 0.15,
-			pz - 0.14,
+			pz - 0.15,
 			fenceX + 0.15,
-			pz + 0.14,
-			-0.05,
-			1.34,
-			SchoolPalette.Exterior.StairConcreteRiser,
+			pz + 0.15,
+			baseY - 0.06,
+			1.38,
+			SchoolPalette.Exterior.DarkCharcoalPlinth,
 			SchoolPalette.Materials.Plinth,
 			true
 		)
 	end
 
-	-- Tall open galvalum carport canopy on slender steel posts (sloping west toward road)
-	local westEaveY = 2.74
-	local eastEaveY = 3.18
+	-- Tall galvalum metal carport canopy on slender steel posts (sloping west toward road)
+	local westEaveY = baseY + 2.76
+	local eastEaveY = baseY + 3.22
 	local spanX = canopyX2 - canopyX1
 	local spanZ = canopyZ2 - canopyZ1
 	local riseY = eastEaveY - westEaveY
@@ -1917,11 +3035,10 @@ local function buildKanopiGalvalumHouse(
 			* CFrame.Angles(0, 0, slopeAngle),
 		SchoolPalette.Exterior.GalvalumSilver,
 		Enum.Material.Metal,
-		true
+		false
 	)
-	-- Corrugated steel purlin ribs under the galvalum roof
-	for r = 1, 5 do
-		local t = (r - 0.5) / 5
+	for r = 1, 4 do
+		local t = (r - 0.5) / 4
 		local rx = canopyX1 + spanX * t
 		local ry = westEaveY + riseY * t - 0.06
 		MapUtils.makePart(
@@ -1934,15 +3051,13 @@ local function buildKanopiGalvalumHouse(
 			false
 		)
 	end
-	-- Slender steel carport posts (west row resting along fence, east row inside yard)
-	local postZs = { canopyZ1 + 0.35, roofCenterZ, canopyZ2 - 0.35 }
-	for i, pz in ipairs(postZs) do
+	for i, pz in ipairs({ canopyZ1 + 0.35, roofCenterZ, canopyZ2 - 0.35 }) do
 		makeCylinder(
 			model,
 			"WestCanopyPost_" .. tostring(i),
-			westEaveY * STUDS,
+			(westEaveY - baseY) * STUDS,
 			0.075 * STUDS,
-			CFrame.new((fenceX + 0.14) * STUDS, (westEaveY / 2) * STUDS, pz * STUDS),
+			CFrame.new((fenceX + 0.14) * STUDS, ((baseY + westEaveY) / 2) * STUDS, pz * STUDS),
 			SchoolPalette.Mushola.TowerSteel,
 			Enum.Material.Metal,
 			true
@@ -1950,22 +3065,21 @@ local function buildKanopiGalvalumHouse(
 		makeCylinder(
 			model,
 			"EastCanopyPost_" .. tostring(i),
-			eastEaveY * STUDS,
+			(eastEaveY - baseY) * STUDS,
 			0.08 * STUDS,
-			CFrame.new((canopyX2 - 0.25) * STUDS, (eastEaveY / 2) * STUDS, pz * STUDS),
+			CFrame.new((canopyX2 - 0.25) * STUDS, ((baseY + eastEaveY) / 2) * STUDS, pz * STUDS),
 			SchoolPalette.Mushola.TowerSteel,
 			Enum.Material.Metal,
 			true
 		)
 	end
 
-	-- Rustic woven bamboo fence inside the carport yard (matching 000822.png!)
+	-- Rustic woven bamboo backyard fence (matching 000822.png!)
 	local bambooFolder = MapUtils.ensureFolder(model, "BambooFence")
 	local bambooX = canopyX2 - 0.85
 	local bambooZ1 = canopyZ1 + 0.5
 	local bambooZ2 = canopyZ2 - 0.3
 	local bambooH = 1.62
-	-- Horizontal bamboo cross-rails
 	for rIdx, ry in ipairs({ 0.38, 0.92, 1.46 }) do
 		MapUtils.makeBoxM(
 			bambooFolder,
@@ -1974,14 +3088,13 @@ local function buildKanopiGalvalumHouse(
 			bambooZ1,
 			bambooX + 0.05,
 			bambooZ2,
-			ry,
+			baseY + ry,
 			0.07,
 			PALETTE_EXTRA.BambooShade,
 			SchoolPalette.Materials.Wood,
 			false
 		)
 	end
-	-- Dense vertical bamboo slats
 	local slatZ = bambooZ1
 	local slatIdx = 1
 	while slatZ <= bambooZ2 do
@@ -1994,17 +3107,16 @@ local function buildKanopiGalvalumHouse(
 			bambooX - 0.035,
 			slatZ,
 			bambooX + 0.035,
-			slatZ + 0.14,
-			0.04,
+			slatZ + 0.18,
+			baseY + 0.04,
 			bambooH + ((slatIdx % 3) * 0.04),
 			col,
 			SchoolPalette.Materials.WoodPlanks,
-			slatIdx % 4 == 1
+			slatIdx % 5 == 1
 		)
-		slatZ += 0.19
+		slatZ += 0.26
 		slatIdx += 1
 	end
-	-- Short return bamboo fence along south edge
 	MapUtils.makeBoxM(
 		bambooFolder,
 		"BambooSouthPanel",
@@ -2012,54 +3124,49 @@ local function buildKanopiGalvalumHouse(
 		bambooZ2 - 0.05,
 		bambooX,
 		bambooZ2 + 0.05,
-		0.04,
+		baseY + 0.04,
 		1.45,
 		SchoolPalette.Surroundings.BambooFence,
 		SchoolPalette.Materials.WoodPlanks,
 		true
 	)
 
-	-- Parked motorbike silhouette + yellow village drum under carport (000822.png)
+	-- Parked motorbike & yellow plastic village drum/bucket (000822.png)
 	makeMotorbike(
 		model,
 		"ParkedMotorbike",
-		fenceX + 2.35,
-		0.06,
-		z1 + 3.4,
+		fenceX + 2.45,
+		baseY + 0.04,
+		z1 + 3.6,
 		math.rad(68),
 		SchoolPalette.Gate.WroughtIronBlack
 	)
 	makeCylinder(
 		model,
 		"YellowDrum",
-		0.56 * STUDS,
-		0.40 * STUDS,
-		CFrame.new((fenceX + 2.8) * STUDS, 0.34 * STUDS, (z1 + 5.1) * STUDS),
+		0.58 * STUDS,
+		0.42 * STUDS,
+		CFrame.new((fenceX + 2.95) * STUDS, (baseY + 0.33) * STUDS, (z1 + 5.6) * STUDS),
 		PALETTE_EXTRA.BucketYellow,
 		Enum.Material.SmoothPlastic,
 		false
 	)
 
-	-- Terracotta-roofed village house behind the carport
-	buildVillageHouse(
-		model,
-		"MainHouse",
-		houseX1,
-		z1 + 0.15,
-		houseX2,
-		z2 - 0.15,
-		floorElev,
-		wallHeight,
-		true,
-		SchoolPalette.Surroundings.HouseWallCream,
-		false
-	)
+	-- Shaded Javanese house behind the carport
+	buildKampungHouse(model, "MainHouse", houseX1, z1 + 0.2, houseX2, z2 - 0.2, baseY, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = SchoolPalette.Surroundings.HouseWallCream,
+		floorOffsetM = houseFloorY - baseY,
+		wallHeightM = wallHeight,
+	})
 
-	-- Shade tree peeking beside south-west corner of carport (visible on right of 000822.png)
-	makeShadeTree(model, "CarportCornerTree", fenceX + 1.45, z2 - 0.55, 0.88, 2.2)
+	-- Shade tree peeking beside southwest corner of carport (visible on right of 000822.png)
+	makeShadeTree(model, "CarportCornerTree", fenceX + 1.65, baseY, z2 - 0.65, 0.92, 2.2)
 end
 
--- Block 3 (East, opposite Gate — 000830.png): White-grey fence + terracotta balusters + potted flowers on fence + white canopy
+-- East Row 1 Block 3 (000830.png): White-grey wall + terracotta balusters + 9 potted flowers + white veranda canopy
 local function buildBalusterHouse(
 	parent: Instance,
 	x1: number,
@@ -2073,14 +3180,16 @@ local function buildBalusterHouse(
 	model.Name = "SeberangRumah2"
 	model.Parent = parent
 
-	local fenceX = x1 - 0.14
+	local baseY = ROAD_Y
+	local floorOffset = math.max(0.20, floorElev - baseY)
+	local porchFloorY = baseY + floorOffset
+	local fenceX = x1 - 0.24
 	local porchX1 = fenceX + 0.12
-	local houseX1 = x1 + 2.55
-	local houseX2 = math.max(x2, houseX1 + 6.0)
-	local gateGapZ1 = z1 + 0.45
-	local gateGapZ2 = z1 + 1.95
+	local houseX1 = x1 + 2.65
+	local houseX2 = math.max(x2 + 0.4, houseX1 + 6.8)
+	local gateGapZ1 = z1 + 0.50
+	local gateGapZ2 = z1 + 2.15
 
-	-- Concrete front yard / veranda floor behind baluster fence
 	MapUtils.makeBoxM(
 		model,
 		"FrontYardFloor",
@@ -2088,18 +3197,17 @@ local function buildBalusterHouse(
 		z1,
 		houseX1 + 0.1,
 		z2,
-		-0.06,
-		floorElev + 0.06,
+		baseY - 0.08,
+		floorOffset + 0.08,
 		SchoolPalette.Mushola.WhiteCeramicFloor,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	-- White-grey perimeter fence with terracotta-red classic balusters (000830.png)
 	local fenceFolder = MapUtils.ensureFolder(model, "BalusterFence")
-	local bayEdges = { gateGapZ2, gateGapZ2 + 2.25, gateGapZ2 + 4.5, gateGapZ2 + 6.75, z2 - 0.15 }
+	local bayCount = 5
+	local baySpan = (z2 - 0.20 - gateGapZ2) / bayCount
 
-	-- North gate pillar before opening
 	MapUtils.makeBoxM(
 		fenceFolder,
 		"GatePillarNorth",
@@ -2107,18 +3215,17 @@ local function buildBalusterHouse(
 		z1,
 		fenceX + 0.17,
 		gateGapZ1,
-		-0.05,
+		baseY - 0.06,
 		1.42,
 		PALETTE_EXTRA.HouseWallWhite,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	-- Build continuous bays south of entry opening
-	for b = 1, #bayEdges - 1 do
-		local bz1 = bayEdges[b]
-		local bz2 = bayEdges[b + 1]
-		-- Pillar at bay start
+	for b = 1, bayCount do
+		local bz1 = gateGapZ2 + (b - 1) * baySpan
+		local bz2 = bz1 + baySpan
+
 		MapUtils.makeBoxM(
 			fenceFolder,
 			"FencePillar_" .. tostring(b),
@@ -2126,7 +3233,7 @@ local function buildBalusterHouse(
 			bz1 - 0.16,
 			fenceX + 0.17,
 			bz1 + 0.16,
-			-0.05,
+			baseY - 0.06,
 			1.36,
 			PALETTE_EXTRA.HouseWallWhite,
 			SchoolPalette.Materials.Plinth,
@@ -2139,14 +3246,12 @@ local function buildBalusterHouse(
 			bz1 - 0.20,
 			fenceX + 0.21,
 			bz1 + 0.20,
-			1.31,
+			baseY + 1.30,
 			0.10,
 			SchoolPalette.Surroundings.GreyFenceWall,
 			SchoolPalette.Materials.Plinth,
 			false
 		)
-
-		-- Solid white-grey lower base wall & top railing beam
 		MapUtils.makeBoxM(
 			fenceFolder,
 			"LowerWall_" .. tostring(b),
@@ -2154,7 +3259,7 @@ local function buildBalusterHouse(
 			bz1 + 0.16,
 			fenceX + 0.11,
 			bz2 - 0.16,
-			-0.05,
+			baseY - 0.06,
 			0.58,
 			PALETTE_EXTRA.HouseWallWhite,
 			SchoolPalette.Materials.Wall,
@@ -2167,15 +3272,15 @@ local function buildBalusterHouse(
 			bz1 + 0.14,
 			fenceX + 0.14,
 			bz2 - 0.14,
-			1.04,
+			baseY + 1.04,
 			0.13,
 			SchoolPalette.Surroundings.GreyFenceWall,
 			SchoolPalette.Materials.Plinth,
 			true
 		)
 
-		-- Terracotta-red classic turned balusters (6 per bay)
-		local balCount = 6
+		-- Terracotta red-brown balusters (5 per bay)
+		local balCount = 5
 		local span = (bz2 - 0.22) - (bz1 + 0.22)
 		for k = 1, balCount do
 			local balZ = (bz1 + 0.22) + span * ((k - 0.5) / balCount)
@@ -2184,7 +3289,7 @@ local function buildBalusterHouse(
 				"BalShaft_" .. tostring(b) .. "_" .. tostring(k),
 				0.52 * STUDS,
 				0.10 * STUDS,
-				CFrame.new(fenceX * STUDS, 0.79 * STUDS, balZ * STUDS),
+				CFrame.new(fenceX * STUDS, (baseY + 0.79) * STUDS, balZ * STUDS),
 				SchoolPalette.Surroundings.TerracottaBaluster,
 				SchoolPalette.Materials.Plinth,
 				false
@@ -2193,15 +3298,15 @@ local function buildBalusterHouse(
 				fenceFolder,
 				"BalBulb_" .. tostring(b) .. "_" .. tostring(k),
 				0.16 * STUDS,
-				CFrame.new(fenceX * STUDS, 0.74 * STUDS, balZ * STUDS),
+				CFrame.new(fenceX * STUDS, (baseY + 0.74) * STUDS, balZ * STUDS),
 				SchoolPalette.Surroundings.TerracottaBaluster,
 				SchoolPalette.Materials.Plinth,
 				false
 			)
 		end
 	end
-	-- End pillar at south edge
-	local endZ = bayEdges[#bayEdges]
+
+	local endZ = z2 - 0.20
 	MapUtils.makeBoxM(
 		fenceFolder,
 		"FencePillarEnd",
@@ -2209,60 +3314,52 @@ local function buildBalusterHouse(
 		endZ - 0.16,
 		fenceX + 0.17,
 		endZ + 0.16,
-		-0.05,
+		baseY - 0.06,
 		1.36,
 		PALETTE_EXTRA.HouseWallWhite,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	-- Row of 8 colorful potted plants/flowers perched right on top of the fence top rail (000830.png!)
+	-- 9 colorful potted plants/flowers lined up on top of the baluster wall (000830.png!)
 	local potsFolder = MapUtils.ensureFolder(model, "FenceFlowerPots")
-	local potSpecs = {
-		{
-			z = gateGapZ2 + 0.65,
-			pot = PALETTE_EXTRA.PotTerracotta,
-			fl = SchoolPalette.Surroundings.BougainvilleaPink,
-		},
-		{ z = gateGapZ2 + 1.55, pot = PALETTE_EXTRA.PotSage, fl = PALETTE_EXTRA.FlowerPurple },
-		{ z = gateGapZ2 + 2.95, pot = PALETTE_EXTRA.PotCharcoal, fl = PALETTE_EXTRA.FlowerRed },
-		{
-			z = gateGapZ2 + 3.85,
-			pot = PALETTE_EXTRA.PotTerracotta,
-			fl = PALETTE_EXTRA.FlowerYellow,
-		},
-		{
-			z = gateGapZ2 + 5.15,
-			pot = PALETTE_EXTRA.PotSage,
-			fl = SchoolPalette.Surroundings.BougainvilleaPink,
-		},
-		{ z = gateGapZ2 + 6.10, pot = PALETTE_EXTRA.PotCharcoal, fl = PALETTE_EXTRA.FlowerPurple },
-		{ z = gateGapZ2 + 7.45, pot = PALETTE_EXTRA.PotTerracotta, fl = PALETTE_EXTRA.FlowerRed },
-		{ z = gateGapZ2 + 8.40, pot = PALETTE_EXTRA.PotSage, fl = nil },
+	local potColors =
+		{ PALETTE_EXTRA.PotTerracotta, PALETTE_EXTRA.PotSage, PALETTE_EXTRA.PotCharcoal }
+	local flowerColors: { Color3? } = {
+		SchoolPalette.Surroundings.BougainvilleaPink,
+		PALETTE_EXTRA.FlowerPurple,
+		PALETTE_EXTRA.FlowerRed,
+		PALETTE_EXTRA.FlowerYellow,
+		SchoolPalette.Surroundings.BougainvilleaPink,
+		PALETTE_EXTRA.FlowerPurple,
+		PALETTE_EXTRA.FlowerRed,
+		nil,
+		PALETTE_EXTRA.FlowerYellow,
 	}
-	for i, ps in ipairs(potSpecs) do
-		if ps.z < endZ - 0.2 then
-			makePottedPlant(
-				potsFolder,
-				"FencePot_" .. tostring(i),
-				fenceX,
-				1.17,
-				ps.z,
-				ps.pot,
-				ps.fl,
-				1.0
-			)
-		end
+	local potStart = gateGapZ2 + 0.65
+	local potSpan = (endZ - 0.65) - potStart
+	for i = 1, 9 do
+		local pz = potStart + potSpan * ((i - 1) / 8)
+		makePottedPlant(
+			potsFolder,
+			"FencePot_" .. tostring(i),
+			fenceX,
+			baseY + 1.17,
+			pz,
+			potColors[((i - 1) % #potColors) + 1],
+			flowerColors[i],
+			1.0
+		)
 	end
 
-	-- Low white sloped veranda canopy extending from house to fence (000830.png)
+	-- Low white sloped veranda canopy extending from house to baluster wall (000830.png)
 	local canX1 = fenceX + 0.08
 	local canX2 = houseX1 + 0.25
 	local canW = canX2 - canX1
 	local canZ1 = z1 + 0.1
 	local canZ2 = z2 - 0.1
-	local canWestY = 2.18
-	local canEastY = 2.66
+	local canWestY = baseY + 2.20
+	local canEastY = baseY + 2.70
 	local canRise = canEastY - canWestY
 	local canSlopeLen = math.sqrt(canW * canW + canRise * canRise)
 	local canAngle = math.atan2(canRise, canW)
@@ -2278,9 +3375,8 @@ local function buildBalusterHouse(
 		) * CFrame.Angles(0, 0, canAngle),
 		SchoolPalette.Exterior.PvcWhite,
 		Enum.Material.SmoothPlastic,
-		true
+		false
 	)
-	-- White fascia/gutter lip along west canopy edge
 	MapUtils.makeBoxM(
 		model,
 		"WhiteCanopyGutter",
@@ -2294,40 +3390,34 @@ local function buildBalusterHouse(
 		Enum.Material.SmoothPlastic,
 		false
 	)
-	-- Slender white veranda support posts
-	for i, pz in ipairs({ z1 + 0.4, z1 + 3.8, z1 + 7.2, z2 - 0.4 }) do
+	for i = 0, 3 do
+		local pz = z1 + 0.5 + (z2 - z1 - 1.0) * (i / 3)
 		MapUtils.makeBoxM(
 			model,
-			"CanopyPost_" .. tostring(i),
+			"CanopyPost_" .. tostring(i + 1),
 			canX1 + 0.12,
 			pz - 0.05,
 			canX1 + 0.22,
 			pz + 0.05,
-			floorElev,
-			canWestY - floorElev,
+			porchFloorY,
+			canWestY - porchFloorY,
 			SchoolPalette.Exterior.PvcWhite,
 			Enum.Material.Metal,
 			false
 		)
 	end
 
-	-- Village house behind white canopy
-	buildVillageHouse(
-		model,
-		"MainHouse",
-		houseX1,
-		z1 + 0.1,
-		houseX2,
-		z2 - 0.1,
-		floorElev,
-		wallHeight - 0.2,
-		true,
-		PALETTE_EXTRA.HouseWallWhite,
-		false
-	)
+	buildKampungHouse(model, "MainHouse", houseX1, z1 + 0.1, houseX2, z2 - 0.1, baseY, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = PALETTE_EXTRA.HouseWallWhite,
+		floorOffsetM = floorOffset,
+		wallHeightM = wallHeight - 0.25,
+	})
 end
 
--- Block 4 (East, opposite Mushola — 000921.png): Maroon folding iron doors, thick rough concrete pillars & beam, white tiled porch, bougainvillea
+-- East Row 1 Block 4 (000921.png): Maroon folding iron doors, rough concrete columns & beam, white tiled porch, stacked planks, bicycle, pink bougainvillea
 local function buildMaroonDoorShopHouse(
 	parent: Instance,
 	x1: number,
@@ -2341,12 +3431,15 @@ local function buildMaroonDoorShopHouse(
 	model.Name = "SeberangRumah1"
 	model.Parent = parent
 
-	local porchX1 = x1 - 0.18
-	local wallX = x1 + 2.25
-	local houseX2 = math.max(x2, wallX + 6.2)
-	local roofEaveY = floorElev + wallHeight - 0.35
+	local baseY = ROAD_Y
+	local floorOffset = math.max(0.22, floorElev - baseY)
+	local porchFloorY = baseY + floorOffset
+	local porchX1 = x1 - 0.35
+	local wallX = x1 + 2.30
+	local houseX2 = math.max(x2 + 0.5, wallX + 7.2)
+	local bodyH = wallHeight - 0.35
+	local roofEaveY = porchFloorY + bodyH
 
-	-- White-tiled porch floor (matching 000921.png)
 	MapUtils.makeBoxM(
 		model,
 		"PorchConcreteBase",
@@ -2354,8 +3447,8 @@ local function buildMaroonDoorShopHouse(
 		z1,
 		houseX2,
 		z2,
-		-0.08,
-		floorElev + 0.04,
+		baseY - 0.10,
+		floorOffset + 0.06,
 		PALETTE_EXTRA.HousePlinth,
 		SchoolPalette.Materials.Plinth,
 		true
@@ -2367,16 +3460,17 @@ local function buildMaroonDoorShopHouse(
 		z1 + 0.08,
 		wallX + 0.1,
 		z2 - 0.08,
-		floorElev - 0.04,
+		porchFloorY - 0.04,
 		0.05,
 		SchoolPalette.Mushola.WhiteCeramicFloor,
 		SchoolPalette.Materials.Ceramic,
 		true
 	)
-	-- Subtle tile grout grid lines across the white porch floor
-	local groutZ = z1 + 1.0
+
+	-- Subtle tile grout lines across the white porch floor
+	local groutZ = z1 + 1.2
 	local gIdx = 1
-	while groutZ < z2 - 0.5 do
+	while groutZ < z2 - 0.6 do
 		MapUtils.makeBoxM(
 			model,
 			"TileGrout_" .. tostring(gIdx),
@@ -2384,13 +3478,13 @@ local function buildMaroonDoorShopHouse(
 			groutZ - 0.015,
 			wallX,
 			groutZ + 0.015,
-			floorElev + 0.011,
+			porchFloorY + 0.011,
 			0.006,
 			PALETTE_EXTRA.TileGrout,
 			Enum.Material.SmoothPlastic,
 			false
 		)
-		groutZ += 0.9
+		groutZ += 1.25
 		gIdx += 1
 	end
 
@@ -2402,13 +3496,12 @@ local function buildMaroonDoorShopHouse(
 		z1,
 		houseX2,
 		z2,
-		floorElev,
-		wallHeight - 0.35,
+		porchFloorY,
+		bodyH,
 		PALETTE_EXTRA.HouseWallSage,
 		SchoolPalette.Materials.Wall,
 		true
 	)
-	-- Lower tiled dado skirt along front wall piers
 	MapUtils.makeBoxM(
 		model,
 		"FrontWallDado",
@@ -2416,65 +3509,62 @@ local function buildMaroonDoorShopHouse(
 		z1,
 		wallX + 0.04,
 		z2,
-		floorElev,
+		porchFloorY,
 		0.85,
 		SchoolPalette.Surroundings.GreyFenceWall,
 		SchoolPalette.Materials.Plinth,
 		false
 	)
 
-	-- Thick rough-textured concrete veranda pillars (000921.png!)
-	local pillarX = porchX1 + 0.22
+	-- Thick rough-textured concrete veranda pillars & heavy overhead lintel beam (000921.png!)
+	local pillarX = porchX1 + 0.24
 	local pillarCount = 5
-	local beamBottomY = floorElev + 2.48
-	local beamH = 0.42
+	local beamBottomY = porchFloorY + 2.48
+	local beamH = 0.44
 	for i = 0, pillarCount - 1 do
-		local pz = z1 + 0.45 + (z2 - z1 - 0.90) * (i / (pillarCount - 1))
-		-- Chunky weathered concrete base plinth
+		local pz = z1 + 0.50 + (z2 - z1 - 1.00) * (i / (pillarCount - 1))
 		MapUtils.makeBoxM(
 			model,
 			"RoughPillarBase_" .. tostring(i + 1),
-			pillarX - 0.23,
-			pz - 0.23,
-			pillarX + 0.23,
-			pz + 0.23,
-			-0.05,
-			0.75,
+			pillarX - 0.24,
+			pz - 0.24,
+			pillarX + 0.24,
+			pz + 0.24,
+			baseY - 0.06,
+			0.82,
 			SchoolPalette.Exterior.StairConcreteRiser,
 			SchoolPalette.Materials.Plinth,
 			true
 		)
-		-- Thick rough concrete shaft
 		MapUtils.makeBoxM(
 			model,
 			"RoughPillar_" .. tostring(i + 1),
-			pillarX - 0.18,
-			pz - 0.18,
-			pillarX + 0.18,
-			pz + 0.18,
-			0.68,
-			beamBottomY - 0.68,
+			pillarX - 0.19,
+			pz - 0.19,
+			pillarX + 0.19,
+			pz + 0.19,
+			baseY + 0.74,
+			beamBottomY - (baseY + 0.74),
 			SchoolPalette.Surroundings.RoughConcretePillar,
 			Enum.Material.Concrete,
 			true
 		)
 	end
-
-	-- Heavy horizontal rough concrete veranda beam spanning all pillars (000921.png!)
 	MapUtils.makeBoxM(
 		model,
 		"HeavyConcreteBeam",
-		pillarX - 0.22,
-		z1 - 0.05,
-		pillarX + 0.22,
-		z2 + 0.05,
+		pillarX - 0.24,
+		z1 - 0.08,
+		pillarX + 0.24,
+		z2 + 0.08,
 		beamBottomY,
 		beamH,
 		SchoolPalette.Surroundings.RoughConcretePillar,
 		Enum.Material.Concrete,
 		true
 	)
-	-- Corrugated veranda roof linking main roof eave down to the concrete beam
+
+	-- Veranda eave roof linking main roof down to heavy concrete beam
 	local verW = wallX - pillarX + 0.35
 	local verRise = roofEaveY - (beamBottomY + beamH)
 	local verSlopeLen = math.sqrt(verW * verW + verRise * verRise)
@@ -2490,17 +3580,16 @@ local function buildMaroonDoorShopHouse(
 		) * CFrame.Angles(0, 0, verAngle),
 		SchoolPalette.Exterior.AsbestosGrey,
 		SchoolPalette.Materials.Plinth,
-		true
+		false
 	)
 
-	-- Maroon vertical folding iron doors (2 wide shop bays, 000921.png!)
+	-- 2 wide bays of maroon folding iron shop doors (000921.png!)
 	local doorsFolder = MapUtils.ensureFolder(model, "MaroonFoldingDoors")
 	local doorBays = {
-		{ z1 = z1 + 1.1, z2 = z1 + 4.3 },
-		{ z1 = z1 + 5.1, z2 = z1 + 8.3 },
+		{ z1 = z1 + 1.4, z2 = z1 + 5.2 },
+		{ z1 = z1 + 6.2, z2 = z1 + 10.0 },
 	}
 	for bIdx, bay in ipairs(doorBays) do
-		-- Back maroon iron sheet
 		MapUtils.makeBoxM(
 			doorsFolder,
 			"FoldingDoorBack_" .. tostring(bIdx),
@@ -2508,13 +3597,12 @@ local function buildMaroonDoorShopHouse(
 			bay.z1,
 			wallX + 0.02,
 			bay.z2,
-			floorElev,
-			2.32,
+			porchFloorY,
+			2.34,
 			SchoolPalette.Surroundings.MaroonFoldingDoor,
 			Enum.Material.Metal,
 			false
 		)
-		-- Top & bottom iron track channels
 		MapUtils.makeBoxM(
 			doorsFolder,
 			"TrackTop_" .. tostring(bIdx),
@@ -2522,43 +3610,59 @@ local function buildMaroonDoorShopHouse(
 			bay.z1 - 0.05,
 			wallX + 0.03,
 			bay.z2 + 0.05,
-			floorElev + 2.30,
+			porchFloorY + 2.32,
 			0.09,
 			PALETTE_EXTRA.MaroonGroove,
 			Enum.Material.Metal,
 			false
 		)
-		-- Vertical accordion ribs & dark grooves
-		local ribZ = bay.z1 + 0.12
+		local ribZ = bay.z1 + 0.15
 		local rIdx = 1
-		while ribZ < bay.z2 - 0.08 do
+		while ribZ < bay.z2 - 0.10 do
 			MapUtils.makeBoxM(
 				doorsFolder,
 				"Rib_" .. tostring(bIdx) .. "_" .. tostring(rIdx),
 				wallX - 0.11,
 				ribZ,
 				wallX - 0.06,
-				ribZ + 0.13,
-				floorElev + 0.04,
-				2.24,
+				ribZ + 0.16,
+				porchFloorY + 0.04,
+				2.26,
 				if rIdx % 2 == 0
 					then SchoolPalette.Surroundings.MaroonFoldingDoor
 					else PALETTE_EXTRA.MaroonGroove,
 				Enum.Material.Metal,
 				false
 			)
-			ribZ += 0.18
+			ribZ += 0.25
 			rIdx += 1
 		end
 	end
 
-	-- Southern residential window, wood door, porch bench & parked bicycle (visible in 000921.png)
-	local southMidZ = z2 - 2.4
+	-- Stacked wooden planks/boards leaning near north shop corner (matching left side of 000921.png!)
+	for p = 1, 4 do
+		MapUtils.makePart(
+			model,
+			"StackedPlank_" .. tostring(p),
+			Vector3.new(0.06 * STUDS, 1.15 * STUDS, 0.34 * STUDS),
+			CFrame.new(
+				(wallX - 0.45 - p * 0.07) * STUDS,
+				(porchFloorY + 0.56) * STUDS,
+				(z1 + 0.65 + p * 0.16) * STUDS
+			) * CFrame.Angles(math.rad(12), math.rad(16), math.rad(-18)),
+			PALETTE_EXTRA.PlankWood,
+			SchoolPalette.Materials.WoodPlanks,
+			false
+		)
+	end
+
+	-- Southern residential wood door, window, wooden porch bench & parked bicycle (000921.png!)
+	local southMidZ = z2 - 3.0
 	MapUtils.makePart(
 		model,
 		"SouthHouseDoor",
-		Vector3.new(0.14 * STUDS, 2.1 * STUDS, 1.0 * STUDS),
-		CFrame.new((wallX - 0.04) * STUDS, (floorElev + 1.05) * STUDS, (southMidZ - 1.1) * STUDS),
+		Vector3.new(0.14 * STUDS, 2.1 * STUDS, 1.02 * STUDS),
+		CFrame.new((wallX - 0.04) * STUDS, (porchFloorY + 1.05) * STUDS, (southMidZ - 1.3) * STUDS),
 		SchoolPalette.Exterior.WoodDoor,
 		SchoolPalette.Materials.Wood,
 		false
@@ -2566,20 +3670,19 @@ local function buildMaroonDoorShopHouse(
 	MapUtils.makeWindow(
 		model,
 		"SouthHouseWindow",
-		CFrame.new((wallX - 0.05) * STUDS, (floorElev + 1.52) * STUDS, (southMidZ + 0.7) * STUDS)
+		CFrame.new((wallX - 0.05) * STUDS, (porchFloorY + 1.52) * STUDS, (southMidZ + 0.85) * STUDS)
 			* CFrame.Angles(0, math.pi / 2, 0),
 		1.55,
 		1.15
 	)
-	-- Wooden veranda bench & bicycle resting on white tiled porch
 	MapUtils.makeBoxM(
 		model,
 		"PorchBench",
 		wallX - 0.65,
-		z1 + 8.8,
-		wallX - 0.12,
 		z1 + 10.6,
-		floorElev,
+		wallX - 0.12,
+		z1 + 12.6,
+		porchFloorY,
 		0.46,
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
@@ -2588,17 +3691,17 @@ local function buildMaroonDoorShopHouse(
 	makeBicycle(
 		model,
 		"PorchBicycle",
-		wallX - 0.72,
-		floorElev + 0.01,
-		z1 + 8.5,
+		wallX - 0.78,
+		porchFloorY + 0.01,
+		z1 + 10.2,
 		math.rad(165),
 		SchoolPalette.Surroundings.MaroonFoldingDoor
 	)
 
-	-- Terracotta tiled gable roof (north transverse gable bay with twin triangular attic vents, 000921.png!)
-	local northBayZ2 = z1 + 7.6
-	local gablePitch = 2.05
-	MapUtils.makeGableRoof(
+	-- Stepped terracotta roofs: north transverse gable with twin triangular attic vents + south longitudinal gable
+	local northBayZ2 = z1 + 9.4
+	local gablePitch = 2.10
+	makeHouseGableRoof(
 		model,
 		"NorthShopRoof",
 		wallX - 0.2,
@@ -2626,16 +3729,15 @@ local function buildMaroonDoorShopHouse(
 		SchoolPalette.Surroundings.RoughConcretePillar,
 		Enum.Material.Concrete
 	)
-	-- Twin recessed dark triangular attic vents on the west-facing gable peak (matching 000921.png)
 	local northCenterZ = (z1 + northBayZ2) / 2
 	for _, side in ipairs({
-		{ tag = "N", dz = -0.82, dirZ = 1 },
-		{ tag = "S", dz = 0.82, dirZ = -1 },
+		{ tag = "N", dz = -0.95, dirZ = 1 },
+		{ tag = "S", dz = 0.95, dirZ = -1 },
 	}) do
 		local vCf = CFrame.fromMatrix(
 			Vector3.new(
 				(wallX - 0.22) * STUDS,
-				(roofEaveY + 0.76) * STUDS,
+				(roofEaveY + 0.80) * STUDS,
 				(northCenterZ + side.dz) * STUDS
 			),
 			Vector3.new(side.dirZ, 0, 0),
@@ -2645,7 +3747,7 @@ local function buildMaroonDoorShopHouse(
 		makeWedge(
 			model,
 			"AtticVent_" .. side.tag,
-			Vector3.new(0.16 * STUDS, 0.72 * STUDS, 1.15 * STUDS),
+			Vector3.new(0.16 * STUDS, 0.76 * STUDS, 1.25 * STUDS),
 			vCf,
 			PALETTE_EXTRA.VentDark,
 			Enum.Material.SmoothPlastic,
@@ -2653,8 +3755,7 @@ local function buildMaroonDoorShopHouse(
 		)
 	end
 
-	-- Southern section terracotta gable roof
-	MapUtils.makeGableRoof(
+	makeHouseGableRoof(
 		model,
 		"SouthWingRoof",
 		wallX - 0.2,
@@ -2665,7 +3766,7 @@ local function buildMaroonDoorShopHouse(
 		1.85,
 		0.55,
 		true,
-		SchoolPalette.Surroundings.HouseRoofTerracotta,
+		PALETTE_EXTRA.HouseRoofAged,
 		SchoolPalette.Exterior.RoofTerracottaRidge,
 		SchoolPalette.Materials.Roof
 	)
@@ -2683,25 +3784,21 @@ local function buildMaroonDoorShopHouse(
 		SchoolPalette.Materials.Wall
 	)
 
-	-- Pink bougainvillea flowering shrubs in pots beside the rough concrete veranda pillars (000921.png!)
-	local bougSpots = {
-		{ z = z1 + 1.15, s = 0.95 },
-		{ z = z1 + 4.45, s = 0.90 },
-		{ z = z1 + 7.75, s = 0.86 },
-		{ z = z1 + 11.15, s = 0.92 },
-	}
-	for i, bs in ipairs(bougSpots) do
+	-- 5 lush pink bougainvillea planters along the street edge beside the concrete columns (000921.png!)
+	for i = 0, 4 do
+		local bz = z1 + 1.25 + (z2 - z1 - 2.50) * (i / 4)
 		makeBougainvilleaShrub(
 			model,
-			"Bougainvillea_" .. tostring(i),
-			porchX1 - 0.08,
-			0.0,
-			bs.z,
-			bs.s
+			"Bougainvillea_" .. tostring(i + 1),
+			porchX1 - 0.10,
+			baseY,
+			bz,
+			0.92
 		)
 	end
 end
 
+-- East Row 1 Block 5: Detailed Suro Garage rural workshop (open service canopy, workbench, spare tires, scooters)
 local function buildSuroGarage(
 	parent: Instance,
 	x1: number,
@@ -2715,19 +3812,23 @@ local function buildSuroGarage(
 	model.Name = "SuroGarage"
 	model.Parent = parent
 
+	local baseY = ROAD_Y
+	local floorOffset = math.max(0.18, floorElev - baseY)
+	local padY = baseY + floorOffset
 	local midZ = (z1 + z2) / 2
-	local roofEaveY = floorElev + wallHeight
+	local roofEaveY = padY + wallHeight
 	local wallT = 0.25
 
+	-- Concrete workshop pad & front service apron extending toward road
 	MapUtils.makeBoxM(
 		model,
 		"FloorPad",
-		x1 - 0.8,
+		x1 - 1.65,
 		z1,
 		x2,
 		z2,
-		-0.08,
-		floorElev + 0.08,
+		baseY - 0.10,
+		floorOffset + 0.10,
 		SchoolPalette.Courtyard.ParkingConcrete,
 		SchoolPalette.Materials.Plinth,
 		true
@@ -2739,7 +3840,7 @@ local function buildSuroGarage(
 		z1,
 		x2,
 		z2,
-		floorElev,
+		padY,
 		wallHeight,
 		PALETTE_EXTRA.GarageWall,
 		SchoolPalette.Materials.Wall,
@@ -2752,7 +3853,7 @@ local function buildSuroGarage(
 		z1,
 		x2,
 		z1 + wallT,
-		floorElev,
+		padY,
 		wallHeight,
 		PALETTE_EXTRA.GarageWall,
 		SchoolPalette.Materials.Wall,
@@ -2765,7 +3866,7 @@ local function buildSuroGarage(
 		z2 - wallT,
 		x2,
 		z2,
-		floorElev,
+		padY,
 		wallHeight,
 		PALETTE_EXTRA.GarageWall,
 		SchoolPalette.Materials.Wall,
@@ -2778,15 +3879,15 @@ local function buildSuroGarage(
 		z1,
 		x2 + 0.03,
 		z2,
-		floorElev,
-		0.85,
+		padY,
+		0.90,
 		PALETTE_EXTRA.GarageBaseBand,
 		SchoolPalette.Materials.Plinth,
 		false
 	)
 
-	local postZs = { z1 + 0.16, midZ, z2 - 0.16 }
-	for i, pz in ipairs(postZs) do
+	-- Steel service canopy posts & fascia
+	for i, pz in ipairs({ z1 + 0.18, midZ, z2 - 0.18 }) do
 		MapUtils.makeBoxM(
 			model,
 			"BayPost_" .. tostring(i),
@@ -2794,7 +3895,7 @@ local function buildSuroGarage(
 			pz - 0.12,
 			x1 + 0.12,
 			pz + 0.12,
-			floorElev,
+			padY,
 			wallHeight,
 			PALETTE_EXTRA.GarageSteel,
 			Enum.Material.Metal,
@@ -2808,26 +3909,97 @@ local function buildSuroGarage(
 		z1,
 		x1 + 0.18,
 		z2,
-		roofEaveY - 0.65,
-		0.65,
+		roofEaveY - 0.68,
+		0.68,
 		PALETTE_EXTRA.GarageSteel,
 		Enum.Material.Metal,
 		false
 	)
+	-- Front overhanging metal service awning
+	MapUtils.makePart(
+		model,
+		"FrontServiceCanopy",
+		Vector3.new(2.0 * STUDS, 0.07 * STUDS, (z2 - z1 + 0.4) * STUDS),
+		CFrame.new((x1 - 0.95) * STUDS, (roofEaveY - 0.85) * STUDS, midZ * STUDS)
+			* CFrame.Angles(0, 0, math.rad(10)),
+		SchoolPalette.Exterior.GalvalumSilver,
+		Enum.Material.Metal,
+		false
+	)
+
+	-- Workshop props: workbench, red tool chest, stacked spare tires (Plastic), oil drum, 2 parked scooters
 	MapUtils.makeBoxM(
 		model,
 		"Workbench",
-		x2 - 1.15,
-		z1 + 1.1,
+		x2 - 1.25,
+		z1 + 1.0,
 		x2 - 0.35,
-		z1 + 3.8,
-		floorElev,
+		z1 + 4.2,
+		padY,
 		0.88,
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
 		true
 	)
-	MapUtils.makeGableRoof(
+	MapUtils.makeBoxM(
+		model,
+		"ToolChest",
+		x2 - 1.15,
+		z1 + 1.3,
+		x2 - 0.55,
+		z1 + 2.1,
+		padY + 0.88,
+		0.52,
+		PALETTE_EXTRA.FlowerRed,
+		Enum.Material.Metal,
+		false
+	)
+	for t = 1, 3 do
+		makeCylinder(
+			model,
+			"SpareTire_" .. tostring(t),
+			0.22 * STUDS,
+			0.62 * STUDS,
+			CFrame.new(
+				(x2 - 0.95) * STUDS,
+				(padY + 0.11 + (t - 1) * 0.22) * STUDS,
+				(z2 - 1.4) * STUDS
+			),
+			PALETTE_EXTRA.TireDark,
+			Enum.Material.Plastic,
+			false
+		)
+	end
+	makeCylinder(
+		model,
+		"OilDrum",
+		0.88 * STUDS,
+		0.56 * STUDS,
+		CFrame.new((x2 - 0.95) * STUDS, (padY + 0.44) * STUDS, (z2 - 2.6) * STUDS),
+		PALETTE_EXTRA.WorkshopBlue,
+		Enum.Material.Metal,
+		true
+	)
+	makeMotorbike(
+		model,
+		"ServiceScooter_1",
+		x1 + 2.4,
+		padY,
+		midZ - 1.2,
+		math.rad(82),
+		PALETTE_EXTRA.WorkshopBlue
+	)
+	makeMotorbike(
+		model,
+		"ServiceScooter_2",
+		x1 + 2.1,
+		padY,
+		midZ + 2.0,
+		math.rad(105),
+		SchoolPalette.Gate.WroughtIronBlack
+	)
+
+	makeHouseGableRoof(
 		model,
 		"Roof",
 		x1,
@@ -2835,7 +4007,7 @@ local function buildSuroGarage(
 		x2,
 		z2,
 		roofEaveY,
-		1.35,
+		1.45,
 		0.55,
 		true,
 		PALETTE_EXTRA.GarageRoof,
@@ -2850,7 +4022,7 @@ local function buildSuroGarage(
 		x2,
 		z2,
 		roofEaveY,
-		1.35,
+		1.45,
 		true,
 		PALETTE_EXTRA.GarageWall,
 		SchoolPalette.Materials.Wall
@@ -2858,8 +4030,8 @@ local function buildSuroGarage(
 	MapUtils.makeSign(
 		model,
 		"GarageSign",
-		Vector3.new(0.12 * STUDS, 0.72 * STUDS, 4.2 * STUDS),
-		CFrame.new((x1 - 0.24) * STUDS, (roofEaveY - 0.32) * STUDS, midZ * STUDS),
+		Vector3.new(0.12 * STUDS, 0.78 * STUDS, 4.6 * STUDS),
+		CFrame.new((x1 - 0.26) * STUDS, (roofEaveY - 0.34) * STUDS, midZ * STUDS),
 		Color3.fromRGB(224, 92, 34),
 		SchoolPalette.Exterior.SignBackground,
 		"SURO GARAGE",
@@ -2868,372 +4040,321 @@ local function buildSuroGarage(
 	)
 end
 
-local function buildMasjidDarussalam(
+-- North-East landmark from Google Maps (01_satelit_google_maps.jpg): Bengkel LAS dan Servis Elektronik
+local function buildBengkelLasElektronik(
 	parent: Instance,
 	x1: number,
 	z1: number,
 	x2: number,
 	z2: number,
-	floorElev: number,
-	wallHeight: number
+	baseY: number
 ): ()
 	local model = Instance.new("Model")
-	model.Name = "MasjidDarussalam"
+	model.Name = "BengkelLasDanServisElektronik"
 	model.Parent = parent
 
-	local midX = (x1 + x2) / 2
+	local floorOffset = 0.20
+	local padY = baseY + floorOffset
+	local wallH = 3.50
+	local roofEaveY = padY + wallH
+	local bayX1 = x1
+	local shopX1 = x1 + 3.40
 	local midZ = (z1 + z2) / 2
-	local serambiDepth = 2.0
-	local hallX1 = x1 + serambiDepth
-	local roofY = floorElev + wallHeight
 
+	-- Concrete workshop apron & main shop building
 	MapUtils.makeBoxM(
 		model,
-		"Podium",
-		x1,
+		"WorkshopPad",
+		bayX1 - 0.5,
 		z1,
 		x2,
 		z2,
-		-0.08,
-		floorElev + 0.08,
-		PALETTE_EXTRA.MosqueWhite,
+		baseY - 0.10,
+		floorOffset + 0.10,
+		SchoolPalette.Courtyard.ParkingConcrete,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	MapUtils.makeStairs(
-		model,
-		"FrontStairs",
-		Vector3.new(x1 - 1.1, 0, midZ),
-		3.6,
-		1.1,
-		floorElev,
-		3,
-		Vector3.new(1, 0, 0)
-	)
 	MapUtils.makeBoxM(
 		model,
-		"MainHall",
-		hallX1,
-		z1 + 0.35,
-		x2 - 0.2,
-		z2 - 0.35,
-		floorElev,
-		wallHeight,
-		PALETTE_EXTRA.MosqueWhite,
+		"ShopBody",
+		shopX1,
+		z1,
+		x2,
+		z2,
+		padY,
+		wallH,
+		PALETTE_EXTRA.HouseWallBlueGrey,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 	MapUtils.makeBoxM(
 		model,
-		"BaseTrim",
-		hallX1 - 0.04,
-		z1 + 0.31,
-		x2 - 0.16,
-		z2 - 0.31,
-		floorElev,
-		0.55,
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Materials.Wall,
+		"BaseBand",
+		shopX1 - 0.04,
+		z1,
+		x2 + 0.04,
+		z2,
+		padY,
+		0.75,
+		PALETTE_EXTRA.WorkshopBlue,
+		SchoolPalette.Materials.Plinth,
 		false
 	)
-	for i = 0, 3 do
-		local cz = z1 + 0.8 + (z2 - z1 - 1.6) * (i / 3)
-		MapUtils.makeBoxM(
+
+	-- Tall metal welding bay canopy extending West toward Gang Dalam
+	local westY = padY + 2.85
+	local eastY = padY + 3.30
+	local spanX = shopX1 - bayX1 + 0.3
+	local rise = eastY - westY
+	local slopeLen = math.sqrt(spanX * spanX + rise * rise)
+	MapUtils.makePart(
+		model,
+		"MetalWorkshopCanopy",
+		Vector3.new(slopeLen * STUDS, 0.08 * STUDS, (z2 - z1 + 0.5) * STUDS),
+		CFrame.new(((bayX1 + shopX1) / 2) * STUDS, ((westY + eastY) / 2) * STUDS, midZ * STUDS)
+			* CFrame.Angles(0, 0, math.atan2(rise, spanX)),
+		SchoolPalette.Exterior.GalvalumSilver,
+		Enum.Material.Metal,
+		false
+	)
+	for i, pz in ipairs({ z1 + 0.35, midZ, z2 - 0.35 }) do
+		makeCylinder(
 			model,
-			"SerambiPillar_" .. tostring(i + 1),
-			x1 + 0.25,
-			cz - 0.18,
-			x1 + 0.61,
-			cz + 0.18,
-			floorElev,
-			wallHeight,
-			PALETTE_EXTRA.MosqueTrimGreen,
-			SchoolPalette.Materials.Wall,
+			"CanopyPost_" .. tostring(i),
+			(westY - padY) * STUDS,
+			0.10 * STUDS,
+			CFrame.new((bayX1 + 0.15) * STUDS, ((padY + westY) / 2) * STUDS, pz * STUDS),
+			PALETTE_EXTRA.GarageSteel,
+			Enum.Material.Metal,
 			true
 		)
 	end
+
+	-- Welding & electronics repair props: steel table, gas cylinders, stacked iron bars, repair desk
 	MapUtils.makeBoxM(
 		model,
-		"RoofSlab",
-		x1 - 0.2,
-		z1 - 0.1,
-		x2 + 0.2,
-		z2 + 0.1,
-		roofY,
-		0.45,
-		PALETTE_EXTRA.MosqueWhite,
-		SchoolPalette.Materials.Plinth,
+		"WeldingTable",
+		bayX1 + 1.2,
+		z1 + 1.5,
+		bayX1 + 2.4,
+		z1 + 4.0,
+		padY,
+		0.86,
+		PALETTE_EXTRA.GarageSteel,
+		Enum.Material.Metal,
 		true
 	)
-	MapUtils.makeBoxM(
-		model,
-		"RoofCornice",
-		x1 - 0.26,
-		z1 - 0.16,
-		x2 + 0.26,
-		z2 + 0.16,
-		roofY + 0.42,
-		0.32,
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Materials.Wall,
-		false
-	)
-	for _, offZ in ipairs({ -2.4, 2.4 }) do
-		MapUtils.makeWindow(
+	for idx, gc in ipairs({
+		{ z = z1 + 5.1, col = PALETTE_EXTRA.WorkshopBlue, h = 1.38 },
+		{ z = z1 + 5.6, col = PALETTE_EXTRA.FlowerRed, h = 1.18 },
+	}) do
+		makeCylinder(
 			model,
-			"HallWindow_" .. (if offZ < 0 then "N" else "S"),
-			CFrame.new((hallX1 - 0.06) * STUDS, (floorElev + 2.2) * STUDS, (midZ + offZ) * STUDS)
-				* CFrame.Angles(0, math.pi / 2, 0),
-			1.6,
-			2.1
+			"GasCylinder_" .. tostring(idx),
+			gc.h * STUDS,
+			0.26 * STUDS,
+			CFrame.new((shopX1 - 0.35) * STUDS, (padY + gc.h / 2) * STUDS, gc.z * STUDS),
+			gc.col,
+			Enum.Material.Metal,
+			false
 		)
 	end
-	MapUtils.makePart(
-		model,
-		"MainDoor",
-		Vector3.new(0.16 * STUDS, 2.4 * STUDS, 1.8 * STUDS),
-		CFrame.new((hallX1 - 0.05) * STUDS, (floorElev + 1.2) * STUDS, midZ * STUDS),
-		SchoolPalette.Exterior.WoodDoor,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-
-	local domeX = (hallX1 + x2) / 2
-	local domeBaseY = roofY + 0.72
-	makeCylinder(
-		model,
-		"DomeDrum",
-		1.15 * STUDS,
-		5.2 * STUDS,
-		CFrame.new(domeX * STUDS, (domeBaseY + 0.575) * STUDS, midZ * STUDS),
-		PALETTE_EXTRA.MosqueWhite,
-		SchoolPalette.Materials.Wall,
-		false
-	)
-	makeCylinder(
-		model,
-		"DomeRing",
-		0.25 * STUDS,
-		5.45 * STUDS,
-		CFrame.new(domeX * STUDS, (domeBaseY + 1.1) * STUDS, midZ * STUDS),
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Materials.Wall,
-		false
-	)
-	makeBall(
-		model,
-		"MainDome",
-		5.1 * STUDS,
-		CFrame.new(domeX * STUDS, (domeBaseY + 1.2) * STUDS, midZ * STUDS),
-		SchoolPalette.Surroundings.MosqueDomeGreen,
-		Enum.Material.SmoothPlastic,
-		false
-	)
-	makeCylinder(
-		model,
-		"DomeFinial",
-		1.5 * STUDS,
-		0.14 * STUDS,
-		CFrame.new(domeX * STUDS, (domeBaseY + 4.35) * STUDS, midZ * STUDS),
-		PALETTE_EXTRA.MosqueFinialGold,
-		Enum.Material.Metal,
-		false
-	)
-	makeBall(
-		model,
-		"DomeFinialOrb",
-		0.36 * STUDS,
-		CFrame.new(domeX * STUDS, (domeBaseY + 3.95) * STUDS, midZ * STUDS),
-		PALETTE_EXTRA.MosqueFinialGold,
-		Enum.Material.Metal,
-		false
-	)
-
-	local minX = x1 + 0.9
-	local minZ = z1 + 0.9
 	MapUtils.makeBoxM(
 		model,
-		"MinaretShaft",
-		minX - 0.65,
-		minZ - 0.65,
-		minX + 0.65,
-		minZ + 0.65,
-		floorElev,
-		10.2,
-		PALETTE_EXTRA.MosqueWhite,
-		SchoolPalette.Materials.Wall,
+		"ElectronicsBench",
+		shopX1 - 1.15,
+		z2 - 4.2,
+		shopX1 - 0.15,
+		z2 - 1.2,
+		padY,
+		0.85,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
 		true
 	)
 	MapUtils.makeBoxM(
 		model,
-		"MinaretBalcony",
-		minX - 0.92,
-		minZ - 0.92,
-		minX + 0.92,
-		minZ + 0.92,
-		floorElev + 8.6,
-		0.38,
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Materials.Wall,
+		"RepairMonitor",
+		shopX1 - 0.90,
+		z2 - 3.2,
+		shopX1 - 0.35,
+		z2 - 2.3,
+		padY + 0.85,
+		0.52,
+		PALETTE_EXTRA.TireDark,
+		Enum.Material.Plastic,
 		false
 	)
-	makeBall(
+	makeMotorbike(
 		model,
-		"MinaretDome",
-		1.45 * STUDS,
-		CFrame.new(minX * STUDS, (floorElev + 10.25) * STUDS, minZ * STUDS),
-		SchoolPalette.Surroundings.MosqueDomeGreen,
-		Enum.Material.SmoothPlastic,
-		false
+		"CustomerScooter",
+		bayX1 + 1.55,
+		padY,
+		z2 - 1.8,
+		math.rad(62),
+		SchoolPalette.Surroundings.MaroonFoldingDoor
 	)
-	makeCylinder(
+
+	-- Main terracotta gable roof over shop rear + bold workshop sign facing West
+	makeHouseGableRoof(
 		model,
-		"MinaretFinial",
-		1.1 * STUDS,
-		0.1 * STUDS,
-		CFrame.new(minX * STUDS, (floorElev + 11.4) * STUDS, minZ * STUDS),
-		PALETTE_EXTRA.MosqueFinialGold,
-		Enum.Material.Metal,
-		false
+		"ShopRoof",
+		shopX1,
+		z1,
+		x2,
+		z2,
+		roofEaveY,
+		1.65,
+		0.55,
+		true,
+		PALETTE_EXTRA.HouseRoofDarkTile,
+		SchoolPalette.Exterior.RoofTerracottaRidge,
+		SchoolPalette.Materials.Roof
+	)
+	makeGableInfill(
+		model,
+		"ShopGable",
+		shopX1,
+		z1,
+		x2,
+		z2,
+		roofEaveY,
+		1.65,
+		true,
+		PALETTE_EXTRA.HouseWallBlueGrey,
+		SchoolPalette.Materials.Wall
 	)
 	MapUtils.makeSign(
 		model,
-		"MasjidSign",
-		Vector3.new(0.14 * STUDS, 0.85 * STUDS, 5.2 * STUDS),
-		CFrame.new((x1 - 0.30) * STUDS, (roofY + 0.3) * STUDS, midZ * STUDS),
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Exterior.SignBackground,
-		"MASJID DARUSSALAM",
+		"BengkelSign",
+		Vector3.new(0.14 * STUDS, 0.95 * STUDS, 5.6 * STUDS),
+		CFrame.new((bayX1 - 0.05) * STUDS, (westY + 0.18) * STUDS, midZ * STUDS),
+		PALETTE_EXTRA.WorkshopBlue,
+		PALETTE_EXTRA.WorkshopYellow,
+		"BENGKEL LAS & SERVIS ELEKTRONIK",
 		Enum.NormalId.Left,
-		Enum.Font.GothamBold
-	)
-	MapUtils.makeBoxM(
-		model,
-		"NorthEntryBand",
-		midX - 1.5,
-		z1 - 0.05,
-		midX + 1.5,
-		z1 + 0.35,
-		floorElev + wallHeight - 0.5,
-		0.35,
-		PALETTE_EXTRA.MosqueTrimGreen,
-		SchoolPalette.Materials.Wall,
-		false
+		Enum.Font.GothamBlack
 	)
 end
 
--- North Neighbor House outside school north wall (z < -22.7, matching 000914.png!)
-local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
-	local model = Instance.new("Model")
-	model.Name = "BangunanUtaraNeighbor"
-	model.Parent = parent
+-- North Side of School (z < -31 m, base ground Y = ROAD_Y = 0.40 m): bangunan_utara (000914.png) + 5 more north houses!
+local function buildNorthNeighborhood(parent: Folder, denah: any, bounds: LayoutBounds): ()
+	local folder = MapUtils.ensureFolder(parent, "NeighborhoodNorth")
 
 	local bu = MapUtils.getZoneById(denah, "bangunan_utara")
-	local x1 = if bu then bu.meters.x_min else -14.62
-	local z1 = if bu then bu.meters.z_min else -29.03
-	local x2 = if bu then bu.meters.x_max else -5.05
-	local z2 = if bu then bu.meters.z_max else -23.66
-	local floorElev = if bu and bu.floor_elevation_m then bu.floor_elevation_m else 0.20
+	local x1 = if bu then bu.meters.x_min else -19.43
+	local z1 = if bu then bu.meters.z_min else -38.57
+	local x2 = if bu then bu.meters.x_max else -6.71
+	local z2 = if bu then bu.meters.z_max else -31.43
+	local floorElev = if bu and bu.floor_elevation_m then bu.floor_elevation_m else 0.60
 	local wallHeight = if bu and bu.height_m then bu.height_m else 3.0
 
-	-- Open dirt front yard outside school's north perimeter wall (z < -22.75)
+	local buModel = Instance.new("Model")
+	buModel.Name = "BangunanUtaraNeighbor"
+	buModel.Parent = folder
+
+	local baseY = ROAD_Y
+	local floorOffset = math.max(0.18, floorElev - baseY)
+	local houseFloorY = baseY + floorOffset
+
+	-- Open dirt front yard outside school's north perimeter wall (z <= schoolZMin, top at Y = ROAD_Y)
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"OpenDirtFrontYard",
-		-15.6,
-		-32.4,
-		0.25,
-		-22.76,
-		-0.08,
-		0.095,
+		x1 - 1.6,
+		z1 - 2.6,
+		bounds.roadX1 - 0.02,
+		bounds.schoolZMin - 0.05,
+		baseY - 0.10,
+		0.11,
 		SchoolPalette.Surroundings.SawahEarthBrown,
 		SchoolPalette.Materials.Earth,
 		true
 	)
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"DirtYardDustPatch",
-		-5.2,
-		-30.2,
-		-0.1,
-		-23.2,
-		0.01,
-		0.012,
+		x2 - 0.3,
+		z1 - 1.4,
+		bounds.roadX1 - 0.35,
+		bounds.schoolZMin - 0.45,
+		baseY + 0.005,
+		0.014,
 		PALETTE_EXTRA.DirtYardLight,
 		SchoolPalette.Materials.Earth,
 		false
 	)
-	-- Low white plaster north-east boundary wall visible in background of 000914.png
+	-- Low white plaster north boundary wall visible in background of 000914.png
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"NorthYardWall",
-		-6.8,
-		-32.3,
-		0.05,
-		-32.05,
-		-0.05,
-		1.15,
+		x2 - 1.5,
+		z1 - 2.45,
+		bounds.roadX1 - 0.45,
+		z1 - 2.20,
+		baseY - 0.05,
+		1.18,
 		PALETTE_EXTRA.HouseWallWhite,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 
-	-- Light-blue exterior house body facing East (+X) toward the dirt yard & road
-	local verandaDepth = 1.45
+	-- Light-blue exterior house facing East (+X) toward dirt yard & road (000914.png!)
+	local verandaDepth = 1.50
 	local bodyX2 = x2 - verandaDepth
 	local midZ = (z1 + z2) / 2
-	local roofEaveY = floorElev + wallHeight
+	local roofEaveY = houseFloorY + wallHeight
 
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"HousePlinth",
 		x1,
 		z1,
 		x2,
 		z2,
-		-0.06,
-		floorElev + 0.06,
+		baseY - 0.08,
+		floorOffset + 0.08,
 		PALETTE_EXTRA.HousePlinth,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"HouseBody",
 		x1,
 		z1,
 		bodyX2,
 		z2,
-		floorElev,
+		houseFloorY,
 		wallHeight,
 		SchoolPalette.Surroundings.NeighborLightBlue,
 		SchoolPalette.Materials.Wall,
 		true
 	)
-	-- Light-blue & white veranda pillars (matching 000914.png!)
 	for i = 0, 2 do
 		local cz = z1 + 0.45 + (z2 - z1 - 0.90) * (i / 2)
 		MapUtils.makeBoxM(
-			model,
+			buModel,
 			"VerandaPillarLow_" .. tostring(i + 1),
 			x2 - 0.24,
 			cz - 0.14,
 			x2,
 			cz + 0.14,
-			floorElev,
+			houseFloorY,
 			1.05,
 			SchoolPalette.Surroundings.NeighborLightBlue,
 			SchoolPalette.Materials.Wall,
 			true
 		)
 		MapUtils.makeBoxM(
-			model,
+			buModel,
 			"VerandaPillarTop_" .. tostring(i + 1),
 			x2 - 0.24,
 			cz - 0.14,
 			x2,
 			cz + 0.14,
-			floorElev + 1.05,
+			houseFloorY + 1.05,
 			wallHeight - 1.20,
 			PALETTE_EXTRA.HouseWallWhite,
 			SchoolPalette.Materials.Wall,
@@ -3241,7 +4362,7 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		)
 	end
 	MapUtils.makeBoxM(
-		model,
+		buModel,
 		"VerandaBeam",
 		x2 - 0.26,
 		z1,
@@ -3253,38 +4374,34 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		SchoolPalette.Materials.Wall,
 		false
 	)
-
-	-- Brown wooden front door & framed glass windows facing East (+X)
 	MapUtils.makePart(
-		model,
+		buModel,
 		"FrontWoodDoor",
 		Vector3.new(0.14 * STUDS, 2.05 * STUDS, 1.02 * STUDS),
-		CFrame.new((bodyX2 + 0.04) * STUDS, (floorElev + 1.025) * STUDS, midZ * STUDS),
+		CFrame.new((bodyX2 + 0.04) * STUDS, (houseFloorY + 1.025) * STUDS, midZ * STUDS),
 		SchoolPalette.Exterior.WoodDoor,
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	for _, offZ in ipairs({ -1.65, 1.65 }) do
+	for _, offZ in ipairs({ -1.95, 1.95 }) do
 		MapUtils.makeWindow(
-			model,
+			buModel,
 			"FrontWindow_" .. (if offZ < 0 then "N" else "S"),
-			CFrame.new((bodyX2 + 0.05) * STUDS, (floorElev + 1.48) * STUDS, (midZ + offZ) * STUDS)
+			CFrame.new((bodyX2 + 0.05) * STUDS, (houseFloorY + 1.48) * STUDS, (midZ + offZ) * STUDS)
 				* CFrame.Angles(0, -math.pi / 2, 0),
-			1.25,
+			1.35,
 			1.15
 		)
 	end
-
-	-- Pitched terracotta tiled roof + solid gable infills
-	MapUtils.makeGableRoof(
-		model,
+	makeHouseGableRoof(
+		buModel,
 		"HouseRoof",
 		x1,
 		z1,
 		x2,
 		z2,
 		roofEaveY,
-		1.65,
+		1.75,
 		0.52,
 		false,
 		SchoolPalette.Surroundings.HouseRoofTerracotta,
@@ -3292,26 +4409,25 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		SchoolPalette.Materials.Roof
 	)
 	makeGableInfill(
-		model,
+		buModel,
 		"HouseGable",
 		x1,
 		z1,
 		x2,
 		z2,
 		roofEaveY,
-		1.65,
+		1.75,
 		false,
 		SchoolPalette.Surroundings.NeighborLightBlue,
 		SchoolPalette.Materials.Wall
 	)
 
-	-- Handcart (gerobak) covered in a bright blue tarp in the dirt yard (000914.png!)
+	-- Handcart (gerobak) draped in bright blue tarp in the open dirt yard (000914.png!)
 	local cart = Instance.new("Model")
 	cart.Name = "BlueTarpCart"
-	cart.Parent = model
-
-	local cartCX, cartCZ = -2.85, -24.45
-	-- Wooden chassis & two wheels peeking beneath tarp
+	cart.Parent = buModel
+	local cartCX = x2 + 2.65
+	local cartCZ = z2 - 0.55
 	MapUtils.makeBoxM(
 		cart,
 		"CartFrame",
@@ -3319,26 +4435,25 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		cartCZ - 0.55,
 		cartCX + 0.95,
 		cartCZ + 0.55,
-		0.38,
+		baseY + 0.38,
 		0.14,
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
 		true
 	)
-	for _, wz in ipairs({ cartCZ - 0.62, cartCZ + 0.62 }) do
+	for idx, wz in ipairs({ cartCZ - 0.62, cartCZ + 0.62 }) do
 		local wheel = Instance.new("Part")
-		wheel.Name = "CartWheel"
+		wheel.Name = "CartWheel_" .. tostring(idx)
 		wheel.Shape = Enum.PartType.Cylinder
 		wheel.Size = Vector3.new(0.09 * STUDS, 0.56 * STUDS, 0.56 * STUDS)
-		wheel.CFrame = CFrame.new(cartCX * STUDS, 0.30 * STUDS, wz * STUDS)
+		wheel.CFrame = CFrame.new(cartCX * STUDS, (baseY + 0.30) * STUDS, wz * STUDS)
 			* CFrame.Angles(0, math.pi / 2, 0)
 		wheel.Anchored = true
 		wheel.CanCollide = false
-		wheel.Color = PALETTE_EXTRA.TireRubber
-		wheel.Material = Enum.Material.Rubber
+		wheel.Color = PALETTE_EXTRA.TireDark
+		wheel.Material = Enum.Material.Plastic
 		wheel.Parent = cart
 	end
-	-- Draped bright blue tarp over cargo mound (multi-faceted fabric cover)
 	MapUtils.makeBoxM(
 		cart,
 		"BlueTarpMain",
@@ -3346,7 +4461,7 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		cartCZ - 0.62,
 		cartCX + 1.05,
 		cartCZ + 0.62,
-		0.32,
+		baseY + 0.32,
 		0.78,
 		SchoolPalette.Surroundings.BlueTarp,
 		Enum.Material.Fabric,
@@ -3356,7 +4471,8 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		cart,
 		"BlueTarpRidge",
 		Vector3.new(1.85 * STUDS, 0.34 * STUDS, 1.08 * STUDS),
-		CFrame.new(cartCX * STUDS, 1.22 * STUDS, cartCZ * STUDS) * CFrame.Angles(0, 0, math.rad(-4)),
+		CFrame.new(cartCX * STUDS, (baseY + 1.22) * STUDS, cartCZ * STUDS)
+			* CFrame.Angles(0, 0, math.rad(-4)),
 		SchoolPalette.Surroundings.BlueTarp,
 		Enum.Material.Fabric,
 		false
@@ -3365,40 +4481,134 @@ local function buildNorthNeighborHouse(parent: Folder, denah: any): ()
 		cart,
 		"BlueTarpFrontDrape",
 		Vector3.new(0.28 * STUDS, 0.85 * STUDS, 1.28 * STUDS),
-		CFrame.new((cartCX + 1.08) * STUDS, 0.64 * STUDS, cartCZ * STUDS)
+		CFrame.new((cartCX + 1.08) * STUDS, (baseY + 0.64) * STUDS, cartCZ * STUDS)
 			* CFrame.Angles(0, 0, math.rad(-14)),
 		SchoolPalette.Surroundings.BlueTarp,
 		Enum.Material.Fabric,
 		false
 	)
-	MapUtils.makePart(
-		cart,
-		"BlueTarpBackDrape",
-		Vector3.new(0.28 * STUDS, 0.82 * STUDS, 1.26 * STUDS),
-		CFrame.new((cartCX - 1.06) * STUDS, 0.62 * STUDS, cartCZ * STUDS)
-			* CFrame.Angles(0, 0, math.rad(12)),
-		SchoolPalette.Surroundings.BlueTarp,
-		Enum.Material.Fabric,
-		false
-	)
 
-	-- Tropical shade tree & parked bicycle beside it in the dirt yard (000914.png!)
-	makeShadeTree(model, "PohonTeduhUtara", -1.65, -26.35, 1.05, 0.55)
+	-- Tropical shade tree & parked bicycle in the open dirt front yard (000914.png!)
+	makeShadeTree(buModel, "PohonTeduhUtara", x2 + 4.15, baseY, z2 - 2.35, 1.08, 0.55)
 	makeBicycle(
-		model,
+		buModel,
 		"SepedaTetangga",
-		-0.90,
-		0.02,
-		-28.1,
+		bounds.roadX1 - 1.35,
+		baseY + 0.02,
+		z1 + 0.95,
 		math.rad(118),
 		SchoolPalette.Gate.WroughtIronBlack
 	)
+
+	-- 5 additional North neighbor houses on both West & East sides of the road (z = -70 .. -42 m)
+	buildKampungHouse(folder, "NorthWestHouse_1", -20.0, -52.5, -7.2, -42.2, GROUND_Y, {
+		roofType = "limasan",
+		ridgeAlongZ = true,
+		facing = "E",
+		wallColor = SchoolPalette.Surroundings.HouseWallCream,
+		withYardWall = true,
+		withPots = true,
+	})
+	buildKampungHouse(folder, "NorthWestHouse_2", -20.5, -65.5, -7.6, -55.2, GROUND_Y, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "E",
+		wallColor = PALETTE_EXTRA.HouseWallSage,
+		roofColor = PALETTE_EXTRA.HouseRoofAged,
+		withMotorbike = true,
+		withClothesline = true,
+	})
+	buildKampungHouse(folder, "NorthWestHouse_3", -20.2, -76.5, -8.0, -68.0, GROUND_Y, {
+		roofType = "limasan",
+		ridgeAlongZ = false,
+		facing = "E",
+		wallColor = PALETTE_EXTRA.HouseWallWhite,
+	})
+	buildKampungHouse(folder, "NorthEastHouse_1", 7.6, -57.0, 18.4, -46.5, GROUND_Y, {
+		roofType = "limasan",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = PALETTE_EXTRA.HouseWallPeach,
+		withYardWall = true,
+		withPots = true,
+	})
+	buildKampungHouse(folder, "NorthEastHouse_2", 7.5, -69.5, 18.2, -59.2, GROUND_Y, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = PALETTE_EXTRA.HouseWallBlueGrey,
+		roofColor = PALETTE_EXTRA.HouseRoofDarkTile,
+		withYardWall = true,
+		withMotorbike = true,
+	})
 end
 
-local function buildEastNeighborhood(parent: Folder, denah: any): ()
+-- South Side of School (z > parkiran_sepeda.z_max, ZERO Mosque — rural Bantul kampung homes & kebun!)
+local function buildSouthNeighborhood(parent: Folder, bounds: LayoutBounds): ()
+	local folder = MapUtils.ensureFolder(parent, "NeighborhoodSouth")
+
+	-- South-West lush rural kebun plot between irrigation ditch and southern neighbor houses
+	local kebunZ1 = bounds.ditchZ2 + 0.25
+	local kebunZ2 = kebunZ1 + 6.4
+	MapUtils.makeBoxM(
+		folder,
+		"KebunSelatanBarat",
+		bounds.schoolXMin + 0.5,
+		kebunZ1,
+		bounds.roadX1 - 0.85,
+		kebunZ2,
+		GROUND_Y - 0.02,
+		0.08,
+		SchoolPalette.Surroundings.SawahGreenDeep,
+		SchoolPalette.Materials.Grass,
+		true
+	)
+
+	-- 2 South-West neighbor houses (West of road, z = 38 .. 63 m)
+	buildKampungHouse(folder, "SouthWestHouse_1", -19.5, 38.2, -6.4, 48.4, GROUND_Y, {
+		roofType = "limasan",
+		ridgeAlongZ = true,
+		facing = "E",
+		wallColor = PALETTE_EXTRA.HouseWallWhite,
+		withYardWall = true,
+		withMotorbike = true,
+	})
+	buildKampungHouse(folder, "SouthWestHouse_2", -20.2, 51.2, -6.8, 61.8, GROUND_Y, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "E",
+		wallColor = SchoolPalette.Surroundings.HouseWallCream,
+		roofColor = PALETTE_EXTRA.HouseRoofAged,
+		withYardWall = true,
+		withClothesline = true,
+	})
+
+	-- 2 South-East kampung homes replacing deleted Masjid Darussalam (East of road, z = 35.5 .. 61.5 m)
+	buildKampungHouse(folder, "SouthEastKampung_1", 7.5, 35.6, 18.6, 46.6, GROUND_Y, {
+		roofType = "limasan",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = SchoolPalette.Surroundings.HouseWallCream,
+		withYardWall = true,
+		withPots = true,
+	})
+	buildKampungHouse(folder, "SouthEastKampung_2", 7.6, 49.2, 18.8, 60.4, GROUND_Y, {
+		roofType = "gable",
+		ridgeAlongZ = true,
+		facing = "W",
+		wallColor = PALETTE_EXTRA.HouseWallSage,
+		roofColor = PALETTE_EXTRA.HouseRoofAged,
+		withYardWall = true,
+		withMotorbike = true,
+		withClothesline = true,
+	})
+end
+
+-- Dense East Dusun Cimpon Village: Row 1 (Street View 2026) + Row 2 & Row 3 (18 kampung houses + Bengkel LAS!)
+local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutBounds): ()
 	local folder = MapUtils.ensureFolder(parent, "NeighborhoodEast")
 
-	-- 1. South empty grassy/straw lot (000758.png) — NO solid house here
+	-- === EAST ROW 1 (Roadside Street View 2026 blocks derived dynamically from denah) ===
 	local lk = MapUtils.getZoneById(denah, "lahan_kosong_selatan")
 	if lk then
 		buildLahanKosongSelatan(
@@ -3406,13 +4616,13 @@ local function buildEastNeighborhood(parent: Folder, denah: any): ()
 			lk.meters.x_min,
 			lk.meters.z_min,
 			lk.meters.x_max,
-			lk.meters.z_max
+			lk.meters.z_max,
+			bounds
 		)
 	else
-		buildLahanKosongSelatan(folder, 4.3, 13.66, 14.84, 25.48)
+		buildLahanKosongSelatan(folder, 5.71, 18.14, 19.71, 33.86, bounds)
 	end
 
-	-- 2. Grey fence + tall galvalum carport canopy + woven bamboo fence + motorbike (000816 & 000822)
 	local kg = MapUtils.getZoneById(denah, "seberang_kanopi_galvalum")
 	if kg then
 		buildKanopiGalvalumHouse(
@@ -3421,14 +4631,13 @@ local function buildEastNeighborhood(parent: Folder, denah: any): ()
 			kg.meters.z_min,
 			kg.meters.x_max,
 			kg.meters.z_max,
-			kg.floor_elevation_m or 0.15,
+			kg.floor_elevation_m or 0.55,
 			kg.height_m or 3.6
 		)
 	else
-		buildKanopiGalvalumHouse(folder, 4.73, 4.52, 13.76, 13.12, 0.15, 3.6)
+		buildKanopiGalvalumHouse(folder, 6.29, 6.0, 18.29, 17.43, 0.55, 3.6)
 	end
 
-	-- 3. White-grey fence + terracotta balusters + 8 potted flowers + white veranda canopy (000830)
 	local r2 = MapUtils.getZoneById(denah, "seberang_rumah_2")
 	if r2 then
 		buildBalusterHouse(
@@ -3437,14 +4646,13 @@ local function buildEastNeighborhood(parent: Folder, denah: any): ()
 			r2.meters.z_min,
 			r2.meters.x_max,
 			r2.meters.z_max,
-			r2.floor_elevation_m or 0.25,
+			r2.floor_elevation_m or 0.65,
 			r2.height_m or 4.0
 		)
 	else
-		buildBalusterHouse(folder, 5.16, -7.31, 13.76, 3.98, 0.25, 4.0)
+		buildBalusterHouse(folder, 6.86, -9.71, 18.29, 5.29, 0.65, 4.0)
 	end
 
-	-- 4. Maroon folding iron doors + rough concrete pillars & beam + white tiled porch + bougainvillea (000921)
 	local r1 = MapUtils.getZoneById(denah, "seberang_rumah_1")
 	if r1 then
 		buildMaroonDoorShopHouse(
@@ -3453,14 +4661,13 @@ local function buildEastNeighborhood(parent: Folder, denah: any): ()
 			r1.meters.z_min,
 			r1.meters.x_max,
 			r1.meters.z_max,
-			r1.floor_elevation_m or 0.25,
+			r1.floor_elevation_m or 0.65,
 			r1.height_m or 4.0
 		)
 	else
-		buildMaroonDoorShopHouse(folder, 5.16, -22.37, 13.76, -8.39, 0.25, 4.0)
+		buildMaroonDoorShopHouse(folder, 6.86, -29.71, 18.29, -11.14, 0.65, 4.0)
 	end
 
-	-- 5. Suro Garage (north-east workshop shell)
 	local sg = MapUtils.getZoneById(denah, "suro_garage")
 	if sg then
 		buildSuroGarage(
@@ -3469,379 +4676,522 @@ local function buildEastNeighborhood(parent: Folder, denah: any): ()
 			sg.meters.z_min,
 			sg.meters.x_max,
 			sg.meters.z_max,
-			sg.floor_elevation_m or 0.2,
+			sg.floor_elevation_m or 0.60,
 			sg.height_m or 3.8
 		)
 	else
-		buildSuroGarage(folder, 5.81, -33.12, 13.55, -24.52, 0.2, 3.8)
+		buildSuroGarage(folder, 7.71, -44.0, 18.0, -32.57, 0.60, 3.8)
 	end
 
-	-- 6. Masjid Darussalam (southeast landmark with green dome & minaret)
-	local md = MapUtils.getZoneById(denah, "masjid_darussalam")
-	if md then
-		buildMasjidDarussalam(
-			folder,
-			md.meters.x_min,
-			md.meters.z_min,
-			md.meters.x_max,
-			md.meters.z_max,
-			md.floor_elevation_m or 0.5,
-			md.height_m or 5.0
+	-- === EAST ROW 2 (Dense Kampung Cimpon Residential Block, x = 20.5 .. 31.2 m) ===
+	local row2Folder = MapUtils.ensureFolder(folder, "KampungEastRow2")
+	local row2Specs: { { name: string, x1: number, z1: number, x2: number, z2: number, style: HouseStyle } } =
+		{
+			{
+				name = "EastR2_N2",
+				x1 = 20.6,
+				z1 = -59.5,
+				x2 = 31.0,
+				z2 = -49.5,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "E",
+					wallColor = SchoolPalette.Surroundings.HouseWallCream,
+					withClothesline = true,
+				},
+			},
+			{
+				name = "EastR2_N1",
+				x1 = 20.5,
+				z1 = -46.8,
+				x2 = 31.2,
+				z2 = -34.2,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = false,
+					facing = "S",
+					wallColor = PALETTE_EXTRA.HouseWallSage,
+					roofColor = PALETTE_EXTRA.HouseRoofAged,
+					withYardWall = true,
+				},
+			},
+			{
+				name = "EastR2_M1",
+				x1 = 20.5,
+				z1 = -28.6,
+				x2 = 31.0,
+				z2 = -19.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "N",
+					wallColor = PALETTE_EXTRA.HouseWallWhite,
+					withPots = true,
+				},
+			},
+			{
+				name = "EastR2_M2",
+				x1 = 20.8,
+				z1 = -17.2,
+				x2 = 31.2,
+				z2 = -7.8,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "E",
+					wallColor = PALETTE_EXTRA.HouseWallPeach,
+					withYardWall = true,
+				},
+			},
+			{
+				name = "EastR2_M3",
+				x1 = 20.5,
+				z1 = -5.8,
+				x2 = 31.0,
+				z2 = 3.8,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "E",
+					wallColor = SchoolPalette.Surroundings.HouseWallCream,
+					roofColor = PALETTE_EXTRA.HouseRoofDarkTile,
+					withMotorbike = true,
+				},
+			},
+			{
+				name = "EastR2_M4",
+				x1 = 20.8,
+				z1 = 5.8,
+				x2 = 31.2,
+				z2 = 15.0,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "E",
+					wallColor = PALETTE_EXTRA.HouseWallBlueGrey,
+					withClothesline = true,
+				},
+			},
+			{
+				name = "EastR2_M5",
+				x1 = 20.5,
+				z1 = 16.4,
+				x2 = 31.0,
+				z2 = 22.4,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = false,
+					facing = "S",
+					wallColor = PALETTE_EXTRA.HouseWallOchre,
+					roofColor = PALETTE_EXTRA.HouseRoofAged,
+					withYardWall = true,
+				},
+			},
+			{
+				name = "EastR2_S1",
+				x1 = 20.8,
+				z1 = 28.0,
+				x2 = 31.2,
+				z2 = 38.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = false,
+					facing = "N",
+					wallColor = PALETTE_EXTRA.HouseWallWhite,
+					withMotorbike = true,
+				},
+			},
+			{
+				name = "EastR2_S2",
+				x1 = 20.5,
+				z1 = 41.0,
+				x2 = 31.2,
+				z2 = 52.0,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "E",
+					wallColor = PALETTE_EXTRA.HouseWallSage,
+					withYardWall = true,
+					withClothesline = true,
+				},
+			},
+		}
+	for _, spec in ipairs(row2Specs) do
+		buildKampungHouse(
+			row2Folder,
+			spec.name,
+			spec.x1,
+			spec.z1,
+			spec.x2,
+			spec.z2,
+			GROUND_Y,
+			spec.style
 		)
-	else
-		buildMasjidDarussalam(folder, 8.39, 25.81, 19.14, 35.7, 0.5, 5.0)
 	end
 
-	-- Distant skyline filler houses (strictly outside active school & east Street View plots)
-	buildVillageHouse(
-		folder,
-		"NeighborEastNorth",
-		5.9,
-		-46.5,
-		13.4,
-		-37.0,
-		0.25,
-		3.6,
-		true,
-		SchoolPalette.Surroundings.HouseWallCream,
-		false
-	)
-	buildVillageHouse(
-		folder,
-		"NeighborWestNorth",
-		-15.2,
-		-43.5,
-		-5.4,
-		-34.5,
-		0.25,
-		3.6,
-		false,
-		SchoolPalette.Surroundings.HouseWallCream,
-		false
-	)
-	buildVillageHouse(
-		folder,
-		"NeighborWestSouth",
-		-14.2,
-		28.5,
-		-4.2,
-		37.8,
-		0.25,
-		3.7,
-		false,
-		PALETTE_EXTRA.HouseWallWhite,
-		false
-	)
+	-- === EAST ROW 3 (Outer Kampung Blocks + Bengkel LAS dan Servis Elektronik, x = 36.2 .. 58.0 m) ===
+	local row3Folder = MapUtils.ensureFolder(folder, "KampungEastRow3")
+
+	-- Bengkel LAS dan Servis Elektronik (matching Google Maps NE pin!)
+	buildBengkelLasElektronik(row3Folder, 36.2, -53.5, 48.8, -41.5, GROUND_Y)
+
+	local row3Specs: { { name: string, x1: number, z1: number, x2: number, z2: number, style: HouseStyle } } =
+		{
+			{
+				name = "EastR3_N2",
+				x1 = 36.5,
+				z1 = -64.5,
+				x2 = 48.2,
+				z2 = -55.4,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = SchoolPalette.Surroundings.HouseWallCream,
+				},
+			},
+			{
+				name = "EastR3_N1",
+				x1 = 36.5,
+				z1 = -39.6,
+				x2 = 49.0,
+				z2 = -33.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = false,
+					facing = "S",
+					wallColor = PALETTE_EXTRA.HouseWallPeach,
+					roofColor = PALETTE_EXTRA.HouseRoofAged,
+				},
+			},
+			{
+				name = "EastR3_M1",
+				x1 = 36.2,
+				z1 = -28.4,
+				x2 = 48.0,
+				z2 = -18.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = PALETTE_EXTRA.HouseWallWhite,
+					withYardWall = true,
+					withPots = true,
+				},
+			},
+			{
+				name = "EastR3_M2",
+				x1 = 36.5,
+				z1 = -16.0,
+				x2 = 49.2,
+				z2 = -4.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = SchoolPalette.Surroundings.HouseWallCream,
+					roofColor = PALETTE_EXTRA.HouseRoofDarkTile,
+					withMotorbike = true,
+				},
+			},
+			{
+				name = "EastR3_M3",
+				x1 = 36.2,
+				z1 = 1.6,
+				x2 = 48.6,
+				z2 = 11.8,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = PALETTE_EXTRA.HouseWallSage,
+					withClothesline = true,
+				},
+			},
+			{
+				name = "EastR3_M4",
+				x1 = 36.5,
+				z1 = 13.8,
+				x2 = 48.2,
+				z2 = 22.4,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = false,
+					facing = "S",
+					wallColor = PALETTE_EXTRA.HouseWallBlueGrey,
+					roofColor = PALETTE_EXTRA.HouseRoofAged,
+				},
+			},
+			{
+				name = "EastR3_S1",
+				x1 = 36.2,
+				z1 = 28.2,
+				x2 = 49.0,
+				z2 = 39.2,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = false,
+					facing = "N",
+					wallColor = PALETTE_EXTRA.HouseWallOchre,
+					withYardWall = true,
+				},
+			},
+			{
+				name = "EastR3_S2",
+				x1 = 36.5,
+				z1 = 41.8,
+				x2 = 48.8,
+				z2 = 52.8,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = PALETTE_EXTRA.HouseWallPeach,
+				},
+			},
+			{
+				name = "EastR4_BackdropN",
+				x1 = 50.8,
+				z1 = -25.0,
+				x2 = 59.5,
+				z2 = -14.5,
+				style = {
+					roofType = "limasan",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = PALETTE_EXTRA.HouseWallWhite,
+					roofColor = PALETTE_EXTRA.HouseRoofAged,
+				},
+			},
+			{
+				name = "EastR4_BackdropS",
+				x1 = 50.8,
+				z1 = 5.0,
+				x2 = 59.5,
+				z2 = 16.5,
+				style = {
+					roofType = "gable",
+					ridgeAlongZ = true,
+					facing = "W",
+					wallColor = SchoolPalette.Surroundings.HouseWallCream,
+				},
+			},
+		}
+	for _, spec in ipairs(row3Specs) do
+		buildKampungHouse(
+			row3Folder,
+			spec.name,
+			spec.x1,
+			spec.z1,
+			spec.x2,
+			spec.z2,
+			GROUND_Y,
+			spec.style
+		)
+	end
 end
 
--- Refined slender, feathery, organic Glodokan Tiang (Polyalthia longifolia) — no bulky square blocks!
-local function makeGlodokanTree(
-	parent: Instance,
-	name: string,
-	xM: number,
-	zM: number,
-	scale: number
-): ()
-	local tree = Instance.new("Model")
-	tree.Name = name
-	tree.Parent = parent
+-- Refined Courtyard Greenery, Ditch Banana Groves, Village Tropical Trees & Western Horizon Treeline
+local function buildVegetation(parent: Folder, bounds: LayoutBounds): ()
+	local folder = MapUtils.ensureFolder(parent, "Vegetation")
 
-	-- Low compact planter curb
-	makeCylinder(
-		tree,
-		"PlanterCurb",
-		0.20 * STUDS,
-		0.84 * STUDS,
-		CFrame.new(xM * STUDS, 0.10 * STUDS, zM * STUDS),
-		SchoolPalette.Exterior.StairConcreteRiser,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-	makeCylinder(
-		tree,
-		"PlanterSoil",
-		0.16 * STUDS,
-		0.66 * STUDS,
-		CFrame.new(xM * STUDS, 0.12 * STUDS, zM * STUDS),
-		PALETTE_EXTRA.BundEarth,
-		SchoolPalette.Materials.Earth,
-		false
-	)
-
-	-- Slender vertical trunk reaching up inside the feathery foliage spire
-	local trunkH = 5.4 * scale
-	makeCylinder(
-		tree,
-		"Trunk",
-		trunkH * STUDS,
-		0.18 * scale * STUDS,
-		CFrame.new(xM * STUDS, (trunkH / 2) * STUDS, zM * STUDS),
-		SchoolPalette.Courtyard.TreeTrunk,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-
-	-- 8 tapered slender octagonal/multi-spray leaf tiers (tall narrow cypress-like Glodokan silhouette)
-	local tiers = {
-		{ y = 1.75, d = 0.96, h = 0.88, col = PALETTE_EXTRA.FoliageDark, spray = 4 },
-		{ y = 2.45, d = 1.06, h = 0.92, col = SchoolPalette.Courtyard.TreeFoliage, spray = 4 },
-		{ y = 3.15, d = 1.02, h = 0.90, col = PALETTE_EXTRA.FoliageLight, spray = 4 },
-		{ y = 3.85, d = 0.92, h = 0.88, col = SchoolPalette.Courtyard.TreeFoliage, spray = 4 },
-		{ y = 4.55, d = 0.80, h = 0.84, col = PALETTE_EXTRA.FoliageDark, spray = 3 },
-		{ y = 5.20, d = 0.66, h = 0.78, col = PALETTE_EXTRA.FoliageLight, spray = 3 },
-		{ y = 5.82, d = 0.48, h = 0.70, col = SchoolPalette.Courtyard.TreeFoliage, spray = 3 },
-		{ y = 6.38, d = 0.30, h = 0.62, col = PALETTE_EXTRA.FoliageLight, spray = 2 },
+	-- 1. Slender tapered Glodokan Tiang trees dynamically placed inside East fence (Y = 0.0 m)
+	-- Strictly clear of Mushola canopy (z <= musholaZMax), Gate (gerbangZMin..gerbangZMax), Perpustakaan signs & stairs!
+	local fenceInnerX = bounds.halamanXMax - 0.85
+	local glodokanSpots = {
+		{ x = fenceInnerX, z = bounds.halamanZMin + 2.4, s = 0.90 },
+		{ x = fenceInnerX, z = bounds.halamanZMin + 7.8, s = 0.94 },
+		{ x = fenceInnerX, z = bounds.gerbangZMin - 2.6, s = 0.86 },
+		{ x = fenceInnerX, z = bounds.gerbangZMax + 3.4, s = 0.88 },
+		{ x = bounds.perpusXMin + 2.2, z = bounds.halamanZMax - 0.95, s = 0.80 },
 	}
-	for i, tier in ipairs(tiers) do
-		local cy = tier.y * scale * STUDS
-		local coreD = tier.d * scale * STUDS
-		-- Organic rounded tapered inner crown core
-		makeBall(
-			tree,
-			"Core_" .. tostring(i),
-			coreD,
-			CFrame.new(xM * STUDS, cy, zM * STUDS),
-			tier.col,
-			SchoolPalette.Materials.Grass,
-			false
+	for i, sp in ipairs(glodokanSpots) do
+		makeGlodokanTree(folder, "Glodokan_" .. tostring(i), sp.x, 0.0, sp.z, sp.s)
+	end
+
+	-- 2. Two slender ornamental palms (PalemHalaman, 000858 & 000905) in NE courtyard (Y = 0.0 m)
+	makeOrnamentalPalm(
+		folder,
+		"PalemHalaman_1",
+		bounds.halamanXMax - 2.25,
+		0.0,
+		bounds.halamanZMin + 2.1,
+		4.0,
+		0.4
+	)
+	makeOrnamentalPalm(
+		folder,
+		"PalemHalaman_2",
+		bounds.halamanXMax - 2.25,
+		0.0,
+		bounds.halamanZMin + 5.7,
+		3.65,
+		1.9
+	)
+
+	-- 3. Neat low flowering shrub beds tucked along the inside of the East fence (Y = 0.0 m, clear of gate & signs)
+	local shrubBedFolder = MapUtils.ensureFolder(folder, "EastFenceShrubBeds")
+	local shrubZs = {
+		bounds.halamanZMin + 5.0,
+		bounds.halamanZMin + 10.6,
+		bounds.gerbangZMax + 1.5,
+		bounds.halamanZMax - 1.7,
+	}
+	local bedFlowers = {
+		SchoolPalette.Surroundings.BougainvilleaPink,
+		PALETTE_EXTRA.FlowerYellow,
+		PALETTE_EXTRA.FlowerRed,
+		PALETTE_EXTRA.FlowerPurple,
+	}
+	for i, sz in ipairs(shrubZs) do
+		local sx = bounds.halamanXMax - 0.52
+		MapUtils.makeBoxM(
+			shrubBedFolder,
+			"BedCurb_" .. tostring(i),
+			sx - 0.24,
+			sz - 0.72,
+			sx + 0.24,
+			sz + 0.72,
+			0.0,
+			0.18,
+			SchoolPalette.Exterior.StairConcreteRiser,
+			SchoolPalette.Materials.Plinth,
+			true
 		)
-		-- Feathery downward-angled weeping leaf sprays around the tier (octagonal organic outline)
-		local yawBase = i * 0.78
-		for s = 1, tier.spray do
-			local yaw = yawBase + (s - 1) * (math.pi * 2 / tier.spray)
-			local dist = tier.d * 0.34 * scale * STUDS
-			local sx = xM * STUDS + math.cos(yaw) * dist
-			local sz = zM * STUDS + math.sin(yaw) * dist
-			local sprayCol = if (i + s) % 2 == 0
-				then PALETTE_EXTRA.FoliageLight
-				else SchoolPalette.Courtyard.TreeFoliage
-			MapUtils.makePart(
-				tree,
-				"LeafSpray_" .. tostring(i) .. "_" .. tostring(s),
-				Vector3.new(
-					tier.d * 0.44 * scale * STUDS,
-					tier.h * 0.82 * scale * STUDS,
-					tier.d * 0.24 * scale * STUDS
-				),
-				CFrame.new(sx, cy - 0.10 * scale * STUDS, sz) * CFrame.Angles(0, -yaw, math.rad(16)),
-				sprayCol,
+		for k = -1, 1 do
+			makeBall(
+				shrubBedFolder,
+				"Shrub_" .. tostring(i) .. "_" .. tostring(k + 2),
+				0.48 * STUDS,
+				CFrame.new(sx * STUDS, 0.32 * STUDS, (sz + k * 0.40) * STUDS),
+				if k == 0 then SchoolPalette.Courtyard.TreeFoliage else PALETTE_EXTRA.FoliageLight,
 				SchoolPalette.Materials.Grass,
-				false,
-				0.08
+				false
 			)
 		end
-	end
-end
-
-local function makeCoconutPalm(
-	parent: Instance,
-	name: string,
-	xM: number,
-	zM: number,
-	heightScale: number,
-	leanYaw: number,
-	leanAmount: number
-): ()
-	local palm = Instance.new("Model")
-	palm.Name = name
-	palm.Parent = parent
-
-	local segments = 6
-	local segLen = 1.55 * heightScale * STUDS
-	local basePos = Vector3.new(xM * STUDS, 0, zM * STUDS)
-	local leanDir = Vector3.new(math.cos(leanYaw), 0, math.sin(leanYaw))
-
-	local curPos = basePos
-	for i = 1, segments do
-		local t = (i - 0.5) / segments
-		local tilt = leanAmount * (0.4 + t * 0.9)
-		local segDir = (Vector3.new(0, 1, 0) + leanDir * tilt).Unit
-		local nextPos = curPos + segDir * segLen
-		local mid = (curPos + nextPos) / 2
-		local diam = (0.40 - (i - 1) * 0.032) * STUDS
-		local up = segDir
-		local ref = if math.abs(up.Y) < 0.99 then Vector3.new(0, 1, 0) else Vector3.new(1, 0, 0)
-		local right = up:Cross(ref).Unit
-		local back = right:Cross(up).Unit
-		local cf = CFrame.fromMatrix(mid, right, up, back)
-
-		makeCylinder(
-			palm,
-			"TrunkSeg_" .. tostring(i),
-			segLen * 1.06,
-			diam,
-			cf,
-			SchoolPalette.Surroundings.CoconutTrunk,
-			SchoolPalette.Materials.Wood,
-			i == 1
-		)
-		curPos = nextPos
-	end
-
-	for c = 1, 3 do
-		local ang = (c - 1) * (math.pi * 2 / 3) + leanYaw
-		local offset = Vector3.new(math.cos(ang), -0.35, math.sin(ang)) * (0.36 * STUDS)
 		makeBall(
-			palm,
-			"Coconut_" .. tostring(c),
-			0.32 * STUDS,
-			CFrame.new(curPos + offset),
-			PALETTE_EXTRA.CoconutColor,
+			shrubBedFolder,
+			"Blossom_" .. tostring(i),
+			0.22 * STUDS,
+			CFrame.new((sx - 0.05) * STUDS, 0.50 * STUDS, sz * STUDS),
+			bedFlowers[i],
 			Enum.Material.SmoothPlastic,
 			false
 		)
 	end
 
-	local frondCount = 8
-	for f = 1, frondCount do
-		local yaw = (f - 1) * (math.pi * 2 / frondCount) + leanYaw * 0.5
-		local dir = Vector3.new(math.cos(yaw), 0, math.sin(yaw))
-		local frondPitch = if f % 2 == 0 then 0.34 else 0.16
-		local innerLen = 2.0 * heightScale * STUDS
-		local outerLen = 1.9 * heightScale * STUDS
-		local col = if f % 2 == 0
-			then SchoolPalette.Surroundings.CoconutFrond
-			else PALETTE_EXTRA.FoliageLight
-
-		local innerEnd = curPos
-			+ (dir * math.cos(frondPitch) + Vector3.new(0, math.sin(frondPitch), 0)) * innerLen
-		local innerMid = (curPos + innerEnd) / 2
-		MapUtils.makePart(
-			palm,
-			"FrondInner_" .. tostring(f),
-			Vector3.new(0.68 * STUDS, 0.08 * STUDS, innerLen),
-			CFrame.lookAt(innerMid, innerEnd),
-			col,
-			SchoolPalette.Materials.Grass,
-			false
-		)
-
-		local droopPitch = -0.38
-		local outerEnd = innerEnd
-			+ (dir * math.cos(droopPitch) + Vector3.new(0, math.sin(droopPitch), 0)) * outerLen
-		local outerMid = (innerEnd + outerEnd) / 2
-		MapUtils.makePart(
-			palm,
-			"FrondOuter_" .. tostring(f),
-			Vector3.new(0.46 * STUDS, 0.06 * STUDS, outerLen),
-			CFrame.lookAt(outerMid, outerEnd),
-			SchoolPalette.Surroundings.CoconutFrond,
-			SchoolPalette.Materials.Grass,
-			false
-		)
-	end
-end
-
-local function makeBushCluster(
-	parent: Instance,
-	name: string,
-	xM: number,
-	zM: number,
-	scale: number
-): ()
-	local bush = Instance.new("Model")
-	bush.Name = name
-	bush.Parent = parent
-
-	local blobs = {
-		{ ox = 0, oz = 0, d = 1.15, col = SchoolPalette.Courtyard.TreeFoliage },
-		{ ox = 0.55, oz = 0.25, d = 0.85, col = PALETTE_EXTRA.FoliageLight },
-		{ ox = -0.5, oz = -0.22, d = 0.92, col = PALETTE_EXTRA.FoliageDark },
-	}
-	for i, b in ipairs(blobs) do
-		local d = b.d * scale * STUDS
-		makeBall(
-			bush,
-			"Leaf_" .. tostring(i),
-			d,
-			CFrame.new((xM + b.ox * scale) * STUDS, d * 0.34, (zM + b.oz * scale) * STUDS),
-			b.col,
-			SchoolPalette.Materials.Grass,
-			false
-		)
-	end
-end
-
-local function buildVegetation(parent: Folder): ()
-	local folder = MapUtils.ensureFolder(parent, "Vegetation")
-
-	-- Refined slender organic Glodokan trees inside east fence & south garden edge
-	-- Strictly clear of classroom doors, stairs, planters, flagpole, podium, and Mushola canopy
-	local glodokanSpots = {
-		{ x = -0.95, z = -13.5, s = 0.88 },
-		{ x = -0.95, z = -8.5, s = 0.92 },
-		{ x = -0.95, z = -4.5, s = 0.84 },
-		{ x = -0.95, z = 4.8, s = 0.88 },
-		{ x = -7.45, z = 7.4, s = 0.78 },
-	}
-	for i, sp in ipairs(glodokanSpots) do
-		makeGlodokanTree(folder, "Glodokan_" .. tostring(i), sp.x, sp.z, sp.s)
-	end
-
-	-- 2 slender ornamental palms (PalemHalaman, 000858 & 000905) inside north courtyard near east fence
-	-- Strictly clear of Mushola canopy (x = -8.6..-0.35, z = -22.6..-15.2) & planters
-	makeOrnamentalPalm(folder, "PalemHalaman_1", -2.15, -13.75, 4.0, 0.4)
-	makeOrnamentalPalm(folder, "PalemHalaman_2", -2.15, -10.85, 3.65, 1.9)
-
-	-- Banana tree clusters (PohonPisang, 000758 & 000809):
-	-- South ditch beside parkiran_sepeda + inside lahan_kosong_selatan
+	-- 4. Lush banana groves along south irrigation ditch bank & inside lahan_kosong_selatan (000758 & 000809)
 	local bananaSpots = {
-		-- Along south ditch next to parkiran_sepeda (z > 22.2)
-		{ x = -1.8, z = 22.55, s = 0.95, yaw = 0.3 },
-		{ x = -4.4, z = 22.75, s = 1.05, yaw = 1.4 },
-		{ x = -7.1, z = 22.55, s = 0.98, yaw = 2.6 },
-		{ x = -9.6, z = 22.85, s = 0.90, yaw = 0.9 },
-		-- Inside lahan_kosong_selatan (clear of Gang Timur z = 21.5..24.5)
-		{ x = 10.2, z = 16.0, s = 1.02, yaw = 1.1 },
-		{ x = 12.6, z = 17.8, s = 1.12, yaw = 2.4 },
-		{ x = 13.8, z = 15.0, s = 0.96, yaw = 0.5 },
-		{ x = 11.6, z = 19.9, s = 0.94, yaw = 3.2 },
-		-- South-east verge beside Gang Timur
-		{ x = 9.4, z = 25.15, s = 0.88, yaw = 1.8 },
+		-- Along south ditch bank right south of parkiran_sepeda (Y = GROUND_Y)
+		{ x = -2.2, y = GROUND_Y, z = bounds.ditchZ2 + 0.75, s = 0.96, yaw = 0.3 },
+		{ x = -5.6, y = GROUND_Y, z = bounds.ditchZ2 + 0.90, s = 1.06, yaw = 1.4 },
+		{ x = -9.2, y = GROUND_Y, z = bounds.ditchZ2 + 0.70, s = 0.98, yaw = 2.6 },
+		{ x = -13.0, y = GROUND_Y, z = bounds.ditchZ2 + 1.05, s = 0.92, yaw = 0.9 },
+		-- Inside lahan_kosong_selatan (north & south of Gang Timur)
+		{ x = 11.4, y = GROUND_Y, z = 20.6, s = 1.04, yaw = 1.1 },
+		{ x = 15.6, y = GROUND_Y, z = 21.2, s = 1.12, yaw = 2.4 },
+		{ x = 14.5, y = GROUND_Y, z = 29.5, s = 1.05, yaw = 0.5 },
+		{ x = 17.8, y = GROUND_Y, z = 31.8, s = 0.98, yaw = 3.2 },
+		-- Between East kampung compounds & south-east gardens
+		{ x = 19.6, y = GROUND_Y, z = 47.6, s = 0.96, yaw = 1.8 },
+		{ x = 33.4, y = GROUND_Y, z = 39.8, s = 1.02, yaw = 2.1 },
+		{ x = 19.6, y = GROUND_Y, z = -31.2, s = 0.94, yaw = 0.7 },
 	}
 	for i, bs in ipairs(bananaSpots) do
-		makeBananaCluster(folder, "PohonPisang_" .. tostring(i), bs.x, bs.z, bs.s, bs.yaw)
+		makeBananaCluster(folder, "PohonPisang_" .. tostring(i), bs.x, bs.y, bs.z, bs.s, bs.yaw)
 	end
 
-	-- Coconut palms rising behind east houses, lahan_kosong_selatan, west sawah & north neighbor
+	-- 5. Lush Mango & Tropical Shade Trees weaving through the Dusun Cimpon village blocks & western treeline
+	local shadeTreeSpots = {
+		-- Between East Row 1, Row 2, and Row 3 compounds (matching lush green canopy in 01_satelit_google_maps.jpg!)
+		{ x = 19.4, y = GROUND_Y, z = -47.5, s = 1.18, yaw = 0.4 },
+		{ x = 19.5, y = GROUND_Y, z = -18.5, s = 1.12, yaw = 1.6 },
+		{ x = 19.5, y = GROUND_Y, z = -4.0, s = 1.24, yaw = 2.5 },
+		{ x = 19.6, y = GROUND_Y, z = 14.5, s = 1.15, yaw = 3.0 },
+		{ x = 33.6, y = GROUND_Y, z = -56.0, s = 1.25, yaw = 0.9 },
+		{ x = 33.6, y = GROUND_Y, z = -29.0, s = 1.18, yaw = 2.1 },
+		{ x = 33.6, y = GROUND_Y, z = -10.5, s = 1.26, yaw = 1.2 },
+		{ x = 33.6, y = GROUND_Y, z = 12.0, s = 1.20, yaw = 2.8 },
+		{ x = 33.6, y = GROUND_Y, z = 31.5, s = 1.22, yaw = 0.6 },
+		{ x = 51.2, y = GROUND_Y, z = -44.0, s = 1.32, yaw = 1.9 },
+		{ x = 51.5, y = GROUND_Y, z = -6.0, s = 1.28, yaw = 2.4 },
+		{ x = 51.0, y = GROUND_Y, z = 29.0, s = 1.30, yaw = 0.8 },
+		{ x = 51.5, y = GROUND_Y, z = 47.0, s = 1.25, yaw = 3.1 },
+		-- South-East & South-West residential garden trees (replacing deleted mosque with village greenery!)
+		{ x = 14.2, y = GROUND_Y, z = 34.4, s = 1.16, yaw = 1.5 },
+		{ x = 20.0, y = GROUND_Y, z = 39.2, s = 1.22, yaw = 2.7 },
+		{ x = -17.5, y = GROUND_Y, z = 34.2, s = 1.15, yaw = 0.5 },
+		{ x = -5.4, y = GROUND_Y, z = 49.6, s = 1.08, yaw = 1.8 },
+		-- North residential garden trees
+		{ x = -22.2, y = GROUND_Y, z = -40.5, s = 1.20, yaw = 0.9 },
+		{ x = -22.5, y = GROUND_Y, z = -56.0, s = 1.24, yaw = 2.3 },
+		{ x = 19.6, y = GROUND_Y, z = -58.5, s = 1.18, yaw = 1.4 },
+		-- Rich Western Horizon Treeline behind Sawah Barat (Y = SAWAH_Y)
+		{ x = -66.5, y = SAWAH_Y, z = -44.0, s = 1.42, yaw = 0.4 },
+		{ x = -68.0, y = SAWAH_Y, z = -26.0, s = 1.48, yaw = 1.7 },
+		{ x = -67.0, y = SAWAH_Y, z = -8.0, s = 1.38, yaw = 2.6 },
+		{ x = -68.5, y = SAWAH_Y, z = 10.0, s = 1.45, yaw = 0.8 },
+		{ x = -66.5, y = SAWAH_Y, z = 28.0, s = 1.40, yaw = 2.1 },
+		{ x = -67.5, y = SAWAH_Y, z = 44.0, s = 1.36, yaw = 1.2 },
+	}
+	for i, ts in ipairs(shadeTreeSpots) do
+		makeShadeTree(folder, "ShadeTree_" .. tostring(i), ts.x, ts.y, ts.z, ts.s, ts.yaw)
+	end
+
+	-- 6. Tall Coconut Palms rising over the East kampung rooftops, lahan_kosong_selatan & Western sawah horizon
 	local palmSpots = {
-		-- Behind east houses & lahan_kosong_selatan (matching 000758.png tall palms!)
-		{ x = 16.5, z = -30.5, s = 1.05, yaw = 2.6, lean = 0.22 },
-		{ x = 17.8, z = -18.5, s = 1.15, yaw = 3.1, lean = 0.25 },
-		{ x = 16.2, z = -10.5, s = 0.95, yaw = 2.2, lean = 0.18 },
-		{ x = 17.4, z = -1.5, s = 1.10, yaw = 2.9, lean = 0.24 },
-		{ x = 16.6, z = 14.8, s = 1.14, yaw = 2.5, lean = 0.20 },
-		{ x = 18.8, z = 17.6, s = 1.22, yaw = 2.8, lean = 0.22 },
-		{ x = 16.4, z = 20.1, s = 1.08, yaw = 2.3, lean = 0.18 },
-		{ x = 22.4, z = 27.5, s = 1.12, yaw = 3.4, lean = 0.22 },
-		-- Behind north neighbor & north-west corner
-		{ x = -15.8, z = -31.8, s = 1.02, yaw = 0.8, lean = 0.22 },
-		{ x = -18.5, z = -33.5, s = 0.95, yaw = 1.6, lean = 0.18 },
-		-- Behind west sawah
-		{ x = -47.5, z = -34.0, s = 1.12, yaw = 0.3, lean = 0.22 },
-		{ x = -48.5, z = -18.0, s = 1.04, yaw = -0.2, lean = 0.24 },
-		{ x = -49.0, z = -2.0, s = 1.18, yaw = 0.4, lean = 0.20 },
-		{ x = -47.8, z = 16.0, s = 1.06, yaw = -0.5, lean = 0.22 },
-		{ x = -46.5, z = 34.0, s = 1.00, yaw = 0.1, lean = 0.20 },
-		{ x = -22.2, z = 24.5, s = 0.96, yaw = -0.8, lean = 0.18 },
+		-- Behind East houses & lahan_kosong_selatan (matching 000758.png tall palms!)
+		{ x = 19.8, y = GROUND_Y, z = -37.0, s = 1.08, yaw = 2.6, lean = 0.22 },
+		{ x = 19.6, y = GROUND_Y, z = -23.0, s = 1.14, yaw = 3.1, lean = 0.24 },
+		{ x = 19.4, y = GROUND_Y, z = -10.5, s = 1.02, yaw = 2.2, lean = 0.18 },
+		{ x = 19.8, y = GROUND_Y, z = 4.6, s = 1.12, yaw = 2.9, lean = 0.22 },
+		{ x = 16.8, y = GROUND_Y, z = 19.5, s = 1.16, yaw = 2.5, lean = 0.20 },
+		{ x = 19.2, y = GROUND_Y, z = 28.8, s = 1.22, yaw = 2.8, lean = 0.22 },
+		{ x = 17.5, y = GROUND_Y, z = 32.8, s = 1.10, yaw = 2.3, lean = 0.18 },
+		{ x = 28.5, y = GROUND_Y, z = 54.5, s = 1.16, yaw = 3.3, lean = 0.22 },
+		{ x = 35.0, y = GROUND_Y, z = -39.0, s = 1.18, yaw = 2.4, lean = 0.20 },
+		{ x = 50.2, y = GROUND_Y, z = -31.0, s = 1.20, yaw = 2.8, lean = 0.22 },
+		{ x = 50.5, y = GROUND_Y, z = 18.0, s = 1.15, yaw = 3.0, lean = 0.20 },
+		-- Behind North & South neighbor homes
+		{ x = -22.8, y = GROUND_Y, z = -34.5, s = 1.08, yaw = 0.8, lean = 0.22 },
+		{ x = -23.5, y = GROUND_Y, z = -47.5, s = 1.04, yaw = 1.6, lean = 0.18 },
+		{ x = -22.0, y = GROUND_Y, z = 44.0, s = 1.10, yaw = 1.2, lean = 0.20 },
+		{ x = 19.5, y = GROUND_Y, z = 55.0, s = 1.12, yaw = 2.5, lean = 0.22 },
+		-- Western Sawah horizon coconut palms (Y = SAWAH_Y)
+		{ x = -58.5, y = SAWAH_Y, z = -38.0, s = 1.16, yaw = 0.3, lean = 0.22 },
+		{ x = -60.0, y = SAWAH_Y, z = -19.0, s = 1.10, yaw = -0.2, lean = 0.24 },
+		{ x = -61.5, y = SAWAH_Y, z = 0.0, s = 1.20, yaw = 0.4, lean = 0.20 },
+		{ x = -59.5, y = SAWAH_Y, z = 20.0, s = 1.12, yaw = -0.5, lean = 0.22 },
+		{ x = -58.0, y = SAWAH_Y, z = 38.0, s = 1.08, yaw = 0.1, lean = 0.20 },
 	}
 	for i, sp in ipairs(palmSpots) do
-		makeCoconutPalm(folder, "CoconutPalm_" .. tostring(i), sp.x, sp.z, sp.s, sp.yaw, sp.lean)
+		makeCoconutPalm(
+			folder,
+			"CoconutPalm_" .. tostring(i),
+			sp.x,
+			sp.y,
+			sp.z,
+			sp.s,
+			sp.yaw,
+			sp.lean
+		)
 	end
 
-	-- Low bush clusters along outer perimeter edges & sawah fringe
+	-- 7. Low tropical bush accents along perimeter edges & sawah fringe
 	local bushSpots = {
-		{ x = -17.5, z = -26.0, s = 1.05 },
-		{ x = -16.8, z = 21.8, s = 1.00 },
-		{ x = -11.8, z = 23.2, s = 0.95 },
-		{ x = 5.4, z = -23.6, s = 0.82 },
-		{ x = 5.2, z = 4.25, s = 0.72 },
-		{ x = -21.2, z = -12.0, s = 0.85 },
-		{ x = -21.2, z = 4.0, s = 0.90 },
-		{ x = -21.2, z = 18.0, s = 0.85 },
+		{ x = bounds.schoolXMin - 0.9, y = SAWAH_Y, z = -22.0, s = 0.95 },
+		{ x = bounds.schoolXMin - 0.9, y = SAWAH_Y, z = -6.0, s = 0.92 },
+		{ x = bounds.schoolXMin - 0.9, y = SAWAH_Y, z = 12.0, s = 0.96 },
+		{ x = bounds.schoolXMin - 0.9, y = SAWAH_Y, z = 26.0, s = 0.90 },
+		{ x = bounds.roadX2 + 1.0, y = GROUND_Y, z = -30.5, s = 0.80 },
+		{ x = bounds.roadX2 + 1.0, y = GROUND_Y, z = 5.6, s = 0.78 },
+		{ x = -16.0, y = GROUND_Y, z = bounds.ditchZ2 + 1.1, s = 1.05 },
+		{ x = -22.5, y = GROUND_Y, z = bounds.ditchZ2 + 1.2, s = 1.08 },
 	}
 	for i, sp in ipairs(bushSpots) do
-		makeBushCluster(folder, "Bush_" .. tostring(i), sp.x, sp.z, sp.s)
+		makeBushCluster(folder, "Bush_" .. tostring(i), sp.x, sp.y, sp.z, sp.s)
 	end
 end
 
@@ -3911,13 +5261,16 @@ end
 
 function NeighborhoodBuilder.build(parent: Folder, denah: any): ()
 	local root = MapUtils.ensureFolder(parent, "Neighborhood")
+	local bounds = computeLayoutBounds(denah)
 
-	buildBaseGround(root)
-	buildFrontRoad(root)
-	buildSawahBarat(root)
-	buildNorthNeighborHouse(root, denah)
-	buildEastNeighborhood(root, denah)
-	buildVegetation(root)
+	buildBaseGround(root, bounds)
+	buildFrontRoadAndLanes(root, bounds)
+	buildSouthIrrigationDitch(root, bounds)
+	buildSawahBarat(root, bounds)
+	buildNorthNeighborhood(root, denah, bounds)
+	buildSouthNeighborhood(root, bounds)
+	buildEastNeighborhood(root, denah, bounds)
+	buildVegetation(root, bounds)
 	configureLightingAndStreaming()
 end
 

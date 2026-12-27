@@ -30,7 +30,7 @@ DEFAULT_JSON = ROOT / "data" / "map" / "sdn_cimpon_denah.json"
 DEFAULT_EXPORT = ROOT / "raw_photos_private" / "sdn_cimpon" / "denah_labeled_preview.png"
 
 # Verified from the white 10 m Google Maps scale bar (x=1748..1840, y=944..945 -> 93 px)
-DEFAULT_PIXELS_PER_METER = 9.3
+DEFAULT_PIXELS_PER_METER = 7.0
 # Default origin at the east gate opening on the road edge
 DEFAULT_ORIGIN_PX = (892.0, 508.0)
 
@@ -157,7 +157,7 @@ def build_payload(
         "scale": {
             "pixels_per_meter": round(ppm, 4),
             "studs_per_meter": 3.57,
-            "note": "Default 9.3 px/m diukur dari scale bar 10 m Google Maps (93 px).",
+            "note": "Default 7.0 px/m diukur dari batang scale bar 10 m Google Maps (70 px).",
         },
         "origin": {
             "px": [round(origin_px[0], 1), round(origin_px[1], 1)],

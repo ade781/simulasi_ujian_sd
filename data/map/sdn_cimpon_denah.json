@@ -8,9 +8,10 @@
     996
   ],
   "scale": {
-    "pixels_per_meter": 9.3,
-    "studs_per_meter": 4.2,
-    "note": "Locked v3 (Street View Juni 2026): 9.3 px/m dari scale bar 10 m Google Maps (93 px); skala Roblox seimbang 4.2 studs/m (antara 3.57 dan 5.0), elevasi lantai utama 0.65 m (4 anak tangga)."
+    "pixels_per_meter": 7.0,
+    "studs_per_meter": 3.57,
+    "note": "Locked v4 (True 1:1 Scale & Street View Juni 2026): 7.0 px/m diukur presisi dari batang garis 10 m Google Maps (70 px); skala Roblox 1:1 resmi 3.57 studs/m; halaman Y=0.0 m (lebih rendah 0.40 m dari jalan aspal Y=+0.40 m); lantai kelas Y=+0.65 m (4 anak tangga).",
+    "road_elevation_m": 0.4
   },
   "origin": {
     "px": [
@@ -37,14 +38,14 @@
         324.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": -22.37,
-        "x_max": -9.25,
-        "z_max": -19.78,
-        "width_m": 7.1,
-        "depth_m": 2.58,
-        "center_x_m": -12.8,
-        "center_z_m": -21.08
+        "x_min": -21.71,
+        "z_min": -29.71,
+        "x_max": -12.29,
+        "z_max": -26.29,
+        "width_m": 9.42,
+        "depth_m": 3.42,
+        "center_x_m": -17.0,
+        "center_z_m": -28.0
       }
     },
     {
@@ -65,14 +66,14 @@
         376.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": -19.78,
-        "x_max": -9.25,
-        "z_max": -14.19,
-        "width_m": 7.1,
-        "depth_m": 5.59,
-        "center_x_m": -12.8,
-        "center_z_m": -16.99
+        "x_min": -21.71,
+        "z_min": -26.29,
+        "x_max": -12.29,
+        "z_max": -18.86,
+        "width_m": 9.42,
+        "depth_m": 7.43,
+        "center_x_m": -17.0,
+        "center_z_m": -22.57
       }
     },
     {
@@ -93,14 +94,14 @@
         428.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": -14.19,
-        "x_max": -9.25,
-        "z_max": -8.6,
-        "width_m": 7.1,
-        "depth_m": 5.59,
-        "center_x_m": -12.8,
-        "center_z_m": -11.4
+        "x_min": -21.71,
+        "z_min": -18.86,
+        "x_max": -12.29,
+        "z_max": -11.43,
+        "width_m": 9.42,
+        "depth_m": 7.43,
+        "center_x_m": -17.0,
+        "center_z_m": -15.14
       }
     },
     {
@@ -121,14 +122,14 @@
         480.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": -8.6,
-        "x_max": -9.25,
-        "z_max": -3.01,
-        "width_m": 7.1,
-        "depth_m": 5.59,
-        "center_x_m": -12.8,
-        "center_z_m": -5.81
+        "x_min": -21.71,
+        "z_min": -11.43,
+        "x_max": -12.29,
+        "z_max": -4.0,
+        "width_m": 9.42,
+        "depth_m": 7.43,
+        "center_x_m": -17.0,
+        "center_z_m": -7.71
       }
     },
     {
@@ -148,14 +149,14 @@
         518.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": -3.01,
-        "x_max": -9.25,
-        "z_max": 1.08,
-        "width_m": 7.1,
-        "depth_m": 4.09,
-        "center_x_m": -12.8,
-        "center_z_m": -0.97
+        "x_min": -21.71,
+        "z_min": -4.0,
+        "x_max": -12.29,
+        "z_max": 1.43,
+        "width_m": 9.42,
+        "depth_m": 5.43,
+        "center_x_m": -17.0,
+        "center_z_m": -1.29
       }
     },
     {
@@ -175,14 +176,14 @@
         550.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": 1.08,
-        "x_max": -9.25,
-        "z_max": 4.52,
-        "width_m": 7.1,
-        "depth_m": 3.44,
-        "center_x_m": -12.8,
-        "center_z_m": 2.8
+        "x_min": -21.71,
+        "z_min": 1.43,
+        "x_max": -12.29,
+        "z_max": 6.0,
+        "width_m": 9.42,
+        "depth_m": 4.57,
+        "center_x_m": -17.0,
+        "center_z_m": 3.71
       }
     },
     {
@@ -203,14 +204,14 @@
         596.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": 4.52,
-        "x_max": -9.25,
-        "z_max": 9.46,
-        "width_m": 7.1,
-        "depth_m": 4.95,
-        "center_x_m": -12.8,
-        "center_z_m": 6.99
+        "x_min": -21.71,
+        "z_min": 6.0,
+        "x_max": -12.29,
+        "z_max": 12.57,
+        "width_m": 9.42,
+        "depth_m": 6.57,
+        "center_x_m": -17.0,
+        "center_z_m": 9.29
       }
     },
     {
@@ -231,14 +232,14 @@
         642.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": 9.46,
-        "x_max": -9.25,
-        "z_max": 14.41,
-        "width_m": 7.1,
-        "depth_m": 4.95,
-        "center_x_m": -12.8,
-        "center_z_m": 11.94
+        "x_min": -21.71,
+        "z_min": 12.57,
+        "x_max": -12.29,
+        "z_max": 19.14,
+        "width_m": 9.42,
+        "depth_m": 6.57,
+        "center_x_m": -17.0,
+        "center_z_m": 15.86
       }
     },
     {
@@ -259,14 +260,14 @@
         688.0
       ],
       "meters": {
-        "x_min": -16.34,
-        "z_min": 14.41,
-        "x_max": -9.25,
-        "z_max": 19.35,
-        "width_m": 7.1,
-        "depth_m": 4.95,
-        "center_x_m": -12.8,
-        "center_z_m": 16.88
+        "x_min": -21.71,
+        "z_min": 19.14,
+        "x_max": -12.29,
+        "z_max": 25.71,
+        "width_m": 9.42,
+        "depth_m": 6.57,
+        "center_x_m": -17.0,
+        "center_z_m": 22.43
       }
     },
     {
@@ -285,14 +286,14 @@
         480.0
       ],
       "meters": {
-        "x_min": -19.57,
-        "z_min": -5.81,
-        "x_max": -16.34,
-        "z_max": -3.01,
-        "width_m": 3.23,
-        "depth_m": 2.8,
-        "center_x_m": -17.96,
-        "center_z_m": -4.41
+        "x_min": -26.0,
+        "z_min": -7.71,
+        "x_max": -21.71,
+        "z_max": -4.0,
+        "width_m": 4.29,
+        "depth_m": 3.71,
+        "center_x_m": -23.86,
+        "center_z_m": -5.86
       }
     },
     {
@@ -311,14 +312,14 @@
         519.0
       ],
       "meters": {
-        "x_min": -19.57,
-        "z_min": -3.01,
-        "x_max": -16.34,
-        "z_max": 1.18,
-        "width_m": 3.23,
-        "depth_m": 4.19,
-        "center_x_m": -17.96,
-        "center_z_m": -0.91
+        "x_min": -26.0,
+        "z_min": -4.0,
+        "x_max": -21.71,
+        "z_max": 1.57,
+        "width_m": 4.29,
+        "depth_m": 5.57,
+        "center_x_m": -23.86,
+        "center_z_m": -1.21
       }
     },
     {
@@ -337,14 +338,14 @@
         672.0
       ],
       "meters": {
-        "x_min": -19.57,
-        "z_min": 1.18,
-        "x_max": -16.34,
-        "z_max": 17.63,
-        "width_m": 3.23,
-        "depth_m": 16.45,
-        "center_x_m": -17.96,
-        "center_z_m": 9.41
+        "x_min": -26.0,
+        "z_min": 1.57,
+        "x_max": -21.71,
+        "z_max": 23.43,
+        "width_m": 4.29,
+        "depth_m": 21.86,
+        "center_x_m": -23.86,
+        "center_z_m": 12.5
       }
     },
     {
@@ -353,7 +354,7 @@
       "category": "rumah_warga",
       "color": "#d97706",
       "height_m": 3.0,
-      "floor_elevation_m": 0.2,
+      "floor_elevation_m": 0.6,
       "build_mode": "exterior_only",
       "note": "Rumah warga tetangga sebelah utara di luar pagar sekolah (dinding biru muda, halaman tanah, gerobak terpal biru — Street View Juni 2026)",
       "px_rect": [
@@ -363,14 +364,14 @@
         288.0
       ],
       "meters": {
-        "x_min": -14.62,
-        "z_min": -29.03,
-        "x_max": -5.05,
-        "z_max": -23.66,
-        "width_m": 9.57,
-        "depth_m": 5.38,
-        "center_x_m": -9.84,
-        "center_z_m": -26.34
+        "x_min": -19.43,
+        "z_min": -38.57,
+        "x_max": -6.71,
+        "z_max": -31.43,
+        "width_m": 12.72,
+        "depth_m": 7.14,
+        "center_x_m": -13.07,
+        "center_z_m": -35.0
       }
     },
     {
@@ -390,14 +391,14 @@
         366.0
       ],
       "meters": {
-        "x_min": -8.6,
-        "z_min": -22.58,
-        "x_max": -1.94,
-        "z_max": -15.27,
-        "width_m": 6.67,
-        "depth_m": 7.31,
-        "center_x_m": -5.27,
-        "center_z_m": -18.92
+        "x_min": -11.43,
+        "z_min": -30.0,
+        "x_max": -2.57,
+        "z_max": -20.29,
+        "width_m": 8.86,
+        "depth_m": 9.71,
+        "center_x_m": -7.0,
+        "center_z_m": -25.14
       }
     },
     {
@@ -417,14 +418,14 @@
         666.0
       ],
       "meters": {
-        "x_min": -9.03,
-        "z_min": 7.74,
-        "x_max": -0.43,
-        "z_max": 16.99,
-        "width_m": 8.6,
-        "depth_m": 9.25,
-        "center_x_m": -4.73,
-        "center_z_m": 12.37
+        "x_min": -12.0,
+        "z_min": 10.29,
+        "x_max": -0.57,
+        "z_max": 22.57,
+        "width_m": 11.43,
+        "depth_m": 12.28,
+        "center_x_m": -6.29,
+        "center_z_m": 16.43
       }
     },
     {
@@ -443,14 +444,14 @@
         708.0
       ],
       "meters": {
-        "x_min": -9.03,
-        "z_min": 17.1,
-        "x_max": 0.43,
-        "z_max": 21.51,
-        "width_m": 9.46,
-        "depth_m": 4.41,
-        "center_x_m": -4.3,
-        "center_z_m": 19.3
+        "x_min": -12.0,
+        "z_min": 22.71,
+        "x_max": 0.57,
+        "z_max": 28.57,
+        "width_m": 12.57,
+        "depth_m": 5.86,
+        "center_x_m": -5.71,
+        "center_z_m": 25.64
       }
     },
     {
@@ -469,14 +470,14 @@
         580.0
       ],
       "meters": {
-        "x_min": -9.25,
-        "z_min": -15.05,
-        "x_max": -0.22,
-        "z_max": 7.74,
-        "width_m": 9.03,
-        "depth_m": 22.8,
-        "center_x_m": -4.73,
-        "center_z_m": -3.66
+        "x_min": -12.29,
+        "z_min": -20.0,
+        "x_max": -0.29,
+        "z_max": 10.29,
+        "width_m": 12.0,
+        "depth_m": 30.29,
+        "center_x_m": -6.29,
+        "center_z_m": -4.86
       }
     },
     {
@@ -495,14 +496,14 @@
         526.0
       ],
       "meters": {
-        "x_min": -0.86,
-        "z_min": -2.37,
-        "x_max": 0.43,
-        "z_max": 1.94,
-        "width_m": 1.29,
-        "depth_m": 4.3,
-        "center_x_m": -0.22,
-        "center_z_m": -0.22
+        "x_min": -1.14,
+        "z_min": -3.14,
+        "x_max": 0.57,
+        "z_max": 2.57,
+        "width_m": 1.71,
+        "depth_m": 5.71,
+        "center_x_m": -0.28,
+        "center_z_m": -0.29
       }
     },
     {
@@ -511,9 +512,9 @@
       "category": "jalan",
       "color": "#475569",
       "height_m": 0.0,
-      "floor_elevation_m": 0.0,
+      "floor_elevation_m": 0.4,
       "build_mode": "ground",
-      "note": "Jalan aspal utara-selatan",
+      "note": "Jalan aspal desa polos utara-selatan, lebih tinggi +0.40 m dari halaman sekolah (tanpa marka garis putih/X)",
       "px_rect": [
         896.0,
         180.0,
@@ -521,14 +522,14 @@
         760.0
       ],
       "meters": {
-        "x_min": 0.43,
-        "z_min": -35.27,
-        "x_max": 3.87,
-        "z_max": 27.1,
-        "width_m": 3.44,
-        "depth_m": 62.37,
-        "center_x_m": 2.15,
-        "center_z_m": -4.09
+        "x_min": 0.57,
+        "z_min": -46.86,
+        "x_max": 5.14,
+        "z_max": 36.0,
+        "width_m": 4.57,
+        "depth_m": 82.86,
+        "center_x_m": 2.85,
+        "center_z_m": -5.43
       }
     },
     {
@@ -537,7 +538,7 @@
       "category": "sawah",
       "color": "#65a30d",
       "height_m": 0.0,
-      "floor_elevation_m": 0.0,
+      "floor_elevation_m": 0.35,
       "build_mode": "ground",
       "note": "Lahan rumput/semak, jerami, pohon pisang & gang masuk timur di seberang selatan sekolah",
       "px_rect": [
@@ -547,14 +548,14 @@
         745.0
       ],
       "meters": {
-        "x_min": 4.3,
-        "z_min": 13.66,
-        "x_max": 14.84,
-        "z_max": 25.48,
-        "width_m": 10.54,
-        "depth_m": 11.83,
-        "center_x_m": 9.57,
-        "center_z_m": 19.57
+        "x_min": 5.71,
+        "z_min": 18.14,
+        "x_max": 19.71,
+        "z_max": 33.86,
+        "width_m": 14.0,
+        "depth_m": 15.72,
+        "center_x_m": 12.71,
+        "center_z_m": 26.0
       }
     },
     {
@@ -563,7 +564,7 @@
       "category": "rumah_warga",
       "color": "#d97706",
       "height_m": 3.6,
-      "floor_elevation_m": 0.15,
+      "floor_elevation_m": 0.55,
       "build_mode": "exterior_only",
       "note": "Pagar abu-putih, kanopi galvalum tinggi, pagar anyaman bambu & motor di seberang Perpustakaan",
       "px_rect": [
@@ -573,14 +574,14 @@
         630.0
       ],
       "meters": {
-        "x_min": 4.73,
-        "z_min": 4.52,
-        "x_max": 13.76,
-        "z_max": 13.12,
-        "width_m": 9.03,
-        "depth_m": 8.6,
-        "center_x_m": 9.25,
-        "center_z_m": 8.82
+        "x_min": 6.29,
+        "z_min": 6.0,
+        "x_max": 18.29,
+        "z_max": 17.43,
+        "width_m": 12.0,
+        "depth_m": 11.43,
+        "center_x_m": 12.29,
+        "center_z_m": 11.71
       }
     },
     {
@@ -589,7 +590,7 @@
       "category": "rumah_warga",
       "color": "#d97706",
       "height_m": 4.0,
-      "floor_elevation_m": 0.25,
+      "floor_elevation_m": 0.65,
       "build_mode": "exterior_only",
       "note": "Pagar baluster merah bata dengan deretan pot bunga & kanopi putih di seberang Gerbang",
       "px_rect": [
@@ -599,14 +600,14 @@
         545.0
       ],
       "meters": {
-        "x_min": 5.16,
-        "z_min": -7.31,
-        "x_max": 13.76,
-        "z_max": 3.98,
-        "width_m": 8.6,
-        "depth_m": 11.29,
-        "center_x_m": 9.46,
-        "center_z_m": -1.67
+        "x_min": 6.86,
+        "z_min": -9.71,
+        "x_max": 18.29,
+        "z_max": 5.29,
+        "width_m": 11.43,
+        "depth_m": 15.0,
+        "center_x_m": 12.57,
+        "center_z_m": -2.21
       }
     },
     {
@@ -615,7 +616,7 @@
       "category": "warung",
       "color": "#ea580c",
       "height_m": 4.0,
-      "floor_elevation_m": 0.25,
+      "floor_elevation_m": 0.65,
       "build_mode": "exterior_only",
       "note": "Pintu lipat besi merah marun, pilar beton kasar, lantai keramik putih, pot bougenville di seberang Mushola",
       "px_rect": [
@@ -625,14 +626,14 @@
         430.0
       ],
       "meters": {
-        "x_min": 5.16,
-        "z_min": -22.37,
-        "x_max": 13.76,
-        "z_max": -8.39,
-        "width_m": 8.6,
-        "depth_m": 13.98,
-        "center_x_m": 9.46,
-        "center_z_m": -15.38
+        "x_min": 6.86,
+        "z_min": -29.71,
+        "x_max": 18.29,
+        "z_max": -11.14,
+        "width_m": 11.43,
+        "depth_m": 18.57,
+        "center_x_m": 12.57,
+        "center_z_m": -20.43
       }
     },
     {
@@ -641,7 +642,7 @@
       "category": "warung",
       "color": "#ea580c",
       "height_m": 3.8,
-      "floor_elevation_m": 0.2,
+      "floor_elevation_m": 0.6,
       "build_mode": "exterior_only",
       "note": "Referensi Google Maps seberang utara-timur",
       "px_rect": [
@@ -651,40 +652,14 @@
         280.0
       ],
       "meters": {
-        "x_min": 5.81,
-        "z_min": -33.12,
-        "x_max": 13.55,
-        "z_max": -24.52,
-        "width_m": 7.74,
-        "depth_m": 8.6,
-        "center_x_m": 9.68,
-        "center_z_m": -28.82
-      }
-    },
-    {
-      "id": "masjid_darussalam",
-      "label": "Masjid Darussalam",
-      "category": "mushola",
-      "color": "#10b981",
-      "height_m": 5.0,
-      "floor_elevation_m": 0.5,
-      "build_mode": "exterior_only",
-      "note": "Landmark kubah selatan-timur di kejauhan",
-      "px_rect": [
-        970.0,
-        748.0,
-        1070.0,
-        840.0
-      ],
-      "meters": {
-        "x_min": 8.39,
-        "z_min": 25.81,
-        "x_max": 19.14,
-        "z_max": 35.7,
-        "width_m": 10.75,
-        "depth_m": 9.89,
-        "center_x_m": 13.76,
-        "center_z_m": 30.75
+        "x_min": 7.71,
+        "z_min": -44.0,
+        "x_max": 18.0,
+        "z_max": -32.57,
+        "width_m": 10.29,
+        "depth_m": 11.43,
+        "center_x_m": 12.86,
+        "center_z_m": -38.28
       }
     },
     {
@@ -703,14 +678,14 @@
         690.0
       ],
       "meters": {
-        "x_min": -29.25,
-        "z_min": -18.06,
-        "x_max": -19.57,
-        "z_max": 19.57,
-        "width_m": 9.68,
-        "depth_m": 37.63,
-        "center_x_m": -24.41,
-        "center_z_m": 0.75
+        "x_min": -38.86,
+        "z_min": -24.0,
+        "x_max": -26.0,
+        "z_max": 26.0,
+        "width_m": 12.86,
+        "depth_m": 50.0,
+        "center_x_m": -32.43,
+        "center_z_m": 1.0
       }
     }
   ]

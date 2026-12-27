@@ -19,11 +19,15 @@ local BASEBOARD_OUT = 0.025
 local SLAB_H = 0.08
 local DOOR_W = 1.10
 local DOOR_H = 2.15
-local TERRACE_DEPTH_M = 1.20
+local BOVEN_H = 0.44
+-- LOCKED shared constant with InteriorBuilder.luau (classroom interior East wall sits at mt.x_max - 1.45)
+local TERRACE_DEPTH_M = 1.45
 local MUSHOLA_EAST_VERANDA_M = 1.30
 local MUSHOLA_SOUTH_VERANDA_M = 0.45
-local MUSHOLA_CANOPY_EAST_X = -0.35
 local LIBRARY_PORCH_M = 1.40
+local TOILET_CORRIDOR_W = 0.95
+
+local ROOF_MATERIAL = Enum.Material.Slate
 
 local PLAQUE_TEXT: { [string]: string } = {
 	ruang_alat_olahraga = "R. ALAT OLAHRAGA",
@@ -118,6 +122,79 @@ local function makeCylinderM(
 	return p
 end
 
+-- Ceramic floor slab with subtle grout grid lines so floors never look blindingly pure white
+local function makeCeramicFloorWithGrout(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	topYM: number,
+	tileColor: Color3,
+	tileStepM: number?
+)
+	MapUtils.makeBoxM(
+		parent,
+		name,
+		x1,
+		z1,
+		x2,
+		z2,
+		topYM - SLAB_H,
+		SLAB_H,
+		tileColor,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+
+	local step = tileStepM or 1.0
+	local groutW = 0.016
+	local groutH = 0.004
+	local groutY = topYM + 0.0005
+	local groutColor = SchoolPalette.Interior.FloorCeramicGrout
+
+	local x = x1 + step
+	local gx = 0
+	while x < x2 - 0.12 do
+		gx += 1
+		MapUtils.makeBoxM(
+			parent,
+			name .. "_GroutX_" .. tostring(gx),
+			x - groutW / 2,
+			z1 + 0.04,
+			x + groutW / 2,
+			z2 - 0.04,
+			groutY,
+			groutH,
+			groutColor,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		x += step
+	end
+
+	local z = z1 + step
+	local gz = 0
+	while z < z2 - 0.12 do
+		gz += 1
+		MapUtils.makeBoxM(
+			parent,
+			name .. "_GroutZ_" .. tostring(gz),
+			x1 + 0.04,
+			z - groutW / 2,
+			x2 - 0.04,
+			z + groutW / 2,
+			groutY,
+			groutH,
+			groutColor,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		z += step
+	end
+end
+
 -- Concrete stairs with sloped side cheeks (matching June 2026 Sayap Barat photo 000858)
 local function makeStairsWithCheeks(
 	parent: Instance,
@@ -150,7 +227,6 @@ local function makeStairsWithCheeks(
 	for _, side in ipairs({ -1, 1 }) do
 		local sideTag = if side < 0 then "L" else "R"
 		local cheekCenter = midM + right * (side * (widthM / 2 + cheekT / 2))
-		-- Low flat curb at base of cheek
 		local baseCF = CFrame.fromMatrix(
 			Vector3.new(
 				cheekCenter.X * STUDS,
@@ -170,7 +246,6 @@ local function makeStairsWithCheeks(
 			SchoolPalette.Materials.Stair,
 			true
 		)
-		-- Angled cheek wedge rising along the stairs
 		makeWedgeM(
 			stairModel,
 			"CheekSlope_" .. sideTag,
@@ -188,6 +263,297 @@ local function makeStairsWithCheeks(
 	end
 
 	return stairModel
+end
+
+-- Crisp pitched terracotta gable roof with Slate surface, horizontal tile courses, ridge caps, and wood fascia
+local function makeDetailedGableRoof(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	eaveY: number,
+	pitchHeightM: number,
+	overhangM: number,
+	ridgeAlongZ: boolean,
+	roofColor: Color3,
+	ridgeColor: Color3
+): Model
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local ox1, ox2 = x1 - overhangM, x2 + overhangM
+	local oz1, oz2 = z1 - overhangM, z2 + overhangM
+	local cx = (ox1 + ox2) / 2
+	local cz = (oz1 + oz2) / 2
+	local spanX = ox2 - ox1
+	local spanZ = oz2 - oz1
+	local thickness = 0.16
+	local fasciaColor = SchoolPalette.Exterior.WoodFrame
+	local fasciaMat = SchoolPalette.Materials.Wood
+
+	if ridgeAlongZ then
+		local halfSpan = spanX / 2
+		local slopeLen = math.sqrt(halfSpan * halfSpan + pitchHeightM * pitchHeightM)
+		local angle = math.atan2(pitchHeightM, halfSpan)
+		local wy = eaveY + pitchHeightM / 2
+
+		-- West & East main terracotta roof slopes
+		local westCF = CFrame.new((cx - halfSpan / 2) * STUDS, wy * STUDS, cz * STUDS)
+			* CFrame.Angles(0, 0, angle)
+		local eastCF = CFrame.new((cx + halfSpan / 2) * STUDS, wy * STUDS, cz * STUDS)
+			* CFrame.Angles(0, 0, -angle)
+
+		MapUtils.makePart(
+			model,
+			"SlopeWest",
+			Vector3.new(slopeLen * STUDS, thickness * STUDS, spanZ * STUDS),
+			westCF,
+			roofColor,
+			ROOF_MATERIAL,
+			true
+		)
+		MapUtils.makePart(
+			model,
+			"SlopeEast",
+			Vector3.new(slopeLen * STUDS, thickness * STUDS, spanZ * STUDS),
+			eastCF,
+			roofColor,
+			ROOF_MATERIAL,
+			true
+		)
+
+		-- Subtle horizontal roof tile course battens on both slopes (clean genteng texture read)
+		local courseCount = 6
+		for c = 1, courseCount do
+			local frac = (c / (courseCount + 1)) - 0.5
+			local offsetAlong = frac * slopeLen
+			local proudY = thickness / 2 + 0.012
+			MapUtils.makePart(
+				model,
+				"TileCourseW_" .. tostring(c),
+				Vector3.new(0.06 * STUDS, 0.024 * STUDS, (spanZ - 0.04) * STUDS),
+				westCF * CFrame.new(offsetAlong * STUDS, proudY * STUDS, 0),
+				ridgeColor,
+				ROOF_MATERIAL,
+				false
+			)
+			MapUtils.makePart(
+				model,
+				"TileCourseE_" .. tostring(c),
+				Vector3.new(0.06 * STUDS, 0.024 * STUDS, (spanZ - 0.04) * STUDS),
+				eastCF * CFrame.new(offsetAlong * STUDS, proudY * STUDS, 0),
+				ridgeColor,
+				ROOF_MATERIAL,
+				false
+			)
+		end
+
+		-- Continuous terracotta ridge cap (genteng wuwungan) + subtle collar joints
+		local ridgeY = eaveY + pitchHeightM + 0.06
+		MapUtils.makePart(
+			model,
+			"RidgeBeam",
+			Vector3.new(0.32 * STUDS, 0.22 * STUDS, (spanZ + 0.06) * STUDS),
+			CFrame.new(cx * STUDS, ridgeY * STUDS, cz * STUDS),
+			ridgeColor,
+			ROOF_MATERIAL,
+			false
+		)
+		local ridgeTileStep = 3.2
+		local rz = oz1 + 1.2
+		local rIdx = 0
+		while rz < oz2 - 0.8 do
+			rIdx += 1
+			MapUtils.makePart(
+				model,
+				"RidgeCapCollar_" .. tostring(rIdx),
+				Vector3.new(0.36 * STUDS, 0.25 * STUDS, 0.22 * STUDS),
+				CFrame.new(cx * STUDS, (ridgeY + 0.015) * STUDS, rz * STUDS),
+				ridgeColor,
+				ROOF_MATERIAL,
+				false
+			)
+			rz += ridgeTileStep
+		end
+
+		-- Dark wood eave fascia boards (lisplang) along East & West eaves
+		MapUtils.makeBoxM(
+			model,
+			"FasciaEast",
+			ox2 - 0.05,
+			oz1,
+			ox2 + 0.03,
+			oz2,
+			eaveY - 0.20,
+			0.22,
+			fasciaColor,
+			fasciaMat,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"FasciaWest",
+			ox1 - 0.03,
+			oz1,
+			ox1 + 0.05,
+			oz2,
+			eaveY - 0.20,
+			0.22,
+			fasciaColor,
+			fasciaMat,
+			false
+		)
+
+		-- Sloped wood bargeboards on far North & far South gable ends
+		for _, gEnd in ipairs({
+			{ tag = "North", z = oz1 + 0.03 },
+			{ tag = "South", z = oz2 - 0.03 },
+		}) do
+			MapUtils.makePart(
+				model,
+				"BargeW_" .. gEnd.tag,
+				Vector3.new((slopeLen + 0.08) * STUDS, 0.20 * STUDS, 0.07 * STUDS),
+				CFrame.new((cx - halfSpan / 2) * STUDS, (wy - 0.03) * STUDS, gEnd.z * STUDS)
+					* CFrame.Angles(0, 0, angle),
+				fasciaColor,
+				fasciaMat,
+				false
+			)
+			MapUtils.makePart(
+				model,
+				"BargeE_" .. gEnd.tag,
+				Vector3.new((slopeLen + 0.08) * STUDS, 0.20 * STUDS, 0.07 * STUDS),
+				CFrame.new((cx + halfSpan / 2) * STUDS, (wy - 0.03) * STUDS, gEnd.z * STUDS)
+					* CFrame.Angles(0, 0, -angle),
+				fasciaColor,
+				fasciaMat,
+				false
+			)
+		end
+	else
+		local halfSpan = spanZ / 2
+		local slopeLen = math.sqrt(halfSpan * halfSpan + pitchHeightM * pitchHeightM)
+		local angle = math.atan2(pitchHeightM, halfSpan)
+		local wy = eaveY + pitchHeightM / 2
+
+		local northCF = CFrame.new(cx * STUDS, wy * STUDS, (cz - halfSpan / 2) * STUDS)
+			* CFrame.Angles(-angle, 0, 0)
+		local southCF = CFrame.new(cx * STUDS, wy * STUDS, (cz + halfSpan / 2) * STUDS)
+			* CFrame.Angles(angle, 0, 0)
+
+		MapUtils.makePart(
+			model,
+			"SlopeNorth",
+			Vector3.new(spanX * STUDS, thickness * STUDS, slopeLen * STUDS),
+			northCF,
+			roofColor,
+			ROOF_MATERIAL,
+			true
+		)
+		MapUtils.makePart(
+			model,
+			"SlopeSouth",
+			Vector3.new(spanX * STUDS, thickness * STUDS, slopeLen * STUDS),
+			southCF,
+			roofColor,
+			ROOF_MATERIAL,
+			true
+		)
+
+		local courseCount = 6
+		for c = 1, courseCount do
+			local frac = (c / (courseCount + 1)) - 0.5
+			local offsetAlong = frac * slopeLen
+			local proudY = thickness / 2 + 0.012
+			MapUtils.makePart(
+				model,
+				"TileCourseN_" .. tostring(c),
+				Vector3.new((spanX - 0.04) * STUDS, 0.024 * STUDS, 0.06 * STUDS),
+				northCF * CFrame.new(0, proudY * STUDS, offsetAlong * STUDS),
+				ridgeColor,
+				ROOF_MATERIAL,
+				false
+			)
+			MapUtils.makePart(
+				model,
+				"TileCourseS_" .. tostring(c),
+				Vector3.new((spanX - 0.04) * STUDS, 0.024 * STUDS, 0.06 * STUDS),
+				southCF * CFrame.new(0, proudY * STUDS, offsetAlong * STUDS),
+				ridgeColor,
+				ROOF_MATERIAL,
+				false
+			)
+		end
+
+		local ridgeY = eaveY + pitchHeightM + 0.06
+		MapUtils.makePart(
+			model,
+			"RidgeBeam",
+			Vector3.new((spanX + 0.06) * STUDS, 0.22 * STUDS, 0.32 * STUDS),
+			CFrame.new(cx * STUDS, ridgeY * STUDS, cz * STUDS),
+			ridgeColor,
+			ROOF_MATERIAL,
+			false
+		)
+
+		MapUtils.makeBoxM(
+			model,
+			"FasciaNorth",
+			ox1,
+			oz1 - 0.03,
+			ox2,
+			oz1 + 0.05,
+			eaveY - 0.20,
+			0.22,
+			fasciaColor,
+			fasciaMat,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"FasciaSouth",
+			ox1,
+			oz2 - 0.05,
+			ox2,
+			oz2 + 0.03,
+			eaveY - 0.20,
+			0.22,
+			fasciaColor,
+			fasciaMat,
+			false
+		)
+
+		for _, gEnd in ipairs({
+			{ tag = "West", x = ox1 + 0.03 },
+			{ tag = "East", x = ox2 - 0.03 },
+		}) do
+			MapUtils.makePart(
+				model,
+				"BargeN_" .. gEnd.tag,
+				Vector3.new(0.07 * STUDS, 0.20 * STUDS, (slopeLen + 0.08) * STUDS),
+				CFrame.new(gEnd.x * STUDS, (wy - 0.03) * STUDS, (cz - halfSpan / 2) * STUDS)
+					* CFrame.Angles(-angle, 0, 0),
+				fasciaColor,
+				fasciaMat,
+				false
+			)
+			MapUtils.makePart(
+				model,
+				"BargeS_" .. gEnd.tag,
+				Vector3.new(0.07 * STUDS, 0.20 * STUDS, (slopeLen + 0.08) * STUDS),
+				CFrame.new(gEnd.x * STUDS, (wy - 0.03) * STUDS, (cz + halfSpan / 2) * STUDS)
+					* CFrame.Angles(angle, 0, 0),
+				fasciaColor,
+				fasciaMat,
+				false
+			)
+		end
+	end
+
+	return model
 end
 
 -- Close both ends of a gable roof with triangular wall wedges
@@ -423,7 +789,175 @@ local function makeWallAlongX(
 	end
 end
 
--- Wall along Z with optional doorway and optional window openings
+-- Horizontal brown wood boven louver transom directly above a doorway (matching 06_interior_kelas_depan.jpg)
+local function makeDoorBovenAlongZ(
+	parent: Instance,
+	name: string,
+	wallX: number,
+	za: number,
+	zb: number,
+	baseY: number,
+	bovenH: number
+)
+	local frameD = WALL_T + 0.06
+	local frameT = 0.06
+	-- Recessed translucent glass pane
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_Glass",
+		wallX - 0.02,
+		za + frameT,
+		wallX + 0.02,
+		zb - frameT,
+		baseY + frameT,
+		bovenH - frameT * 2,
+		SchoolPalette.Exterior.WindowGlass,
+		SchoolPalette.Materials.Glass,
+		false,
+		0.5
+	)
+	-- Side & top wood trim
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_Top",
+		wallX - frameD / 2,
+		za,
+		wallX + frameD / 2,
+		zb,
+		baseY + bovenH - frameT,
+		frameT,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_L",
+		wallX - frameD / 2,
+		za,
+		wallX + frameD / 2,
+		za + frameT,
+		baseY,
+		bovenH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_R",
+		wallX - frameD / 2,
+		zb - frameT,
+		wallX + frameD / 2,
+		zb,
+		baseY,
+		bovenH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	-- 3 horizontal wood louver slats
+	for s = 1, 3 do
+		local sy = baseY + (bovenH * s) / 4
+		MapUtils.makeBoxM(
+			parent,
+			name .. "_Slat" .. tostring(s),
+			wallX - frameD * 0.42,
+			za + frameT,
+			wallX + frameD * 0.42,
+			zb - frameT,
+			sy - 0.015,
+			0.03,
+			SchoolPalette.Exterior.WoodFrame,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+	end
+end
+
+local function makeDoorBovenAlongX(
+	parent: Instance,
+	name: string,
+	wallZ: number,
+	xa: number,
+	xb: number,
+	baseY: number,
+	bovenH: number
+)
+	local frameD = WALL_T + 0.06
+	local frameT = 0.06
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_Glass",
+		xa + frameT,
+		wallZ - 0.02,
+		xb - frameT,
+		wallZ + 0.02,
+		baseY + frameT,
+		bovenH - frameT * 2,
+		SchoolPalette.Exterior.WindowGlass,
+		SchoolPalette.Materials.Glass,
+		false,
+		0.5
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_Top",
+		xa,
+		wallZ - frameD / 2,
+		xb,
+		wallZ + frameD / 2,
+		baseY + bovenH - frameT,
+		frameT,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_L",
+		xa,
+		wallZ - frameD / 2,
+		xa + frameT,
+		wallZ + frameD / 2,
+		baseY,
+		bovenH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_R",
+		xb - frameT,
+		wallZ - frameD / 2,
+		xb,
+		wallZ + frameD / 2,
+		baseY,
+		bovenH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	for s = 1, 3 do
+		local sy = baseY + (bovenH * s) / 4
+		MapUtils.makeBoxM(
+			parent,
+			name .. "_Slat" .. tostring(s),
+			xa + frameT,
+			wallZ - frameD * 0.42,
+			xb - frameT,
+			wallZ + frameD * 0.42,
+			sy - 0.015,
+			0.03,
+			SchoolPalette.Exterior.WoodFrame,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+	end
+end
+
+-- Wall along Z with optional doorway (+ boven louver transom) and optional window openings
 local function makeWallAlongZWithOpenings(
 	parent: Instance,
 	name: string,
@@ -444,7 +978,8 @@ local function makeWallAlongZWithOpenings(
 			sillM: number,
 			heightM: number,
 		}
-	}
+	},
+	withDoorBoven: boolean?
 )
 	type Opening = { a: number, b: number, kind: string, sill: number, h: number }
 	local openings: { Opening } = {}
@@ -493,7 +1028,9 @@ local function makeWallAlongZWithOpenings(
 			)
 		end
 		if op.kind == "door" then
-			local lintelY = baseY + op.h
+			local useBoven = if withDoorBoven == nil then true else withDoorBoven
+			local extraBoven = if useBoven and heightM > op.h + BOVEN_H + 0.15 then BOVEN_H else 0
+			local lintelY = baseY + op.h + extraBoven
 			if baseY + heightM - lintelY > 0.05 then
 				makeWallAlongZ(
 					parent,
@@ -550,6 +1087,17 @@ local function makeWallAlongZWithOpenings(
 				SchoolPalette.Materials.Wood,
 				false
 			)
+			if extraBoven > 0 then
+				makeDoorBovenAlongZ(
+					parent,
+					name .. "_DoorBoven" .. tostring(idx),
+					wallX,
+					oa,
+					ob,
+					baseY + op.h,
+					extraBoven
+				)
+			end
 		elseif op.kind == "window" then
 			if op.sill > 0.05 then
 				makeWallAlongZ(
@@ -608,7 +1156,7 @@ local function makeWallAlongZWithOpenings(
 	end
 end
 
--- Wall along X with optional doorway and optional windows
+-- Wall along X with optional doorway (+ boven louver transom) and optional windows
 local function makeWallAlongXWithOpenings(
 	parent: Instance,
 	name: string,
@@ -629,7 +1177,8 @@ local function makeWallAlongXWithOpenings(
 			sillM: number,
 			heightM: number,
 		}
-	}
+	},
+	withDoorBoven: boolean?
 )
 	type Opening = { a: number, b: number, kind: string, sill: number, h: number }
 	local openings: { Opening } = {}
@@ -678,7 +1227,9 @@ local function makeWallAlongXWithOpenings(
 			)
 		end
 		if op.kind == "door" then
-			local lintelY = baseY + op.h
+			local useBoven = if withDoorBoven == nil then true else withDoorBoven
+			local extraBoven = if useBoven and heightM > op.h + BOVEN_H + 0.15 then BOVEN_H else 0
+			local lintelY = baseY + op.h + extraBoven
 			if baseY + heightM - lintelY > 0.05 then
 				makeWallAlongX(
 					parent,
@@ -735,6 +1286,17 @@ local function makeWallAlongXWithOpenings(
 				SchoolPalette.Materials.Wood,
 				false
 			)
+			if extraBoven > 0 then
+				makeDoorBovenAlongX(
+					parent,
+					name .. "_DoorBoven" .. tostring(idx),
+					wallZ,
+					oa,
+					ob,
+					baseY + op.h,
+					extraBoven
+				)
+			end
 		elseif op.kind == "window" then
 			if op.sill > 0.05 then
 				makeWallAlongX(
@@ -792,6 +1354,189 @@ local function makeWallAlongXWithOpenings(
 	end
 end
 
+-- Classroom partition wall along X with 2 wide wood-framed pass-through window openings
+-- (matching 07_interior_kelas_sekat.jpg while keeping a solid center pier behind the South whiteboard)
+local function makePartitionWallWithOpenings(
+	parent: Instance,
+	name: string,
+	wallZ: number,
+	x1: number,
+	x2: number,
+	baseY: number,
+	heightM: number,
+	wallColor: Color3
+)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local spanX = x2 - x1
+	local cx = (x1 + x2) / 2
+	-- Solid center pier (~2.60 m) holds South whiteboard + Garuda + Presiden + Wapres solidly;
+	-- two wide wood-framed partition window openings flank it on West and East (clear of LemariKelas & WallClock)
+	local centerPierHalf = 1.32
+	local edgeMarginW = 1.02
+	local edgeMarginE = 0.36
+	local westA = math.max(x1 + 0.30, x1 + edgeMarginW)
+	local westB = cx - centerPierHalf
+	local eastA = cx + centerPierHalf + 0.42
+	local eastB = x2 - edgeMarginE
+
+	-- Guard if a narrower room ever called this
+	if spanX < 5.2 or westB - westA < 0.9 or eastB - eastA < 0.9 then
+		makeWallAlongX(
+			model,
+			"SolidFallback",
+			wallZ,
+			x1,
+			x2,
+			baseY,
+			heightM,
+			true,
+			wallColor,
+			wallColor,
+			false
+		)
+		return
+	end
+
+	local sillH = 0.92
+	local openTopH = math.min(heightM - 0.38, 2.58)
+	local openH = openTopH - sillH
+	local frameT = 0.09
+	local frameD = WALL_T + 0.05
+	local woodColor = SchoolPalette.Interior.PartitionWoodFrame
+	local woodMat = SchoolPalette.Materials.Wood
+
+	local openings = {
+		{ a = westA, b = westB, tag = "W" },
+		{ a = eastA, b = eastB, tag = "E" },
+	}
+
+	local cursor = x1
+	for idx, op in ipairs(openings) do
+		if op.a - cursor > 0.04 then
+			makeWallAlongX(
+				model,
+				"Pier_" .. tostring(idx),
+				wallZ,
+				cursor,
+				op.a,
+				baseY,
+				heightM,
+				true,
+				wallColor,
+				wallColor,
+				false
+			)
+		end
+
+		-- Solid cream lower wall below sill
+		makeWallAlongX(
+			model,
+			"SillWall_" .. op.tag,
+			wallZ,
+			op.a,
+			op.b,
+			baseY,
+			sillH,
+			true,
+			wallColor,
+			wallColor,
+			false
+		)
+
+		-- Solid cream lintel wall above opening
+		if heightM - openTopH > 0.04 then
+			makeWallAlongX(
+				model,
+				"LintelWall_" .. op.tag,
+				wallZ,
+				op.a,
+				op.b,
+				baseY + openTopH,
+				heightM - openTopH,
+				true,
+				wallColor,
+				wallColor,
+				false
+			)
+		end
+
+		-- Chunky dark-brown wood partition frame around all 4 edges (07_interior_kelas_sekat.jpg)
+		MapUtils.makeBoxM(
+			model,
+			"FrameL_" .. op.tag,
+			op.a,
+			wallZ - frameD / 2,
+			op.a + frameT,
+			wallZ + frameD / 2,
+			baseY + sillH,
+			openH,
+			woodColor,
+			woodMat,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"FrameR_" .. op.tag,
+			op.b - frameT,
+			wallZ - frameD / 2,
+			op.b,
+			wallZ + frameD / 2,
+			baseY + sillH,
+			openH,
+			woodColor,
+			woodMat,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"FrameTop_" .. op.tag,
+			op.a,
+			wallZ - frameD / 2,
+			op.b,
+			wallZ + frameD / 2,
+			baseY + openTopH - frameT,
+			frameT,
+			woodColor,
+			woodMat,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"FrameSill_" .. op.tag,
+			op.a - 0.02,
+			wallZ - (frameD + 0.04) / 2,
+			op.b + 0.02,
+			wallZ + (frameD + 0.04) / 2,
+			baseY + sillH,
+			frameT * 0.85,
+			woodColor,
+			woodMat,
+			true
+		)
+
+		cursor = op.b
+	end
+
+	if x2 - cursor > 0.04 then
+		makeWallAlongX(
+			model,
+			"Pier_End",
+			wallZ,
+			cursor,
+			x2,
+			baseY,
+			heightM,
+			true,
+			wallColor,
+			wallColor,
+			false
+		)
+	end
+end
+
 -- Swung-open wood door leaf placed inside doorway so players walk straight in
 local function makeOpenDoorLeaf(
 	parent: Instance,
@@ -818,7 +1563,9 @@ local function makeOpenDoorLeaf(
 	)
 end
 
--- June 2026 vivid lime terrace column with black base collar and vertical decorative batik panel strip (photo 000858)
+-- Terrace column:
+-- "white_green_stripe" = White shaft with vivid-green vertical stripes, black base collar & batik center accents
+-- "vivid_lime" = Vivid lime column with black base collar (Mushola inner veranda, photos 000905 & 000914)
 local function makeTerracePillar(
 	parent: Instance,
 	name: string,
@@ -826,12 +1573,14 @@ local function makeTerracePillar(
 	czM: number,
 	baseYM: number,
 	heightM: number,
-	bodyColor: Color3?,
-	withBatikPanel: boolean?
+	style: "white_green_stripe" | "vivid_lime"
 )
 	local colSize = 0.28
 	local half = colSize / 2
-	local mainColor = bodyColor or SchoolPalette.Exterior.VividLimeWall
+	local mainColor = if style == "white_green_stripe"
+		then SchoolPalette.Exterior.TerracePillarWhite
+		else SchoolPalette.Exterior.VividLimeWall
+
 	MapUtils.makeBoxM(
 		parent,
 		name,
@@ -862,8 +1611,11 @@ local function makeTerracePillar(
 		false
 	)
 
-	-- Subtle top neck collar
+	-- Top neck capital collar
 	if heightM > 1.6 then
+		local capCol = if style == "white_green_stripe"
+			then SchoolPalette.Exterior.VividLimeWall
+			else SchoolPalette.Exterior.VividLimeShade
 		MapUtils.makeBoxM(
 			parent,
 			name .. "_Cap",
@@ -871,54 +1623,53 @@ local function makeTerracePillar(
 			czM - 0.16,
 			cxM + 0.16,
 			czM + 0.16,
-			baseYM + heightM - 0.10,
-			0.10,
-			SchoolPalette.Exterior.VividLimeShade,
+			baseYM + heightM - 0.12,
+			0.12,
+			capCol,
 			SchoolPalette.Materials.Wall,
 			false
 		)
 	end
 
-	-- Vertical decorative batik mid-panel strip on pillar faces (strict offset layering, zero Z-fighting)
-	local showBatik = if withBatikPanel == nil then true else withBatikPanel
-	if showBatik and heightM > 1.8 then
-		local panelBot = baseYM + 0.44
-		local panelTop = baseYM + heightM - 0.34
+	-- Vertical green stripe + subtle batik inlay on white-with-green-stripe terrace pillars
+	if style == "white_green_stripe" and heightM > 1.8 then
+		local panelBot = baseYM + 0.36
+		local panelTop = baseYM + heightM - 0.24
 		local panelH = panelTop - panelBot
 		if panelH > 0.60 then
-			-- Charcoal outer frame strip
-			local frameOut = half + 0.008
-			local frameHalfW = 0.075
+			-- Vivid green vertical stripe band on all 4 pillar faces
+			local stripeOut = half + 0.008
+			local stripeHalfW = 0.068
 			MapUtils.makeBoxM(
 				parent,
-				name .. "_BatikFrameEW",
-				cxM - frameOut,
-				czM - frameHalfW,
-				cxM + frameOut,
-				czM + frameHalfW,
+				name .. "_GreenStripeEW",
+				cxM - stripeOut,
+				czM - stripeHalfW,
+				cxM + stripeOut,
+				czM + stripeHalfW,
 				panelBot,
 				panelH,
-				SchoolPalette.Exterior.BatikCharcoal,
+				SchoolPalette.Exterior.PillarPatternStripe,
 				SchoolPalette.Materials.Wall,
 				false
 			)
 			MapUtils.makeBoxM(
 				parent,
-				name .. "_BatikFrameNS",
-				cxM - frameHalfW,
-				czM - frameOut,
-				cxM + frameHalfW,
-				czM + frameOut,
+				name .. "_GreenStripeNS",
+				cxM - stripeHalfW,
+				czM - stripeOut,
+				cxM + stripeHalfW,
+				czM + stripeOut,
 				panelBot,
 				panelH,
-				SchoolPalette.Exterior.BatikCharcoal,
+				SchoolPalette.Exterior.PillarPatternStripe,
 				SchoolPalette.Materials.Wall,
 				false
 			)
 
-			-- Cream inner batik backing strip
+			-- Cream inner batik vertical ribbon inside the green stripe (strict offset, zero Z-fighting)
 			local creamOut = half + 0.014
-			local creamHalfW = 0.056
+			local creamHalfW = 0.042
 			MapUtils.makeBoxM(
 				parent,
 				name .. "_BatikCreamEW",
@@ -926,8 +1677,8 @@ local function makeTerracePillar(
 				czM - creamHalfW,
 				cxM + creamOut,
 				czM + creamHalfW,
-				panelBot + 0.04,
-				panelH - 0.08,
+				panelBot + 0.06,
+				panelH - 0.12,
 				SchoolPalette.Exterior.BatikCream,
 				SchoolPalette.Materials.Wall,
 				false
@@ -939,48 +1690,48 @@ local function makeTerracePillar(
 				czM - creamOut,
 				cxM + creamHalfW,
 				czM + creamOut,
-				panelBot + 0.04,
-				panelH - 0.08,
+				panelBot + 0.06,
+				panelH - 0.12,
 				SchoolPalette.Exterior.BatikCream,
 				SchoolPalette.Materials.Wall,
 				false
 			)
 
-			-- Repeating patterned batik motif accents along vertical strip
+			-- Repeating geometric batik motif ticks along center strip
 			local motifOut = half + 0.019
-			local motifHalfW = 0.042
+			local motifHalfW = 0.030
 			local motifColors = {
 				SchoolPalette.Exterior.BatikCharcoal,
 				SchoolPalette.Exterior.BatikPink,
 				SchoolPalette.Exterior.BatikBlue,
 			}
-			local motifCount = math.max(4, math.floor(panelH / 0.34))
-			local stepH = (panelH - 0.16) / motifCount
+			local motifCount = math.max(4, math.floor(panelH / 0.36))
+			local stepH = (panelH - 0.20) / motifCount
 			for m = 1, motifCount do
-				local my = panelBot + 0.08 + (m - 0.5) * stepH
+				local my = panelBot + 0.10 + (m - 0.5) * stepH
 				local mCol = motifColors[((m - 1) % #motifColors) + 1]
 				MapUtils.makeBoxM(
 					parent,
-					name .. "_BatikMotifEW_" .. tostring(m),
+					name .. "_MotifEW_" .. tostring(m),
 					cxM - motifOut,
 					czM - motifHalfW,
 					cxM + motifOut,
 					czM + motifHalfW,
-					my - 0.055,
-					0.11,
+					my - 0.048,
+					0.096,
 					mCol,
 					SchoolPalette.Materials.Wall,
 					false
 				)
 				MapUtils.makeBoxM(
 					parent,
-					name .. "_BatikMotifNS_" .. tostring(m),
+					name .. "_MotifNS_" .. tostring(m),
 					cxM - motifHalfW,
 					czM - motifOut,
 					cxM + motifHalfW,
 					czM + motifOut,
-					my - 0.055,
-					0.11,
+					my - 0.048,
+					0.096,
 					mCol,
 					SchoolPalette.Materials.Wall,
 					false
@@ -990,7 +1741,8 @@ local function makeTerracePillar(
 	end
 end
 
--- Interior eternit ceiling slab with wooden batten grid lines
+-- Crisp white eternit ceiling panels with brown wood grid battens (~1.05 m grid + perimeter crown)
+-- Matches 06_interior_kelas_depan.jpg
 local function makeCeilingWithGrid(
 	parent: Instance,
 	name: string,
@@ -1000,6 +1752,7 @@ local function makeCeilingWithGrid(
 	z2: number,
 	ceilingYM: number
 )
+	local slabT = 0.08
 	MapUtils.makeBoxM(
 		parent,
 		name,
@@ -1008,58 +1761,130 @@ local function makeCeilingWithGrid(
 		x2,
 		z2,
 		ceilingYM,
-		0.10,
+		slabT,
 		SchoolPalette.Interior.CeilingEternitWhite,
 		SchoolPalette.Materials.Ceiling,
 		true
 	)
-	local gridStep = 1.6
+
+	local battenW = 0.045
+	local battenH = 0.028
+	local battenY = ceilingYM - battenH
+	local battenCol = SchoolPalette.Interior.CeilingEternitGrid
+	local battenMat = SchoolPalette.Materials.Wood
+	local gridStep = 1.05
+
+	-- Perimeter crown wood battens along all 4 walls
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_CrownN",
+		x1 + 0.06,
+		z1 + 0.06,
+		x2 - 0.06,
+		z1 + 0.06 + battenW,
+		battenY,
+		battenH,
+		battenCol,
+		battenMat,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_CrownS",
+		x1 + 0.06,
+		z2 - 0.06 - battenW,
+		x2 - 0.06,
+		z2 - 0.06,
+		battenY,
+		battenH,
+		battenCol,
+		battenMat,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_CrownW",
+		x1 + 0.06,
+		z1 + 0.06,
+		x1 + 0.06 + battenW,
+		z2 - 0.06,
+		battenY,
+		battenH,
+		battenCol,
+		battenMat,
+		false
+	)
+	MapUtils.makeBoxM(
+		parent,
+		name .. "_CrownE",
+		x2 - 0.06 - battenW,
+		z1 + 0.06,
+		x2 - 0.06,
+		z2 - 0.06,
+		battenY,
+		battenH,
+		battenCol,
+		battenMat,
+		false
+	)
+
+	-- Longitudinal & transverse brown wood eternit grid battens
 	local x = x1 + gridStep
-	while x < x2 - 0.3 do
+	local gx = 0
+	while x < x2 - 0.25 do
+		gx += 1
 		MapUtils.makeBoxM(
 			parent,
-			name .. "_GridX",
-			x - 0.03,
-			z1 + 0.1,
-			x + 0.03,
-			z2 - 0.1,
-			ceilingYM - 0.03,
-			0.03,
-			SchoolPalette.Interior.CeilingEternitGrid,
-			SchoolPalette.Materials.Wood,
+			name .. "_GridX_" .. tostring(gx),
+			x - battenW / 2,
+			z1 + 0.08,
+			x + battenW / 2,
+			z2 - 0.08,
+			battenY,
+			battenH,
+			battenCol,
+			battenMat,
 			false
 		)
 		x += gridStep
 	end
+
 	local z = z1 + gridStep
-	while z < z2 - 0.3 do
+	local gz = 0
+	while z < z2 - 0.25 do
+		gz += 1
 		MapUtils.makeBoxM(
 			parent,
-			name .. "_GridZ",
-			x1 + 0.1,
-			z - 0.03,
-			x2 - 0.1,
-			z + 0.03,
-			ceilingYM - 0.03,
-			0.03,
-			SchoolPalette.Interior.CeilingEternitGrid,
-			SchoolPalette.Materials.Wood,
+			name .. "_GridZ_" .. tostring(gz),
+			x1 + 0.08,
+			z - battenW / 2,
+			x2 - 0.08,
+			z + battenW / 2,
+			battenY,
+			battenH,
+			battenCol,
+			battenMat,
 			false
 		)
 		z += gridStep
 	end
 end
 
--- Hollow stepped 4-sided pyramid (tajug) tier so interior lamps/ceilings below remain clear
-local function makeHollowTajugTier(
+-- Clean hollow stepped 4-sided pyramid (tajug) or shallow hipped eave skirt
+-- Zero overlapping corner wedges; tapers cleanly from outer (w0, d0) at baseYM to (w1, d1) at baseYM + heightM
+local function makeHollowSteppedPyramid(
 	parent: Instance,
 	name: string,
 	cxM: number,
 	czM: number,
-	widthM: number,
-	depthM: number,
+	w0: number,
+	d0: number,
+	w1: number,
+	d1: number,
 	baseYM: number,
 	heightM: number,
+	layers: number,
+	bandT: number,
 	color: Color3,
 	material: Enum.Material
 ): Model
@@ -1067,20 +1892,18 @@ local function makeHollowTajugTier(
 	model.Name = name
 	model.Parent = parent
 
-	local layers = 6
-	local bandT = 0.48
+	local lh = heightM / layers
 	for i = 1, layers do
-		local t = (i - 1) / layers
-		local shrink = 1 - t * 0.58
-		local w = widthM * shrink
-		local d = depthM * shrink
-		local lh = heightM / layers
+		local t = (i - 1) / math.max(1, layers - 1)
+		local w = w0 + (w1 - w0) * t
+		local d = d0 + (d1 - d0) * t
 		local y = baseYM + (i - 1) * lh
-		local h = lh + 0.06
+		local h = lh + 0.05
 		local x1 = cxM - w / 2
 		local x2 = cxM + w / 2
 		local z1 = czM - d / 2
 		local z2 = czM + d / 2
+		local effBand = math.min(bandT, math.min(w, d) * 0.45)
 
 		MapUtils.makeBoxM(
 			model,
@@ -1088,7 +1911,7 @@ local function makeHollowTajugTier(
 			x1,
 			z1,
 			x2,
-			z1 + bandT,
+			z1 + effBand,
 			y,
 			h,
 			color,
@@ -1099,7 +1922,7 @@ local function makeHollowTajugTier(
 			model,
 			"TierS_" .. tostring(i),
 			x1,
-			z2 - bandT,
+			z2 - effBand,
 			x2,
 			z2,
 			y,
@@ -1112,9 +1935,9 @@ local function makeHollowTajugTier(
 			model,
 			"TierW_" .. tostring(i),
 			x1,
-			z1 + bandT,
-			x1 + bandT,
-			z2 - bandT,
+			z1 + effBand,
+			x1 + effBand,
+			z2 - effBand,
 			y,
 			h,
 			color,
@@ -1124,10 +1947,10 @@ local function makeHollowTajugTier(
 		MapUtils.makeBoxM(
 			model,
 			"TierE_" .. tostring(i),
-			x2 - bandT,
-			z1 + bandT,
+			x2 - effBand,
+			z1 + effBand,
 			x2,
-			z2 - bandT,
+			z2 - effBand,
 			y,
 			h,
 			color,
@@ -1135,22 +1958,20 @@ local function makeHollowTajugTier(
 			false
 		)
 	end
+
 	return model
 end
 
--- Build either Sayap Barat Utara or Sayap Barat Selatan
--- All North-South shared classroom partition walls are SOLID so South-wall whiteboards mount solidly.
-local function buildWestWing(parent: Folder, wingName: string, denah: any, orderedIds: { string })
+-- Build a single sub-wing of Sayap Barat rooms (without roof; ONE continuous roof spans the entire Sayap Barat!)
+local function buildWestWingRooms(
+	parent: Folder,
+	wingName: string,
+	denah: any,
+	orderedIds: { string },
+	partitionOpeningPairs: { [string]: boolean }
+)
 	local wingFolder = MapUtils.ensureFolder(parent, wingName)
 	local firstZone = getZone(denah, orderedIds[1])
-	local lastZone = getZone(denah, orderedIds[#orderedIds])
-
-	local xMin = firstZone.meters.x_min
-	local xMax = firstZone.meters.x_max
-	local frontWallX = xMax - TERRACE_DEPTH_M
-	local zStart = firstZone.meters.z_min
-	local zEnd = lastZone.meters.z_max
-	local elev = firstZone.floor_elevation_m or DEFAULT_ELEV
 	local wallH = firstZone.height_m
 	local extColor = SchoolPalette.Exterior.VividLimeWall
 
@@ -1158,13 +1979,13 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 		local z = getZone(denah, id)
 		local zm = z.meters
 		local roomElev = z.floor_elevation_m or DEFAULT_ELEV
+		local frontWallX = zm.x_max - TERRACE_DEPTH_M
 		local model = makeZoneModel(wingFolder, z)
 		local intColor = if id == "ruang_guru"
 			then SchoolPalette.Interior.OfficeWallCream
-			elseif i % 2 == 0 then SchoolPalette.Interior.ClassroomWallLeafGreen
 			else SchoolPalette.Interior.ClassroomWallPaleMint
 
-		-- Dark charcoal/brick-toned elevated plinth (0 .. roomElev - SLAB_H)
+		-- Dark charcoal elevated plinth (0 .. roomElev - SLAB_H)
 		MapUtils.makeBoxM(
 			model,
 			"Plinth",
@@ -1178,37 +1999,35 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			SchoolPalette.Materials.Plinth,
 			true
 		)
-		-- Subtle dark brick-toned lower facing strip along courtyard edge of plinth (photo 000858)
+		-- Textured dark plinth facing strip along courtyard edge (photo 000858)
 		MapUtils.makeBoxM(
 			model,
-			"PlinthBrickFace",
+			"PlinthFace",
 			zm.x_max - 0.01,
 			zm.z_min,
-			zm.x_max + 0.02,
+			zm.x_max + 0.018,
 			zm.z_max,
 			0.04,
 			roomElev - SLAB_H - 0.08,
 			SchoolPalette.Exterior.DarkCharcoalPlinth,
-			SchoolPalette.Materials.Roof,
+			ROOF_MATERIAL,
 			false
 		)
 
-		-- Cream large-ceramic floor slab (both interior room and east terrace)
-		MapUtils.makeBoxM(
+		-- Warm grey-cream ceramic floor with subtle grout grid (room + terrace)
+		makeCeramicFloorWithGrout(
 			model,
 			"FloorCeramic",
 			zm.x_min,
 			zm.z_min,
 			zm.x_max - 0.14,
 			zm.z_max,
-			roomElev - SLAB_H,
-			SLAB_H,
+			roomElev,
 			SchoolPalette.Interior.FloorCreamCeramic,
-			SchoolPalette.Materials.Ceramic,
-			true
+			1.0
 		)
 
-		-- Terrace edge nosing stripe (flush beside ceramic slab)
+		-- Terrace edge concrete nosing stripe
 		MapUtils.makeBoxM(
 			model,
 			"TerraceEdge",
@@ -1223,51 +2042,51 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			true
 		)
 
-		-- Outer room shell: East front wall (doorway + 3-leaf wood windows) & West back wall (windows)
+		-- East front wall (doorway with boven louvers + wide 3-leaf brown wood windows) & West back wall
 		local doorZ = zm.center_z_m
 		local eastWindows = {}
 		local westWindows = {}
-		if zm.depth_m >= 4.2 then
-			doorZ = zm.z_min + zm.depth_m * 0.34
+		if zm.depth_m >= 5.5 then
+			doorZ = zm.z_min + zm.depth_m * 0.30
 			table.insert(eastWindows, {
 				centerZ = zm.z_min + zm.depth_m * 0.72,
-				widthM = 1.95,
+				widthM = 2.25,
 				sillM = 0.92,
-				heightM = 1.38,
+				heightM = 1.42,
 			})
 			table.insert(westWindows, {
-				centerZ = zm.z_min + zm.depth_m * 0.32,
-				widthM = 1.85,
+				centerZ = zm.z_min + zm.depth_m * 0.30,
+				widthM = 2.05,
 				sillM = 0.92,
-				heightM = 1.38,
+				heightM = 1.42,
 			})
 			table.insert(westWindows, {
-				centerZ = zm.z_min + zm.depth_m * 0.70,
-				widthM = 1.85,
+				centerZ = zm.z_min + zm.depth_m * 0.72,
+				widthM = 2.05,
 				sillM = 0.92,
-				heightM = 1.38,
+				heightM = 1.42,
 			})
-		elseif zm.depth_m >= 3.0 then
-			doorZ = zm.z_min + zm.depth_m * 0.35
+		elseif zm.depth_m >= 4.0 then
+			doorZ = zm.z_min + zm.depth_m * 0.36
 			table.insert(eastWindows, {
 				centerZ = zm.z_min + zm.depth_m * 0.74,
-				widthM = 1.35,
+				widthM = 1.55,
 				sillM = 0.92,
-				heightM = 1.35,
+				heightM = 1.38,
 			})
 			table.insert(westWindows, {
 				centerZ = zm.center_z_m,
-				widthM = 1.65,
+				widthM = 1.95,
 				sillM = 0.92,
-				heightM = 1.35,
+				heightM = 1.38,
 			})
 		else
 			doorZ = zm.center_z_m
 			table.insert(westWindows, {
 				centerZ = zm.center_z_m,
-				widthM = 1.20,
-				sillM = 1.25,
-				heightM = 0.85,
+				widthM = 1.35,
+				sillM = 1.20,
+				heightM = 0.92,
 			})
 		end
 
@@ -1285,7 +2104,8 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			intColor,
 			doorZ,
 			doorWidth,
-			eastWindows
+			eastWindows,
+			true
 		)
 		makeOpenDoorLeaf(
 			model,
@@ -1309,10 +2129,11 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			intColor,
 			nil,
 			nil,
-			westWindows
+			westWindows,
+			false
 		)
 
-		-- Solid outer end walls on the first and last room of the wing
+		-- Solid outer end walls on the first and last room of each sub-wing
 		if i == 1 then
 			makeWallAlongX(
 				model,
@@ -1344,16 +2165,9 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			)
 		end
 
-		-- Eternit ceiling + grid inside room & terrace soffit
-		makeCeilingWithGrid(
-			model,
-			"Ceiling",
-			zm.x_min,
-			zm.z_min,
-			frontWallX,
-			zm.z_max,
-			roomElev + wallH - 0.12
-		)
+		-- Crisp white eternit ceiling panels with brown wood grid battens inside room + terrace soffit
+		local ceilingY = roomElev + wallH - 0.08
+		makeCeilingWithGrid(model, "Ceiling", zm.x_min, zm.z_min, frontWallX, zm.z_max, ceilingY)
 		MapUtils.makeBoxM(
 			model,
 			"TerraceCeiling",
@@ -1361,15 +2175,16 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			zm.z_min,
 			zm.x_max,
 			zm.z_max,
-			roomElev + wallH - 0.12,
-			0.12,
+			ceilingY,
+			0.08,
 			SchoolPalette.Interior.CeilingEternitWhite,
 			SchoolPalette.Materials.Ceiling,
 			true
 		)
 
-		-- Vivid lime terrace pillars with vertical batik panel strips & black base collars
+		-- White-with-green-stripe terrace pillars with black base collars & batik accents
 		local pillarX = zm.x_max - 0.16
+		local pillarH = wallH - 0.08
 		if i == 1 then
 			makeTerracePillar(
 				model,
@@ -1377,9 +2192,20 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 				pillarX,
 				zm.z_min + 0.18,
 				roomElev,
-				wallH - 0.12,
-				SchoolPalette.Exterior.VividLimeWall,
-				true
+				pillarH,
+				"white_green_stripe"
+			)
+		end
+		-- Intermediate pillar on full classrooms (clear of stairs at 0.30*depth) for authentic colonnade rhythm
+		if zm.depth_m >= 6.0 then
+			makeTerracePillar(
+				model,
+				"Pillar_Mid",
+				pillarX,
+				zm.z_min + zm.depth_m * 0.56,
+				roomElev,
+				pillarH,
+				"white_green_stripe"
 			)
 		end
 		makeTerracePillar(
@@ -1388,13 +2214,12 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			pillarX,
 			zm.z_max - 0.18,
 			roomElev,
-			wallH - 0.12,
-			SchoolPalette.Exterior.VividLimeWall,
-			true
+			pillarH,
+			"white_green_stripe"
 		)
 
-		-- 4-step concrete stairs with angled side cheeks rising West onto terrace
-		local stairWidth = if id == "ruang_guru" then 2.30 else 1.50
+		-- 4-step concrete stairs with sloped side cheeks rising West onto terrace
+		local stairWidth = if id == "ruang_guru" then 2.25 else 1.55
 		local stairRun = 1.15
 		makeStairsWithCheeks(
 			model,
@@ -1407,15 +2232,15 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			Vector3.new(-1, 0, 0)
 		)
 
-		-- Room plaque above door facing East
+		-- Room plaque above door facing East (sits cleanly above door boven transom)
 		local plaqueLabel = PLAQUE_TEXT[id] or z.label
 		MapUtils.makeSign(
 			model,
 			"DoorPlaque",
-			Vector3.new(0.06 * STUDS, 0.34 * STUDS, 1.35 * STUDS),
+			Vector3.new(0.06 * STUDS, 0.32 * STUDS, 1.38 * STUDS),
 			CFrame.new(
 				(frontWallX + 0.13) * STUDS,
-				(roomElev + DOOR_H + 0.30) * STUDS,
+				(roomElev + DOOR_H + BOVEN_H + 0.24) * STUDS,
 				doorZ * STUDS
 			),
 			SchoolPalette.Exterior.SignBackground,
@@ -1424,98 +2249,53 @@ local function buildWestWing(parent: Folder, wingName: string, denah: any, order
 			Enum.NormalId.Right
 		)
 
-		-- SOLID North-South partition wall to next room (every South-wall whiteboard mounts solidly)
+		-- Shared North-South partition wall to next room:
+		-- Between kelas_3/kelas_4 and kelas_4/kelas_5: 2 wide wood-framed partition window openings (07_interior_kelas_sekat.jpg)
 		if i < #orderedIds then
 			local nextId = orderedIds[i + 1]
-			local nextColor = if nextId == "ruang_guru"
-				then SchoolPalette.Interior.OfficeWallCream
-				elseif (i + 1) % 2 == 0 then SchoolPalette.Interior.ClassroomWallLeafGreen
-				else SchoolPalette.Interior.ClassroomWallPaleMint
-			makeWallAlongX(
-				wingFolder,
-				"Partition_" .. id .. "_" .. nextId,
-				zm.z_max,
-				zm.x_min + WALL_T,
-				frontWallX - HALF_WALL_T,
-				roomElev,
-				wallH - 0.12,
-				true,
-				nextColor,
-				intColor,
-				false
-			)
+			local pairKey = id .. "_" .. nextId
+			if partitionOpeningPairs[pairKey] then
+				makePartitionWallWithOpenings(
+					wingFolder,
+					"Partition_" .. pairKey,
+					zm.z_max,
+					zm.x_min + WALL_T,
+					frontWallX - HALF_WALL_T,
+					roomElev,
+					wallH - 0.08,
+					intColor
+				)
+			else
+				local nextColor = if nextId == "ruang_guru"
+					then SchoolPalette.Interior.OfficeWallCream
+					else SchoolPalette.Interior.ClassroomWallPaleMint
+				makeWallAlongX(
+					wingFolder,
+					"Partition_" .. pairKey,
+					zm.z_max,
+					zm.x_min + WALL_T,
+					frontWallX - HALF_WALL_T,
+					roomElev,
+					wallH - 0.08,
+					true,
+					nextColor,
+					intColor,
+					false
+				)
+			end
 		end
 	end
-
-	-- Continuous terracotta gable roof spanning the wing
-	local pitchH = 1.95
-	local eaveY = elev + wallH
-	MapUtils.makeGableRoof(
-		wingFolder,
-		wingName .. "_Roof",
-		xMin,
-		zStart,
-		xMax,
-		zEnd,
-		eaveY,
-		pitchH,
-		0.45,
-		true,
-		SchoolPalette.Exterior.RoofTerracotta,
-		SchoolPalette.Exterior.RoofTerracottaRidge,
-		SchoolPalette.Materials.Roof
-	)
-	addGableEnds(
-		wingFolder,
-		wingName .. "_Gable",
-		xMin,
-		zStart,
-		xMax,
-		zEnd,
-		eaveY,
-		pitchH,
-		true,
-		extColor,
-		SchoolPalette.Materials.Wall
-	)
-	-- Continuous vivid lime header beam + dark wood eave fascia board (lisplang)
-	MapUtils.makeBoxM(
-		wingFolder,
-		wingName .. "_HeaderEast",
-		xMax - 0.24,
-		zStart,
-		xMax,
-		zEnd,
-		eaveY - 0.18,
-		0.18,
-		SchoolPalette.Exterior.VividLimeShade,
-		SchoolPalette.Materials.Wall,
-		false
-	)
-	MapUtils.makeBoxM(
-		wingFolder,
-		wingName .. "_WoodFasciaEast",
-		xMax + 0.34,
-		zStart - 0.45,
-		xMax + 0.42,
-		zEnd + 0.45,
-		eaveY - 0.20,
-		0.20,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		false
-	)
 end
 
--- Selasar Tengah: concrete floor + ramp west to kantin/dapur, vivid lime pillars,
--- canopy deck, and hanging East-facing "SELAMAT DATANG / SD CIMPON / BERCERMIN" board (photo 000848)
-local function buildSelasarTengah(parent: Folder, denah: any)
+-- Selasar Tengah: open passage underneath the ONE continuous Sayap Barat terracotta roof,
+-- concrete ramp West to back corridor (Y = 0.45 m), and hanging East-facing "SD CIMPON BERCERMIN" banner (photo 000848)
+local function buildSelasarTengah(parent: Folder, denah: any, wingEaveY: number)
 	local z = getZone(denah, "selasar_tengah")
 	local zm = z.meters
 	local model = makeZoneModel(parent, z)
-	local h = z.height_m
+	local soffitY = wingEaveY - 0.08
 
-	-- Ground concrete slab
+	-- Ground-level concrete slab
 	MapUtils.makeBoxM(
 		model,
 		"FloorConcrete",
@@ -1530,9 +2310,9 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 		true
 	)
 
-	-- Sloped ramp rising westward from y=0.0 up to back utility y=0.45m
-	local rampRun = 2.20
-	local rampWidth = zm.depth_m - 0.40
+	-- Sloped concrete ramp rising Westward from Y = 0.0 m up to back service corridor Y = 0.45 m
+	local rampRun = 2.40
+	local rampWidth = zm.depth_m - 0.48
 	MapUtils.makeRamp(
 		model,
 		"BackRamp",
@@ -1545,9 +2325,9 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 		SchoolPalette.Materials.Stair
 	)
 
-	-- Vivid lime canopy support pillars with black base collars & batik strip
-	local pxList = { zm.x_min + 0.18, zm.x_max - 0.18 }
-	local pzList = { zm.z_min + 0.22, zm.z_max - 0.22 }
+	-- Framing terrace pillars at corners rising cleanly to the continuous Sayap Barat soffit (zero gap!)
+	local pxList = { zm.x_min + 0.18, zm.x_max - 0.16 }
+	local pzList = { zm.z_min + 0.20, zm.z_max - 0.20 }
 	for ix, px in ipairs(pxList) do
 		for iz, pz in ipairs(pzList) do
 			makeTerracePillar(
@@ -1556,47 +2336,32 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 				px,
 				pz,
 				0,
-				h,
-				SchoolPalette.Exterior.VividLimeWall,
-				ix == 2
+				soffitY,
+				if ix == 2 then "white_green_stripe" else "vivid_lime"
 			)
 		end
 	end
 
-	-- Overhead canopy deck & vivid lime fascia trim
-	local canopyThick = 0.16
+	-- Continuous white eternit soffit under the unbroken terracotta gable roof (no flat protruding green deck!)
 	MapUtils.makeBoxM(
 		model,
-		"CanopyDeck",
-		zm.x_min - 0.15,
+		"SelasarCeiling",
+		zm.x_min,
 		zm.z_min,
-		zm.x_max + 0.40,
+		zm.x_max,
 		zm.z_max,
-		h,
-		canopyThick,
-		SchoolPalette.Exterior.VividLimeWall,
-		SchoolPalette.Materials.Wall,
+		soffitY,
+		0.08,
+		SchoolPalette.Interior.CeilingEternitWhite,
+		SchoolPalette.Materials.Ceiling,
 		true
 	)
-	MapUtils.makeBoxM(
-		model,
-		"CanopyTrim",
-		zm.x_max + 0.28,
-		zm.z_min,
-		zm.x_max + 0.44,
-		zm.z_max,
-		h - 0.14,
-		0.32,
-		SchoolPalette.Exterior.VividLimeShade,
-		SchoolPalette.Materials.Wall,
-		false
-	)
 
-	-- Hanging East-facing BERCERMIN board with blue & red horizontal accent bars (photo 000848)
-	local boardX = zm.x_max + 0.34
-	local boardW = 3.05
-	local boardH = 0.88
-	local boardCenterY = h - 0.62
+	-- Hanging East-facing "SELAMAT DATANG / SD CIMPON / BERCERMIN" banner with blue & red accent bars (photo 000848)
+	local boardX = zm.x_max - 0.18
+	local boardW = math.min(3.55, zm.depth_m - 0.90)
+	local boardH = 0.92
+	local boardCenterY = 2.95
 	local boardT = 0.10
 
 	local board = MapUtils.makePart(
@@ -1609,7 +2374,7 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 		false
 	)
 
-	-- Horizontal blue & red accent bars on East face (flush proud offsets, zero Z-fighting)
+	-- Horizontal blue & red border bars on East face (strict proud offsets, zero Z-fighting)
 	local barX1 = boardX + boardT / 2
 	local barX2 = barX1 + 0.018
 	local barZ1 = zm.center_z_m - boardW / 2
@@ -1719,8 +2484,9 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 		lbl.Parent = holder
 	end
 
-	-- Two short steel hanger rods
-	for _, dz in ipairs({ -1.15, 1.15 }) do
+	-- Two steel hanger rods suspending banner from continuous eave header
+	local rodOffset = boardW * 0.36
+	for _, dz in ipairs({ -rodOffset, rodOffset }) do
 		MapUtils.makeBoxM(
 			model,
 			"BoardRod",
@@ -1729,7 +2495,7 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 			boardX + 0.03,
 			zm.center_z_m + dz + 0.03,
 			boardTopY,
-			h - boardTopY + 0.04,
+			soffitY - boardTopY + 0.02,
 			SchoolPalette.Exterior.DarkCharcoalPlinth,
 			SchoolPalette.Materials.Iron,
 			false
@@ -1737,7 +2503,77 @@ local function buildSelasarTengah(parent: Folder, denah: any)
 	end
 end
 
--- Back utility row: dapur, kantin, toilet_belakang (elevated 0.45 m, vivid lime exterior walls)
+-- Unified Sayap Barat builder: Utara + Selasar Tengah + Selatan under ONE continuous terracotta pitched roof!
+local function buildSayapBarat(parent: Folder, denah: any)
+	local northIds = { "ruang_alat_olahraga", "kelas_3", "kelas_4", "kelas_5" }
+	local southIds = { "ruang_guru", "kelas_6", "kelas_2", "kelas_1" }
+
+	local firstZone = getZone(denah, northIds[1])
+	local lastZone = getZone(denah, southIds[#southIds])
+	local xMin = firstZone.meters.x_min
+	local xMax = firstZone.meters.x_max
+	local zStart = firstZone.meters.z_min
+	local zEnd = lastZone.meters.z_max
+	local elev = firstZone.floor_elevation_m or DEFAULT_ELEV
+	local wallH = firstZone.height_m
+	local eaveY = elev + wallH
+
+	-- Build rooms with 2 wide wood-framed partition window openings between kelas_3/4 and kelas_4/5
+	buildWestWingRooms(parent, "SayapBaratUtara", denah, northIds, {
+		kelas_3_kelas_4 = true,
+		kelas_4_kelas_5 = true,
+	})
+	buildWestWingRooms(parent, "SayapBaratSelatan", denah, southIds, {})
+	buildSelasarTengah(parent, denah, eaveY)
+
+	-- ONE continuous uninterrupted terracotta pitched gable roof spanning ruang_alat_olahraga.z_min -> kelas_1.z_max
+	local roofFolder = MapUtils.ensureFolder(parent, "SayapBaratRoof")
+	local pitchH = 2.15
+	makeDetailedGableRoof(
+		roofFolder,
+		"SayapBarat_ContinuousRoof",
+		xMin,
+		zStart,
+		xMax,
+		zEnd,
+		eaveY,
+		pitchH,
+		0.50,
+		true,
+		SchoolPalette.Exterior.RoofTerracotta,
+		SchoolPalette.Exterior.RoofTerracottaRidge
+	)
+	-- Only TWO outer gable end triangles (far North & far South) — zero protruding green gable over selasar_tengah!
+	addGableEnds(
+		roofFolder,
+		"SayapBarat_GableEnds",
+		xMin,
+		zStart,
+		xMax,
+		zEnd,
+		eaveY,
+		pitchH,
+		true,
+		SchoolPalette.Exterior.VividLimeWall,
+		SchoolPalette.Materials.Wall
+	)
+	-- Continuous vivid-lime East eave header beam spanning cleanly across all rooms + selasar_tengah
+	MapUtils.makeBoxM(
+		roofFolder,
+		"SayapBarat_HeaderEast",
+		xMax - 0.26,
+		zStart,
+		xMax,
+		zEnd,
+		eaveY - 0.22,
+		0.22,
+		SchoolPalette.Exterior.VividLimeShade,
+		SchoolPalette.Materials.Wall,
+		false
+	)
+end
+
+-- Back service wing: dapur, kantin, toilet_belakang (dynamic v4 scale, floor_elevation_m = 0.45 m)
 local function buildBackArea(parent: Folder, denah: any)
 	local backFolder = MapUtils.ensureFolder(parent, "AreaBelakang")
 	local extColor = SchoolPalette.Exterior.VividLimeWall
@@ -1764,18 +2600,16 @@ local function buildBackArea(parent: Folder, denah: any)
 			SchoolPalette.Materials.Plinth,
 			true
 		)
-		MapUtils.makeBoxM(
+		makeCeramicFloorWithGrout(
 			model,
 			"Floor",
 			zm.x_min,
 			zm.z_min,
 			zm.x_max,
 			zm.z_max,
-			elev - SLAB_H,
-			SLAB_H,
+			elev,
 			SchoolPalette.Interior.FloorCreamCeramic,
-			SchoolPalette.Materials.Ceramic,
-			true
+			1.0
 		)
 
 		makeWallAlongZWithOpenings(
@@ -1791,7 +2625,8 @@ local function buildBackArea(parent: Folder, denah: any)
 			intColor,
 			nil,
 			nil,
-			{ { centerZ = zm.center_z_m, widthM = 1.25, sillM = 1.15, heightM = 0.90 } }
+			{ { centerZ = zm.center_z_m, widthM = 1.40, sillM = 1.15, heightM = 0.95 } },
+			false
 		)
 		makeWallAlongXWithOpenings(
 			model,
@@ -1805,14 +2640,15 @@ local function buildBackArea(parent: Folder, denah: any)
 			extColor,
 			intColor,
 			zm.center_x_m,
-			0.95,
-			{}
+			1.00,
+			{},
+			false
 		)
 		MapUtils.makeStairs(
 			model,
 			"NorthStairs",
 			Vector3.new(zm.center_x_m, 0, zm.z_min - 0.90),
-			1.20,
+			1.25,
 			0.90,
 			elev,
 			3,
@@ -1831,26 +2667,37 @@ local function buildBackArea(parent: Folder, denah: any)
 			intColor,
 			false
 		)
-		local slopeLen = zm.width_m + 0.55
-		local rise = 0.55
-		local angle = math.atan2(rise, zm.width_m + 0.4)
+		makeCeilingWithGrid(
+			model,
+			"Ceiling",
+			zm.x_min,
+			zm.z_min,
+			zm.x_max,
+			zm.z_max,
+			elev + h - 0.08
+		)
+
+		local rise = 0.60
+		local run = zm.width_m + 0.50
+		local slopeLen = math.sqrt(run * run + rise * rise)
+		local angle = math.atan2(rise, run)
 		MapUtils.makePart(
 			model,
 			"Roof",
 			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
 			CFrame.new(
-				(zm.center_x_m - 0.10) * STUDS,
+				(zm.center_x_m - 0.12) * STUDS,
 				(elev + h + rise / 2) * STUDS,
 				zm.center_z_m * STUDS
 			) * CFrame.Angles(0, 0, angle),
 			SchoolPalette.Exterior.RoofTerracotta,
-			SchoolPalette.Materials.Roof,
+			ROOF_MATERIAL,
 			true
 		)
 		MapUtils.makeSign(
 			model,
 			"Sign",
-			Vector3.new(1.10 * STUDS, 0.34 * STUDS, 0.06 * STUDS),
+			Vector3.new(1.20 * STUDS, 0.34 * STUDS, 0.06 * STUDS),
 			CFrame.new(
 				zm.center_x_m * STUDS,
 				(elev + DOOR_H + 0.30) * STUDS,
@@ -1884,18 +2731,16 @@ local function buildBackArea(parent: Folder, denah: any)
 			SchoolPalette.Materials.Plinth,
 			true
 		)
-		MapUtils.makeBoxM(
+		makeCeramicFloorWithGrout(
 			model,
 			"Floor",
 			zm.x_min,
 			zm.z_min,
 			zm.x_max,
 			zm.z_max,
-			elev - SLAB_H,
-			SLAB_H,
+			elev,
 			SchoolPalette.Interior.FloorCreamCeramic,
-			SchoolPalette.Materials.Ceramic,
-			true
+			1.0
 		)
 		makeWallAlongXWithOpenings(
 			model,
@@ -1909,9 +2754,15 @@ local function buildBackArea(parent: Folder, denah: any)
 			intColor,
 			intColor,
 			zm.center_x_m,
-			0.95,
-			{}
+			1.00,
+			{},
+			false
 		)
+
+		-- East wall facing Selasar Tengah ramp: open doorway + serving counter window
+		local eastDoorZ = zm.z_min + zm.depth_m * 0.22
+		local serveWinZ = zm.z_min + zm.depth_m * 0.62
+		local serveWinW = math.min(2.30, zm.depth_m * 0.42)
 		makeWallAlongZWithOpenings(
 			model,
 			"EastWall",
@@ -1923,23 +2774,27 @@ local function buildBackArea(parent: Folder, denah: any)
 			true,
 			extColor,
 			intColor,
-			zm.z_min + 0.95,
-			1.00,
-			{ { centerZ = zm.z_min + 2.80, widthM = 2.10, sillM = 0.95, heightM = 1.25 } }
+			eastDoorZ,
+			1.05,
+			{ { centerZ = serveWinZ, widthM = serveWinW, sillM = 0.92, heightM = 1.25 } },
+			false
 		)
 		MapUtils.makeBoxM(
 			model,
 			"ServingCounter",
 			zm.x_max - 0.55,
-			zm.z_min + 1.70,
+			serveWinZ - serveWinW / 2 - 0.08,
 			zm.x_max + 0.25,
-			zm.z_min + 3.90,
-			elev + 0.88,
+			serveWinZ + serveWinW / 2 + 0.08,
+			elev + 0.86,
 			0.08,
 			SchoolPalette.Exterior.WoodDoor,
 			SchoolPalette.Materials.Wood,
 			true
 		)
+
+		-- West wall opening to back walkway / toilet corridor
+		local westDoorZ = zm.z_max - 1.05
 		makeWallAlongZWithOpenings(
 			model,
 			"WestWall",
@@ -1951,42 +2806,53 @@ local function buildBackArea(parent: Folder, denah: any)
 			false,
 			extColor,
 			intColor,
-			zm.z_max - 0.95,
-			0.95,
-			{}
+			westDoorZ,
+			1.00,
+			{},
+			false
 		)
 		MapUtils.makeStairs(
 			model,
 			"WestStairs",
-			Vector3.new(zm.x_min - 0.90, 0, zm.z_max - 0.95),
-			1.15,
+			Vector3.new(zm.x_min - 0.90, 0, westDoorZ),
+			1.20,
 			0.90,
 			elev,
 			3,
 			Vector3.new(1, 0, 0)
 		)
+		makeCeilingWithGrid(
+			model,
+			"Ceiling",
+			zm.x_min,
+			zm.z_min,
+			zm.x_max,
+			zm.z_max,
+			elev + h - 0.08
+		)
 
-		local slopeLen = zm.width_m + 0.55
-		local rise = 0.55
-		local angle = math.atan2(rise, zm.width_m + 0.4)
+		local rise = 0.60
+		local run = zm.width_m + 0.50
+		local slopeLen = math.sqrt(run * run + rise * rise)
+		local angle = math.atan2(rise, run)
 		MapUtils.makePart(
 			model,
 			"Roof",
 			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
 			CFrame.new(
-				(zm.center_x_m - 0.10) * STUDS,
+				(zm.center_x_m - 0.12) * STUDS,
 				(elev + h + rise / 2) * STUDS,
 				zm.center_z_m * STUDS
 			) * CFrame.Angles(0, 0, angle),
 			SchoolPalette.Exterior.RoofTerracotta,
-			SchoolPalette.Materials.Roof,
+			ROOF_MATERIAL,
 			true
 		)
 
 		MapUtils.makeSign(
 			model,
 			"SignEast",
-			Vector3.new(0.06 * STUDS, 0.36 * STUDS, 1.90 * STUDS),
+			Vector3.new(0.06 * STUDS, 0.36 * STUDS, 1.95 * STUDS),
 			CFrame.new((zm.x_max + 0.05) * STUDS, (elev + h - 0.30) * STUDS, zm.center_z_m * STUDS),
 			SchoolPalette.Exterior.SignBackground,
 			SchoolPalette.Exterior.SignTextBlue,
@@ -1995,14 +2861,14 @@ local function buildBackArea(parent: Folder, denah: any)
 		)
 	end
 
-	-- TOILET / WC (4 cubicles along a covered west-side walkway)
+	-- TOILET / WC (4 neat cubicles along a covered 0.95 m West corridor, matching InteriorBuilder.luau)
 	do
 		local z = getZone(denah, "toilet_belakang")
 		local zm = z.meters
 		local elev = z.floor_elevation_m or 0.45
 		local h = z.height_m
 		local model = makeZoneModel(backFolder, z)
-		local corridorW = 0.95
+		local corridorW = TOILET_CORRIDOR_W
 		local frontWallX = zm.x_min + corridorW
 
 		MapUtils.makeBoxM(
@@ -2018,18 +2884,16 @@ local function buildBackArea(parent: Folder, denah: any)
 			SchoolPalette.Materials.Plinth,
 			true
 		)
-		MapUtils.makeBoxM(
+		makeCeramicFloorWithGrout(
 			model,
 			"Floor",
 			zm.x_min,
 			zm.z_min,
 			zm.x_max,
 			zm.z_max,
-			elev - SLAB_H,
-			SLAB_H,
+			elev,
 			SchoolPalette.Interior.FloorCreamCeramic,
-			SchoolPalette.Materials.Ceramic,
-			true
+			1.0
 		)
 
 		makeWallAlongZ(
@@ -2045,6 +2909,7 @@ local function buildBackArea(parent: Folder, denah: any)
 			intColor,
 			false
 		)
+		-- North wall encloses the stalls while leaving the West corridor (x_min .. frontWallX) wide open!
 		makeWallAlongX(
 			model,
 			"NorthWall",
@@ -2078,7 +2943,7 @@ local function buildBackArea(parent: Folder, denah: any)
 			local cz1 = zm.z_min + (c - 1) * cubLen
 			local cz2 = cz1 + cubLen
 			local doorZ = (cz1 + cz2) / 2
-			local doorW = 0.85
+			local doorW = 0.90
 
 			makeWallAlongZWithOpenings(
 				model,
@@ -2093,7 +2958,8 @@ local function buildBackArea(parent: Folder, denah: any)
 				intColor,
 				doorZ,
 				doorW,
-				{}
+				{},
+				false
 			)
 			makeOpenDoorLeaf(
 				model,
@@ -2146,11 +3012,33 @@ local function buildBackArea(parent: Folder, denah: any)
 			true
 		)
 
+		-- Clean eternit ceiling spanning stalls + covered West walkway
+		makeCeilingWithGrid(
+			model,
+			"Ceiling",
+			zm.x_min,
+			zm.z_min,
+			zm.x_max,
+			zm.z_max,
+			elev + h - 0.08
+		)
+
+		-- Accessible 3-step stairs at North, Middle, and South along West corridor
 		MapUtils.makeStairs(
 			model,
 			"StairsNorth",
-			Vector3.new(zm.x_min - 0.90, 0, zm.z_min + 1.15),
-			1.35,
+			Vector3.new(zm.x_min - 0.90, 0, zm.z_min + 1.35),
+			1.45,
+			0.90,
+			elev,
+			3,
+			Vector3.new(1, 0, 0)
+		)
+		MapUtils.makeStairs(
+			model,
+			"StairsMid",
+			Vector3.new(zm.x_min - 0.90, 0, zm.center_z_m),
+			1.45,
 			0.90,
 			elev,
 			3,
@@ -2159,28 +3047,29 @@ local function buildBackArea(parent: Folder, denah: any)
 		MapUtils.makeStairs(
 			model,
 			"StairsSouth",
-			Vector3.new(zm.x_min - 0.90, 0, zm.z_max - 1.15),
-			1.35,
+			Vector3.new(zm.x_min - 0.90, 0, zm.z_max - 1.35),
+			1.45,
 			0.90,
 			elev,
 			3,
 			Vector3.new(1, 0, 0)
 		)
 
-		local slopeLen = zm.width_m + 0.65
-		local rise = 0.55
-		local angle = math.atan2(rise, zm.width_m + 0.45)
+		local rise = 0.60
+		local run = zm.width_m + 0.55
+		local slopeLen = math.sqrt(run * run + rise * rise)
+		local angle = math.atan2(rise, run)
 		MapUtils.makePart(
 			model,
 			"Roof",
 			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
 			CFrame.new(
-				(zm.center_x_m - 0.10) * STUDS,
+				(zm.center_x_m - 0.12) * STUDS,
 				(elev + h + rise / 2) * STUDS,
 				zm.center_z_m * STUDS
 			) * CFrame.Angles(0, 0, angle),
 			SchoolPalette.Exterior.RoofTerracotta,
-			SchoolPalette.Materials.Roof,
+			ROOF_MATERIAL,
 			true
 		)
 
@@ -2216,10 +3105,10 @@ local function buildBackArea(parent: Folder, denah: any)
 end
 
 -- Mushola (June 2026 photos 000905 & 000914):
--- Elevated 0.65 m, vivid lime walls & pillars, white ceramic floor across east veranda,
--- 2-tier terracotta tajug + spherical silver dome + crescent moon finial,
--- dark-grey asbestos eave apron, wide corrugated white-grey Galvalum canopy to east fence (-0.35),
--- thick white horizontal PVC gutter + SE downspout, and roofed water tank tower behind NW corner.
+-- Elevated 0.65 m, vivid lime walls & inner pillars, wide white ceramic veranda floor extending East to eastFenceX - 0.12,
+-- clean hollow 4-sided dark asbestos eave skirt (ZERO floating corner wedges!), 2-tier terracotta tajug roof +
+-- spherical silver dome + crescent moon finial, ribbed silver-white galvalum canopy on slim galvanized steel posts,
+-- bold white horizontal PVC gutter + SE elbow downspout, and roofed water tank tower behind NW corner.
 local function buildMushola(parent: Folder, denah: any)
 	local z = getZone(denah, "mushola")
 	local zm = z.meters
@@ -2227,15 +3116,25 @@ local function buildMushola(parent: Folder, denah: any)
 	local wallH = 3.55
 	local model = makeZoneModel(parent, z)
 
+	-- Derive East fence line dynamically from denah (NEVER hardcode old 9.3 px/m coordinates!)
+	local halamanZone = MapUtils.getZoneById(denah, "halaman")
+	local gerbangZone = MapUtils.getZoneById(denah, "gerbang_utama")
+	local eastFenceX = if halamanZone ~= nil
+		then halamanZone.meters.x_max
+		elseif gerbangZone ~= nil then gerbangZone.meters.center_x_m
+		else zm.x_max + 2.25
+	local canopyEastX = eastFenceX - 0.12
+
 	local extWallColor = SchoolPalette.Exterior.VividLimeWall
 	local intWallColor = SchoolPalette.Mushola.BrightGreenWall
 	local roomX1 = zm.x_min
 	local roomX2 = zm.x_max - MUSHOLA_EAST_VERANDA_M
 	local roomZ1 = zm.z_min
 	local roomZ2 = zm.z_max - MUSHOLA_SOUTH_VERANDA_M
-	local canopyEastX = MUSHOLA_CANOPY_EAST_X
+	local roomW = roomX2 - roomX1
+	local roomD = roomZ2 - roomZ1
 
-	-- Elevated dark charcoal plinth under full mushola + wide east veranda to fence
+	-- Elevated dark charcoal plinth under full mushola + wide East veranda up to fence
 	MapUtils.makeBoxM(
 		model,
 		"Plinth",
@@ -2249,19 +3148,17 @@ local function buildMushola(parent: Folder, denah: any)
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- White ceramic floor extending continuously across the prayer hall and wide east veranda
-	MapUtils.makeBoxM(
+	-- Wide white ceramic floor extending continuously across prayer hall & East veranda (photos 000905 & 000914)
+	makeCeramicFloorWithGrout(
 		model,
 		"FloorWhiteCeramic",
 		zm.x_min,
 		zm.z_min,
 		canopyEastX,
 		zm.z_max,
-		elev - SLAB_H,
-		SLAB_H,
+		elev,
 		SchoolPalette.Mushola.WhiteCeramicFloor,
-		SchoolPalette.Materials.Ceramic,
-		true
+		0.85
 	)
 
 	-- Enclosed prayer hall walls
@@ -2279,17 +3176,18 @@ local function buildMushola(parent: Folder, denah: any)
 		extWallColor,
 		intWallColor,
 		doorZ,
-		1.30,
+		1.35,
 		{
-			{ centerZ = roomZ1 + 1.45, widthM = 1.25, sillM = 0.85, heightM = 1.35 },
-			{ centerZ = roomZ2 - 1.45, widthM = 1.25, sillM = 0.85, heightM = 1.35 },
-		}
+			{ centerZ = roomZ1 + roomD * 0.22, widthM = 1.45, sillM = 0.85, heightM = 1.38 },
+			{ centerZ = roomZ2 - roomD * 0.22, widthM = 1.45, sillM = 0.85, heightM = 1.38 },
+		},
+		true
 	)
 	makeOpenDoorLeaf(
 		model,
 		"DoorLeafEast",
-		Vector3.new(roomX2 - 0.14, elev, doorZ - 0.60),
-		1.30,
+		Vector3.new(roomX2 - 0.14, elev, doorZ - 0.62),
+		1.35,
 		DOOR_H,
 		-80
 	)
@@ -2307,7 +3205,8 @@ local function buildMushola(parent: Folder, denah: any)
 		intWallColor,
 		nil,
 		nil,
-		{ { centerZ = doorZ, widthM = 1.65, sillM = 0.90, heightM = 1.30 } }
+		{ { centerZ = doorZ, widthM = 1.85, sillM = 0.90, heightM = 1.35 } },
+		false
 	)
 	makeWallAlongXWithOpenings(
 		model,
@@ -2322,7 +3221,8 @@ local function buildMushola(parent: Folder, denah: any)
 		intWallColor,
 		nil,
 		nil,
-		{ { centerX = southDoorX, widthM = 1.65, sillM = 0.90, heightM = 1.30 } }
+		{ { centerX = southDoorX, widthM = 1.85, sillM = 0.90, heightM = 1.35 } },
+		false
 	)
 	makeWallAlongXWithOpenings(
 		model,
@@ -2336,40 +3236,41 @@ local function buildMushola(parent: Folder, denah: any)
 		extWallColor,
 		intWallColor,
 		southDoorX,
-		1.20,
+		1.25,
 		{
-			{ centerX = roomX1 + 1.25, widthM = 1.15, sillM = 0.88, heightM = 1.32 },
-			{ centerX = roomX2 - 1.25, widthM = 1.15, sillM = 0.88, heightM = 1.32 },
-		}
+			{ centerX = roomX1 + roomW * 0.22, widthM = 1.35, sillM = 0.88, heightM = 1.35 },
+			{ centerX = roomX2 - roomW * 0.22, widthM = 1.35, sillM = 0.88, heightM = 1.35 },
+		},
+		true
 	)
 	makeOpenDoorLeaf(
 		model,
 		"DoorLeafSouth",
-		Vector3.new(southDoorX - 0.55, elev, roomZ2 - 0.14),
-		1.20,
+		Vector3.new(southDoorX - 0.58, elev, roomZ2 - 0.14),
+		1.25,
 		DOOR_H,
 		168
 	)
 
-	-- Recessed coffered ceiling inside hollow lower tajug (sits cleanly above InteriorBuilder CeilingLamp at elev+3.95)
+	-- Recessed eternit coffered ceiling inside hollow tajug (sits cleanly above InteriorBuilder CeilingLamp at elev+3.95)
 	makeCeilingWithGrid(
 		model,
 		"Ceiling",
-		roomX1 + 0.65,
-		roomZ1 + 0.65,
-		roomX2 - 0.65,
-		roomZ2 - 0.65,
-		elev + z.height_m - 0.12
+		roomX1 + 0.55,
+		roomZ1 + 0.55,
+		roomX2 - 0.55,
+		roomZ2 - 0.55,
+		elev + z.height_m - 0.10
 	)
 
-	-- Inner row of vivid lime square veranda columns along Mushola east edge (x = zm.x_max - 0.16)
+	-- Inner row of vivid lime square veranda columns along Mushola east edge (photos 000905 & 000914)
 	local innerColX = zm.x_max - 0.16
 	local innerColH = 2.86
 	local innerColZs = {
-		zm.z_min + 0.22,
+		zm.z_min + 0.24,
 		zm.z_min + zm.depth_m * 0.35,
-		zm.z_min + zm.depth_m * 0.68,
-		zm.z_max - 0.22,
+		zm.z_min + zm.depth_m * 0.67,
+		zm.z_max - 0.24,
 	}
 	for idx, pz in ipairs(innerColZs) do
 		makeTerracePillar(
@@ -2379,8 +3280,7 @@ local function buildMushola(parent: Folder, denah: any)
 			pz,
 			elev,
 			innerColH,
-			extWallColor,
-			false
+			"vivid_lime"
 		)
 	end
 
@@ -2399,23 +3299,24 @@ local function buildMushola(parent: Folder, denah: any)
 		false
 	)
 
-	-- South courtyard 4-step staircases (clear of PlanterMusholaSW and PlanterMusholaSE)
+	-- South courtyard 4-step staircases (positions derived dynamically from Mushola & veranda geometry)
 	makeStairsWithCheeks(
 		model,
 		"StairsSouthMain",
 		Vector3.new(southDoorX, 0, zm.z_max + 1.15),
-		1.95,
+		2.10,
 		1.15,
 		elev,
 		DEFAULT_STEPS,
 		Vector3.new(0, 0, -1)
 	)
+	local verandaStairX = (zm.x_max + canopyEastX) / 2
 	makeStairsWithCheeks(
 		model,
 		"StairsSouthVeranda",
-		Vector3.new(-0.94, 0, zm.z_max + 1.10),
-		0.90,
-		1.10,
+		Vector3.new(verandaStairX, 0, zm.z_max + 1.12),
+		1.25,
+		1.12,
 		elev,
 		DEFAULT_STEPS,
 		Vector3.new(0, 0, -1)
@@ -2425,149 +3326,110 @@ local function buildMushola(parent: Folder, denah: any)
 	MapUtils.makeSign(
 		model,
 		"DoorPlaque",
-		Vector3.new(0.06 * STUDS, 0.34 * STUDS, 1.35 * STUDS),
-		CFrame.new((roomX2 + 0.13) * STUDS, (elev + DOOR_H + 0.32) * STUDS, doorZ * STUDS),
+		Vector3.new(0.06 * STUDS, 0.34 * STUDS, 1.38 * STUDS),
+		CFrame.new((roomX2 + 0.13) * STUDS, (elev + DOOR_H + BOVEN_H + 0.20) * STUDS, doorZ * STUDS),
 		SchoolPalette.Exterior.SignBackground,
 		SchoolPalette.Exterior.SignTextBlue,
 		"MUSHOLA",
 		Enum.NormalId.Right
 	)
 
-	-- Lower dark-grey corrugated asbestos eave apron wrapping around the tajug perimeter (photos 000905 & 000914)
+	-- Clean 4-sided hollow dark-grey asbestos lower veranda eave skirt (ZERO overlapping corner wedges!)
 	local tajugBaseY = elev + wallH
-	local apronLowY = elev + innerColH + 0.06
-	local apronRise = tajugBaseY - apronLowY
+	local apronLowY = elev + innerColH + 0.04
+	local apronH = tajugBaseY - apronLowY
 	local apronX1 = zm.x_min - 0.45
 	local apronX2 = zm.x_max + 0.18
 	local apronZ1 = zm.z_min - 0.45
-	local apronZ2 = zm.z_max + 0.35
-	local apronMat = SchoolPalette.Materials.Plinth
-	local apronColor = SchoolPalette.Mushola.AsbestosEave
+	local apronZ2 = zm.z_max + 0.32
+	local apronCX = (apronX1 + apronX2) / 2
+	local apronCZ = (apronZ1 + apronZ2) / 2
+	local apronW = apronX2 - apronX1
+	local apronD = apronZ2 - apronZ1
 
-	-- East asbestos eave slope (over inner veranda)
-	do
-		local run = apronX2 - roomX2 + 0.25
-		local slopeLen = math.sqrt(run * run + apronRise * apronRise)
-		local angle = math.atan2(apronRise, run)
-		MapUtils.makePart(
-			model,
-			"AsbestosEaveEast",
-			Vector3.new(slopeLen * STUDS, 0.10 * STUDS, (apronZ2 - apronZ1) * STUDS),
-			CFrame.new(
-				((roomX2 - 0.25 + apronX2) / 2) * STUDS,
-				((tajugBaseY + apronLowY) / 2) * STUDS,
-				((apronZ1 + apronZ2) / 2) * STUDS
-			) * CFrame.Angles(0, 0, -angle),
-			apronColor,
-			apronMat,
-			false
-		)
-	end
-	-- West asbestos eave slope
-	do
-		local run = 0.85
-		local slopeLen = math.sqrt(run * run + apronRise * apronRise)
-		local angle = math.atan2(apronRise, run)
-		MapUtils.makePart(
-			model,
-			"AsbestosEaveWest",
-			Vector3.new(slopeLen * STUDS, 0.10 * STUDS, (apronZ2 - apronZ1) * STUDS),
-			CFrame.new(
-				(apronX1 + run / 2) * STUDS,
-				((tajugBaseY + apronLowY) / 2) * STUDS,
-				((apronZ1 + apronZ2) / 2) * STUDS
-			) * CFrame.Angles(0, 0, angle),
-			apronColor,
-			apronMat,
-			false
-		)
-	end
-	-- North asbestos eave slope
-	do
-		local run = 0.85
-		local slopeLen = math.sqrt(run * run + apronRise * apronRise)
-		local angle = math.atan2(apronRise, run)
-		MapUtils.makePart(
-			model,
-			"AsbestosEaveNorth",
-			Vector3.new((apronX2 - apronX1) * STUDS, 0.10 * STUDS, slopeLen * STUDS),
-			CFrame.new(
-				((apronX1 + apronX2) / 2) * STUDS,
-				((tajugBaseY + apronLowY) / 2) * STUDS,
-				(apronZ1 + run / 2) * STUDS
-			) * CFrame.Angles(-angle, 0, 0),
-			apronColor,
-			apronMat,
-			false
-		)
-	end
-	-- South asbestos eave slope
-	do
-		local run = 1.05
-		local slopeLen = math.sqrt(run * run + apronRise * apronRise)
-		local angle = math.atan2(apronRise, run)
-		MapUtils.makePart(
-			model,
-			"AsbestosEaveSouth",
-			Vector3.new((apronX2 - apronX1) * STUDS, 0.10 * STUDS, slopeLen * STUDS),
-			CFrame.new(
-				((apronX1 + apronX2) / 2) * STUDS,
-				((tajugBaseY + apronLowY) / 2) * STUDS,
-				(apronZ2 - run / 2) * STUDS
-			) * CFrame.Angles(angle, 0, 0),
-			apronColor,
-			apronMat,
-			false
-		)
-	end
-	-- Warm brown wood fascia trim around the asbestos eave edge (visible in photos 000905 & 000914)
+	local tajugLowerW = roomW * 0.94
+	local tajugLowerD = roomD * 0.90
+
+	makeHollowSteppedPyramid(
+		model,
+		"AsbestosLowerEave",
+		apronCX,
+		apronCZ,
+		apronW,
+		apronD,
+		tajugLowerW,
+		tajugLowerD,
+		apronLowY,
+		apronH,
+		6,
+		0.55,
+		SchoolPalette.Mushola.AsbestosEave,
+		ROOF_MATERIAL
+	)
+
+	-- Clean warm brown wood fascia trim framing all 4 edges of the lower asbestos eave (photos 000905 & 000914)
+	local fasciaCol = SchoolPalette.Exterior.GateWoodFascia
+	local fasciaMat = SchoolPalette.Materials.Wood
 	MapUtils.makeBoxM(
 		model,
 		"AsbestosFasciaEast",
 		apronX2 - 0.06,
 		apronZ1,
-		apronX2 + 0.02,
+		apronX2 + 0.03,
 		apronZ2,
 		apronLowY - 0.14,
-		0.18,
-		SchoolPalette.Exterior.GateWoodFascia,
-		SchoolPalette.Materials.Wood,
+		0.20,
+		fasciaCol,
+		fasciaMat,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"AsbestosFasciaWest",
+		apronX1 - 0.03,
+		apronZ1,
+		apronX1 + 0.06,
+		apronZ2,
+		apronLowY - 0.14,
+		0.20,
+		fasciaCol,
+		fasciaMat,
 		false
 	)
 	MapUtils.makeBoxM(
 		model,
 		"AsbestosFasciaSouth",
 		apronX1,
-		apronZ2 - 0.04,
+		apronZ2 - 0.06,
 		apronX2,
-		apronZ2 + 0.04,
+		apronZ2 + 0.03,
 		apronLowY - 0.14,
-		0.18,
-		SchoolPalette.Exterior.GateWoodFascia,
-		SchoolPalette.Materials.Wood,
+		0.20,
+		fasciaCol,
+		fasciaMat,
 		false
 	)
 	MapUtils.makeBoxM(
 		model,
 		"AsbestosFasciaNorth",
 		apronX1,
-		apronZ1 - 0.04,
+		apronZ1 - 0.03,
 		apronX2,
-		apronZ1 + 0.04,
+		apronZ1 + 0.06,
 		apronLowY - 0.14,
-		0.18,
-		SchoolPalette.Exterior.GateWoodFascia,
-		SchoolPalette.Materials.Wood,
+		0.20,
+		fasciaCol,
+		fasciaMat,
 		false
 	)
 
-	-- Wide corrugated white-grey Galvalum Canopy extending EAST from mushola edge (-1.94) to fence (-0.35)
+	-- Crisp ribbed silver-white Galvalum Canopy extending East from inner pillars to eastFenceX - 0.12 (photos 000905 & 000914)
 	local canopyModel = Instance.new("Model")
 	canopyModel.Name = "GalvalumCanopy"
 	canopyModel.Parent = model
 
-	local canX1 = zm.x_max - 0.16
-	local canX2 = canopyEastX + 0.05
+	local canX1 = innerColX
+	local canX2 = canopyEastX + 0.04
 	local canZ1 = zm.z_min - 0.25
 	local canZ2 = zm.z_max + 0.22
 	local canHighY = elev + innerColH - 0.04
@@ -2580,7 +3442,7 @@ local function buildMushola(parent: Folder, denah: any)
 	local canMidY = (canHighY + canLowY) / 2
 	local canMidZ = (canZ1 + canZ2) / 2
 
-	-- Main galvalum sheet deck
+	-- Main silver-white galvalum sheet deck
 	MapUtils.makePart(
 		canopyModel,
 		"CanopyDeck",
@@ -2592,7 +3454,7 @@ local function buildMushola(parent: Folder, denah: any)
 		true
 	)
 
-	-- Subtle corrugated ribbing strips running East-West on top of the galvalum canopy
+	-- Crisp ribbed silver-white corrugations running East-West along the galvalum canopy
 	local ribZ = canZ1 + 0.18
 	local ribIdx = 0
 	while ribZ < canZ2 - 0.12 do
@@ -2603,7 +3465,7 @@ local function buildMushola(parent: Folder, denah: any)
 		MapUtils.makePart(
 			canopyModel,
 			"GalvalumRib_" .. tostring(ribIdx),
-			Vector3.new((canSlopeLen - 0.04) * STUDS, 0.032 * STUDS, 0.07 * STUDS),
+			Vector3.new((canSlopeLen - 0.04) * STUDS, 0.034 * STUDS, 0.075 * STUDS),
 			CFrame.new(canMidX * STUDS, (canMidY + 0.048) * STUDS, ribZ * STUDS)
 				* CFrame.Angles(0, 0, -canAngle),
 			ribColor,
@@ -2613,7 +3475,7 @@ local function buildMushola(parent: Folder, denah: any)
 		ribZ += 0.28
 	end
 
-	-- Slim silver steel posts near the east fence supporting the outer canopy edge + purlin
+	-- Slim galvanized outer steel posts near East fence supporting the outer canopy edge + purlin
 	local outerPostX = canopyEastX - 0.08
 	local outerPostH = canLowY - elev - 0.04
 	for idx, pz in ipairs(innerColZs) do
@@ -2644,7 +3506,6 @@ local function buildMushola(parent: Folder, denah: any)
 		SchoolPalette.Materials.Aluminum,
 		false
 	)
-	-- Cross steel rafters connecting inner lime columns to outer steel posts
 	for idx, pz in ipairs(innerColZs) do
 		MapUtils.makePart(
 			canopyModel,
@@ -2658,11 +3519,10 @@ local function buildMushola(parent: Folder, denah: any)
 		)
 	end
 
-	-- Thick white horizontal PVC gutter pipe along East eave + South return + vertical SE downspout (photo 000905)
-	local gutterX = canX2 + 0.04
+	-- Bold white horizontal PVC gutter along East edge + South return + SE elbow downspout (photo 000905)
+	local gutterX = canX2 + 0.05
 	local gutterY = canLowY - 0.08
-	local gutterD = 0.21
-	-- East horizontal gutter (along Z)
+	local gutterD = 0.22
 	makeCylinderM(
 		canopyModel,
 		"PvcGutterEast",
@@ -2674,8 +3534,7 @@ local function buildMushola(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		false
 	)
-	-- Short horizontal PVC return along South canopy edge toward SE elbow
-	local southGutterZ = canZ2 + 0.03
+	local southGutterZ = canZ2 + 0.04
 	makeCylinderM(
 		canopyModel,
 		"PvcGutterSouth",
@@ -2687,7 +3546,6 @@ local function buildMushola(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		false
 	)
-	-- Rounded SE elbow sphere joint
 	local elbowBall = MapUtils.makePart(
 		canopyModel,
 		"PvcElbowSE",
@@ -2698,7 +3556,7 @@ local function buildMushola(parent: Folder, denah: any)
 		false
 	)
 	elbowBall.Shape = Enum.PartType.Ball
-	-- Vertical white PVC downspout pipe at SE corner
+
 	local downH = gutterY - 0.08
 	makeCylinderM(
 		canopyModel,
@@ -2712,60 +3570,75 @@ local function buildMushola(parent: Folder, denah: any)
 		false
 	)
 
-	-- Two-tier terracotta tajug roof centered over the prayer hall
-	local tajugCX = (roomX1 + roomX2) / 2 + 0.25
-	local tajugCZ = (roomZ1 + roomZ2) / 2
-	makeHollowTajugTier(
+	-- Clean 2-tier Javanese tajug terracotta roof (dynamically scaled to v4 prayer hall dimensions)
+	local tajugCX = apronCX
+	local tajugCZ = apronCZ
+	local lowerH = 1.85
+	local neckW = tajugLowerW * 0.44
+	local neckD = tajugLowerD * 0.42
+	local neckH = 0.36
+	local upperBaseW = neckW * 1.18
+	local upperBaseD = neckD * 1.18
+	local upperH = 1.38
+
+	makeHollowSteppedPyramid(
 		model,
 		"TajugLower",
 		tajugCX,
 		tajugCZ,
-		5.95,
-		6.55,
+		tajugLowerW,
+		tajugLowerD,
+		neckW * 0.96,
+		neckD * 0.96,
 		tajugBaseY - 0.04,
-		1.55,
+		lowerH,
+		8,
+		0.52,
 		SchoolPalette.Mushola.RoofTerracotta,
-		SchoolPalette.Materials.Roof
+		ROOF_MATERIAL
 	)
-	-- Short clerestory neck between tiers
+	-- Short clerestory neck between lower & upper tajug tiers
 	MapUtils.makeBoxM(
 		model,
 		"TajugNeck",
-		tajugCX - 1.25,
-		tajugCZ - 1.38,
-		tajugCX + 1.25,
-		tajugCZ + 1.38,
-		tajugBaseY + 1.44,
-		0.34,
+		tajugCX - neckW / 2,
+		tajugCZ - neckD / 2,
+		tajugCX + neckW / 2,
+		tajugCZ + neckD / 2,
+		tajugBaseY + lowerH - 0.08,
+		neckH,
 		SchoolPalette.Exterior.VividLimeShade,
 		SchoolPalette.Materials.Wall,
 		false
 	)
-	MapUtils.makeTajugTier(
+	makeHollowSteppedPyramid(
 		model,
 		"TajugUpper",
 		tajugCX,
 		tajugCZ,
-		3.10,
-		3.35,
-		tajugBaseY + 1.72,
-		1.25,
+		upperBaseW,
+		upperBaseD,
+		0.64,
+		0.64,
+		tajugBaseY + lowerH + neckH - 0.12,
+		upperH,
+		7,
+		0.45,
 		SchoolPalette.Mushola.RoofTerracotta,
-		SchoolPalette.Materials.Roof
+		ROOF_MATERIAL
 	)
 
-	-- Spherical silver dome (kubah) + crescent moon (bulan-sabit) finial (photos 000905 & 000914)
-	local peakY = tajugBaseY + 2.97
+	-- Silver dome (kubah) + spire + crescent moon (mustaka / bulan-sabit) finial (photos 000905 & 000914)
+	local peakY = tajugBaseY + lowerH + neckH - 0.12 + upperH
 	local domeSilver = SchoolPalette.Mushola.MustakaSilver
 	local silverMat = SchoolPalette.Materials.Silver
 
-	-- Stepped dome drum base
 	local domeBase = makeCylinderM(
 		model,
 		"MustakaDrum",
 		Vector3.new(tajugCX, peakY + 0.14, tajugCZ),
 		0.28,
-		0.72,
+		0.76,
 		CFrame.Angles(0, 0, math.rad(90)),
 		domeSilver,
 		silverMat,
@@ -2773,8 +3646,7 @@ local function buildMushola(parent: Folder, denah: any)
 	)
 	domeBase.Reflectance = 0.25
 
-	-- Spherical silver dome
-	local domeR = 0.46
+	local domeR = 0.48
 	local domeY = peakY + 0.24 + domeR * 0.82
 	local domeOrb = MapUtils.makePart(
 		model,
@@ -2788,20 +3660,19 @@ local function buildMushola(parent: Folder, denah: any)
 	domeOrb.Shape = Enum.PartType.Ball
 	domeOrb.Reflectance = 0.35
 
-	-- Top cap ring + spire shaft
 	local spireBaseY = domeY + domeR * 0.86
 	makeCylinderM(
 		model,
 		"MustakaCap",
 		Vector3.new(tajugCX, spireBaseY + 0.06, tajugCZ),
 		0.12,
-		0.24,
+		0.25,
 		CFrame.Angles(0, 0, math.rad(90)),
 		domeSilver,
 		silverMat,
 		false
 	)
-	local spireH = 0.38
+	local spireH = 0.40
 	makeCylinderM(
 		model,
 		"MustakaSpire",
@@ -2814,25 +3685,23 @@ local function buildMushola(parent: Folder, denah: any)
 		false
 	)
 
-	-- Crescent moon (bulan-sabit) finial curving upward in the Y-Z plane (clear profile from East road!)
-	local crescentCenterY = spireBaseY + 0.10 + spireH + 0.22
-	local crescentR = 0.24
+	-- Crescent moon (bulan-sabit) finial curving upward in the Y-Z plane (clear profile from East road)
+	local crescentCenterY = spireBaseY + 0.10 + spireH + 0.24
+	local crescentR = 0.25
 	local crescentSegs = 7
 	for s = 1, crescentSegs do
 		local frac = (s - 0.5) / crescentSegs
-		-- Angle from -120 deg to +120 deg centered at bottom (-pi/2)
 		local theta = -math.pi / 2 + (frac - 0.5) * math.rad(230)
 		local cz = tajugCZ + math.cos(theta) * crescentR
 		local cy = crescentCenterY + math.sin(theta) * crescentR
-		-- Thicker at bottom belly, tapering gracefully toward the two upper horns
 		local distFromMid = math.abs(frac - 0.5) * 2
-		local thickness = 0.085 - distFromMid * 0.05
-		local segLen = 0.145
+		local thickness = 0.088 - distFromMid * 0.052
+		local segLen = 0.15
 		local tangentAngle = theta + math.pi / 2
 		local seg = MapUtils.makePart(
 			model,
 			"CrescentSeg_" .. tostring(s),
-			Vector3.new(0.045 * STUDS, thickness * STUDS, segLen * STUDS),
+			Vector3.new(0.048 * STUDS, thickness * STUDS, segLen * STUDS),
 			CFrame.new(tajugCX * STUDS, cy * STUDS, cz * STUDS) * CFrame.Angles(-tangentAngle, 0, 0),
 			domeSilver,
 			silverMat,
@@ -2841,20 +3710,19 @@ local function buildMushola(parent: Folder, denah: any)
 		seg.Reflectance = 0.35
 	end
 
-	-- Roofed Water Tank Tower (MenaraToren) behind NW corner of Mushola (photo 000914)
+	-- Roofed steel Water Tank Tower (MenaraToren) holding blue water tank behind NW corner (photo 000914)
 	local towerModel = Instance.new("Model")
 	towerModel.Name = "MenaraToren"
 	towerModel.Parent = model
 
-	local tx = zm.x_min - 0.55
-	local tz = zm.z_min - 0.45
-	local halfSpan = 0.46
-	local platY = 4.65
+	local tx = zm.x_min - 1.05
+	local tz = zm.z_min - 1.05
+	local halfSpan = 0.52
+	local platY = 4.95
 	local legT = 0.11
 	local steel = SchoolPalette.Mushola.TowerSteel
 	local steelMat = SchoolPalette.Materials.Iron
 
-	-- 4 main support columns from ground to platform
 	for lx = -1, 1, 2 do
 		for lz = -1, 1, 2 do
 			local legX = tx + lx * halfSpan
@@ -2875,8 +3743,7 @@ local function buildMushola(parent: Folder, denah: any)
 		end
 	end
 
-	-- Horizontal cross braces at 3 heights
-	for _, by in ipairs({ 1.55, 3.05, platY - 0.12 }) do
+	for _, by in ipairs({ 1.65, 3.25, platY - 0.12 }) do
 		MapUtils.makeBoxM(
 			towerModel,
 			"BraceN",
@@ -2931,14 +3798,13 @@ local function buildMushola(parent: Folder, denah: any)
 		)
 	end
 
-	-- Concrete/steel platform slab
 	MapUtils.makeBoxM(
 		towerModel,
 		"Platform",
-		tx - halfSpan - 0.14,
-		tz - halfSpan - 0.14,
-		tx + halfSpan + 0.14,
-		tz + halfSpan + 0.14,
+		tx - halfSpan - 0.16,
+		tz - halfSpan - 0.16,
+		tx + halfSpan + 0.16,
+		tz + halfSpan + 0.16,
 		platY,
 		0.14,
 		SchoolPalette.Exterior.WeatheredWallGrey,
@@ -2947,8 +3813,8 @@ local function buildMushola(parent: Folder, denah: any)
 	)
 
 	-- Blue cylindrical water tank (Toren Biru)
-	local tankH = 1.45
-	local tankD = 1.12
+	local tankH = 1.50
+	local tankD = 1.18
 	makeCylinderM(
 		towerModel,
 		"WaterTankBlue",
@@ -2972,9 +3838,8 @@ local function buildMushola(parent: Folder, denah: any)
 		false
 	)
 
-	-- 4 upper shelter posts rising around the tank + small pitched limasan shelter roof (photo 000914)
-	local shelterPostSpan = halfSpan + 0.08
-	local shelterPostH = tankH + 0.44
+	local shelterPostSpan = halfSpan + 0.10
+	local shelterPostH = tankH + 0.46
 	local roofBaseY = platY + 0.14 + shelterPostH
 	for lx = -1, 1, 2 do
 		for lz = -1, 1, 2 do
@@ -2995,7 +3860,6 @@ local function buildMushola(parent: Folder, denah: any)
 			)
 		end
 	end
-	-- Top eave frame under shelter roof
 	MapUtils.makeBoxM(
 		towerModel,
 		"ShelterBeam",
@@ -3009,36 +3873,39 @@ local function buildMushola(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	-- Pitched limasan shelter roof protecting the blue water tank
-	MapUtils.makeTajugTier(
+	makeHollowSteppedPyramid(
 		towerModel,
 		"ShelterRoof",
 		tx,
 		tz,
-		1.95,
-		1.95,
+		2.10,
+		2.10,
+		0.36,
+		0.36,
 		roofBaseY,
-		0.68,
+		0.72,
+		5,
+		0.35,
 		SchoolPalette.Exterior.RoofNorthLightGrey,
-		SchoolPalette.Materials.Plinth
+		ROOF_MATERIAL
 	)
 	MapUtils.makeBoxM(
 		towerModel,
 		"ShelterRidgeCap",
 		tx - 0.24,
-		tz - 0.12,
+		tz - 0.14,
 		tx + 0.24,
-		tz + 0.12,
-		roofBaseY + 0.66,
+		tz + 0.14,
+		roofBaseY + 0.70,
 		0.09,
 		SchoolPalette.Exterior.AsbestosGrey,
-		SchoolPalette.Materials.Plinth,
+		ROOF_MATERIAL,
 		false
 	)
 end
 
--- Underwater Ocean Mural on the East exterior wall of Perpustakaan Tunas Ilmu (photos 000816 & 000822)
--- Uses strict strictly-increasing X offsets (CanCollide = false) so there is zero Z-fighting.
+-- Underwater Ocean Mural on the East exterior wall of Perpustakaan Tunas Ilmu (photo 000816)
+-- Strictly-increasing X depth layers (CanCollide = false) guarantee zero Z-fighting.
 local function addOceanMuralOnEastWall(
 	parent: Instance,
 	wallOuterX: number,
@@ -3054,7 +3921,7 @@ local function addOceanMuralOnEastWall(
 	local spanZ = z2 - z1
 	local mat = SchoolPalette.Materials.Wall
 
-	-- Layer 1: Deep blue ocean lower body + light blue wavy upper ocean horizon
+	-- Layer 1: Deep ocean lower body + light blue wavy upper horizon
 	local l1X1 = wallOuterX + 0.008
 	local l1X2 = wallOuterX + 0.022
 	MapUtils.makeBoxM(
@@ -3085,12 +3952,12 @@ local function addOceanMuralOnEastWall(
 	)
 
 	-- Stepped wavy crest silhouette along top of ocean mural
-	local waveSegs = 12
+	local waveSegs = 14
 	local waveStepZ = spanZ / waveSegs
 	for i = 1, waveSegs do
 		local wz1 = z1 + (i - 1) * waveStepZ
 		local wz2 = wz1 + waveStepZ
-		local waveBump = 0.06 + 0.12 * (0.5 + 0.5 * math.sin(i * 1.15))
+		local waveBump = 0.06 + 0.13 * (0.5 + 0.5 * math.sin(i * 1.15))
 		MapUtils.makeBoxM(
 			mural,
 			"WaveCrest_" .. tostring(i),
@@ -3116,9 +3983,9 @@ local function addOceanMuralOnEastWall(
 			mural,
 			"MidWave_" .. tostring(i),
 			l15X1,
-			wz - spanZ * 0.09,
+			wz - spanZ * 0.08,
 			l15X2,
-			wz + spanZ * 0.09,
+			wz + spanZ * 0.08,
 			baseY + muralH * 0.50 + ((i % 3) - 1) * 0.12,
 			wh,
 			SchoolPalette.Exterior.OceanMuralLight,
@@ -3127,15 +3994,15 @@ local function addOceanMuralOnEastWall(
 		)
 	end
 
-	-- Layer 2: Sandy seabed & coral rocks along bottom
+	-- Layer 2: Sandy seabed & coral rock mounds along bottom
 	local l2X1 = wallOuterX + 0.036
 	local l2X2 = wallOuterX + 0.048
 	local sandHills = {
-		{ frac = 0.10, w = 1.60, h = 0.48 },
-		{ frac = 0.30, w = 1.90, h = 0.62 },
-		{ frac = 0.52, w = 1.75, h = 0.44 },
-		{ frac = 0.74, w = 1.85, h = 0.58 },
-		{ frac = 0.90, w = 1.45, h = 0.42 },
+		{ frac = 0.10, w = 1.90, h = 0.48 },
+		{ frac = 0.30, w = 2.25, h = 0.62 },
+		{ frac = 0.52, w = 2.05, h = 0.45 },
+		{ frac = 0.74, w = 2.20, h = 0.58 },
+		{ frac = 0.91, w = 1.75, h = 0.42 },
 	}
 	for idx, hill in ipairs(sandHills) do
 		local hz = z1 + spanZ * hill.frac
@@ -3154,29 +4021,29 @@ local function addOceanMuralOnEastWall(
 		)
 	end
 
-	-- Layer 3: Branching coral fronds & spotted sea rocks
+	-- Layer 3: Branching coral reefs & spotted sea rocks
 	local l3X1 = wallOuterX + 0.050
 	local l3X2 = wallOuterX + 0.062
 	local coralClusters = {
-		{ frac = 0.18, y = 0.34, color = SchoolPalette.Exterior.MintWall, scale = 1.0 },
-		{ frac = 0.42, y = 0.30, color = SchoolPalette.Exterior.BatikPink, scale = 0.85 },
-		{ frac = 0.64, y = 0.36, color = SchoolPalette.Exterior.MintWall, scale = 0.95 },
-		{ frac = 0.84, y = 0.28, color = SchoolPalette.SportEquipment.ConeOrange, scale = 0.80 },
+		{ frac = 0.18, y = 0.34, color = SchoolPalette.Exterior.MintWall, scale = 1.05 },
+		{ frac = 0.42, y = 0.30, color = SchoolPalette.Exterior.BatikPink, scale = 0.90 },
+		{ frac = 0.64, y = 0.36, color = SchoolPalette.Exterior.MintWall, scale = 1.00 },
+		{ frac = 0.84, y = 0.28, color = SchoolPalette.SportEquipment.ConeOrange, scale = 0.85 },
 	}
 	for idx, c in ipairs(coralClusters) do
 		local cz = z1 + spanZ * c.frac
 		local cy = baseY + c.y
 		for b = -2, 2 do
 			local tiltDeg = b * 22
-			local frondH = (0.58 - math.abs(b) * 0.08) * c.scale
+			local frondH = (0.62 - math.abs(b) * 0.08) * c.scale
 			MapUtils.makePart(
 				mural,
 				"CoralFrond_" .. tostring(idx) .. "_" .. tostring(b + 3),
-				Vector3.new(0.014 * STUDS, frondH * STUDS, 0.09 * STUDS),
+				Vector3.new(0.014 * STUDS, frondH * STUDS, 0.095 * STUDS),
 				CFrame.new(
 					((l3X1 + l3X2) / 2) * STUDS,
 					(cy + frondH * 0.45) * STUDS,
-					(cz + b * 0.14 * c.scale) * STUDS
+					(cz + b * 0.15 * c.scale) * STUDS
 				) * CFrame.Angles(math.rad(tiltDeg), 0, 0),
 				c.color,
 				mat,
@@ -3184,32 +4051,31 @@ local function addOceanMuralOnEastWall(
 			)
 		end
 	end
-	-- Dark coral rock spots on sandy mounds
-	for s = 1, 10 do
-		local sz = z1 + ((s - 0.5) / 10) * spanZ
+	for s = 1, 12 do
+		local sz = z1 + ((s - 0.5) / 12) * spanZ
 		local sy = baseY + 0.14 + (s % 3) * 0.10
 		MapUtils.makeBoxM(
 			mural,
 			"CoralSpot_" .. tostring(s),
 			l3X1,
-			sz - 0.07,
+			sz - 0.075,
 			l3X2,
-			sz + 0.07,
+			sz + 0.075,
 			sy,
-			0.09,
+			0.095,
 			SchoolPalette.Exterior.BatikCharcoal,
 			mat,
 			false
 		)
 	end
 
-	-- Layer 4: 3 Stylized Leaping Dolphins (DolphinDark body + white belly stripe, photos 000816 & 000822)
+	-- Layer 4: 3 Stylized Leaping Dark Dolphins with white belly stripes (photo 000816)
 	local dolphinX = wallOuterX + 0.072
 	local bellyX = wallOuterX + 0.082
 	local dolphins = {
-		{ frac = 0.28, yOff = 1.24, pitchDeg = 14, dirZ = 1, scale = 1.05 },
-		{ frac = 0.54, yOff = 1.18, pitchDeg = -28, dirZ = -1, scale = 0.92 },
-		{ frac = 0.78, yOff = 1.32, pitchDeg = 10, dirZ = 1, scale = 0.86 },
+		{ frac = 0.28, yOff = 1.26, pitchDeg = 14, dirZ = 1, scale = 1.12 },
+		{ frac = 0.54, yOff = 1.20, pitchDeg = -28, dirZ = -1, scale = 0.98 },
+		{ frac = 0.78, yOff = 1.34, pitchDeg = 10, dirZ = 1, scale = 0.92 },
 	}
 	for idx, d in ipairs(dolphins) do
 		local dz = z1 + spanZ * d.frac
@@ -3219,33 +4085,30 @@ local function addOceanMuralOnEastWall(
 		local bodyCF = CFrame.new(dolphinX * STUDS, dy * STUDS, dz * STUDS)
 			* CFrame.Angles(pitch, 0, 0)
 
-		-- Main curved torso
 		MapUtils.makePart(
 			mural,
 			"DolphinBody_" .. tostring(idx),
-			Vector3.new(0.016 * STUDS, (0.34 * sc) * STUDS, (1.18 * sc) * STUDS),
+			Vector3.new(0.016 * STUDS, (0.35 * sc) * STUDS, (1.22 * sc) * STUDS),
 			bodyCF,
 			SchoolPalette.Exterior.DolphinDark,
 			mat,
 			false
 		)
-		-- Snout / nose
 		MapUtils.makePart(
 			mural,
 			"DolphinSnout_" .. tostring(idx),
-			Vector3.new(0.015 * STUDS, (0.16 * sc) * STUDS, (0.38 * sc) * STUDS),
-			bodyCF * CFrame.new(0, (-0.04 * sc) * STUDS, (0.68 * d.dirZ * sc) * STUDS),
+			Vector3.new(0.015 * STUDS, (0.16 * sc) * STUDS, (0.40 * sc) * STUDS),
+			bodyCF * CFrame.new(0, (-0.04 * sc) * STUDS, (0.70 * d.dirZ * sc) * STUDS),
 			SchoolPalette.Exterior.DolphinDark,
 			mat,
 			false
 		)
-		-- Tapered tail shaft + flukes
 		MapUtils.makePart(
 			mural,
 			"DolphinTail_" .. tostring(idx),
-			Vector3.new(0.015 * STUDS, (0.18 * sc) * STUDS, (0.48 * sc) * STUDS),
+			Vector3.new(0.015 * STUDS, (0.18 * sc) * STUDS, (0.50 * sc) * STUDS),
 			bodyCF
-				* CFrame.new(0, (-0.06 * sc) * STUDS, (-0.72 * d.dirZ * sc) * STUDS)
+				* CFrame.new(0, (-0.06 * sc) * STUDS, (-0.74 * d.dirZ * sc) * STUDS)
 				* CFrame.Angles(math.rad(-14 * d.dirZ), 0, 0),
 			SchoolPalette.Exterior.DolphinDark,
 			mat,
@@ -3254,27 +4117,25 @@ local function addOceanMuralOnEastWall(
 		MapUtils.makePart(
 			mural,
 			"DolphinFluke_" .. tostring(idx),
-			Vector3.new(0.014 * STUDS, (0.34 * sc) * STUDS, (0.14 * sc) * STUDS),
+			Vector3.new(0.014 * STUDS, (0.35 * sc) * STUDS, (0.15 * sc) * STUDS),
 			bodyCF
-				* CFrame.new(0, (-0.12 * sc) * STUDS, (-0.94 * d.dirZ * sc) * STUDS)
+				* CFrame.new(0, (-0.12 * sc) * STUDS, (-0.96 * d.dirZ * sc) * STUDS)
 				* CFrame.Angles(math.rad(18 * d.dirZ), 0, 0),
 			SchoolPalette.Exterior.DolphinDark,
 			mat,
 			false
 		)
-		-- Dorsal fin
 		MapUtils.makePart(
 			mural,
 			"DolphinDorsal_" .. tostring(idx),
-			Vector3.new(0.014 * STUDS, (0.24 * sc) * STUDS, (0.22 * sc) * STUDS),
+			Vector3.new(0.014 * STUDS, (0.25 * sc) * STUDS, (0.22 * sc) * STUDS),
 			bodyCF
-				* CFrame.new(0, (0.22 * sc) * STUDS, (-0.08 * d.dirZ * sc) * STUDS)
+				* CFrame.new(0, (0.23 * sc) * STUDS, (-0.08 * d.dirZ * sc) * STUDS)
 				* CFrame.Angles(math.rad(-25 * d.dirZ), 0, 0),
 			SchoolPalette.Exterior.DolphinDark,
 			mat,
 			false
 		)
-		-- Pectoral flipper
 		MapUtils.makePart(
 			mural,
 			"DolphinFlipper_" .. tostring(idx),
@@ -3286,11 +4147,10 @@ local function addOceanMuralOnEastWall(
 			mat,
 			false
 		)
-		-- White belly stripe (slightly prouder X so zero Z-fighting against dark body)
 		MapUtils.makePart(
 			mural,
 			"DolphinBelly_" .. tostring(idx),
-			Vector3.new(0.012 * STUDS, (0.13 * sc) * STUDS, (0.94 * sc) * STUDS),
+			Vector3.new(0.012 * STUDS, (0.13 * sc) * STUDS, (0.96 * sc) * STUDS),
 			CFrame.new(bellyX * STUDS, dy * STUDS, dz * STUDS)
 				* CFrame.Angles(pitch, 0, 0)
 				* CFrame.new(0, (-0.10 * sc) * STUDS, (0.04 * d.dirZ * sc) * STUDS),
@@ -3300,11 +4160,11 @@ local function addOceanMuralOnEastWall(
 		)
 	end
 
-	-- Tiny striped reef fish (black-and-white angelfish & orange clownfish, photos 000816 & 000822)
+	-- Striped tropical reef fish (black-and-white angelfish & orange clownfish, photo 000816)
 	local fishList = {
 		{
 			frac = 0.08,
-			yOff = 0.88,
+			yOff = 0.90,
 			body = SchoolPalette.Exterior.SignBackground,
 			stripe = SchoolPalette.Exterior.DolphinDark,
 		},
@@ -3328,7 +4188,7 @@ local function addOceanMuralOnEastWall(
 		},
 		{
 			frac = 0.88,
-			yOff = 0.84,
+			yOff = 0.86,
 			body = SchoolPalette.Exterior.SignBackground,
 			stripe = SchoolPalette.Exterior.DolphinDark,
 		},
@@ -3340,11 +4200,11 @@ local function addOceanMuralOnEastWall(
 			mural,
 			"FishBody_" .. tostring(idx),
 			dolphinX - 0.006,
-			fz - 0.13,
+			fz - 0.14,
 			dolphinX + 0.006,
-			fz + 0.13,
-			fy - 0.08,
-			0.16,
+			fz + 0.14,
+			fy - 0.085,
+			0.17,
 			f.body,
 			mat,
 			false
@@ -3353,11 +4213,11 @@ local function addOceanMuralOnEastWall(
 			mural,
 			"FishTail_" .. tostring(idx),
 			dolphinX - 0.005,
-			fz - 0.21,
+			fz - 0.22,
 			dolphinX + 0.005,
-			fz - 0.13,
-			fy - 0.10,
-			0.20,
+			fz - 0.14,
+			fy - 0.105,
+			0.21,
 			f.stripe,
 			mat,
 			false
@@ -3366,11 +4226,11 @@ local function addOceanMuralOnEastWall(
 			mural,
 			"FishStripe_" .. tostring(idx),
 			bellyX - 0.004,
-			fz - 0.03,
+			fz - 0.032,
 			bellyX + 0.004,
-			fz + 0.03,
-			fy - 0.08,
-			0.16,
+			fz + 0.032,
+			fy - 0.085,
+			0.17,
 			f.stripe,
 			mat,
 			false
@@ -3378,9 +4238,9 @@ local function addOceanMuralOnEastWall(
 	end
 end
 
--- Perpustakaan Tunas Ilmu (sayap_selatan, photos 000809, 000816, 000822):
--- Elevated 0.65 m, vivid lime exterior + soft light-green East gable with bold "SD CIMPON",
--- underwater ocean dolphin mural on lower 2.2 m of East wall, arched canopy, 4 North steps, lime interior.
+-- Sayap Selatan: Perpustakaan Tunas Ilmu (photos 000809 & 000816)
+-- Upper East gable wall = pale pastel mint (MintWall, NOT neon lime!) with 3 dark vertical louver vents,
+-- bold "SD CIMPON" lettering, underwater ocean dolphin mural, North entrance porch with 4 steps & sign.
 local function buildLibrary(parent: Folder, denah: any)
 	local z = getZone(denah, "sayap_selatan")
 	local zm = z.meters
@@ -3406,18 +4266,16 @@ local function buildLibrary(parent: Folder, denah: any)
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	MapUtils.makeBoxM(
+	makeCeramicFloorWithGrout(
 		model,
 		"FloorCeramic",
 		zm.x_min,
 		zm.z_min,
 		zm.x_max,
 		zm.z_max,
-		elev - SLAB_H,
-		SLAB_H,
+		elev,
 		SchoolPalette.Interior.FloorCreamCeramic,
-		SchoolPalette.Materials.Ceramic,
-		true
+		1.0
 	)
 
 	-- North front wall (entrance faces -Z courtyard)
@@ -3434,17 +4292,18 @@ local function buildLibrary(parent: Folder, denah: any)
 		extColor,
 		intColor,
 		doorX,
-		1.35,
+		1.40,
 		{
-			{ centerX = zm.x_min + 2.00, widthM = 1.85, sillM = 0.90, heightM = 1.38 },
-			{ centerX = zm.x_max - 2.00, widthM = 1.85, sillM = 0.90, heightM = 1.38 },
-		}
+			{ centerX = zm.x_min + zm.width_m * 0.22, widthM = 2.05, sillM = 0.90, heightM = 1.40 },
+			{ centerX = zm.x_max - zm.width_m * 0.22, widthM = 2.05, sillM = 0.90, heightM = 1.40 },
+		},
+		true
 	)
 	makeOpenDoorLeaf(
 		model,
 		"DoorLeaf",
-		Vector3.new(doorX - 0.62, elev, frontWallZ + 0.14),
-		1.35,
+		Vector3.new(doorX - 0.65, elev, frontWallZ + 0.14),
+		1.40,
 		DOOR_H,
 		12
 	)
@@ -3464,9 +4323,10 @@ local function buildLibrary(parent: Folder, denah: any)
 		nil,
 		nil,
 		{
-			{ centerX = zm.x_min + 2.40, widthM = 1.85, sillM = 0.95, heightM = 1.30 },
-			{ centerX = zm.x_max - 2.40, widthM = 1.85, sillM = 0.95, heightM = 1.30 },
-		}
+			{ centerX = zm.x_min + zm.width_m * 0.26, widthM = 2.05, sillM = 0.95, heightM = 1.32 },
+			{ centerX = zm.x_max - zm.width_m * 0.26, widthM = 2.05, sillM = 0.95, heightM = 1.32 },
+		},
+		false
 	)
 	-- West wall
 	makeWallAlongZWithOpenings(
@@ -3482,10 +4342,11 @@ local function buildLibrary(parent: Folder, denah: any)
 		intColor,
 		nil,
 		nil,
-		{ { centerZ = (frontWallZ + zm.z_max) / 2, widthM = 2.00, sillM = 0.95, heightM = 1.32 } }
+		{ { centerZ = (frontWallZ + zm.z_max) / 2, widthM = 2.20, sillM = 0.95, heightM = 1.35 } },
+		false
 	)
 
-	-- SOLID East wall facing road (soft light-green upper gable wall + underwater ocean dolphin mural)
+	-- SOLID East wall facing road: pale pastel mint (MintWall) upper wall + underwater ocean dolphin mural
 	makeWallAlongZ(
 		model,
 		"EastWall",
@@ -3500,17 +4361,17 @@ local function buildLibrary(parent: Folder, denah: any)
 		false
 	)
 
-	-- Underwater ocean dolphin mural covering lower 2.2 m of East exterior wall
-	addOceanMuralOnEastWall(model, zm.x_max, frontWallZ + 0.08, zm.z_max - 0.08, elev, 2.20)
+	-- Underwater ocean dolphin mural covering lower 2.25 m of East exterior wall
+	addOceanMuralOnEastWall(model, zm.x_max, frontWallZ + 0.06, zm.z_max - 0.06, elev, 2.25)
 
-	-- Large bold "SD CIMPON" text painted on upper East wall facing the road (photos 000809 & 000816)
+	-- Bold "SD CIMPON" lettering painted on pale pastel mint upper East wall facing the road (photos 000809 & 000816)
 	MapUtils.makeSign(
 		model,
 		"RoadSignEast",
-		Vector3.new(0.03 * STUDS, 0.85 * STUDS, 5.10 * STUDS),
+		Vector3.new(0.03 * STUDS, 0.88 * STUDS, 5.80 * STUDS),
 		CFrame.new(
 			(zm.x_max + 0.025) * STUDS,
-			(elev + 2.86) * STUDS,
+			(elev + 2.88) * STUDS,
 			((frontWallZ + zm.z_max) / 2) * STUDS
 		),
 		eastUpperColor,
@@ -3520,7 +4381,9 @@ local function buildLibrary(parent: Folder, denah: any)
 		Enum.Font.GothamBlack
 	)
 
-	makeCeilingWithGrid(model, "Ceiling", zm.x_min, frontWallZ, zm.x_max, zm.z_max, elev + h - 0.12)
+	-- Eternit grid ceiling inside library & porch soffit
+	local ceilingY = elev + h - 0.08
+	makeCeilingWithGrid(model, "Ceiling", zm.x_min, frontWallZ, zm.x_max, zm.z_max, ceilingY)
 	MapUtils.makeBoxM(
 		model,
 		"PorchCeiling",
@@ -3528,43 +4391,41 @@ local function buildLibrary(parent: Folder, denah: any)
 		zm.z_min,
 		zm.x_max,
 		frontWallZ,
-		elev + h - 0.12,
-		0.12,
+		ceilingY,
+		0.08,
 		SchoolPalette.Interior.CeilingEternitWhite,
 		SchoolPalette.Materials.Ceiling,
 		true
 	)
 
-	-- Vivid lime porch columns with batik strip
+	-- White-with-green-stripe porch pillars
+	local porchPillarH = h - 0.08
 	makeTerracePillar(
 		model,
 		"PorchPillarW",
 		zm.x_min + 0.22,
 		zm.z_min + 0.20,
 		elev,
-		h - 0.12,
-		extColor,
-		true
+		porchPillarH,
+		"white_green_stripe"
 	)
 	makeTerracePillar(
 		model,
 		"PorchPillarMidW",
-		doorX - 1.45,
+		doorX - 1.55,
 		zm.z_min + 0.20,
 		elev,
-		h - 0.12,
-		extColor,
-		true
+		porchPillarH,
+		"white_green_stripe"
 	)
 	makeTerracePillar(
 		model,
 		"PorchPillarMidE",
-		doorX + 1.45,
+		doorX + 1.55,
 		zm.z_min + 0.20,
 		elev,
-		h - 0.12,
-		extColor,
-		true
+		porchPillarH,
+		"white_green_stripe"
 	)
 	makeTerracePillar(
 		model,
@@ -3572,13 +4433,12 @@ local function buildLibrary(parent: Folder, denah: any)
 		zm.x_max - 0.22,
 		zm.z_min + 0.20,
 		elev,
-		h - 0.12,
-		extColor,
-		true
+		porchPillarH,
+		"white_green_stripe"
 	)
 
 	-- Arched canopy over North entrance porch
-	local canopyR = 1.65
+	local canopyR = 1.75
 	local canopyCenterY = elev + h - 0.35
 	local archZ1 = zm.z_min - 0.65
 	local archZ2 = zm.z_min + 0.65
@@ -3614,30 +4474,34 @@ local function buildLibrary(parent: Folder, denah: any)
 	MapUtils.makeSign(
 		model,
 		"LibrarySignNorth",
-		Vector3.new(2.90 * STUDS, 0.42 * STUDS, 0.08 * STUDS),
-		CFrame.new(doorX * STUDS, (elev + DOOR_H + 0.42) * STUDS, (zm.z_min - 0.62) * STUDS),
+		Vector3.new(3.10 * STUDS, 0.44 * STUDS, 0.08 * STUDS),
+		CFrame.new(
+			doorX * STUDS,
+			(elev + DOOR_H + BOVEN_H + 0.30) * STUDS,
+			(zm.z_min - 0.62) * STUDS
+		),
 		SchoolPalette.Exterior.SignBackground,
 		SchoolPalette.Exterior.SignTextBlue,
 		"PERPUSTAKAAN TUNAS ILMU",
 		Enum.NormalId.Front
 	)
 
-	-- 4 dark grey concrete steps with side cheeks on North entrance
+	-- 4 dark grey concrete steps with sloped side cheeks on North entrance
 	makeStairsWithCheeks(
 		model,
 		"StairsNorth",
 		Vector3.new(doorX, 0, zm.z_min - 1.15),
-		2.55,
+		2.65,
 		1.15,
 		elev,
 		DEFAULT_STEPS,
 		Vector3.new(0, 0, 1)
 	)
 
-	-- Terracotta gable roof (ridge East-West)
-	local pitchH = 1.95
+	-- Terracotta gable roof (ridge East-West) using clean Slate material + pale pastel mint East gable
+	local pitchH = 2.25
 	local eaveY = elev + h
-	MapUtils.makeGableRoof(
+	makeDetailedGableRoof(
 		model,
 		"Roof",
 		zm.x_min,
@@ -3646,11 +4510,10 @@ local function buildLibrary(parent: Folder, denah: any)
 		zm.z_max,
 		eaveY,
 		pitchH,
-		0.45,
+		0.50,
 		false,
 		SchoolPalette.Exterior.RoofTerracotta,
-		SchoolPalette.Exterior.RoofTerracottaRidge,
-		SchoolPalette.Materials.Roof
+		SchoolPalette.Exterior.RoofTerracottaRidge
 	)
 	addGableEnds(
 		model,
@@ -3667,40 +4530,60 @@ local function buildLibrary(parent: Folder, denah: any)
 		eastUpperColor
 	)
 
-	-- 3 dark attic louver vent slots high in East gable triangle (visible in photo 000809)
+	-- 3 dark vertical louver vents near the East gable peak (matching photo 000809)
 	for v = -1, 1 do
-		local vz = zm.center_z_m + v * 0.48
-		local vh = if v == 0 then 0.56 else 0.36
+		local vz = zm.center_z_m + v * 0.54
+		local vh = if v == 0 then 0.72 else 0.48
+		local vBaseY = eaveY + 0.68
 		MapUtils.makeBoxM(
 			model,
 			"EastGableVent_" .. tostring(v + 2),
 			zm.x_max - 0.01,
-			vz - 0.12,
-			zm.x_max + 0.03,
-			vz + 0.12,
-			eaveY + 0.55,
+			vz - 0.13,
+			zm.x_max + 0.025,
+			vz + 0.13,
+			vBaseY,
 			vh,
 			SchoolPalette.Exterior.DarkCharcoalPlinth,
 			SchoolPalette.Materials.Plinth,
 			false
 		)
+		-- Crisp louver slat lines inside each vent
+		local slatCount = if v == 0 then 4 else 3
+		for sl = 1, slatCount do
+			local sy = vBaseY + (vh * sl) / (slatCount + 1)
+			MapUtils.makeBoxM(
+				model,
+				"EastGableVentSlat_" .. tostring(v + 2) .. "_" .. tostring(sl),
+				zm.x_max + 0.025,
+				vz - 0.12,
+				zm.x_max + 0.04,
+				vz + 0.12,
+				sy - 0.015,
+				0.03,
+				eastUpperColor,
+				SchoolPalette.Materials.Wall,
+				false
+			)
+		end
 	end
 end
 
--- Parkiran Sepeda Selatan (photos 000758 & 000809):
--- Ground-level concrete floor open to North/courtyard, solid Vivid Lime East road wall with
--- 4 horizontal dark ventilation slots, weathered light-grey cement South wall facing ditch with
--- 4 horizontal vents + faded vintage "SELAMAT DATANG / DI SDN CIMPON" text, sloped dark-grey asbestos roof.
+-- Parkiran Sepeda Selatan (photo 000809):
+-- Floor at Y = 0.0 m (0.40 m lower than East road Y = +0.40 m), vivid lime East wall with
+-- 4 crisp horizontal dark ventilation slots, weathered cement grey South wall facing ditch with
+-- dark mossy lower band + 4 upper vents + faded red/blue "SELAMAT DATANG DI SDN CIMPON" lettering,
+-- slanted corrugated grey asbestos roof pitching gently Southward.
 local function buildBikeParking(parent: Folder, denah: any)
 	local z = getZone(denah, "parkiran_sepeda")
 	local zm = z.meters
 	local h = z.height_m
 	local model = makeZoneModel(parent, z)
 
-	local northRoofY = h + 0.28
-	local southRoofY = h - 0.22
+	local northRoofY = h + 0.35
+	local southRoofY = h - 0.15
 
-	-- Ground-level concrete floor
+	-- Ground-level concrete floor at Y = 0.0 m (0.40 m below East road)
 	MapUtils.makeBoxM(
 		model,
 		"FloorConcrete",
@@ -3715,14 +4598,13 @@ local function buildBikeParking(parent: Folder, denah: any)
 		true
 	)
 
-	-- East road-facing wall: SOLID Vivid Lime Green with 4 crisp horizontal dark ventilation slots (photo 000809)
+	-- East road-facing wall: vivid lime green with 4 crisp horizontal dark ventilation slots (photo 000809)
 	local eastWallX = zm.x_max - HALF_WALL_T
 	local eastWallH = southRoofY
-	local slotBotY = 1.72
-	local slotTopY = 1.84
+	local slotBotY = 1.76
+	local slotTopY = 1.90
 	local slotCount = 4
 
-	-- Lower solid lime wall below slots
 	MapUtils.makeBoxM(
 		model,
 		"EastWallLower",
@@ -3736,7 +4618,6 @@ local function buildBikeParking(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		true
 	)
-	-- Upper solid lime wall above slots
 	MapUtils.makeBoxM(
 		model,
 		"EastWallUpper",
@@ -3750,7 +4631,7 @@ local function buildBikeParking(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		true
 	)
-	-- Triangular lime infill closing the pitch gap under the sloped asbestos roof on the East wall
+	-- Triangular vivid-lime pitch infill closing the gap under the slanted asbestos roof
 	makeWedgeM(
 		model,
 		"EastWallPitchFill",
@@ -3765,10 +4646,11 @@ local function buildBikeParking(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		true
 	)
-	-- 4 horizontal dark ventilation slots + lime piers between them
-	local marginZ = 0.42
+
+	-- 4 crisp horizontal dark ventilation slots + lime piers between them
+	local marginZ = 0.55
 	local usableZ = zm.depth_m - marginZ * 2
-	local slotLen = 0.48
+	local slotLen = 0.54
 	local pierGap = (usableZ - slotCount * slotLen) / (slotCount - 1)
 	local cursorZ = zm.z_min
 	for s = 1, slotCount do
@@ -3789,7 +4671,6 @@ local function buildBikeParking(parent: Folder, denah: any)
 				true
 			)
 		end
-		-- Dark recessed vent backing inside slot so the 4 horizontal slots read starkly from road
 		MapUtils.makeBoxM(
 			model,
 			"EastVentShadow_" .. tostring(s),
@@ -3821,14 +4702,13 @@ local function buildBikeParking(parent: Folder, denah: any)
 		)
 	end
 
-	-- South wall facing irrigation ditch: weathered light-grey cement + 4 top vents + faded welcome text (photo 000809)
+	-- South wall facing irrigation ditch: weathered cement grey + dark mossy lower band + 4 vents + faded vintage lettering (photo 000809)
 	local southWallZ = zm.z_max - HALF_WALL_T
-	local southSlotBot = 1.88
-	local southSlotTop = 1.98
+	local southSlotBot = 1.96
+	local southSlotTop = 2.08
 	local weatheredCol = SchoolPalette.Exterior.WeatheredWallGrey
 	local weatheredMat = SchoolPalette.Materials.Plinth
 
-	-- Lower weathered wall below vents
 	MapUtils.makeBoxM(
 		model,
 		"SouthWallLower",
@@ -3842,21 +4722,39 @@ local function buildBikeParking(parent: Folder, denah: any)
 		weatheredMat,
 		true
 	)
-	-- Weathered dark moss/water-stain base band along bottom of south wall
+	-- Dark mossy/water-stained weathered lower band + subtle patina patches along bottom of South wall
 	MapUtils.makeBoxM(
 		model,
 		"SouthWallWeatherBase",
 		zm.x_min,
 		zm.z_max,
 		zm.x_max - WALL_T,
-		zm.z_max + 0.018,
+		zm.z_max + 0.014,
 		0.06,
-		0.46,
+		0.52,
 		SchoolPalette.Exterior.DarkCharcoalPlinth,
 		weatheredMat,
 		false
 	)
-	-- Upper weathered wall above vents
+	for p = 1, 5 do
+		local px1 = zm.x_min + (p - 0.85) * ((zm.width_m - WALL_T) / 5)
+		local px2 = px1 + 1.15
+		local patchH = 0.24 + (p % 3) * 0.14
+		MapUtils.makeBoxM(
+			model,
+			"SouthWallMossPatch_" .. tostring(p),
+			px1,
+			zm.z_max,
+			math.min(zm.x_max - WALL_T - 0.05, px2),
+			zm.z_max + 0.011,
+			0.58,
+			patchH,
+			SchoolPalette.Exterior.StairConcreteRiser,
+			weatheredMat,
+			false
+		)
+	end
+
 	MapUtils.makeBoxM(
 		model,
 		"SouthWallUpper",
@@ -3870,10 +4768,11 @@ local function buildBikeParking(parent: Folder, denah: any)
 		weatheredMat,
 		true
 	)
-	-- 4 small horizontal vents near top of South wall
+
+	-- 4 small horizontal dark vent slots near upper edge of South wall
 	local sSpanX = zm.width_m - WALL_T
-	local sMarginX = 1.15
-	local sSlotW = 0.56
+	local sMarginX = 1.45
+	local sSlotW = 0.62
 	local sGapX = (sSpanX - sMarginX * 2 - 4 * sSlotW) / 3
 	local cursorX = zm.x_min
 	for s = 1, 4 do
@@ -3925,21 +4824,22 @@ local function buildBikeParking(parent: Folder, denah: any)
 		)
 	end
 
-	-- Faded vintage "SELAMAT DATANG / DI SDN CIMPON" painted directly on South exterior wall (photo 000809)
-	local signW = math.min(6.40, sSpanX - 0.90)
-	local signH = 1.12
+	-- Faded red & dusty blue "SELAMAT DATANG / DI SDN CIMPON" lettering on South exterior wall (photo 000809)
+	local signW = math.min(7.80, sSpanX - 1.10)
+	local signH = 1.18
 	local southSignBoard = MapUtils.makePart(
 		model,
 		"SouthWelcomeWallText",
-		Vector3.new(signW * STUDS, signH * STUDS, 0.02 * STUDS),
+		Vector3.new(signW * STUDS, signH * STUDS, 0.016 * STUDS),
 		CFrame.new(
 			((zm.x_min + zm.x_max - WALL_T) / 2) * STUDS,
-			1.22 * STUDS,
-			(zm.z_max + 0.016) * STUDS
+			1.28 * STUDS,
+			(zm.z_max + 0.022) * STUDS
 		),
 		weatheredCol,
 		weatheredMat,
-		false
+		false,
+		1
 	)
 	local sGui = Instance.new("SurfaceGui")
 	sGui.Face = Enum.NormalId.Back
@@ -3970,7 +4870,7 @@ local function buildBikeParking(parent: Folder, denah: any)
 	line2.Font = Enum.Font.GothamBlack
 	line2.Parent = sGui
 
-	-- Low protective wheel curb on West end (North side stays fully open to roll bikes in!)
+	-- Low protective wheel curb on West end (North side stays open for bike entry)
 	MapUtils.makeBoxM(
 		model,
 		"CurbWest",
@@ -3985,9 +4885,12 @@ local function buildBikeParking(parent: Folder, denah: any)
 		true
 	)
 
-	-- Slim support posts along the open North edge & West corner holding up the roof
-	local northPostXs =
-		{ zm.x_min + 0.16, zm.x_min + zm.width_m * 0.35, zm.x_min + zm.width_m * 0.68 }
+	-- Slim steel support posts along the open North edge holding up the slanted asbestos roof
+	local northPostXs = {
+		zm.x_min + 0.18,
+		zm.x_min + zm.width_m * 0.34,
+		zm.x_min + zm.width_m * 0.67,
+	}
 	for idx, px in ipairs(northPostXs) do
 		MapUtils.makeBoxM(
 			model,
@@ -4017,9 +4920,9 @@ local function buildBikeParking(parent: Folder, denah: any)
 		false
 	)
 
-	-- Sloped dark-grey corrugated asbestos roof pitching softly southward (photo 000809)
+	-- Slanted corrugated dark-grey asbestos roof pitching gently Southward (photo 000809)
 	local roofRise = northRoofY - southRoofY
-	local roofSpanZ = zm.depth_m + 0.55
+	local roofSpanZ = zm.depth_m + 0.58
 	local roofSlopeLen = math.sqrt(roofSpanZ * roofSpanZ + roofRise * roofRise)
 	local roofAngle = math.atan2(roofRise, roofSpanZ)
 	local roofMidY = (northRoofY + southRoofY) / 2 + 0.06
@@ -4031,10 +4934,9 @@ local function buildBikeParking(parent: Folder, denah: any)
 		CFrame.new(zm.center_x_m * STUDS, roofMidY * STUDS, (zm.center_z_m + 0.04) * STUDS)
 			* CFrame.Angles(roofAngle, 0, 0),
 		SchoolPalette.Exterior.AsbestosGrey,
-		SchoolPalette.Materials.Plinth,
+		ROOF_MATERIAL,
 		true
 	)
-	-- Subtle corrugated asbestos ribs running North-South along roof
 	local ribX = zm.x_min - 0.10
 	local ribIdx = 0
 	while ribX < zm.x_max + 0.12 do
@@ -4046,31 +4948,17 @@ local function buildBikeParking(parent: Folder, denah: any)
 			CFrame.new(ribX * STUDS, (roofMidY + 0.055) * STUDS, (zm.center_z_m + 0.04) * STUDS)
 				* CFrame.Angles(roofAngle, 0, 0),
 			SchoolPalette.Exterior.StairConcreteRiser,
-			SchoolPalette.Materials.Plinth,
+			ROOF_MATERIAL,
 			false
 		)
-		ribX += 0.42
+		ribX += 0.44
 	end
 end
 
 function SchoolBuilder.build(parent: Folder, denah: any)
 	local schoolFolder = MapUtils.ensureFolder(parent, "SchoolBuildings")
 
-	buildWestWing(schoolFolder, "SayapBaratUtara", denah, {
-		"ruang_alat_olahraga",
-		"kelas_3",
-		"kelas_4",
-		"kelas_5",
-	})
-
-	buildWestWing(schoolFolder, "SayapBaratSelatan", denah, {
-		"ruang_guru",
-		"kelas_6",
-		"kelas_2",
-		"kelas_1",
-	})
-
-	buildSelasarTengah(schoolFolder, denah)
+	buildSayapBarat(schoolFolder, denah)
 	buildBackArea(schoolFolder, denah)
 	-- Note: bangunan_utara is Rumah Tetangga Utara (exterior_only), built by NeighborhoodBuilder
 	buildMushola(schoolFolder, denah)

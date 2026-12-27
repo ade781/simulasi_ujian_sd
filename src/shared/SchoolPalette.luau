@@ -47,12 +47,12 @@ local Exterior = table.freeze({
 })
 
 local Interior = table.freeze({
-	ClassroomWallPaleMint = Color3.fromRGB(188, 220, 186),
-	ClassroomWallLeafGreen = Color3.fromRGB(152, 204, 144),
+	ClassroomWallPaleMint = Color3.fromRGB(234, 229, 204),
+	ClassroomWallLeafGreen = Color3.fromRGB(224, 220, 194),
 	OfficeWallCream = Color3.fromRGB(236, 230, 206),
-	LibraryWallLimeGreen = Color3.fromRGB(116, 186, 92),
-	FloorCreamCeramic = Color3.fromRGB(235, 227, 206),
-	FloorCeramicGrout = Color3.fromRGB(196, 188, 170),
+	LibraryWallLimeGreen = Color3.fromRGB(168, 208, 158),
+	FloorCreamCeramic = Color3.fromRGB(214, 210, 198),
+	FloorCeramicGrout = Color3.fromRGB(178, 174, 164),
 	CeilingEternitWhite = Color3.fromRGB(240, 238, 228),
 	CeilingEternitGrid = Color3.fromRGB(132, 98, 64),
 	DeskDarkWood = Color3.fromRGB(108, 72, 42),
@@ -104,7 +104,7 @@ local Mushola = table.freeze({
 })
 
 local Surroundings = table.freeze({
-	RoadAsphalt = Color3.fromRGB(72, 74, 78),
+	RoadAsphalt = Color3.fromRGB(110, 108, 104),
 	RoadMarkingWhite = Color3.fromRGB(236, 236, 232),
 	SawahGreenYoung = Color3.fromRGB(118, 168, 72),
 	SawahGreenDeep = Color3.fromRGB(78, 128, 56),

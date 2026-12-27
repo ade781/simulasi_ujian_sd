@@ -9,9 +9,9 @@ local Config = require(Shared:WaitForChild("Config"))
 local NpcService = {}
 
 local UPDATE_INTERVAL = 0.05 -- 20 Hz single loop for smooth, lightweight animation
-local TEACHER_SPEED = 2.1 -- studs/sec calm proctor stroll at 4.2 studs/m
-local TEACHER_SCALE = 1.20 -- adult height (~5.34 studs) calibrated for 4.2 studs/m
-local TEACHER_WALK_PHASE_RATE = 3.8 -- stride cadence matched to 2.1 studs/sec
+local TEACHER_SPEED = 1.8 -- studs/sec calm proctor stroll at 3.57 studs/m
+local TEACHER_SCALE = 1.04 -- realistic adult height (~4.7-4.9 studs) calibrated for 3.57 studs/m
+local TEACHER_WALK_PHASE_RATE = 3.5 -- stride cadence matched to 1.8 studs/sec
 local TEACHER_TURN_RATE = 4.5 -- rad/sec smooth turn toward movement direction
 local TEACHER_PAUSE_MIN = 1.2
 local TEACHER_PAUSE_MAX = 2.2
@@ -402,7 +402,7 @@ local function spawnStudent(
 	local model = Instance.new("Model")
 	model.Name = string.format("Student_K%d_%02d", grade, index)
 
-	local scale = 0.94 + (math.clamp(grade, 1, 6) - 1) * 0.032
+	local scale = 0.78 + (math.clamp(grade, 1, 6) - 1) * 0.032
 	local isGirl = rng:NextNumber() < 0.5
 	local hasHijab = isGirl and rng:NextNumber() < 0.45
 	local skinColor = SKIN_TONES[rng:NextInteger(1, #SKIN_TONES)]
@@ -553,7 +553,7 @@ local function spawnStudent(
 	makeNpcPart(
 		model,
 		"ExamPaper",
-		Vector3.new(0.88, 0.025, 1.12),
+		Vector3.new(0.76, 0.022, 1.02),
 		paperCF,
 		SD_COLORS.PaperWhite,
 		Enum.Material.SmoothPlastic
@@ -561,24 +561,24 @@ local function spawnStudent(
 	makeNpcPart(
 		model,
 		"PaperHeader",
-		Vector3.new(0.70, 0.028, 0.13),
-		paperCF * CFrame.new(0, 0.004, -0.38),
+		Vector3.new(0.60, 0.025, 0.11),
+		paperCF * CFrame.new(0, 0.004, -0.34),
 		SD_COLORS.PaperLine,
 		Enum.Material.SmoothPlastic
 	)
 
 	-- Left forearm resting calmly on top of the desk beside the exam paper
 	local elbowLWorld = (torsoCF * CFrame.new(-0.68 * scale, 0.10 * scale, -0.14 * scale)).Position
-	local rawHandL = (paperCF * CFrame.new(-0.34, 0.11 * scale, 0.24)).Position
+	local rawHandL = (paperCF * CFrame.new(-0.28, 0.10 * scale, 0.22)).Position
 	local handLDelta = rawHandL - elbowLWorld
 	local handLDist = handLDelta.Magnitude
-	local clampedLDist = math.clamp(handLDist, 0.55 * scale, 1.32 * scale)
+	local clampedLDist = math.clamp(handLDist, 0.55 * scale, 1.48 * scale)
 	local handLWorld = if handLDist > 0.01
 		then elbowLWorld + (handLDelta / handLDist) * clampedLDist
 		else elbowLWorld + seatTopCF.LookVector * (0.72 * scale)
 	handLWorld =
-		Vector3.new(handLWorld.X, math.max(handLWorld.Y, paperTopY + 0.11 * scale), handLWorld.Z)
-	local forearmLLen = math.clamp((handLWorld - elbowLWorld).Magnitude, 0.55 * scale, 1.25 * scale)
+		Vector3.new(handLWorld.X, math.max(handLWorld.Y, paperTopY + 0.10 * scale), handLWorld.Z)
+	local forearmLLen = math.clamp((handLWorld - elbowLWorld).Magnitude, 0.55 * scale, 1.45 * scale)
 	makeNpcPart(
 		model,
 		"ForearmL",
@@ -678,18 +678,18 @@ local function spawnStudent(
 
 	-- Animated right writing arm + yellow wooden pencil aligned directly onto the exam paper
 	local elbowRWorld = (torsoCF * CFrame.new(0.68 * scale, 0.10 * scale, -0.14 * scale)).Position
-	local rawHandR = (paperCF * CFrame.new(0.24, 0.13 * scale, 0.30)).Position
+	local rawHandR = (paperCF * CFrame.new(0.20, 0.11 * scale, 0.24)).Position
 	local handRDelta = rawHandR - elbowRWorld
 	local handRDist = handRDelta.Magnitude
-	local clampedRDist = math.clamp(handRDist, 0.55 * scale, 1.32 * scale)
+	local clampedRDist = math.clamp(handRDist, 0.55 * scale, 1.48 * scale)
 	local handRWorld = if handRDist > 0.01
 		then elbowRWorld + (handRDelta / handRDist) * clampedRDist
 		else elbowRWorld + seatTopCF.LookVector * (0.72 * scale)
 	handRWorld =
-		Vector3.new(handRWorld.X, math.max(handRWorld.Y, paperTopY + 0.12 * scale), handRWorld.Z)
+		Vector3.new(handRWorld.X, math.max(handRWorld.Y, paperTopY + 0.10 * scale), handRWorld.Z)
 
 	local armPivotCF = CFrame.lookAt(elbowRWorld, handRWorld)
-	local forearmRLen = math.clamp((handRWorld - elbowRWorld).Magnitude, 0.55 * scale, 1.25 * scale)
+	local forearmRLen = math.clamp((handRWorld - elbowRWorld).Magnitude, 0.55 * scale, 1.45 * scale)
 	local forearmOff = CFrame.new(0, 0, -forearmRLen * 0.5)
 
 	local paperLook = Vector3.new(paperCF.LookVector.X, 0, paperCF.LookVector.Z)
@@ -700,7 +700,7 @@ local function spawnStudent(
 	end
 	local paperRight = paperLook:Cross(Vector3.yAxis).Unit
 
-	local writeSpotWorld = (paperCF * CFrame.new(0.14, 0.035, 0.14)).Position
+	local writeSpotWorld = (paperCF * CFrame.new(0.11, 0.03, 0.11)).Position
 	local pencilTopWorld = writeSpotWorld
 		+ paperRight * (0.16 * scale)
 		+ Vector3.new(0, 0.38 * scale, 0)
@@ -1355,39 +1355,86 @@ function NpcService.init(mapRoot: Folder?): ()
 			continue
 		end
 
-		-- Collect non-player ExamSeats
+		-- Collect non-player ExamSeats (never occupy ForPlayer == true seats)
 		local nonPlayerSeats: { Seat } = {}
+		local totalExamSeats = 0
 		for _, desc in ipairs(room:GetDescendants()) do
-			if
-				desc:IsA("Seat")
-				and desc.Name == "ExamSeat"
-				and desc:GetAttribute("ForPlayer") == false
-			then
-				table.insert(nonPlayerSeats, desc)
+			if desc:IsA("Seat") and desc.Name == "ExamSeat" then
+				totalExamSeats += 1
+				if desc:GetAttribute("ForPlayer") == false then
+					table.insert(nonPlayerSeats, desc)
+				end
 			end
 		end
 
-		-- Shuffle deterministically and occupy ~60-75% of seats
-		for i = #nonPlayerSeats, 2, -1 do
-			local j = rng:NextInteger(1, i)
-			nonPlayerSeats[i], nonPlayerSeats[j] = nonPlayerSeats[j], nonPlayerSeats[i]
-		end
+		-- Sort deterministically by SeatIndex so selection is reproducible across server runs
+		table.sort(nonPlayerSeats, function(a, b)
+			local idxA = a:GetAttribute("SeatIndex")
+			local idxB = b:GetAttribute("SeatIndex")
+			local numA = if typeof(idxA) == "number" then idxA else 999
+			local numB = if typeof(idxB) == "number" then idxB else 999
+			if numA ~= numB then
+				return numA < numB
+			end
+			return a.Position.Z > b.Position.Z
+		end)
 
-		local totalSeats = #nonPlayerSeats
-		if totalSeats > 0 then
-			local targetRatio = rng:NextNumber(0.62, 0.74)
-			local count = math.floor(totalSeats * targetRatio + 0.5)
-			local minCount = math.ceil(totalSeats * 0.60)
-			local maxCount = math.max(minCount, math.floor(totalSeats * 0.75))
-			count =
-				math.clamp(count, math.min(totalSeats, minCount), math.min(totalSeats, maxCount))
+		local availableCount = #nonPlayerSeats
+		if availableCount > 0 then
+			-- 7 students in 18-seat rooms (kelas 1, 2, 6) and 9 students in 24-seat rooms (kelas 3, 4, 5)
+			-- = 48 seated students total across all 6 classrooms
+			local targetCount = if totalExamSeats >= 22 then 9 else 7
+			targetCount = math.min(targetCount, availableCount)
+
+			-- Group non-player seats by desk so we spread students evenly across all 3 columns & rows
+			-- (at most 1 student per double desk first, like an authentic exam seating arrangement)
+			local deskOrder: { Instance } = {}
+			local deskSeats: { [Instance]: { Seat } } = {}
+			for _, seat in ipairs(nonPlayerSeats) do
+				local deskKey: Instance = seat.Parent or seat
+				local bucket = deskSeats[deskKey]
+				if not bucket then
+					bucket = {}
+					deskSeats[deskKey] = bucket
+					table.insert(deskOrder, deskKey)
+				end
+				table.insert(bucket, seat)
+			end
+
+			-- Deterministically shuffle desk order so every column & row gets organic exam coverage
+			for i = #deskOrder, 2, -1 do
+				local j = rng:NextInteger(1, i)
+				deskOrder[i], deskOrder[j] = deskOrder[j], deskOrder[i]
+			end
+
+			local chosenSeats: { Seat } = {}
+			local remainingSeats: { Seat } = {}
+			for _, deskKey in ipairs(deskOrder) do
+				local bucket = deskSeats[deskKey]
+				local pickIdx = rng:NextInteger(1, #bucket)
+				if #chosenSeats < targetCount then
+					table.insert(chosenSeats, bucket[pickIdx])
+				end
+				for bIdx, s in ipairs(bucket) do
+					if bIdx ~= pickIdx then
+						table.insert(remainingSeats, s)
+					end
+				end
+			end
+
+			-- Fallback if room has fewer desks than targetCount
+			local extraIdx = 1
+			while #chosenSeats < targetCount and extraIdx <= #remainingSeats do
+				table.insert(chosenSeats, remainingSeats[extraIdx])
+				extraIdx += 1
+			end
 
 			local deskSurfaces = collectDeskSurfaces(room)
-			for i = 1, count do
+			for i, seat in ipairs(chosenSeats) do
 				local anim = spawnStudent(
 					studentsFolder,
 					room,
-					nonPlayerSeats[i],
+					seat,
 					grade,
 					i,
 					deskSurfaces,

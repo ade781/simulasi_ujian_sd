@@ -3,13 +3,116 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 
 local MapUtils = require(script.Parent.MapUtils)
 
 local ExteriorBuilder = {}
 
-local STUDS = MapUtils.m(1)
+local STUDS = Config.STUDS_PER_METER
+
+type LayoutMetrics = {
+	roadXMin: number,
+	roadY: number,
+	fenceX: number,
+	gateXMin: number,
+	gateXMax: number,
+	gateZMin: number,
+	gateZMax: number,
+	gateCenterZ: number,
+	gatePillarW: number,
+	northGatePillarZ: number,
+	southGatePillarZ: number,
+	gateOpenZMin: number,
+	gateOpenZMax: number,
+	backMinX: number,
+	northMinZ: number,
+	southParkZMin: number,
+	southParkZMax: number,
+	southParkXMax: number,
+	halaman: MapUtils.ZoneDef,
+	selasar: MapUtils.ZoneDef,
+	kelas4: MapUtils.ZoneDef?,
+	kelas5: MapUtils.ZoneDef?,
+	kelas6: MapUtils.ZoneDef?,
+	ruangGuru: MapUtils.ZoneDef?,
+	mushola: MapUtils.ZoneDef,
+	olahraga: MapUtils.ZoneDef,
+	sayapSelatan: MapUtils.ZoneDef,
+	parkiran: MapUtils.ZoneDef,
+}
+
+local function requireZone(denah: any, id: string): MapUtils.ZoneDef
+	local z = MapUtils.getZoneById(denah, id)
+	assert(z ~= nil, "Missing required zone in denah: " .. id)
+	return z
+end
+
+local function computeLayout(denah: any): LayoutMetrics
+	local jalan = requireZone(denah, "jalan_depan")
+	local gerbang = requireZone(denah, "gerbang_utama")
+	local halaman = requireZone(denah, "halaman")
+	local selasar = requireZone(denah, "selasar_tengah")
+	local mushola = requireZone(denah, "mushola")
+	local olahraga = requireZone(denah, "ruang_alat_olahraga")
+	local sayapSelatan = requireZone(denah, "sayap_selatan")
+	local parkiran = requireZone(denah, "parkiran_sepeda")
+
+	local dapur = MapUtils.getZoneById(denah, "dapur")
+	local kantin = MapUtils.getZoneById(denah, "kantin")
+	local toilet = MapUtils.getZoneById(denah, "toilet_belakang")
+
+	local backMinX = olahraga.meters.x_min
+	for _, z in ipairs({ dapur, kantin, toilet }) do
+		if z ~= nil and z.meters.x_min < backMinX then
+			backMinX = z.meters.x_min
+		end
+	end
+
+	local roadXMin = jalan.meters.x_min
+	local roadY = jalan.floor_elevation_m or Config.ROAD_ELEVATION_M
+	local fenceX = roadXMin - 0.30
+
+	local gatePillarW = 0.58
+	local gateZMin = gerbang.meters.z_min
+	local gateZMax = gerbang.meters.z_max
+	local northGatePillarZ = gateZMin + gatePillarW / 2
+	local southGatePillarZ = gateZMax - gatePillarW / 2
+	local gateOpenZMin = gateZMin + gatePillarW
+	local gateOpenZMax = gateZMax - gatePillarW
+
+	return {
+		roadXMin = roadXMin,
+		roadY = roadY,
+		fenceX = fenceX,
+		gateXMin = gerbang.meters.x_min,
+		gateXMax = gerbang.meters.x_max,
+		gateZMin = gateZMin,
+		gateZMax = gateZMax,
+		gateCenterZ = gerbang.meters.center_z_m,
+		gatePillarW = gatePillarW,
+		northGatePillarZ = northGatePillarZ,
+		southGatePillarZ = southGatePillarZ,
+		gateOpenZMin = gateOpenZMin,
+		gateOpenZMax = gateOpenZMax,
+		backMinX = backMinX,
+		northMinZ = math.min(mushola.meters.z_min, olahraga.meters.z_min),
+		southParkZMin = parkiran.meters.z_min,
+		southParkZMax = parkiran.meters.z_max,
+		southParkXMax = parkiran.meters.x_max,
+		halaman = halaman,
+		selasar = selasar,
+		kelas4 = MapUtils.getZoneById(denah, "kelas_4"),
+		kelas5 = MapUtils.getZoneById(denah, "kelas_5"),
+		kelas6 = MapUtils.getZoneById(denah, "kelas_6"),
+		ruangGuru = MapUtils.getZoneById(denah, "ruang_guru"),
+		mushola = mushola,
+		olahraga = olahraga,
+		sayapSelatan = sayapSelatan,
+		parkiran = parkiran,
+	}
+end
 
 -- Place a cylinder oriented vertically along the Y axis (Roblox Cylinder axis is local X)
 local function makeVerticalCylinderM(
@@ -93,7 +196,7 @@ local function makeBeamBetweenM(
 	)
 end
 
--- Stepped white pyramid cap base + sculpted vivid-lime lotus finial (June 2026 Street View)
+-- Stepped white pyramid cap base + sculpted vivid-lime lotus finial (000858 & 000905)
 local function makeSteppedWhiteLimeFinial(
 	parent: Instance,
 	name: string,
@@ -110,7 +213,6 @@ local function makeSteppedWhiteLimeFinial(
 	local limeCol = SchoolPalette.Gate.FinialLimeTip
 	local mat = SchoolPalette.Materials.Plinth
 
-	-- 3 stepped white pyramidal base tiers
 	local tiers = {
 		{ w = 0.50 * scale, h = 0.055 * scale },
 		{ w = 0.39 * scale, h = 0.055 * scale },
@@ -135,7 +237,6 @@ local function makeSteppedWhiteLimeFinial(
 		curY = curY + tier.h
 	end
 
-	-- Lime pedestal neck ring
 	local neckH = 0.045 * scale
 	makeVerticalCylinderM(
 		model,
@@ -151,7 +252,6 @@ local function makeSteppedWhiteLimeFinial(
 	)
 	curY = curY + neckH * 0.7
 
-	-- Bulbous lime lotus body
 	local bodyDiam = 0.22 * scale
 	local bodyH = 0.16 * scale
 	local body = Instance.new("Part")
@@ -167,7 +267,6 @@ local function makeSteppedWhiteLimeFinial(
 	body.CanCollide = false
 	body.Parent = model
 
-	-- Upper tapered lime lotus bud
 	local budY = curY + bodyH * 0.65
 	local budDiam = 0.13 * scale
 	local budH = 0.14 * scale
@@ -184,7 +283,6 @@ local function makeSteppedWhiteLimeFinial(
 	bud.CanCollide = false
 	bud.Parent = model
 
-	-- Pointed finial tip
 	makeSphereM(
 		model,
 		"LotusTip",
@@ -200,14 +298,15 @@ local function makeSteppedWhiteLimeFinial(
 	return model
 end
 
--- Vivid lime green fence pillar with bold black recessed vertical inlay + stepped white/lime finial
+-- Vivid lime green fence pillar seated on retaining plinth (Y = -0.15 .. roadY) up to topYM
 local function makeFencePillar(
 	parent: Instance,
 	name: string,
 	xM: number,
 	zM: number,
 	widthM: number,
-	heightM: number,
+	roadYM: number,
+	topYM: number,
 	finialScale: number
 ): Model
 	local model = Instance.new("Model")
@@ -217,9 +316,26 @@ local function makeFencePillar(
 	local hw = widthM / 2
 	local trimCol = SchoolPalette.Exterior.FenceBlackTrim
 	local limeCol = SchoolPalette.Exterior.VividLimeWall
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
 	local neckH = 0.07
 
-	-- Main vivid lime square pillar shaft
+	-- Concrete/charcoal retaining plinth base bridging lower courtyard (-0.15 m) to road level (roadYM)
+	MapUtils.makeBoxM(
+		model,
+		"RetainingPlinth",
+		xM - hw - 0.02,
+		zM - hw - 0.02,
+		xM + hw + 0.02,
+		zM + hw + 0.02,
+		-0.15,
+		roadYM + 0.15,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Main vivid lime square pillar shaft above road level
+	local shaftH = math.max(0.40, topYM - neckH - roadYM)
 	MapUtils.makeBoxM(
 		model,
 		"Shaft",
@@ -227,17 +343,17 @@ local function makeFencePillar(
 		zM - hw,
 		xM + hw,
 		zM + hw,
-		0,
-		heightM - neckH,
+		roadYM,
+		shaftH,
 		limeCol,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 
-	-- Bold black vertical inlay strip on East (+X) and West (-X) faces (June 2026 Street View)
+	-- Bold black vertical inlay strip on East (+X) and West (-X) faces (000858 & 000905)
 	local stripW = widthM * 0.44
-	local stripBaseY = 0.08
-	local stripH = math.max(0.25, heightM - neckH - 0.24)
+	local stripBaseY = roadYM + 0.08
+	local stripH = math.max(0.25, shaftH - 0.18)
 	MapUtils.makeBoxM(
 		model,
 		"BlackStripEast",
@@ -274,14 +390,14 @@ local function makeFencePillar(
 		zM - nw,
 		xM + nw,
 		zM + nw,
-		heightM - neckH,
+		topYM - neckH,
 		neckH,
 		trimCol,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	makeSteppedWhiteLimeFinial(model, "Finial", xM, heightM, zM, finialScale)
+	makeSteppedWhiteLimeFinial(model, "Finial", xM, topYM, zM, finialScale)
 
 	return model
 end
@@ -318,7 +434,6 @@ local function makeBatikPanel(
 	local eastSurfaceX = xM + halfThickM
 	local borderT = 0.035
 
-	-- Outer dark border frame on East face
 	MapUtils.makeBoxM(
 		model,
 		"FrameTop",
@@ -372,7 +487,6 @@ local function makeBatikPanel(
 		false
 	)
 
-	-- Main colored batik slab inside frame
 	local iz1, iz2 = z1 + borderT, z2 - borderT
 	local iy1, iy2 = y1 + borderT, y2 - borderT
 	MapUtils.makeBoxM(
@@ -389,14 +503,12 @@ local function makeBatikPanel(
 		false
 	)
 
-	-- Geometric batik motif accents along panel span
 	local innerSpan = iz2 - iz1
 	local innerH = iy2 - iy1
 	local midY = (iy1 + iy2) / 2
 	local motifX = eastSurfaceX + 0.020
 
 	if motifStyle == "parang" then
-		-- Diagonal Javanese parang stripes
 		local stripeCount = math.max(4, math.floor(innerSpan / 0.24))
 		for i = 1, stripeCount do
 			local mz = iz1 + ((i - 0.5) / stripeCount) * innerSpan
@@ -413,7 +525,6 @@ local function makeBatikPanel(
 			)
 		end
 	else
-		-- Repeating diamond / kawung batik medallions
 		local medallionCount = math.max(3, math.floor(innerSpan / 0.32))
 		local medSize = math.min(innerH * 0.56, (innerSpan / medallionCount) * 0.52)
 		for i = 1, medallionCount do
@@ -460,7 +571,7 @@ local function makeBatikPanel(
 	return model
 end
 
--- Classical sculpted black spindle/vase baluster (June 2026 Street View)
+-- Classical sculpted black spindle/vase baluster (000858 & 000905)
 local function makeSculptedBaluster(
 	parent: Instance,
 	name: string,
@@ -479,7 +590,6 @@ local function makeSculptedBaluster(
 	local capH = heightM * 0.16
 
 	local y = baseYM
-	-- Square foot plinth
 	MapUtils.makeBoxM(
 		parent,
 		name .. "_Foot",
@@ -495,19 +605,15 @@ local function makeSculptedBaluster(
 	)
 	y = y + footH
 
-	-- Lower bulbous vase belly
 	makeVerticalCylinderM(parent, name .. "_Belly", xM, y, zM, 0.135, bellyH, col, mat, false)
 	y = y + bellyH
 
-	-- Narrow pinched waist
 	makeVerticalCylinderM(parent, name .. "_Waist", xM, y, zM, 0.075, waistH, col, mat, false)
 	y = y + waistH
 
-	-- Upper flared neck
 	makeVerticalCylinderM(parent, name .. "_Neck", xM, y, zM, 0.11, neckH, col, mat, false)
 	y = y + neckH
 
-	-- Square top capital
 	MapUtils.makeBoxM(
 		parent,
 		name .. "_Cap",
@@ -523,18 +629,141 @@ local function makeSculptedBaluster(
 	)
 end
 
--- Courtyard & Compound Ground (June 2026 Street View: plain grey hex paving + faint white lines)
-local function buildCompoundGround(parent: Folder, denah: any)
-	local folder = MapUtils.ensureFolder(parent, "Courtyard")
+-- Sloped Concrete Gate Entrance Ramp descending smoothly Westward from Road (Y = +0.40 m) into Courtyard (Y = 0.00 m)
+local function buildGateEntranceRamp(parent: Folder, layout: LayoutMetrics)
+	local rampModel = Instance.new("Model")
+	rampModel.Name = "GateConcreteApron"
+	rampModel.Parent = parent
 
-	-- Full school compound slab ending cleanly at z = -22.7 behind Mushola & R. Alat Olahraga
+	local roadY = layout.roadY
+	local roadXMin = layout.roadXMin
+	local rampWestX = layout.gateXMin - 2.40
+	local rampTopLipX = roadXMin - 0.06
+	local rampRun = math.max(2.0, rampTopLipX - rampWestX)
+	local rampZMin = layout.gateOpenZMin - 0.04
+	local rampZMax = layout.gateOpenZMax + 0.04
+	local rampWidth = rampZMax - rampZMin
+	local rampCenterZ = (rampZMin + rampZMax) / 2
+	local apronCol = SchoolPalette.Gate.ConcreteApron
+	local curbCol = SchoolPalette.Courtyard.PodiumConcrete
+	local apronMat = SchoolPalette.Materials.Court
+
+	-- Top threshold lip flush with East asphalt road (Y = +0.40 m)
+	MapUtils.makeBoxM(
+		rampModel,
+		"RoadEdgeTopLip",
+		rampTopLipX - 0.02,
+		rampZMin - 0.08,
+		roadXMin + 0.14,
+		rampZMax + 0.08,
+		-0.12,
+		roadY + 0.12,
+		apronCol,
+		apronMat,
+		true
+	)
+
+	-- Main walkable concrete wedge sloping smoothly DOWN Westward into courtyard (Y = 0.40 -> 0.00 m)
+	MapUtils.makeRamp(
+		rampModel,
+		"EntranceRampSlab",
+		Vector3.new(rampWestX, 0.0, rampCenterZ),
+		rampWidth,
+		rampRun,
+		roadY,
+		Vector3.new(1, 0, 0),
+		apronCol,
+		apronMat
+	)
+
+	-- Neat concrete side curbs flanking the ramp from courtyard toe up to the West face of gate pillars
+	local curbEastX = layout.fenceX - layout.gatePillarW / 2
+	local curbRun = math.max(1.2, curbEastX - rampWestX)
+	local curbSlopeH = roadY * (curbRun / rampRun)
+	local curbW = 0.14
+	local curbLipH = 0.06
+
+	for _, side in ipairs({
+		{ tag = "North", z = rampZMin - curbW / 2 },
+		{ tag = "South", z = rampZMax + curbW / 2 },
+	}) do
+		-- Low flat concrete base strip under curb
+		MapUtils.makeBoxM(
+			rampModel,
+			"RampCurbBase_" .. side.tag,
+			rampWestX,
+			side.z - curbW / 2,
+			curbEastX,
+			side.z + curbW / 2,
+			0.0,
+			curbLipH,
+			curbCol,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		-- Sloped curb wedge matching the ramp incline
+		MapUtils.makeRamp(
+			rampModel,
+			"RampCurbSlope_" .. side.tag,
+			Vector3.new(rampWestX, curbLipH, side.z),
+			curbW,
+			curbRun,
+			curbSlopeH,
+			Vector3.new(1, 0, 0),
+			curbCol,
+			SchoolPalette.Materials.Plinth
+		)
+	end
+
+	-- Flat concrete toe apron blending smoothly onto hex paving at Y = 0.00 m
+	MapUtils.makeBoxM(
+		rampModel,
+		"CourtyardToeApron",
+		rampWestX - 0.55,
+		rampZMin - 0.14,
+		rampWestX + 0.02,
+		rampZMax + 0.14,
+		-0.005,
+		0.014,
+		apronCol,
+		apronMat,
+		false
+	)
+	-- Subtle poured-concrete expansion joint at toe
+	MapUtils.makeBoxM(
+		rampModel,
+		"ApronToeJoint",
+		rampWestX - 0.03,
+		rampZMin - 0.14,
+		rampWestX,
+		rampZMax + 0.14,
+		0.002,
+		0.009,
+		SchoolPalette.Courtyard.HexPavingBorder,
+		SchoolPalette.Materials.Plinth,
+		false,
+		0.45
+	)
+end
+
+-- Courtyard & Compound Ground (Y = 0.00 m, plain grey hex paving + faint white lines + ceremony podium)
+local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
+	local folder = MapUtils.ensureFolder(parent, "Courtyard")
+	local hal = layout.halaman.meters
+
+	-- Full school compound slab derived dynamically from denah (top strictly at Y = 0.00 m)
+	local slabX1 = layout.backMinX - 0.50
+	local slabX2 = layout.roadXMin
+	local slabZ1 = layout.northMinZ - 0.25
+	local slabZ2 = layout.southParkZMax + 0.20
+
 	MapUtils.makeBoxM(
 		folder,
 		"CompoundPavingSlab",
-		-20.0,
-		-22.7,
-		0.4,
-		21.8,
+		slabX1,
+		slabZ1,
+		slabX2,
+		slabZ2,
 		-0.35,
 		0.35,
 		SchoolPalette.Courtyard.HexPavingGrey,
@@ -542,14 +771,14 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		true
 	)
 
-	-- Subtle perimeter curb strips flush on paving
+	-- Subtle perimeter curb strips flush on courtyard paving
 	MapUtils.makeBoxM(
 		folder,
 		"WestCurbBorder",
-		-9.30,
-		-15.05,
-		-9.12,
-		7.74,
+		hal.x_min - 0.02,
+		hal.z_min,
+		hal.x_min + 0.18,
+		hal.z_max,
 		-0.01,
 		0.014,
 		SchoolPalette.Courtyard.HexPavingBorder,
@@ -559,10 +788,10 @@ local function buildCompoundGround(parent: Folder, denah: any)
 	MapUtils.makeBoxM(
 		folder,
 		"EastFenceBorder",
-		-0.28,
-		-22.7,
-		0.40,
-		17.1,
+		layout.fenceX - 0.36,
+		layout.northMinZ - 0.15,
+		layout.roadXMin,
+		layout.southParkZMin,
 		-0.01,
 		0.014,
 		SchoolPalette.Courtyard.HexPavingBorder,
@@ -570,58 +799,15 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		false
 	)
 
-	-- Smooth light-grey concrete entrance apron connecting East asphalt road (x = 0.43)
-	-- through main gate opening into courtyard (x = -1.6)
-	local gate = MapUtils.getZoneById(denah, "gerbang_utama")
-	local gateZMin = if gate then gate.meters.z_min else -2.37
-	local gateZMax = if gate then gate.meters.z_max else 1.94
-	MapUtils.makeBoxM(
-		folder,
-		"GateConcreteApron",
-		-1.6,
-		gateZMin - 0.12,
-		0.43,
-		gateZMax + 0.12,
-		-0.005,
-		0.014,
-		SchoolPalette.Gate.ConcreteApron,
-		SchoolPalette.Materials.Court,
-		false
-	)
-	-- Subtle poured-concrete expansion joints across apron
-	MapUtils.makeBoxM(
-		folder,
-		"ApronJointCenter",
-		-1.6,
-		(gateZMin + gateZMax) / 2 - 0.015,
-		0.43,
-		(gateZMin + gateZMax) / 2 + 0.015,
-		0.002,
-		0.009,
-		SchoolPalette.Courtyard.HexPavingBorder,
-		SchoolPalette.Materials.Plinth,
-		false,
-		0.45
-	)
-	MapUtils.makeBoxM(
-		folder,
-		"ApronJointMidX",
-		-0.62,
-		gateZMin - 0.12,
-		-0.59,
-		gateZMax + 0.12,
-		0.002,
-		0.009,
-		SchoolPalette.Courtyard.HexPavingBorder,
-		SchoolPalette.Materials.Plinth,
-		false,
-		0.45
-	)
+	-- Sloped concrete gate entrance ramp descending from higher East road (0.40 m) into courtyard (0.00 m)
+	buildGateEntranceRamp(folder, layout)
 
 	-- Subtle faded white court boundary lines & center line painted directly on grey hex paving
 	local linesFolder = MapUtils.ensureFolder(folder, "FadedCourtLines")
-	local lx1, lx2 = -8.15, -1.35
-	local lz1, lz2 = -13.20, 5.40
+	local lx1 = hal.x_min + 1.85
+	local lx2 = hal.x_max - 1.65
+	local lz1 = hal.z_min + 2.15
+	local lz2 = hal.z_max - 2.60
 	local courtCenterX = (lx1 + lx2) / 2
 	local courtCenterZ = (lz1 + lz2) / 2
 	local lineCol = SchoolPalette.Courtyard.CourtLineWhite
@@ -631,7 +817,6 @@ local function buildCompoundGround(parent: Folder, denah: any)
 	local lineW = 0.08
 	local lineTransp = 0.35
 
-	-- Outer perimeter
 	MapUtils.makeBoxM(
 		linesFolder,
 		"LineNorth",
@@ -688,7 +873,6 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		false,
 		lineTransp
 	)
-	-- Center line
 	MapUtils.makeBoxM(
 		linesFolder,
 		"LineCenter",
@@ -703,8 +887,8 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		false,
 		lineTransp
 	)
-	-- Subtle attack lines
-	local attackOffset = 2.8
+
+	local attackOffset = 3.0
 	MapUtils.makeBoxM(
 		linesFolder,
 		"LineAttackNorth",
@@ -733,8 +917,8 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		false,
 		lineTransp
 	)
-	-- Subtle center circle
-	local circleRadius = 1.25
+
+	local circleRadius = 1.45
 	local segments = 20
 	local segLen = (2 * math.pi * circleRadius / segments) + 0.03
 	for i = 1, segments do
@@ -755,15 +939,17 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		)
 	end
 
-	-- Concrete ceremony podium (2.0 x 1.6 x 0.30 m) on west-center side, clear of pots/bins
+	-- Concrete ceremony podium (2.0 x 1.6 x 0.30 m) cleanly west-center of halaman, clear of stairs & selasar
 	local podium = Instance.new("Model")
 	podium.Name = "CeremonyPodium"
 	podium.Parent = folder
 
-	local podCX, podCZ = -7.5, -4.2
-	local podDepthX = 1.6
-	local podWidthZ = 2.0
+	local podCX = hal.x_min + 2.15
+	local podCZ = layout.selasar.meters.z_min - 1.55
+	local podDepthX = 1.60
+	local podWidthZ = 2.00
 	local podH = 0.30
+
 	MapUtils.makeBoxM(
 		podium,
 		"PlinthSkirt",
@@ -804,134 +990,6 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		true
 	)
 
-	-- White flagpole (~8.5 m) with black base beside the south edge of selasar_tengah (000848.png)
-	local flagModel = Instance.new("Model")
-	flagModel.Name = "Flagpole"
-	flagModel.Parent = folder
-
-	local fpX, fpZ = -8.8, 1.4
-	MapUtils.makeBoxM(
-		flagModel,
-		"Base",
-		fpX - 0.32,
-		fpZ - 0.32,
-		fpX + 0.32,
-		fpZ + 0.32,
-		0,
-		0.40,
-		SchoolPalette.Courtyard.FlagpoleBaseBlack,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-	MapUtils.makeBoxM(
-		flagModel,
-		"BaseTopPlate",
-		fpX - 0.23,
-		fpZ - 0.23,
-		fpX + 0.23,
-		fpZ + 0.23,
-		0.40,
-		0.06,
-		SchoolPalette.Courtyard.FlagpoleBaseBlack,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-	-- Telescoping white pole segments up to y = 8.5 m
-	makeVerticalCylinderM(
-		flagModel,
-		"PoleLower",
-		fpX,
-		0.40,
-		fpZ,
-		0.105,
-		3.00,
-		SchoolPalette.Courtyard.FlagpoleWhite,
-		SchoolPalette.Materials.Iron,
-		true
-	)
-	makeVerticalCylinderM(
-		flagModel,
-		"PoleMid",
-		fpX,
-		3.40,
-		fpZ,
-		0.082,
-		2.80,
-		SchoolPalette.Courtyard.FlagpoleWhite,
-		SchoolPalette.Materials.Iron,
-		true
-	)
-	makeVerticalCylinderM(
-		flagModel,
-		"PoleUpper",
-		fpX,
-		6.20,
-		fpZ,
-		0.062,
-		2.30,
-		SchoolPalette.Courtyard.FlagpoleWhite,
-		SchoolPalette.Materials.Iron,
-		true
-	)
-	makeSphereM(
-		flagModel,
-		"PoleFinial",
-		fpX,
-		8.56,
-		fpZ,
-		0.13,
-		SchoolPalette.SportEquipment.BasketRimOrange,
-		SchoolPalette.Materials.Iron,
-		false
-	)
-	-- Halyard rope
-	makeVerticalCylinderM(
-		flagModel,
-		"HalyardRope",
-		fpX + 0.075,
-		1.30,
-		fpZ,
-		0.014,
-		7.10,
-		SchoolPalette.Exterior.TerracePillarWhite,
-		Enum.Material.Fabric,
-		false
-	)
-	-- Indonesian Red-and-White Flag gently waved in 3 segments
-	local flagTopY = 8.32
-	local flagHalfH = 0.52
-	local segWidths = { 0.56, 0.54, 0.50 }
-	local segAngles = { 0.06, -0.09, 0.11 }
-	local curX = fpX + 0.085
-	local curZ = fpZ
-	for i = 1, 3 do
-		local w = segWidths[i]
-		local ang = segAngles[i]
-		local segCX = curX + math.cos(ang) * (w / 2)
-		local segCZ = curZ + math.sin(ang) * (w / 2)
-		local rot = CFrame.Angles(0, -ang, 0)
-		MapUtils.makePart(
-			flagModel,
-			"FlagRed_" .. tostring(i),
-			Vector3.new(w * STUDS, flagHalfH * STUDS, 0.028 * STUDS),
-			CFrame.new(segCX * STUDS, (flagTopY - flagHalfH / 2) * STUDS, segCZ * STUDS) * rot,
-			SchoolPalette.Courtyard.FlagRed,
-			Enum.Material.Fabric,
-			false
-		)
-		MapUtils.makePart(
-			flagModel,
-			"FlagWhite_" .. tostring(i),
-			Vector3.new(w * STUDS, flagHalfH * STUDS, 0.028 * STUDS),
-			CFrame.new(segCX * STUDS, (flagTopY - flagHalfH * 1.5) * STUDS, segCZ * STUDS) * rot,
-			SchoolPalette.Courtyard.FlagWhite,
-			Enum.Material.Fabric,
-			false
-		)
-		curX = curX + math.cos(ang) * w
-		curZ = curZ + math.sin(ang) * w
-	end
-
 	-- Low garden planter beds along inside of east fence (north & south of gate) + west corners
 	local planterFolder = MapUtils.ensureFolder(folder, "PlanterBeds")
 	local function makePlanter(
@@ -942,6 +1000,9 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		z2: number,
 		lush: boolean
 	)
+		if x2 - x1 < 0.35 or z2 - z1 < 0.35 then
+			return
+		end
 		local pModel = Instance.new("Model")
 		pModel.Name = name
 		pModel.Parent = planterFolder
@@ -995,7 +1056,7 @@ local function buildCompoundGround(parent: Folder, denah: any)
 
 		local lenX = (x2 - x1) - curbT * 2
 		local lenZ = (z2 - z1) - curbT * 2
-		local spacing = if lush then 0.62 else 0.55
+		local spacing = if lush then 0.68 else 0.58
 		local count = math.max(2, math.floor(math.max(lenX, lenZ) / spacing))
 		for i = 1, count do
 			local t = (i - 0.5) / count
@@ -1016,7 +1077,6 @@ local function buildCompoundGround(parent: Folder, denah: any)
 				SchoolPalette.Materials.Grass,
 				false
 			)
-			-- Flowering accents on lush east-fence garden beds (000848 & 000858)
 			if lush and (i % 2 == 1) then
 				local flowerCol = if i % 4 == 1
 					then SchoolPalette.Surroundings.BougainvilleaPink
@@ -1036,21 +1096,64 @@ local function buildCompoundGround(parent: Folder, denah: any)
 		end
 	end
 
-	-- Lush garden strips inside east fence (north & south of gate, clear of open gate leaves)
-	makePlanter("PlanterEastNorthNear", -1.12, -8.50, -0.22, -3.20, true)
-	makePlanter("PlanterEastNorthFar", -1.12, -14.70, -0.22, -9.30, true)
-	makePlanter("PlanterEastSouth", -1.12, 2.85, -0.22, 7.45, true)
+	-- Lush garden strips inside east retaining fence (clear of gate leaves, ramp, Mushola canopy & gazebo)
+	local eastPlX1 = layout.fenceX - 1.15
+	local eastPlX2 = layout.fenceX - 0.22
+	makePlanter(
+		"PlanterEastNorthNear",
+		eastPlX1,
+		layout.gateZMin - 8.20,
+		eastPlX2,
+		layout.gateZMin - 2.10,
+		true
+	)
+	makePlanter(
+		"PlanterEastNorthFar",
+		eastPlX1,
+		hal.z_min + 1.20,
+		eastPlX2,
+		layout.gateZMin - 9.00,
+		true
+	)
+	makePlanter(
+		"PlanterEastSouth",
+		eastPlX1,
+		layout.gateZMax + 2.10,
+		eastPlX2,
+		layout.sayapSelatan.meters.z_min - 2.90,
+		true
+	)
 
-	-- Neat corner planters along west courtyard edge (clear of doors, selasar, podium, flagpole)
-	makePlanter("PlanterWestNorth", -9.20, -14.95, -8.45, -13.65, false)
-	makePlanter("PlanterWestSouth", -9.20, 5.75, -8.45, 7.45, false)
+	-- Neat corner planters along west courtyard edge (strictly clear of every stair & doorway)
+	if layout.kelas4 ~= nil then
+		makePlanter(
+			"PlanterWestNorth",
+			hal.x_min + 0.14,
+			layout.kelas4.meters.z_min + 0.10,
+			hal.x_min + 0.88,
+			layout.kelas4.meters.z_min + 1.35,
+			false
+		)
+	end
+	if layout.ruangGuru ~= nil and layout.kelas6 ~= nil then
+		makePlanter(
+			"PlanterWestSouth",
+			hal.x_min + 0.14,
+			layout.ruangGuru.meters.z_max + 0.20,
+			hal.x_min + 0.88,
+			layout.kelas6.meters.center_z_m - 1.45,
+			false
+		)
+	end
 end
 
--- Curved vivid-lime wing wall flanking the main gate with black curved coping & 3 tall vertical slots
+-- Curved vivid-lime wing wall flanking the main gate with retaining plinth, black coping & 3 tall vertical slots
 local function makeWingWall(
 	parent: Instance,
 	name: string,
 	xM: number,
+	roadYM: number,
+	roadXMin: number,
 	zStartM: number,
 	dirZ: number,
 	spanM: number
@@ -1063,12 +1166,13 @@ local function makeWingWall(
 	local limeCol = SchoolPalette.Exterior.VividLimeWall
 	local shadeCol = SchoolPalette.Exterior.VividLimeShade
 	local trimCol = SchoolPalette.Exterior.FenceBlackTrim
-	local slotBottomY = 0.56
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
+	local slotBottomY = roadYM + 0.56
 	local slotWidth = 0.20
 	local slotSpecs = {
-		{ d = 0.52, topY = 1.94 },
-		{ d = 1.06, topY = 1.80 },
-		{ d = 1.60, topY = 1.64 },
+		{ d = 0.52, topY = roadYM + 1.94 },
+		{ d = 1.06, topY = roadYM + 1.80 },
+		{ d = 1.60, topY = roadYM + 1.64 },
 	}
 
 	local function zRange(d1: number, d2: number): (number, number)
@@ -1077,15 +1181,31 @@ local function makeWingWall(
 		return math.min(a, b), math.max(a, b)
 	end
 
-	-- Smooth S-curve crest dropping from y = 2.38 m at gate pillar down to y = 1.86 m at outer wing pillar
+	-- Smooth S-curve crest dropping from roadY + 2.38 m at gate pillar down to roadY + 1.86 m at outer wing pillar
 	local function crestHeight(d: number): number
 		local t = math.clamp(d / spanM, 0, 1)
 		local smooth = t * t * (3 - 2 * t)
-		return 2.38 - smooth * 0.52
+		return roadYM + 2.38 - smooth * 0.52
 	end
 
-	-- Solid vivid lime lower wall all the way to ground
 	local pz1, pz2 = zRange(0, spanM)
+
+	-- Retaining plinth bridging lower courtyard (-0.15 m) to higher road level (roadYM)
+	MapUtils.makeBoxM(
+		model,
+		"RetainingPlinth",
+		xM - halfThick - 0.04,
+		pz1,
+		roadXMin + 0.02,
+		pz2,
+		-0.15,
+		roadYM + 0.15,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Solid vivid lime lower wall above road level
 	MapUtils.makeBoxM(
 		model,
 		"LowerWall",
@@ -1093,15 +1213,15 @@ local function makeWingWall(
 		pz1,
 		xM + halfThick,
 		pz2,
-		0,
-		slotBottomY,
+		roadYM,
+		slotBottomY - roadYM,
 		limeCol,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 
 	-- Vertical masonry piers between/outside the 3 tall vertical slots
-	local maxSlotTop = 1.94
+	local maxSlotTop = roadYM + 1.94
 	local outerSlotEndD = slotSpecs[3].d + slotWidth / 2
 	local pierRanges = {
 		{ 0, slotSpecs[1].d - slotWidth / 2 },
@@ -1111,7 +1231,7 @@ local function makeWingWall(
 	}
 	for i, r in ipairs(pierRanges) do
 		local z1, z2 = zRange(r[1], r[2])
-		local pierTop = if i == 4 then 1.80 else maxSlotTop
+		local pierTop = if i == 4 then (roadYM + 1.80) else maxSlotTop
 		MapUtils.makeBoxM(
 			model,
 			"Pier_" .. tostring(i),
@@ -1185,8 +1305,7 @@ local function makeWingWall(
 		local topY = (h1 + h2) / 2
 		local z1, z2 = zRange(d1, d2)
 
-		-- Fill smoothly from top of piers/headers up to the S-curve crest with zero gaps or z-fighting
-		local baseFillY = if dMid >= outerSlotEndD then 1.80 else maxSlotTop
+		local baseFillY = if dMid >= outerSlotEndD then (roadYM + 1.80) else maxSlotTop
 		if topY > baseFillY + 0.01 then
 			MapUtils.makeBoxM(
 				model,
@@ -1203,7 +1322,6 @@ local function makeWingWall(
 			)
 		end
 
-		-- Sloped black coping cap segment along the graceful S-curve
 		local segSlopeLen = math.sqrt(sliceD * sliceD + (h2 - h1) * (h2 - h1)) + 0.05
 		local pitch = math.atan2(h2 - h1, sliceD) * dirZ
 		local midZ = (z1 + z2) / 2
@@ -1227,8 +1345,10 @@ local function makeTransitionBay(
 	parent: Instance,
 	name: string,
 	xM: number,
-	zStartM: number, -- inner edge attached to outer wing pillar
-	dirZ: number, -- -1 for North, +1 for South
+	roadYM: number,
+	roadXMin: number,
+	zStartM: number,
+	dirZ: number,
 	spanM: number
 ): Model
 	local model = Instance.new("Model")
@@ -1238,8 +1358,9 @@ local function makeTransitionBay(
 	local halfThick = 0.12
 	local limeCol = SchoolPalette.Exterior.VividLimeWall
 	local trimCol = SchoolPalette.Exterior.FenceBlackTrim
-	local winBottomY = 0.86
-	local winTopY = 1.12
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
+	local winBottomY = roadYM + 0.86
+	local winTopY = roadYM + 1.12
 	local winW = 0.25
 
 	local function zRange(d1: number, d2: number): (number, number)
@@ -1248,15 +1369,30 @@ local function makeTransitionBay(
 		return math.min(a, b), math.max(a, b)
 	end
 
-	-- Gentle curve dropping from y = 1.78 m at outer wing pillar to y = 1.48 m at first fence pillar
 	local function crestHeight(d: number): number
 		local t = math.clamp(d / spanM, 0, 1)
 		local smooth = t * t * (3 - 2 * t)
-		return 1.78 - smooth * 0.30
+		return roadYM + 1.78 - smooth * 0.30
 	end
 
 	local bz1, bz2 = zRange(0, spanM)
-	-- Solid vivid lime lower wall
+
+	-- Retaining plinth base bridging courtyard (-0.15 m) to road (roadYM)
+	MapUtils.makeBoxM(
+		model,
+		"RetainingPlinth",
+		xM - halfThick - 0.04,
+		bz1,
+		roadXMin + 0.02,
+		bz2,
+		-0.15,
+		roadYM + 0.15,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Solid vivid lime lower wall above road level
 	MapUtils.makeBoxM(
 		model,
 		"LowerWall",
@@ -1264,14 +1400,13 @@ local function makeTransitionBay(
 		bz1,
 		xM + halfThick,
 		bz2,
-		0,
-		winBottomY,
+		roadYM,
+		winBottomY - roadYM,
 		limeCol,
 		SchoolPalette.Materials.Wall,
 		true
 	)
 
-	-- Framed cream batik lower panel below the 3 small square cutouts
 	makeBatikPanel(
 		model,
 		"LowerBatikCream",
@@ -1279,13 +1414,12 @@ local function makeTransitionBay(
 		halfThick,
 		bz1 + 0.16,
 		bz2 - 0.16,
-		0.14,
-		0.72,
+		roadYM + 0.14,
+		roadYM + 0.72,
 		SchoolPalette.Exterior.BatikCream,
 		"diamond"
 	)
 
-	-- 3 small square cutouts spaced evenly across the transition bay
 	local step = spanM / 3
 	local cursor = 0
 	for i = 1, 3 do
@@ -1354,7 +1488,6 @@ local function makeTransitionBay(
 		)
 	end
 
-	-- Upper wall slices + sloped black top coping cap
 	local slices = 8
 	local sliceD = spanM / slices
 	for i = 1, slices do
@@ -1395,7 +1528,7 @@ local function makeTransitionBay(
 	return model
 end
 
--- Black wrought-iron gate leaf hinged at (hingeX, hingeZ), swung cleanly open inward (-X)
+-- Black wrought-iron gate leaf hinged at pillar height (Y = 0.35 .. 1.90 m), swung cleanly open inward
 local function makeGateLeaf(
 	parent: Instance,
 	name: string,
@@ -1410,9 +1543,9 @@ local function makeGateLeaf(
 
 	local col = SchoolPalette.Gate.WroughtIronBlack
 	local mat = SchoolPalette.Materials.Iron
-	local baseY = 0.10
-	local heightM = 1.72
-	local topY = baseY + heightM
+	local baseY = 0.35
+	local topY = 1.90
+	local heightM = topY - baseY
 	local thick = 0.05
 
 	local dir = Vector3.new(swingDirection.X, 0, swingDirection.Z).Unit
@@ -1442,27 +1575,29 @@ local function makeGateLeaf(
 	leafPart("StileHinge", 0.03, baseY + heightM / 2, 0.06, heightM, thick)
 	leafPart("StileOuter", leafWidthM - 0.03, baseY + heightM / 2, 0.06, heightM, thick)
 	leafPart("RailBottom", leafWidthM / 2, baseY + 0.04, leafWidthM, 0.055, thick)
-	leafPart("RailLowerBand", leafWidthM / 2, baseY + 0.38, leafWidthM, 0.04, thick * 0.9)
-	leafPart("RailMid", leafWidthM / 2, baseY + heightM * 0.56, leafWidthM, 0.04, thick * 0.9)
+	leafPart("RailLowerBand", leafWidthM / 2, baseY + 0.36, leafWidthM, 0.04, thick * 0.9)
+	leafPart("RailMid", leafWidthM / 2, baseY + heightM * 0.58, leafWidthM, 0.04, thick * 0.9)
 	leafPart("RailTop", leafWidthM / 2, topY - 0.04, leafWidthM, 0.055, thick)
 
 	local barCount = 11
 	for i = 1, barCount do
 		local along = (i / (barCount + 1)) * leafWidthM
 		leafPart("Bar_" .. tostring(i), along, baseY + heightM / 2, 0.028, heightM - 0.08, 0.028)
-		leafPart("Tip_" .. tostring(i), along, topY + 0.055, 0.038, 0.13, 0.038)
+		leafPart("Tip_" .. tostring(i), along, topY + 0.05, 0.038, 0.12, 0.038)
 	end
 
 	return model
 end
 
--- Main Gate pillar: vivid lime shaft + black vertical accent strips + stepped white classical capital
+-- Main Gate pillar: retaining plinth (-0.15..roadY) + vivid lime shaft + black accents + stepped white classical capital up to soffitY (3.45 m)
 local function makeMainGatePillar(
 	parent: Instance,
 	name: string,
 	xM: number,
 	zM: number,
-	widthM: number
+	widthM: number,
+	roadYM: number,
+	soffitYM: number
 ): Model
 	local model = Instance.new("Model")
 	model.Name = name
@@ -1472,8 +1607,29 @@ local function makeMainGatePillar(
 	local limeCol = SchoolPalette.Exterior.VividLimeWall
 	local trimCol = SchoolPalette.Exterior.FenceBlackTrim
 	local whiteCol = SchoolPalette.Exterior.GateCapitalWhite
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
 
-	-- Vivid lime green square shaft (y = 0 .. 2.60 m)
+	local capitalTotalH = 0.53
+	local collarH = 0.06
+	local shaftTopY = soffitYM - capitalTotalH - collarH
+	local shaftH = shaftTopY - roadYM
+
+	-- Dark charcoal concrete base plinth bridging courtyard (-0.15 m) to road (roadYM)
+	MapUtils.makeBoxM(
+		model,
+		"RetainingBase",
+		xM - hw - 0.025,
+		zM - hw - 0.025,
+		xM + hw + 0.025,
+		zM + hw + 0.025,
+		-0.15,
+		roadYM + 0.15,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Vivid lime green square shaft (roadY .. shaftTopY)
 	MapUtils.makeBoxM(
 		model,
 		"Shaft",
@@ -1481,8 +1637,8 @@ local function makeMainGatePillar(
 		zM - hw,
 		xM + hw,
 		zM + hw,
-		0,
-		2.60,
+		roadYM,
+		shaftH,
 		limeCol,
 		SchoolPalette.Materials.Wall,
 		true
@@ -1497,8 +1653,8 @@ local function makeMainGatePillar(
 		zM - stripW / 2,
 		xM + hw + 0.015,
 		zM + stripW / 2,
-		0.14,
-		2.36,
+		roadYM + 0.12,
+		shaftH - 0.24,
 		trimCol,
 		SchoolPalette.Materials.Plinth,
 		false
@@ -1510,14 +1666,14 @@ local function makeMainGatePillar(
 		zM - stripW / 2,
 		xM - hw + 0.005,
 		zM + stripW / 2,
-		0.14,
-		2.36,
+		roadYM + 0.12,
+		shaftH - 0.24,
 		trimCol,
 		SchoolPalette.Materials.Plinth,
 		false
 	)
 
-	-- Crisp black horizontal collar separating lime shaft from white classical capital (y = 2.60 .. 2.66 m)
+	-- Crisp black horizontal collar separating lime shaft from white classical capital
 	MapUtils.makeBoxM(
 		model,
 		"BlackNeckBand",
@@ -1525,14 +1681,15 @@ local function makeMainGatePillar(
 		zM - hw - 0.015,
 		xM + hw + 0.015,
 		zM + hw + 0.015,
-		2.60,
-		0.06,
+		shaftTopY,
+		collarH,
 		trimCol,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
 
-	-- Stepped white classical capital (y = 2.66 .. 3.15 m, matching 000848.png)
+	-- Stepped white classical capital (GateCapitalWhite) rising cleanly to soffitYM = 3.45 m
+	local capBaseY = shaftTopY + collarH
 	local neckW = hw - 0.01
 	MapUtils.makeBoxM(
 		model,
@@ -1541,13 +1698,12 @@ local function makeMainGatePillar(
 		zM - neckW,
 		xM + neckW,
 		zM + neckW,
-		2.66,
-		0.25,
+		capBaseY,
+		0.26,
 		whiteCol,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- Subtle fluted shadow band around capital neck
 	MapUtils.makeBoxM(
 		model,
 		"CapitalAstragal",
@@ -1555,13 +1711,12 @@ local function makeMainGatePillar(
 		zM - hw - 0.02,
 		xM + hw + 0.02,
 		zM + hw + 0.02,
-		2.89,
+		capBaseY + 0.26,
 		0.05,
 		whiteCol,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- Stepped mid cornice
 	local midW = hw + 0.06
 	MapUtils.makeBoxM(
 		model,
@@ -1570,13 +1725,12 @@ local function makeMainGatePillar(
 		zM - midW,
 		xM + midW,
 		zM + midW,
-		2.94,
-		0.10,
+		capBaseY + 0.31,
+		0.11,
 		whiteCol,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- Wide upper abacus directly under gate ceiling soffit
 	local topW = hw + 0.11
 	MapUtils.makeBoxM(
 		model,
@@ -1585,7 +1739,7 @@ local function makeMainGatePillar(
 		zM - topW,
 		xM + topW,
 		zM + topW,
-		3.04,
+		capBaseY + 0.42,
 		0.11,
 		whiteCol,
 		SchoolPalette.Materials.Plinth,
@@ -1595,7 +1749,81 @@ local function makeMainGatePillar(
 	return model
 end
 
--- Two-tier Javanese Limasan / Joglo tiled gate roof with crisp white hip ridge ribs (000848.png)
+-- Sleek metal/acrylic "MADE BY ADE7" architectural credit plaque mounted on South Gate Pillar
+local function buildCreatorCreditPlaque(
+	parent: Instance,
+	pillarXM: number,
+	pillarZM: number,
+	pillarWM: number,
+	roadYM: number
+): Model
+	local model = Instance.new("Model")
+	model.Name = "CreatorCreditPlaque"
+	model.Parent = parent
+
+	local hw = pillarWM / 2
+	local plaqueW = 0.48
+	local plaqueH = 0.36
+	local frameBg = Color3.fromRGB(24, 34, 30)
+	local accentLime = SchoolPalette.Exterior.VividLimeWall
+	local textWhite = Color3.fromRGB(244, 248, 244)
+	local plaqueText = "SIMULASI SDN CIMPON\n" .. Config.CREATOR_CREDIT
+
+	local mounts = {
+		{
+			tag = "East",
+			x = pillarXM + hw + 0.024,
+			face = Enum.NormalId.Right,
+			centerY = roadYM + 1.24,
+		},
+		{
+			tag = "West",
+			x = pillarXM - hw - 0.024,
+			face = Enum.NormalId.Left,
+			centerY = roadYM + 1.08,
+		},
+	}
+
+	for _, m in ipairs(mounts) do
+		-- Sleek dark-metal backing frame
+		MapUtils.makePart(
+			model,
+			"PlaqueFrame_" .. m.tag,
+			Vector3.new(0.028 * STUDS, (plaqueH + 0.04) * STUDS, (plaqueW + 0.04) * STUDS),
+			CFrame.new(m.x * STUDS, m.centerY * STUDS, pillarZM * STUDS),
+			SchoolPalette.Exterior.FenceBlackTrim,
+			SchoolPalette.Materials.Iron,
+			false
+		)
+		-- Accent header bar
+		MapUtils.makePart(
+			model,
+			"PlaqueAccent_" .. m.tag,
+			Vector3.new(0.036 * STUDS, 0.028 * STUDS, plaqueW * STUDS),
+			CFrame.new(m.x * STUDS, (m.centerY + plaqueH / 2 - 0.02) * STUDS, pillarZM * STUDS),
+			accentLime,
+			Enum.Material.SmoothPlastic,
+			false
+		)
+		-- Acrylic face with crisp text
+		local faceOffset = if m.face == Enum.NormalId.Right then 0.012 else -0.012
+		MapUtils.makeSign(
+			model,
+			"PlaqueFace_" .. m.tag,
+			Vector3.new(0.02 * STUDS, plaqueH * STUDS, plaqueW * STUDS),
+			CFrame.new((m.x + faceOffset) * STUDS, m.centerY * STUDS, pillarZM * STUDS),
+			frameBg,
+			textWhite,
+			plaqueText,
+			m.face,
+			Enum.Font.GothamBold
+		)
+	end
+
+	return model
+end
+
+-- Two-tier Javanese Limasan tile gate roof (GateRoofDarkTile, Slate) with white hip ribs & warm wood fascia (000848.png)
 local function buildGateLimasanRoof(
 	parent: Instance,
 	cxM: number,
@@ -1609,12 +1837,12 @@ local function buildGateLimasanRoof(
 	model.Parent = parent
 
 	local tileCol = SchoolPalette.Exterior.GateRoofDarkTile
-	local tileMat = SchoolPalette.Materials.Roof
+	local tileMat = Enum.Material.Slate
 	local whiteRibCol = SchoolPalette.Exterior.GateCapitalWhite
 	local fasciaCol = SchoolPalette.Exterior.GateWoodFascia
 	local fasciaMat = SchoolPalette.Materials.WoodPlanks
 
-	-- Wide white ceiling soffit directly atop the stepped white capitals
+	-- White ceiling soffit directly atop the stepped white capitals (Y = 3.45 m)
 	local soffitH = 0.12
 	MapUtils.makeBoxM(
 		model,
@@ -1630,7 +1858,7 @@ local function buildGateLimasanRoof(
 		true
 	)
 
-	-- Warm brown wood fascia trim framing all 4 sides of the soffit (y = 3.13 .. 3.38 m)
+	-- Warm brown wood fascia trim framing all 4 sides of the soffit
 	local fasciaY = soffitBaseYM - 0.02
 	local fasciaH = 0.25
 	local fasciaT = 0.09
@@ -1691,7 +1919,6 @@ local function buildGateLimasanRoof(
 		fasciaMat,
 		true
 	)
-	-- Upper wood molding trim lip around fascia
 	local lipY = fasciaY + fasciaH - 0.05
 	MapUtils.makeBoxM(
 		model,
@@ -1707,7 +1934,6 @@ local function buildGateLimasanRoof(
 		false
 	)
 
-	-- Helper to build a finely layered hipped tiled frustum (reads as authentic overlapping clay genteng courses)
 	local function buildTiledTier(
 		tierName: string,
 		baseW: number,
@@ -1737,19 +1963,19 @@ local function buildGateLimasanRoof(
 		end
 	end
 
-	-- Tier 1: Lower gentler hipped skirt (y = 3.36 .. 3.86 m)
+	-- Tier 1: Lower gentler hipped skirt
 	local t1BaseW, t1BaseD = soffitSpanXM + 0.24, soffitSpanZM + 0.24
-	local t1TopW, t1TopD = 1.66, 4.56
-	local t1Y1, t1Y2 = 3.36, 3.86
+	local t1TopW, t1TopD = soffitSpanXM * 0.69, soffitSpanZM * 0.74
+	local t1Y1, t1Y2 = soffitBaseYM + 0.21, soffitBaseYM + 0.73
 	buildTiledTier("LowerSkirt", t1BaseW, t1BaseD, t1TopW, t1TopD, t1Y1, t1Y2, 7)
 
-	-- Tier 2: Upper steeper limasan / joglo crown (y = 3.84 .. 4.74 m)
-	local t2BaseW, t2BaseD = 1.62, 4.52
-	local t2TopW, t2TopD = 0.22, 2.30
-	local t2Y1, t2Y2 = 3.84, 4.74
+	-- Tier 2: Upper steeper limasan / joglo crown
+	local t2BaseW, t2BaseD = t1TopW - 0.04, t1TopD - 0.04
+	local t2TopW, t2TopD = 0.22, math.max(2.20, soffitSpanZM * 0.38)
+	local t2Y1, t2Y2 = t1Y2 - 0.02, t1Y2 + 0.90
 	buildTiledTier("UpperCrown", t2BaseW, t2BaseD, t2TopW, t2TopD, t2Y1, t2Y2, 11)
 
-	-- Crisp white ridge cap along top N-S ridge + small decorative ridge end tips (000848.png)
+	-- Crisp white ridge cap along top N-S ridge + stepped ridge end tips
 	local ridgeY = t2Y2 + 0.05
 	MapUtils.makeBoxM(
 		model,
@@ -1764,7 +1990,6 @@ local function buildGateLimasanRoof(
 		SchoolPalette.Materials.Plinth,
 		false
 	)
-	-- Small stepped white ridge end accents
 	for _, endSign in ipairs({ -1, 1 }) do
 		local rz = czM + endSign * (t2TopD / 2 + 0.04)
 		MapUtils.makeBoxM(
@@ -1782,7 +2007,7 @@ local function buildGateLimasanRoof(
 		)
 	end
 
-	-- 4 crisp diagonal white hip ribs on upper tier + 4 on lower skirt tier
+	-- 8 crisp diagonal white hip ribs (4 lower skirt + 4 upper crown)
 	local corners = {
 		{ sx = -1, sz = -1, tag = "NW" },
 		{ sx = 1, sz = -1, tag = "NE" },
@@ -1790,7 +2015,6 @@ local function buildGateLimasanRoof(
 		{ sx = 1, sz = 1, tag = "SE" },
 	}
 	for _, c in ipairs(corners) do
-		-- Lower tier diagonal hip rib
 		local pLowOuter = Vector3.new(
 			cxM + c.sx * (t1BaseW / 2 + 0.01),
 			t1Y1 + 0.03,
@@ -1813,7 +2037,6 @@ local function buildGateLimasanRoof(
 			false
 		)
 
-		-- Upper tier diagonal hip rib up to top ridge end
 		local pRidgeEnd = Vector3.new(cxM, ridgeY, czM + c.sz * (t2TopD / 2))
 		makeBeamBetweenM(
 			model,
@@ -1831,7 +2054,7 @@ local function buildGateLimasanRoof(
 	return model
 end
 
--- Hanging black LED running-text board suspended under the center of the gate soffit (000848.png)
+-- Slim black LED running-text box tucked neatly right under the front roof beam (000848.png)
 local function buildGateLedBoard(
 	parent: Instance,
 	cxM: number,
@@ -1842,22 +2065,22 @@ local function buildGateLedBoard(
 	model.Name = "LedRunningTextBoard"
 	model.Parent = parent
 
-	local boardX = cxM + 0.24
-	local boardW = 2.26
-	local boardH = 0.30
-	local boardD = 0.14
-	local boardTopY = 2.96
+	local boardX = cxM + 0.42
+	local boardW = 2.40
+	local boardH = 0.24
+	local boardD = 0.12
+	local boardTopY = soffitBaseYM - 0.05
 	local boardBottomY = boardTopY - boardH
 	local boardCenterY = (boardBottomY + boardTopY) / 2
 
-	-- Two steel suspension rods from soffit ceiling down to LED housing
+	-- Short suspension brackets tucking the box snugly under the front soffit beam
 	makeVerticalCylinderM(
 		model,
 		"RodNorth",
 		boardX,
 		boardTopY,
-		czM - boardW * 0.36,
-		0.035,
+		czM - boardW * 0.38,
+		0.03,
 		soffitBaseYM - boardTopY,
 		SchoolPalette.Gate.WroughtIronBlack,
 		SchoolPalette.Materials.Iron,
@@ -1868,15 +2091,14 @@ local function buildGateLedBoard(
 		"RodSouth",
 		boardX,
 		boardTopY,
-		czM + boardW * 0.36,
-		0.035,
+		czM + boardW * 0.38,
+		0.03,
 		soffitBaseYM - boardTopY,
 		SchoolPalette.Gate.WroughtIronBlack,
 		SchoolPalette.Materials.Iron,
 		false
 	)
 
-	-- Slim black aluminum LED housing box
 	local housing = MapUtils.makePart(
 		model,
 		"LedHousing",
@@ -1887,7 +2109,6 @@ local function buildGateLedBoard(
 		false
 	)
 
-	-- Glowing red/amber LED running-text display on East (+X) face
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "LedDisplayEast"
 	gui.Face = Enum.NormalId.Right
@@ -1907,7 +2128,7 @@ local function buildGateLedBoard(
 	local lbl = Instance.new("TextLabel")
 	lbl.Size = UDim2.fromScale(1, 1)
 	lbl.BackgroundTransparency = 1
-	lbl.Text = "SD NEGERI CIMPON — KREATIF & INOVATIF"
+	lbl.Text = "SD NEGERI CIMPON • KREATIF & INOVATIF"
 	lbl.TextColor3 = SchoolPalette.Exterior.LedTextRed
 	lbl.TextScaled = true
 	lbl.TextWrapped = false
@@ -1924,47 +2145,80 @@ local function buildGateLedBoard(
 	return model
 end
 
-local function buildMainGate(parent: Folder, denah: any): (number, number, number)
+local function buildMainGate(parent: Folder, layout: LayoutMetrics): (number, number, number)
 	local folder = MapUtils.ensureFolder(parent, "MainGate")
 
-	local gate = MapUtils.getZoneById(denah, "gerbang_utama")
-	local zNorth = if gate then gate.meters.z_min else -2.37
-	local zSouth = if gate then gate.meters.z_max else 1.94
-	local zCenter = (zNorth + zSouth) / 2
-	local gateX = 0.0
-	local pillarW = 0.58
+	local gateX = layout.fenceX
+	local roadY = layout.roadY
+	local pillarW = layout.gatePillarW
+	local soffitBaseY = 3.45 -- 3.45 m above courtyard, 3.05 m above road (000848.png)
 
-	local northPillarZ = zNorth - pillarW / 2
-	local southPillarZ = zSouth + pillarW / 2
+	-- Two vivid-lime square pillars with black vertical strips & stepped classical white capitals
+	makeMainGatePillar(
+		folder,
+		"PillarNorth",
+		gateX,
+		layout.northGatePillarZ,
+		pillarW,
+		roadY,
+		soffitBaseY
+	)
+	makeMainGatePillar(
+		folder,
+		"PillarSouth",
+		gateX,
+		layout.southGatePillarZ,
+		pillarW,
+		roadY,
+		soffitBaseY
+	)
 
-	-- Two vivid-lime square pillars with black accent strips & stepped white classical capitals
-	makeMainGatePillar(folder, "PillarNorth", gateX, northPillarZ, pillarW)
-	makeMainGatePillar(folder, "PillarSouth", gateX, southPillarZ, pillarW)
+	-- Physical "SIMULASI SDN CIMPON / MADE BY ADE7" plaque on South Gate Pillar (East & West faces)
+	buildCreatorCreditPlaque(folder, gateX, layout.southGatePillarZ, pillarW, roadY)
 
-	-- Wide white ceiling soffit + warm wood fascia + two-tier limasan/joglo tiled roof + white ribs
-	local soffitBaseY = 3.15
-	buildGateLimasanRoof(folder, gateX, zCenter, 2.40, 6.10, soffitBaseY)
+	-- Limasan dark reddish-brown tile roof (Slate) with white hip ribs & warm wood fascia
+	local soffitSpanZ = (layout.gateZMax - layout.gateZMin) + 1.00
+	buildGateLimasanRoof(folder, gateX, layout.gateCenterZ, 2.40, soffitSpanZ, soffitBaseY)
 
-	-- Hanging black LED running-text board under center of soffit
-	buildGateLedBoard(folder, gateX, zCenter, soffitBaseY)
+	-- Slim black LED running-text box tucked right under the front roof beam
+	buildGateLedBoard(folder, gateX, layout.gateCenterZ, soffitBaseY)
 
-	-- Curved vivid-lime wing walls flanking North & South sides with 3 tall vertical slots & black coping
+	-- Curved vivid-lime wing walls with 3 tall vertical cutout slots flanking the gate
 	local wingSpan = 2.40
-	makeWingWall(folder, "WingWallNorth", gateX, northPillarZ - pillarW / 2, -1, wingSpan)
-	makeWingWall(folder, "WingWallSouth", gateX, southPillarZ + pillarW / 2, 1, wingSpan)
+	makeWingWall(
+		folder,
+		"WingWallNorth",
+		gateX,
+		roadY,
+		layout.roadXMin,
+		layout.northGatePillarZ - pillarW / 2,
+		-1,
+		wingSpan
+	)
+	makeWingWall(
+		folder,
+		"WingWallSouth",
+		gateX,
+		roadY,
+		layout.roadXMin,
+		layout.southGatePillarZ + pillarW / 2,
+		1,
+		wingSpan
+	)
 
-	-- Outer wing pillars with black recessed vertical panel + stepped white base & lime lotus tip
+	-- Outer wing pillars with retaining plinth, black vertical inlay & stepped white/lime lotus finial
 	local outerWingPillarW = 0.44
-	local outerWingPillarH = 1.90
-	local northWingEndZ = northPillarZ - pillarW / 2 - wingSpan - outerWingPillarW / 2
-	local southWingEndZ = southPillarZ + pillarW / 2 + wingSpan + outerWingPillarW / 2
+	local outerWingTopY = roadY + 1.90
+	local northWingEndZ = layout.northGatePillarZ - pillarW / 2 - wingSpan - outerWingPillarW / 2
+	local southWingEndZ = layout.southGatePillarZ + pillarW / 2 + wingSpan + outerWingPillarW / 2
 	makeFencePillar(
 		folder,
 		"WingPillarNorth",
 		gateX,
 		northWingEndZ,
 		outerWingPillarW,
-		outerWingPillarH,
+		roadY,
+		outerWingTopY,
 		1.02
 	)
 	makeFencePillar(
@@ -1973,22 +2227,41 @@ local function buildMainGate(parent: Folder, denah: any): (number, number, numbe
 		gateX,
 		southWingEndZ,
 		outerWingPillarW,
-		outerWingPillarH,
+		roadY,
+		outerWingTopY,
 		1.02
 	)
 
-	-- Two black wrought-iron gate leaves swung neatly open inward (-X)
-	makeGateLeaf(folder, "GateLeafNorth", -0.26, zNorth + 0.04, 1.96, Vector3.new(-0.99, 0, 0.08))
-	makeGateLeaf(folder, "GateLeafSouth", -0.26, zSouth - 0.04, 1.96, Vector3.new(-0.99, 0, -0.08))
+	-- Open black wrought-iron double gates hinged at pillar height (Y = 0.35..1.90 m), clear of sloped ramp & curbs
+	local hingeX = gateX - pillarW / 2 - 0.01
+	local leafWidth = math.min(2.05, (layout.gateOpenZMax - layout.gateOpenZMin) * 0.46)
+	makeGateLeaf(
+		folder,
+		"GateLeafNorth",
+		hingeX,
+		layout.gateOpenZMin + 0.04,
+		leafWidth,
+		Vector3.new(-1, 0, 0)
+	)
+	makeGateLeaf(
+		folder,
+		"GateLeafSouth",
+		hingeX,
+		layout.gateOpenZMax - 0.04,
+		leafWidth,
+		Vector3.new(-1, 0, 0)
+	)
 
 	return northWingEndZ, southWingEndZ, outerWingPillarW
 end
 
--- Vivid-lime fence bay with sculpted classical black balusters + framed batik lower panel + black top coping
+-- Vivid-lime fence bay on concrete retaining plinth (-0.15..roadY) rising to Y = 1.90 m (1.50 m above road)
 local function makeBalusterBatikBay(
 	parent: Instance,
 	name: string,
 	xM: number,
+	roadYM: number,
+	roadXMin: number,
 	z1: number,
 	z2: number,
 	panelColor: Color3,
@@ -1999,16 +2272,32 @@ local function makeBalusterBatikBay(
 	model.Parent = parent
 
 	local halfThick = 0.11
-	local lowWallTopY = 0.78
-	local sillTopY = 0.84
-	local balusterTopY = 1.32
-	local friezeTopY = 1.39
-	local copingTopY = 1.50
+	local lowWallTopY = roadYM + 0.78
+	local sillTopY = roadYM + 0.84
+	local balusterTopY = roadYM + 1.32
+	local friezeTopY = roadYM + 1.39
+	local copingTopY = roadYM + 1.50 -- Y = 1.90 m above courtyard, 1.50 m above road
 
 	local limeCol = SchoolPalette.Exterior.VividLimeWall
 	local trimCol = SchoolPalette.Exterior.FenceBlackTrim
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
 
-	-- Lower vivid lime masonry wall
+	-- Concrete/charcoal retaining base bridging Y = -0.15 m to roadY (0.40 m)
+	MapUtils.makeBoxM(
+		model,
+		"RetainingPlinth",
+		xM - halfThick - 0.04,
+		z1,
+		roadXMin + 0.02,
+		z2,
+		-0.15,
+		roadYM + 0.15,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Lower vivid lime masonry wall above road level
 	MapUtils.makeBoxM(
 		model,
 		"LowerWall",
@@ -2016,8 +2305,8 @@ local function makeBalusterBatikBay(
 		z1,
 		xM + halfThick,
 		z2,
-		0,
-		lowWallTopY,
+		roadYM,
+		lowWallTopY - roadYM,
 		limeCol,
 		SchoolPalette.Materials.Wall,
 		true
@@ -2031,8 +2320,8 @@ local function makeBalusterBatikBay(
 		halfThick,
 		z1 + 0.15,
 		z2 - 0.15,
-		0.14,
-		0.66,
+		roadYM + 0.14,
+		roadYM + 0.66,
 		panelColor,
 		motifStyle
 	)
@@ -2077,7 +2366,7 @@ local function makeBalusterBatikBay(
 		1
 	)
 
-	-- Slim vivid lime upper frieze band right under black coping rail (000858 & 000905)
+	-- Slim vivid lime upper frieze band right under black coping rail
 	MapUtils.makeBoxM(
 		model,
 		"UpperLimeFrieze",
@@ -2092,7 +2381,7 @@ local function makeBalusterBatikBay(
 		true
 	)
 
-	-- Prominent black top coping rail
+	-- Prominent black top coping rail at Y = 1.90 m
 	MapUtils.makeBoxM(
 		model,
 		"BlackTopCoping",
@@ -2110,7 +2399,7 @@ local function makeBalusterBatikBay(
 	return model
 end
 
--- North perimeter boundary wall separating SDN Cimpon from Rumah Tetangga Utara (000914.png)
+-- North perimeter boundary wall separating SDN Cimpon from bangunan_utara
 local function buildNorthPerimeterWall(
 	parent: Folder,
 	wallZM: number,
@@ -2122,10 +2411,9 @@ local function buildNorthPerimeterWall(
 	model.Parent = parent
 
 	local halfThick = 0.09
-	local wallH = 1.56
+	local wallH = 1.75
 	local copingH = 0.09
 
-	-- Main concrete/plaster boundary wall
 	MapUtils.makeBoxM(
 		model,
 		"WallBody",
@@ -2133,13 +2421,12 @@ local function buildNorthPerimeterWall(
 		wallZM - halfThick,
 		eastEndXM,
 		wallZM + halfThick,
-		0,
-		wallH,
+		-0.10,
+		wallH + 0.10,
 		SchoolPalette.Exterior.WeatheredWallGrey,
 		SchoolPalette.Materials.Plinth,
 		true
 	)
-	-- Dark weathered top coping cap
 	MapUtils.makeBoxM(
 		model,
 		"WallCoping",
@@ -2154,20 +2441,19 @@ local function buildNorthPerimeterWall(
 		true
 	)
 
-	-- Structural concrete pilasters spaced along the north wall
 	local span = eastEndXM - westEndXM
-	local pilasterCount = 5
-	for i = 1, pilasterCount do
-		local px = westEndXM + ((i - 1) / pilasterCount) * span
+	local pilasterCount = math.max(5, math.floor(span / 3.8))
+	for i = 0, pilasterCount do
+		local px = westEndXM + (i / pilasterCount) * span
 		MapUtils.makeBoxM(
 			model,
-			"Pilaster_" .. tostring(i),
+			"Pilaster_" .. tostring(i + 1),
 			px - 0.14,
 			wallZM - halfThick - 0.03,
 			px + 0.14,
 			wallZM + halfThick + 0.03,
-			0,
-			wallH + copingH + 0.03,
+			-0.10,
+			wallH + copingH + 0.13,
 			SchoolPalette.Exterior.WeatheredWallGrey,
 			SchoolPalette.Materials.Plinth,
 			true
@@ -2177,30 +2463,51 @@ end
 
 local function buildEastPerimeterFence(
 	parent: Folder,
+	layout: LayoutMetrics,
 	northWingEndZ: number,
 	southWingEndZ: number,
 	outerWingPillarW: number
 )
 	local folder = MapUtils.ensureFolder(parent, "EastPerimeterFence")
-	local fenceX = 0.0
+	local fenceX = layout.fenceX
+	local roadY = layout.roadY
+	local roadXMin = layout.roadXMin
 	local pillarW = 0.40
-	local pillarH = 1.52
+	local pillarTopY = roadY + 1.50 -- Y = 1.90 m above courtyard, 1.50 m above road
 	local transSpan = 2.20
 
-	-- NORTH SECTION: transition bay + 6 baluster/batik bays up to z = -22.60 (NE corner)
+	-- NORTH SECTION: transition bay + baluster/batik bays up to NE corner (mushola.z_min - 0.15)
 	local northEdge = northWingEndZ - outerWingPillarW / 2
-	makeTransitionBay(folder, "NorthTransitionBay", fenceX, northEdge, -1, transSpan)
+	makeTransitionBay(
+		folder,
+		"NorthTransitionBay",
+		fenceX,
+		roadY,
+		roadXMin,
+		northEdge,
+		-1,
+		transSpan
+	)
 
 	local northTransEnd = northEdge - transSpan
 	local northTransPillarZ = northTransEnd - pillarW / 2
-	makeFencePillar(folder, "NorthPillar_0", fenceX, northTransPillarZ, pillarW, pillarH, 0.85)
+	makeFencePillar(
+		folder,
+		"NorthPillar_0",
+		fenceX,
+		northTransPillarZ,
+		pillarW,
+		roadY,
+		pillarTopY,
+		0.85
+	)
 
 	local northStart = northTransPillarZ - pillarW / 2
-	local northCornerZ = -22.60
-	local northBays = 6
-	local northBayStep = (northStart - northCornerZ) / northBays
+	local northCornerZ = layout.northMinZ - 0.15
+	local northTotalSpan = math.max(3.0, northStart - northCornerZ)
+	local northBays = math.max(5, math.floor(northTotalSpan / 3.0 + 0.5))
+	local northBayStep = northTotalSpan / northBays
 
-	-- Authentic June 2026 batik sequence going north (000848 -> 000858 -> 000905)
 	local northBatikSeq = {
 		{ col = SchoolPalette.Exterior.BatikBlue, style = "kawung" },
 		{ col = SchoolPalette.Exterior.BatikCream, style = "diamond" },
@@ -2219,6 +2526,8 @@ local function buildEastPerimeterFence(
 			folder,
 			"NorthBay_" .. tostring(i),
 			fenceX,
+			roadY,
+			roadXMin,
 			bayZMin,
 			bayZMax,
 			batik.col,
@@ -2230,28 +2539,52 @@ local function buildEastPerimeterFence(
 			fenceX,
 			nextPillarZ,
 			pillarW,
-			pillarH,
+			roadY,
+			pillarTopY,
 			0.85
 		)
 	end
 
-	-- North perimeter wall running West from NE corner (x = 0.0) to x = -16.5 behind Mushola & R. Alat Olahraga
-	buildNorthPerimeterWall(folder, -22.68, -0.20, -16.5)
+	-- North perimeter wall along z = mushola.z_min - 0.15 separating school from bangunan_utara
+	buildNorthPerimeterWall(
+		folder,
+		northCornerZ,
+		fenceX - pillarW / 2,
+		layout.olahraga.meters.x_min - 0.25
+	)
 
-	-- SOUTH SECTION: transition bay + 4 baluster/batik bays stopping cleanly at z = 17.10 (parkiran_sepeda east wall)
+	-- SOUTH SECTION: transition bay + baluster/batik bays stopping cleanly at parkiran_sepeda.z_min
 	local southEdge = southWingEndZ + outerWingPillarW / 2
-	makeTransitionBay(folder, "SouthTransitionBay", fenceX, southEdge, 1, transSpan)
+	makeTransitionBay(
+		folder,
+		"SouthTransitionBay",
+		fenceX,
+		roadY,
+		roadXMin,
+		southEdge,
+		1,
+		transSpan
+	)
 
 	local southTransEnd = southEdge + transSpan
 	local southTransPillarZ = southTransEnd + pillarW / 2
-	makeFencePillar(folder, "SouthPillar_0", fenceX, southTransPillarZ, pillarW, pillarH, 0.85)
+	makeFencePillar(
+		folder,
+		"SouthPillar_0",
+		fenceX,
+		southTransPillarZ,
+		pillarW,
+		roadY,
+		pillarTopY,
+		0.85
+	)
 
 	local southStart = southTransPillarZ + pillarW / 2
-	local southEndPillarZ = 16.90 -- outer south edge reaches 16.90 + 0.20 = 17.10 flush with parkiran_sepeda
-	local southBays = 4
-	local southBayStep = (southEndPillarZ - southStart) / southBays
+	local southEndPillarZ = layout.southParkZMin - pillarW / 2
+	local southTotalSpan = math.max(3.0, southEndPillarZ - southStart)
+	local southBays = math.max(4, math.floor(southTotalSpan / 3.0 + 0.5))
+	local southBayStep = southTotalSpan / southBays
 
-	-- Authentic June 2026 batik sequence going south (000830 -> 000816)
 	local southBatikSeq = {
 		{ col = SchoolPalette.Exterior.BatikCharcoal, style = "parang" },
 		{ col = SchoolPalette.Exterior.BatikCream, style = "diamond" },
@@ -2268,6 +2601,8 @@ local function buildEastPerimeterFence(
 			folder,
 			"SouthBay_" .. tostring(i),
 			fenceX,
+			roadY,
+			roadXMin,
 			bayZMin,
 			bayZMax,
 			batik.col,
@@ -2279,19 +2614,55 @@ local function buildEastPerimeterFence(
 			fenceX,
 			nextPillarZ,
 			pillarW,
-			pillarH,
+			roadY,
+			pillarTopY,
 			0.85
+		)
+	end
+
+	-- Neat corner tie bridging the South end pillar to parkiran_sepeda East wall
+	if layout.southParkXMax > fenceX + pillarW / 2 then
+		MapUtils.makeBoxM(
+			folder,
+			"SouthParkiranTiePlinth",
+			fenceX,
+			layout.southParkZMin - 0.16,
+			layout.southParkXMax,
+			layout.southParkZMin + 0.04,
+			-0.15,
+			roadY + 0.15,
+			SchoolPalette.Exterior.DarkCharcoalPlinth,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		MapUtils.makeBoxM(
+			folder,
+			"SouthParkiranTieWall",
+			fenceX,
+			layout.southParkZMin - 0.14,
+			layout.southParkXMax,
+			layout.southParkZMin + 0.02,
+			roadY,
+			pillarTopY - roadY,
+			SchoolPalette.Exterior.VividLimeWall,
+			SchoolPalette.Materials.Wall,
+			true
 		)
 	end
 end
 
--- 4 White Identity Signs mounted in a tight contiguous horizontal row south of the gate (000830.png)
-local function buildIdentitySigns(parent: Folder)
+-- 4 Prominent White Steel-Framed School Signboards mounted cleanly behind South Front Fence (000830.png)
+local function buildIdentitySigns(
+	parent: Folder,
+	layout: LayoutMetrics,
+	southWingEndZ: number,
+	outerWingPillarW: number
+)
 	local folder = MapUtils.ensureFolder(parent, "IdentitySigns")
-	local signFaceX = 0.05
-	local postX = -0.18
-	local bottomY = 1.98
-	local heightM = 0.96
+	local signFaceX = layout.fenceX + 0.04
+	local postX = layout.fenceX - 0.24
+	local bottomY = layout.roadY + 1.62 -- Y = 2.02 m above courtyard (cleanly above 1.90 m fence coping)
+	local heightM = 1.06
 	local postCol = SchoolPalette.Gate.WroughtIronBlack
 	local postMat = SchoolPalette.Materials.Iron
 
@@ -2311,16 +2682,15 @@ local function buildIdentitySigns(parent: Folder)
 		local widthM = z2 - z1
 		local cy = bottomY + heightM / 2
 
-		-- Two slim black steel support posts tucked behind the fence with horizontal brackets
-		for idx, pz in ipairs({ z1 + 0.22, z2 - 0.22 }) do
+		for idx, pz in ipairs({ z1 + 0.24, z2 - 0.24 }) do
 			makeVerticalCylinderM(
 				m,
 				"Post_" .. tostring(idx),
 				postX,
 				0,
 				pz,
-				0.045,
-				bottomY + heightM * 0.90,
+				0.05,
+				bottomY + heightM * 0.92,
 				postCol,
 				postMat,
 				true
@@ -2332,7 +2702,7 @@ local function buildIdentitySigns(parent: Folder)
 				pz - 0.025,
 				signFaceX - 0.01,
 				pz + 0.025,
-				bottomY + heightM * 0.78,
+				bottomY + heightM * 0.80,
 				0.04,
 				postCol,
 				postMat,
@@ -2353,22 +2723,22 @@ local function buildIdentitySigns(parent: Folder)
 			)
 		end
 
-		-- Dark outer perimeter steel frame backing
+		-- Steel perimeter frame backing
 		MapUtils.makeBoxM(
 			m,
 			"FrameBacking",
 			signFaceX - 0.055,
-			z1 - 0.025,
+			z1 - 0.03,
 			signFaceX - 0.005,
-			z2 + 0.025,
-			bottomY - 0.025,
-			heightM + 0.05,
+			z2 + 0.03,
+			bottomY - 0.03,
+			heightM + 0.06,
 			SchoolPalette.Exterior.FenceBlackTrim,
 			SchoolPalette.Materials.Iron,
 			false
 		)
 
-		-- East-facing (+X) white signboard with SurfaceGui text
+		-- East-facing (+X) crisp white signboard facing the road
 		MapUtils.makeSign(
 			m,
 			"BoardFace",
@@ -2381,11 +2751,10 @@ local function buildIdentitySigns(parent: Folder)
 			Enum.Font.GothamBold
 		)
 
-		-- Red / orange / green tri-color header accent bar on Sekolah Ramah Anak sign (000830.png)
 		if hasSraTriStripe then
 			local segW = widthM / 3
-			local stripeY = bottomY + heightM - 0.08
-			local stripeH = 0.08
+			local stripeY = bottomY + heightM - 0.085
+			local stripeH = 0.085
 			local stripes = {
 				{ zA = z1, zB = z1 + segW, col = SchoolPalette.Courtyard.FlagRed },
 				{
@@ -2413,43 +2782,48 @@ local function buildIdentitySigns(parent: Folder)
 		end
 	end
 
-	-- Tight contiguous horizontal row just south of the south wing wall (South -> North matching 000830.png)
-	makeContiguousSign(
-		"Sign1_KorwilKretek",
-		11.48,
-		13.36,
-		SchoolPalette.Exterior.SignTextBlue,
-		"KORWIL KRETEK\nSD NEGERI CIMPON",
-		false
-	)
-	makeContiguousSign(
-		"Sign2_Perpustakaan",
-		9.54,
-		11.42,
-		SchoolPalette.Mushola.BrightGreenWall,
-		"PERPUSTAKAAN\nTunas Ilmu\nSD NEGERI CIMPON",
-		false
-	)
-	makeContiguousSign(
-		"Sign3_TPUKS",
-		7.60,
-		9.48,
-		SchoolPalette.Exterior.SignTextBlue,
-		"TIM PELAKSANA UKS\n(TP-UKS)\nSD NEGERI CIMPON",
-		false
-	)
-	makeContiguousSign(
-		"Sign4_SekolahRamahAnak",
-		5.66,
-		7.54,
-		SchoolPalette.Exterior.FadedRedText,
-		"SEKOLAH RAMAH ANAK\nSD NEGERI CIMPON",
-		true
-	)
+	-- Position contiguous row cleanly between South Gate Wing Wall and Perpustakaan (000830.png)
+	local rowNorthZ = southWingEndZ + outerWingPillarW / 2 + 0.90
+	local boardW = 2.24
+	local gap = 0.08
+
+	local signs = {
+		{
+			name = "Sign4_SekolahRamahAnak",
+			color = SchoolPalette.Exterior.FadedRedText,
+			text = "SEKOLAH RAMAH ANAK\nSD NEGERI CIMPON",
+			triStripe = true,
+		},
+		{
+			name = "Sign3_TPUKS",
+			color = SchoolPalette.Exterior.SignTextBlue,
+			text = "TIM PELAKSANA UKS\n(TP-UKS)\nSD NEGERI CIMPON",
+			triStripe = false,
+		},
+		{
+			name = "Sign2_Perpustakaan",
+			color = SchoolPalette.Mushola.BrightGreenWall,
+			text = "PERPUSTAKAAN TUNAS ILMU\nSD NEGERI CIMPON",
+			triStripe = false,
+		},
+		{
+			name = "Sign1_SDNCimpon",
+			color = SchoolPalette.Exterior.SignTextBlue,
+			text = "SD NEGERI CIMPON\nNPSN 20400659\nKalurahan Tirtosari, Kretek, Bantul",
+			triStripe = false,
+		},
+	}
+
+	for i, s in ipairs(signs) do
+		local z1 = rowNorthZ + (i - 1) * (boardW + gap)
+		local z2 = z1 + boardW
+		makeContiguousSign(s.name, z1, z2, s.color, s.text, s.triStripe)
+	end
 end
 
-local function buildSpawnLocation(parent: Folder)
-	local spawnPos = Vector3.new(-3.4, 0.05, -0.2) * STUDS
+local function buildSpawnLocation(parent: Folder, layout: LayoutMetrics)
+	local spawnX = layout.gateXMin - 4.0
+	local spawnPos = Vector3.new(spawnX, 0.05, layout.gateCenterZ) * STUDS
 	local targetWest = spawnPos + Vector3.new(-1, 0, 0)
 
 	local spawn = Instance.new("SpawnLocation")
@@ -2466,11 +2840,12 @@ local function buildSpawnLocation(parent: Folder)
 end
 
 function ExteriorBuilder.build(parent: Folder, denah: any)
-	buildCompoundGround(parent, denah)
-	local northWingEndZ, southWingEndZ, outerWingPillarW = buildMainGate(parent, denah)
-	buildEastPerimeterFence(parent, northWingEndZ, southWingEndZ, outerWingPillarW)
-	buildIdentitySigns(parent)
-	buildSpawnLocation(parent)
+	local layout = computeLayout(denah)
+	buildCompoundGround(parent, layout)
+	local northWingEndZ, southWingEndZ, outerWingPillarW = buildMainGate(parent, layout)
+	buildEastPerimeterFence(parent, layout, northWingEndZ, southWingEndZ, outerWingPillarW)
+	buildIdentitySigns(parent, layout, southWingEndZ, outerWingPillarW)
+	buildSpawnLocation(parent, layout)
 end
 
 return ExteriorBuilder

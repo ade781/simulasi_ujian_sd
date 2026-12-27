@@ -999,6 +999,39 @@ local function buildHud(gui: ScreenGui): ()
 			currentCallbacks.onOpenReport()
 		end
 	end)
+
+	-- Persistent subtle creator watermark pill in bottom-left corner
+	local creditPill = Instance.new("Frame")
+	creditPill.Name = "CreatorCreditPill"
+	creditPill.AnchorPoint = Vector2.new(0, 1)
+	creditPill.Position = UDim2.new(0, 14, 1, -14)
+	creditPill.Size = UDim2.fromOffset(0, 26)
+	creditPill.AutomaticSize = Enum.AutomaticSize.X
+	creditPill.BackgroundColor3 = Colors.HudChipBg
+	creditPill.BackgroundTransparency = 0.28
+	creditPill.BorderSizePixel = 0
+	creditPill.Active = false
+	creditPill.Selectable = false
+	creditPill.ZIndex = 5
+	addCorner(creditPill, 13)
+	local creditStroke = addStroke(creditPill, Colors.HudChipBorder, 1)
+	creditStroke.Transparency = 0.35
+	addPadding(creditPill, 0, 11, 0, 11)
+	creditPill.Parent = root
+
+	local creditLabel = makeLabel(
+		creditPill,
+		Config.CREATOR_CREDIT,
+		11,
+		Colors.HeaderSubtitle,
+		Enum.Font.GothamBold,
+		Enum.TextXAlignment.Center
+	)
+	creditLabel.Name = "CreditLabel"
+	creditLabel.AutomaticSize = Enum.AutomaticSize.X
+	creditLabel.Size = UDim2.fromScale(0, 1)
+	creditLabel.Active = false
+	creditLabel.ZIndex = 6
 end
 
 local function buildReportPanel(parent: Frame): Frame
