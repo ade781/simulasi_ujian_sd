@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_ipas_s1_sts_001",
+      "topic": "Sifat-Sifat Cahaya",
+      "prompt": "Ketika kita memasukkan pensil ke dalam gelas bening berisi air, pensil tampak seolah-olah patah. Peristiwa ini membuktikan bahwa cahaya dapat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merambat lurus",
+        "Dibiaskan",
+        "Dipantulkan",
+        "Diserap"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Cahaya mengalami pembiasan (dibelokkan arah rambatnya) saat melewati dua zat bening yang berbeda kerapatannya, yaitu udara dan air.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_002",
+      "topic": "Sifat-Sifat Cahaya",
+      "prompt": "Kaca bening jendela rumah dapat kita lihat tembus ke halaman luar. Hal tersebut menunjukkan sifat cahaya yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menembus benda bening",
+        "Mengalami penguraian",
+        "Membentuk bayangan hitam",
+        "Berhenti saat terkena kaca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Benda bening seperti kaca atau air jernih meneruskan cahaya sehingga objek di baliknya dapat terlihat dengan jelas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_003",
+      "topic": "Indra Penglihatan",
+      "prompt": "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam mata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alis mata",
+        "Iris",
+        "Bulu mata",
+        "Kelopak mata"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Iris (selaput pelangi) mengatur besar kecilnya pupil sehingga jumlah cahaya yang masuk ke mata tetap sesuai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_004",
+      "topic": "Sifat-Sifat Bunyi",
+      "prompt": "Bunyi tidak dapat terdengar di ruang angkasa yang hampa udara karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ruang angkasa terlalu terang",
+        "Bunyi memerlukan zat perantara (medium) untuk merambat",
+        "Bunyi hanya bisa bergerak ke bawah",
+        "Suhu di ruang angkasa terlalu dingin"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bunyi merambat melalui getaran partikel pada zat padat, cair, atau gas. Tanpa udara atau zat perantara, bunyi tidak bisa merambat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_005",
+      "topic": "Indra Pendengaran",
+      "prompt": "Tiga tulang pendengaran kecil (martil, landasan, dan sanggurdi) terletak di bagian telinga ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telinga luar",
+        "Telinga tengah",
+        "Telinga dalam",
+        "Daun telinga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Telinga tengah berisi gendang telinga dan tiga tulang pendengaran yang meneruskan getaran bunyi menuju koklea di telinga dalam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_006",
+      "topic": "Rantai Makanan",
+      "prompt": "Perhatikan rantai makanan di sawah berikut:\nPadi → Tikus → Ular → Elang\n\nDalam rantai makanan tersebut, peran ular adalah sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Produsen",
+        "Konsumen tingkat I",
+        "Konsumen tingkat II",
+        "Pengurai"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Padi adalah produsen, tikus adalah konsumen tingkat I (pemakan tumbuhan), ular adalah konsumen tingkat II (pemakan tikus), dan elang adalah konsumen tingkat III.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_007",
+      "topic": "Pengurai dalam Ekosistem",
+      "prompt": "Organisme yang berperan menguraikan sisa-sisa makhluk hidup yang telah mati menjadi zat hara bagi tanah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Padi dan rumput",
+        "Belalang dan ulat",
+        "Jamur dan bakteri",
+        "Elang dan harimau"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jamur dan bakteri adalah pengurai (dekomposer) yang mengembalikan nutrisi dari bangkai dan daun kering ke dalam tanah agar subur.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_008",
+      "topic": "Keseimbangan Ekosistem",
+      "prompt": "Pada rantai makanan Padi → Tikus → Ular → Elang, jika populasi ular berkurang drastis akibat diburu, akibat yang paling mungkin terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Populasi tikus meningkat sehingga hasil panen padi menurun",
+        "Populasi padi meningkat sangat pesat",
+        "Populasi tikus ikut habis dalam sekejap",
+        "Jumlah elang langsung berlipat ganda"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena pemangsanya (ular) berkurang, jumlah tikus akan meningkat pesat dan memakan lebih banyak tanaman padi sehingga panen menurun.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_009",
+      "topic": "Jaring-Jaring Makanan",
+      "prompt": "Kumpulan dari beberapa rantai makanan yang saling berhubungan dalam satu ekosistem disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Populasi",
+        "Jaring-jaring makanan",
+        "Habitat",
+        "Metamorfosis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di alam nyata, satu hewan bisa memakan lebih dari satu jenis makanan sehingga berbagai rantai makanan saling terhubung membentuk jaring-jaring makanan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_010",
+      "topic": "Piramida Energi",
+      "prompt": "Dalam suatu ekosistem sawah, kelompok makhluk hidup yang seharusnya memiliki jumlah paling banyak agar ekosistem tetap seimbang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Elang sebagai konsumen puncak",
+        "Ular sebagai konsumen tingkat II",
+        "Padi dan rumput sebagai produsen",
+        "Burung hantu sebagai pemangsa malam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Produsen berada di dasar piramida makanan karena menyediakan energi utama bagi seluruh konsumen di atasnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    }
+  ]
+}

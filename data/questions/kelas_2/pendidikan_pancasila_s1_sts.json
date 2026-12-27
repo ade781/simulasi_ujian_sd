@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_pp_s1_sts_001",
+      "topic": "Aturan di Rumah",
+      "prompt": "Salah satu contoh aturan di rumah pada malam hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Begadang bermain gim sampai larut",
+        "Tidur tepat waktu agar besok segar",
+        "Menyalakan televisi sangat keras",
+        "Meninggalkan buku berserakan di kasur"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tidur tepat waktu adalah aturan baik di rumah supaya tubuh cukup istirahat dan siap berangkat sekolah besok pagi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_002",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Saat upacara bendera sedang berlangsung di halaman sekolah, sikap kita seharusnya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengobrol dengan teman di belakang",
+        "Makan jajanan sambil berbaris",
+        "Berdiri tegap dan mengikuti dengan tertib",
+        "Berlari-lari di lapangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Berdiri tegap dan tertib saat upacara menunjukkan rasa hormat kepada bendera dan aturan sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_003",
+      "topic": "Piket Kelas",
+      "prompt": "Tugas piket kelas sebaiknya dikerjakan oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua anggota regu piket hari itu",
+        "Hanya ketua kelas saja",
+        "Guru kelas sendirian",
+        "Penjaga sekolah saja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Piket kelas menjadi cepat selesai dan terasa ringan jika dikerjakan bersama-sama oleh seluruh anggota regu piket.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_004",
+      "topic": "Akibat Melanggar Aturan",
+      "prompt": "Jika siswa sering membuang sampah sembarangan di ruang kelas, akibatnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelas menjadi wangi dan indah",
+        "Belajar menjadi lebih nyaman",
+        "Teman-teman merasa senang",
+        "Kelas menjadi kotor dan tidak nyaman"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sampah yang berserakan membuat ruang kelas kotor, bau, dan bisa menjadi sarang nyamuk atau penyakit.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_005",
+      "topic": "Manfaat Aturan",
+      "prompt": "Mengapa aturan dibuat di rumah maupun di sekolah?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar anak-anak tidak boleh berteman",
+        "Agar semua orang takut",
+        "Agar kehidupan menjadi tertib dan aman",
+        "Agar rumah terasa sepi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tujuan dibuatnya aturan adalah menciptakan ketertiban, keamanan, dan kenyamanan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_006",
+      "topic": "Simbol Pancasila",
+      "prompt": "Simbol sila keempat Pancasila (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kepala Banteng",
+        "Bintang",
+        "Pohon Beringin",
+        "Padi dan Kapas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sila keempat Pancasila dilambangkan oleh kepala banteng karena banteng melambangkan hewan yang suka berkumpul dan bermusyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_007",
+      "topic": "Pengamalan Sila ke-1",
+      "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sikap menghormati kebebasan beribadah teman termasuk nilai Ketuhanan, yaitu sila pertama Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_008",
+      "topic": "Pengamalan Sila ke-2",
+      "prompt": "Ketika melihat teman terjatuh saat berlari di halaman sekolah, sikap sesuai sila kedua Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menertawakannya bersama teman",
+        "Meninggalkannya sendiri",
+        "Memfotonya tanpa membantu",
+        "Segera menolongnya dengan ramah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menolong teman yang kesusahan adalah contoh kasih sayang dan kemanusiaan sesuai sila kedua Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_009",
+      "topic": "Pengamalan Sila ke-3",
+      "prompt": "Kerja bakti membersihkan selokan dan halaman sekolah bersama-sama sesuai dengan nilai sila ketiga yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan dan gotong royong",
+        "Beribadah di masjid",
+        "Menang sendiri",
+        "Memilih baju seragam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bekerja bakti bersama mencerminkan persatuan dan semangat gotong royong sesuai sila ketiga Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_010",
+      "topic": "Pengamalan Sila ke-4",
+      "prompt": "Cara yang paling tepat untuk memilih ketua kelas bersama teman-teman adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dipilih oleh siswa yang paling kuat",
+        "Berebut kursi di depan kelas",
+        "Bermusyawarah dengan tertib",
+        "Marah jika teman tidak setuju"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Memilih ketua kelas lewat musyawarah atau pemungutan suara yang tertib adalah pengamalan sila keempat Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_011",
+      "topic": "Pengamalan Sila ke-5",
+      "prompt": "Sikap adil kepada semua teman tanpa membeda-bedakan sesuai dengan Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila kelima berbunyi 'Keadilan sosial bagi seluruh rakyat Indonesia', yang mengajarkan kita untuk bersikap adil.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pp_s1_sts_012",
+      "topic": "Semboyan Negara",
+      "prompt": "Semboyan 'Bhinneka Tunggal Ika' pada pita di kaki Garuda Pancasila mempunyai arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sama semua tanpa perbedaan",
+        "Hidup sendiri-sendiri",
+        "Cepat dan kuat selalu",
+        "Berbeda-beda tetapi tetap satu jua"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika berarti walaupun kita berbeda suku, bahasa, atau agama, kita tetap satu bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ipas_s1_sts_001",
+      "topic": "Bagian Tubuh Tumbuhan",
+      "prompt": "Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daun",
+        "Bunga",
+        "Akar",
+        "Buah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Akar berfungsi menyerap air serta zat hara dari tanah sekaligus menopang tubuh tumbuhan agar berdiri kokoh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_002",
+      "topic": "Fotosintesis",
+      "prompt": "Dalam proses fotosintesis, tumbuhan hijau menghasilkan karbohidrat (makanan) dan gas ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karbon dioksida",
+        "Oksigen",
+        "Nitrogen",
+        "Uap minyak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Fotosintesis memerlukan cahaya matahari, air, dan karbon dioksida untuk menghasilkan makanan bagi tumbuhan serta oksigen yang kita hirup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_003",
+      "topic": "Perkembangbiakan Tumbuhan",
+      "prompt": "Bagian bunga yang berfungsi sebagai alat perkembangbiakan jantan (menghasilkan serbuk sari) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Putik",
+        "Kelopak",
+        "Benang sari",
+        "Mahkota"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Benang sari menghasilkan serbuk sari (alat jantan), sedangkan putik adalah alat perkembangbiakan betina pada bunga.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_004",
+      "topic": "Zat dan Sifatnya",
+      "prompt": "Benda berikut yang bentuknya selalu mengikuti wadahnya tetapi volumenya tetap adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batu bata",
+        "Air minum",
+        "Pensil kayu",
+        "Penggaris besi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Air termasuk zat cair. Zat cair memiliki sifat bentuk berubah mengikuti wadahnya, namun volumenya tetap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_005",
+      "topic": "Perubahan Wujud Zat",
+      "prompt": "Es batu yang dibiarkan di atas meja lama-kelamaan berubah menjadi air. Perubahan wujud zat tersebut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membeku",
+        "Mencair",
+        "Menguap",
+        "Mengembun"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mencair adalah perubahan wujud dari benda padat (es batu) menjadi cair (air) karena menyerap panas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_006",
+      "topic": "Perubahan Wujud Zat",
+      "prompt": "Di pagi hari, kita sering melihat titik-titik air di permukaan daun meskipun malamnya tidak turun hujan. Peristiwa tersebut dinamakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menguap",
+        "Menyublim",
+        "Mengembun",
+        "Mencair"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengembun adalah perubahan wujud dari gas (uap air di udara) menjadi cair (titik-titik air) saat udara mendingin di malam/pagi hari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_007",
+      "topic": "Perubahan Wujud Zat",
+      "prompt": "Kapur barus (kamper) yang diletakkan di dalam lemari pakaian lama-kelamaan mengecil dan habis. Perubahan wujud padat menjadi gas ini disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyublim",
+        "Mengkristal",
+        "Membeku",
+        "Menguap"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menyublim adalah perubahan wujud langsung dari padat menjadi gas tanpa melewati wujud cair terlebih dahulu.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_008",
+      "topic": "Massa dan Volume",
+      "prompt": "Alat yang biasa digunakan untuk mengukur massa suatu benda (seperti beras atau buah) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penggaris",
+        "Termometer",
+        "Timbangan",
+        "Jam dinding"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Massa benda diukur menggunakan timbangan atau neraca dengan satuan seperti gram atau kilogram.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_009",
+      "topic": "Gaya Gesek",
+      "prompt": "Bagian bawah sepatu olahraga dibuat beralur kasar agar tidak mudah terpeleset saat berlari. Hal ini bertujuan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memperbesar gaya gesek",
+        "Menghilangkan gaya gravitasi",
+        "Memperkecil gaya gesek",
+        "Menimbulkan gaya magnet"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Permukaan yang kasar memperbesar gaya gesek antara sepatu dan lantai sehingga pelari tidak mudah tergelincir.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_010",
+      "topic": "Gaya Gravitasi",
+      "prompt": "Buah mangga yang sudah matang jatuh ke tanah dari pohonnya. Peristiwa tersebut disebabkan oleh adanya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gaya magnet",
+        "Gaya pegas",
+        "Gaya gravitasi bumi",
+        "Gaya listrik"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gaya gravitasi bumi menarik semua benda yang memiliki massa menuju ke arah pusat bumi (bawah).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    }
+  ]
+}

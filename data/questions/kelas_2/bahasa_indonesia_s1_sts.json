@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bindo_s1_sts_001",
+      "topic": "Kosakata Perasaan",
+      "prompt": "Edo mendapat hadiah buku cerita baru saat ulang tahun. Perasaan Edo kemungkinan besar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sedih",
+        "Senang",
+        "Takut",
+        "Marah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mendapat hadiah yang disukai pada hari ulang tahun biasanya membuat seseorang merasa senang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_002",
+      "topic": "Mengelola Perasaan",
+      "prompt": "Saat merasa marah karena mainanmu tidak sengaja tersenggol teman, sikap yang paling baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memukul teman dengan keras",
+        "Melempar semua mainan",
+        "Tarik napas pelan lalu bicara baik-baik",
+        "Mendorong teman sampai jatuh"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menarik napas dalam dan berbicara baik-baik membantu kita menjadi tenang dan menyelesaikan masalah dengan rukun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_003",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan huruf kapital yang tepat untuk nama orang dan awal kalimat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lani bermain bersama Sari.",
+        "lani bermain bersama sari.",
+        "Lani bermain bersama sari.",
+        "lani bermain bersama Sari."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital digunakan pada awal kalimat (Lani) dan huruf pertama nama orang (Sari).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_004",
+      "topic": "Tanda Baca Titik",
+      "prompt": "Kalimat berita seperti 'Ibu memasak sayur bayam di dapur' seharusnya diakhiri tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanya (?)",
+        "Seru (!)",
+        "Koma (,)",
+        "Titik (.)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat yang menyampaikan informasi atau berita selalu diakhiri dengan tanda titik (.).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_005",
+      "topic": "Memahami Teks Kesehatan",
+      "prompt": "Bacalah: 'Agar mata tetap sehat, kita sebaiknya membaca di tempat yang terang dan tidak terlalu dekat.' Apa manfaat membaca di tempat terang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat buku cepat rusak",
+        "Membuat mata cepat lelah",
+        "Menjaga kesehatan mata",
+        "Menghabiskan waktu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Teks menjelaskan bahwa membaca di tempat yang terang dilakukan agar mata tetap sehat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_006",
+      "topic": "Kata Tanya",
+      "prompt": "'... kamu berangkat ke sekolah setiap pagi?' Kata tanya yang tepat untuk menanyakan waktu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapan",
+        "Siapa",
+        "Di mana",
+        "Berapa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata tanya 'kapan' digunakan untuk menanyakan waktu. 'Siapa' untuk orang, 'di mana' untuk tempat, dan 'berapa' untuk jumlah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_007",
+      "topic": "Kata Tanya",
+      "prompt": "Untuk menanyakan tempat tinggal seorang teman, kata tanya yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengapa",
+        "Di mana",
+        "Siapa",
+        "Kapan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata tanya 'di mana' digunakan untuk menanyakan tempat atau lokasi, misalnya 'Di mana rumahmu?'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_008",
+      "topic": "Struktur Kalimat S-P-O",
+      "prompt": "Pada kalimat 'Budi membaca buku', kata yang berfungsi sebagai objek (benda yang dikenai tindakan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Budi",
+        "Membaca",
+        "Budi membaca",
+        "Buku"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Budi adalah subjek (pelaku), membaca adalah predikat (kegiatan), dan buku adalah objek (yang dibaca).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_009",
+      "topic": "Struktur Kalimat S-P-O",
+      "prompt": "Pada kalimat 'Kakak menyiram bunga', kata 'menyiram' berperan sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Predikat",
+        "Subjek",
+        "Objek",
+        "Tempat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata 'menyiram' menunjukkan kegiatan yang dilakukan Kakak, sehingga berperan sebagai predikat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_010",
+      "topic": "Menjaga Kesehatan",
+      "prompt": "Kebiasaan sehat yang sebaiknya dilakukan sebelum makan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain tanah tanpa alas kaki",
+        "Tidur sebentar di lantai",
+        "Mencuci tangan pakai sabun",
+        "Menonton TV dari jarak dekat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan pakai sabun dan air mengalir membantu menghilangkan kuman sebelum makanan masuk ke mulut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_011",
+      "topic": "Kosakata Perasaan",
+      "prompt": "Ketika harus tampil menyanyi di depan kelas untuk pertama kali, wajah Ardi memerah dan ia menunduk. Ardi mungkin merasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lapar",
+        "Malu",
+        "Marah",
+        "Mengantuk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Wajah memerah dan menunduk saat tampil di depan banyak orang adalah ciri perasaan malu atau gugup.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bindo_s1_sts_012",
+      "topic": "Memahami Isi Kalimat",
+      "prompt": "Bacalah: 'Tono rajin menggosok gigi pagi dan malam hari.' Pernyataan yang sesuai dengan kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tono tidak suka menggosok gigi",
+        "Tono menggosok gigi hanya siang hari",
+        "Tono hanya menggosok gigi saat sakit",
+        "Tono menggosok gigi dua kali sehari"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menggosok gigi pada pagi dan malam hari berarti Tono menggosok gigi dua kali sehari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

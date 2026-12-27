@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_mtk_s1_sts_001",
+      "topic": "Membilang 1-10",
+      "prompt": "Bilangan yang terletak tepat sesudah angka 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jika kita membilang maju: 5, 6, 7, 8, 9. Jadi, bilangan tepat sesudah 7 adalah 8.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_002",
+      "topic": "Nama Bilangan",
+      "prompt": "Nama bilangan untuk lambang 9 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Enam",
+        "Tujuh",
+        "Delapan",
+        "Sembilan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Angka 9 dibaca sembilan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_003",
+      "topic": "Lambang Bilangan",
+      "prompt": "Lambang bilangan untuk 'lima' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nama bilangan lima ditulis dengan lambang angka 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_004",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 4, 2, 5, 3 dari yang paling kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2, 3, 4, 5",
+        "5, 4, 3, 2",
+        "2, 4, 3, 5",
+        "3, 2, 4, 5"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dari yang paling kecil ke paling besar, urutannya adalah 2, lalu 3, 4, dan yang paling besar 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_005",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Bilangan berikut yang lebih besar dari 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Di antara 3, 5, 6, dan 8, hanya 8 yang letaknya sesudah 6 sehingga nilainya lebih besar dari 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_006",
+      "topic": "Membandingkan Banyak Benda",
+      "prompt": "Siti punya 4 jeruk, Budi punya 7 jeruk, Dina punya 6 jeruk, dan Rina punya 9 jeruk. Siapa yang jeruknya paling sedikit?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Budi",
+        "Siti",
+        "Dina",
+        "Rina"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bandingkan jumlah jeruk: 4 lebih kecil dari 6, 7, dan 9. Jadi, Siti yang memiliki jeruk paling sedikit.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_007",
+      "topic": "Mengurai Bilangan",
+      "prompt": "Bilangan 8 dapat diurai menjadi 5 dan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Hitung maju dari 5 sampai 8: 6, 7, 8. Ada 3 langkah, jadi 8 terdiri dari 5 dan 3 (5 + 3 = 8).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_008",
+      "topic": "Penjumlahan sampai 10",
+      "prompt": "Hasil dari 3 + 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mulai dari 3, lalu tambah 4 langkah maju: 4, 5, 6, 7. Jadi, 3 + 4 = 7.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_009",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Di atas meja ada 2 pensil merah dan 6 pensil biru. Berapa jumlah seluruh pensil di atas meja?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gabungkan semua pensil: 2 + 6 = 8. Jadi, jumlah seluruh pensil ada 8 buah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_010",
+      "topic": "Pengurangan sampai 10",
+      "prompt": "Hasil dari 9 - 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dari 9, hitung mundur 5 langkah: 8, 7, 6, 5, 4. Jadi, 9 - 5 = 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_011",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Rani mempunyai 10 permen. Ia memberikan 3 permen kepada adiknya. Sisa permen Rani sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Karena diberikan kepada adiknya, permen berkurang: 10 - 3 = 7. Sisa permen Rani adalah 7.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_012",
+      "topic": "Pengenalan Bilangan 0",
+      "prompt": "Ada 5 burung hinggap di dahan pohon. Tidak ada burung yang terbang pergi. Banyak burung di dahan sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0",
+        "5",
+        "4",
+        "1"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tidak ada yang terbang berarti berkurang 0. Jadi, 5 - 0 = 5. Burung di dahan tetap 5 ekor.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

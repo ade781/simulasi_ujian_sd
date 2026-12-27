@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_mtk_s1_sts_001",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 748, angka 4 menempati nilai tempat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satuan",
+        "Puluhan",
+        "Ratusan",
+        "Ribuan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pada bilangan 748, angka 7 adalah ratusan, angka 4 adalah puluhan (bernilai 40), dan angka 8 adalah satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_002",
+      "topic": "Bilangan Cacah sampai 1.000",
+      "prompt": "Lambang bilangan dari \"enam ratus tiga belas\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "631",
+        "603",
+        "613",
+        "316"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Enam ratus berarti 600 dan tiga belas berarti 13. Jika digabung menjadi 600 + 13 = 613.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_003",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 452, 425, 542, dan 245 dari yang terkecil ke yang terbesar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "245, 425, 452, 542",
+        "245, 452, 425, 542",
+        "425, 245, 452, 542",
+        "542, 452, 425, 245"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bandingkan ratusan dulu: 245 paling kecil, lalu 425 lebih kecil dari 452, dan 542 paling besar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_004",
+      "topic": "Penjumlahan Bilangan Cacah",
+      "prompt": "Hasil dari 347 + 285 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "522",
+        "622",
+        "632",
+        "642"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Satuan: 7 + 5 = 12 (tulis 2, simpan 1). Puluhan: 4 + 8 + 1 = 13 (tulis 3, simpan 1). Ratusan: 3 + 2 + 1 = 6. Jadi hasilnya 632.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_005",
+      "topic": "Pengurangan Bilangan Cacah",
+      "prompt": "Hasil dari 720 - 356 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "364",
+        "374",
+        "436",
+        "464"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Hitung bertahap: 720 - 300 = 420, lalu 420 - 50 = 370, lalu 370 - 6 = 364. Cek: 364 + 356 = 720.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_006",
+      "topic": "Soal Cerita Penjumlahan dan Pengurangan",
+      "prompt": "Di perpustakaan sekolah di Bantul terdapat 245 buku cerita. Bu Guru menambahkan 128 buku baru, lalu 63 buku dipinjam siswa. Banyak buku cerita di perpustakaan sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "290 buku",
+        "300 buku",
+        "310 buku",
+        "320 buku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan dulu: 245 + 128 = 373 buku. Lalu kurangi yang dipinjam: 373 - 63 = 310 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_007",
+      "topic": "Perkalian Dasar",
+      "prompt": "Hasil dari 8 × 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "48",
+        "54",
+        "56",
+        "63"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "8 × 7 artinya 7 dijumlahkan sebanyak 8 kali: 7 + 7 + 7 + 7 + 7 + 7 + 7 + 7 = 56.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_008",
+      "topic": "Pembagian Dasar",
+      "prompt": "Rani membawa 42 kue bakpia untuk dibagikan sama rata kepada 6 temannya. Banyak kue bakpia yang diterima setiap teman adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 kue",
+        "7 kue",
+        "8 kue",
+        "9 kue"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "42 ÷ 6 = 7 karena 6 × 7 = 42. Jadi setiap teman menerima 7 kue bakpia.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_009",
+      "topic": "Kalimat Matematika",
+      "prompt": "Bilangan yang tepat untuk mengisi titik-titik pada kalimat ... + 135 = 400 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "255",
+        "265",
+        "275",
+        "535"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Untuk mencari bilangan yang belum diketahui, kurangkan hasilnya: 400 - 135 = 265. Cek: 265 + 135 = 400.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_mtk_s1_sts_010",
+      "topic": "Soal Cerita Perkalian",
+      "prompt": "Di kios Pasar Bantul terdapat 5 keranjang salak pondoh. Setiap keranjang berisi 14 buah salak. Jumlah seluruh salak pondoh tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "60 buah",
+        "65 buah",
+        "70 buah",
+        "75 buah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "5 × 14 dapat dihitung dengan (5 × 10) + (5 × 4) = 50 + 20 = 70 buah salak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 1 DIY"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_mtk_s1_sts_001",
+      "topic": "Perkalian Pecahan",
+      "prompt": "Bu Rina merawat 3 petak kebun sayur di pekarangan rumahnya di Bantul. Setiap petak membutuhkan 2/5 kg pupuk organik. Banyak pupuk organik yang dibutuhkan seluruhnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 1/5 kg",
+        "5/5 kg",
+        "6/15 kg",
+        "2 3/5 kg"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalikan bilangan asli dengan pembilang: 3 × 2/5 = 6/5 kg. Diubah menjadi pecahan campuran menjadi 1 1/5 kg.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_002",
+      "topic": "Perkalian Pecahan",
+      "prompt": "Di dapur tersedia 3/4 liter minyak goreng. Sebanyak 2/3 bagian dari minyak goreng tersebut dipakai untuk menggoreng tempe. Volume minyak goreng yang digunakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/4 liter",
+        "1/2 liter",
+        "5/7 liter",
+        "6/7 liter"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalikan kedua pecahan: 3/4 × 2/3 = 6/12. Setelah disederhanakan (dibagi 6), hasilnya 1/2 liter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_003",
+      "topic": "Pembagian Pecahan",
+      "prompt": "Sebatang bambu sepanjang 6/7 meter dipotong sama panjang menjadi 3 bagian untuk membuat kerangka layang-layang. Panjang setiap potongan bambu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18/7 meter",
+        "3/7 meter",
+        "2/7 meter",
+        "2/21 meter"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "6/7 ÷ 3 = 6/7 × 1/3 = 6/21. Jika pembilang dan penyebut dibagi 3, diperoleh 2/7 meter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_004",
+      "topic": "Pembagian Pecahan",
+      "prompt": "Seorang perajin gerabah di Kasongan memiliki 6 kg tanah liat. Jika setiap vas kecil membutuhkan 3/4 kg tanah liat, banyak vas kecil yang dapat dibuat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 vas",
+        "5 vas",
+        "9 vas",
+        "8 vas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "6 ÷ 3/4 = 6 × 4/3 = 24/3 = 8 vas kecil.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_005",
+      "topic": "Soal Cerita Pecahan",
+      "prompt": "Seutas pita sepanjang 4 1/2 meter dipotong menjadi beberapa bagian sama panjang, masing-masing 3/4 meter. Banyak potongan pita yang dihasilkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 potongan",
+        "5 potongan",
+        "8 potongan",
+        "4 potongan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ubah 4 1/2 menjadi 9/2. Kemudian 9/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = 6 potongan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_006",
+      "topic": "Pecahan ke Desimal",
+      "prompt": "Dalam lomba lari di Alun-Alun Paseban, Dani sudah menempuh 3/8 dari seluruh jarak lintasan. Bentuk bilangan desimal dari 3/8 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0,325",
+        "0,375",
+        "0,380",
+        "0,625"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ubah penyebut menjadi 1.000 dengan mengalikan 125: (3 × 125) / (8 × 125) = 375/1.000 = 0,375.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_007",
+      "topic": "Mengurutkan Desimal",
+      "prompt": "Catatan waktu tempuh empat pelari SD (dalam detik) adalah Adi: 14,52; Beni: 14,25; Cita: 14,5; dan Dini: 14,205. Urutan pelari dari yang tercepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adi, Cita, Beni, Dini",
+        "Beni, Dini, Cita, Adi",
+        "Dini, Beni, Cita, Adi",
+        "Dini, Cita, Beni, Adi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pelari tercepat memiliki waktu paling kecil. Samakan tiga angka di belakang koma: 14,205 (Dini) < 14,250 (Beni) < 14,500 (Cita) < 14,520 (Adi).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_008",
+      "topic": "Operasi Desimal",
+      "prompt": "Dua karung beras masing-masing memiliki berat 12,75 kg dan 8,5 kg. Sebanyak 4,25 kg beras disumbangkan untuk kegiatan bakti sosial sekolah. Sisa beras yang ada adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16,5 kg",
+        "17,25 kg",
+        "16,75 kg",
+        "17 kg"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jumlah beras mula-mula = 12,75 + 8,5 = 21,25 kg. Sisa beras = 21,25 − 4,25 = 17 kg.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_009",
+      "topic": "Rasio",
+      "prompt": "Di sebuah kelas 6 terdapat 16 siswa laki-laki dan 20 siswa perempuan. Rasio banyak siswa laki-laki terhadap seluruh siswa di kelas tersebut dalam bentuk paling sederhana adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 : 9",
+        "4 : 5",
+        "5 : 9",
+        "2 : 3"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jumlah seluruh siswa = 16 + 20 = 36 siswa. Rasio siswa laki-laki : seluruh siswa = 16 : 36. Bagi keduanya dengan 4 menjadi 4 : 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_010",
+      "topic": "Rasio Senilai",
+      "prompt": "Untuk membuat 12 gelas wedang uwuh dibutuhkan 180 gram gula batu. Jika pedagang ingin membuat 20 gelas wedang uwuh dengan rasa yang sama, banyak gula batu yang diperlukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "280 gram",
+        "300 gram",
+        "320 gram",
+        "360 gram"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebutuhan per gelas = 180 ÷ 12 = 15 gram. Maka untuk 20 gelas dibutuhkan 20 × 15 = 300 gram gula batu.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_011",
+      "topic": "Perbandingan Jumlah dan Selisih",
+      "prompt": "Rasio umur Raka dan adiknya adalah 5 : 3. Jika jumlah umur mereka berdua 24 tahun, selisih umur Raka dan adiknya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 tahun",
+        "4 tahun",
+        "6 tahun",
+        "9 tahun"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah bagian rasio = 5 + 3 = 8. Nilai 1 bagian = 24 ÷ 8 = 3 tahun. Selisih rasio = 5 − 3 = 2 bagian, sehingga selisih umur = 2 × 3 = 6 tahun.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s1_sts_012",
+      "topic": "Rasio Harga Satuan",
+      "prompt": "Di koperasi sekolah, Paket A berisi 4 buku tulis seharga Rp18.000,00 dan Paket B berisi 6 buku tulis seharga Rp25.500,00. Jika Bu Guru ingin membeli 12 buku tulis dengan biaya paling hemat, pilihan terbaik beserta total harganya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 Paket A seharga Rp54.000,00",
+        "2 Paket B seharga Rp50.000,00",
+        "1 Paket A dan 1 Paket B seharga Rp43.500,00",
+        "2 Paket B seharga Rp51.000,00"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Untuk 12 buku: 3 Paket A = 3 × Rp18.000,00 = Rp54.000,00, sedangkan 2 Paket B = 2 × Rp25.500,00 = Rp51.000,00. Pilihan paling hemat adalah 2 Paket B seharga Rp51.000,00.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

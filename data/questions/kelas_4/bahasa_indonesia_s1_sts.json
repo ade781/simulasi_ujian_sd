@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bin_s1_sts_001",
+      "topic": "Kalimat Transitif",
+      "prompt": "Kalimat berikut yang termasuk kalimat transitif (memerlukan objek) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik menangis di kamar.",
+        "Raka menendang bola di lapangan.",
+        "Kakek duduk di teras rumah.",
+        "Burung gereja terbang tinggi."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat transitif memiliki objek setelah predikat. Pada \"Raka menendang bola di lapangan\", kata \"bola\" adalah objeknya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_002",
+      "topic": "Kalimat Intransitif",
+      "prompt": "Kalimat \"Nadia tidur dengan nyenyak\" termasuk kalimat intransitif karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak memiliki subjek",
+        "Tidak memerlukan objek",
+        "Menggunakan tanda tanya",
+        "Memiliki dua kata kerja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat intransitif adalah kalimat yang predikatnya tidak memerlukan objek. \"dengan nyenyak\" hanya keterangan cara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_003",
+      "topic": "Makna Kosakata",
+      "prompt": "Orang yang memiliki rasa takut berlebihan terhadap ketinggian atau tempat sempit disebut mengalami ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hobi",
+        "Bakat",
+        "Fobia",
+        "Alergi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Fobia adalah ketakutan yang sangat berlebihan terhadap benda atau keadaan tertentu yang sebenarnya tidak selalu berbahaya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_004",
+      "topic": "Homonim",
+      "prompt": "Perhatikan dua kalimat berikut!\n1) Paman memanen padi di sawah sampai bisa membeli motor baru.\n2) Ular kobra memiliki bisa yang sangat berbahaya.\n\nKata \"bisa\" pada kedua kalimat tersebut merupakan contoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sinonim",
+        "Antonim",
+        "Homonim",
+        "Akronim"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Homonim adalah kata yang sama penulisan dan pelafalannya, tetapi berbeda makna. \"Bisa\" dapat berarti \"dapat/mampu\" atau \"racun hewan\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_005",
+      "topic": "Awalan me- dan Peluluhan",
+      "prompt": "Kata dasar \"sapu\" jika diberi awalan \"me-\" akan berubah menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mesapu",
+        "mensapu",
+        "menyapu",
+        "mengsapu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata dasar yang diawali huruf k, t, s, atau p (luluh bila diikuti vokal) akan luluh ketika diberi awalan me-. Jadi me- + sapu = menyapu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_006",
+      "topic": "Awalan me- dan Peluluhan",
+      "prompt": "Kata dasar \"potong\" jika diberi awalan \"me-\" menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memotong",
+        "mempotong",
+        "menpotong",
+        "mepotong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf awal \"p\" diikuti huruf vokal \"o\" akan luluh saat diberi awalan me-, sehingga me- + potong menjadi \"memotong\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_007",
+      "topic": "Kalimat Majemuk Setara",
+      "prompt": "Kata hubung (konjungsi) yang tepat untuk menggabungkan dua kalimat \"Dito ingin bermain bola.\" dan \"Hujan turun sangat deras.\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dan",
+        "tetapi",
+        "atau",
+        "serta"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kedua kalimat menyatakan hal yang berlawanan (ingin bermain, namun hujan deras), sehingga kata hubung yang tepat adalah \"tetapi\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_008",
+      "topic": "Ide Pokok Paragraf",
+      "prompt": "Bacalah paragraf berikut!\n\"Gerabah Kasongan di Bantul terkenal hingga mancanegara. Para perajin membuat berbagai bentuk guci, vas bunga, dan hiasan dinding dari tanah liat. Banyak wisatawan datang untuk melihat langsung proses pembuatannya sekaligus membeli oleh-oleh.\"\n\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanah liat sulit ditemukan di Bantul",
+        "Gerabah Kasongan terkenal dan menarik wisatawan",
+        "Wisatawan hanya membeli makanan di Kasongan",
+        "Semua warga Bantul menjual guci"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama menjadi kalimat utama yang menjelaskan ketenaran gerabah Kasongan, lalu kalimat berikutnya menjelaskan produk dan daya tarik wisatawannya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_009",
+      "topic": "Menemukan Informasi Teks",
+      "prompt": "Untuk menghemat listrik di rumah, kita sebaiknya mematikan lampu saat siang hari dan mencabut pengisi daya ponsel setelah penuh. Berdasarkan kalimat tersebut, cara menghemat listrik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalakan televisi sepanjang malam",
+        "Membiarkan lampu menyala di siang hari",
+        "Mencabut pengisi daya ponsel setelah penuh",
+        "Membuka pintu kulkas terlalu lama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dalam bacaan disebutkan secara langsung dua cara menghemat listrik: mematikan lampu saat siang hari dan mencabut pengisi daya setelah penuh.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bin_s1_sts_010",
+      "topic": "Tanda Baca Koma",
+      "prompt": "Penggunaan tanda koma (,) yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli apel, jeruk, dan mangga di pasar.",
+        "Ibu, membeli apel jeruk dan mangga di pasar.",
+        "Ibu membeli, apel jeruk, dan mangga di pasar.",
+        "Ibu membeli apel jeruk dan, mangga di pasar."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tanda koma dipakai di antara unsur-unsur dalam suatu perincian, termasuk sebelum kata \"dan\" pada perincian lebih dari dua hal.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    }
+  ]
+}

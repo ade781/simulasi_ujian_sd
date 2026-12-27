@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ipas_s1_sts_001",
+      "topic": "Hewan Invertebrata dan Vertebrata",
+      "prompt": "Hewan berikut yang termasuk kelompok hewan bertulang belakang (vertebrata) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siput",
+        "Cacing tanah",
+        "Kupu-kupu",
+        "Kucing"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kucing memiliki tulang belakang di tubuhnya sehingga termasuk vertebrata. Siput, cacing tanah, dan kupu-kupu tidak memiliki tulang belakang (invertebrata).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_002",
+      "topic": "Ciri dan Bagian Tubuh Hewan",
+      "prompt": "Burung memiliki paruh yang bentuknya berbeda-beda. Bentuk paruh burung disesuaikan dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Warna bulunya",
+        "Jenis makanannya",
+        "Ukuran sarangnya",
+        "Suara kicauannya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bentuk paruh burung membantu burung mendapatkan makanannya, misalnya paruh runcing dan bengkok pada elang untuk mencabik daging.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_003",
+      "topic": "Jenis Makanan Hewan",
+      "prompt": "Kelinci, kambing, dan sapi dikelompokkan sebagai hewan herbivora karena makanannya berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daging hewan lain",
+        "Tumbuhan",
+        "Daging dan tumbuhan",
+        "Bangkai hewan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Herbivora adalah hewan pemakan tumbuhan seperti rumput, daun, dan sayuran. Pemakan daging disebut karnivora, dan pemakan keduanya disebut omnivora.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_004",
+      "topic": "Alat Gerak dan Penutup Tubuh Hewan",
+      "prompt": "Ikan dapat berenang dengan lancar di dalam air karena memiliki bagian tubuh berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sayap dan bulu",
+        "Sirip dan ekor",
+        "Kaki berselaput dan paruh",
+        "Antena dan cangkang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sirip membantu ikan menjaga keseimbangan dan berbelok, sedangkan ekor membantu mendorong tubuh ikan bergerak maju di air.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_005",
+      "topic": "Metamorfosis Sempurna",
+      "prompt": "Urutan siklus hidup kupu-kupu yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telur - kepompong - ulat - kupu-kupu",
+        "Telur - ulat - kepompong - kupu-kupu",
+        "Ulat - telur - kupu-kupu - kepompong",
+        "Telur - nimfa - kepompong - kupu-kupu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kupu-kupu mengalami metamorfosis sempurna dengan urutan: telur menetas menjadi ulat (larva), berubah menjadi kepompong (pupa), lalu keluar sebagai kupu-kupu dewasa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_006",
+      "topic": "Metamorfosis Tidak Sempurna",
+      "prompt": "Hewan berikut yang mengalami metamorfosis tidak sempurna (tanpa tahap kepompong) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nyamuk",
+        "Lalat",
+        "Belalang",
+        "Kupu-kupu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Belalang hanya melewati tahap telur, nimfa (belalang muda), dan dewasa tanpa melalui tahap kepompong. Nyamuk, lalat, dan kupu-kupu mengalami metamorfosis sempurna.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_007",
+      "topic": "Siklus Hidup Katak",
+      "prompt": "Saat masih berada pada tahap berudu (kecebong), anak katak hidup di air dan bernapas menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paru-paru",
+        "Insang",
+        "Trakea",
+        "Hidung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berudu hidup sepenuhnya di air seperti ikan sehingga bernapas dengan insang. Setelah dewasa, katak bernapas dengan paru-paru dan kulitnya yang lembap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_008",
+      "topic": "Perkembangbiakan Hewan",
+      "prompt": "Di kawasan pesisir Bantul seperti Pantai Samas, penyu dilestarikan karena populasinya makin berkurang. Penyu berkembang biak dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melahirkan anak di laut",
+        "Bertelur di pasir pantai",
+        "Membelah diri di karang",
+        "Bertunas di air laut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Penyu adalah hewan ovipar yang berkembang biak dengan cara bertelur. Induk penyu naik ke daratan untuk mengubur telurnya di pasir pantai yang hangat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_009",
+      "topic": "Siklus Hidup Tanpa Metamorfosis",
+      "prompt": "Siklus hidup ayam tidak mengalami metamorfosis karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayam tidak pernah bertelur",
+        "Bentuk anak ayam saat menetas mirip induknya",
+        "Anak ayam berubah menjadi kepompong terlebih dahulu",
+        "Ayam hanya bisa hidup di dalam air"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hewan yang tidak mengalami metamorfosis memiliki bentuk tubuh muda yang sudah menyerupai induknya, hanya ukurannya saja yang lebih kecil.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sts_010",
+      "topic": "Menjaga Kelestarian Hewan",
+      "prompt": "Tindakan berikut yang dapat menjaga kelestarian makhluk hidup di lingkungan sekitar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menangkap burung liar untuk dijual terus-menerus",
+        "Membuang sampah plastik ke sungai dekat sawah",
+        "Menjaga kebersihan sungai dan menanam pohon",
+        "Merusak sarang burung di halaman sekolah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sungai yang bersih dan banyaknya pohon menyediakan tempat tinggal serta sumber makanan yang sehat bagi hewan dan tumbuhan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ipas_s1_sts_001",
+      "topic": "Sistem Gerak Manusia",
+      "prompt": "Saat kamu melempar bola kasti atau memutar lengan ke segala arah, sendi yang berperan penting pada sambungan tulang lengan atas dan tulang belikat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sendi peluru",
+        "sendi engsel",
+        "sendi pelana",
+        "sendi putar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sendi peluru memungkinkan gerakan ke segala arah, misalnya terdapat pada bahu (lengan atas dengan belikat) dan panggul.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_002",
+      "topic": "Jenis Otot",
+      "prompt": "Otot yang bekerja secara tidak sadar, berbentuk gelendong, memiliki satu inti sel di tengah, dan terdapat pada dinding lambung serta usus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "otot lurik",
+        "otot polos",
+        "otot jantung",
+        "otot rangka"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Otot polos berbentuk gelendong, berinti satu di tengah, bekerja di luar kesadaran, dan menyusun organ dalam seperti lambung dan usus.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_003",
+      "topic": "Kelainan Sistem Gerak",
+      "prompt": "Seorang siswa sering membawa tas punggung terlalu berat hanya di satu bahu dan duduk dengan posisi tubuh miring ke samping. Kebiasaan tersebut dapat memicu kelainan tulang belakang yang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "lordosis",
+        "kifosis",
+        "skoliosis",
+        "osteoporosis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Skoliosis adalah kelainan tulang belakang yang melengkung ke samping (membentuk huruf S atau C), salah satunya dapat diperparah oleh postur duduk miring.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_004",
+      "topic": "Sistem Saraf",
+      "prompt": "Ketika tangan tidak sengaja menyentuh panci panas, tangan segera ditarik menjauh sebelum kita sempat berpikir lama. Gerakan cepat yang tidak disadari tersebut disebut gerak refleks dan pusat kendali utamanya berada pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tulang tengkorak",
+        "jantung",
+        "otot betis",
+        "sumsum tulang belakang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gerak refleks diproses secara cepat melalui sumsum tulang belakang agar tubuh segera terlindung dari bahaya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_005",
+      "topic": "Kedatangan Bangsa Eropa",
+      "prompt": "Bangsa Eropa datang ke Nusantara pada abad ke-16 dengan semboyan 3G (Gold, Glory, Gospel). Tujuan utama dari istilah \"Gold\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mencari kekayaan melalui perdagangan rempah-rempah",
+        "menyebarkan ajaran agama kepada penduduk lokal",
+        "memperoleh kejayaan dan kekuasaan politik",
+        "membangun jaringan sekolah modern di pedesaan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semboyan 3G berarti Gold (kekayaan, terutama rempah-rempah), Glory (kejayaan/kekuasaan), dan Gospel (penyebaran agama).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_006",
+      "topic": "Perlawanan Rakyat di DIY",
+      "prompt": "Perang Jawa (1825–1830) yang berlangsung sengit di wilayah Yogyakarta dan sekitarnya dipimpin oleh pahlawan nasional ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sultan Hasanuddin",
+        "Pangeran Diponegoro",
+        "Pattimura",
+        "Cut Nyak Dien"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Perang Jawa (1825–1830) dipimpin oleh Pangeran Diponegoro dari Kesultanan Yogyakarta dengan dukungan luas rakyat Jawa melawan pemerintah kolonial Belanda.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_007",
+      "topic": "Pergerakan Nasional",
+      "prompt": "Peristiwa Sumpah Pemuda pada tanggal 28 Oktober 1928 memiliki makna sangat penting bagi perjuangan kemerdekaan Indonesia karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menjadi awal datangnya kapal dagang Portugis di Maluku",
+        "mengakhiri perang dunia pertama di kawasan Eropa",
+        "menyatukan tekad para pemuda dalam satu tanah air, satu bangsa, dan satu bahasa Indonesia",
+        "menandai berdirinya kerajaan maritim pertama di Nusantara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sumpah Pemuda menumbuhkan semangat persatuan nasional melalui ikrar bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan, Bahasa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_008",
+      "topic": "Proklamasi Kemerdekaan",
+      "prompt": "Menjelang Proklamasi 17 Agustus 1945, golongan muda membawa Ir. Soekarno dan Drs. Moh. Hatta ke Rengasdengklok dengan tujuan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "meminta bantuan senjata dari tentara sekutu",
+        "membuat perjanjian dagang dengan pemerintah Jepang",
+        "merancang bendera negara bersama rakyat setempat",
+        "menjauhkan keduanya dari pengaruh Jepang agar proklamasi segera dilaksanakan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Peristiwa Rengasdengklok dilakukan agar Soekarno dan Hatta tidak terpengaruh pihak Jepang sehingga proklamasi kemerdekaan segera diputuskan atas kekuatan bangsa sendiri.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_009",
+      "topic": "Benua di Dunia",
+      "prompt": "Benua terbesar di dunia yang juga menjadi tempat letak geografis negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benua Asia",
+        "Benua Afrika",
+        "Benua Amerika",
+        "Benua Eropa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Asia merupakan benua terluas di dunia. Indonesia berada di kawasan Asia Tenggara, tepatnya di antara Benua Asia dan Australia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_010",
+      "topic": "Bentang Alam Dunia",
+      "prompt": "Negara Mesir di Benua Afrika dikenal dengan julukan \"Hadiah Sungai Nil\" karena sebagian besar penduduk dan lahan pertaniannya berada di sekitar lembah Sungai Nil. Hal tersebut menunjukkan pengaruh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "jenis bahasa daerah terhadap cuaca",
+        "kondisi geografis terhadap kehidupan dan mata pencaharian penduduk",
+        "jumlah penduduk terhadap letak benua",
+        "lagu kebangsaan terhadap bentuk pemerintahan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ketersediaan air tawar dan tanah subur di sepanjang Sungai Nil memengaruhi pola permukiman serta aktivitas pertanian masyarakat Mesir.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_011",
+      "topic": "Perbedaan Kondisi Geografis Negara",
+      "prompt": "Belanda memiliki sebagian wilayah daratan yang berada lebih rendah daripada permukaan laut. Untuk mencegah banjir dan memanfaatkan lahan, masyarakat Belanda membangun teknologi tradisional dan modern berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rumah panggung dari bambu di atas gunung berapi",
+        "kanal lava untuk mengairi gurun pasir",
+        "tanggul laut (polder) dan kincir angin untuk memompa air",
+        "jembatan gantung antar pulau di samudra es"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Masyarakat Belanda beradaptasi dengan daratan rendah melalui sistem tanggul (dike), polder, dan pompa/kincir angin untuk mengeringkan serta melindungi lahan dari air laut.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_012",
+      "topic": "Menjaga Kesehatan Sistem Gerak",
+      "prompt": "Manakah kombinasi kebiasaan hidup sehat yang paling tepat untuk menjaga kekuatan tulang dan kelenturan sendi sejak usia SD?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Begadang bermain gawai dan menghindari sinar matahari pagi",
+        "Duduk membungkuk saat menulis dan jarang minum air putih",
+        "Mengonsumsi makanan manis berlebihan tanpa berolahraga",
+        "Mengonsumsi makanan berkalsium, berjemur sinar matahari pagi, dan rutin berolahraga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalsium menguatkan tulang, sinar matahari pagi membantu pembentukan vitamin D untuk penyerapan kalsium, dan olahraga rutin menjaga kelenturan sendi serta kekuatan otot.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

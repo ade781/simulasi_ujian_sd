@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "aspd_tka",
+  "exam_label": "Try Out / TKA / TKAD (ASPD)",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 35,
+    "duration_minutes": 120
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 15
+  },
+  "questions": [
+    {
+      "id": "k6_ipas_s2_tka_001",
+      "topic": "Rantai Makanan dan Ekosistem",
+      "prompt": "Di ekosistem sawah terdapat rantai makanan: padi → tikus → ular → elang. Apabila populasi ular menurun drastis akibat perburuan liar, dampak yang paling mungkin terjadi dalam waktu dekat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "populasi tikus meningkat sehingga hasil panen padi menurun",
+        "populasi elang bertambah sangat pesat",
+        "populasi padi langsung melimpah tanpa gangguan hama",
+        "populasi tikus ikut punah pada hari yang sama"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ular merupakan predator tikus. Jika ular berkurang, tikus berkembang biak cepat sehingga memakan lebih banyak padi dan menurunkan panen.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_002",
+      "topic": "Adaptasi Makhluk Hidup",
+      "prompt": "Pohon jati menggugurkan daunnya pada musim kemarau panjang. Tujuan adaptasi tingkah laku tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mempercepat penyerapan air hujan dari udara",
+        "mengurangi penguapan air dari tubuh tumbuhan",
+        "menarik serangga pemakan daun datang lebih banyak",
+        "memperbanyak biji baru melalui daun yang jatuh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat kemarau persediaan air berkurang. Menggugurkan daun memperkecil luas penguapan sehingga pohon jati tetap bertahan hidup.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_003",
+      "topic": "Perubahan Wujud Benda",
+      "prompt": "Di bagian luar gelas kaca yang berisi air es muncul titik-titik air. Peristiwa perubahan wujud tersebut sama dengan proses ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mentega yang meleleh di atas wajan panas",
+        "kapur barus di lemari yang makin lama mengecil",
+        "terbentuknya embun di dedaunan pada pagi hari",
+        "air dalam panci yang habis karena terus dididihkan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Titik air di luar gelas es terjadi karena peristiwa mengembun (uap air di udara berubah menjadi cair saat terkena permukaan dingin), sama seperti embun pagi.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_004",
+      "topic": "Perpindahan Kalor",
+      "prompt": "Saat memasak sayur menggunakan sendok logam yang dibiarkan di dalam panci panas, gagang sendok lama-kelamaan ikut terasa panas. Peristiwa perpindahan panas melalui zat padat tanpa disertai perpindahan partikelnya disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "radiasi",
+        "konveksi",
+        "penguapan",
+        "konduksi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Konduksi adalah perpindahan kalor melalui zat perantara (biasanya logam/zat padat) tanpa diikuti perpindahan partikel zat perantaranya.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_005",
+      "topic": "Sifat Cahaya",
+      "prompt": "Sebatang pensil yang dicelupkan miring ke dalam gelas berisi air jernih tampak seperti patah di batas permukaan air. Peristiwa tersebut membuktikan sifat cahaya, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "cahaya dapat dibiaskan",
+        "cahaya dapat dipantulkan sempurna oleh kertas",
+        "cahaya tidak dapat menembus benda bening",
+        "cahaya selalu berbelok saat melewati ruang hampa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pensil tampak patah karena pembiasan cahaya (refraksi): arah rambat cahaya berbelok ketika melewati dua medium berbeda kerapatan (air dan udara).",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_006",
+      "topic": "Gaya dan Gerak",
+      "prompt": "Permukaan ban sepeda motor dan mobil dibuat beralur kasar (bermotif). Tujuan utama pembuatan alur pada ban tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mengurangi massa kendaraan agar lebih ringan",
+        "memperbesar gaya gesek agar kendaraan tidak mudah tergelincir di jalan licin",
+        "memperbesar gaya gravitasi ke samping saat berbelok",
+        "menghilangkan bunyi mesin saat melaju kencang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Alur kasar pada ban memperbesar gaya gesek dengan permukaan jalan sehingga kendaraan lebih stabil dan tidak selip saat direm atau melewati jalan basah.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_007",
+      "topic": "Rangkaian Listrik",
+      "prompt": "Keunggulan utama penggunaan rangkaian listrik paralel dibandingkan rangkaian seri pada instalasi lampu rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membutuhkan kabel jauh lebih sedikit dan tanpa sakelar",
+        "semua lampu harus menyala dan mati secara bersamaan",
+        "jika satu lampu padam atau putus, lampu di cabang lain tetap menyala",
+        "arus listrik dari baterai tidak akan pernah habis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada rangkaian paralel, setiap lampu berada pada cabang sendiri sehingga jika satu lampu rusak, arus tetap mengalir ke lampu lain dan nyalanya tetap terang.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_008",
+      "topic": "Rotasi Bumi",
+      "prompt": "Ketika di Kabupaten Bantul (WIB) menunjukkan pukul 07.00 pagi, di Kota Jayapura (WIT) sudah menunjukkan pukul 09.00 pagi. Peristiwa perbedaan waktu tersebut disebabkan oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "revolusi Bulan mengelilingi Bumi setiap bulan",
+        "perubahan jarak Bumi terhadap Planet Mars",
+        "terjadinya gerhana Matahari total setiap tahun",
+        "rotasi Bumi pada porosnya dari barat ke timur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bumi berputar pada porosnya (rotasi) dari barat ke timur selama sekitar 24 jam, sehingga wilayah lebih timur mengalami matahari terbit dan waktu lebih awal.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_009",
+      "topic": "Gerhana",
+      "prompt": "Gerhana Matahari terjadi ketika posisi benda langit berada dalam satu garis lurus dengan urutan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matahari – Bulan – Bumi",
+        "Matahari – Bumi – Bulan",
+        "Bulan – Matahari – Bumi",
+        "Bumi – Matahari – Planet Venus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pada gerhana Matahari, Bulan berada di antara Matahari dan Bumi sehingga cahaya Matahari yang menuju Bumi terhalang oleh Bulan.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_010",
+      "topic": "Energi Terbarukan",
+      "prompt": "Di kawasan pesisir selatan seperti Bantul, hembusan angin laut cukup kuat dan berlangsung hampir sepanjang tahun. Energi alternatif paling ramah lingkungan yang dapat dikembangkan dari kondisi tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pembangkit Listrik Tenaga Batu Bara (PLTU)",
+        "Pembangkit Listrik Tenaga Bayu/Angin (PLTB)",
+        "Pembangkit Listrik Tenaga Diesel berbahan solar",
+        "pembakaran sampah plastik secara terbuka"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "PLTB memanfaatkan energi gerak angin yang terbarukan dan tidak menghasilkan emisi gas rumah kaca saat beroperasi.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_011",
+      "topic": "Globalisasi dan Budaya Indonesia",
+      "prompt": "Sikap bijak seorang pelajar Indonesia di tengah arus globalisasi agar budaya lokal seperti batik dan kesenian wayang tetap lestari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menolak seluruh teknologi modern termasuk internet pendidikan",
+        "meniru semua budaya luar tanpa menyaring nilai-nilainya",
+        "menggunakan produk lokal serta memperkenalkan budaya daerah melalui media digital",
+        "menganggap kesenian daerah kuno dan tidak penting dipelajari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Globalisasi dapat dimanfaatkan secara positif dengan memadukan teknologi digital untuk mempromosikan serta melestarikan warisan budaya lokal.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_012",
+      "topic": "Kerja Sama Internasional (ASEAN)",
+      "prompt": "Pertukaran pelajar dan pemberian beasiswa antarnegara anggota ASEAN merupakan contoh bentuk kerja sama ASEAN di bidang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pertahanan dan keamanan militer",
+        "eksplorasi tambang lepas pantai",
+        "penetapan tarif bea cukai barang",
+        "sosial budaya dan pendidikan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Program pertukaran pelajar dan beasiswa antarnegara anggota bertujuan meningkatkan kualitas sumber daya manusia di bidang pendidikan serta sosial budaya.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    }
+  ]
+}

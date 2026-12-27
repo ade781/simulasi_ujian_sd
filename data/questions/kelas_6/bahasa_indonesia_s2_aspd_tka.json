@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "aspd_tka",
+  "exam_label": "Try Out / TKA / TKAD (ASPD)",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 40,
+    "duration_minutes": 120
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 15
+  },
+  "questions": [
+    {
+      "id": "k6_bindo_s2_tka_001",
+      "topic": "Makna Kata dan Sinonim",
+      "prompt": "Bacalah kalimat berikut!\n\"Kerja bakti membersihkan saluran irigasi itu dilakukan untuk mengantisipasi datangnya banjir saat musim hujan.\"\nMakna kata \"mengantisipasi\" dalam kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bersiap-siap mencegah kemungkinan buruk yang akan terjadi",
+        "menunggu datangnya bantuan setelah peristiwa selesai",
+        "mencatat jumlah kerugian akibat peristiwa alam",
+        "membiarkan keadaan alam berjalan tanpa campur tangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menurut KBBI, mengantisipasi berarti memperhitungkan atau bersiap-siap menghadapi hal yang mungkin terjadi agar dampak buruk dapat dicegah.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_002",
+      "topic": "Antonim Kontekstual",
+      "prompt": "\"Sungai di desa itu dahulu jernih, namun kini menjadi ... akibat pembuangan limbah rumah tangga secara sembarangan.\"\nAntonim kata \"jernih\" yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dangkal",
+        "keruh",
+        "tenang",
+        "dingin"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Antonim (lawan kata) dari \"jernih\" yang sesuai konteks air sungai adalah \"keruh\".",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_003",
+      "topic": "Jenis Paragraf",
+      "prompt": "Bacalah paragraf berikut!\n\"Di sudut halaman sekolah terdapat pohon mangga yang rindang. Batangnya kokoh dengan kulit berwarna cokelat tua. Daunnya rimbun sehingga menciptakan keteduhan saat jam istirahat. Di antara dahannya tampak beberapa buah mangga yang mulai menguning.\"\nJenis paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "persuasi",
+        "argumentasi",
+        "deskripsi",
+        "narasi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Paragraf deskripsi menggambarkan ciri fisik suatu objek secara terperinci (batang, kulit, daun, buah) sehingga pembaca seolah dapat melihatnya langsung.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_004",
+      "topic": "Simpulan Paragraf",
+      "prompt": "Bacalah teks berikut!\n\"Setiap hari Minggu, warga dusun memilah sampah rumah tangga menjadi organik dan anorganik. Sampah organik diolah menjadi kompos untuk kebun warga, sedangkan botol plastik disetor ke bank sampah. Kini lingkungan dusun menjadi lebih bersih dan warga memperoleh tambahan kas.\"\nSimpulan yang paling tepat dari teks tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Warga dusun hanya mau bekerja sama jika mendapat upah besar.",
+        "Sampah anorganik lebih cepat busuk dibandingkan sampah organik.",
+        "Bank sampah di dusun itu melarang penggunaan botol plastik.",
+        "Pengelolaan sampah secara terpilah membuat lingkungan bersih dan bermanfaat secara ekonomi."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Simpulan menggabungkan gagasan utama paragraf: pemilahan sampah menghasilkan lingkungan bersih sekaligus manfaat ekonomi berupa tambahan kas warga.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_005",
+      "topic": "Amanat Cerita",
+      "prompt": "Bacalah fabel singkat berikut!\n\"Semut terus mengumpulkan biji-bijian selama musim kemarau meskipun Belalang terus mengejeknya sambil bernyanyi. Ketika musim hujan tiba dan makanan sulit dicari, Belalang kelaparan. Semut lalu berbagi sedikit makanan dan menasihatinya agar rajin bersiap sejak awal.\"\nAmanat dari cerita tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bekerjalah dengan tekun dan persiapkan kebutuhan untuk masa depan.",
+        "Bernyanyi sepanjang hari jauh lebih baik daripada menyimpan makanan.",
+        "Jangan pernah membantu teman yang pernah mengejek kita.",
+        "Menunggu musim hujan tiba adalah waktu terbaik untuk mulai bekerja."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Amanat cerita mengajak pembaca untuk rajin berusaha dan mempersiapkan diri menghadapi masa sulit seperti yang dilakukan Semut.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_006",
+      "topic": "Prediksi Kejadian",
+      "prompt": "Bacalah penggalan cerita!\n\"Niko tidak pernah memeriksa rantai sepedanya sebelum berangkat sekolah. Pagi ini ia mendengar bunyi berdecit keras dari roda belakang, tetapi ia tetap memacu sepedanya menuruni jalanan terjal.\"\nPeristiwa yang paling mungkin terjadi selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Niko menjadi juara lomba sepeda santai tingkat kecamatan.",
+        "Rantai sepeda Niko putus atau lepas sehingga ia berisiko terjatuh.",
+        "Sepeda Niko berubah menjadi lebih cepat tanpa suara apa pun.",
+        "Jalanan terjal berubah menjadi jalan rata beraspal halus."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berdasarkan petunjuk sebab-akibat (rantai tak diperiksa, bunyi berdecit keras, melaju kencang di turunan), masalah teknis pada sepeda sangat mungkin terjadi.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_007",
+      "topic": "Melengkapi Pantun",
+      "prompt": "Perhatikan pantun rumpang berikut!\nPergi ke pasar membeli pepaya,\nJangan lupa membeli srikaya.\n.........................................,\n.........................................\nBaris isi yang paling tepat untuk melengkapi pantun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jadilah anak yang rajin belajar,\nAgar tercapai semua cita.",
+        "Kalau kamu selalu bermalas,\nUang jajanmu pasti bertambah.",
+        "Rajinlah membaca sepanjang masa,\nKelak berguna bagi nusa bangsa.",
+        "Janganlah takut pada rintangan,\nTidurlah siang di atas dipan."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sampiran berima akhir \"-ya\" (pepaya, srikaya). Baris \"Rajinlah membaca sepanjang masa, / Kelak berguna bagi nusa bangsa.\" memiliki rima \"a-a\" (-sa) dan isi nasihat yang padu.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_008",
+      "topic": "Makna Puisi",
+      "prompt": "Bacalah bait puisi berikut!\n\"Keringat menetes di bawah terik,\nTak kenal lelah mengayunkan cangkul,\nDemi sebutir nasi di meja makan,\nKau tak pernah mengeluh, Ayah.\"\nIsi bait puisi tersebut menggambarkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "suasana liburan keluarga di pegunungan",
+        "keindahan sawah saat matahari terbenam",
+        "kegembiraan anak bermain layang-layang",
+        "perjuangan dan kerja keras seorang ayah untuk keluarga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Frasa \"keringat menetes\", \"tak kenal lelah mengayunkan cangkul\", dan \"demi sebutir nasi\" menggambarkan pengorbanan dan kerja keras ayah menafkahi keluarga.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_009",
+      "topic": "Kalimat Efektif",
+      "prompt": "Manakah kalimat di bawah ini yang merupakan kalimat efektif?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siswa kelas enam sedang mengikuti simulasi ujian di aula sekolah.",
+        "Para siswa-siswa kelas enam saling bergotong royong bersama-sama.",
+        "Demi untuk memperoleh nilai baik, maka ia harus rajin belajar.",
+        "Kepada seluruh peserta lomba diharapkan segera masuk ke ruangan."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat efektif hemat kata dan tidak rancu. Pilihan lain memiliki pemborosan kata: \"para siswa-siswa\", \"demi untuk\", serta penggunaan kata \"kepada\" sebelum subjek.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_010",
+      "topic": "Kata Berimbuhan",
+      "prompt": "\"Ibu sedang ... pakaian di halaman belakang ketika hujan turun rintik-rintik.\"\nKata berimbuhan yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menjemurkan",
+        "menjemur",
+        "terjemur",
+        "dijemuri"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat tersebut membutuhkan kata kerja aktif transitif (melakukan pekerjaan terhadap objek \"pakaian\"), yaitu \"menjemur\".",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_011",
+      "topic": "Ejaan (Huruf Kapital)",
+      "prompt": "Penulisan huruf kapital yang tepat sesuai EYD V terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hari senin nanti kami akan berkunjung ke candi Prambanan.",
+        "Paman membeli batik tulis asli Yogyakarta di Jalan malioboro.",
+        "Sungai Opak mengalir melewati wilayah Kabupaten Bantul.",
+        "Keluarga Dina merayakan hari Kemerdekaan di desa."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nama unsur geografis yang diikuti nama diri ditulis kapital (Sungai Opak, Kabupaten Bantul). Pada opsi lain terdapat kesalahan seperti \"senin\", \"candi\", \"malioboro\", dan \"hari Kemerdekaan\".",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    },
+    {
+      "id": "k6_bindo_s2_tka_012",
+      "topic": "Peribahasa",
+      "prompt": "Rani selalu menganggap pendapatnya paling benar dan sering meremehkan ide teman-temannya, padahal pengetahuannya masih terbatas. Peribahasa yang sesuai untuk menggambarkan sikap Rani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air tenang menghanyutkan",
+        "Besar pasak daripada tiang",
+        "Sedia payung sebelum hujan",
+        "Tong kosong nyaring bunyinya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "\"Tong kosong nyaring bunyinya\" menggambarkan orang yang sedikit ilmunya tetapi banyak bicara atau suka menyombongkan diri.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa Indonesia SD DIY"
+    }
+  ]
+}

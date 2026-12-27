@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_pp_s1_sts_001",
+      "topic": "Lambang Negara",
+      "prompt": "Lambang negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Burung Elang",
+        "Garuda Pancasila",
+        "Bendera Putih",
+        "Burung Merpati"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lambang negara Indonesia adalah burung Garuda Pancasila dengan perisai di dadanya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_002",
+      "topic": "Bendera Negara",
+      "prompt": "Warna bendera negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Putih dan Merah",
+        "Merah dan Kuning",
+        "Merah dan Putih",
+        "Biru dan Putih"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bendera negara Indonesia disebut Sang Merah Putih, berwarna merah di bagian atas dan putih di bagian bawah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_003",
+      "topic": "Simbol Sila ke-1",
+      "prompt": "Simbol sila pertama Pancasila (Ketuhanan Yang Maha Esa) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang",
+        "Rantai",
+        "Pohon Beringin",
+        "Kepala Banteng"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sila pertama Pancasila berbunyi 'Ketuhanan Yang Maha Esa' dan memiliki simbol bintang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_004",
+      "topic": "Bunyi Sila ke-2",
+      "prompt": "Sila kedua Pancasila yang bersimbol rantai berbunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan Indonesia",
+        "Ketuhanan Yang Maha Esa",
+        "Keadilan sosial bagi seluruh rakyat Indonesia",
+        "Kemanusiaan yang adil dan beradab"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rantai adalah simbol sila kedua Pancasila yang berbunyi 'Kemanusiaan yang adil dan beradab'.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_005",
+      "topic": "Simbol Sila ke-3",
+      "prompt": "Simbol sila ketiga Pancasila 'Persatuan Indonesia' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Padi dan Kapas",
+        "Pohon Beringin",
+        "Bintang",
+        "Rantai"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pohon beringin merupakan simbol sila ketiga Pancasila yang bermakna tempat berteduh dan bersatu.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_006",
+      "topic": "Simbol Sila ke-4 dan ke-5",
+      "prompt": "Simbol 'Padi dan Kapas' merupakan lambang Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Padi dan kapas adalah simbol sila kelima Pancasila: Keadilan sosial bagi seluruh rakyat Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_007",
+      "topic": "Penerapan Sila ke-1",
+      "prompt": "Sebelum mulai makan bersama di rumah, sebaiknya kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berdoa terlebih dahulu",
+        "Langsung berebut lauk",
+        "Berbicara keras",
+        "Berdiri sambil berjalan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berdoa sebelum makan adalah bentuk syukur kepada Tuhan sesuai sila pertama Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_008",
+      "topic": "Lagu Kebangsaan",
+      "prompt": "Judul lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Balonku",
+        "Pelangi-Pelangi",
+        "Indonesia Raya",
+        "Bintang Kecil"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lagu kebangsaan negara Indonesia adalah 'Indonesia Raya' ciptaan W.R. Supratman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_009",
+      "topic": "Aturan di Rumah",
+      "prompt": "Saat hendak berangkat ke sekolah, aturan baik yang harus dilakukan kepada orang tua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berangkat diam-diam",
+        "Berpamitan dengan sopan",
+        "Berteriak di pintu",
+        "Meninggalkan rumah terbuka"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berpamitan kepada orang tua membuat orang tua tenang dan merupakan wujud sikap hormat di rumah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_010",
+      "topic": "Aturan di Rumah",
+      "prompt": "Setelah selesai bermain di ruang tamu, mainan yang berserakan sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dibiarkan di lantai",
+        "Disembunyikan di bawah meja",
+        "Disuruh adik merapikan sendiri",
+        "Dirapikan kembali ke tempatnya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Merapikan mainan sendiri menjaga rumah tetap bersih, rapi, dan tidak membuat orang lain tersandung.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_011",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Contoh perbuatan mematuhi aturan di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Datang tepat waktu ke sekolah",
+        "Membuang sampah di kolong meja",
+        "Tidur saat guru mengajar",
+        "Mencoret-coret tembok kelas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Datang tepat waktu ke sekolah menunjukkan sikap disiplin dan patuh terhadap aturan sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pp_s1_sts_012",
+      "topic": "Manfaat Mematuhi Aturan",
+      "prompt": "Jika semua anggota keluarga mematuhi aturan di rumah, suasana rumah akan menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berantakan dan ramai",
+        "Menakutkan",
+        "Nyaman dan rukun",
+        "Sangat kotor"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aturan dibuat supaya semua orang hidup tertib, aman, nyaman, dan saling rukun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

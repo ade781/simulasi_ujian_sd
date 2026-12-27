@@ -1,5 +1,7 @@
 --!strict
 
+local Types = require(script.Parent.Types)
+
 export type SubjectDef = {
 	code: string,
 	label: string,
@@ -14,19 +16,25 @@ export type ExamTypeDef = {
 
 local Config = {
 	GAME_TITLE = "Simulasi Ujian SD (Bantul, DIY)",
+	SCHOOL_NAME = "SD Negeri Cimpon",
+	SCHOOL_NPSN = "20400659",
 	MIN_GRADE = 1,
 	MAX_GRADE = 6,
 	STUDS_PER_METER = 3.57,
+	FLOOR_ELEVATION_M = 0.75,
+	STEP_COUNT_DEFAULT = 5,
+	DATASTORE_NAME = "SimulasiUjianSD_v1",
+	EXAM_PROMPT_MAX_DISTANCE = 10,
 
-	SEMESTERS = { 1, 2 },
+	SEMESTERS = table.freeze({ 1, 2 }),
 
-	EXAM_TYPES = {
+	EXAM_TYPES = table.freeze({
 		{ code = "sts", label = "UTS / STS" },
 		{ code = "sas", label = "UAS / SAS" },
-		{ code = "aspd_tka", label = "Try Out / ASPD / TKA Daerah", onlyGrade = 6 },
-	} :: { ExamTypeDef },
+		{ code = "aspd_tka", label = "Try Out / TKA / TKAD (ASPD)", onlyGrade = 6 },
+	}) :: { ExamTypeDef },
 
-	SUBJECTS = {
+	SUBJECTS = table.freeze({
 		{ code = "matematika", label = "Matematika" },
 		{ code = "bahasa_indonesia", label = "Bahasa Indonesia" },
 		{ code = "ipas", label = "IPAS", note = "Kelas 1-2 pengenalan sekitar/tematik" },
@@ -36,19 +44,81 @@ local Config = {
 		{ code = "pai", label = "PAI", note = "Pendidikan Agama Islam" },
 		{ code = "sbdp", label = "SBdP / Seni Budaya" },
 		{ code = "pjok", label = "PJOK / Penjas" },
-	} :: { SubjectDef },
+	}) :: { SubjectDef },
 
-	QUICK_MODE = {
+	QUICK_MODE = table.freeze({
 		questionCount = 10,
-		durationMinutesByGrade = {
+		durationMinutesByGrade = table.freeze({
 			[1] = 10,
 			[2] = 10,
 			[3] = 10,
 			[4] = 12,
 			[5] = 12,
 			[6] = 12,
+		}),
+	}),
+
+	ROOM_GRADE_MAP = table.freeze({
+		kelas_1 = 1,
+		kelas_2 = 2,
+		kelas_3 = 3,
+		kelas_4 = 4,
+		kelas_5 = 5,
+		kelas_6 = 6,
+	}),
+
+	DEFAULT_PREFERENCES = table.freeze({
+		audioVolume = 0.7,
+		textScale = 1.0,
+	}) :: Types.PlayerPreferences,
+
+	ACHIEVEMENTS = table.freeze({
+		{
+			id = "first_exam",
+			title = "Ujian Pertama",
+			description = "Menyelesaikan simulasi ujian pertama di SD Negeri Cimpon.",
 		},
-	},
+		{
+			id = "perfect_score",
+			title = "Nilai Sempurna",
+			description = "Meraih skor 100 pada sebuah paket ujian.",
+		},
+		{
+			id = "grade_1_master",
+			title = "Juara Kelas 1",
+			description = "Meraih skor minimal 80 pada ujian Kelas 1.",
+		},
+		{
+			id = "grade_2_master",
+			title = "Juara Kelas 2",
+			description = "Meraih skor minimal 80 pada ujian Kelas 2.",
+		},
+		{
+			id = "grade_3_master",
+			title = "Juara Kelas 3",
+			description = "Meraih skor minimal 80 pada ujian Kelas 3.",
+		},
+		{
+			id = "grade_4_master",
+			title = "Juara Kelas 4",
+			description = "Meraih skor minimal 80 pada ujian Kelas 4.",
+		},
+		{
+			id = "grade_5_master",
+			title = "Juara Kelas 5",
+			description = "Meraih skor minimal 80 pada ujian Kelas 5.",
+		},
+		{
+			id = "grade_6_master",
+			title = "Juara Kelas 6",
+			description = "Meraih skor minimal 80 pada ujian Kelas 6.",
+		},
+		{
+			id = "aspd_fighter",
+			title = "Pejuang ASPD",
+			description = "Menyelesaikan Try Out / TKA / TKAD (ASPD) Kelas 6.",
+		},
+	}) :: { Types.AchievementDef },
 }
 
 return table.freeze(Config)

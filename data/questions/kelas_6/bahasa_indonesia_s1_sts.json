@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_bindo_s1_sts_001",
+      "topic": "Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Desa Kasongan di Bantul terkenal sebagai sentra kerajinan gerabah. Setiap hari, para perajin membentuk tanah liat menjadi guci, vas bunga, hingga patung hias. Hasil karya mereka tidak hanya dipasarkan di Yogyakarta, tetapi juga diekspor ke berbagai negara.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Desa Kasongan sebagai sentra kerajinan gerabah terkenal",
+        "Cara perajin membentuk guci dari tanah liat",
+        "Daftar negara tujuan ekspor gerabah Bantul",
+        "Alasan harga gerabah Kasongan sangat terjangkau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat utama berada di awal paragraf yang menjelaskan bahwa Desa Kasongan terkenal sebagai sentra kerajinan gerabah. Kalimat berikutnya merupakan kalimat penjelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_002",
+      "topic": "Unsur Intrinsik Cerita",
+      "prompt": "Bacalah penggalan cerita berikut!\n\"Meskipun tasnya sudah usang, Sinta tetap rajin menyisihkan uang jajannya untuk membeli buku cerita bekas. Ketika teman-temannya mengajak membeli mainan mahal, Sinta hanya tersenyum dan berkata bahwa ilmu lebih ia butuhkan.\"\nSifat tokoh Sinta dalam penggalan cerita tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sombong dan pemboros",
+        "hemat dan gemar belajar",
+        "pemalu dan penakut",
+        "ceroboh dan mudah menyerah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sinta menyisihkan uang jajannya (hemat) dan lebih memilih membeli buku daripada mainan (gemar belajar).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_003",
+      "topic": "Informasi Formulir",
+      "prompt": "Pada formulir pendaftaran lomba baca puisi tertulis kolom: \"Tempat, Tanggal Lahir: ..................\". Data yang paling tepat untuk mengisi kolom tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jalan Pemuda Nomor 12, Bantul",
+        "Kelas VI SDN Cimpon",
+        "Bantul, 14 Mei 2014",
+        "Membaca dan melukis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kolom \"Tempat, Tanggal Lahir\" diisi dengan nama kota/kabupaten kelahiran diikuti tanda koma, lalu tanggal, bulan, dan tahun lahir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_004",
+      "topic": "Surat Resmi",
+      "prompt": "Kalimat penutup surat resmi undangan rapat orang tua murid yang paling efektif dan santun adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Begitu saja surat dari kami, makasih banget ya!",
+        "Pokoknya Bapak/Ibu wajib datang tepat waktu.",
+        "Sekian dulu ceritanya, sampai ketemu minggu depan.",
+        "Atas perhatian dan kehadiran Bapak/Ibu, kami mengucapkan terima kasih."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Surat resmi menggunakan bahasa baku dan santun. Kalimat \"Atas perhatian dan kehadiran Bapak/Ibu, kami mengucapkan terima kasih.\" paling sesuai kaidah surat resmi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_005",
+      "topic": "Kalimat Langsung dan Tidak Langsung",
+      "prompt": "Bentuk kalimat tidak langsung yang tepat dari kalimat langsung: Ibu berpesan, \"Jangan lupa membawa jas hujan karena langit sudah mendung.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu berpesan agar aku tidak lupa membawa jas hujan karena langit sudah mendung.",
+        "Ibu berpesan bahwa \"Jangan lupa membawa jas hujan karena langit sudah mendung.\"",
+        "Ibu berpesan agar jangan lupa kamu membawa jas hujan karena langit sudah mendung.",
+        "Ibu bertanya mengapa aku lupa membawa jas hujan saat langit mendung."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat langsung berupa larangan/pesan diubah menjadi kalimat tidak langsung tanpa tanda petik dengan kata penghubung \"agar\" dan penyesuaian kata ganti.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_006",
+      "topic": "Majas",
+      "prompt": "Bacalah kalimat berikut!\n\"Angin pagi di pesisir Pantai Samas berbisik lembut menyapa para wisatawan.\"\nMajas yang digunakan dalam kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hiperbola",
+        "personifikasi",
+        "metafora",
+        "simile"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Majas personifikasi memberikan sifat atau perilaku manusia (berbisik, menyapa) kepada benda mati atau gejala alam (angin pagi).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_007",
+      "topic": "Ejaan dan Tanda Baca",
+      "prompt": "Penulisan kalimat langsung berikut yang sesuai dengan kaidah EYD V adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "\"Kapan kita berangkat ke museum\"? tanya Edo.",
+        "\"Kapan kita berangkat ke museum.\" tanya Edo.",
+        "\"Kapan kita berangkat ke museum?\" tanya Edo.",
+        "Kapan kita berangkat ke museum?, \"tanya Edo\"."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada kalimat langsung berbentuk pertanyaan, tanda tanya diletakkan di dalam tanda petik sebelum petik penutup, diikuti huruf kecil pada kata pengiring \"tanya\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_008",
+      "topic": "Teks Laporan Hasil Pengamatan",
+      "prompt": "Sebuah kelompok siswa mewawancarai petani cabai di lahan pasir Pantai Pandansimo untuk membuat laporan. Pertanyaan wawancara yang paling tepat untuk mengetahui kendala utama petani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa jumlah anggota keluarga Bapak di rumah?",
+        "Apa warna topi yang biasanya Bapak kenakan?",
+        "Siapa nama guru kelas enam di sekolah Bapak dulu?",
+        "Apa saja kesulitan yang Bapak hadapi saat menanam cabai di lahan pasir?"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pertanyaan wawancara harus relevan dengan topik laporan, yaitu kendala atau kesulitan menanam cabai di lahan pasir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_009",
+      "topic": "Kosakata Baku",
+      "prompt": "Perhatikan kalimat berikut: \"Para atlit sedang berlatih tehnik pernafasan sebelum lomba dimulai.\"\nPerbaikan kata-kata baku yang tepat untuk kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "atlet, teknik, pernapasan",
+        "atlit, teknik, pernapasan",
+        "atlet, tehnik, pernapasan",
+        "atlet, teknik, pernafasan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menurut KBBI, bentuk baku yang benar adalah \"atlet\" (bukan atlit), \"teknik\" (bukan tehnik), dan \"pernapasan\" (bukan pernafasan).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_010",
+      "topic": "Opini dan Fakta",
+      "prompt": "Di antara kalimat-kalimat berikut yang merupakan kalimat fakta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Parangtritis adalah pantai paling indah di seluruh Asia.",
+        "Provinsi Daerah Istimewa Yogyakarta terdiri atas satu kota dan empat kabupaten.",
+        "Menurutku, pelajaran seni budaya jauh lebih mudah daripada matematika.",
+        "Gudeg buatan warung itu pasti disukai semua orang di dunia."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Fakta adalah informasi yang dapat dibuktikan kebenarannya. DIY memang terdiri atas Kota Yogyakarta, Kabupaten Bantul, Sleman, Kulon Progo, dan Gunungkidul.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_011",
+      "topic": "Teks Eksplanasi",
+      "prompt": "Cermati kalimat acak berikut:\n(1) Air di permukaan bumi menguap karena panas matahari.\n(2) Titik-titik air berkumpul membentuk awan.\n(3) Awan yang semakin berat akhirnya turun sebagai hujan.\n(4) Uap air naik ke udara dan mengalami pendinginan menjadi titik air.\nUrutan proses terjadinya hujan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1) – (2) – (4) – (3)",
+        "(4) – (1) – (2) – (3)",
+        "(1) – (4) – (2) – (3)",
+        "(1) – (3) – (4) – (2)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutan sebab-akibat siklus hujan: penguapan (1) → pendinginan menjadi titik air (4) → membentuk awan (2) → turun sebagai hujan (3).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bindo_s1_sts_012",
+      "topic": "Menyimpulkan Infografis / Pesan Teks",
+      "prompt": "Sebuah poster di sekolah bertuliskan: \"Matikan keran setelah mencuci tangan, cabut steker listrik saat tidak dipakai, dan gunakan lampu LED.\"\nSimpulan tujuan utama poster tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melarang siswa mencuci tangan di lingkungan sekolah",
+        "Mewajibkan siswa membeli lampu baru setiap bulan",
+        "Menjelaskan sejarah ditemukannya energi listrik di dunia",
+        "Mengajak warga sekolah menghemat air dan energi listrik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ketiga ajakan dalam poster (mematikan keran, mencabut steker, memakai lampu LED) bertujuan menghemat penggunaan air dan energi listrik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

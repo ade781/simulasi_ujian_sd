@@ -1,0 +1,1261 @@
+--!strict
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+
+local NpcService = {}
+
+local UPDATE_INTERVAL = 0.05 -- 20 Hz single loop for smooth, lightweight animation
+local TEACHER_SPEED = 1.8 -- studs/sec realistic slow proctor stroll
+local TEACHER_TURN_RATE = 4.5 -- rad/sec smooth turn toward movement direction
+local TEACHER_PAUSE_MIN = 1.2
+local TEACHER_PAUSE_MAX = 2.2
+local SEED = 20400659 -- SD Negeri Cimpon NPSN for consistent atmospheric placement
+
+local SKIN_TONES = {
+	Color3.fromRGB(224, 182, 146),
+	Color3.fromRGB(209, 163, 125),
+	Color3.fromRGB(194, 145, 108),
+	Color3.fromRGB(232, 194, 160),
+}
+
+local HAIR_COLORS = {
+	Color3.fromRGB(28, 24, 22),
+	Color3.fromRGB(40, 32, 28),
+	Color3.fromRGB(54, 40, 30),
+}
+
+local SD_COLORS = table.freeze({
+	ShirtWhite = Color3.fromRGB(246, 246, 244),
+	UniformMaroon = Color3.fromRGB(132, 24, 34),
+	UniformMaroonDark = Color3.fromRGB(108, 18, 28),
+	ShoeBlack = Color3.fromRGB(36, 36, 38),
+	PaperWhite = Color3.fromRGB(250, 250, 246),
+	PaperLine = Color3.fromRGB(142, 152, 168),
+	PencilYellow = Color3.fromRGB(238, 186, 46),
+	PencilWood = Color3.fromRGB(218, 178, 130),
+	EyeDark = Color3.fromRGB(28, 26, 28),
+	SmileDark = Color3.fromRGB(128, 72, 66),
+	GlassesFrame = Color3.fromRGB(42, 42, 46),
+})
+
+local PNS_COLORS = table.freeze({
+	KhakiShirt = Color3.fromRGB(178, 152, 108),
+	KhakiPants = Color3.fromRGB(136, 114, 78),
+	HijabKhaki = Color3.fromRGB(198, 176, 136),
+	PeciBlack = Color3.fromRGB(28, 28, 30),
+	BeltDark = Color3.fromRGB(46, 34, 26),
+	BadgeGold = Color3.fromRGB(218, 178, 62),
+	ClipboardWood = Color3.fromRGB(116, 78, 46),
+	ClipSilver = Color3.fromRGB(196, 202, 208),
+})
+
+type PartOffset = {
+	part: Part,
+	offset: CFrame,
+}
+
+type StudentAnim = {
+	headPivotCF: CFrame,
+	headParts: { PartOffset },
+	armPivotCF: CFrame,
+	armParts: { PartOffset },
+	phase: number,
+	headSpeed: number,
+	writeSpeed: number,
+}
+
+type TeacherPartOffset = {
+	part: Part,
+	offset: CFrame,
+}
+
+type TeacherState = {
+	waypoints: { Vector3 },
+	currentIndex: number,
+	direction: number,
+	position: Vector3,
+	yaw: number,
+	pauseTimer: number,
+	walkPhase: number,
+	walkBlend: number,
+	bodyParts: { TeacherPartOffset },
+	headParts: { TeacherPartOffset },
+	legLPivot: CFrame,
+	legLParts: { TeacherPartOffset },
+	legRPivot: CFrame,
+	legRParts: { TeacherPartOffset },
+	armRPivot: CFrame,
+	armRParts: { TeacherPartOffset },
+	scanPhase: number,
+}
+
+type TeacherProfile = {
+	isFemale: boolean,
+	hasHijab: boolean,
+	hasPeci: boolean,
+	hasGlasses: boolean,
+}
+
+local TEACHER_PROFILES: { [number]: TeacherProfile } = {
+	[1] = { isFemale = true, hasHijab = true, hasPeci = false, hasGlasses = false },
+	[2] = { isFemale = false, hasHijab = false, hasPeci = true, hasGlasses = false },
+	[3] = { isFemale = true, hasHijab = false, hasPeci = false, hasGlasses = true },
+	[4] = { isFemale = false, hasHijab = false, hasPeci = false, hasGlasses = true },
+	[5] = { isFemale = true, hasHijab = true, hasPeci = false, hasGlasses = true },
+	[6] = { isFemale = false, hasHijab = false, hasPeci = true, hasGlasses = false },
+}
+
+type DeskSurface = {
+	position: Vector3,
+	topY: number,
+}
+
+local activeNpcFolder: Folder? = nil
+local isRunning = false
+local runId = 0
+local loopThread: thread? = nil
+local studentAnims: { StudentAnim } = {}
+local teacherStates: { TeacherState } = {}
+local moveParts: { BasePart } = {}
+local moveCFrames: { CFrame } = {}
+
+local function makeNpcPart(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cframe: CFrame,
+	color: Color3,
+	material: Enum.Material?,
+	castShadow: boolean?
+): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cframe
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = if castShadow == nil then false else castShadow
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Parent = parent
+	return p
+end
+
+local function makeHeadPart(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cframe: CFrame,
+	color: Color3
+): Part
+	local head = makeNpcPart(parent, name, size, cframe, color, Enum.Material.SmoothPlastic, true)
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Head
+	mesh.Scale = Vector3.new(1.12, 1.12, 1.12)
+	mesh.Parent = head
+	return head
+end
+
+local function addFaceParts(
+	model: Model,
+	headCF: CFrame,
+	baseOffset: CFrame,
+	headSize: Vector3,
+	scale: number,
+	targetList: { PartOffset },
+	hasGlasses: boolean
+)
+	local frontZ = -headSize.Z * 0.505
+	local eyeY = headSize.Y * 0.08
+	local eyeX = headSize.X * 0.21
+	local eyeSize = Vector3.new(0.11, 0.13, 0.04) * scale
+
+	local eyeLOff = CFrame.new(-eyeX, eyeY, frontZ)
+	local eyeROff = CFrame.new(eyeX, eyeY, frontZ)
+	local smileOff = CFrame.new(0, -headSize.Y * 0.20, frontZ)
+
+	local eyeL = makeNpcPart(model, "EyeL", eyeSize, headCF * eyeLOff, SD_COLORS.EyeDark)
+	local eyeR = makeNpcPart(model, "EyeR", eyeSize, headCF * eyeROff, SD_COLORS.EyeDark)
+	local smile = makeNpcPart(
+		model,
+		"Smile",
+		Vector3.new(0.24, 0.05, 0.04) * scale,
+		headCF * smileOff,
+		SD_COLORS.SmileDark
+	)
+
+	table.insert(targetList, { part = eyeL, offset = baseOffset * eyeLOff })
+	table.insert(targetList, { part = eyeR, offset = baseOffset * eyeROff })
+	table.insert(targetList, { part = smile, offset = baseOffset * smileOff })
+
+	if hasGlasses then
+		local barZ = frontZ - 0.03 * scale
+		local rimThickness = 0.045 * scale
+		local rimW = 0.26 * scale
+		local rimH = 0.18 * scale
+		local bridgeOff = CFrame.new(0, eyeY + 0.01 * scale, barZ)
+		local bridge = makeNpcPart(
+			model,
+			"GlassesBridge",
+			Vector3.new(eyeX * 1.1, rimThickness, 0.04 * scale),
+			headCF * bridgeOff,
+			SD_COLORS.GlassesFrame
+		)
+		table.insert(targetList, { part = bridge, offset = baseOffset * bridgeOff })
+
+		for _, side in ipairs({ -1, 1 }) do
+			local cx = side * eyeX
+			local topOff = CFrame.new(cx, eyeY + rimH / 2, barZ)
+			local botOff = CFrame.new(cx, eyeY - rimH / 2, barZ)
+			local outOff = CFrame.new(cx + side * (rimW / 2), eyeY, barZ)
+			local inOff = CFrame.new(cx - side * (rimW / 2), eyeY, barZ)
+			local top = makeNpcPart(
+				model,
+				"GlassesTop",
+				Vector3.new(rimW, rimThickness, 0.04 * scale),
+				headCF * topOff,
+				SD_COLORS.GlassesFrame
+			)
+			local bot = makeNpcPart(
+				model,
+				"GlassesBot",
+				Vector3.new(rimW, rimThickness, 0.04 * scale),
+				headCF * botOff,
+				SD_COLORS.GlassesFrame
+			)
+			local out = makeNpcPart(
+				model,
+				"GlassesSide",
+				Vector3.new(rimThickness, rimH + rimThickness, 0.04 * scale),
+				headCF * outOff,
+				SD_COLORS.GlassesFrame
+			)
+			local inn = makeNpcPart(
+				model,
+				"GlassesInner",
+				Vector3.new(rimThickness, rimH + rimThickness, 0.04 * scale),
+				headCF * inOff,
+				SD_COLORS.GlassesFrame
+			)
+			table.insert(targetList, { part = top, offset = baseOffset * topOff })
+			table.insert(targetList, { part = bot, offset = baseOffset * botOff })
+			table.insert(targetList, { part = out, offset = baseOffset * outOff })
+			table.insert(targetList, { part = inn, offset = baseOffset * inOff })
+		end
+	end
+end
+
+local function collectDeskSurfaces(room: Instance): { DeskSurface }
+	local surfaces: { DeskSurface } = {}
+	for _, desc in ipairs(room:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			local lower = string.lower(desc.Name)
+			local isDeskLike = string.find(lower, "desk") ~= nil
+				or string.find(lower, "table") ~= nil
+				or string.find(lower, "meja") ~= nil
+				or lower == "top"
+			if isDeskLike and desc.Size.X >= 1.2 and desc.Size.Z >= 0.8 and desc.Size.Y <= 0.45 then
+				table.insert(surfaces, {
+					position = desc.Position,
+					topY = desc.Position.Y + desc.Size.Y / 2,
+				})
+			end
+		end
+	end
+	return surfaces
+end
+
+local function findPaperCFrame(
+	seatTopCF: CFrame,
+	deskSurfaces: { DeskSurface },
+	rng: Random
+): CFrame
+	local defaultCF = seatTopCF * CFrame.new(0, 0.84, -1.62)
+	local bestTopY: number? = nil
+	local bestDist = 3.2
+
+	for _, surf in ipairs(deskSurfaces) do
+		local localPos = seatTopCF:PointToObjectSpace(surf.position)
+		if
+			localPos.Z <= -0.8
+			and localPos.Z >= -3.1
+			and math.abs(localPos.X) <= 1.35
+			and (surf.topY - seatTopCF.Position.Y) >= 0.35
+			and (surf.topY - seatTopCF.Position.Y) <= 1.6
+		then
+			local dist = math.abs(localPos.Z + 1.65) + math.abs(localPos.X)
+			if dist < bestDist then
+				bestDist = dist
+				bestTopY = surf.topY
+			end
+		end
+	end
+
+	local jitterX = rng:NextNumber(-0.08, 0.08)
+	local yaw = math.rad(rng:NextNumber(-7, 7))
+	if bestTopY ~= nil then
+		local pos = (seatTopCF * CFrame.new(jitterX, 0, -1.58)).Position
+		local flatLook = Vector3.new(seatTopCF.LookVector.X, 0, seatTopCF.LookVector.Z)
+		if flatLook.Magnitude < 0.01 then
+			flatLook = Vector3.new(0, 0, -1)
+		end
+		return CFrame.lookAt(
+			Vector3.new(pos.X, bestTopY + 0.02, pos.Z),
+			Vector3.new(pos.X, bestTopY + 0.02, pos.Z) + flatLook
+		) * CFrame.Angles(0, yaw, 0)
+	end
+
+	return defaultCF * CFrame.new(jitterX, 0, 0) * CFrame.Angles(0, yaw, 0)
+end
+
+local function spawnStudent(
+	parent: Folder,
+	seat: Seat,
+	grade: number,
+	index: number,
+	deskSurfaces: { DeskSurface },
+	expectedFloorY: number,
+	rng: Random
+): StudentAnim
+	local model = Instance.new("Model")
+	model.Name = string.format("Student_K%d_%02d", grade, index)
+
+	local scale = 0.85 + (math.clamp(grade, 1, 6) - 1) * 0.03
+	local isGirl = rng:NextNumber() < 0.5
+	local hasHijab = isGirl and rng:NextNumber() < 0.45
+	local skinColor = SKIN_TONES[rng:NextInteger(1, #SKIN_TONES)]
+	local hairColor = HAIR_COLORS[rng:NextInteger(1, #HAIR_COLORS)]
+
+	local seatTopCF = seat.CFrame * CFrame.new(0, seat.Size.Y / 2, 0)
+	local floorDrop = seatTopCF.Position.Y - expectedFloorY
+	local useFloorDrop = floorDrop > 0.7 and floorDrop < 2.2
+	local shoeBottomY = if useFloorDrop then -floorDrop else -1.12 * scale
+
+	-- Hips & lower uniform (Indonesian SD red-maroon)
+	makeNpcPart(
+		model,
+		"Pelvis",
+		Vector3.new(1.10, 0.36, 0.70) * scale,
+		seatTopCF * CFrame.new(0, 0.18 * scale, 0.04 * scale),
+		SD_COLORS.UniformMaroon,
+		Enum.Material.Fabric,
+		true
+	)
+	makeNpcPart(
+		model,
+		"Belt",
+		Vector3.new(1.13, 0.09, 0.73) * scale,
+		seatTopCF * CFrame.new(0, 0.35 * scale, 0.04 * scale),
+		SD_COLORS.ShoeBlack
+	)
+
+	local legZ = -0.72 * scale
+	local shoeH = 0.20 * scale
+	local sockH = 0.26 * scale
+	local shoeCenterY = shoeBottomY + shoeH / 2
+	local sockCenterY = shoeBottomY + shoeH + sockH / 2
+	local kneeY = 0.12 * scale
+	local shinTopY = kneeY - 0.12 * scale
+	local shinBottomY = sockCenterY + sockH / 2
+	local shinH = math.max(0.18 * scale, shinTopY - shinBottomY)
+	local shinCenterY = (shinTopY + shinBottomY) / 2
+
+	if isGirl then
+		makeNpcPart(
+			model,
+			"Skirt",
+			Vector3.new(1.20, 0.38, 0.94) * scale,
+			seatTopCF * CFrame.new(0, 0.17 * scale, -0.26 * scale),
+			SD_COLORS.UniformMaroon,
+			Enum.Material.Fabric,
+			true
+		)
+		makeNpcPart(
+			model,
+			"SkirtFront",
+			Vector3.new(1.16, 0.34, 0.32) * scale,
+			seatTopCF * CFrame.new(0, 0.02 * scale, -0.68 * scale),
+			SD_COLORS.UniformMaroonDark,
+			Enum.Material.Fabric
+		)
+	else
+		for _, side in ipairs({ -1, 1 }) do
+			makeNpcPart(
+				model,
+				if side < 0 then "ThighL" else "ThighR",
+				Vector3.new(0.45, 0.34, 0.76) * scale,
+				seatTopCF * CFrame.new(side * 0.28 * scale, 0.17 * scale, -0.40 * scale),
+				SD_COLORS.UniformMaroon,
+				Enum.Material.Fabric,
+				true
+			)
+		end
+	end
+
+	for _, side in ipairs({ -1, 1 }) do
+		local x = side * 0.27 * scale
+		makeNpcPart(
+			model,
+			if side < 0 then "ShinL" else "ShinR",
+			Vector3.new(0.36, shinH, 0.36) * scale,
+			seatTopCF * CFrame.new(x, shinCenterY, legZ),
+			skinColor
+		)
+		makeNpcPart(
+			model,
+			if side < 0 then "SockL" else "SockR",
+			Vector3.new(0.38, sockH, 0.38) * scale,
+			seatTopCF * CFrame.new(x, sockCenterY, legZ),
+			SD_COLORS.ShirtWhite
+		)
+		makeNpcPart(
+			model,
+			if side < 0 then "ShoeL" else "ShoeR",
+			Vector3.new(0.40, shoeH, 0.60) * scale,
+			seatTopCF * CFrame.new(x, shoeCenterY, legZ - 0.09 * scale),
+			SD_COLORS.ShoeBlack
+		)
+	end
+
+	-- Upper body leaning subtly forward over the exam sheet
+	local waistCF = seatTopCF * CFrame.new(0, 0.36 * scale, 0.04 * scale)
+	local torsoCF = waistCF * CFrame.Angles(-math.rad(11), 0, 0) * CFrame.new(0, 0.56 * scale, 0)
+
+	makeNpcPart(
+		model,
+		"Torso",
+		Vector3.new(1.10, 1.14, 0.54) * scale,
+		torsoCF,
+		SD_COLORS.ShirtWhite,
+		Enum.Material.Fabric,
+		true
+	)
+	makeNpcPart(
+		model,
+		"Tie",
+		Vector3.new(0.13, 0.52, 0.05) * scale,
+		torsoCF * CFrame.new(0, 0.14 * scale, -0.29 * scale),
+		SD_COLORS.UniformMaroon
+	)
+	makeNpcPart(
+		model,
+		"PocketBadge",
+		Vector3.new(0.18, 0.14, 0.05) * scale,
+		torsoCF * CFrame.new(0.27 * scale, 0.22 * scale, -0.28 * scale),
+		SD_COLORS.UniformMaroon
+	)
+
+	-- Short sleeves (white)
+	makeNpcPart(
+		model,
+		"SleeveL",
+		Vector3.new(0.34, 0.44, 0.36) * scale,
+		torsoCF
+			* CFrame.new(-0.70 * scale, 0.28 * scale, -0.06 * scale)
+			* CFrame.Angles(math.rad(28), 0, 0),
+		SD_COLORS.ShirtWhite,
+		Enum.Material.Fabric
+	)
+	makeNpcPart(
+		model,
+		"SleeveR",
+		Vector3.new(0.34, 0.44, 0.36) * scale,
+		torsoCF
+			* CFrame.new(0.70 * scale, 0.28 * scale, -0.06 * scale)
+			* CFrame.Angles(math.rad(28), 0, 0),
+		SD_COLORS.ShirtWhite,
+		Enum.Material.Fabric
+	)
+
+	-- Left forearm resting calmly toward paper
+	makeNpcPart(
+		model,
+		"ForearmL",
+		Vector3.new(0.26, 0.24, 0.72) * scale,
+		torsoCF
+			* CFrame.new(-0.56 * scale, 0.04 * scale, -0.52 * scale)
+			* CFrame.Angles(math.rad(-6), math.rad(-22), 0),
+		skinColor
+	)
+
+	-- Exam sheet & subtle printed header line on desk
+	local paperCF = findPaperCFrame(seatTopCF, deskSurfaces, rng)
+	makeNpcPart(
+		model,
+		"ExamPaper",
+		Vector3.new(0.92, 0.025, 1.18),
+		paperCF,
+		SD_COLORS.PaperWhite,
+		Enum.Material.SmoothPlastic
+	)
+	makeNpcPart(
+		model,
+		"PaperHeader",
+		Vector3.new(0.74, 0.028, 0.14),
+		paperCF * CFrame.new(0, 0.004, -0.40),
+		SD_COLORS.PaperLine,
+		Enum.Material.SmoothPlastic
+	)
+
+	-- Animated head group
+	local headPivotCF = torsoCF
+		* CFrame.new(0, 0.58 * scale, 0)
+		* CFrame.Angles(-math.rad(14), 0, 0)
+	local headSize = Vector3.new(0.84, 0.84, 0.84) * scale
+	local headLocalOffset = CFrame.new(0, 0.44 * scale, 0)
+	local headCF = headPivotCF * headLocalOffset
+	local headParts: { PartOffset } = {}
+
+	local head = makeHeadPart(model, "Head", headSize, headCF, skinColor)
+	table.insert(headParts, { part = head, offset = headLocalOffset })
+	addFaceParts(model, headCF, headLocalOffset, headSize, scale, headParts, false)
+
+	if hasHijab then
+		local capOff = headLocalOffset * CFrame.new(0, 0.10 * scale, 0.06 * scale)
+		local backOff = headLocalOffset * CFrame.new(0, -0.06 * scale, 0.18 * scale)
+		local drapeOff = headLocalOffset * CFrame.new(0, -0.44 * scale, -0.14 * scale)
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabCap",
+				Vector3.new(0.94, 0.84, 0.90) * scale,
+				headPivotCF * capOff,
+				SD_COLORS.ShirtWhite,
+				Enum.Material.Fabric,
+				true
+			),
+			offset = capOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabBack",
+				Vector3.new(0.96, 0.72, 0.62) * scale,
+				headPivotCF * backOff,
+				SD_COLORS.ShirtWhite,
+				Enum.Material.Fabric
+			),
+			offset = backOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabDrape",
+				Vector3.new(0.86, 0.34, 0.46) * scale,
+				headPivotCF * drapeOff,
+				SD_COLORS.ShirtWhite,
+				Enum.Material.Fabric
+			),
+			offset = drapeOff,
+		})
+	else
+		local capOff = headLocalOffset * CFrame.new(0, 0.32 * scale, 0.02 * scale)
+		local backOff = headLocalOffset * CFrame.new(0, 0.04 * scale, 0.32 * scale)
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HairTop",
+				Vector3.new(0.90, 0.34, 0.90) * scale,
+				headPivotCF * capOff,
+				hairColor
+			),
+			offset = capOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HairBack",
+				Vector3.new(0.88, if isGirl then 0.68 else 0.42, 0.28) * scale,
+				headPivotCF * backOff,
+				hairColor
+			),
+			offset = backOff,
+		})
+		if isGirl then
+			local puffOff = headLocalOffset * CFrame.new(0, -0.02 * scale, 0.48 * scale)
+			table.insert(headParts, {
+				part = makeNpcPart(
+					model,
+					"HairTail",
+					Vector3.new(0.32, 0.44, 0.28) * scale,
+					headPivotCF * puffOff,
+					hairColor
+				),
+				offset = puffOff,
+			})
+		end
+	end
+
+	-- Animated right writing arm + yellow pencil
+	local armPivotCF = torsoCF * CFrame.new(0.64 * scale, 0.14 * scale, -0.18 * scale)
+	local forearmOff = CFrame.new(-0.10 * scale, -0.08 * scale, -0.34 * scale)
+		* CFrame.Angles(math.rad(-8), math.rad(20), 0)
+	local pencilOff = CFrame.new(-0.24 * scale, -0.12 * scale, -0.66 * scale)
+		* CFrame.Angles(math.rad(46), math.rad(16), math.rad(-18))
+
+	local armParts: { PartOffset } = {}
+	table.insert(armParts, {
+		part = makeNpcPart(
+			model,
+			"ForearmR",
+			Vector3.new(0.26, 0.24, 0.72) * scale,
+			armPivotCF * forearmOff,
+			skinColor
+		),
+		offset = forearmOff,
+	})
+	table.insert(armParts, {
+		part = makeNpcPart(
+			model,
+			"Pencil",
+			Vector3.new(0.06, 0.06, 0.56) * scale,
+			armPivotCF * pencilOff,
+			SD_COLORS.PencilYellow
+		),
+		offset = pencilOff,
+	})
+
+	model.Parent = parent
+
+	return {
+		headPivotCF = headPivotCF,
+		headParts = headParts,
+		armPivotCF = armPivotCF,
+		armParts = armParts,
+		phase = rng:NextNumber(0, math.pi * 2),
+		headSpeed = rng:NextNumber(0.65, 1.15),
+		writeSpeed = rng:NextNumber(2.8, 4.4),
+	}
+end
+
+local function extractSortedWaypoints(room: Instance, expectedFloorY: number): { Vector3 }
+	local wpFolder = room:FindFirstChild("PatrolWaypoints", true)
+	if not wpFolder then
+		return {}
+	end
+
+	type Entry = {
+		order: number,
+		name: string,
+		pos: Vector3,
+	}
+	local entries: { Entry } = {}
+
+	for _, child in ipairs(wpFolder:GetChildren()) do
+		local rawPos: Vector3? = nil
+		if child:IsA("BasePart") then
+			rawPos = child.Position
+		elseif child:IsA("Attachment") then
+			rawPos = child.WorldPosition
+		end
+
+		if rawPos then
+			local numStr = string.match(child.Name, "%d+")
+			local order = if numStr then (tonumber(numStr) or 999) else 999
+			local y = if math.abs(rawPos.Y - expectedFloorY) <= 1.2
+				then expectedFloorY
+				else rawPos.Y
+			table.insert(entries, {
+				order = order,
+				name = child.Name,
+				pos = Vector3.new(rawPos.X, y, rawPos.Z),
+			})
+		end
+	end
+
+	table.sort(entries, function(a, b)
+		if a.order ~= b.order then
+			return a.order < b.order
+		end
+		return a.name < b.name
+	end)
+
+	local result: { Vector3 } = {}
+	for _, entry in ipairs(entries) do
+		table.insert(result, entry.pos)
+	end
+	return result
+end
+
+local function spawnTeacher(
+	parent: Folder,
+	grade: number,
+	waypoints: { Vector3 },
+	rng: Random
+): TeacherState
+	local profile = TEACHER_PROFILES[grade] or TEACHER_PROFILES[1]
+	local skinColor = SKIN_TONES[rng:NextInteger(1, #SKIN_TONES)]
+	local hairColor = HAIR_COLORS[rng:NextInteger(1, #HAIR_COLORS)]
+
+	local model = Instance.new("Model")
+	model.Name = string.format("Teacher_K%d", grade)
+
+	local startPos = waypoints[1]
+	local initialYaw = 0
+	if #waypoints >= 2 then
+		local delta = waypoints[2] - startPos
+		initialYaw = math.atan2(-delta.X, -delta.Z)
+	end
+
+	local rootCF = CFrame.new(startPos) * CFrame.Angles(0, initialYaw, 0)
+	local s = 1.06
+
+	local bodyParts: { TeacherPartOffset } = {}
+	local headParts: { TeacherPartOffset } = {}
+	local legLParts: { TeacherPartOffset } = {}
+	local legRParts: { TeacherPartOffset } = {}
+	local armRParts: { TeacherPartOffset } = {}
+
+	local function addBody(
+		name: string,
+		size: Vector3,
+		offset: CFrame,
+		color: Color3,
+		material: Enum.Material?,
+		castShadow: boolean?
+	)
+		local p = makeNpcPart(model, name, size, rootCF * offset, color, material, castShadow)
+		table.insert(bodyParts, { part = p, offset = offset })
+	end
+
+	-- Torso & PNS khaki uniform details
+	addBody(
+		"Torso",
+		Vector3.new(1.30, 1.48, 0.64) * s,
+		CFrame.new(0, 2.74 * s, 0),
+		PNS_COLORS.KhakiShirt,
+		Enum.Material.Fabric,
+		true
+	)
+	addBody(
+		"Belt",
+		Vector3.new(1.34, 0.14, 0.68) * s,
+		CFrame.new(0, 2.02 * s, 0),
+		PNS_COLORS.BeltDark
+	)
+	addBody(
+		"NameTag",
+		Vector3.new(0.28, 0.11, 0.04) * s,
+		CFrame.new(0.34 * s, 3.04 * s, -0.33 * s),
+		SD_COLORS.ShoeBlack
+	)
+	addBody(
+		"KorpriBadge",
+		Vector3.new(0.13, 0.13, 0.04) * s,
+		CFrame.new(-0.34 * s, 3.06 * s, -0.33 * s),
+		PNS_COLORS.BadgeGold
+	)
+
+	-- Left arm holding clipboard across chest
+	addBody(
+		"ArmLUpper",
+		Vector3.new(0.38, 0.68, 0.38) * s,
+		CFrame.new(-0.82 * s, 3.06 * s, -0.10 * s) * CFrame.Angles(math.rad(22), 0, math.rad(-8)),
+		PNS_COLORS.KhakiShirt,
+		Enum.Material.Fabric,
+		true
+	)
+	addBody(
+		"ArmLForearm",
+		Vector3.new(0.30, 0.30, 0.72) * s,
+		CFrame.new(-0.62 * s, 2.66 * s, -0.44 * s) * CFrame.Angles(math.rad(-8), math.rad(-26), 0),
+		skinColor
+	)
+	-- Clipboard tilted slightly upward so the white attendance sheet is clearly visible
+	local boardCF = CFrame.new(-0.32 * s, 2.72 * s, -0.68 * s)
+		* CFrame.Angles(math.rad(32), math.rad(-14), math.rad(6))
+	addBody("Clipboard", Vector3.new(0.62, 0.80, 0.05) * s, boardCF, PNS_COLORS.ClipboardWood)
+	addBody(
+		"ClipboardPaper",
+		Vector3.new(0.52, 0.66, 0.03) * s,
+		boardCF * CFrame.new(0, -0.02 * s, -0.035 * s),
+		SD_COLORS.PaperWhite
+	)
+	addBody(
+		"ClipboardClip",
+		Vector3.new(0.22, 0.08, 0.07) * s,
+		boardCF * CFrame.new(0, 0.34 * s, -0.04 * s),
+		PNS_COLORS.ClipSilver,
+		Enum.Material.Metal
+	)
+
+	-- Legs / Skirt
+	local legLPivot = CFrame.new(-0.32 * s, 1.96 * s, 0)
+	local legRPivot = CFrame.new(0.32 * s, 1.96 * s, 0)
+	local shoeOffset = CFrame.new(0, -1.85 * s, -0.08 * s)
+	local shoeSize = Vector3.new(0.46, 0.22, 0.68) * s
+
+	if profile.isFemale then
+		-- Long modest khaki skirt stays attached to body; shoes gently step underneath
+		addBody(
+			"Skirt",
+			Vector3.new(1.30, 1.72, 0.66) * s,
+			CFrame.new(0, 1.12 * s, 0),
+			PNS_COLORS.KhakiPants,
+			Enum.Material.Fabric,
+			true
+		)
+	else
+		local pantSize = Vector3.new(0.48, 1.72, 0.50) * s
+		local pantOff = CFrame.new(0, -0.88 * s, 0)
+		local legL = makeNpcPart(
+			model,
+			"LegL",
+			pantSize,
+			rootCF * legLPivot * pantOff,
+			PNS_COLORS.KhakiPants,
+			Enum.Material.Fabric,
+			true
+		)
+		local legR = makeNpcPart(
+			model,
+			"LegR",
+			pantSize,
+			rootCF * legRPivot * pantOff,
+			PNS_COLORS.KhakiPants,
+			Enum.Material.Fabric,
+			true
+		)
+		table.insert(legLParts, { part = legL, offset = pantOff })
+		table.insert(legRParts, { part = legR, offset = pantOff })
+	end
+
+	local shoeL =
+		makeNpcPart(model, "ShoeL", shoeSize, rootCF * legLPivot * shoeOffset, SD_COLORS.ShoeBlack)
+	local shoeR =
+		makeNpcPart(model, "ShoeR", shoeSize, rootCF * legRPivot * shoeOffset, SD_COLORS.ShoeBlack)
+	table.insert(legLParts, { part = shoeL, offset = shoeOffset })
+	table.insert(legRParts, { part = shoeR, offset = shoeOffset })
+
+	-- Right arm (gentle walking swing)
+	local armRPivot = CFrame.new(0.84 * s, 3.30 * s, 0)
+	local sleeveROff = CFrame.new(0, -0.34 * s, 0)
+	local forearmROff = CFrame.new(0, -0.94 * s, 0)
+	local sleeveR = makeNpcPart(
+		model,
+		"SleeveR",
+		Vector3.new(0.38, 0.68, 0.38) * s,
+		rootCF * armRPivot * sleeveROff,
+		PNS_COLORS.KhakiShirt,
+		Enum.Material.Fabric,
+		true
+	)
+	local forearmR = makeNpcPart(
+		model,
+		"ArmR",
+		Vector3.new(0.32, 0.62, 0.32) * s,
+		rootCF * armRPivot * forearmROff,
+		skinColor
+	)
+	table.insert(armRParts, { part = sleeveR, offset = sleeveROff })
+	table.insert(armRParts, { part = forearmR, offset = forearmROff })
+
+	-- Head & subtle room-varied headwear
+	local headSize = Vector3.new(0.88, 0.88, 0.88) * s
+	local headBaseOff = CFrame.new(0, 3.96 * s, 0)
+	local headCF = rootCF * headBaseOff
+	local head = makeHeadPart(model, "Head", headSize, headCF, skinColor)
+	table.insert(headParts, { part = head, offset = CFrame.identity })
+	addFaceParts(model, headCF, CFrame.identity, headSize, s, headParts, profile.hasGlasses)
+
+	if profile.hasHijab then
+		local hCapOff = CFrame.new(0, 0.12 * s, 0.06 * s)
+		local hBackOff = CFrame.new(0, -0.06 * s, 0.18 * s)
+		local hDrapeOff = CFrame.new(0, -0.46 * s, -0.14 * s)
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabCap",
+				Vector3.new(0.98, 0.88, 0.94) * s,
+				headCF * hCapOff,
+				PNS_COLORS.HijabKhaki,
+				Enum.Material.Fabric,
+				true
+			),
+			offset = hCapOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabBack",
+				Vector3.new(1.00, 0.78, 0.64) * s,
+				headCF * hBackOff,
+				PNS_COLORS.HijabKhaki,
+				Enum.Material.Fabric
+			),
+			offset = hBackOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HijabDrape",
+				Vector3.new(0.94, 0.40, 0.50) * s,
+				headCF * hDrapeOff,
+				PNS_COLORS.HijabKhaki,
+				Enum.Material.Fabric
+			),
+			offset = hDrapeOff,
+		})
+	else
+		local hairTopOff = CFrame.new(0, 0.34 * s, 0.02 * s)
+		local hairBackOff = CFrame.new(0, 0.06 * s, 0.34 * s)
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HairTop",
+				Vector3.new(0.92, 0.34, 0.92) * s,
+				headCF * hairTopOff,
+				hairColor
+			),
+			offset = hairTopOff,
+		})
+		table.insert(headParts, {
+			part = makeNpcPart(
+				model,
+				"HairBack",
+				Vector3.new(0.90, if profile.isFemale then 0.64 else 0.42, 0.28) * s,
+				headCF * hairBackOff,
+				hairColor
+			),
+			offset = hairBackOff,
+		})
+		if profile.isFemale then
+			local bunOff = CFrame.new(0, 0.02 * s, 0.52 * s)
+			table.insert(headParts, {
+				part = makeNpcPart(
+					model,
+					"HairBun",
+					Vector3.new(0.42, 0.40, 0.32) * s,
+					headCF * bunOff,
+					hairColor
+				),
+				offset = bunOff,
+			})
+		elseif profile.hasPeci then
+			local peciOff = CFrame.new(0, 0.46 * s, 0)
+			table.insert(headParts, {
+				part = makeNpcPart(
+					model,
+					"Peci",
+					Vector3.new(0.90, 0.36, 0.94) * s,
+					headCF * peciOff,
+					PNS_COLORS.PeciBlack,
+					Enum.Material.Fabric,
+					true
+				),
+				offset = peciOff,
+			})
+		end
+	end
+
+	model.Parent = parent
+
+	return {
+		waypoints = waypoints,
+		currentIndex = if #waypoints >= 2 then 2 else 1,
+		direction = 1,
+		position = startPos,
+		yaw = initialYaw,
+		pauseTimer = rng:NextNumber(0.2, 1.0),
+		walkPhase = rng:NextNumber(0, math.pi * 2),
+		walkBlend = 0,
+		bodyParts = bodyParts,
+		headParts = headParts,
+		legLPivot = legLPivot,
+		legLParts = legLParts,
+		legRPivot = legRPivot,
+		legRParts = legRParts,
+		armRPivot = armRPivot,
+		armRParts = armRParts,
+		scanPhase = rng:NextNumber(0, math.pi * 2),
+	}
+end
+
+local function shortestAngleDiff(from: number, to: number): number
+	local diff = (to - from + math.pi) % (math.pi * 2) - math.pi
+	return diff
+end
+
+local function updateLoop(myRunId: number)
+	local lastClock = os.clock()
+	local elapsed = 0
+
+	while isRunning and runId == myRunId do
+		task.wait(UPDATE_INTERVAL)
+		if not isRunning or runId ~= myRunId then
+			break
+		end
+
+		local now = os.clock()
+		local dt = math.clamp(now - lastClock, 0, 0.25)
+		lastClock = now
+		elapsed += dt
+
+		local idx = 0
+
+		-- Update students: gentle writing bob & subtle head tilt
+		for _, st in ipairs(studentAnims) do
+			local pitch = math.sin(elapsed * st.headSpeed + st.phase) * 0.045
+			local yaw = math.sin(elapsed * st.headSpeed * 0.55 + st.phase * 1.3) * 0.06
+			local headCF = st.headPivotCF * CFrame.Angles(pitch, yaw, 0)
+			for _, item in ipairs(st.headParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = headCF * item.offset
+			end
+
+			local writeYaw = math.sin(elapsed * st.writeSpeed + st.phase) * 0.055
+			local writePitch = math.cos(elapsed * st.writeSpeed * 1.4 + st.phase) * 0.025
+			local armCF = st.armPivotCF * CFrame.Angles(writePitch, writeYaw, 0)
+			for _, item in ipairs(st.armParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = armCF * item.offset
+			end
+		end
+
+		-- Update teachers: smooth ping-pong stroll along classroom patrol waypoints
+		for _, t in ipairs(teacherStates) do
+			local isMoving = false
+			if #t.waypoints >= 2 then
+				if t.pauseTimer > 0 then
+					t.pauseTimer = math.max(0, t.pauseTimer - dt)
+				else
+					isMoving = true
+					local target = t.waypoints[t.currentIndex]
+					local delta = target - t.position
+					local flat = Vector3.new(delta.X, 0, delta.Z)
+					local dist = flat.Magnitude
+					local step = TEACHER_SPEED * dt
+
+					if dist <= step + 0.05 then
+						t.position = Vector3.new(target.X, target.Y, target.Z)
+						-- Bounce back and forth at corridor/aisle endpoints
+						local nextIdx = t.currentIndex + t.direction
+						if nextIdx > #t.waypoints then
+							t.direction = -1
+							t.currentIndex = #t.waypoints - 1
+							t.pauseTimer = TEACHER_PAUSE_MIN
+								+ (math.sin(elapsed + t.scanPhase) * 0.5 + 0.5)
+									* (TEACHER_PAUSE_MAX - TEACHER_PAUSE_MIN)
+						elseif nextIdx < 1 then
+							t.direction = 1
+							t.currentIndex = 2
+							t.pauseTimer = TEACHER_PAUSE_MIN
+								+ (math.cos(elapsed + t.scanPhase) * 0.5 + 0.5)
+									* (TEACHER_PAUSE_MAX - TEACHER_PAUSE_MIN)
+						else
+							t.currentIndex = nextIdx
+						end
+					else
+						local dir = flat / dist
+						t.position += dir * step
+						local targetYaw = math.atan2(-dir.X, -dir.Z)
+						local diff = shortestAngleDiff(t.yaw, targetYaw)
+						local maxTurn = TEACHER_TURN_RATE * dt
+						t.yaw += math.clamp(diff, -maxTurn, maxTurn)
+					end
+				end
+			end
+
+			local blendTarget = if isMoving then 1 else 0
+			t.walkBlend += (blendTarget - t.walkBlend) * math.min(1, dt * 6)
+			if isMoving then
+				t.walkPhase += dt * 4.4
+			end
+
+			local swing = math.sin(t.walkPhase) * 0.22 * t.walkBlend
+			local bob = math.abs(math.sin(t.walkPhase)) * 0.06 * t.walkBlend
+			local rootCF = CFrame.new(t.position.X, t.position.Y + bob, t.position.Z)
+				* CFrame.Angles(0, t.yaw, 0)
+
+			for _, item in ipairs(t.bodyParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = rootCF * item.offset
+			end
+
+			local scanYaw = math.sin(elapsed * 0.75 + t.scanPhase)
+				* (if isMoving then 0.08 else 0.24)
+			local headCF = rootCF * CFrame.new(0, 3.96 * 1.06, 0) * CFrame.Angles(-0.04, scanYaw, 0)
+			for _, item in ipairs(t.headParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = headCF * item.offset
+			end
+
+			local legLCF = rootCF * t.legLPivot * CFrame.Angles(swing, 0, 0)
+			for _, item in ipairs(t.legLParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = legLCF * item.offset
+			end
+
+			local legRCF = rootCF * t.legRPivot * CFrame.Angles(-swing, 0, 0)
+			for _, item in ipairs(t.legRParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = legRCF * item.offset
+			end
+
+			local armRCF = rootCF * t.armRPivot * CFrame.Angles(swing * 0.8, 0, 0)
+			for _, item in ipairs(t.armRParts) do
+				idx += 1
+				moveParts[idx] = item.part
+				moveCFrames[idx] = armRCF * item.offset
+			end
+		end
+
+		if idx > 0 and activeNpcFolder and activeNpcFolder.Parent ~= nil then
+			Workspace:BulkMoveTo(moveParts, moveCFrames, Enum.BulkMoveMode.FireCFrameChanged)
+		end
+	end
+end
+
+function NpcService.cleanup(): ()
+	isRunning = false
+	runId += 1
+
+	if loopThread and coroutine.running() ~= loopThread then
+		pcall(task.cancel, loopThread)
+	end
+	loopThread = nil
+
+	if activeNpcFolder then
+		if activeNpcFolder.Parent ~= nil then
+			activeNpcFolder:Destroy()
+		end
+		activeNpcFolder = nil
+	end
+
+	table.clear(studentAnims)
+	table.clear(teacherStates)
+	table.clear(moveParts)
+	table.clear(moveCFrames)
+end
+
+function NpcService.init(mapRoot: Folder?): ()
+	NpcService.cleanup()
+
+	local resolvedRoot: Instance? = mapRoot or Workspace:FindFirstChild("SDNCimponMap")
+	if not resolvedRoot then
+		warn("[NpcService] SDNCimponMap not found; skipping NPC spawn")
+		return
+	end
+
+	local interiors = resolvedRoot:FindFirstChild("Interiors")
+	if not interiors then
+		warn("[NpcService] Interiors folder not found; skipping NPC spawn")
+		return
+	end
+
+	local existing = resolvedRoot:FindFirstChild("NPCs")
+	if existing then
+		existing:Destroy()
+	end
+
+	local npcFolder = Instance.new("Folder")
+	npcFolder.Name = "NPCs"
+	local studentsFolder = Instance.new("Folder")
+	studentsFolder.Name = "Students"
+	studentsFolder.Parent = npcFolder
+	local teachersFolder = Instance.new("Folder")
+	teachersFolder.Name = "Teachers"
+	teachersFolder.Parent = npcFolder
+	npcFolder.Parent = resolvedRoot
+	activeNpcFolder = npcFolder
+
+	local expectedFloorY = Config.FLOOR_ELEVATION_M * Config.STUDS_PER_METER
+	local rng = Random.new(SEED)
+
+	for roomId, grade in pairs(Config.ROOM_GRADE_MAP) do
+		local room = interiors:FindFirstChild(roomId)
+		if not room then
+			continue
+		end
+
+		-- Collect non-player ExamSeats
+		local nonPlayerSeats: { Seat } = {}
+		for _, desc in ipairs(room:GetDescendants()) do
+			if
+				desc:IsA("Seat")
+				and desc.Name == "ExamSeat"
+				and desc:GetAttribute("ForPlayer") == false
+			then
+				table.insert(nonPlayerSeats, desc)
+			end
+		end
+
+		-- Shuffle deterministically and occupy ~60-75% of seats
+		for i = #nonPlayerSeats, 2, -1 do
+			local j = rng:NextInteger(1, i)
+			nonPlayerSeats[i], nonPlayerSeats[j] = nonPlayerSeats[j], nonPlayerSeats[i]
+		end
+
+		local totalSeats = #nonPlayerSeats
+		if totalSeats > 0 then
+			local targetRatio = rng:NextNumber(0.62, 0.74)
+			local count = math.floor(totalSeats * targetRatio + 0.5)
+			local minCount = math.ceil(totalSeats * 0.60)
+			local maxCount = math.max(minCount, math.floor(totalSeats * 0.75))
+			count =
+				math.clamp(count, math.min(totalSeats, minCount), math.min(totalSeats, maxCount))
+
+			local deskSurfaces = collectDeskSurfaces(room)
+			for i = 1, count do
+				local anim = spawnStudent(
+					studentsFolder,
+					nonPlayerSeats[i],
+					grade,
+					i,
+					deskSurfaces,
+					expectedFloorY,
+					rng
+				)
+				table.insert(studentAnims, anim)
+			end
+		end
+
+		-- Spawn patrolling khaki PNS teacher proctor
+		local waypoints = extractSortedWaypoints(room, expectedFloorY)
+		if #waypoints >= 1 then
+			local teacher = spawnTeacher(teachersFolder, grade, waypoints, rng)
+			table.insert(teacherStates, teacher)
+		end
+	end
+
+	-- Pre-size BulkMoveTo arrays once to avoid per-frame allocations
+	local totalAnimatedParts = 0
+	for _, st in ipairs(studentAnims) do
+		totalAnimatedParts += #st.headParts + #st.armParts
+	end
+	for _, t in ipairs(teacherStates) do
+		totalAnimatedParts += #t.bodyParts + #t.headParts + #t.legLParts + #t.legRParts + #t.armRParts
+	end
+
+	if totalAnimatedParts > 0 then
+		moveParts = table.create(totalAnimatedParts)
+		moveCFrames = table.create(totalAnimatedParts)
+		isRunning = true
+		local myRunId = runId
+		loopThread = task.spawn(updateLoop, myRunId)
+	end
+
+	print(
+		string.format(
+			"[NpcService] Spawned %d students and %d teachers",
+			#studentAnims,
+			#teacherStates
+		)
+	)
+end
+
+return NpcService

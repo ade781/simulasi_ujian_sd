@@ -1,0 +1,608 @@
+--!strict
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Types = require(Shared:WaitForChild("Types"))
+
+export type ExamResultInput = {
+	packId: string,
+	grade: number,
+	semester: number,
+	subject: string,
+	examType: Types.ExamType,
+	mode: Types.ExamMode,
+	score: number,
+	correctCount: number,
+	totalCount: number,
+	submittedAt: number,
+}
+
+local SAVE_VERSION = 1
+local MAX_RETRIES = 3
+local RETRY_BASE_DELAY = 0.4
+local SAVE_THROTTLE_SECONDS = 8
+local BIND_TO_CLOSE_TIMEOUT = 15
+
+local MIN_AUDIO_VOLUME = 0
+local MAX_AUDIO_VOLUME = 1
+local MIN_TEXT_SCALE = 0.85
+local MAX_TEXT_SCALE = 1.35
+
+local MASTER_SCORE_THRESHOLD = 80
+local PERFECT_SCORE_THRESHOLD = 100
+
+local dataStore: DataStore? = nil
+local useMemoryFallback = false
+local warnedFallback = false
+local initialized = false
+
+local cache: { [number]: Types.PlayerSaveData } = {}
+local dirty: { [number]: boolean } = {}
+local lastSaveAt: { [number]: number } = {}
+local flushScheduled: { [number]: boolean } = {}
+local saving: { [number]: boolean } = {}
+local loading: { [number]: boolean } = {}
+
+local function isFiniteNumber(value: any): boolean
+	return type(value) == "number" and value == value and math.abs(value) < math.huge
+end
+
+local function enableMemoryFallback(reason: string): ()
+	useMemoryFallback = true
+	if not warnedFallback then
+		warnedFallback = true
+		warn(
+			string.format(
+				"[ReportService] DataStore tidak tersedia (%s). Menggunakan penyimpanan in-memory sementara (normal di Studio lokal / belum publish).",
+				reason
+			)
+		)
+	end
+end
+
+local function isApiAccessDisabledError(errText: string): boolean
+	local lower = string.lower(errText)
+	return string.find(lower, "studio access", 1, true) ~= nil
+		or string.find(lower, "api services", 1, true) ~= nil
+		or string.find(lower, "must publish", 1, true) ~= nil
+		or string.find(lower, "unpublished", 1, true) ~= nil
+		or string.find(lower, "cannot store", 1, true) ~= nil
+		or string.find(lower, "not allowed", 1, true) ~= nil
+		or string.find(lower, "notallowed", 1, true) ~= nil
+		or string.find(lower, "403", 1, true) ~= nil
+end
+
+local function getStore(): DataStore?
+	if useMemoryFallback then
+		return nil
+	end
+
+	if dataStore ~= nil then
+		return dataStore
+	end
+
+	local ok, result = pcall(function()
+		return DataStoreService:GetDataStore(Config.DATASTORE_NAME)
+	end)
+
+	if ok and result ~= nil then
+		dataStore = result
+		return dataStore
+	end
+
+	enableMemoryFallback(tostring(result))
+	return nil
+end
+
+local function retryAsync(label: string, fn: () -> any): (boolean, any)
+	if useMemoryFallback then
+		return false, "memory_fallback"
+	end
+
+	local lastErr: any = "unknown error"
+	for attempt = 1, MAX_RETRIES do
+		local ok, result = pcall(fn)
+		if ok then
+			return true, result
+		end
+
+		lastErr = result
+		local errText = tostring(result)
+		if isApiAccessDisabledError(errText) then
+			enableMemoryFallback(errText)
+			return false, errText
+		end
+
+		if attempt < MAX_RETRIES then
+			task.wait(RETRY_BASE_DELAY * attempt)
+		end
+	end
+
+	warn(
+		string.format(
+			"[ReportService] %s gagal setelah %d percobaan: %s",
+			label,
+			MAX_RETRIES,
+			tostring(lastErr)
+		)
+	)
+	return false, lastErr
+end
+
+local function getPlayerKey(player: Player): string
+	return "player_" .. tostring(player.UserId)
+end
+
+local function getUserKey(userId: number): string
+	return "player_" .. tostring(userId)
+end
+
+local function clampPreferences(
+	prefs: any,
+	fallback: Types.PlayerPreferences?
+): Types.PlayerPreferences
+	local base = fallback or Config.DEFAULT_PREFERENCES
+	local volume = base.audioVolume
+	local scale = base.textScale
+
+	if type(prefs) == "table" then
+		if isFiniteNumber(prefs.audioVolume) then
+			volume = math.clamp(prefs.audioVolume, MIN_AUDIO_VOLUME, MAX_AUDIO_VOLUME)
+		end
+		if isFiniteNumber(prefs.textScale) then
+			scale = math.clamp(prefs.textScale, MIN_TEXT_SCALE, MAX_TEXT_SCALE)
+		end
+	end
+
+	return {
+		audioVolume = math.clamp(volume, MIN_AUDIO_VOLUME, MAX_AUDIO_VOLUME),
+		textScale = math.clamp(scale, MIN_TEXT_SCALE, MAX_TEXT_SCALE),
+	}
+end
+
+local function createDefaultSaveData(): Types.PlayerSaveData
+	return {
+		version = SAVE_VERSION,
+		totalExams = 0,
+		bestScores = {},
+		achievements = {},
+		preferences = table.clone(Config.DEFAULT_PREFERENCES),
+		lastExamAt = nil,
+	}
+end
+
+local function copyBestScore(entry: Types.BestScoreEntry): Types.BestScoreEntry
+	return {
+		packId = entry.packId,
+		grade = entry.grade,
+		semester = entry.semester,
+		subject = entry.subject,
+		examType = entry.examType,
+		mode = entry.mode,
+		score = entry.score,
+		correctCount = entry.correctCount,
+		totalCount = entry.totalCount,
+		achievedAt = entry.achievedAt,
+	}
+end
+
+local function deepCopySaveData(data: Types.PlayerSaveData): Types.PlayerSaveData
+	local bestScoresCopy: { [string]: Types.BestScoreEntry } = {}
+	for key, entry in pairs(data.bestScores) do
+		bestScoresCopy[key] = copyBestScore(entry)
+	end
+
+	local achievementsCopy: { [string]: boolean } = {}
+	for id, unlocked in pairs(data.achievements) do
+		if unlocked == true then
+			achievementsCopy[id] = true
+		end
+	end
+
+	return {
+		version = data.version,
+		totalExams = data.totalExams,
+		bestScores = bestScoresCopy,
+		achievements = achievementsCopy,
+		preferences = table.clone(data.preferences),
+		lastExamAt = data.lastExamAt,
+	}
+end
+
+local function sanitizeBestScore(raw: any): Types.BestScoreEntry?
+	if type(raw) ~= "table" then
+		return nil
+	end
+	if
+		type(raw.packId) ~= "string"
+		or not isFiniteNumber(raw.grade)
+		or not isFiniteNumber(raw.semester)
+		or type(raw.subject) ~= "string"
+		or (raw.examType ~= "sts" and raw.examType ~= "sas" and raw.examType ~= "aspd_tka")
+		or (raw.mode ~= "quick" and raw.mode ~= "real")
+		or not isFiniteNumber(raw.score)
+		or not isFiniteNumber(raw.correctCount)
+		or not isFiniteNumber(raw.totalCount)
+		or not isFiniteNumber(raw.achievedAt)
+	then
+		return nil
+	end
+
+	return {
+		packId = raw.packId,
+		grade = raw.grade,
+		semester = raw.semester,
+		subject = raw.subject,
+		examType = raw.examType :: Types.ExamType,
+		mode = raw.mode :: Types.ExamMode,
+		score = raw.score,
+		correctCount = raw.correctCount,
+		totalCount = raw.totalCount,
+		achievedAt = raw.achievedAt,
+	}
+end
+
+local function sanitizeSaveData(raw: any): Types.PlayerSaveData
+	local data = createDefaultSaveData()
+	if type(raw) ~= "table" then
+		return data
+	end
+
+	if isFiniteNumber(raw.totalExams) and raw.totalExams >= 0 then
+		data.totalExams = math.floor(raw.totalExams)
+	end
+
+	if isFiniteNumber(raw.lastExamAt) then
+		data.lastExamAt = raw.lastExamAt
+	end
+
+	if type(raw.bestScores) == "table" then
+		for key, entry in pairs(raw.bestScores) do
+			if type(key) == "string" then
+				local sanitized = sanitizeBestScore(entry)
+				if sanitized ~= nil then
+					data.bestScores[key] = sanitized
+				end
+			end
+		end
+	end
+
+	if type(raw.achievements) == "table" then
+		for id, unlocked in pairs(raw.achievements) do
+			if type(id) == "string" and unlocked == true then
+				data.achievements[id] = true
+			end
+		end
+	end
+
+	data.preferences = clampPreferences(raw.preferences, Config.DEFAULT_PREFERENCES)
+	return data
+end
+
+local function mergeSaveData(existingRaw: any, snapshot: Types.PlayerSaveData): Types.PlayerSaveData
+	local existing = sanitizeSaveData(existingRaw)
+	local merged = deepCopySaveData(snapshot)
+
+	merged.version = SAVE_VERSION
+	merged.totalExams = math.max(existing.totalExams, snapshot.totalExams)
+
+	if existing.lastExamAt ~= nil then
+		if merged.lastExamAt == nil or existing.lastExamAt > merged.lastExamAt then
+			merged.lastExamAt = existing.lastExamAt
+		end
+	end
+
+	for key, entry in pairs(existing.bestScores) do
+		local current = merged.bestScores[key]
+		if
+			current == nil
+			or entry.score > current.score
+			or (entry.score == current.score and entry.achievedAt > current.achievedAt)
+		then
+			merged.bestScores[key] = copyBestScore(entry)
+		end
+	end
+
+	for id, unlocked in pairs(existing.achievements) do
+		if unlocked == true then
+			merged.achievements[id] = true
+		end
+	end
+
+	merged.preferences = clampPreferences(snapshot.preferences, existing.preferences)
+	return merged
+end
+
+local function ensureCache(userId: number): Types.PlayerSaveData
+	local existing = cache[userId]
+	if existing ~= nil then
+		return existing
+	end
+
+	local fresh = createDefaultSaveData()
+	cache[userId] = fresh
+	return fresh
+end
+
+local persistUser: (userId: number, force: boolean) -> boolean
+
+local function scheduleDeferredFlush(userId: number, delaySeconds: number): ()
+	if flushScheduled[userId] or useMemoryFallback then
+		return
+	end
+
+	flushScheduled[userId] = true
+	task.delay(math.max(0.1, delaySeconds), function()
+		flushScheduled[userId] = nil
+		if cache[userId] ~= nil and dirty[userId] then
+			persistUser(userId, false)
+		end
+	end)
+end
+
+persistUser = function(userId: number, force: boolean): boolean
+	local data = cache[userId]
+	if data == nil then
+		return false
+	end
+
+	local store = getStore()
+	if store == nil then
+		dirty[userId] = false
+		return true
+	end
+
+	if saving[userId] then
+		dirty[userId] = true
+		return false
+	end
+
+	local now = os.clock()
+	local previousSave = lastSaveAt[userId]
+	if not force and previousSave ~= nil then
+		local elapsed = now - previousSave
+		if elapsed < SAVE_THROTTLE_SECONDS then
+			dirty[userId] = true
+			scheduleDeferredFlush(userId, SAVE_THROTTLE_SECONDS - elapsed)
+			return true
+		end
+	end
+
+	local snapshot = deepCopySaveData(data)
+	local key = getUserKey(userId)
+
+	saving[userId] = true
+	dirty[userId] = false
+	lastSaveAt[userId] = now
+
+	local ok = retryAsync("UpdateAsync(" .. key .. ")", function()
+		return store:UpdateAsync(key, function(oldData: any)
+			return mergeSaveData(oldData, snapshot)
+		end)
+	end)
+
+	saving[userId] = nil
+
+	if not ok and not useMemoryFallback then
+		dirty[userId] = true
+		if Players:GetPlayerByUserId(userId) ~= nil then
+			scheduleDeferredFlush(userId, SAVE_THROTTLE_SECONDS)
+		end
+		return false
+	end
+
+	if dirty[userId] and Players:GetPlayerByUserId(userId) ~= nil and not useMemoryFallback then
+		scheduleDeferredFlush(userId, SAVE_THROTTLE_SECONDS)
+	end
+
+	return true
+end
+
+local function loadPlayer(player: Player): Types.PlayerSaveData
+	local userId = player.UserId
+	if loading[userId] then
+		return ensureCache(userId)
+	end
+
+	local store = getStore()
+	if store == nil then
+		return ensureCache(userId)
+	end
+
+	loading[userId] = true
+	local key = getPlayerKey(player)
+	local ok, rawData = retryAsync("GetAsync(" .. key .. ")", function()
+		return store:GetAsync(key)
+	end)
+	loading[userId] = nil
+
+	local loaded = if ok then sanitizeSaveData(rawData) else createDefaultSaveData()
+	if Players:GetPlayerByUserId(userId) == nil then
+		return loaded
+	end
+
+	local existing = cache[userId]
+	if existing ~= nil then
+		cache[userId] = mergeSaveData(loaded, existing)
+	else
+		cache[userId] = loaded
+	end
+
+	if dirty[userId] then
+		task.spawn(persistUser, userId, false)
+	end
+
+	return cache[userId]
+end
+
+local function unlockAchievement(
+	data: Types.PlayerSaveData,
+	unlockedList: { string },
+	achievementId: string
+): ()
+	if data.achievements[achievementId] ~= true then
+		data.achievements[achievementId] = true
+		table.insert(unlockedList, achievementId)
+	end
+end
+
+local ReportService = {}
+
+function ReportService.getSaveData(player: Player): Types.PlayerSaveData
+	local data = ensureCache(player.UserId)
+	return deepCopySaveData(data)
+end
+
+function ReportService.recordExamResult(
+	player: Player,
+	result: ExamResultInput
+): (boolean, { string })
+	local userId = player.UserId
+	local data = ensureCache(userId)
+
+	data.totalExams += 1
+	data.lastExamAt = result.submittedAt
+
+	local packKey = result.packId .. ":" .. result.mode
+	local existingBest = data.bestScores[packKey]
+	local isNewBest = existingBest == nil or result.score > existingBest.score
+
+	if isNewBest then
+		data.bestScores[packKey] = {
+			packId = result.packId,
+			grade = result.grade,
+			semester = result.semester,
+			subject = result.subject,
+			examType = result.examType,
+			mode = result.mode,
+			score = result.score,
+			correctCount = result.correctCount,
+			totalCount = result.totalCount,
+			achievedAt = result.submittedAt,
+		}
+	end
+
+	local newlyUnlocked: { string } = {}
+	unlockAchievement(data, newlyUnlocked, "first_exam")
+
+	if result.score >= PERFECT_SCORE_THRESHOLD then
+		unlockAchievement(data, newlyUnlocked, "perfect_score")
+	end
+
+	local gradeInt = math.floor(result.grade)
+	if
+		result.score >= MASTER_SCORE_THRESHOLD
+		and gradeInt >= Config.MIN_GRADE
+		and gradeInt <= Config.MAX_GRADE
+	then
+		unlockAchievement(data, newlyUnlocked, string.format("grade_%d_master", gradeInt))
+	end
+
+	if result.examType == "aspd_tka" then
+		unlockAchievement(data, newlyUnlocked, "aspd_fighter")
+	end
+
+	dirty[userId] = true
+	task.spawn(persistUser, userId, false)
+
+	return isNewBest, newlyUnlocked
+end
+
+function ReportService.savePreferences(
+	player: Player,
+	prefs: Types.PlayerPreferences
+): (boolean, Types.PlayerPreferences)
+	local userId = player.UserId
+	local data = ensureCache(userId)
+
+	if type(prefs) ~= "table" then
+		return false, table.clone(data.preferences)
+	end
+
+	local clamped = clampPreferences(prefs, data.preferences)
+	data.preferences = table.clone(clamped)
+
+	dirty[userId] = true
+	task.spawn(persistUser, userId, false)
+
+	return true, table.clone(clamped)
+end
+
+local function onPlayerRemoving(player: Player): ()
+	local userId = player.UserId
+	if cache[userId] ~= nil then
+		local waitDeadline = os.clock() + BIND_TO_CLOSE_TIMEOUT
+		while saving[userId] and os.clock() < waitDeadline do
+			task.wait(0.05)
+		end
+
+		if dirty[userId] then
+			persistUser(userId, true)
+		end
+	end
+	cache[userId] = nil
+	dirty[userId] = nil
+	lastSaveAt[userId] = nil
+	flushScheduled[userId] = nil
+	loading[userId] = nil
+end
+
+local function onBindToClose(): ()
+	if useMemoryFallback then
+		return
+	end
+
+	local pending = 0
+	for userId in pairs(cache) do
+		if dirty[userId] or saving[userId] then
+			pending += 1
+			task.spawn(function()
+				local waitDeadline = os.clock() + BIND_TO_CLOSE_TIMEOUT
+				while saving[userId] and os.clock() < waitDeadline do
+					task.wait(0.05)
+				end
+				if dirty[userId] then
+					persistUser(userId, true)
+				end
+				pending -= 1
+			end)
+		end
+	end
+
+	local deadline = os.clock() + BIND_TO_CLOSE_TIMEOUT
+	while pending > 0 and os.clock() < deadline do
+		task.wait(0.1)
+	end
+end
+
+function ReportService.init(remotes: any): ()
+	if initialized then
+		return
+	end
+	initialized = true
+
+	Players.PlayerAdded:Connect(function(player: Player)
+		loadPlayer(player)
+	end)
+
+	Players.PlayerRemoving:Connect(onPlayerRemoving)
+	game:BindToClose(onBindToClose)
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		task.spawn(loadPlayer, player)
+	end
+
+	remotes.GetReport.OnServerInvoke = function(player: Player)
+		return ReportService.getSaveData(player)
+	end
+
+	remotes.SavePreferences.OnServerInvoke = function(player: Player, prefs: any)
+		return ReportService.savePreferences(player, prefs)
+	end
+end
+
+return ReportService

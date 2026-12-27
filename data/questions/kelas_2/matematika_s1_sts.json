@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_mtk_s1_sts_001",
+      "topic": "Puluhan dan Satuan",
+      "prompt": "Bilangan yang terdiri dari 3 puluhan dan 4 satuan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "43",
+        "34",
+        "30",
+        "40"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "3 puluhan nilainya 30 dan 4 satuan nilainya 4. Jadi, 30 + 4 = 34.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_002",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 47, angka 4 menempati nilai tempat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satuan",
+        "Ratusan",
+        "Puluhan",
+        "Ribuan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada bilangan dua angka 47, angka 4 di depan bernilai 40 sehingga menempati nilai tempat puluhan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_003",
+      "topic": "Membaca Bilangan",
+      "prompt": "Nama bilangan untuk 28 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dua puluh delapan",
+        "Delapan puluh dua",
+        "Dua delapan belas",
+        "Dua puluh tujuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 2 di tempat puluhan dan 8 di tempat satuan dibaca 'dua puluh delapan'.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_004",
+      "topic": "Menulis Bilangan",
+      "prompt": "Lambang bilangan dari 'empat puluh lima' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "54",
+        "40",
+        "41",
+        "45"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Empat puluh lima' terdiri dari 4 puluhan dan 5 satuan, ditulis 45.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_005",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Manakah perbandingan bilangan di bawah ini yang benar?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32 < 29",
+        "21 = 12",
+        "45 > 38",
+        "19 > 27"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanda '>' berarti lebih dari. Bilangan 45 lebih besar dari 38, jadi 45 > 38 adalah benar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_006",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 18, 41, 25, 36 dari yang paling besar ke paling kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18, 25, 36, 41",
+        "41, 36, 25, 18",
+        "41, 25, 36, 18",
+        "36, 41, 25, 18"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lihat puluhannya: 4 puluhan (41) paling besar, lalu 3 puluhan (36), 2 puluhan (25), dan 1 puluhan (18).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_007",
+      "topic": "Penjumlahan sampai 20",
+      "prompt": "Hasil dari 9 + 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15",
+        "13",
+        "14",
+        "16"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jadikan 10 dulu: ambil 1 dari 6 untuk digabung ke 9 (9 + 1 = 10). Sisa 5, jadi 10 + 5 = 15.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_008",
+      "topic": "Penjumlahan sampai 20",
+      "prompt": "Hasil dari 14 + 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "17",
+        "18",
+        "20",
+        "19"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan satuannya: 4 + 5 = 9. Gabungkan dengan 1 puluhan (10): 10 + 9 = 19.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_009",
+      "topic": "Pengurangan sampai 20",
+      "prompt": "Hasil dari 17 - 8 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kurangi 7 dulu menjadi 10 (17 - 7 = 10), lalu kurangi sisa 1 lagi (10 - 1 = 9). Jadi, 17 - 8 = 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_010",
+      "topic": "Pengurangan Puluhan",
+      "prompt": "Hasil dari 25 - 10 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15",
+        "10",
+        "20",
+        "35"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "25 terdiri dari 2 puluhan dan 5 satuan. Dikurangi 1 puluhan menjadi 1 puluhan dan 5 satuan, yaitu 15.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_011",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Di kebun binatang ada 12 bebek di kolam dan 7 bebek di darat. Berapa jumlah seluruh bebek?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "19",
+        "18",
+        "20"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan bebek di kolam dan di darat: 12 + 7 = 19. Jadi, seluruhnya ada 19 bebek.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_012",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Ibu membeli 18 kue lapis. Pada sore hari, 6 kue lapis sudah dimakan. Berapa sisa kue lapis ibu sekarang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "11",
+        "14",
+        "12"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kue yang dimakan membuat jumlah kue berkurang: 18 - 6 = 12. Sisa kue lapis ibu ada 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

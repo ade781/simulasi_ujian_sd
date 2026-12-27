@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "status": "draft",
-  "note": "Nilai awal 1 meter = 3.57 studs; kunci ulang setelah denah & ukuran asli sekolah diterima.",
+  "status": "locked_v1",
+  "note": "Skala terkunci v1 dari scale bar 10 m Google Maps (93 px = 10 m -> 9.3 px/m) dan standar Roblox 1 m = 3.57 studs.",
+  "pixels_per_meter": 9.3,
   "studs_per_meter": 3.57,
-  "origin_description": "Akan ditetapkan pada titik tengah gerbang utama atau sudut kavling sekolah."
+  "floor_elevation_m": 0.75,
+  "step_count_default": 5,
+  "origin_px": [
+    892.0,
+    508.0
+  ],
+  "origin_description": "Titik tengah Gerbang Utama SDN Cimpon; +X ke Timur (jalan depan), +Z ke Selatan, -Z ke Utara."
 }

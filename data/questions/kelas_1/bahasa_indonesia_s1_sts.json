@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 20,
+    "duration_minutes": 45
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bindo_s1_sts_001",
+      "topic": "Huruf Vokal",
+      "prompt": "Manakah yang termasuk huruf vokal?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "b, c, d, f",
+        "a, i, u, e, o",
+        "m, n, p, q",
+        "s, t, v, w"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf vokal (huruf hidup) dalam abjad Indonesia ada 5, yaitu a, i, u, e, dan o.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_002",
+      "topic": "Suku Kata Awal",
+      "prompt": "Nama benda yang diawali suku kata 'bo-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baju",
+        "Buku",
+        "Bola",
+        "Batu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata 'bola' terdiri dari suku kata bo-la, sehingga diawali dengan suku kata 'bo-'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_003",
+      "topic": "Bunyi Binatang",
+      "prompt": "Suara kucing biasanya terdengar seperti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meong",
+        "Guk-guk",
+        "Kukuruyuk",
+        "Mooo"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kucing bersuara 'meong', sedangkan anjing 'guk-guk', ayam jantan 'kukuruyuk', dan sapi 'mooo'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_004",
+      "topic": "Mengenal Huruf",
+      "prompt": "Pada kata 'budi', huruf pertamanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "u",
+        "d",
+        "i",
+        "b"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jika dieja satu per satu, b-u-d-i. Jadi, huruf pertama kata 'budi' adalah huruf b.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_005",
+      "topic": "Membaca Kata",
+      "prompt": "Huruf b - i - r - u jika dibaca bersama berbunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baru",
+        "Buru",
+        "Biru",
+        "Bora"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Suku kata bi dan ru digabung menjadi kata 'biru'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_006",
+      "topic": "Huruf Kapital",
+      "prompt": "Huruf besar (kapital) dari huruf 'h' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "H",
+        "N",
+        "K",
+        "B"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pasangan huruf kecil 'h' dalam bentuk kapital (huruf besar) adalah 'H'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_007",
+      "topic": "Tanda Baca",
+      "prompt": "Kalimat 'Siapa namamu' seharusnya diakhiri dengan tanda baca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Titik (.)",
+        "Tanya (?)",
+        "Koma (,)",
+        "Seru (!)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Siapa namamu' adalah kalimat tanya, sehingga harus diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_008",
+      "topic": "Suku Kata ha-hi-hu-he-ho",
+      "prompt": "Hewan yang mempunyai nama berawalan huruf 'h' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gajah",
+        "Kelinci",
+        "Bebek",
+        "Harimau"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata 'harimau' diawali huruf h (suku kata ha-).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_009",
+      "topic": "Suku Kata ca-ci-cu-ce-co",
+      "prompt": "Kata di bawah ini yang diawali suku kata 'ca-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cacing",
+        "Cicak",
+        "Cuci",
+        "Celana"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Cacing' dibaca ca-cing, sehingga diawali suku kata 'ca-'. Cicak berawalan ci-, cuci berawalan cu-, dan celana berawalan ce-.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_010",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Dini dan Raka bermain bola di halaman.' Di mana Dini dan Raka bermain bola?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di dalam kelas",
+        "Di dapur",
+        "Di halaman",
+        "Di kamar tidur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat bacaan menjelaskan dengan jelas bahwa Dini dan Raka bermain bola di halaman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_011",
+      "topic": "Kalimat Santun",
+      "prompt": "Jika kamu ingin meminjam pensil kepada teman, sebaiknya kamu mengucapkan kata ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maaf",
+        "Tolong",
+        "Cepat",
+        "Pergi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat meminta bantuan atau meminjam sesuatu kepada orang lain, gunakan kata 'tolong' agar sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bindo_s1_sts_012",
+      "topic": "Aturan Bermain",
+      "prompt": "Supaya permainan bersama teman tetap aman dan menyenangkan, kita harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendorong teman saat berlari",
+        "Berebut mainan sampai menangis",
+        "Bermain curang agar menang",
+        "Bermain bergantian dengan rukun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bermain secara bergantian dan rukun membuat semua teman merasa senang dan aman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

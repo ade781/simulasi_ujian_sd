@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_bin_s1_sts_001",
+      "topic": "Kata Sifat",
+      "prompt": "Nayla selalu membantu teman yang kesulitan dan tidak pernah sombong. Kata sifat yang paling tepat untuk menggambarkan sifat Nayla adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemarah",
+        "Ramah",
+        "Ceroboh",
+        "Pendiam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Orang yang suka menolong dan tidak sombong memiliki sikap yang ramah dan baik hati kepada sesama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_002",
+      "topic": "Imbuhan pe-",
+      "prompt": "Kata berimbuhan pe- yang menyatakan sifat seseorang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penyanyi",
+        "Pelukis",
+        "Pemaaf",
+        "Penggaris"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Pemaaf\" menyatakan sifat mudah memaafkan. \"Penyanyi\" dan \"pelukis\" menyatakan pelaku pekerjaan, sedangkan \"penggaris\" menyatakan alat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_003",
+      "topic": "Sinonim",
+      "prompt": "Sinonim kata \"cermat\" pada kalimat \"Budi mengerjakan soal ulangan dengan cermat\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cepat",
+        "Teliti",
+        "Terburu-buru",
+        "Santai"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "\"Cermat\" memiliki persamaan arti dengan \"teliti\", yaitu mengerjakan sesuatu dengan penuh perhatian dan hati-hati.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_004",
+      "topic": "Antonim",
+      "prompt": "Antonim dari kata \"hemat\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Irit",
+        "Boros",
+        "Cukup",
+        "Sederhana"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hemat berarti menggunakan sesuatu secara cermat dan tidak berlebihan. Lawan katanya adalah boros.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_005",
+      "topic": "Kalimat Majemuk Setara",
+      "prompt": "Kalimat majemuk setara yang menyatakan hubungan sebab-akibat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rina suka membaca, sedangkan adiknya suka menggambar.",
+        "Hujan turun sangat deras sehingga jalanan menjadi banjir.",
+        "Kamu ingin minum es teh atau jus jeruk?",
+        "Ayah mencuci motor dan Ibu menyiram tanaman."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata hubung \"sehingga\" menunjukkan akibat dari suatu kejadian: sebabnya hujan deras, akibatnya jalanan menjadi banjir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_006",
+      "topic": "Majas Personifikasi",
+      "prompt": "\"Pohon nyiur di tepi pantai melambai-lambai tertiup angin.\"\nKalimat tersebut menggunakan majas ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Metafora",
+        "Hiperbola",
+        "Personifikasi",
+        "Simile"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Majas personifikasi mengumpamakan benda mati atau tumbuhan seolah-olah bisa melakukan perbuatan manusia, seperti pohon yang \"melambai-lambai\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_007",
+      "topic": "Majas Hiperbola",
+      "prompt": "Kalimat berikut yang mengandung majas hiperbola (melebih-lebihkan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suara sorakan penonton menggelegar membelah angkasa.",
+        "Rina adalah bintang kelas di SDN 1 Bantul.",
+        "Wajahnya cerah seperti matahari pagi.",
+        "Rumah paman berada di sebelah barat lapangan."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Majas hiperbola melebih-lebihkan kenyataan untuk memberi penekanan. Sorakan penonton tentu tidak benar-benar bisa membelah angkasa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_008",
+      "topic": "Kalimat Langsung dan Tidak Langsung",
+      "prompt": "Bentuk kalimat langsung yang benar dari kalimat \"Ibu berpesan agar aku tidak lupa membawa payung.\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu berpesan, \"Jangan lupa membawa payung, ya!\"",
+        "\"Ibu berpesan, jangan lupa membawa payung, ya!\"",
+        "Ibu berpesan \"jangan lupa membawa payung, ya!\"",
+        "Ibu berpesan, jangan lupa \"membawa payung, ya!\""
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat langsung menempatkan tanda koma setelah kata pengiring lalu mengapit ucapan asli dengan tanda petik ganda (\"...\").",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_009",
+      "topic": "Unsur Intrinsik Cerita",
+      "prompt": "Pesan moral yang ingin disampaikan penulis kepada pembaca melalui sebuah cerita disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Latar",
+        "Tokoh",
+        "Alur",
+        "Amanat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Amanat adalah nasihat atau pelajaran baik yang dapat diambil dari isi cerita. Latar menunjukkan tempat/waktu, tokoh adalah pelakunya, dan alur adalah jalannya cerita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bin_s1_sts_010",
+      "topic": "Teks Fiksi dan Nonfiksi",
+      "prompt": "Buku berikut yang termasuk jenis buku nonfiksi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kumpulan dongeng fabel Nusantara",
+        "Novel petualangan anak di hutan ajaib",
+        "Ensiklopedia hewan dan tumbuhan Indonesia",
+        "Komik pahlawan super dari masa depan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Buku nonfiksi ditulis berdasarkan fakta dan pengetahuan nyata, seperti ensiklopedia. Dongeng, novel fantasi, dan komik imajinatif termasuk buku fiksi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    }
+  ]
+}
