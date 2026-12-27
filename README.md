@@ -1,0 +1,64 @@
+# Simulasi Ujian SD Kelas 1–6 (Roblox)
+
+Proyek game edukasi **realistis 1:1** di Roblox yang mereplikasi suasana sekolah dasar (SD) di **Bantul, Daerah Istimewa Yogyakarta**, beserta lingkungan luar sekitarnya (jalan depan, gang, warung seberang, rumah warga dekat sekolah).
+
+Pemain dapat berjalan masuk ke kelas 1 sampai 6 secara bebas, **duduk di bangku**, memilih **Mata Pelajaran → Semester → Jenis Ujian → Mode (Cepat / Asli)**, mengerjakan soal sesuai standar Yogyakarta/Bantul, mendapatkan **nilai & rapor tersimpan**, dan membaca **pembahasan lengkap** setelah mengumpulkan jawaban.
+
+---
+
+## Jawaban Penting: Rojo, VPS, dan GitHub
+
+### 1. Apa itu Rojo?
+**Rojo** adalah alat jembatan (plugin Roblox Studio + CLI lokal) yang menyinkronkan file kode di folder komputer (`.luau`, `.json`) langsung ke dalam proyek Roblox Studio (`ServerScriptService`, `StarterPlayerScripts`, `ReplicatedStorage`, dll.).
+- Tanpa Rojo: kode hanya hidup di dalam file `.rbxl` tertutup, susah dilacak di Git, susah dikerjakan AI di VPS.
+- Dengan Rojo: kode adalah file teks biasa di folder proyek ini, bisa di-versioning di **GitHub**, diedit pakai VS Code/AI di PC maupun VPS, lalu otomatis masuk ke Roblox Studio saat menekan tombol **Connect** di plugin Rojo.
+
+### 2. Apakah di VPS cuma bisa bikin aset?
+**Tidak benar — VPS bisa mengerjakan jauh lebih banyak dari sekadar aset!**
+
+| Bisa dikerjakan di VPS (headless / Linux) | Wajib di Roblox Studio PC |
+|---|---|
+| Menulis & refaktor seluruh kode gameplay **Luau** (`.luau`) | Melihat visual asli, mengatur pencahayaan (`Lighting`, `Atmosphere`, bayangan) |
+| Menyusun & memvalidasi **bank soal JSON** (kelas 1–6, semua mapel) | Playtest pergerakan, rasa duduk di kelas, UI di layar HP/PC |
+| Menulis **skrip generator map 1:1** dari file koordinat denah JSON (menghasilkan struktur Roblox Parts otomatis saat di-run/sync!) | Fine-tuning posisi prop kecil & material akhir di Studio |
+| Membuat **aset 3D prop** (`.glb` / `.obj` via Sculta/Blender script) | Mengunggah gambar diagram, audio ambient, & mesh ke Roblox Asset Manager untuk mendapat `rbxassetid://` |
+| Validasi sintaks, format JSON, & automated check (Selene/StyLua/Lune) | Mengaktifkan DataStore API, konfigurasi Game Settings, & Publish ke Roblox |
+
+### 3. Mekanisme alur kerja PC ↔ GitHub ↔ VPS
+1. **PC (atau VPS)** membuat perubahan kode Luau, bank soal JSON, skrip generator map, atau aset 3D di folder lokal.
+2. Perubahan di-`git commit` dan `git push` ke repo **GitHub (Public)**.
+3. Sisi lain (VPS atau PC) menjalankan `git pull` untuk mendapat versi terbaru.
+4. Di PC, jalankan `rojo serve` di folder proyek ini → buka **Roblox Studio** → klik **Connect** di plugin Rojo → semua kode & data soal otomatis tersinkron ke dalam place Roblox.
+5. Untuk bangunan 1:1, data denah disimpan di `data/map/` lalu dibangun lewat script generator di Studio (atau plugin/command bar) sehingga bangunan presisi mengikuti ukuran meter asli.
+
+### 4. Rekomendasi jujur metode 3D (tanpa memaksa Sculta)
+Untuk replikasi **bangunan sekolah 1:1 + lingkungan sekitar** di Roblox, standar terbaik dan paling awet adalah **Hybrid**:
+- **Struktur utama (lantai, dinding, jendela/pintu modular, pagar, atap, jalan, gang, trotoar, tembok rumah warga):** gunakan **Roblox Parts** yang dibangkitkan dari data denah (`data/map/*.json`) via skrip Luau. Alasan: collision 100% presisi, super ringan untuk HP, mudah diedit/revisi di Studio, tekstur `Material` Roblox rapi tanpa UV error.
+- **Prop khas/organik (pohon tropis/beringin, motor parkir, meja-kursi kayu detail, sepeda, gerobak warung, gapura berornamen, kipas angin baling, tas sekolah):** gunakan **Mesh `.glb`/`.fbx`** (bisa dibuat dengan Blender atau Sculta) lalu diimport ke Roblox. Batas aman: usahakan di bawah `5.000–10.000` tris per prop (batas keras Roblox `20.000` tris/mesh).
+
+---
+
+## Status Lingkungan PC Saat Ini
+Hasil pengecekan awal:
+- Folder proyek: `C:\ad\Roblox\simulasi_ujian_sd` (sudah dipisahkan dari proyek Rust/Godot).
+- Installer Roblox Studio terdeteksi sudah ada di:
+  `C:\Users\ad\AppData\Local\Roblox\Versions\RobloxStudioInstaller.exe`
+  *(Jalankan installer tersebut untuk menyelesaikan instalasi Roblox Studio di PC).*
+- Alat tambahan yang akan dipasang saat masuk tahap coding: `Rojo` (dan opsional `Rokit`/`Aftman`, `StyLua`, `Selene`).
+
+---
+
+## Peta Dokumen
+
+| Dokumen | Isi |
+|---|---|
+| [`PROJECT_SPEC.md`](./PROJECT_SPEC.md) | Spesifikasi lengkap hasil wawancara (`/grill-me`): gameplay, UI, kurikulum, NPC, audio, DataStore, optimasi, & catatan privasi |
+| [`PHOTO_AND_DATA_CHECKLIST.md`](./PHOTO_AND_DATA_CHECKLIST.md) | Daftar lengkap foto, ukuran, denah, alamat, lingkungan luar, & detail ruangan yang perlu dikumpulkan user |
+| [`ARCHITECTURE_AND_SETUP.md`](./ARCHITECTURE_AND_SETUP.md) | Panduan install Roblox Studio, Rojo, struktur repo, alur GitHub Public, & pembagian kerja VPS vs PC |
+| [`CURRICULUM_AND_QUESTION_BANK.md`](./CURRICULUM_AND_QUESTION_BANK.md) | Cakupan kurikulum Yogyakarta/Bantul, daftar mapel, format JSON soal, Mode Cepat vs Mode Asli |
+
+## Langkah Berikutnya
+1. User mengumpulkan **denah, alamat/titik peta, ukuran kasar, dan foto-foto** mengikuti [`PHOTO_AND_DATA_CHECKLIST.md`](./PHOTO_AND_DATA_CHECKLIST.md).
+2. User menjalankan `RobloxStudioInstaller.exe` (jika belum selesai terinstall).
+3. Setelah data lokasi masuk, kita susun `data/map/` untuk peta 1:1 dan mulai mencari/memverifikasi referensi soal terbaru DIY/Bantul.
+4. Setup repo GitHub Public & inisialisasi konfigurasi Rojo (`default.project.json`).

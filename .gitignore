@@ -1,0 +1,23 @@
+# Roblox Studio local place files & temp
+*.rbxl
+*.rbxl.lock
+*.rbxlx.lock
+*.tmp
+*.bak
+
+# Private unredacted school photos / personal docs (DO NOT COMMIT TO PUBLIC REPO)
+raw_photos_private/
+
+# Tooling & OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Rojo / build outputs
+build/
+sourcemap.json

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_mtk_s1_sts_001",
+      "topic": "Pecahan",
+      "prompt": "Hasil dari 1/2 + 1/4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/6",
+        "2/6",
+        "3/4",
+        "1/8"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Samakan penyebut menjadi 4: 1/2 = 2/4. Maka 2/4 + 1/4 = 3/4.",
+      "source_note": "Contoh skema dari CURRICULUM_AND_QUESTION_BANK.md"
+    }
+  ]
+}
