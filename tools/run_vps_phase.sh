@@ -15,6 +15,12 @@ LOCK_FILE="${LOCK_FILE:-/tmp/simulasi_ujian_sd_cron.lock}"
 LOG_DIR="${REPO_DIR}/logs"
 AGENT_CMD="${AGENT_CMD:-gemini -p}"
 
+# Author identity for commits so GitHub contributions stay green for Master Arya Ade Wiguna (ade781)
+export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-ade781}"
+export GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-adabtasi.baru@Gmail.com}"
+export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-${GIT_AUTHOR_NAME}}"
+export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-${GIT_AUTHOR_EMAIL}}"
+
 export PATH="${HOME}/.rokit/bin:${HOME}/.local/bin:${PATH}"
 
 mkdir -p "${LOG_DIR}"
@@ -44,9 +50,13 @@ NOW=$(date -Is)
 
 echo "[${NOW}] === Starting Phase ${PHASE}: ${TITLE} ==="
 
-# Sync latest main if remote exists
+# Sync latest main if remote exists & verify collaborator push permission
 if git remote get-url origin >/dev/null 2>&1; then
   git pull --ff-only origin main
+  if ! git push --dry-run origin main >/dev/null 2>&1; then
+    record_failure "GitHub collaborator/push check failed for origin main (verify collaborator invite & token)"
+    exit 1
+  fi
 fi
 
 PROMPT="Read VPS_CRON_10_PHASE_PLAN.md and docs/vps_cron_state.json completely.

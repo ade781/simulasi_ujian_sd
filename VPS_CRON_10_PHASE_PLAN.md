@@ -6,8 +6,9 @@ Dokumen ini adalah panduan **self-contained** untuk melanjutkan pengembangan **S
 > 1. Baca [`docs/vps_cron_state.json`](docs/vps_cron_state.json) terlebih dulu untuk melihat `current_phase` dan status fase terakhir.
 > 2. Kerjakan **tepat 1 fase** yang sedang berstatus `pending` atau `retry` (jika sebelumnya gagal).
 > 3. Pecah tugas ke **5 subagent paralel (`SA-1` s.d. `SA-5`)** sesuai pembagian file agar **tidak ada konflik tulis**.
-> 4. Setelah semua subagent selesai, **wajib** matikan seluruh subagent (`kill_all`) lalu jalankan semua **Verification Gates** (bagian 4).
-> 5. **Commit & push ke `main` HANYA jika seluruh gate lolos.** Jika gagal, jangan push — catat error di `docs/vps_cron_state.json` (`status: "failed"`, `last_error: "..."`) dan keluar dengan exit code non-zero.
+> 4. Setelah semua subagent selesai, **wajib** matikan seluruh subagent (`kill_all`) lalu jalankan semua **Verification Gates** (bagian 3).
+> 5. **WAJIB cek status collaborator GitHub & identitas author** terlebih dulu sebelum push (lihat bagian **2.C**): pastikan akun VPS sudah menjadi collaborator di `ade781/simulasi_ujian_sd` dan setiap commit memakai nama & email **terverifikasi** milik **Master Arya Ade Wiguna (`ade781`)** agar grafik kontribusi GitHub tetap hijau.
+> 6. **Commit & push ke `main` HANYA jika seluruh gate lolos.** Jika gagal, jangan push — catat error di `docs/vps_cron_state.json` (`status: "failed"`, `last_error: "..."`) dan keluar dengan exit code non-zero.
 
 ---
 
@@ -73,6 +74,32 @@ Tambahkan ke crontab (`crontab -e`):
 > - menjalankan prompt fase berikutnya untuk **5 subagent paralel**,
 > - memvalidasi **seluruh gate CLI** (`stylua`, `selene`, `validate_data.py --strict`, `rojo build`),
 > - **hanya melakukan `git commit && git push`** jika seluruh gate hijau.
+
+### C. Cek Collaborator & Identitas Author GitHub (Agar Grafik Tetap Hijau)
+Sebelum menjalankan cronjob pertama atau melakukan `git push`, agent VPS **WAJIB** memeriksa dua hal ini:
+
+1. **Cek apakah akun VPS sudah masuk collaborator repo `ade781/simulasi_ujian_sd`:**
+   ```bash
+   # Cek akses push ke remote origin (tanpa mengubah repo)
+   git push --dry-run origin main
+
+   # Jika gh CLI terpasang, cek juga daftar collaborator & status login
+   gh auth status
+   gh repo view ade781/simulasi_ujian_sd --json viewerPermission
+   ```
+   - Jika `viewerPermission` bukan `ADMIN`/`WRITE`/`MAINTAIN`, atau `git push --dry-run origin main` gagal (`403` / permission denied), **BERHENTI**, jangan memaksa push, catat di `docs/vps_cron_state.json`, dan minta pemilik repo menambahkan akun VPS sebagai collaborator (serta menerima undangan collaborator).
+
+2. **Pastikan identitas commit atas nama Master Arya Ade Wiguna (`ade781`) agar GitHub tetap hijau:**
+   - GitHub menghitung kotak hijau (*contribution graph*) dari **`user.email` commit yang sudah terverifikasi** di akun GitHub target dan di-push ke branch default (`main`).
+   - Konfigurasi di VPS (sesuaikan `GIT_AUTHOR_EMAIL` jika akun **Master Arya Ade Wiguna** memakai email terverifikasi berbeda / noreply GitHub):
+     ```bash
+     git config user.name "ade781"
+     git config user.email "adabtasi.baru@Gmail.com"
+     ```
+   - Di `tools/run_vps_phase.sh`, override bisa dipasang lewat env var `GIT_AUTHOR_NAME` & `GIT_AUTHOR_EMAIL` (juga otomatis dipakai sebagai `GIT_COMMITTER_NAME` & `GIT_COMMITTER_EMAIL`), contoh di crontab:
+     ```cron
+     0 * * * * cd /path/to/simulasi_ujian_sd && GIT_AUTHOR_NAME="ade781" GIT_AUTHOR_EMAIL="adabtasi.baru@Gmail.com" AGENT_CMD="gemini -p" /usr/bin/bash tools/run_vps_phase.sh >> logs/vps_cron.log 2>&1
+     ```
 
 ---
 
