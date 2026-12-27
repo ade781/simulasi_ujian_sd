@@ -1705,12 +1705,12 @@ local function buildVegetation(parent: Folder): ()
 	-- Glodokan trees neatly placed inside the courtyard near east fence & north/south edges
 	-- (keeps all doors, stairs, flagpole, podium, and court center completely clear)
 	local glodokanSpots = {
-		{ x = -1.2, z = -13.2, s = 0.96 },
-		{ x = -1.2, z = -8.6, s = 1.04 },
-		{ x = -1.2, z = -4.6, s = 0.92 },
-		{ x = -1.2, z = 4.6, s = 1.00 },
-		{ x = -7.0, z = -14.2, s = 0.90 },
-		{ x = -7.0, z = 6.7, s = 0.94 },
+		{ x = -1.0, z = -13.2, s = 0.86 },
+		{ x = -1.0, z = -8.6, s = 0.90 },
+		{ x = -1.0, z = -4.6, s = 0.82 },
+		{ x = -1.0, z = 4.8, s = 0.86 },
+		{ x = -7.4, z = -14.2, s = 0.82 },
+		{ x = -7.5, z = 7.25, s = 0.78 },
 	}
 	for i, sp in ipairs(glodokanSpots) do
 		makeGlodokanTree(folder, "Glodokan_" .. tostring(i), sp.x, sp.z, sp.s)

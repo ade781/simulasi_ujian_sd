@@ -1310,7 +1310,7 @@ function PropBuilder.build(parent: Folder, denah: any)
 		{ name = "Pot_Kelas3North", x = -7.15, z = -14.85 },
 		{ name = "Pot_Bench1North", x = -7.15, z = -9.95 },
 		{ name = "Pot_Bench1South", x = -7.15, z = -7.25 },
-		{ name = "Pot_Kelas5South", x = -7.15, z = -4.25 },
+		{ name = "Pot_Kelas5South", x = -8.55, z = -5.45 },
 		{ name = "Pot_RuangGuruNorth", x = -7.15, z = 1.75 },
 		{ name = "Pot_MusholaCorner", x = -6.10, z = -14.70 },
 	}

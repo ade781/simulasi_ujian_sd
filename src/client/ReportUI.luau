@@ -913,7 +913,7 @@ local function buildHud(gui: ScreenGui): ()
 	-- Top-left school pill
 	local schoolPill = Instance.new("Frame")
 	schoolPill.Name = "SchoolPill"
-	schoolPill.Position = UDim2.fromOffset(12, 10)
+	schoolPill.Position = UDim2.fromOffset(12, 48)
 	schoolPill.Size = UDim2.fromOffset(0, 34)
 	schoolPill.AutomaticSize = Enum.AutomaticSize.X
 	schoolPill.BackgroundColor3 = Colors.HudChipBg

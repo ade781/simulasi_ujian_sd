@@ -9,7 +9,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local NpcService = {}
 
 local UPDATE_INTERVAL = 0.05 -- 20 Hz single loop for smooth, lightweight animation
-local TEACHER_SPEED = 1.8 -- studs/sec realistic slow proctor stroll
+local TEACHER_SPEED = 2.5 -- studs/sec realistic slow proctor stroll
 local TEACHER_TURN_RATE = 4.5 -- rad/sec smooth turn toward movement direction
 local TEACHER_PAUSE_MIN = 1.2
 local TEACHER_PAUSE_MAX = 2.2

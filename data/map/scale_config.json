@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "status": "locked_v1",
-  "note": "Skala terkunci v1 dari scale bar 10 m Google Maps (93 px = 10 m -> 9.3 px/m) dan standar Roblox 1 m = 3.57 studs.",
+  "status": "locked_v2_scaled",
   "pixels_per_meter": 9.3,
-  "studs_per_meter": 3.57,
+  "studs_per_meter": 5.0,
+  "note": "9.3 px/m diukur dari garis 10 m Google Maps; skala Roblox dikalibrasi 5.0 studs/m (+40% dari 3.57) agar proporsi gerbang, lapangan, pintu, dan ruang kelas lega & realistis terhadap karakter R15 (5.5 studs).",
   "floor_elevation_m": 0.75,
   "step_count_default": 5,
   "origin_px": [

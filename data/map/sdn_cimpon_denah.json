@@ -9,8 +9,8 @@
   ],
   "scale": {
     "pixels_per_meter": 9.3,
-    "studs_per_meter": 3.57,
-    "note": "Locked v1: 9.3 px/m diukur dari scale bar 10 m Google Maps (93 px); 1 m = 3.57 studs."
+    "studs_per_meter": 5.0,
+    "note": "Locked v2: 9.3 px/m dari scale bar 10 m Google Maps (93 px); skala Roblox 5.0 studs/m (+40% dari 3.57) agar lega & realistis terhadap karakter R15."
   },
   "origin": {
     "px": [
