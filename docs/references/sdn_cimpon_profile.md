@@ -22,7 +22,7 @@
 - **Wikimapia:** https://wikimapia.org/1st/SD-Negeri-Cimpon
 
 ## 2. Daftar Foto Referensi Lokal Terkurasi (`raw_photos_private/sdn_cimpon/`)
-Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & relevan untuk pemodelan 1:1):
+Menyimpan **11 foto referensi arsitektur & tata letak** (resolusi layak & relevan untuk pemodelan 1:1):
 
 | File | Resolusi | Isi / Kegunaan |
 |---|---|---|
@@ -34,6 +34,9 @@ Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & r
 | `06_interior_kelas_depan.jpg` | `1600×900` | Interior kelas menghadap papan tulis depan, pintu kayu ganda, plafon eternit |
 | `07_interior_kelas_sekat.jpg` | `1600×900` | Interior kelas menghadap sekat antar-kelas & jendela 3-daun |
 | `08_interior_ruang_tamu_kantor.jpg` | `1600×1200` | Interior kantor / ruang tamu `R. TAMU` |
+| `09_gerbang_depan_jalan.jpg` | `817×379` | Tampak depan **gerbang utama** (`SELAMAT DATANG DI SDN CIMPON`), pagar besi/mint, plang *Sekolah Ramah Anak*, jalan aspal, selasar tengah `SD CIMPON BERCERMIN`, sayap selatan |
+| `10_halaman_upacara_utara.jpg` | `601×344` | Tampak lebar halaman upacara menghadap utara: **mushola** hijau beratap tajug + **menara toren biru**, podium beton, tiang bendera putih, pilar teras sayap barat, rumah warga seberang |
+| `11_halaman_seberang_timur.jpg` | `533×304` | Sudut lebar halaman + gerbang timur: tampak **rumah warga seberang jalan** (atap genteng, teras bertiang), pepohonan kelapa, area parkir mobil dekat sayap selatan |
 
 *(Foto lama halaman banjir 2016 serta 17 file lain — termasuk thumbnail mikro `120×90` dari video YouTube KM8 2024, close-up kegiatan, kolase resolusi rendah, dan 1 foto **SD Tirtosari Kirobayan** — sudah dihapus agar folder referensi tetap rapi dan akurat.)*
 
@@ -59,11 +62,15 @@ Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & r
   - Barat: persawahan berpetak + deretan pohon rindang di belakang sayap barat.
   - Timur (seberang jalan): rumah warga beratap genteng, **Suro garage** (utara-timur), **Masjid Darussalam** berkubah (selatan-timur).
 
-### Detail Bangunan & Warna (Arsip Foto)
-- **Gerbang utama (sisi timur):** tembok pilar **hijau mint muda** dengan mahkota ornamen hijau tua-oranye, sayap dinding melengkung, pintu besi gelap.
-- **Pagar depan timur:** perpaduan dinding bawah/panel **merah muda salem / peach** dengan pilar & aksen hijau/oranye.
-- **Dinding luar kelas:** cat **hijau mint muda**, plint/bagian bawah **hitam/abu gelap**, tiang teras persegi putih/mint, lantai teras keramik.
-- **Pintu & jendela kelas:** kusen **kayu cokelat tua**, jendela 3 daun dengan ventilasi **boven kisi kayu horizontal** di atas.
+### Detail Bangunan & Warna (Terkonfirmasi dari Foto `02`–`11`)
+- **Gerbang utama (sisi timur, foto `09`):** lengkung beton **hijau mint muda** bertuliskan **`SELAMAT DATANG DI SDN CIMPON`** (huruf biru gelap), **lampu gantung bundar** di bawah lengkungan tengah, dua pilar persegi bermahkota ornamen **hijau toska**, pintu pagar **besi hitam** dua daun terbuka.
+- **Pagar depan timur (foto `09`, `10`, `11`):** tembok **hijau mint muda** berplint bawah hitam, panel tengah **baluster/tralis besi hitam**, sayap lengkung samping gerbang dengan **3 lubang vertikal** (plus 3 lubang kotak kecil pada dinding kiri pagar), deretan pilar kecil bermahkota **hijau toska**.
+- **Plang nama & papan luar (foto `09`):** deretan papan putih (identitas sekolah & Perpustakaan *Tunas Ilmu*) serta papan **`SEKOLAH RAMAH ANAK — SD NEGERI CIMPON`** menghadap jalan aspal.
+- **Sayap barat (foto `02`, `09`, `10`):** deretan ruang kelas memanjang utara–selatan, atap genteng tanah liat cokelat kemerahan, dinding **hijau mint muda** berplint gelap, **teras ditinggikan** dengan bangku kayu & pot tanaman, **tiang teras bermotif/aksen cat pola**, kusen pintu/jendela **kayu cokelat tua**, serta **lorong/selasar tengah tembus** dengan papan **`SELAMAT DATANG — SD CIMPON BERCERMIN`** dan tanjakan akses kendaraan.
+- **Halaman tengah (foto `02`, `10`, `11`):** **paving blok segi enam abu-abu** dengan **garis lapangan putih**, **podium/mimbar beton rendah kotak** di tengah halaman upacara, **tiang bendera putih** (alas kotak hitam) di tepi teras barat, dan deretan **pohon `glodokan` ramping**.
+- **Mushola / sayap utara (foto `10`, `11`):** atap **tajug/limasan bertingkat dua** (genteng cokelat) dengan **mustaka kecil perak**, dinding **hijau daun terang** dengan serambi terbuka di timur, dan **menara rangka besi + toren air biru** di belakang sisi baratnya.
+- **Sayap selatan (foto `09`):** atap pelana/limasan genteng cokelat, dinding samping bermural biru + teks `SD CIMPON` di sisi menghadap jalan; area parkir kecil di sudut dalam selatan-timur.
+- **Seberang jalan timur (foto `10`, `11`):** terlihat jelas **rumah warga beratap genteng terakota** dengan dinding krem/putih, teras panjang bertiang, pagar rendah, **pohon kelapa & pohon pekarangan tinggi**, dan rambu di pinggir jalan aspal.
 - **Interior kelas:**
   - Dinding **krem/kuning kehijauan pucat**.
   - Plafon **eternit/asbes petak persegi** dengan lis kayu cokelat.
@@ -74,6 +81,5 @@ Hanya menyimpan **8 foto referensi arsitektur & tata letak** (resolusi layak & r
 - **Kantor / Ruang Tamu:** dinding krem penuh papan data (`Jadwal Kegiatan`, `Jadwal Kerja Kepsek`, `Data Induk Hidup`, `Program Kerja`), rak piala berlabel `R. TAMU`, piagam berbingkai, meja/kursi tamu.
 
 ## 4. Data yang Masih Dibutuhkan untuk Finalisasi Denah 1:1
-- Screenshot **Street View terbaru** depan gerbang & jalan (cek apakah warna cat/gerbang berubah setelah 2017–2022).
-- Label ruangan pasti pada citra satelit (posisi **Kelas 1–6**, kantor guru/kepsek, lab, WC, UKS, kantin, parkir).
-- Foto bagian **sayap selatan** & belakang sekolah (batas sawah).
+- **Label ruangan pasti** pada citra satelit (`01_satelit_google_maps.jpg`): posisi **Kelas 1–6**, kantor guru/kepsek, lab, WC, UKS, kantin, dan tempat parkir sepeda.
+- *(Opsional)* Foto tampak belakang sayap barat (batas sawah) & interior WC/kantin jika ingin dimasuki.
