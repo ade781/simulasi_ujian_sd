@@ -12,7 +12,10 @@ C:\ad\Roblox\simulasi_ujian_sd\
 ├── ARCHITECTURE_AND_SETUP.md        # Dokumen ini
 ├── CURRICULUM_AND_QUESTION_BANK.md  # Kurikulum DIY/Bantul & format JSON soal
 ├── .gitignore                       # Mengabaikan build lokal & raw_photos_private/
-├── default.project.json             # (Nanti) konfigurasi Rojo
+├── rokit.toml                       # Toolchain Roblox (Rojo, StyLua, selene)
+├── stylua.toml                      # Aturan format kode Luau
+├── selene.toml                      # Aturan linting Luau
+├── default.project.json             # Konfigurasi Rojo DataModel
 ├── src/
 │   ├── client/                      # LocalScript (UI ujian, kamera duduk, prompt, audio)
 │   ├── server/                      # Script server (DataStore rapor, validasi skor, NPC)
@@ -67,33 +70,14 @@ Di Roblox Studio: tab **Plugins → Rojo → Connect**.
 
 ---
 
-## 4. Contoh Rancangan `default.project.json` (Nanti Saat Inisialisasi)
-```json
-{
-  "name": "SimulasiUjianSD",
-  "tree": {
-    "$className": "DataModel",
-    "ReplicatedStorage": {
-      "$className": "ReplicatedStorage",
-      "Shared": { "$path": "src/shared" },
-      "QuestionsData": { "$path": "data/questions" },
-      "MapData": { "$path": "data/map" }
-    },
-    "ServerScriptService": {
-      "$className": "ServerScriptService",
-      "Server": { "$path": "src/server" }
-    },
-    "StarterPlayer": {
-      "$className": "StarterPlayer",
-      "StarterPlayerScripts": {
-        "$className": "StarterPlayerScripts",
-        "Client": { "$path": "src/client" }
-      }
-    }
-  }
-}
-```
-> **Catatan:** Untuk bank soal yang sangat besar (banyak file JSON), nanti kita bisa pisahkan ke **ServerStorage** (agar jawaban benar tidak mudah diintip dari client / exploit!) dan mengirim soal aktif ke client lewat `RemoteFunction`. Validasi jawaban & perhitungan skor **selalu di server**.
+## 4. Konfigurasi `default.project.json` (Aktif)
+Konfigurasi aktif di repo ini memetakan:
+- `ReplicatedStorage.Shared` → `src/shared`
+- `ReplicatedStorage.MapData` → `data/map`
+- `ServerStorage.QuestionsData` → `data/questions` *(dipisahkan ke `ServerStorage` agar `correct_index` tidak terekspos ke client / exploit; soal dikirim lewat `RemoteFunction` dan skor selalu dihitung di server)*
+- `ServerScriptService.Server` → `src/server`
+- `StarterPlayer.StarterPlayerScripts.Client` → `src/client`
+- `$ignoreUnknownInstances: true` pada tiap service agar aset/lighting manual di Studio tidak terhapus saat sync, serta `globIgnorePaths` untuk mengabaikan `**/*.md`, `**/.gitkeep`, dan `**/_*.json`.
 
 ---
 
@@ -103,7 +87,7 @@ Di Roblox Studio: tab **Plugins → Rojo → Connect**.
 - Menulis & memvalidasi **bank soal JSON** (Kelas 1–6 × semua mapel × Semester 1/2 × Mode Cepat & Mode Asli).
 - Membuat **modul & sistem Luau** (`ExamService`, `ReportService`, `DataStoreService`, `NpcPatrolService`, UI generator).
 - Menulis **skrip builder map 1:1** yang membaca `data/map/*.json` (hasil bacaan denah & foto) dan membangun part sekolah + jalan + gang + warung secara presisi.
-- Membuat **prop 3D khusus** (misal meja-kursi kayu SD, tiang bendera, gerobak warung, gapura) memakai Sculta atau Blender CLI.
+- Membuat **prop 3D khusus** (misal meja-kursi kayu SD, tiang bendera, gerobak warung, gapura) memakai **CLI-Anything (`cli-anything-blender`)**, skrip Blender `bpy`, atau Sculta.
 - Menjalankan **linting & uji skema** (`stylua`, `selene`, validator JSON/Python) sebelum push ke GitHub.
 
 ### Tugas yang harus dilakukan di PC (Roblox Studio)
@@ -131,3 +115,49 @@ Di VPS nantinya cukup:
 git clone https://github.com/<username>/simulasi_ujian_sd.git
 ```
 > **Penting sebelum push pertama:** pastikan `raw_photos_private/` benar-benar tidak ikut ter-commit (`git status` untuk cek).
+
+---
+
+## 7. Integrasi CLI-Anything (`HKUDS/CLI-Anything`)
+
+Proyek ini memakai **CLI-Anything** sebagai pendamping **Rojo** untuk mengotomasi aplikasi kreatif (terutama pembuatan aset 3D prop & pengolahan media) lewat CLI terstruktur berformat `--json`, bukan klik GUI manual:
+- **Rojo + `stylua` + `selene` + GitHub** tetap menjadi jalur utama untuk kode Luau, bank soal JSON, dan sinkronisasi DataModel ke Roblox Studio.
+- **CLI-Anything (`cli-hub` & `cli-anything-blender`)** dipakai untuk pipeline prop 3D (meja-kursi kayu, gapura, gerobak warung, tiang bendera, dll.) dan opsi tambahan jika nanti perlu pengolahan gambar/vektor/audio (mis. `gimp`, `inkscape`, `audacity`).
+
+### Instalasi (PC Windows maupun VPS)
+Gunakan `uv tool` (direkomendasikan agar terisolasi):
+```powershell
+uv tool install cli-anything-hub
+uv tool install cli-anything-blender
+```
+> **Catatan:** `cli-hub install <nama>` secara default memanggil `python -m pip` di venv internalnya sendiri. Jika `cli-hub` dipasang lewat `uv tool`, pasang harness individual langsung dengan `uv tool install cli-anything-<nama>` (misalnya `cli-anything-blender`). Karena itu `cli-hub info blender` tetap bisa menampilkan `Status: not installed` meski `cli-anything-blender` sudah aktif di `PATH`.
+
+*(Alternatif bila memakai `pip` global: `pip install cli-anything-hub` lalu `cli-hub install blender`.)*
+
+### Prasyarat Backend untuk Render & Ekspor Nyata
+- **Blender `>= 4.2`** wajib terpasang agar perintah `render execute` dapat menjalankan `blender --background --python` secara headless:
+  ```powershell
+  winget install --id BlenderFoundation.Blender --exact
+  ```
+- Tanpa Blender pun, `cli-anything-blender` sudah bisa menyusun deskripsi scene `.blend-cli.json` dan membuat skrip `bpy` lewat `render script`.
+
+### Contoh Alur Kerja Dasar (`cli-anything-blender`)
+```powershell
+# Buat file proyek scene JSON baru
+cli-anything-blender --json scene new -o assets/models/meja_sd.blend-cli.json
+
+# Tambahkan objek & cek bantuan subcommand
+cli-anything-blender --json --project assets/models/meja_sd.blend-cli.json object add cube --name MejaSD
+
+# Hasilkan skrip bpy (tanpa render) atau render lewat Blender headless
+cli-anything-blender render --help
+```
+Hasil ekspor akhir (`.glb`/`.fbx`, target `< 5.000–10.000` tris per prop) disimpan di `assets/models/` lalu diimpor ke Roblox Asset Manager dan dicatat di `src/shared/AssetIds.luau`.
+
+### Daftar CLI Tambahan yang Relevan (Opsional via `cli-hub`)
+| CLI | Kegunaan di Proyek |
+|---|---|
+| `cli-anything-gimp` / `cli-anything-krita` | Olah tekstur, poster kelas, atau PNG transparan Aksara Jawa |
+| `cli-anything-inkscape` | Aset vektor SVG (logo, diagram bangun datar, ikon UI) → PNG |
+| `cli-anything-audacity` | Rapikan audio ambient & SFX bel sekolah (via `sox`) |
+| `cli-anything-qgis` | Referensi geospasial/denah lokasi jika diperlukan |

@@ -21,7 +21,7 @@ Pemain dapat berjalan masuk ke kelas 1 sampai 6 secara bebas, **duduk di bangku*
 | Menulis & refaktor seluruh kode gameplay **Luau** (`.luau`) | Melihat visual asli, mengatur pencahayaan (`Lighting`, `Atmosphere`, bayangan) |
 | Menyusun & memvalidasi **bank soal JSON** (kelas 1–6, semua mapel) | Playtest pergerakan, rasa duduk di kelas, UI di layar HP/PC |
 | Menulis **skrip generator map 1:1** dari file koordinat denah JSON (menghasilkan struktur Roblox Parts otomatis saat di-run/sync!) | Fine-tuning posisi prop kecil & material akhir di Studio |
-| Membuat **aset 3D prop** (`.glb` / `.obj` via Sculta/Blender script) | Mengunggah gambar diagram, audio ambient, & mesh ke Roblox Asset Manager untuk mendapat `rbxassetid://` |
+| Membuat **aset 3D prop** (`.glb` / `.obj` via **CLI-Anything Blender** / Blender script / Sculta) | Mengunggah gambar diagram, audio ambient, & mesh ke Roblox Asset Manager untuk mendapat `rbxassetid://` |
 | Validasi sintaks, format JSON, & automated check (Selene/StyLua/Lune) | Mengaktifkan DataStore API, konfigurasi Game Settings, & Publish ke Roblox |
 
 ### 3. Mekanisme alur kerja PC ↔ GitHub ↔ VPS
@@ -34,17 +34,18 @@ Pemain dapat berjalan masuk ke kelas 1 sampai 6 secara bebas, **duduk di bangku*
 ### 4. Rekomendasi jujur metode 3D (tanpa memaksa Sculta)
 Untuk replikasi **bangunan sekolah 1:1 + lingkungan sekitar** di Roblox, standar terbaik dan paling awet adalah **Hybrid**:
 - **Struktur utama (lantai, dinding, jendela/pintu modular, pagar, atap, jalan, gang, trotoar, tembok rumah warga):** gunakan **Roblox Parts** yang dibangkitkan dari data denah (`data/map/*.json`) via skrip Luau. Alasan: collision 100% presisi, super ringan untuk HP, mudah diedit/revisi di Studio, tekstur `Material` Roblox rapi tanpa UV error.
-- **Prop khas/organik (pohon tropis/beringin, motor parkir, meja-kursi kayu detail, sepeda, gerobak warung, gapura berornamen, kipas angin baling, tas sekolah):** gunakan **Mesh `.glb`/`.fbx`** (bisa dibuat dengan Blender atau Sculta) lalu diimport ke Roblox. Batas aman: usahakan di bawah `5.000–10.000` tris per prop (batas keras Roblox `20.000` tris/mesh).
+- **Prop khas/organik (pohon tropis/beringin, motor parkir, meja-kursi kayu detail, sepeda, gerobak warung, gapura berornamen, kipas angin baling, tas sekolah):** gunakan **Mesh `.glb`/`.fbx`** (bisa dibuat via **CLI-Anything `cli-anything-blender`**, skrip Blender `bpy`, atau Sculta) lalu diimport ke Roblox. Batas aman: usahakan di bawah `5.000–10.000` tris per prop (batas keras Roblox `20.000` tris/mesh).
 
 ---
 
 ## Status Lingkungan PC Saat Ini
-Hasil pengecekan awal:
-- Folder proyek: `C:\ad\Roblox\simulasi_ujian_sd` (sudah dipisahkan dari proyek Rust/Godot).
-- Installer Roblox Studio terdeteksi sudah ada di:
-  `C:\Users\ad\AppData\Local\Roblox\Versions\RobloxStudioInstaller.exe`
-  *(Jalankan installer tersebut untuk menyelesaikan instalasi Roblox Studio di PC).*
-- Alat tambahan yang akan dipasang saat masuk tahap coding: `Rojo` (dan opsional `Rokit`/`Aftman`, `StyLua`, `Selene`).
+Hasil pengecekan & setup:
+- Folder proyek: `C:\ad\Roblox\simulasi_ujian_sd` (sudah dipisahkan dari proyek Rust/Godot, Git repo `main` aktif).
+- **Toolchain Roblox terpasang (via Rokit `1.2.0`):** `Rojo 7.8.1`, `StyLua 2.7.0`, `selene 0.33.0`, serta plugin Studio `RojoManagedPlugin.rbxm`.
+- **Toolchain CLI-Anything terpasang (via `uv tool`):** `cli-anything-hub 0.4.1` (`cli-hub`) dan `cli-anything-blender 1.0.0`.
+- **Belum terpasang (opsional/lanjutan):**
+  - **Roblox Studio:** jalankan installer di `C:\Users\ad\AppData\Local\Roblox\Versions\RobloxStudioInstaller.exe`.
+  - **Blender `>= 4.2`:** diperlukan agar `cli-anything-blender render execute` dapat melakukan render/ekspor mesh asli (`winget install --id BlenderFoundation.Blender --exact`).
 
 ---
 
@@ -61,4 +62,4 @@ Hasil pengecekan awal:
 1. User mengumpulkan **denah, alamat/titik peta, ukuran kasar, dan foto-foto** mengikuti [`PHOTO_AND_DATA_CHECKLIST.md`](./PHOTO_AND_DATA_CHECKLIST.md).
 2. User menjalankan `RobloxStudioInstaller.exe` (jika belum selesai terinstall).
 3. Setelah data lokasi masuk, kita susun `data/map/` untuk peta 1:1 dan mulai mencari/memverifikasi referensi soal terbaru DIY/Bantul.
-4. Setup repo GitHub Public & inisialisasi konfigurasi Rojo (`default.project.json`).
+4. **Selesai:** Repo Git lokal (`main`), konfigurasi Rojo (`default.project.json`), Rokit (`rokit.toml`), serta CLI-Anything (`cli-hub` & `cli-anything-blender`) sudah disiapkan. Tinggal push ke GitHub Public & selesaikan instalasi Roblox Studio / Blender saat siap visualisasi.
