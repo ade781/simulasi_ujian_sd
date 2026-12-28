@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -76,6 +77,109 @@ end
 
 -- Initialize Audio
 AudioController.init(Config.DEFAULT_PREFERENCES.audioVolume)
+local startVillageAmbience = (AudioController :: any).startVillageAmbience
+if type(startVillageAmbience) == "function" then
+	local ok, err = pcall(startVillageAmbience)
+	if not ok then
+		warn("[Client] Failed to start village ambience: " .. tostring(err))
+	end
+end
+
+-- Lightweight auto-fading bottom toast for landmark/NPC inspection (no BlurEffect)
+local infoToastLabel: TextLabel? = nil
+local infoToastToken = 0
+local activeFadeTween: Tween? = nil
+
+local function getInfoToastLabel(): TextLabel
+	if infoToastLabel and infoToastLabel.Parent then
+		return infoToastLabel
+	end
+	local playerGui = player:WaitForChild("PlayerGui")
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "InfoToastGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 15
+	gui.IgnoreGuiInset = false
+	gui.Parent = playerGui
+
+	local label = Instance.new("TextLabel")
+	label.Name = "InfoToastPill"
+	label.AnchorPoint = Vector2.new(0.5, 1)
+	label.Position = UDim2.new(0.5, 0, 1, -28)
+	label.Size = UDim2.new(0, 440, 0, 0)
+	label.AutomaticSize = Enum.AutomaticSize.Y
+	label.BackgroundColor3 = Color3.fromRGB(24, 30, 38)
+	label.BackgroundTransparency = 1
+	label.TextColor3 = Color3.fromRGB(248, 250, 252)
+	label.TextTransparency = 1
+	label.TextSize = 16
+	label.Font = Enum.Font.GothamMedium
+	label.TextWrapped = true
+	label.TextXAlignment = Enum.TextXAlignment.Center
+	label.Visible = false
+	label.Parent = gui
+
+	local sizeConstraint = Instance.new("UISizeConstraint")
+	sizeConstraint.MaxSize = Vector2.new(520, 120)
+	sizeConstraint.Parent = label
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 14)
+	corner.Parent = label
+
+	local padding = Instance.new("UIPadding")
+	padding.PaddingTop = UDim.new(0, 10)
+	padding.PaddingBottom = UDim.new(0, 10)
+	padding.PaddingLeft = UDim.new(0, 18)
+	padding.PaddingRight = UDim.new(0, 18)
+	padding.Parent = label
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(255, 255, 255)
+	stroke.Transparency = 0.85
+	stroke.Thickness = 1
+	stroke.Parent = label
+
+	infoToastLabel = label
+	return label
+end
+
+local function showInfoToast(message: string)
+	local label = getInfoToastLabel()
+	infoToastToken += 1
+	local token = infoToastToken
+
+	if activeFadeTween then
+		activeFadeTween:Cancel()
+		activeFadeTween = nil
+	end
+
+	label.Text = message
+	label.Visible = true
+	label.BackgroundTransparency = 0.14
+	label.TextTransparency = 0
+
+	task.delay(4, function()
+		if token ~= infoToastToken or not label.Parent then
+			return
+		end
+		local fade = TweenService:Create(
+			label,
+			TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				BackgroundTransparency = 1,
+				TextTransparency = 1,
+			}
+		)
+		activeFadeTween = fade
+		fade.Completed:Connect(function()
+			if token == infoToastToken and label.Parent then
+				label.Visible = false
+			end
+		end)
+		fade:Play()
+	end)
+end
 
 -- Initialize ReportUI
 ReportUI.init({
@@ -188,6 +292,19 @@ ProximityPromptService.PromptTriggered:Connect(
 				openReportModal("report")
 			end
 			return
+		end
+
+		local parent = prompt.Parent
+		if parent then
+			local info = parent:GetAttribute("LandmarkInfo")
+			if type(info) ~= "string" or info == "" then
+				info = parent:GetAttribute("GreetingText")
+			end
+			if type(info) == "string" and info ~= "" then
+				AudioController.playSfx("ui_click")
+				showInfoToast(info)
+				return
+			end
 		end
 
 		if prompt.Name == "ExamPrompt" then

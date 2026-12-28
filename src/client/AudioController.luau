@@ -13,6 +13,8 @@ local AMBIENT_VOLUMES: { [string]: number } = {
 	bird_morning = 0.25,
 	ceiling_fan = 0.30,
 	distant_motor = 0.12,
+	morning_birds = 0.25,
+	village_ambience = 0.20,
 }
 
 local AMBIENT_KEYS: { string } = {
@@ -21,12 +23,18 @@ local AMBIENT_KEYS: { string } = {
 	"distant_motor",
 }
 
+local VILLAGE_AMBIENCE_KEYS: { string } = {
+	"morning_birds",
+	"village_ambience",
+}
+
 local SFX_VOLUMES: { [string]: number } = {
 	bell_start = 0.80,
 	bell_end = 0.80,
 	ui_click = 0.45,
 	paper_flip = 0.55,
 	exam_submit = 0.70,
+	submit_success = 0.70,
 }
 
 local SFX_KEYS: { string } = {
@@ -59,7 +67,7 @@ local function getValidAssetId(key: string): string?
 		return nil
 	end
 	local trimmed = string.match(raw, "^%s*(.-)%s*$")
-	if trimmed == nil or trimmed == "" then
+	if trimmed == nil or trimmed == "" or string.match(trimmed, "^rbxassetid://%d+$") == nil then
 		return nil
 	end
 	return trimmed
@@ -184,6 +192,30 @@ function AudioController.playBell(kind: "start" | "end"): ()
 		AudioController.playSfx("bell_start")
 	else
 		AudioController.playSfx("bell_end")
+	end
+end
+
+function AudioController.playBellStart(): ()
+	AudioController.playBell("start")
+end
+
+function AudioController.playBellEnd(): ()
+	AudioController.playBell("end")
+end
+
+function AudioController.playSubmitSuccess(): ()
+	AudioController.playSfx("submit_success")
+end
+
+function AudioController.startVillageAmbience(): ()
+	local group = ensureSoundGroup()
+	group.Volume = currentVolume
+
+	for _, key in ipairs(VILLAGE_AMBIENCE_KEYS) do
+		local sound = getOrCreateSound(ambientSounds, key, AMBIENT_VOLUMES[key] or 0.22, true)
+		if sound ~= nil and not sound.IsPlaying then
+			sound:Play()
+		end
 	end
 end
 

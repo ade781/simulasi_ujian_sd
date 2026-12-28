@@ -3,10 +3,10 @@
   "project": "Simulasi Ujian SD (SD Negeri Cimpon)",
   "plan_file": "VPS_CRON_10_PHASE_PLAN.md",
   "subagents_per_phase": 5,
-  "current_phase": 8,
+  "current_phase": 9,
   "completed": false,
-  "last_run_at": "2026-12-28T09:09:30+07:00",
-  "last_commit": "cd4c96a",
+  "last_run_at": "2026-12-28T09:15:00+07:00",
+  "last_commit": "11c4403",
   "phases": [
     { "phase": 1, "title": "Fondasi VPS, CI GitHub Actions & Skema Perluasan Map Tenggara", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T08:14:35+07:00", "note": "Completed locally with Node JSON/overlap & Luau hygiene PASS; stylua/selene/rojo/python3 pending on user PC/CI" },
     { "phase": 2, "title": "Bank Soal Penuh Bagian 1 (Kelas 1 & Kelas 2)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T08:26:00+07:00", "note": "Node QA PASS: Grade 1 (24p/600q) + Grade 2 (24p/600q) = 48p/1200q, total repo 64p/1374q, 0 errors; stylua/selene/rojo/python3 pending on user PC/CI" },
@@ -15,7 +15,7 @@
     { "phase": 5, "title": "Bank Soal Penuh Bagian 4 (Kelas 6 Pelengkap & Audit Total K1-K6)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T09:02:00+07:00", "note": "Node QA K1-K6 min=25 PASS: 159p/4128q, 0 errors, balance --strict 159/159 balanced; 33 cross-grade duplicate prompt groups documented; stylua/selene/rojo/python3 pending on user PC/CI" },
     { "phase": 6, "title": "Generator Aset 2D Otomatis (Aksara Jawa & Diagram Soal)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T09:06:00+07:00", "note": "3 Python generators + Types/ExamService/ExamUI imageRef graceful fallback + 31/31 manifest sync PASS + Luau hygiene PASS; Pillow render/stylua/selene/rojo/python3 pending on user PC/CI" },
     { "phase": 7, "title": "Perluasan Besar Peta Dusun Cimpon (Toko Mbak Sati & Nana Pancing)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T09:09:30+07:00", "note": "ExpansionBuilder/Shops/Landmarks/Village created + wired in MapBuilder/init.luau behind Config.EXPANSION_ENABLED; Luau hygiene PASS; stylua/selene/rojo/Studio bake pending on user PC/CI" },
-    { "phase": 8, "title": "Dunia Hidup & Suasana Pagi Desa Bantul", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 8, "title": "Dunia Hidup & Suasana Pagi Desa Bantul", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-28T09:15:00+07:00", "note": "AmbientNpcService/EnvironmentMotionService/AtmosphereService + AudioController hooks + init wiring & toast PASS hygiene; stylua/selene/rojo/Studio test pending on user PC/CI" },
     { "phase": 9, "title": "Fitur Gameplay Ujian & Analitik Rapor Tingkat Lanjut", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
     { "phase": 10, "title": "Optimasi Performa 60 FPS Mobile, Audit Keamanan & Final Release", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null }
   ]
