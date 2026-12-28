@@ -464,9 +464,30 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 
 	-- 3 colored bait buckets clustered on the east side of the terrace
 	local bucketDefs = {
-		{ name = "BaitBucket_Blue", x = x2 - 1.35, z = bz1 - 0.85, color = PALETTE.BucketBlue, h = 0.46, d = 0.38 },
-		{ name = "BaitBucket_Red", x = x2 - 1.92, z = bz1 - 0.72, color = PALETTE.BucketRed, h = 0.42, d = 0.34 },
-		{ name = "BaitBucket_Yellow", x = x2 - 1.62, z = bz1 - 1.32, color = PALETTE.BucketYellow, h = 0.38, d = 0.32 },
+		{
+			name = "BaitBucket_Blue",
+			x = x2 - 1.35,
+			z = bz1 - 0.85,
+			color = PALETTE.BucketBlue,
+			h = 0.46,
+			d = 0.38,
+		},
+		{
+			name = "BaitBucket_Red",
+			x = x2 - 1.92,
+			z = bz1 - 0.72,
+			color = PALETTE.BucketRed,
+			h = 0.42,
+			d = 0.34,
+		},
+		{
+			name = "BaitBucket_Yellow",
+			x = x2 - 1.62,
+			z = bz1 - 1.32,
+			color = PALETTE.BucketYellow,
+			h = 0.38,
+			d = 0.32,
+		},
 	}
 	for _, b in ipairs(bucketDefs) do
 		makeVerticalCylinder(

@@ -954,7 +954,7 @@ local function renderStatsTab(): ()
 			Enum.Font.GothamBold,
 			Enum.TextXAlignment.Left
 		)
-		subjLbl.Size = UDim2.new(0.55, 0, 1, 0)
+		subjLbl.Size = UDim2.fromScale(0.55, 1)
 		subjLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
 		local valueLbl = makeLabel(
@@ -966,7 +966,7 @@ local function renderStatsTab(): ()
 			Enum.TextXAlignment.Right
 		)
 		valueLbl.Position = UDim2.fromScale(0.55, 0)
-		valueLbl.Size = UDim2.new(0.45, 0, 1, 0)
+		valueLbl.Size = UDim2.fromScale(0.45, 1)
 
 		local track = Instance.new("Frame")
 		track.Name = "BarTrack"

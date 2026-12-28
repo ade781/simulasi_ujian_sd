@@ -62,9 +62,45 @@ local function makeWoodenBench(
 	local seatY = baseY + 0.44
 	local halfL = lengthM / 2
 
-	MapUtils.makeBoxM(model, "Seat", cx - halfL, cz - 0.22, cx + halfL, cz + 0.22, seatY, 0.07, wood, mat, true)
-	MapUtils.makeBoxM(model, "LegL", cx - halfL + 0.12, cz - 0.18, cx - halfL + 0.22, cz + 0.18, baseY, 0.44, wood, mat, true)
-	MapUtils.makeBoxM(model, "LegR", cx + halfL - 0.22, cz - 0.18, cx + halfL - 0.12, cz + 0.18, baseY, 0.44, wood, mat, true)
+	MapUtils.makeBoxM(
+		model,
+		"Seat",
+		cx - halfL,
+		cz - 0.22,
+		cx + halfL,
+		cz + 0.22,
+		seatY,
+		0.07,
+		wood,
+		mat,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"LegL",
+		cx - halfL + 0.12,
+		cz - 0.18,
+		cx - halfL + 0.22,
+		cz + 0.18,
+		baseY,
+		0.44,
+		wood,
+		mat,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"LegR",
+		cx + halfL - 0.22,
+		cz - 0.18,
+		cx + halfL - 0.12,
+		cz + 0.18,
+		baseY,
+		0.44,
+		wood,
+		mat,
+		true
+	)
 end
 
 local function makeScooter(parent: Instance, cx: number, cz: number, baseY: number)
@@ -78,19 +114,109 @@ local function makeScooter(parent: Instance, cx: number, cz: number, baseY: numb
 	local bodyMat = Enum.Material.SmoothPlastic
 
 	-- Oriented roughly along X (front wheel towards -X)
-	makeCylinder(model, "FrontWheel", 0.24, 0.12, Vector3.new(cx - 0.56, baseY + 0.24, cz), darkColor, SchoolPalette.Materials.Paving, true)
-	makeCylinder(model, "RearWheel", 0.24, 0.12, Vector3.new(cx + 0.56, baseY + 0.24, cz), darkColor, SchoolPalette.Materials.Paving, true)
+	makeCylinder(
+		model,
+		"FrontWheel",
+		0.24,
+		0.12,
+		Vector3.new(cx - 0.56, baseY + 0.24, cz),
+		darkColor,
+		SchoolPalette.Materials.Paving,
+		true
+	)
+	makeCylinder(
+		model,
+		"RearWheel",
+		0.24,
+		0.12,
+		Vector3.new(cx + 0.56, baseY + 0.24, cz),
+		darkColor,
+		SchoolPalette.Materials.Paving,
+		true
+	)
 	-- Step-through deck
-	MapUtils.makeBoxM(model, "Deck", cx - 0.36, cz - 0.18, cx + 0.30, cz + 0.18, baseY + 0.26, 0.12, darkColor, bodyMat, true)
+	MapUtils.makeBoxM(
+		model,
+		"Deck",
+		cx - 0.36,
+		cz - 0.18,
+		cx + 0.30,
+		cz + 0.18,
+		baseY + 0.26,
+		0.12,
+		darkColor,
+		bodyMat,
+		true
+	)
 	-- Rear body & seat
-	MapUtils.makeBoxM(model, "RearBody", cx + 0.12, cz - 0.20, cx + 0.72, cz + 0.20, baseY + 0.38, 0.36, bodyColor, bodyMat, true)
-	MapUtils.makeBoxM(model, "Seat", cx + 0.02, cz - 0.16, cx + 0.62, cz + 0.16, baseY + 0.74, 0.10, darkColor, Enum.Material.Fabric, false)
+	MapUtils.makeBoxM(
+		model,
+		"RearBody",
+		cx + 0.12,
+		cz - 0.20,
+		cx + 0.72,
+		cz + 0.20,
+		baseY + 0.38,
+		0.36,
+		bodyColor,
+		bodyMat,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"Seat",
+		cx + 0.02,
+		cz - 0.16,
+		cx + 0.62,
+		cz + 0.16,
+		baseY + 0.74,
+		0.10,
+		darkColor,
+		Enum.Material.Fabric,
+		false
+	)
 	-- Front apron / leg shield
-	MapUtils.makeBoxM(model, "FrontShield", cx - 0.60, cz - 0.19, cx - 0.30, cz + 0.19, baseY + 0.36, 0.68, bodyColor, bodyMat, true)
+	MapUtils.makeBoxM(
+		model,
+		"FrontShield",
+		cx - 0.60,
+		cz - 0.19,
+		cx - 0.30,
+		cz + 0.19,
+		baseY + 0.36,
+		0.68,
+		bodyColor,
+		bodyMat,
+		true
+	)
 	-- Handlebar
-	MapUtils.makeBoxM(model, "Handlebar", cx - 0.48, cz - 0.32, cx - 0.40, cz + 0.32, baseY + 1.04, 0.07, darkColor, metalMat, false)
+	MapUtils.makeBoxM(
+		model,
+		"Handlebar",
+		cx - 0.48,
+		cz - 0.32,
+		cx - 0.40,
+		cz + 0.32,
+		baseY + 1.04,
+		0.07,
+		darkColor,
+		metalMat,
+		false
+	)
 	-- Headlight accent
-	MapUtils.makeBoxM(model, "Headlight", cx - 0.63, cz - 0.10, cx - 0.58, cz + 0.10, baseY + 0.90, 0.12, Color3.fromRGB(246, 244, 218), Enum.Material.SmoothPlastic, false)
+	MapUtils.makeBoxM(
+		model,
+		"Headlight",
+		cx - 0.63,
+		cz - 0.10,
+		cx - 0.58,
+		cz + 0.10,
+		baseY + 0.90,
+		0.12,
+		Color3.fromRGB(246, 244, 218),
+		Enum.Material.SmoothPlastic,
+		false
+	)
 end
 
 local function buildTokoMbakSati(parent: Folder, zone: ZoneDef)
@@ -224,8 +350,32 @@ local function buildTokoMbakSati(parent: Folder, zone: ZoneDef)
 	)
 
 	-- Awning support posts
-	MapUtils.makeBoxM(model, "AwningPostL", bx1 + 0.15, bz1 - awningDepth + 0.10, bx1 + 0.27, bz1 - awningDepth + 0.22, floorY, 2.32, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
-	MapUtils.makeBoxM(model, "AwningPostR", bx2 - 0.27, bz1 - awningDepth + 0.10, bx2 - 0.15, bz1 - awningDepth + 0.22, floorY, 2.32, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
+	MapUtils.makeBoxM(
+		model,
+		"AwningPostL",
+		bx1 + 0.15,
+		bz1 - awningDepth + 0.10,
+		bx1 + 0.27,
+		bz1 - awningDepth + 0.22,
+		floorY,
+		2.32,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"AwningPostR",
+		bx2 - 0.27,
+		bz1 - awningDepth + 0.10,
+		bx2 - 0.15,
+		bz1 - awningDepth + 0.22,
+		floorY,
+		2.32,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
 
 	-- Signboard facing North (-Z, Enum.NormalId.Front)
 	local signW = 5.4
@@ -246,30 +396,145 @@ local function buildTokoMbakSati(parent: Folder, zone: ZoneDef)
 	-- Front glass showcase counter (etalase)
 	local etX1, etX2 = bcx - 3.6, bcx - 0.6
 	local etZ1, etZ2 = bz1 - 0.85, bz1 - 0.20
-	MapUtils.makeBoxM(model, "EtalaseBase", etX1, etZ1, etX2, etZ2, floorY, 0.45, SchoolPalette.Exterior.WoodFrame, SchoolPalette.Materials.Wood, true)
-	MapUtils.makeBoxM(model, "EtalaseGlass", etX1 + 0.05, etZ1 + 0.04, etX2 - 0.05, etZ2 - 0.04, floorY + 0.45, 0.72, SchoolPalette.Exterior.WindowGlass, SchoolPalette.Materials.Glass, true, 0.45)
-	MapUtils.makeBoxM(model, "EtalaseTopFrame", etX1, etZ1, etX2, etZ2, floorY + 1.17, 0.06, SchoolPalette.Exterior.GalvalumSilver, SchoolPalette.Materials.Aluminum, false)
+	MapUtils.makeBoxM(
+		model,
+		"EtalaseBase",
+		etX1,
+		etZ1,
+		etX2,
+		etZ2,
+		floorY,
+		0.45,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"EtalaseGlass",
+		etX1 + 0.05,
+		etZ1 + 0.04,
+		etX2 - 0.05,
+		etZ2 - 0.04,
+		floorY + 0.45,
+		0.72,
+		SchoolPalette.Exterior.WindowGlass,
+		SchoolPalette.Materials.Glass,
+		true,
+		0.45
+	)
+	MapUtils.makeBoxM(
+		model,
+		"EtalaseTopFrame",
+		etX1,
+		etZ1,
+		etX2,
+		etZ2,
+		floorY + 1.17,
+		0.06,
+		SchoolPalette.Exterior.GalvalumSilver,
+		SchoolPalette.Materials.Aluminum,
+		false
+	)
 	-- Simple snack/goods boxes inside etalase
-	MapUtils.makeBoxM(model, "Goods1", etX1 + 0.25, etZ1 + 0.18, etX1 + 0.95, etZ2 - 0.18, floorY + 0.46, 0.28, Color3.fromRGB(228, 86, 56), Enum.Material.SmoothPlastic, false)
-	MapUtils.makeBoxM(model, "Goods2", etX1 + 1.15, etZ1 + 0.18, etX1 + 1.85, etZ2 - 0.18, floorY + 0.46, 0.34, Color3.fromRGB(242, 198, 52), Enum.Material.SmoothPlastic, false)
-	MapUtils.makeBoxM(model, "Goods3", etX1 + 2.05, etZ1 + 0.18, etX1 + 2.75, etZ2 - 0.18, floorY + 0.46, 0.24, Color3.fromRGB(58, 168, 92), Enum.Material.SmoothPlastic, false)
+	MapUtils.makeBoxM(
+		model,
+		"Goods1",
+		etX1 + 0.25,
+		etZ1 + 0.18,
+		etX1 + 0.95,
+		etZ2 - 0.18,
+		floorY + 0.46,
+		0.28,
+		Color3.fromRGB(228, 86, 56),
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"Goods2",
+		etX1 + 1.15,
+		etZ1 + 0.18,
+		etX1 + 1.85,
+		etZ2 - 0.18,
+		floorY + 0.46,
+		0.34,
+		Color3.fromRGB(242, 198, 52),
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"Goods3",
+		etX1 + 2.05,
+		etZ1 + 0.18,
+		etX1 + 2.75,
+		etZ2 - 0.18,
+		floorY + 0.46,
+		0.24,
+		Color3.fromRGB(58, 168, 92),
+		Enum.Material.SmoothPlastic,
+		false
+	)
 
 	-- Rack for blue water gallons & green 3kg LPG gas cylinders (east side of veranda)
 	local rkX1, rkX2 = bcx + 1.6, bcx + 4.0
 	local rkZ1, rkZ2 = bz1 - 0.85, bz1 - 0.22
-	MapUtils.makeBoxM(model, "UtilityRackShelf", rkX1, rkZ1, rkX2, rkZ2, floorY + 0.02, 0.08, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
-	MapUtils.makeBoxM(model, "UtilityRackMid", rkX1, rkZ1, rkX2, rkZ2, floorY + 0.68, 0.06, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
+	MapUtils.makeBoxM(
+		model,
+		"UtilityRackShelf",
+		rkX1,
+		rkZ1,
+		rkX2,
+		rkZ2,
+		floorY + 0.02,
+		0.08,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"UtilityRackMid",
+		rkX1,
+		rkZ1,
+		rkX2,
+		rkZ2,
+		floorY + 0.68,
+		0.06,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
 	-- 3 blue water gallons on top shelf
 	local gallonColor = Color3.fromRGB(48, 146, 224)
 	for i = 0, 2 do
 		local gx = rkX1 + 0.45 + i * 0.72
-		makeCylinder(model, "WaterGallon_" .. tostring(i + 1), 0.18, 0.48, Vector3.new(gx, floorY + 0.98, (rkZ1 + rkZ2) / 2), gallonColor, Enum.Material.SmoothPlastic, false)
+		makeCylinder(
+			model,
+			"WaterGallon_" .. tostring(i + 1),
+			0.18,
+			0.48,
+			Vector3.new(gx, floorY + 0.98, (rkZ1 + rkZ2) / 2),
+			gallonColor,
+			Enum.Material.SmoothPlastic,
+			false
+		)
 	end
 	-- 2 green 3kg gas cylinders on bottom shelf
 	local gasColor = Color3.fromRGB(114, 186, 68)
 	for i = 0, 1 do
 		local gx = rkX1 + 0.62 + i * 0.96
-		makeCylinder(model, "GasCylinder_" .. tostring(i + 1), 0.16, 0.34, Vector3.new(gx, floorY + 0.27, (rkZ1 + rkZ2) / 2), gasColor, SchoolPalette.Materials.Iron, false)
+		makeCylinder(
+			model,
+			"GasCylinder_" .. tostring(i + 1),
+			0.16,
+			0.34,
+			Vector3.new(gx, floorY + 0.27, (rkZ1 + rkZ2) / 2),
+			gasColor,
+			SchoolPalette.Materials.Iron,
+			false
+		)
 	end
 
 	-- Wooden bench outside on the west front apron
@@ -395,7 +660,8 @@ local function buildWarungPojokCimpon(parent: Folder, zone: ZoneDef)
 	local awningZ = bz1 - awningDepth / 2
 	local awningY = floorY + 2.38
 	local awningW = (bx2 - bx1) + 0.4
-	local awningCf = CFrame.new(bcx * STUDS, awningY * STUDS, awningZ * STUDS) * CFrame.Angles(-0.20, 0, 0)
+	local awningCf = CFrame.new(bcx * STUDS, awningY * STUDS, awningZ * STUDS)
+		* CFrame.Angles(-0.20, 0, 0)
 	MapUtils.makePart(
 		model,
 		"MetalAwning",
@@ -419,8 +685,32 @@ local function buildWarungPojokCimpon(parent: Folder, zone: ZoneDef)
 	end
 
 	-- Metal awning posts
-	MapUtils.makeBoxM(model, "AwningPostL", bx1 + 0.12, bz1 - awningDepth + 0.08, bx1 + 0.22, bz1 - awningDepth + 0.18, floorY, 2.18, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
-	MapUtils.makeBoxM(model, "AwningPostR", bx2 - 0.22, bz1 - awningDepth + 0.08, bx2 - 0.12, bz1 - awningDepth + 0.18, floorY, 2.18, SchoolPalette.Exterior.FenceBlackTrim, SchoolPalette.Materials.Iron, true)
+	MapUtils.makeBoxM(
+		model,
+		"AwningPostL",
+		bx1 + 0.12,
+		bz1 - awningDepth + 0.08,
+		bx1 + 0.22,
+		bz1 - awningDepth + 0.18,
+		floorY,
+		2.18,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"AwningPostR",
+		bx2 - 0.22,
+		bz1 - awningDepth + 0.08,
+		bx2 - 0.12,
+		bz1 - awningDepth + 0.18,
+		floorY,
+		2.18,
+		SchoolPalette.Exterior.FenceBlackTrim,
+		SchoolPalette.Materials.Iron,
+		true
+	)
 
 	-- Sideboard menu sign facing North (-Z)
 	local signBoard = MapUtils.makeSign(
@@ -439,9 +729,45 @@ local function buildWarungPojokCimpon(parent: Folder, zone: ZoneDef)
 	-- Wooden dining table & bench under the awning
 	local tblX = bcx - 0.6
 	local tblZ = z1 + 1.15
-	MapUtils.makeBoxM(model, "DiningTableTop", tblX - 1.0, tblZ - 0.36, tblX + 1.0, tblZ + 0.36, floorY + 0.72, 0.07, SchoolPalette.Exterior.WoodDoor, SchoolPalette.Materials.Wood, true)
-	MapUtils.makeBoxM(model, "DiningTableLegL", tblX - 0.85, tblZ - 0.24, tblX - 0.75, tblZ + 0.24, floorY, 0.72, SchoolPalette.Exterior.WoodFrame, SchoolPalette.Materials.Wood, true)
-	MapUtils.makeBoxM(model, "DiningTableLegR", tblX + 0.75, tblZ - 0.24, tblX + 0.85, tblZ + 0.24, floorY, 0.72, SchoolPalette.Exterior.WoodFrame, SchoolPalette.Materials.Wood, true)
+	MapUtils.makeBoxM(
+		model,
+		"DiningTableTop",
+		tblX - 1.0,
+		tblZ - 0.36,
+		tblX + 1.0,
+		tblZ + 0.36,
+		floorY + 0.72,
+		0.07,
+		SchoolPalette.Exterior.WoodDoor,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"DiningTableLegL",
+		tblX - 0.85,
+		tblZ - 0.24,
+		tblX - 0.75,
+		tblZ + 0.24,
+		floorY,
+		0.72,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"DiningTableLegR",
+		tblX + 0.75,
+		tblZ - 0.24,
+		tblX + 0.85,
+		tblZ + 0.24,
+		floorY,
+		0.72,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
 	makeWoodenBench(model, "DiningBench", tblX, tblZ - 0.62, floorY, 1.9)
 
 	-- Trash bin near east front corner

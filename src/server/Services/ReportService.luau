@@ -672,7 +672,9 @@ function ReportService.getWeakestTopics(userId: number, limit: number?): { WeakT
 		return {}
 	end
 
-	local maxResults = if limit ~= nil and isFiniteNumber(limit) and limit >= 0
+	local maxResults = if limit ~= nil
+			and isFiniteNumber(limit)
+			and limit >= 0
 		then math.floor(limit)
 		else DEFAULT_WEAK_TOPICS_LIMIT
 	if maxResults == 0 then

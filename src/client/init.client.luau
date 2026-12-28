@@ -106,7 +106,7 @@ local function getInfoToastLabel(): TextLabel
 	label.Name = "InfoToastPill"
 	label.AnchorPoint = Vector2.new(0.5, 1)
 	label.Position = UDim2.new(0.5, 0, 1, -28)
-	label.Size = UDim2.new(0, 440, 0, 0)
+	label.Size = UDim2.fromOffset(440, 0)
 	label.AutomaticSize = Enum.AutomaticSize.Y
 	label.BackgroundColor3 = Color3.fromRGB(24, 30, 38)
 	label.BackgroundTransparency = 1

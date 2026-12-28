@@ -105,11 +105,7 @@ local function buildUtilityPoles(parent: Folder, zone: MapUtils.ZoneDef)
 			ins.CastShadow = false
 		end
 
-		local topPos = Vector3.new(
-			MapUtils.m(x),
-			MapUtils.m(armY + 0.21),
-			MapUtils.m(poleZ)
-		)
+		local topPos = Vector3.new(MapUtils.m(x), MapUtils.m(armY + 0.21), MapUtils.m(poleZ))
 		if prevTopPos then
 			local delta = topPos - prevTopPos
 			local dist = delta.Magnitude

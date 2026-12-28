@@ -229,12 +229,7 @@ local function makePart(
 	return p
 end
 
-local function makeHead(
-	parent: Instance,
-	size: Vector3,
-	cframe: CFrame,
-	color: Color3
-): Part
+local function makeHead(parent: Instance, size: Vector3, cframe: CFrame, color: Color3): Part
 	local head = makePart(parent, "Head", size, cframe, color, Enum.Material.SmoothPlastic, true)
 	local mesh = Instance.new("SpecialMesh")
 	mesh.MeshType = Enum.MeshType.Head
