@@ -172,6 +172,7 @@ local BookReaderUI = {}
 
 local initialized = false
 local isOpenState = false
+local onCloseCallback: (() -> ())? = nil
 local currentMode: "shelf" | "reader" | "guestbook" = "shelf"
 local textScale = Config.DEFAULT_PREFERENCES.textScale or 1.0
 local booksLoaded = false
@@ -195,11 +196,23 @@ local libraryState: LibraryState = {
 local rootGui: ScreenGui? = nil
 local modalRoot: Frame? = nil
 local modalWindow: Frame? = nil
+local modalSizeConstraint: UISizeConstraint? = nil
+local headerFrame: Frame? = nil
+local headerTitleGroup: Frame? = nil
 local headerTitleLabel: TextLabel? = nil
 local headerSubtitleLabel: TextLabel? = nil
+local closeButtonRef: TextButton? = nil
+local inlineToastRef: TextLabel? = nil
+local contentAreaFrame: Frame? = nil
 
 -- Shelf view refs
 local shelfView: Frame? = nil
+local shelfPaddingRef: UIPadding? = nil
+local hasShelfBanner = false
+local shelfBannerFrame: Frame? = nil
+local shelfBannerTextGroup: Frame? = nil
+local shelfCategoryTabs: ScrollingFrame? = nil
+local shelfGuestbookButton: TextButton? = nil
 local shelfTabButtons: { [string]: TextButton } = {}
 local shelfCountLabel: TextLabel? = nil
 local shelfScroll: ScrollingFrame? = nil
@@ -207,9 +220,16 @@ local shelfGridLayout: UIGridLayout? = nil
 
 -- Reader view refs
 local readerView: Frame? = nil
+local readerTopBar: Frame? = nil
+local readerActionBarPadding: UIPadding? = nil
+local readerDeskStage: Frame? = nil
+local readerDeskPadding: UIPadding? = nil
+local readerPlankLayer: Frame? = nil
+local readerFooterFrame: Frame? = nil
 local pickupButton: TextButton? = nil
 local bookmarkButton: TextButton? = nil
 local bookShell: Frame? = nil
+local bookShellPadding: UIPadding? = nil
 local bookShellStroke: UIStroke? = nil
 local leftEdgeStack: Frame? = nil
 local rightEdgeStack: Frame? = nil
@@ -220,7 +240,10 @@ local centerRibbonTop: Frame? = nil
 local centerRibbonBottom: Frame? = nil
 local singleSpineEdge: Frame? = nil
 local leftScroll: ScrollingFrame? = nil
+local leftScrollPadding: UIPadding? = nil
 local leftRunningHeaderLabel: TextLabel? = nil
+local leftRunningRule: Frame? = nil
+local leftFooterHairline: Frame? = nil
 local leftPage1Ornament: Frame? = nil
 local leftPage1IconHost: Frame? = nil
 local leftPage1TitleLabel: TextLabel? = nil
@@ -233,7 +256,10 @@ local leftBodyLabel: TextLabel? = nil
 local leftPageNumLabel: TextLabel? = nil
 local leftRibbon: Frame? = nil
 local rightScroll: ScrollingFrame? = nil
+local rightScrollPadding: UIPadding? = nil
 local rightRunningHeaderLabel: TextLabel? = nil
+local rightRunningRule: Frame? = nil
+local rightFooterHairline: Frame? = nil
 local rightChapterLabel: TextLabel? = nil
 local rightIllusFrame: Frame? = nil
 local rightIllusImage: ImageLabel? = nil
@@ -242,6 +268,7 @@ local rightBodyLabel: TextLabel? = nil
 local rightPageNumLabel: TextLabel? = nil
 local rightRibbon: Frame? = nil
 local rightEndPlate: Frame? = nil
+local rightEndPlatePadding: UIPadding? = nil
 local rightEndTitleLabel: TextLabel? = nil
 local rightEndAuthorLabel: TextLabel? = nil
 local readerFooterLabel: TextLabel? = nil
@@ -253,6 +280,12 @@ local toastToken = 0
 
 -- Guestbook view refs
 local guestbookView: Frame? = nil
+local guestbookPaddingRef: UIPadding? = nil
+local guestbookTopFrame: Frame? = nil
+local guestbookStatsRow: Frame? = nil
+local guestbookLedgerCard: Frame? = nil
+local guestbookReadCardPadding: UIPadding? = nil
+local guestbookBorrowCardPadding: UIPadding? = nil
 local guestbookReadCountLabel: TextLabel? = nil
 local guestbookBorrowedCountLabel: TextLabel? = nil
 local guestbookHeldTitleLabel: TextLabel? = nil
@@ -478,15 +511,251 @@ local function updateModalPlacement(): ()
 		return
 	end
 	local vp = getViewportSize()
-	-- Keep top margin generous on PC/Studio so Roblox's top-right player list never covers Tutup
-	if vp.Y >= 500 then
-		win.AnchorPoint = Vector2.new(0.5, 0)
-		win.Position = UDim2.new(0.5, 0, 0, 56)
-		win.Size = UDim2.new(0.94, 0, 1, -72)
+	-- IgnoreGuiInset = false already reserves Roblox's topbar, so center cleanly inside the safe area.
+	win.AnchorPoint = Vector2.new(0.5, 0.5)
+	win.Position = UDim2.fromScale(0.5, 0.5)
+	if vp.Y >= 520 then
+		win.Size = UDim2.fromScale(0.94, 0.92)
+		if modalSizeConstraint then
+			modalSizeConstraint.MaxSize = Vector2.new(1080, 740)
+			modalSizeConstraint.MinSize = Vector2.new(280, 240)
+		end
 	else
-		win.AnchorPoint = Vector2.new(0.5, 0)
-		win.Position = UDim2.new(0.5, 0, 0, 10)
-		win.Size = UDim2.new(0.96, 0, 1, -20)
+		win.Size = UDim2.fromScale(0.97, 0.96)
+		if modalSizeConstraint then
+			modalSizeConstraint.MaxSize = Vector2.new(1080, 740)
+			modalSizeConstraint.MinSize = Vector2.new(280, 220)
+		end
+	end
+end
+
+local function updateShelfResponsiveChrome(): ()
+	local vp = getViewportSize()
+	local isCompactHeight = vp.Y < 490
+	local isNarrow = vp.X < 430
+	local showBanner = hasShelfBanner and not isCompactHeight
+
+	if shelfPaddingRef then
+		shelfPaddingRef.PaddingTop = UDim.new(0, if isCompactHeight then 8 else 10)
+		shelfPaddingRef.PaddingBottom = UDim.new(0, if isCompactHeight then 8 else 10)
+		shelfPaddingRef.PaddingLeft = UDim.new(0, if isNarrow then 10 else 14)
+		shelfPaddingRef.PaddingRight = UDim.new(0, if isNarrow then 10 else 14)
+	end
+
+	if shelfBannerFrame then
+		shelfBannerFrame.Visible = showBanner
+	end
+	if shelfBannerTextGroup then
+		shelfBannerTextGroup.Visible = (vp.X >= 520)
+	end
+
+	local bannerOffset = if showBanner then 70 else 0
+	local guestbookW = if isNarrow then 72 else 104
+	if shelfGuestbookButton then
+		shelfGuestbookButton.Position = UDim2.new(1, 0, 0, bannerOffset + 1)
+		shelfGuestbookButton.Size = UDim2.fromOffset(guestbookW, MIN_TOUCH_SIZE)
+		shelfGuestbookButton.Text = if isNarrow then "Tamu" else "Buku Tamu"
+	end
+	if shelfCategoryTabs then
+		shelfCategoryTabs.Position = UDim2.fromOffset(0, bannerOffset)
+		shelfCategoryTabs.Size = UDim2.new(1, -(guestbookW + 8), 0, MIN_TOUCH_SIZE + 4)
+	end
+	if shelfCountLabel then
+		shelfCountLabel.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 4)
+		shelfCountLabel.Size = UDim2.new(1, 0, 0, 18)
+	end
+	if shelfScroll then
+		local gridTop = bannerOffset + MIN_TOUCH_SIZE + 26
+		shelfScroll.Position = UDim2.fromOffset(0, gridTop)
+		shelfScroll.Size = UDim2.new(1, 0, 1, -gridTop)
+	end
+end
+
+local function updateResponsiveChrome(): ()
+	updateModalPlacement()
+	local vp = getViewportSize()
+	local isShortMobile = vp.Y < 480
+	local isNarrow = vp.X < 430
+	local isSuperNarrow = vp.X < 360
+
+	-- Header & ContentArea
+	local headerH = if isShortMobile then 46 else 52
+	local closeW = if isSuperNarrow then 72 elseif isNarrow then 80 else 88
+	if headerFrame then
+		headerFrame.Size = UDim2.new(1, 0, 0, headerH)
+	end
+	if headerTitleGroup then
+		local leftPad = if isShortMobile then 12 else 16
+		headerTitleGroup.Position = UDim2.fromOffset(leftPad, if isShortMobile then 4 else 6)
+		headerTitleGroup.Size =
+			UDim2.new(1, -(leftPad + closeW + 20), 1, if isShortMobile then -8 else -12)
+	end
+	if headerTitleLabel then
+		headerTitleLabel.TextSize = if isShortMobile then 15 else 17
+		headerTitleLabel.Size = UDim2.new(1, 0, 0, if isShortMobile then 20 else 22)
+	end
+	if headerSubtitleLabel then
+		headerSubtitleLabel.Position = UDim2.fromOffset(0, if isShortMobile then 20 else 22)
+		headerSubtitleLabel.Size = UDim2.new(1, 0, 0, if isShortMobile then 15 else 16)
+		headerSubtitleLabel.TextSize = if isShortMobile then 10 else 11
+	end
+	if closeButtonRef then
+		closeButtonRef.Position = UDim2.new(1, -12, 0.5, 0)
+		closeButtonRef.Size = UDim2.fromOffset(closeW, MIN_TOUCH_SIZE)
+	end
+	if inlineToastRef then
+		inlineToastRef.Position = UDim2.new(0.5, 0, 0, headerH + 6)
+	end
+	if contentAreaFrame then
+		contentAreaFrame.Position = UDim2.fromOffset(0, headerH)
+		contentAreaFrame.Size = UDim2.new(1, 0, 1, -headerH)
+	end
+
+	-- Shelf responsive chrome
+	updateShelfResponsiveChrome()
+
+	-- Reader chrome
+	local topBarH = if isShortMobile then 46 else 50
+	local footerH = if isShortMobile then 48 else 52
+	if readerTopBar then
+		readerTopBar.Size = UDim2.new(1, 0, 0, topBarH)
+	end
+	if readerActionBarPadding then
+		readerActionBarPadding.PaddingTop = UDim.new(0, if isShortMobile then 1 else 3)
+		readerActionBarPadding.PaddingBottom = UDim.new(0, if isShortMobile then 1 else 3)
+		readerActionBarPadding.PaddingLeft = UDim.new(0, if isShortMobile then 8 else 12)
+		readerActionBarPadding.PaddingRight = UDim.new(0, if isShortMobile then 8 else 12)
+	end
+	if readerFooterFrame then
+		readerFooterFrame.Size = UDim2.new(1, 0, 0, footerH)
+	end
+
+	local navW = if isSuperNarrow then 88 elseif isNarrow then 104 else 124
+	local navMargin = if isNarrow then 8 else 12
+	if prevButton then
+		prevButton.Position = UDim2.new(0, navMargin, 0.5, 0)
+		prevButton.Size = UDim2.fromOffset(navW, MIN_TOUCH_SIZE)
+		prevButton.Text = if isSuperNarrow
+			then "‹ Sblm"
+			elseif isNarrow then "‹ Prev"
+			else "‹ Sebelumnya"
+	end
+	if nextButton then
+		nextButton.Position = UDim2.new(1, -navMargin, 0.5, 0)
+		nextButton.Size = UDim2.fromOffset(navW, MIN_TOUCH_SIZE)
+		nextButton.Text = if isSuperNarrow
+			then "Lanjut ›"
+			elseif isNarrow then "Next ›"
+			else "Berikutnya ›"
+	end
+
+	local deskPadT = if isShortMobile then 4 else 8
+	local deskPadX = if isShortMobile then 8 else 14
+	local deskPadB = if isShortMobile then 4 else 10
+	if readerDeskStage then
+		readerDeskStage.Position = UDim2.fromOffset(0, topBarH)
+		readerDeskStage.Size = UDim2.new(1, 0, 1, -(topBarH + footerH))
+	end
+	if readerDeskPadding then
+		readerDeskPadding.PaddingTop = UDim.new(0, deskPadT)
+		readerDeskPadding.PaddingRight = UDim.new(0, deskPadX)
+		readerDeskPadding.PaddingBottom = UDim.new(0, deskPadB)
+		readerDeskPadding.PaddingLeft = UDim.new(0, deskPadX)
+	end
+	if readerPlankLayer then
+		readerPlankLayer.Position = UDim2.fromOffset(-deskPadX, -deskPadT)
+		readerPlankLayer.Size = UDim2.new(1, deskPadX * 2, 1, deskPadT + deskPadB)
+	end
+	if bookShellPadding then
+		bookShellPadding.PaddingTop = UDim.new(0, if isShortMobile then 3 else 5)
+		bookShellPadding.PaddingRight = UDim.new(0, if isShortMobile then 6 else 10)
+		bookShellPadding.PaddingBottom = UDim.new(0, if isShortMobile then 4 else 7)
+		bookShellPadding.PaddingLeft = UDim.new(0, if isShortMobile then 6 else 10)
+	end
+
+	local pageMarginX = if isShortMobile then 14 else 20
+	for _, hdr in ipairs({ leftRunningHeaderLabel, rightRunningHeaderLabel }) do
+		if hdr then
+			hdr.Position = UDim2.fromOffset(pageMarginX, 5)
+			hdr.Size = UDim2.new(1, -pageMarginX * 2, 0, 14)
+		end
+	end
+	for _, rule in ipairs({ leftRunningRule, rightRunningRule }) do
+		if rule then
+			rule.Position = UDim2.fromOffset(pageMarginX, 20)
+			rule.Size = UDim2.new(1, -pageMarginX * 2, 0, 1)
+		end
+	end
+	for _, scrlPad in ipairs({ leftScrollPadding, rightScrollPadding }) do
+		if scrlPad then
+			scrlPad.PaddingTop = UDim.new(0, if isShortMobile then 6 else 8)
+			scrlPad.PaddingRight = UDim.new(0, if isShortMobile then 12 else 18)
+			scrlPad.PaddingBottom = UDim.new(0, if isShortMobile then 10 else 12)
+			scrlPad.PaddingLeft = UDim.new(0, if isShortMobile then 14 else 20)
+		end
+	end
+	for _, footRule in ipairs({ leftFooterHairline, rightFooterHairline }) do
+		if footRule then
+			footRule.Size = UDim2.new(1, -pageMarginX * 2, 0, 1)
+		end
+	end
+
+	local illusSize = if vp.Y >= 520 then 136 else 100
+	if leftIllusImage then
+		leftIllusImage.Size = UDim2.fromOffset(illusSize, illusSize)
+	end
+	if rightIllusImage then
+		rightIllusImage.Size = UDim2.fromOffset(illusSize, illusSize)
+	end
+
+	if rightEndPlatePadding then
+		rightEndPlatePadding.PaddingTop = UDim.new(0, if isShortMobile then 12 else 20)
+		rightEndPlatePadding.PaddingRight = UDim.new(0, if isShortMobile then 16 else 24)
+		rightEndPlatePadding.PaddingBottom = UDim.new(0, if isShortMobile then 12 else 18)
+		rightEndPlatePadding.PaddingLeft = UDim.new(0, if isShortMobile then 16 else 24)
+	end
+
+	-- Guestbook chrome
+	if guestbookPaddingRef then
+		guestbookPaddingRef.PaddingTop = UDim.new(0, if isShortMobile then 8 else 12)
+		guestbookPaddingRef.PaddingRight = UDim.new(0, if isShortMobile then 12 else 16)
+		guestbookPaddingRef.PaddingBottom = UDim.new(0, if isShortMobile then 8 else 12)
+		guestbookPaddingRef.PaddingLeft = UDim.new(0, if isShortMobile then 12 else 16)
+	end
+	if guestbookTopFrame then
+		guestbookTopFrame.Size = UDim2.new(1, 0, 0, if isShortMobile then 44 else 48)
+	end
+	local statsTop = if isShortMobile then 50 else 56
+	local statsH = if isShortMobile then 64 else 80
+	if guestbookStatsRow then
+		guestbookStatsRow.Position = UDim2.fromOffset(0, statsTop)
+		guestbookStatsRow.Size = UDim2.new(1, 0, 0, statsH)
+	end
+	local statPadV = if isShortMobile then 6 else 10
+	for _, sPad in ipairs({ guestbookReadCardPadding, guestbookBorrowCardPadding }) do
+		if sPad then
+			sPad.PaddingTop = UDim.new(0, statPadV)
+			sPad.PaddingBottom = UDim.new(0, statPadV)
+		end
+	end
+	if guestbookReadCountLabel then
+		guestbookReadCountLabel.Position = UDim2.fromOffset(0, if isShortMobile then 16 else 20)
+		guestbookReadCountLabel.Size = UDim2.new(1, 0, 0, if isShortMobile then 30 else 38)
+		guestbookReadCountLabel.TextSize = if isShortMobile then 24 else 30
+	end
+	if guestbookBorrowedCountLabel then
+		guestbookBorrowedCountLabel.Position = UDim2.fromOffset(0, if isShortMobile then 15 else 18)
+		guestbookBorrowedCountLabel.Size = UDim2.new(1, 0, 0, if isShortMobile then 22 else 30)
+		guestbookBorrowedCountLabel.TextSize = if isShortMobile then 20 else 26
+	end
+	if guestbookHeldTitleLabel then
+		guestbookHeldTitleLabel.Position = UDim2.fromOffset(0, if isShortMobile then 37 else 48)
+		guestbookHeldTitleLabel.Size = UDim2.new(1, 0, 0, if isShortMobile then 14 else 16)
+	end
+	local ledgerTop = statsTop + statsH + (if isShortMobile then 8 else 12)
+	if guestbookLedgerCard then
+		guestbookLedgerCard.Position = UDim2.fromOffset(0, ledgerTop)
+		guestbookLedgerCard.Size = UDim2.new(1, 0, 1, -ledgerTop)
 	end
 end
 
@@ -2592,20 +2861,20 @@ local function updateShelfGridCellSize(): ()
 
 	local gapX = 14
 	local gapY = 18
-	local cols = 2
-	if availableWidth >= 900 then
+	local cols = 1
+	if availableWidth >= 820 then
 		cols = 5
-	elseif availableWidth >= 700 then
+	elseif availableWidth >= 620 then
 		cols = 4
-	elseif availableWidth >= 480 then
+	elseif availableWidth >= 440 then
 		cols = 3
-	elseif availableWidth < 310 then
-		cols = 1
+	elseif availableWidth >= 260 then
+		cols = 2
 	end
 
 	local cellWidth = math.floor((availableWidth - gapX * (cols - 1)) / cols)
-	local clampedW = math.clamp(cellWidth, 140, 182)
-	local cellHeight = math.clamp(math.floor(clampedW * 1.48), 228, 266)
+	local clampedW = math.clamp(cellWidth, 112, 182)
+	local cellHeight = math.floor((clampedW - 7) * 1.34) + 6
 	grid.CellSize = UDim2.fromOffset(clampedW, cellHeight)
 	grid.CellPadding = UDim2.fromOffset(gapX, gapY)
 end
@@ -2786,7 +3055,7 @@ local function renderReaderPage(): ()
 		local maxConstraint = bookShell:FindFirstChildOfClass("UISizeConstraint")
 		if maxConstraint then
 			maxConstraint.MaxSize = if spread
-				then Vector2.new(920, 1000)
+				then Vector2.new(980, 1000)
 				else Vector2.new(640, 1000)
 		end
 	end
@@ -2852,18 +3121,19 @@ local function renderReaderPage(): ()
 			end
 			if leftPage1IconHost then
 				clearChildren(leftPage1IconHost)
-				leftPage1IconHost.BackgroundColor3 = book.coverColor
 				local miniCoverAssetId = getBookCoverAssetId(book.coverKey)
 				if miniCoverAssetId ~= "" then
+					leftPage1IconHost.BackgroundColor3 = Color3.fromRGB(248, 244, 232)
 					local miniImg = Instance.new("ImageLabel")
 					miniImg.Name = "MiniCoverImage"
 					miniImg.Size = UDim2.fromScale(1, 1)
 					miniImg.BackgroundTransparency = 1
 					miniImg.Image = miniCoverAssetId
-					miniImg.ScaleType = Enum.ScaleType.Crop
+					miniImg.ScaleType = Enum.ScaleType.Fit
 					miniImg.ZIndex = 17
 					miniImg.Parent = leftPage1IconHost
 				else
+					leftPage1IconHost.BackgroundColor3 = book.coverColor
 					buildProceduralCoverArt(leftPage1IconHost, book, 16, true)
 				end
 			end
@@ -3001,6 +3271,7 @@ local function renderReaderPage(): ()
 
 	updateReaderActionButtons()
 	applyTextScaleToReader()
+	updateResponsiveChrome()
 end
 
 local function buildGuestbookView(): ()
@@ -3138,6 +3409,7 @@ local function buildShelfCards(): ()
 		return
 	end
 	clearChildren(scroll)
+	scroll.CanvasPosition = Vector2.new(0, 0)
 	updateTabStyles()
 
 	local filtered = getFilteredBooks()
@@ -3251,12 +3523,17 @@ local function buildShelfCards(): ()
 		end
 
 		-- Main clickable upright hardcover front cover
+		local coverAssetId = getBookCoverAssetId(book.coverKey)
+		local hasCoverImage = (coverAssetId ~= "")
+
 		local card = Instance.new("TextButton")
 		card.Name = "BookCard_" .. book.id
 		card.AutoButtonColor = true
 		card.Position = UDim2.fromOffset(0, 0)
 		card.Size = UDim2.new(1, -7, 1, -6)
-		card.BackgroundColor3 = book.coverColor
+		card.BackgroundColor3 = if hasCoverImage
+			then Color3.fromRGB(248, 244, 232)
+			else book.coverColor
 		card.BorderSizePixel = 0
 		card.Text = ""
 		card.ClipsDescendants = true
@@ -3270,16 +3547,13 @@ local function buildShelfCards(): ()
 		card.Parent = slot
 
 		-- Use uploaded illustrated cover PNG directly when available so titles are never double-rendered
-		local coverAssetId = getBookCoverAssetId(book.coverKey)
-		local hasCoverImage = (coverAssetId ~= "")
-
 		if hasCoverImage then
 			local coverImg = Instance.new("ImageLabel")
 			coverImg.Name = "CoverImage"
 			coverImg.Size = UDim2.fromScale(1, 1)
 			coverImg.BackgroundTransparency = 1
 			coverImg.Image = coverAssetId
-			coverImg.ScaleType = Enum.ScaleType.Crop
+			coverImg.ScaleType = Enum.ScaleType.Fit
 			coverImg.ZIndex = 5
 			coverImg.Parent = card
 		else
@@ -3889,24 +4163,30 @@ local function buildSinglePageColumn(
 		if isRight then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left
 	)
 	runningHeader.Name = "RunningHeader"
-	runningHeader.Position = UDim2.fromOffset(26, 9)
-	runningHeader.Size = UDim2.new(1, -52, 0, 14)
+	runningHeader.Position = UDim2.fromOffset(20, 5)
+	runningHeader.Size = UDim2.new(1, -40, 0, 14)
 	runningHeader.TextTruncate = Enum.TextTruncate.AtEnd
 	runningHeader.ZIndex = 15
 
 	local runningRule = Instance.new("Frame")
 	runningRule.Name = "RunningHeaderRule"
-	runningRule.Position = UDim2.fromOffset(26, 26)
-	runningRule.Size = UDim2.new(1, -52, 0, 1)
+	runningRule.Position = UDim2.fromOffset(20, 20)
+	runningRule.Size = UDim2.new(1, -40, 0, 1)
 	runningRule.BackgroundColor3 = Colors.LedgerRule
 	runningRule.BorderSizePixel = 0
 	runningRule.ZIndex = 15
 	runningRule.Parent = page
 
+	if isRight then
+		rightRunningRule = runningRule
+	else
+		leftRunningRule = runningRule
+	end
+
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = name .. "Scroll"
-	scroll.Position = UDim2.fromOffset(0, 28)
-	scroll.Size = UDim2.new(1, 0, 1, -68)
+	scroll.Position = UDim2.fromOffset(0, 22)
+	scroll.Size = UDim2.new(1, 0, 1, -50)
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 5
@@ -3915,11 +4195,16 @@ local function buildSinglePageColumn(
 	scroll.CanvasSize = UDim2.fromScale(0, 0)
 	scroll.ZIndex = 15
 	scroll.Parent = page
-	addPadding(scroll, 14, 24, 16, 26)
+	local scrollPad = addPadding(scroll, 8, 18, 12, 20)
+	if isRight then
+		rightScrollPadding = scrollPad
+	else
+		leftScrollPadding = scrollPad
+	end
 
 	local layout = Instance.new("UIListLayout")
 	layout.FillDirection = Enum.FillDirection.Vertical
-	layout.Padding = UDim.new(0, 10)
+	layout.Padding = UDim.new(0, 7)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = scroll
 
@@ -3928,21 +4213,21 @@ local function buildSinglePageColumn(
 		local ornament = Instance.new("Frame")
 		ornament.Name = "Page1Ornament"
 		ornament.LayoutOrder = 0
-		ornament.Size = UDim2.new(1, 0, 0, 72)
+		ornament.Size = UDim2.new(1, 0, 0, 58)
 		ornament.BackgroundColor3 = Color3.fromRGB(246, 238, 218)
 		ornament.BorderSizePixel = 0
 		ornament.Visible = false
 		ornament.ZIndex = 15
 		addCorner(ornament, 8)
 		addStroke(ornament, Colors.GoldLine, 1, 0.35)
-		addPadding(ornament, 8, 12, 8, 10)
+		addPadding(ornament, 5, 10, 5, 8)
 		ornament.Parent = scroll
 		leftPage1Ornament = ornament
 
 		local iconHost = Instance.new("Frame")
 		iconHost.Name = "MiniCoverBadge"
-		iconHost.Size = UDim2.fromOffset(44, 56)
-		iconHost.BackgroundColor3 = Colors.HeaderBg
+		iconHost.Size = UDim2.fromOffset(36, 48)
+		iconHost.BackgroundColor3 = Color3.fromRGB(248, 244, 232)
 		iconHost.BorderSizePixel = 0
 		iconHost.ClipsDescendants = true
 		iconHost.ZIndex = 16
@@ -3953,8 +4238,8 @@ local function buildSinglePageColumn(
 
 		local infoCol = Instance.new("Frame")
 		infoCol.Name = "OrnamentMeta"
-		infoCol.Position = UDim2.fromOffset(56, 2)
-		infoCol.Size = UDim2.new(1, -56, 1, -4)
+		infoCol.Position = UDim2.fromOffset(46, 0)
+		infoCol.Size = UDim2.new(1, -46, 1, 0)
 		infoCol.BackgroundTransparency = 1
 		infoCol.ZIndex = 16
 		infoCol.Parent = ornament
@@ -3962,24 +4247,24 @@ local function buildSinglePageColumn(
 		local ornTag = makeLabel(
 			infoCol,
 			"✦  KOLEKSI BACAAN SISWA  ✦",
-			9,
+			8,
 			Colors.GoldText,
 			Enum.Font.GothamBold,
 			Enum.TextXAlignment.Left
 		)
-		ornTag.Size = UDim2.new(1, 0, 0, 14)
+		ornTag.Size = UDim2.new(1, 0, 0, 12)
 		ornTag.ZIndex = 16
 
 		local ornTitle = makeLabel(
 			infoCol,
 			"",
-			13,
+			12,
 			Colors.SepiaTitle,
 			Enum.Font.Merriweather,
 			Enum.TextXAlignment.Left
 		)
-		ornTitle.Position = UDim2.fromOffset(0, 15)
-		ornTitle.Size = UDim2.new(1, 0, 0, 20)
+		ornTitle.Position = UDim2.fromOffset(0, 13)
+		ornTitle.Size = UDim2.new(1, 0, 0, 18)
 		ornTitle.TextTruncate = Enum.TextTruncate.AtEnd
 		ornTitle.ZIndex = 16
 		leftPage1TitleLabel = ornTitle
@@ -3987,13 +4272,13 @@ local function buildSinglePageColumn(
 		local ornAuthor = makeLabel(
 			infoCol,
 			"",
-			11,
+			10,
 			Colors.SepiaMuted,
 			Enum.Font.GothamMedium,
 			Enum.TextXAlignment.Left
 		)
-		ornAuthor.Position = UDim2.fromOffset(0, 35)
-		ornAuthor.Size = UDim2.new(1, 0, 0, 16)
+		ornAuthor.Position = UDim2.fromOffset(0, 32)
+		ornAuthor.Size = UDim2.new(1, 0, 0, 14)
 		ornAuthor.TextTruncate = Enum.TextTruncate.AtEnd
 		ornAuthor.ZIndex = 16
 		leftPage1MetaLabel = ornAuthor
@@ -4034,24 +4319,24 @@ local function buildSinglePageColumn(
 	illusFrame.ZIndex = 15
 	addCorner(illusFrame, 8)
 	addStroke(illusFrame, Colors.PageRule, 1, 0.25)
-	addPadding(illusFrame, 8, 8, 6, 8)
+	addPadding(illusFrame, 6, 6, 6, 6)
 	illusFrame.Parent = scroll
 
 	local illusLayout = Instance.new("UIListLayout")
 	illusLayout.FillDirection = Enum.FillDirection.Vertical
 	illusLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	illusLayout.Padding = UDim.new(0, 4)
+	illusLayout.Padding = UDim.new(0, 3)
 	illusLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	illusLayout.Parent = illusFrame
 
 	local illusImage = Instance.new("ImageLabel")
 	illusImage.Name = "IllustrationImage"
 	illusImage.LayoutOrder = 1
-	illusImage.Size = UDim2.new(1, 0, 0, 152)
+	illusImage.Size = UDim2.fromOffset(136, 136)
 	illusImage.BackgroundTransparency = 1
 	illusImage.ScaleType = Enum.ScaleType.Fit
 	illusImage.ZIndex = 16
-	addCorner(illusImage, 5)
+	addCorner(illusImage, 6)
 	illusImage.Parent = illusFrame
 
 	local illusCaption = makeLabel(
@@ -4064,7 +4349,7 @@ local function buildSinglePageColumn(
 	)
 	illusCaption.Name = "IllustrationCaption"
 	illusCaption.LayoutOrder = 2
-	illusCaption.Size = UDim2.new(1, 0, 0, 16)
+	illusCaption.Size = UDim2.new(1, 0, 0, 14)
 	illusCaption.TextTruncate = Enum.TextTruncate.AtEnd
 	illusCaption.ZIndex = 16
 
@@ -4099,25 +4384,31 @@ local function buildSinglePageColumn(
 	local numRule = Instance.new("Frame")
 	numRule.Name = "FooterHairline"
 	numRule.AnchorPoint = Vector2.new(0.5, 1)
-	numRule.Position = UDim2.new(0.5, 0, 1, -36)
-	numRule.Size = UDim2.new(1, -56, 0, 1)
+	numRule.Position = UDim2.new(0.5, 0, 1, -26)
+	numRule.Size = UDim2.new(1, -40, 0, 1)
 	numRule.BackgroundColor3 = Colors.LedgerRule
 	numRule.BorderSizePixel = 0
 	numRule.ZIndex = 15
 	numRule.Parent = page
 
+	if isRight then
+		rightFooterHairline = numRule
+	else
+		leftFooterHairline = numRule
+	end
+
 	local pageNumBadge = Instance.new("Frame")
 	pageNumBadge.Name = "PageNumberBadge"
 	pageNumBadge.AnchorPoint = Vector2.new(0.5, 1)
-	pageNumBadge.Position = UDim2.new(0.5, 0, 1, -8)
+	pageNumBadge.Position = UDim2.new(0.5, 0, 1, -4)
 	pageNumBadge.AutomaticSize = Enum.AutomaticSize.X
-	pageNumBadge.Size = UDim2.fromOffset(64, 22)
+	pageNumBadge.Size = UDim2.fromOffset(58, 20)
 	pageNumBadge.BackgroundColor3 = Color3.fromRGB(246, 238, 220)
 	pageNumBadge.BorderSizePixel = 0
 	pageNumBadge.ZIndex = 15
-	addCorner(pageNumBadge, 11)
+	addCorner(pageNumBadge, 10)
 	addStroke(pageNumBadge, Colors.GoldLine, 1, 0.4)
-	addPadding(pageNumBadge, 0, 10, 0, 10)
+	addPadding(pageNumBadge, 0, 8, 0, 8)
 	pageNumBadge.Parent = page
 
 	local pageNum = makeLabel(
@@ -4159,7 +4450,7 @@ local function buildModal(gui: ScreenGui)
 	backdrop.Text = ""
 	backdrop.Size = UDim2.fromScale(1, 1)
 	backdrop.BackgroundColor3 = Colors.Backdrop
-	backdrop.BackgroundTransparency = 0.42
+	backdrop.BackgroundTransparency = 0.26
 	backdrop.BorderSizePixel = 0
 	backdrop.ZIndex = 10
 	backdrop.Parent = root
@@ -4169,12 +4460,12 @@ local function buildModal(gui: ScreenGui)
 		BookReaderUI.close()
 	end)
 
-	-- Responsive modal window lowered below Roblox's top-right player list on PC/Studio
+	-- Responsive modal window centered inside Roblox's safe area (IgnoreGuiInset = false)
 	local card = Instance.new("Frame")
 	card.Name = "ReaderWindow"
-	card.AnchorPoint = Vector2.new(0.5, 0)
-	card.Position = UDim2.new(0.5, 0, 0, 56)
-	card.Size = UDim2.new(0.94, 0, 1, -72)
+	card.AnchorPoint = Vector2.new(0.5, 0.5)
+	card.Position = UDim2.fromScale(0.5, 0.5)
+	card.Size = UDim2.fromScale(0.94, 0.92)
 	card.BackgroundColor3 = Colors.ShelfBg
 	card.BorderSizePixel = 0
 	card.ClipsDescendants = true
@@ -4185,73 +4476,77 @@ local function buildModal(gui: ScreenGui)
 	modalWindow = card
 
 	local maxSize = Instance.new("UISizeConstraint")
-	maxSize.MaxSize = Vector2.new(1040, 680)
-	maxSize.MinSize = Vector2.new(300, 320)
+	maxSize.MaxSize = Vector2.new(1080, 740)
+	maxSize.MinSize = Vector2.new(280, 240)
 	maxSize.Parent = card
+	modalSizeConstraint = maxSize
 
 	-- Dark-green school header
 	local header = Instance.new("Frame")
 	header.Name = "Header"
-	header.Size = UDim2.new(1, 0, 0, 66)
+	header.Size = UDim2.new(1, 0, 0, 52)
 	header.BackgroundColor3 = Colors.HeaderBg
 	header.BorderSizePixel = 0
 	header.ZIndex = 20
 	header.Parent = card
+	headerFrame = header
 
-	local headerTitleGroup = Instance.new("Frame")
-	headerTitleGroup.Name = "TitleGroup"
-	headerTitleGroup.BackgroundTransparency = 1
-	headerTitleGroup.Position = UDim2.fromOffset(18, 10)
-	headerTitleGroup.Size = UDim2.new(1, -132, 1, -20)
-	headerTitleGroup.ZIndex = 21
-	headerTitleGroup.Parent = header
+	local titleGroup = Instance.new("Frame")
+	titleGroup.Name = "TitleGroup"
+	titleGroup.BackgroundTransparency = 1
+	titleGroup.Position = UDim2.fromOffset(16, 6)
+	titleGroup.Size = UDim2.new(1, -124, 1, -12)
+	titleGroup.ZIndex = 21
+	titleGroup.Parent = header
+	headerTitleGroup = titleGroup
 
 	local titleLbl = makeLabel(
-		headerTitleGroup,
+		titleGroup,
 		"Perpustakaan Tunas Ilmu",
-		19,
+		17,
 		Colors.White,
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
 	)
-	titleLbl.Size = UDim2.new(1, 0, 0, 26)
+	titleLbl.Size = UDim2.new(1, 0, 0, 22)
 	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	titleLbl.ZIndex = 21
 	headerTitleLabel = titleLbl
 
 	local subLbl = makeLabel(
-		headerTitleGroup,
+		titleGroup,
 		"Rak Buku & Cerpen Pilihan Siswa • " .. Config.SCHOOL_NAME,
-		12,
+		11,
 		Colors.HeaderSub,
 		Enum.Font.GothamMedium,
 		Enum.TextXAlignment.Left
 	)
-	subLbl.Position = UDim2.fromOffset(0, 25)
-	subLbl.Size = UDim2.new(1, 0, 0, 18)
+	subLbl.Position = UDim2.fromOffset(0, 22)
+	subLbl.Size = UDim2.new(1, 0, 0, 16)
 	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	subLbl.ZIndex = 21
 	headerSubtitleLabel = subLbl
 
-	-- Padded inward so it clears edge & player list cleanly
+	-- Padded inward so it clears edge cleanly
 	local closeBtn = makeButton(header, "Tutup", Colors.CloseBg, Colors.CloseText, 14)
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
-	closeBtn.Position = UDim2.new(1, -18, 0.5, 0)
-	closeBtn.Size = UDim2.fromOffset(92, MIN_TOUCH_SIZE)
+	closeBtn.Position = UDim2.new(1, -12, 0.5, 0)
+	closeBtn.Size = UDim2.fromOffset(88, MIN_TOUCH_SIZE)
 	closeBtn.ZIndex = 21
 	addCorner(closeBtn, 10)
 	closeBtn.Activated:Connect(function()
 		playClick()
 		BookReaderUI.close()
 	end)
+	closeButtonRef = closeBtn
 
 	-- Inline status toast pill (inside modal, no blur)
 	local inlineToast =
 		makeLabel(card, "", 13, Colors.White, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
 	inlineToast.Name = "InlineNotice"
 	inlineToast.AnchorPoint = Vector2.new(0.5, 0)
-	inlineToast.Position = UDim2.new(0.5, 0, 0, 74)
+	inlineToast.Position = UDim2.new(0.5, 0, 0, 58)
 	inlineToast.AutomaticSize = Enum.AutomaticSize.X
 	inlineToast.Size = UDim2.fromOffset(0, 34)
 	inlineToast.BackgroundTransparency = 0.08
@@ -4261,14 +4556,16 @@ local function buildModal(gui: ScreenGui)
 	addCorner(inlineToast, 10)
 	addPadding(inlineToast, 0, 16, 0, 16)
 	toastBanner = inlineToast
+	inlineToastRef = inlineToast
 
 	local contentArea = Instance.new("Frame")
 	contentArea.Name = "ContentArea"
-	contentArea.Position = UDim2.fromOffset(0, 66)
-	contentArea.Size = UDim2.new(1, 0, 1, -66)
+	contentArea.Position = UDim2.fromOffset(0, 52)
+	contentArea.Size = UDim2.new(1, 0, 1, -52)
 	contentArea.BackgroundTransparency = 1
 	contentArea.ZIndex = 12
 	contentArea.Parent = card
+	contentAreaFrame = contentArea
 
 	-- =========================================================================
 	-- VIEW 1: Shelf / Library Catalog with Illustrated Portrait Books & Tabs
@@ -4278,29 +4575,45 @@ local function buildModal(gui: ScreenGui)
 	shelf.Size = UDim2.fromScale(1, 1)
 	shelf.BackgroundTransparency = 1
 	shelf.Parent = contentArea
-	addPadding(shelf, 10, 14, 12, 14)
+	shelfPaddingRef = addPadding(shelf, 10, 14, 10, 14)
 	shelfView = shelf
 
-	-- Library shelf banner above category tabs & grid
+	-- Sleek responsive hero strip above category tabs & grid
 	local signsTable = (AssetIds :: any).LibrarySigns
 	local bannerAssetId = if type(signsTable) == "table"
 		then normalizeAssetId(signsTable.banner_perpustakaan_tunas_ilmu)
 		else ""
+	hasShelfBanner = (bannerAssetId ~= "")
+	shelfBannerFrame = nil
+	shelfBannerTextGroup = nil
 	local bannerOffset = 0
-	if bannerAssetId ~= "" then
-		local bannerHeight = 88
-		bannerOffset = bannerHeight + 8
+	if hasShelfBanner then
+		local bannerHeight = 64
+		bannerOffset = bannerHeight + 6
 
 		local bannerFrame = Instance.new("Frame")
 		bannerFrame.Name = "ShelfBanner"
 		bannerFrame.Position = UDim2.fromOffset(0, 0)
 		bannerFrame.Size = UDim2.new(1, 0, 0, bannerHeight)
-		bannerFrame.BackgroundColor3 = Color3.fromRGB(191, 227, 204)
+		bannerFrame.BackgroundColor3 = Color3.fromRGB(224, 240, 228)
 		bannerFrame.BorderSizePixel = 0
 		bannerFrame.ClipsDescendants = true
 		addCorner(bannerFrame, 10)
-		addStroke(bannerFrame, Colors.ShelfBorder, 1, 0.35)
+		addStroke(bannerFrame, Colors.ShelfBorder, 1, 0.3)
+		addGradient(bannerFrame, Color3.fromRGB(224, 240, 228), Color3.fromRGB(246, 241, 228), 0)
 		bannerFrame.Parent = shelf
+		shelfBannerFrame = bannerFrame
+
+		-- Left: banner art locked to natural 2.7:1 aspect ratio so no empty sidebars appear
+		local bannerImageBox = Instance.new("Frame")
+		bannerImageBox.Name = "BannerImageBox"
+		bannerImageBox.Position = UDim2.fromOffset(0, 0)
+		bannerImageBox.Size = UDim2.fromOffset(172, bannerHeight)
+		bannerImageBox.BackgroundTransparency = 1
+		bannerImageBox.BorderSizePixel = 0
+		bannerImageBox.ClipsDescendants = true
+		addCorner(bannerImageBox, 10)
+		bannerImageBox.Parent = bannerFrame
 
 		local bannerImg = Instance.new("ImageLabel")
 		bannerImg.Name = "BannerImage"
@@ -4308,14 +4621,57 @@ local function buildModal(gui: ScreenGui)
 		bannerImg.BackgroundTransparency = 1
 		bannerImg.Image = bannerAssetId
 		bannerImg.ScaleType = Enum.ScaleType.Fit
-		bannerImg.Parent = bannerFrame
+		bannerImg.Parent = bannerImageBox
+
+		-- Right: crisp school reading room copy (hidden on narrow widths < 520px)
+		local bannerText = Instance.new("Frame")
+		bannerText.Name = "BannerTextGroup"
+		bannerText.Position = UDim2.fromOffset(186, 0)
+		bannerText.Size = UDim2.new(1, -198, 1, 0)
+		bannerText.BackgroundTransparency = 1
+		bannerText.Parent = bannerFrame
+		shelfBannerTextGroup = bannerText
+
+		local bTitle = makeLabel(
+			bannerText,
+			"Ruang Baca SD Negeri Cimpon",
+			15,
+			Colors.HeaderBg,
+			Enum.Font.Merriweather,
+			Enum.TextXAlignment.Left
+		)
+		bTitle.Name = "BannerTitle"
+		bTitle.Position = UDim2.fromOffset(0, 10)
+		bTitle.Size = UDim2.new(1, 0, 0, 20)
+		bTitle.TextTruncate = Enum.TextTruncate.AtEnd
+
+		local bDivider = Instance.new("Frame")
+		bDivider.Name = "BannerAccentDivider"
+		bDivider.Position = UDim2.fromOffset(0, 32)
+		bDivider.Size = UDim2.fromOffset(64, 2)
+		bDivider.BackgroundColor3 = Colors.GoldLine
+		bDivider.BorderSizePixel = 0
+		bDivider.Parent = bannerText
+
+		local bSub = makeLabel(
+			bannerText,
+			"Pilih buku untuk membaca atau pegang di tangan",
+			11,
+			Colors.SepiaMuted,
+			Enum.Font.GothamMedium,
+			Enum.TextXAlignment.Left
+		)
+		bSub.Name = "BannerSubtitle"
+		bSub.Position = UDim2.fromOffset(0, 37)
+		bSub.Size = UDim2.new(1, 0, 0, 16)
+		bSub.TextTruncate = Enum.TextTruncate.AtEnd
 	end
 
 	-- Horizontally scrollable category tab strip (includes "Pelajaran", all >= 44px touch target)
 	local tabScroll = Instance.new("ScrollingFrame")
 	tabScroll.Name = "CategoryTabs"
 	tabScroll.Position = UDim2.fromOffset(0, bannerOffset)
-	tabScroll.Size = UDim2.new(1, -118, 0, MIN_TOUCH_SIZE + 6)
+	tabScroll.Size = UDim2.new(1, -112, 0, MIN_TOUCH_SIZE + 4)
 	tabScroll.BackgroundTransparency = 1
 	tabScroll.BorderSizePixel = 0
 	tabScroll.ScrollingDirection = Enum.ScrollingDirection.X
@@ -4324,6 +4680,7 @@ local function buildModal(gui: ScreenGui)
 	tabScroll.AutomaticCanvasSize = Enum.AutomaticSize.X
 	tabScroll.CanvasSize = UDim2.fromScale(0, 0)
 	tabScroll.Parent = shelf
+	shelfCategoryTabs = tabScroll
 
 	local tabLayout = Instance.new("UIListLayout")
 	tabLayout.FillDirection = Enum.FillDirection.Horizontal
@@ -4362,7 +4719,7 @@ local function buildModal(gui: ScreenGui)
 	guestbookShortcut.Name = "OpenGuestbookButton"
 	guestbookShortcut.AnchorPoint = Vector2.new(1, 0)
 	guestbookShortcut.Position = UDim2.new(1, 0, 0, bannerOffset + 1)
-	guestbookShortcut.Size = UDim2.fromOffset(108, MIN_TOUCH_SIZE)
+	guestbookShortcut.Size = UDim2.fromOffset(104, MIN_TOUCH_SIZE)
 	addCorner(guestbookShortcut, 10)
 	addStroke(guestbookShortcut, Colors.PaperBorder, 1.5)
 	guestbookShortcut.Activated:Connect(function()
@@ -4370,6 +4727,7 @@ local function buildModal(gui: ScreenGui)
 		showView("guestbook")
 		fetchLibraryStateAsync()
 	end)
+	shelfGuestbookButton = guestbookShortcut
 
 	local countBar = makeLabel(
 		shelf,
@@ -4380,15 +4738,15 @@ local function buildModal(gui: ScreenGui)
 		Enum.TextXAlignment.Left
 	)
 	countBar.Name = "CountLabel"
-	countBar.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 8)
-	countBar.Size = UDim2.new(1, 0, 0, 22)
+	countBar.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 4)
+	countBar.Size = UDim2.new(1, 0, 0, 18)
 	countBar.TextTruncate = Enum.TextTruncate.AtEnd
 	shelfCountLabel = countBar
 
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "BookGridScroll"
-	scroll.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 34)
-	scroll.Size = UDim2.new(1, 0, 1, -(bannerOffset + MIN_TOUCH_SIZE + 34))
+	scroll.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 26)
+	scroll.Size = UDim2.new(1, 0, 1, -(bannerOffset + MIN_TOUCH_SIZE + 26))
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 6
@@ -4427,11 +4785,12 @@ local function buildModal(gui: ScreenGui)
 
 	local topBar = Instance.new("Frame")
 	topBar.Name = "ReaderTopBar"
-	topBar.Size = UDim2.new(1, 0, 0, 60)
+	topBar.Size = UDim2.new(1, 0, 0, 50)
 	topBar.BackgroundColor3 = Colors.FooterBg
 	topBar.BorderSizePixel = 0
 	topBar.ZIndex = 16
 	topBar.Parent = reader
+	readerTopBar = topBar
 
 	local actionScroll = Instance.new("ScrollingFrame")
 	actionScroll.Name = "ReaderActionBar"
@@ -4444,7 +4803,7 @@ local function buildModal(gui: ScreenGui)
 	actionScroll.CanvasSize = UDim2.fromScale(0, 0)
 	actionScroll.ZIndex = 17
 	actionScroll.Parent = topBar
-	addPadding(actionScroll, 8, 14, 8, 14)
+	readerActionBarPadding = addPadding(actionScroll, 3, 12, 3, 12)
 
 	local actionLayout = Instance.new("UIListLayout")
 	actionLayout.FillDirection = Enum.FillDirection.Horizontal
@@ -4494,21 +4853,23 @@ local function buildModal(gui: ScreenGui)
 	-- Warm dark-walnut wooden library desk backdrop with subtle plank stripes
 	local pageOuter = Instance.new("Frame")
 	pageOuter.Name = "WoodenDeskStage"
-	pageOuter.Position = UDim2.fromOffset(0, 60)
-	pageOuter.Size = UDim2.new(1, 0, 1, -128)
+	pageOuter.Position = UDim2.fromOffset(0, 50)
+	pageOuter.Size = UDim2.new(1, 0, 1, -102)
 	pageOuter.BackgroundColor3 = Colors.DeskWalnut
 	pageOuter.BorderSizePixel = 0
 	pageOuter.ClipsDescendants = true
 	pageOuter.Parent = reader
-	addPadding(pageOuter, 18, 22, 20, 22)
+	readerDeskStage = pageOuter
+	readerDeskPadding = addPadding(pageOuter, 8, 14, 10, 14)
 
 	local plankLayer = Instance.new("Frame")
 	plankLayer.Name = "WoodPlankStripes"
-	plankLayer.Position = UDim2.fromOffset(-22, -18)
-	plankLayer.Size = UDim2.new(1, 44, 1, 38)
+	plankLayer.Position = UDim2.fromOffset(-14, -8)
+	plankLayer.Size = UDim2.new(1, 28, 1, 18)
 	plankLayer.BackgroundTransparency = 1
 	plankLayer.ZIndex = 11
 	plankLayer.Parent = pageOuter
+	readerPlankLayer = plankLayer
 
 	local plankCount = 7
 	for i = 1, plankCount do
@@ -4546,13 +4907,13 @@ local function buildModal(gui: ScreenGui)
 	shell.ZIndex = 12
 	addCorner(shell, 12)
 	local sStroke = addStroke(shell, Colors.BookCoverTrim, 2.5)
-	addPadding(shell, 8, 13, 12, 13)
+	bookShellPadding = addPadding(shell, 5, 10, 7, 10)
 	shell.Parent = pageOuter
 	bookShell = shell
 	bookShellStroke = sStroke
 
 	local shellMax = Instance.new("UISizeConstraint")
-	shellMax.MaxSize = Vector2.new(920, 1000)
+	shellMax.MaxSize = Vector2.new(980, 1000)
 	shellMax.Parent = shell
 
 	-- Desk drop shadow beneath the open hardcover book
@@ -4684,14 +5045,14 @@ local function buildModal(gui: ScreenGui)
 	if rightPageFrame then
 		local endPlate = Instance.new("Frame")
 		endPlate.Name = "EndOfBookPlate"
-		endPlate.Position = UDim2.fromOffset(0, 28)
-		endPlate.Size = UDim2.new(1, 0, 1, -68)
+		endPlate.Position = UDim2.fromOffset(0, 22)
+		endPlate.Size = UDim2.new(1, 0, 1, -50)
 		endPlate.BackgroundColor3 = Colors.IvoryPaper
 		endPlate.BorderSizePixel = 0
 		endPlate.Visible = false
 		endPlate.ZIndex = 15
 		endPlate.Parent = rightPageFrame
-		addPadding(endPlate, 28, 30, 24, 30)
+		rightEndPlatePadding = addPadding(endPlate, 20, 24, 18, 24)
 		rightEndPlate = endPlate
 
 		local innerFrame = Instance.new("Frame")
@@ -4830,16 +5191,17 @@ local function buildModal(gui: ScreenGui)
 	footer.Name = "ReaderFooter"
 	footer.AnchorPoint = Vector2.new(0, 1)
 	footer.Position = UDim2.fromScale(0, 1)
-	footer.Size = UDim2.new(1, 0, 0, 68)
+	footer.Size = UDim2.new(1, 0, 0, 52)
 	footer.BackgroundColor3 = Colors.FooterBg
 	footer.BorderSizePixel = 0
 	footer.ZIndex = 16
 	footer.Parent = reader
+	readerFooterFrame = footer
 
 	local pBtn = makeButton(footer, "‹ Sebelumnya", Colors.Primary, Colors.White, 13)
 	pBtn.Name = "PrevPageButton"
 	pBtn.AnchorPoint = Vector2.new(0, 0.5)
-	pBtn.Position = UDim2.new(0, 14, 0.5, 0)
+	pBtn.Position = UDim2.new(0, 12, 0.5, 0)
 	pBtn.Size = UDim2.fromOffset(124, MIN_TOUCH_SIZE)
 	pBtn.ZIndex = 17
 	addCorner(pBtn, 10)
@@ -4853,7 +5215,7 @@ local function buildModal(gui: ScreenGui)
 	centerStatus.AnchorPoint = Vector2.new(0.5, 0.5)
 	centerStatus.Position = UDim2.fromScale(0.5, 0.5)
 	centerStatus.AutomaticSize = Enum.AutomaticSize.X
-	centerStatus.Size = UDim2.fromOffset(0, 50)
+	centerStatus.Size = UDim2.fromOffset(0, 44)
 	centerStatus.BackgroundTransparency = 1
 	centerStatus.ZIndex = 17
 	centerStatus.Parent = footer
@@ -4908,7 +5270,7 @@ local function buildModal(gui: ScreenGui)
 	local nBtn = makeButton(footer, "Berikutnya ›", Colors.Primary, Colors.White, 13)
 	nBtn.Name = "NextPageButton"
 	nBtn.AnchorPoint = Vector2.new(1, 0.5)
-	nBtn.Position = UDim2.new(1, -14, 0.5, 0)
+	nBtn.Position = UDim2.new(1, -12, 0.5, 0)
 	nBtn.Size = UDim2.fromOffset(124, MIN_TOUCH_SIZE)
 	nBtn.ZIndex = 17
 	addCorner(nBtn, 10)
@@ -4926,7 +5288,7 @@ local function buildModal(gui: ScreenGui)
 	guestbook.BackgroundTransparency = 1
 	guestbook.Visible = false
 	guestbook.Parent = contentArea
-	addPadding(guestbook, 14, 16, 14, 16)
+	guestbookPaddingRef = addPadding(guestbook, 12, 16, 12, 16)
 	guestbookView = guestbook
 
 	local gbTop = Instance.new("Frame")
@@ -4934,6 +5296,7 @@ local function buildModal(gui: ScreenGui)
 	gbTop.Size = UDim2.new(1, 0, 0, 48)
 	gbTop.BackgroundTransparency = 1
 	gbTop.Parent = guestbook
+	guestbookTopFrame = gbTop
 
 	local gbBackBtn = makeButton(gbTop, "‹ Ke Rak Buku", Colors.White, Colors.PrimaryText, 13)
 	gbBackBtn.Name = "BackFromGuestbookButton"
@@ -4958,10 +5321,11 @@ local function buildModal(gui: ScreenGui)
 
 	local statsRow = Instance.new("Frame")
 	statsRow.Name = "StatsRow"
-	statsRow.Position = UDim2.fromOffset(0, 58)
-	statsRow.Size = UDim2.new(1, 0, 0, 82)
+	statsRow.Position = UDim2.fromOffset(0, 56)
+	statsRow.Size = UDim2.new(1, 0, 0, 80)
 	statsRow.BackgroundTransparency = 1
 	statsRow.Parent = guestbook
+	guestbookStatsRow = statsRow
 
 	local readCard = Instance.new("Frame")
 	readCard.Name = "ReadStatCard"
@@ -4970,7 +5334,7 @@ local function buildModal(gui: ScreenGui)
 	readCard.BorderSizePixel = 0
 	addCorner(readCard, 12)
 	addStroke(readCard, Colors.PaperBorder, 1.5)
-	addPadding(readCard, 10, 14, 10, 14)
+	guestbookReadCardPadding = addPadding(readCard, 10, 14, 10, 14)
 	readCard.Parent = statsRow
 
 	local rcTitle = makeLabel(readCard, "Buku Dibaca", 12, Colors.SepiaMuted, Enum.Font.GothamBold)
@@ -4989,7 +5353,7 @@ local function buildModal(gui: ScreenGui)
 	borrowCard.BorderSizePixel = 0
 	addCorner(borrowCard, 12)
 	addStroke(borrowCard, Colors.PaperBorder, 1.5)
-	addPadding(borrowCard, 10, 14, 10, 14)
+	guestbookBorrowCardPadding = addPadding(borrowCard, 10, 14, 10, 14)
 	borrowCard.Parent = statsRow
 
 	local bcTitle =
@@ -5015,14 +5379,15 @@ local function buildModal(gui: ScreenGui)
 
 	local ledgerCard = Instance.new("Frame")
 	ledgerCard.Name = "VisitorLedger"
-	ledgerCard.Position = UDim2.fromOffset(0, 154)
-	ledgerCard.Size = UDim2.new(1, 0, 1, -154)
+	ledgerCard.Position = UDim2.fromOffset(0, 148)
+	ledgerCard.Size = UDim2.new(1, 0, 1, -148)
 	ledgerCard.BackgroundColor3 = Colors.White
 	ledgerCard.BorderSizePixel = 0
 	ledgerCard.ClipsDescendants = true
 	addCorner(ledgerCard, 12)
 	addStroke(ledgerCard, Colors.PaperBorder, 1.5)
 	ledgerCard.Parent = guestbook
+	guestbookLedgerCard = ledgerCard
 
 	local ledgerHeader = Instance.new("Frame")
 	ledgerHeader.Name = "LedgerHeader"
@@ -5060,11 +5425,11 @@ local function buildModal(gui: ScreenGui)
 	ledgerLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	ledgerLayout.Parent = ledgerScroll
 
-	updateModalPlacement()
+	updateResponsiveChrome()
 	table.insert(
 		connections,
 		gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-			updateModalPlacement()
+			updateResponsiveChrome()
 			if isOpenState and currentMode == "reader" then
 				renderReaderPage()
 			elseif isOpenState and currentMode == "shelf" then
@@ -5099,7 +5464,7 @@ function BookReaderUI.init(): ()
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.DisplayOrder = 30
+	gui.DisplayOrder = 40
 	gui.Parent = playerGui
 	rootGui = gui
 
@@ -5154,7 +5519,7 @@ function BookReaderUI.open(shelfCategory: string?): ()
 		activeShelfCategory = "all"
 	end
 
-	updateModalPlacement()
+	updateResponsiveChrome()
 	isOpenState = true
 	modalRoot.Visible = true
 	showView("shelf")
@@ -5167,17 +5532,24 @@ function BookReaderUI.openGuestbook(): ()
 	end
 
 	loadBooksFromStorage()
-	updateModalPlacement()
+	updateResponsiveChrome()
 	isOpenState = true
 	modalRoot.Visible = true
 	showView("guestbook")
 	fetchLibraryStateAsync()
 end
 
+function BookReaderUI.setOnClose(cb: (() -> ())?): ()
+	onCloseCallback = cb
+end
+
 function BookReaderUI.close(): ()
 	isOpenState = false
 	if modalRoot then
 		modalRoot.Visible = false
+	end
+	if onCloseCallback then
+		onCloseCallback()
 	end
 end
 

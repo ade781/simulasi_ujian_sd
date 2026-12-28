@@ -1116,7 +1116,7 @@ local function buildHud(gui: ScreenGui): ()
 	-- Top-left school pill
 	local schoolPill = Instance.new("Frame")
 	schoolPill.Name = "SchoolPill"
-	schoolPill.Position = UDim2.fromOffset(12, 48)
+	schoolPill.Position = UDim2.fromOffset(12, 12)
 	schoolPill.Size = UDim2.fromOffset(0, 34)
 	schoolPill.AutomaticSize = Enum.AutomaticSize.X
 	schoolPill.BackgroundColor3 = Colors.HudChipBg
@@ -1207,25 +1207,25 @@ local function buildHud(gui: ScreenGui): ()
 	local creditPill = Instance.new("Frame")
 	creditPill.Name = "CreatorCreditPill"
 	creditPill.AnchorPoint = Vector2.new(0, 1)
-	creditPill.Position = UDim2.new(0, 14, 1, -14)
-	creditPill.Size = UDim2.fromOffset(0, 26)
+	creditPill.Position = UDim2.new(0, 10, 1, -10)
+	creditPill.Size = UDim2.fromOffset(0, 24)
 	creditPill.AutomaticSize = Enum.AutomaticSize.X
 	creditPill.BackgroundColor3 = Colors.HudChipBg
-	creditPill.BackgroundTransparency = 0.28
+	creditPill.BackgroundTransparency = 0.34
 	creditPill.BorderSizePixel = 0
 	creditPill.Active = false
 	creditPill.Selectable = false
 	creditPill.ZIndex = 5
-	addCorner(creditPill, 13)
+	addCorner(creditPill, 12)
 	local creditStroke = addStroke(creditPill, Colors.HudChipBorder, 1)
 	creditStroke.Transparency = 0.35
-	addPadding(creditPill, 0, 11, 0, 11)
+	addPadding(creditPill, 0, 10, 0, 10)
 	creditPill.Parent = root
 
 	local creditLabel = makeLabel(
 		creditPill,
 		Config.CREATOR_CREDIT,
-		11,
+		10,
 		Colors.HeaderSubtitle,
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Center
@@ -1943,7 +1943,7 @@ local function buildModal(gui: ScreenGui): ()
 	backdrop.Text = ""
 	backdrop.Size = UDim2.fromScale(1, 1)
 	backdrop.BackgroundColor3 = Colors.Backdrop
-	backdrop.BackgroundTransparency = 0.42
+	backdrop.BackgroundTransparency = 0.26
 	backdrop.BorderSizePixel = 0
 	backdrop.ZIndex = 10
 	backdrop.Parent = root
@@ -1957,7 +1957,7 @@ local function buildModal(gui: ScreenGui): ()
 	card.Name = "ReportModalCard"
 	card.AnchorPoint = Vector2.new(0.5, 0.5)
 	card.Position = UDim2.fromScale(0.5, 0.5)
-	card.Size = UDim2.fromScale(0.92, 0.88)
+	card.Size = UDim2.fromScale(0.94, 0.92)
 	card.BackgroundColor3 = Colors.CardBg
 	card.BorderSizePixel = 0
 	card.ClipsDescendants = true
@@ -1968,14 +1968,15 @@ local function buildModal(gui: ScreenGui): ()
 	card.Parent = root
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(300, 380)
+	sizeConstraint.MinSize = Vector2.new(280, 240)
 	sizeConstraint.MaxSize = Vector2.new(820, 620)
 	sizeConstraint.Parent = card
 
 	-- Header strip
+	local headerHeight = 54
 	local header = Instance.new("Frame")
 	header.Name = "Header"
-	header.Size = UDim2.new(1, 0, 0, 64)
+	header.Size = UDim2.new(1, 0, 0, headerHeight)
 	header.BackgroundColor3 = Colors.HeaderBg
 	header.BorderSizePixel = 0
 	header.Parent = card
@@ -1983,13 +1984,13 @@ local function buildModal(gui: ScreenGui): ()
 	local title = makeLabel(
 		header,
 		"Rapor Digital — SD Negeri Cimpon",
-		18,
+		17,
 		Colors.White,
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
 	)
-	title.Position = UDim2.fromOffset(18, 11)
-	title.Size = UDim2.new(1, -92, 0, 24)
+	title.Position = UDim2.fromOffset(16, 6)
+	title.Size = UDim2.new(1, -92, 0, 23)
 	title.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local subtitle = makeLabel(
@@ -2000,8 +2001,8 @@ local function buildModal(gui: ScreenGui): ()
 		Enum.Font.GothamMedium,
 		Enum.TextXAlignment.Left
 	)
-	subtitle.Position = UDim2.fromOffset(18, 35)
-	subtitle.Size = UDim2.new(1, -92, 0, 18)
+	subtitle.Position = UDim2.fromOffset(16, 29)
+	subtitle.Size = UDim2.new(1, -92, 0, 17)
 	subtitle.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local closeBtn = makeButton(header, "Tutup", Colors.CloseBg, Colors.CloseText, 13)
@@ -2019,7 +2020,7 @@ local function buildModal(gui: ScreenGui): ()
 	-- Tab bar
 	local tabBar = Instance.new("Frame")
 	tabBar.Name = "TabBar"
-	tabBar.Position = UDim2.fromOffset(0, 64)
+	tabBar.Position = UDim2.fromOffset(0, headerHeight)
 	tabBar.Size = UDim2.new(1, 0, 0, MIN_TOUCH_SIZE + 2)
 	tabBar.BackgroundColor3 = Colors.SurfaceMuted
 	tabBar.BorderSizePixel = 0
@@ -2032,7 +2033,7 @@ local function buildModal(gui: ScreenGui): ()
 
 	local tabDivider = Instance.new("Frame")
 	tabDivider.Name = "TabDivider"
-	tabDivider.Position = UDim2.fromOffset(0, 64 + MIN_TOUCH_SIZE + 2)
+	tabDivider.Position = UDim2.fromOffset(0, headerHeight + MIN_TOUCH_SIZE + 2)
 	tabDivider.Size = UDim2.new(1, 0, 0, 1)
 	tabDivider.BackgroundColor3 = Colors.Border
 	tabDivider.BorderSizePixel = 0
@@ -2078,7 +2079,7 @@ local function buildModal(gui: ScreenGui): ()
 	end
 
 	-- Content area
-	local contentTop = 64 + MIN_TOUCH_SIZE + 3
+	local contentTop = headerHeight + MIN_TOUCH_SIZE + 3
 	local contentArea = Instance.new("Frame")
 	contentArea.Name = "ContentArea"
 	contentArea.Position = UDim2.fromOffset(0, contentTop)
@@ -2126,7 +2127,7 @@ function ReportUI.init(callbacks: ReportCallbacks): ()
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.DisplayOrder = 25
+	gui.DisplayOrder = 35
 	gui.Parent = playerGui
 
 	buildHud(gui)
@@ -2170,6 +2171,9 @@ function ReportUI.open(reportData: Types.PlayerSaveData, initialTab: ReportTab?)
 
 	modalOpen = true
 	modalRoot.Visible = true
+	if hudContainer ~= nil then
+		hudContainer.Visible = false
+	end
 
 	renderReportTab()
 	renderStatsTab()
@@ -2191,12 +2195,15 @@ function ReportUI.close(): ()
 	if modalRoot ~= nil then
 		modalRoot.Visible = false
 	end
+	if hudContainer ~= nil then
+		hudContainer.Visible = hudVisible
+	end
 end
 
 function ReportUI.setHudVisible(visible: boolean): ()
 	hudVisible = visible
 	if hudContainer ~= nil then
-		hudContainer.Visible = visible
+		hudContainer.Visible = visible and not modalOpen
 	end
 end
 

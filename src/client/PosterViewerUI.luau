@@ -492,12 +492,18 @@ local initialized = false
 local isOpenState = false
 local isImageZoomed = false
 local zoomedCard: StudentCard? = nil
+local onCloseCallback: (() -> ())? = nil
 
 local modalRoot: Frame? = nil
+local headerFrame: Frame? = nil
+local headerTitleGroup: Frame? = nil
 local headerTitleLabel: TextLabel? = nil
 local headerSubtitleLabel: TextLabel? = nil
+local headerCloseBtn: TextButton? = nil
+local contentOuterFrame: Frame? = nil
 local boardFrame: Frame? = nil
 local imageView: Frame? = nil
+local imageHintLabel: TextLabel? = nil
 local imageScroll: ScrollingFrame? = nil
 local highResImage: ImageLabel? = nil
 local zoomToggleBtn: TextButton? = nil
@@ -509,6 +515,7 @@ local detailBadgeLabel: TextLabel? = nil
 local detailTitleLabel: TextLabel? = nil
 local detailCreditLabel: TextLabel? = nil
 local detailSummaryLabel: TextLabel? = nil
+local activeGui: ScreenGui? = nil
 
 local connections: { RBXScriptConnection } = {}
 
@@ -636,22 +643,81 @@ local function updateCorkGridCellSize()
 		return
 	end
 
-	local availableWidth = scroll.AbsoluteSize.X - 12
-	if availableWidth <= 0 then
+	-- Subtract horizontal UIPadding (14 + 14) plus scrollbar thickness (6)
+	local innerWidth = scroll.AbsoluteSize.X - 34
+	if innerWidth <= 0 then
 		return
 	end
 
-	local gap = 14
+	local gap = if innerWidth < 320 then 10 else 12
 	local cols = 1
-	if availableWidth >= 680 then
+	if innerWidth >= 660 then
 		cols = 3
-	elseif availableWidth >= 420 then
+	elseif innerWidth >= 400 then
 		cols = 2
 	end
 
-	local cellWidth = math.floor((availableWidth - gap * (cols - 1)) / cols)
-	grid.CellSize = UDim2.fromOffset(math.max(cellWidth, 180), 178)
+	local cellWidth = math.floor((innerWidth - gap * (cols - 1)) / cols)
+	local cellHeight = if scroll.AbsoluteSize.Y > 0 and scroll.AbsoluteSize.Y < 260
+		then 168
+		else 176
+	grid.CellSize = UDim2.fromOffset(math.max(cellWidth, 160), cellHeight)
 	grid.CellPadding = UDim2.fromOffset(gap, gap)
+end
+
+local function updateResponsiveLayout()
+	local gui = activeGui
+	if not gui then
+		return
+	end
+
+	local vp = gui.AbsoluteSize
+	local isShort = vp.Y > 0 and vp.Y < 480
+	local isNarrow = vp.X > 0 and vp.X < 480
+	local isTiny = vp.X > 0 and vp.X < 360
+
+	local headerHeight = if isShort then 46 else 52
+	if headerFrame then
+		headerFrame.Size = UDim2.new(1, 0, 0, headerHeight)
+	end
+	if contentOuterFrame then
+		contentOuterFrame.Position = UDim2.fromOffset(0, headerHeight)
+		contentOuterFrame.Size = UDim2.new(1, 0, 1, -headerHeight)
+	end
+	if headerCloseBtn then
+		headerCloseBtn.Size = UDim2.fromOffset(if isTiny then 72 else 84, MIN_TOUCH_SIZE)
+	end
+	local titleRightReserve = if isTiny then 96 else 112
+	if headerTitleGroup then
+		if isShort then
+			headerTitleGroup.Position = UDim2.fromOffset(14, 3)
+			headerTitleGroup.Size = UDim2.new(1, -titleRightReserve, 1, -6)
+		else
+			headerTitleGroup.Position = UDim2.fromOffset(16, 5)
+			headerTitleGroup.Size = UDim2.new(1, -titleRightReserve, 1, -10)
+		end
+	end
+	if headerTitleLabel then
+		headerTitleLabel.TextSize = if isShort then 15 else 17
+		headerTitleLabel.Size = UDim2.new(1, 0, 0, if isShort then 21 else 23)
+	end
+	if headerSubtitleLabel then
+		headerSubtitleLabel.TextSize = if isShort then 11 else 12
+		headerSubtitleLabel.Position = UDim2.fromOffset(0, if isShort then 21 else 23)
+		headerSubtitleLabel.Size = UDim2.new(1, 0, 0, if isShort then 16 else 17)
+	end
+	if zoomToggleBtn then
+		zoomToggleBtn.Size = UDim2.fromOffset(if isTiny then 120 else 150, MIN_TOUCH_SIZE)
+		zoomToggleBtn.TextSize = if isTiny then 12 else 13
+	end
+	if imageHintLabel then
+		imageHintLabel.Text = if isNarrow
+			then "Geser saat diperbesar"
+			else "Poster resolusi tinggi — geser saat diperbesar"
+		imageHintLabel.Size = UDim2.new(1, if isTiny then -142 else -174, 1, 0)
+	end
+
+	updateCorkGridCellSize()
 end
 
 local function closeCardZoom()
@@ -825,7 +891,7 @@ local function renderCorkBoard(spec: MadingBoardSpec)
 			Enum.TextXAlignment.Left
 		)
 		summaryLbl.LayoutOrder = 3
-		summaryLbl.Size = UDim2.new(1, 0, 0, 62)
+		summaryLbl.Size = UDim2.new(1, 0, 0, 56)
 		summaryLbl.TextWrapped = true
 		summaryLbl.TextYAlignment = Enum.TextYAlignment.Top
 		summaryLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -867,7 +933,7 @@ local function buildModal(gui: ScreenGui)
 	backdrop.Text = ""
 	backdrop.Size = UDim2.fromScale(1, 1)
 	backdrop.BackgroundColor3 = Colors.Backdrop
-	backdrop.BackgroundTransparency = 0.45
+	backdrop.BackgroundTransparency = 0.26
 	backdrop.BorderSizePixel = 0
 	backdrop.ZIndex = 10
 	backdrop.Parent = root
@@ -880,7 +946,7 @@ local function buildModal(gui: ScreenGui)
 	window.Name = "PosterWindow"
 	window.AnchorPoint = Vector2.new(0.5, 0.5)
 	window.Position = UDim2.fromScale(0.5, 0.5)
-	window.Size = UDim2.fromScale(0.94, 0.9)
+	window.Size = UDim2.fromScale(0.95, 0.92)
 	window.BackgroundColor3 = Colors.WoodFrame
 	window.BorderSizePixel = 0
 	window.ClipsDescendants = true
@@ -890,35 +956,37 @@ local function buildModal(gui: ScreenGui)
 	window.Parent = root
 
 	local maxSize = Instance.new("UISizeConstraint")
-	maxSize.MaxSize = Vector2.new(960, 660)
-	maxSize.MinSize = Vector2.new(300, 320)
+	maxSize.MaxSize = Vector2.new(1020, 720)
+	maxSize.MinSize = Vector2.new(280, 220)
 	maxSize.Parent = window
 
 	-- Dark-green school header matching ReportUI
 	local header = Instance.new("Frame")
 	header.Name = "Header"
-	header.Size = UDim2.new(1, 0, 0, 66)
+	header.Size = UDim2.new(1, 0, 0, 52)
 	header.BackgroundColor3 = Colors.HeaderBg
 	header.BorderSizePixel = 0
 	header.ZIndex = 12
 	header.Parent = window
+	headerFrame = header
 
 	local titleGroup = Instance.new("Frame")
 	titleGroup.Name = "TitleGroup"
 	titleGroup.BackgroundTransparency = 1
-	titleGroup.Position = UDim2.fromOffset(16, 10)
-	titleGroup.Size = UDim2.new(1, -124, 1, -20)
+	titleGroup.Position = UDim2.fromOffset(16, 5)
+	titleGroup.Size = UDim2.new(1, -112, 1, -10)
 	titleGroup.Parent = header
+	headerTitleGroup = titleGroup
 
 	local titleLbl = makeLabel(
 		titleGroup,
 		"MADING SEKOLAH",
-		18,
+		17,
 		Colors.White,
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
 	)
-	titleLbl.Size = UDim2.new(1, 0, 0, 26)
+	titleLbl.Size = UDim2.new(1, 0, 0, 23)
 	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	headerTitleLabel = titleLbl
 
@@ -930,8 +998,8 @@ local function buildModal(gui: ScreenGui)
 		Enum.Font.GothamMedium,
 		Enum.TextXAlignment.Left
 	)
-	subLbl.Position = UDim2.fromOffset(0, 25)
-	subLbl.Size = UDim2.new(1, 0, 0, 18)
+	subLbl.Position = UDim2.fromOffset(0, 23)
+	subLbl.Size = UDim2.new(1, 0, 0, 17)
 	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	headerSubtitleLabel = subLbl
 
@@ -939,22 +1007,24 @@ local function buildModal(gui: ScreenGui)
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 	closeBtn.Position = UDim2.new(1, -12, 0.5, 0)
-	closeBtn.Size = UDim2.fromOffset(88, MIN_TOUCH_SIZE)
+	closeBtn.Size = UDim2.fromOffset(84, MIN_TOUCH_SIZE)
 	addCorner(closeBtn, 10)
 	closeBtn.Activated:Connect(function()
 		playClick()
 		PosterViewerUI.close()
 	end)
+	headerCloseBtn = closeBtn
 
 	-- Inner framed cork board area
 	local contentOuter = Instance.new("Frame")
 	contentOuter.Name = "ContentOuter"
-	contentOuter.Position = UDim2.fromOffset(0, 66)
-	contentOuter.Size = UDim2.new(1, 0, 1, -66)
+	contentOuter.Position = UDim2.fromOffset(0, 52)
+	contentOuter.Size = UDim2.new(1, 0, 1, -52)
 	contentOuter.BackgroundTransparency = 1
 	contentOuter.ZIndex = 12
 	contentOuter.Parent = window
 	addPadding(contentOuter, 12, 12, 12, 12)
+	contentOuterFrame = contentOuter
 
 	-- Interactive cork board grid view
 	local cork = Instance.new("Frame")
@@ -1010,16 +1080,16 @@ local function buildModal(gui: ScreenGui)
 
 	local imgToolbar = Instance.new("Frame")
 	imgToolbar.Name = "ImageToolbar"
-	imgToolbar.Size = UDim2.new(1, 0, 0, 56)
+	imgToolbar.Size = UDim2.new(1, 0, 0, 50)
 	imgToolbar.BackgroundColor3 = Colors.WoodFrameDark
 	imgToolbar.BorderSizePixel = 0
 	imgToolbar.Parent = imgContainer
 
-	local zBtn = makeButton(imgToolbar, "Perbesar (1.6×)", Colors.White, Colors.Primary, 14)
+	local zBtn = makeButton(imgToolbar, "Perbesar (1.6×)", Colors.White, Colors.Primary, 13)
 	zBtn.Name = "ZoomToggleButton"
 	zBtn.AnchorPoint = Vector2.new(1, 0.5)
 	zBtn.Position = UDim2.new(1, -10, 0.5, 0)
-	zBtn.Size = UDim2.fromOffset(156, MIN_TOUCH_SIZE)
+	zBtn.Size = UDim2.fromOffset(150, MIN_TOUCH_SIZE)
 	addCorner(zBtn, 8)
 	zBtn.Activated:Connect(function()
 		playClick()
@@ -1036,14 +1106,15 @@ local function buildModal(gui: ScreenGui)
 		Enum.Font.GothamMedium,
 		Enum.TextXAlignment.Left
 	)
-	imgHint.Position = UDim2.fromOffset(14, 0)
-	imgHint.Size = UDim2.new(1, -184, 1, 0)
+	imgHint.Position = UDim2.fromOffset(12, 0)
+	imgHint.Size = UDim2.new(1, -174, 1, 0)
 	imgHint.TextTruncate = Enum.TextTruncate.AtEnd
+	imageHintLabel = imgHint
 
 	local imgScroll = Instance.new("ScrollingFrame")
 	imgScroll.Name = "ImageScroll"
-	imgScroll.Position = UDim2.fromOffset(0, 56)
-	imgScroll.Size = UDim2.new(1, 0, 1, -56)
+	imgScroll.Position = UDim2.fromOffset(0, 50)
+	imgScroll.Size = UDim2.new(1, 0, 1, -50)
 	imgScroll.BackgroundTransparency = 1
 	imgScroll.BorderSizePixel = 0
 	imgScroll.ScrollBarThickness = 6
@@ -1075,7 +1146,7 @@ local function buildModal(gui: ScreenGui)
 	detailCard.Name = "DetailPaper"
 	detailCard.AnchorPoint = Vector2.new(0.5, 0.5)
 	detailCard.Position = UDim2.fromScale(0.5, 0.5)
-	detailCard.Size = UDim2.new(0.92, 0, 0, 290)
+	detailCard.Size = UDim2.fromScale(0.92, 0.88)
 	detailCard.BackgroundColor3 = Colors.ZoomBg
 	detailCard.BorderSizePixel = 0
 	detailCard.ClipsDescendants = true
@@ -1085,7 +1156,8 @@ local function buildModal(gui: ScreenGui)
 	detailCard.Parent = detailOverlay
 
 	local detailMax = Instance.new("UISizeConstraint")
-	detailMax.MaxSize = Vector2.new(540, 380)
+	detailMax.MinSize = Vector2.new(240, 180)
+	detailMax.MaxSize = Vector2.new(540, 340)
 	detailMax.Parent = detailCard
 
 	local accent = Instance.new("Frame")
@@ -1096,13 +1168,17 @@ local function buildModal(gui: ScreenGui)
 	accent.Parent = detailCard
 	detailAccentStrip = accent
 
-	local detailBody = Instance.new("Frame")
+	local detailBody = Instance.new("ScrollingFrame")
 	detailBody.Name = "Body"
 	detailBody.Position = UDim2.fromOffset(0, 10)
 	detailBody.Size = UDim2.new(1, 0, 1, -74)
 	detailBody.BackgroundTransparency = 1
+	detailBody.BorderSizePixel = 0
+	detailBody.ScrollBarThickness = 4
+	detailBody.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	detailBody.CanvasSize = UDim2.fromOffset(0, 0)
 	detailBody.Parent = detailCard
-	addPadding(detailBody, 16, 20, 12, 20)
+	addPadding(detailBody, 12, 18, 12, 18)
 
 	local detailLayout = Instance.new("UIListLayout")
 	detailLayout.FillDirection = Enum.FillDirection.Vertical
@@ -1197,10 +1273,17 @@ function PosterViewerUI.init(): ()
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.DisplayOrder = 30
+	gui.DisplayOrder = 40
 	gui.Parent = playerGui
+	activeGui = gui
 
 	buildModal(gui)
+	updateResponsiveLayout()
+
+	table.insert(
+		connections,
+		gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateResponsiveLayout)
+	)
 
 	table.insert(
 		connections,
@@ -1220,6 +1303,10 @@ function PosterViewerUI.init(): ()
 	)
 
 	initialized = true
+end
+
+function PosterViewerUI.setOnClose(cb: (() -> ())?): ()
+	onCloseCallback = cb
 end
 
 function PosterViewerUI.open(madingId: string): ()
@@ -1256,13 +1343,18 @@ function PosterViewerUI.open(madingId: string): ()
 
 	isOpenState = true
 	modalRoot.Visible = true
+	updateResponsiveLayout()
 end
 
 function PosterViewerUI.close(): ()
+	local wasOpen = isOpenState
 	closeCardZoom()
 	isOpenState = false
 	if modalRoot then
 		modalRoot.Visible = false
+	end
+	if wasOpen and onCloseCallback then
+		onCloseCallback()
 	end
 end
 

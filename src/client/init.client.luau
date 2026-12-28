@@ -109,7 +109,7 @@ local function getInfoToastLabel(): TextLabel
 	label.Name = "InfoToastPill"
 	label.AnchorPoint = Vector2.new(0.5, 1)
 	label.Position = UDim2.new(0.5, 0, 1, -28)
-	label.Size = UDim2.fromOffset(440, 0)
+	label.Size = UDim2.fromScale(0.92, 0)
 	label.AutomaticSize = Enum.AutomaticSize.Y
 	label.BackgroundColor3 = Color3.fromRGB(24, 30, 38)
 	label.BackgroundTransparency = 1
@@ -123,7 +123,7 @@ local function getInfoToastLabel(): TextLabel
 	label.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MaxSize = Vector2.new(520, 120)
+	sizeConstraint.MaxSize = Vector2.new(460, 120)
 	sizeConstraint.Parent = label
 
 	local corner = Instance.new("UICorner")
@@ -187,6 +187,18 @@ end
 -- Initialize ReportUI, BookReaderUI & PosterViewerUI
 BookReaderUI.init()
 PosterViewerUI.init()
+
+BookReaderUI.setOnClose(function()
+	if not isExamActive then
+		ReportUI.setHudVisible(true)
+	end
+end)
+
+PosterViewerUI.setOnClose(function()
+	if not isExamActive then
+		ReportUI.setHudVisible(true)
+	end
+end)
 
 ReportUI.init({
 	onOpenReport = function()
@@ -309,6 +321,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				PosterViewerUI.close()
+				ReportUI.setHudVisible(false)
 				local shelfAttr = prompt:GetAttribute("ShelfCategory")
 				local category = if type(shelfAttr) == "string" and shelfAttr ~= ""
 					then shelfAttr
@@ -323,6 +336,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				PosterViewerUI.close()
+				ReportUI.setHudVisible(false)
 				BookReaderUI.openGuestbook()
 			end
 			return
@@ -338,6 +352,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				BookReaderUI.close()
+				ReportUI.setHudVisible(false)
 				PosterViewerUI.open(if madingId ~= nil then tostring(madingId) else "mading_perpus")
 			end
 			return
