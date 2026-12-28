@@ -3,12 +3,16 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+
 local MapUtils = require(script.MapUtils)
 local SchoolBuilder = require(script.SchoolBuilder)
 local ExteriorBuilder = require(script.ExteriorBuilder)
 local NeighborhoodBuilder = require(script.NeighborhoodBuilder)
 local InteriorBuilder = require(script.InteriorBuilder)
 local PropBuilder = require(script.PropBuilder)
+local ExpansionBuilder = require(script.ExpansionBuilder)
 
 local MapBuilder = {}
 
@@ -47,6 +51,15 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	SchoolBuilder.build(schoolFolder, denah)
 	InteriorBuilder.build(interiorFolder, denah)
 	PropBuilder.build(propsFolder, denah)
+
+	if Config.EXPANSION_ENABLED then
+		local expandedModule = mapDataFolder:FindFirstChild("dusun_cimpon_expanded")
+		if expandedModule and expandedModule:IsA("ModuleScript") then
+			local expandedDenah = require(expandedModule)
+			local expansionFolder = MapUtils.ensureFolder(root, "DusunCimponExpansion")
+			ExpansionBuilder.build(expansionFolder, expandedDenah)
+		end
+	end
 
 	root.Parent = Workspace
 	return root
