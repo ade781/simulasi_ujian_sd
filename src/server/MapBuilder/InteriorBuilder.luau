@@ -12,8 +12,244 @@ type ZoneDef = MapUtils.ZoneDef
 local InteriorBuilder = {}
 
 local STUDS = Config.STUDS_PER_METER
-local TERRACE_INSET_M = 1.45
+local TERRACE_INSET_M = Config.TERRACE_DEPTH_M
+local LIBRARY_PORCH_M = Config.LIBRARY_PORCH_M
+local MUSHOLA_EAST_VERANDA_M = Config.MUSHOLA_EAST_VERANDA_M
+local MUSHOLA_SOUTH_VERANDA_M = Config.MUSHOLA_SOUTH_VERANDA_M
 local WALL_MARGIN_M = 0.22
+
+local CORK_BOARD_BG = Color3.fromRGB(168, 128, 84)
+local TAPE_COLOR = Color3.fromRGB(246, 238, 198)
+local WAINSCOT_CAP = Color3.fromRGB(112, 76, 44)
+local PLAQUE_GREEN = Color3.fromRGB(24, 72, 46)
+local CALLIGRAPHY_BG = Color3.fromRGB(20, 62, 42)
+local CARD_COLORS = {
+	Color3.fromRGB(252, 242, 206),
+	Color3.fromRGB(224, 242, 252),
+	Color3.fromRGB(252, 228, 228),
+	Color3.fromRGB(228, 248, 224),
+	Color3.fromRGB(242, 232, 252),
+	Color3.fromRGB(252, 236, 212),
+}
+local ART_ACCENTS = {
+	Color3.fromRGB(224, 78, 66),
+	Color3.fromRGB(56, 136, 208),
+	Color3.fromRGB(72, 168, 84),
+	Color3.fromRGB(232, 174, 48),
+	Color3.fromRGB(148, 88, 178),
+	Color3.fromRGB(226, 122, 54),
+}
+
+type PosterSpec = {
+	title: string,
+	body: string,
+	bg: Color3,
+	fg: Color3,
+}
+
+type GradeDecorSpec = {
+	wainscotColor: Color3,
+	madingTitle: string,
+	cards: { string },
+	posters: { PosterSpec },
+	hasCreatorPlaque: boolean?,
+}
+
+local GRADE_DECOR: { [number]: GradeDecorSpec } = {
+	[1] = {
+		wainscotColor = Color3.fromRGB(178, 206, 118),
+		madingTitle = "HASIL MEWARNAI & KOLASE",
+		cards = { "Apel", "Kucing", "Rumah", "Matahari", "Pohon", "Bunga" },
+		posters = {
+			{
+				title = "HURUF A–Z",
+				body = "A B C D E F G\nH I J K L M N\nO P Q R S T U\nV W X Y Z",
+				bg = Color3.fromRGB(255, 248, 216),
+				fg = Color3.fromRGB(152, 62, 28),
+			},
+			{
+				title = "ANGKA 1–20",
+				body = "1 2 3 4 5\n6 7 8 9 10\n11 12 13 14 15\n16 17 18 19 20",
+				bg = Color3.fromRGB(226, 246, 255),
+				fg = Color3.fromRGB(24, 88, 142),
+			},
+			{
+				title = "HARI & BULAN",
+				body = "Senin–Minggu\nJan • Feb • Mar\nApr • Mei • Jun\nJul–Desember",
+				bg = Color3.fromRGB(232, 250, 226),
+				fg = Color3.fromRGB(36, 108, 48),
+			},
+			{
+				title = "JADWAL PIKET KLS 1",
+				body = "Sen: Regu A\nSel: Regu B • Rab: C\nKam: Regu D\nJum: Kerja Bakti",
+				bg = Color3.fromRGB(255, 236, 228),
+				fg = Color3.fromRGB(136, 48, 48),
+			},
+		},
+	},
+	[2] = {
+		wainscotColor = Color3.fromRGB(142, 188, 216),
+		madingTitle = "CERITA BERGAMBAR & ORIGAMI",
+		cards = { "Kancil", "Origami Kapal", "Kelinci", "Taman", "Keluarga", "Pelangi" },
+		posters = {
+			{
+				title = "PENJUMLAHAN & PENGURANGAN",
+				body = "5 + 4 = 9\n12 + 8 = 20\n15 - 6 = 9\nLatihan Teliti!",
+				bg = Color3.fromRGB(228, 244, 255),
+				fg = Color3.fromRGB(28, 76, 138),
+			},
+			{
+				title = "BANGUN DATAR",
+				body = "Persegi • Segitiga\nLingkaran\nPersegi Panjang\nTrapesium",
+				bg = Color3.fromRGB(252, 244, 218),
+				fg = Color3.fromRGB(122, 74, 24),
+			},
+			{
+				title = "DONGENG FABEL",
+				body = "Si Kancil & Buaya\nSemut & Belalang\nKelinci & Kura-kura\nPesan Moral Baik",
+				bg = Color3.fromRGB(236, 250, 236),
+				fg = Color3.fromRGB(38, 102, 58),
+			},
+			{
+				title = "JADWAL PIKET KLS 2",
+				body = "Sen: Kelompok 1\nSel: Kelompok 2\nRab: 3 • Kam: 4\nJum: Bersih Bersama",
+				bg = Color3.fromRGB(246, 234, 252),
+				fg = Color3.fromRGB(92, 46, 128),
+			},
+		},
+	},
+	[3] = {
+		wainscotColor = Color3.fromRGB(134, 182, 146),
+		madingTitle = "PENGAMATAN TUMBUHAN & PUISI",
+		cards = { "Daun", "Bunga", "Puisi Ibu", "Akar", "Musim", "Pantai" },
+		hasCreatorPlaque = true,
+		posters = {
+			{
+				title = "TABEL PERKALIAN 1–10",
+				body = "2×5=10 • 3×4=12\n4×6=24 • 5×7=35\n6×8=48 • 7×9=63\nHafalkan Setiap Hari",
+				bg = Color3.fromRGB(232, 248, 234),
+				fg = Color3.fromRGB(28, 92, 52),
+			},
+			{
+				title = "ARAH MATA ANGIN",
+				body = "U: Utara • S: Selatan\nT: Timur • B: Barat\nTL • TG • BD • BL\nKompas Sekolah",
+				bg = Color3.fromRGB(228, 242, 254),
+				fg = Color3.fromRGB(26, 72, 126),
+			},
+			{
+				title = "PETA LINGKUNGAN SEKOLAH",
+				body = "Utara: Mushola\nBarat: Sawah\nTimur: Jalan Desa\nSelatan: Perpustakaan",
+				bg = Color3.fromRGB(252, 246, 222),
+				fg = Color3.fromRGB(108, 72, 28),
+			},
+			{
+				title = "JADWAL PIKET KLS 3",
+				body = "Sen: Baris Barat\nSel: Baris Tengah\nRab: Baris Timur\nKam–Jum: Bersama",
+				bg = Color3.fromRGB(252, 236, 232),
+				fg = Color3.fromRGB(132, 46, 46),
+			},
+		},
+	},
+	[4] = {
+		wainscotColor = Color3.fromRGB(78, 128, 86),
+		madingTitle = "LAPORAN IPAS & BATIK SISWA",
+		cards = { "Batik Parang", "Kupu-kupu", "Joglo", "Magnet", "Energi", "Pantun" },
+		posters = {
+			{
+				title = "PECAHAN & SUDUT",
+				body = "1/2 = 0,5 = 50%\n1/4 = 0,25 = 25%\nSiku-siku = 90°\nLurus = 180°",
+				bg = Color3.fromRGB(234, 248, 238),
+				fg = Color3.fromRGB(26, 86, 46),
+			},
+			{
+				title = "DAUR HIDUP HEWAN",
+				body = "Telur → Ulat\n→ Kepompong\n→ Kupu-kupu\nMetamorfosis Sempurna",
+				bg = Color3.fromRGB(254, 246, 218),
+				fg = Color3.fromRGB(122, 72, 22),
+			},
+			{
+				title = "RUMAH ADAT NUSANTARA",
+				body = "Joglo (DIY/Jateng)\nGadang (Sumbar)\nTongkonan (Sulsel)\nHonai (Papua)",
+				bg = Color3.fromRGB(228, 244, 252),
+				fg = Color3.fromRGB(28, 72, 122),
+			},
+			{
+				title = "JADWAL PIKET KLS 4",
+				body = "Sen: Regu Melati\nSel: Regu Mawar\nRab: Regu Kenanga\nKam–Jum: Regu Bakti",
+				bg = Color3.fromRGB(246, 238, 252),
+				fg = Color3.fromRGB(86, 44, 118),
+			},
+		},
+	},
+	[5] = {
+		wainscotColor = Color3.fromRGB(92, 124, 152),
+		madingTitle = "ESAI PAHLAWAN & SIKLUS AIR",
+		cards = { "Siklus Air", "Diponegoro", "Jaringan", "Tumbuhan", "Cerpen", "Peta" },
+		posters = {
+			{
+				title = "SISTEM PENCERNAAN",
+				body = "Mulut → Kerongkongan\n→ Lambung → Usus Halus\n→ Usus Besar\nMakan Makanan Sehat!",
+				bg = Color3.fromRGB(226, 242, 254),
+				fg = Color3.fromRGB(24, 68, 118),
+			},
+			{
+				title = "RANTAI MAKANAN",
+				body = "Padi (Produsen)\n→ Belalang → Katak\n→ Ular → Elang\n→ Pengurai",
+				bg = Color3.fromRGB(232, 248, 232),
+				fg = Color3.fromRGB(32, 92, 46),
+			},
+			{
+				title = "PETA INDONESIA",
+				body = "Sumatera • Jawa\nKalimantan • Sulawesi\nBali • Nusa Tenggara\nMaluku • Papua",
+				bg = Color3.fromRGB(252, 246, 224),
+				fg = Color3.fromRGB(112, 72, 26),
+			},
+			{
+				title = "JADWAL PIKET KLS 5",
+				body = "Sen: Tim Garuda\nSel: Tim Elang\nRab: Tim Merpati\nKam–Jum: Tim Rajawali",
+				bg = Color3.fromRGB(250, 234, 236),
+				fg = Color3.fromRGB(132, 44, 52),
+			},
+		},
+	},
+	[6] = {
+		wainscotColor = Color3.fromRGB(122, 118, 66),
+		madingTitle = "PROYEK SAINS & KALIGRAFI/BATIK",
+		cards = { "Surya", "Kawung", "Listrik", "Pidato", "Kerucut", "Puisi" },
+		posters = {
+			{
+				title = "TARGET TKA / TKAD 2026",
+				body = "Fokus • Jujur • Teliti\nLatihan Soal Harian\nManajemen Waktu Ujian\nSiap Lulus Terbaik!",
+				bg = Color3.fromRGB(254, 244, 212),
+				fg = Color3.fromRGB(118, 68, 18),
+			},
+			{
+				title = "TATA SURYA",
+				body = "Merkurius • Venus\nBumi • Mars • Jupiter\nSaturnus • Uranus\nNeptunus",
+				bg = Color3.fromRGB(224, 236, 252),
+				fg = Color3.fromRGB(26, 52, 112),
+			},
+			{
+				title = "AKSARA JAWA",
+				body = "HA NA CA RA KA\nDA TA SA WA LA\nPA DHA JA YA NYA\nMA GA BA THA NGA",
+				bg = Color3.fromRGB(246, 240, 222),
+				fg = Color3.fromRGB(88, 56, 24),
+			},
+			{
+				title = "RUMUS LUAS & VOLUME",
+				body = "L○ = πr² • K○ = 2πr\nV Kubus = s³\nV Balok = p × l × t\nV Tabung = πr²t",
+				bg = Color3.fromRGB(232, 248, 238),
+				fg = Color3.fromRGB(28, 86, 48),
+			},
+			{
+				title = "JADWAL PIKET KLS 6",
+				body = "Sen: Regu A • Sel: B\nRab: Regu C • Kam: D\nJum: Bersih Sekolah\nSiap Menjadi Teladan",
+				bg = Color3.fromRGB(252, 234, 228),
+				fg = Color3.fromRGB(128, 46, 38),
+			},
+		},
+	},
+}
 
 local GOLD_COLOR = Color3.fromRGB(214, 178, 62)
 local FRAME_DARK = Color3.fromRGB(64, 46, 32)
@@ -109,6 +345,248 @@ local function addCeilingLamp(
 	light.Shadows = false
 	light.Parent = lamp
 	return lamp
+end
+
+-- Lower wall wainscoting band with dark-wood cap trim along a wall segment (non-colliding interior trim)
+local function makeWainscoting(
+	model: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	floorY: number,
+	heightM: number,
+	color: Color3
+)
+	if math.abs(x2 - x1) < 0.02 or math.abs(z2 - z1) < 0.02 then
+		return
+	end
+	MapUtils.makeBoxM(
+		model,
+		name .. "_Band",
+		x1,
+		z1,
+		x2,
+		z2,
+		floorY,
+		heightM,
+		color,
+		SchoolPalette.Materials.Wall,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		name .. "_Cap",
+		x1 - 0.008,
+		z1 - 0.008,
+		x2 + 0.008,
+		z2 + 0.008,
+		floorY + heightM,
+		0.055,
+		WAINSCOT_CAP,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+end
+
+-- Framed educational poster facing along `faceNormal` (using Enum.NormalId.Front on a CFrame.lookAt part)
+local function makeDecorativePoster(
+	model: Instance,
+	name: string,
+	posM: Vector3,
+	widthM: number,
+	heightM: number,
+	faceNormal: Vector3,
+	bgColor: Color3,
+	textColor: Color3,
+	title: string,
+	body: string
+): Model
+	local posterModel = Instance.new("Model")
+	posterModel.Name = name
+	posterModel.Parent = model
+
+	local n = faceNormal.Unit
+	local cf = CFrame.lookAt(posM * STUDS, (posM + n) * STUDS)
+	MapUtils.makePart(
+		posterModel,
+		"Frame",
+		Vector3.new((widthM + 0.06) * STUDS, (heightM + 0.06) * STUDS, 0.03 * STUDS),
+		cf,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	local text = if body ~= "" then (title .. "\n" .. body) else title
+	MapUtils.makeSign(
+		posterModel,
+		"Sheet",
+		Vector3.new(widthM * STUDS, heightM * STUDS, 0.02 * STUDS),
+		cf * CFrame.new(0, 0, -0.02 * STUDS),
+		bgColor,
+		textColor,
+		text,
+		Enum.NormalId.Front,
+		Enum.Font.GothamBold
+	)
+	return posterModel
+end
+
+-- Wood-framed cork/felt Mading Hasil Karya Siswa with 6-8 colorful pinned student sheets + tape strips
+local function makeStudentWorkBoard(
+	model: Instance,
+	name: string,
+	posM: Vector3,
+	widthM: number,
+	heightM: number,
+	faceNormal: Vector3,
+	title: string,
+	cardSpecs: { string }
+): Model
+	local boardModel = Instance.new("Model")
+	boardModel.Name = name
+	boardModel.Parent = model
+
+	local n = faceNormal.Unit
+	local cf = CFrame.lookAt(posM * STUDS, (posM + n) * STUDS)
+	MapUtils.makePart(
+		boardModel,
+		"OuterFrame",
+		Vector3.new((widthM + 0.10) * STUDS, (heightM + 0.10) * STUDS, 0.05 * STUDS),
+		cf,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makePart(
+		boardModel,
+		"CorkBacking",
+		Vector3.new(widthM * STUDS, heightM * STUDS, 0.03 * STUDS),
+		cf * CFrame.new(0, 0, -0.022 * STUDS),
+		CORK_BOARD_BG,
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	-- Header banner strip along top of the mading board
+	local headerH = 0.22
+	MapUtils.makeSign(
+		boardModel,
+		"Header",
+		Vector3.new((widthM - 0.12) * STUDS, headerH * STUDS, 0.02 * STUDS),
+		cf * CFrame.new(0, (heightM / 2 - headerH / 2 - 0.04) * STUDS, -0.038 * STUDS),
+		PLAQUE_GREEN,
+		GOLD_COLOR,
+		title,
+		Enum.NormalId.Front,
+		Enum.Font.GothamBold
+	)
+
+	-- Grid of colorful pinned student assignment/artwork sheets
+	local count = math.max(1, #cardSpecs)
+	local cols = if count >= 7 then 4 else 3
+	local rows = math.ceil(count / cols)
+	local usableW = widthM - 0.20
+	local usableH = heightM - headerH - 0.18
+	local cellW = usableW / cols
+	local cellH = usableH / rows
+	local cardW = cellW * 0.84
+	local cardH = cellH * 0.82
+	local gridTopY = heightM / 2 - headerH - 0.10
+
+	for i, cardTitle in ipairs(cardSpecs) do
+		local idx0 = i - 1
+		local col = idx0 % cols
+		local row = math.floor(idx0 / cols)
+		local lx = -usableW / 2 + (col + 0.5) * cellW
+		local ly = gridTopY - (row + 0.5) * cellH
+		local tilt = if i % 2 == 0 then math.rad(1.8) else math.rad(-1.6)
+		local cardCF = cf
+			* CFrame.new(lx * STUDS, ly * STUDS, -0.040 * STUDS)
+			* CFrame.Angles(0, 0, tilt)
+		local paperCol = CARD_COLORS[((i - 1) % #CARD_COLORS) + 1]
+		local artCol = ART_ACCENTS[((i - 1) % #ART_ACCENTS) + 1]
+
+		MapUtils.makeSign(
+			boardModel,
+			"Card_" .. tostring(i),
+			Vector3.new(cardW * STUDS, cardH * STUDS, 0.015 * STUDS),
+			cardCF,
+			paperCol,
+			Color3.fromRGB(48, 44, 40),
+			cardTitle,
+			Enum.NormalId.Front,
+			Enum.Font.GothamMedium
+		)
+		-- Small colorful artwork swatch inside bottom half of card
+		MapUtils.makePart(
+			boardModel,
+			"Art_" .. tostring(i),
+			Vector3.new((cardW * 0.62) * STUDS, (cardH * 0.30) * STUDS, 0.012 * STUDS),
+			cardCF * CFrame.new(0, (-cardH * 0.24) * STUDS, -0.008 * STUDS),
+			artCol,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		-- Tiny sticky tape strip at top center of sheet
+		MapUtils.makePart(
+			boardModel,
+			"Tape_" .. tostring(i),
+			Vector3.new((cardW * 0.28) * STUDS, 0.032 * STUDS, 0.012 * STUDS),
+			cardCF * CFrame.new(0, (cardH / 2 - 0.01) * STUDS, -0.010 * STUDS),
+			TAPE_COLOR,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+	end
+
+	return boardModel
+end
+
+-- Large gold-and-dark-green framed "MADE BY ADE7" creator plaque
+local function makeCreatorPlaque(
+	model: Instance,
+	name: string,
+	posM: Vector3,
+	widthM: number,
+	heightM: number,
+	faceNormal: Vector3
+)
+	local plaque = Instance.new("Model")
+	plaque.Name = name
+	plaque.Parent = model
+
+	local n = faceNormal.Unit
+	local cf = CFrame.lookAt(posM * STUDS, (posM + n) * STUDS)
+	MapUtils.makePart(
+		plaque,
+		"OuterWoodFrame",
+		Vector3.new((widthM + 0.14) * STUDS, (heightM + 0.14) * STUDS, 0.06 * STUDS),
+		cf,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makePart(
+		plaque,
+		"GoldTrim",
+		Vector3.new((widthM + 0.06) * STUDS, (heightM + 0.06) * STUDS, 0.04 * STUDS),
+		cf * CFrame.new(0, 0, -0.025 * STUDS),
+		GOLD_COLOR,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	MapUtils.makeSign(
+		plaque,
+		"PlaqueFace",
+		Vector3.new(widthM * STUDS, heightM * STUDS, 0.03 * STUDS),
+		cf * CFrame.new(0, 0, -0.04 * STUDS),
+		PLAQUE_GREEN,
+		GOLD_COLOR,
+		Config.CREATOR_CREDIT,
+		Enum.NormalId.Front,
+		Enum.Font.GothamBlack
+	)
 end
 
 local function addCeilingFan(parent: Instance, cxM: number, czM: number, ceilingYM: number)
@@ -870,7 +1348,7 @@ local function makeStudentDoubleDesk(
 	local mat = SchoolPalette.Materials.Wood
 
 	local deskDepth = 0.44
-	local deskWidth = 1.16
+	local deskWidth = 1.12
 	local deskH = 0.68
 	local gap = 0.06
 	local benchDepth = 0.25
@@ -1038,7 +1516,7 @@ local function makeStudentDoubleDesk(
 		prompt.ActionText = "Duduk & Mulai Ujian"
 		prompt.ObjectText = "Kelas " .. tostring(grade)
 		prompt.MaxActivationDistance = Config.EXAM_PROMPT_MAX_DISTANCE
-		prompt.RequiresLineOfSight = false
+		prompt.RequiresLineOfSight = true
 		prompt.HoldDuration = 0
 		prompt.Parent = seat
 	end
@@ -1206,33 +1684,130 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	)
 
 	-- Educational posters (5S & 18 Karakter) on North interior wall facing South (+Z)
-	MapUtils.makeSign(
+	-- Plus unique grade-specific wainscoting, Mading Hasil Karya Siswa, and posters
+	local xInnerMaxWall = mt.x_max - TERRACE_INSET_M - 0.18
+	local decor = GRADE_DECOR[grade] or GRADE_DECOR[1]
+	local wainH = 0.95
+	local wainT = 0.035
+
+	-- Lower wall wainscoting along West, North, and South walls (plus East front wall segments)
+	makeWainscoting(
 		model,
-		"EduPoster5S",
-		Vector3.new(0.66 * STUDS, 0.80 * STUDS, 0.03 * STUDS),
-		CFrame.new((cx - 0.85) * STUDS, (floorY + 1.64) * STUDS, (zInnerMin + 0.04) * STUDS),
-		Color3.fromRGB(238, 248, 236),
-		Color3.fromRGB(36, 98, 56),
-		"5S & TATA TERTIB\nSenyum • Salam\nSapa • Sopan • Santun\nJaga Kebersihan Kelas",
-		Enum.NormalId.Back,
-		Enum.Font.GothamBold
+		"WainscotWest",
+		xInnerMin,
+		zInnerMin,
+		xInnerMin + wainT,
+		zInnerMax,
+		floorY,
+		wainH,
+		decor.wainscotColor
 	)
-	MapUtils.makeSign(
+	makeWainscoting(
 		model,
-		"EduPosterKarakter",
-		Vector3.new(0.66 * STUDS, 0.80 * STUDS, 0.03 * STUDS),
-		CFrame.new((cx + 1.95) * STUDS, (floorY + 1.64) * STUDS, (zInnerMin + 0.04) * STUDS),
-		Color3.fromRGB(244, 246, 254),
-		Color3.fromRGB(34, 64, 128),
-		"18 KARAKTER\nReligius • Jujur\nDisiplin • Kerja Keras\nMandiri • Cinta Tanah Air",
-		Enum.NormalId.Back,
-		Enum.Font.GothamBold
+		"WainscotNorth",
+		xInnerMin,
+		zInnerMin,
+		xInnerMaxWall,
+		zInnerMin + wainT,
+		floorY,
+		wainH,
+		decor.wainscotColor
+	)
+	makeWainscoting(
+		model,
+		"WainscotSouth",
+		xInnerMin,
+		zInnerMax - wainT,
+		xInnerMaxWall,
+		zInnerMax,
+		floorY,
+		wainH,
+		decor.wainscotColor
 	)
 
-	-- Full true-1:1 SD classroom desk grid facing SOUTH (+Z): 3 columns E-W with ~1.0 m aisles
+	-- Unique student work board (Mading Hasil Karya Siswa) on West interior wall facing East
+	makeStudentWorkBoard(
+		model,
+		"MadingKaryaSiswa",
+		Vector3.new(xInnerMin + 0.06, floorY + 1.66, cz - 0.20),
+		2.85,
+		1.32,
+		Vector3.new(1, 0, 0),
+		decor.madingTitle,
+		decor.cards
+	)
+
+	-- North (back) wall educational posters & optional big creator plaque in Kelas 3
+	if decor.hasCreatorPlaque then
+		-- BIG FRAMED "MADE BY ADE7" PLAQUE #1 prominently centered on Kelas 3 North wall facing South (+Z)
+		makeCreatorPlaque(
+			model,
+			"MadeByAde7Plaque",
+			Vector3.new(cx + 0.20, floorY + 2.38, zInnerMin + 0.07),
+			2.40,
+			0.72,
+			Vector3.new(0, 0, 1)
+		)
+	end
+
+	-- Arrange grade-specific educational posters cleanly across the North interior wall
+	local posterCount = #decor.posters
+	local posterStartX = xInnerMin + 1.72
+	local posterEndX = xInnerMaxWall - 0.65
+	local posterSpan = math.max(1.2, posterEndX - posterStartX)
+	local posterW = math.min(0.92, (posterSpan / math.max(1, posterCount)) - 0.16)
+	local posterH = 0.86
+	local posterY = if decor.hasCreatorPlaque then floorY + 1.44 else floorY + 1.72
+
+	for i, pSpec in ipairs(decor.posters) do
+		local frac = if posterCount > 1 then (i - 1) / (posterCount - 1) else 0.5
+		local px = posterStartX + posterW / 2 + frac * math.max(0.1, posterSpan - posterW)
+		makeDecorativePoster(
+			model,
+			"GradePoster_" .. tostring(i),
+			Vector3.new(px, posterY, zInnerMin + 0.06),
+			posterW,
+			posterH,
+			Vector3.new(0, 0, 1),
+			pSpec.bg,
+			pSpec.fg,
+			pSpec.title,
+			pSpec.body
+		)
+	end
+
+	-- Keep classic 5S & 18 Karakter posters on West wall flanking the Mading board (clear of corners)
+	if mt.depth_m >= 7.0 then
+		makeDecorativePoster(
+			model,
+			"EduPoster5S",
+			Vector3.new(xInnerMin + 0.06, floorY + 1.68, zInnerMin + 1.00),
+			0.76,
+			0.92,
+			Vector3.new(1, 0, 0),
+			Color3.fromRGB(238, 248, 236),
+			Color3.fromRGB(36, 98, 56),
+			"5S & TATA TERTIB",
+			"Senyum • Salam\nSapa • Sopan • Santun\nJaga Kebersihan Kelas"
+		)
+		makeDecorativePoster(
+			model,
+			"EduPosterKarakter",
+			Vector3.new(xInnerMin + 0.06, floorY + 1.68, zInnerMax - 1.55),
+			0.76,
+			0.92,
+			Vector3.new(1, 0, 0),
+			Color3.fromRGB(244, 246, 254),
+			Color3.fromRGB(34, 64, 128),
+			"18 KARAKTER",
+			"Religius • Jujur\nDisiplin • Kerja Keras\nMandiri • Cinta Tanah Air"
+		)
+	end
+
+	-- Full true-1:1 SD classroom desk grid facing SOUTH (+Z): 3 columns E-W cleanly inside TERRACE_INSET_M = 2.40
 	-- kelas_3, 4, 5 (depth_m = 7.43 m): 4 rows = 12 double desks = 24 ExamSeats
 	-- kelas_1, 2, 6 (depth_m = 6.57 m): 3 rows = 9 double desks = 18 ExamSeats
-	local colCentersX = { cx - 2.15, cx, cx + 2.15 }
+	local colCentersX = { cx - 1.98, cx, cx + 1.98 }
 	local rowFrontZs: { number }
 	if mt.depth_m >= 7.0 then
 		rowFrontZs = { zInnerMax - 1.55, zInnerMax - 2.68, zInnerMax - 3.81, zInnerMax - 4.94 }
@@ -1297,10 +1872,10 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 		wp:SetAttribute("Order", i)
 	end
 
-	-- Ceiling fan (center) & 2 warm ceiling lamps scaled for the full-size classroom
+	-- Ceiling fan (center) & 2 soft non-glare ceiling lamps scaled for the full-size classroom
 	addCeilingFan(model, cx, cz, ceilingY - 0.08)
-	addCeilingLamp(model, "CeilingLamp_W", cx - 1.95, cz, ceilingY - 0.08, 0.95, 28)
-	addCeilingLamp(model, "CeilingLamp_E", cx + 1.95, cz, ceilingY - 0.08, 0.95, 28)
+	addCeilingLamp(model, "CeilingLamp_W", cx - 1.85, cz, ceilingY - 0.08, 0.45, 28)
+	addCeilingLamp(model, "CeilingLamp_E", cx + 1.85, cz, ceilingY - 0.08, 0.45, 28)
 end
 
 local function buildRuangGuru(parent: Folder, z: ZoneDef)
@@ -1380,7 +1955,7 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 	reportPrompt.ActionText = "Lihat Rapor"
 	reportPrompt.ObjectText = "Papan Rapor Sekolah"
 	reportPrompt.MaxActivationDistance = Config.EXAM_PROMPT_MAX_DISTANCE
-	reportPrompt.RequiresLineOfSight = false
+	reportPrompt.RequiresLineOfSight = true
 	reportPrompt.HoldDuration = 0
 	reportPrompt.Parent = reportBoard
 
@@ -1582,9 +2157,93 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 		true
 	)
 
+	-- Wainscot trim & administrative posters (Visi Misi, Struktur Guru, Kalender Pendidikan, Peta Bantul)
+	local officeWain = Color3.fromRGB(142, 168, 138)
+	makeWainscoting(
+		model,
+		"WainscotWest",
+		xInnerMin,
+		zInnerMin,
+		xInnerMin + 0.035,
+		zInnerMax,
+		floorY,
+		0.95,
+		officeWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotNorth",
+		xInnerMin,
+		zInnerMin,
+		xInnerMax,
+		zInnerMin + 0.035,
+		floorY,
+		0.95,
+		officeWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotSouth",
+		xInnerMin,
+		zInnerMax - 0.035,
+		xInnerMax,
+		zInnerMax,
+		floorY,
+		0.95,
+		officeWain
+	)
+	makeDecorativePoster(
+		model,
+		"PosterVisiMisi",
+		Vector3.new(cx - 0.45, floorY + 1.72, zInnerMax - 0.06),
+		1.06,
+		0.90,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(238, 248, 236),
+		Color3.fromRGB(28, 86, 46),
+		"VISI & MISI SEKOLAH",
+		"Berakhlak Mulia • Berprestasi\nBerbudaya Lingkungan\n& Ramah Anak"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterStrukturGuru",
+		Vector3.new(cx + 0.78, floorY + 1.72, zInnerMax - 0.06),
+		1.06,
+		0.90,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(232, 244, 254),
+		Color3.fromRGB(26, 66, 122),
+		"STRUKTUR ORGANISASI GURU",
+		"Kepala Sekolah\nGuru Kelas 1–6\nGuru PAI & PJOK"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterKalenderPendidikan",
+		Vector3.new(xInnerMin + 2.95, floorY + 1.66, zInnerMin + 0.06),
+		0.92,
+		0.84,
+		Vector3.new(0, 0, 1),
+		Color3.fromRGB(254, 246, 222),
+		Color3.fromRGB(118, 68, 24),
+		"KALENDER PENDIDIKAN",
+		"Sem 1: Jul–Des\nSem 2: Jan–Jun\nSTS • SAS • ASPD/TKA"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterPetaBantul",
+		Vector3.new(xInnerMin + 0.65, floorY + 1.66, zInnerMax - 0.06),
+		0.96,
+		0.84,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(228, 248, 244),
+		Color3.fromRGB(24, 88, 82),
+		"PETA KABUPATEN BANTUL",
+		"DIY • Kapanewon\nSD Negeri Cimpon\nNPSN 20400659"
+	)
+
 	addCeilingFan(model, cx, cz, ceilingY - 0.08)
-	addCeilingLamp(model, "CeilingLamp_W", cx - 1.85, cz, ceilingY - 0.08, 0.9, 26)
-	addCeilingLamp(model, "CeilingLamp_E", cx + 1.85, cz, ceilingY - 0.08, 0.9, 26)
+	addCeilingLamp(model, "CeilingLamp_W", cx - 1.75, cz, ceilingY - 0.08, 0.45, 26)
+	addCeilingLamp(model, "CeilingLamp_E", cx + 1.75, cz, ceilingY - 0.08, 0.45, 26)
 end
 
 local function buildBookshelf(
@@ -1671,61 +2330,94 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	local floorY = getFloorY(z)
 	local ceilingY = getCeilingY(z)
 
-	-- Match SchoolBuilder LIBRARY_PORCH_M = 1.40 on North side so nothing clips the front wall
+	-- Match SchoolBuilder LIBRARY_PORCH_M synced from Config on North side so nothing clips the front wall
 	local xInnerMin = mt.x_min + 0.25
 	local xInnerMax = mt.x_max - 0.25
-	local zInnerMin = mt.z_min + 1.40 + 0.22
+	local zInnerMin = mt.z_min + LIBRARY_PORCH_M + 0.22
 	local zInnerMax = mt.z_max - 0.25
 	local cx = (xInnerMin + xInnerMax) / 2
 	local cz = (zInnerMin + zInnerMax) / 2
 
-	-- 3 tall wooden bookshelves along West wall
-	local shelfSpanZ = (zInnerMax - zInnerMin - 1.60) / 3
-	for sIdx = 1, 3 do
-		local sz1 = zInnerMin + 0.55 + (sIdx - 1) * (shelfSpanZ + 0.25)
-		local sz2 = sz1 + math.min(2.40, shelfSpanZ)
-		buildBookshelf(
-			model,
-			"Bookshelf_W" .. tostring(sIdx),
-			xInnerMin + 0.06,
-			sz1,
-			xInnerMin + 0.48,
-			sz2,
-			floorY,
-			"East"
-		)
-	end
+	-- Wainscot trim around Perpustakaan interior (warm leaf green + wood cap)
+	local libWain = Color3.fromRGB(118, 174, 114)
+	makeWainscoting(
+		model,
+		"WainscotWest",
+		xInnerMin,
+		zInnerMin,
+		xInnerMin + 0.035,
+		zInnerMax,
+		floorY,
+		0.86,
+		libWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotEast",
+		xInnerMax - 0.035,
+		zInnerMin,
+		xInnerMax,
+		zInnerMax,
+		floorY,
+		0.86,
+		libWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotSouth",
+		xInnerMin,
+		zInnerMax - 0.035,
+		xInnerMax,
+		zInnerMax,
+		floorY,
+		0.86,
+		libWain
+	)
 
-	-- 2 tall wooden bookshelves along South wall
+	-- Bookshelves arranged symmetrically WITHOUT blocking any South or West window!
+	-- West wall window spans center ± 1.10 m, so place 2 bookshelves North & South of that window
+	local westWinCenterZ = (mt.z_min + LIBRARY_PORCH_M + mt.z_max) / 2
 	buildBookshelf(
 		model,
-		"Bookshelf_S1",
-		cx - 3.30,
+		"Bookshelf_W1",
+		xInnerMin + 0.06,
+		zInnerMin + 0.35,
+		xInnerMin + 0.48,
+		westWinCenterZ - 1.35,
+		floorY,
+		"East"
+	)
+	buildBookshelf(
+		model,
+		"Bookshelf_W2",
+		xInnerMin + 0.06,
+		westWinCenterZ + 1.35,
+		xInnerMin + 0.48,
+		zInnerMax - 0.35,
+		floorY,
+		"East"
+	)
+
+	-- 1 centered bookshelf on the South wall BETWEEN the two South windows (window edges are ~cx ± 1.72)
+	buildBookshelf(
+		model,
+		"Bookshelf_S_Center",
+		cx - 1.32,
 		zInnerMax - 0.48,
-		cx - 0.55,
+		cx + 1.32,
 		zInnerMax - 0.06,
 		floorY,
 		"North"
 	)
-	buildBookshelf(
-		model,
-		"Bookshelf_S2",
-		cx + 0.55,
-		zInnerMax - 0.48,
-		cx + 3.30,
-		zInnerMax - 0.06,
-		floorY,
-		"North"
-	)
 
-	-- 2 tall wooden bookshelves along East wall (south of circulation area)
+	-- 3 tall wooden bookshelves along the SOLID East wall (facing West, away from glass)
 	buildBookshelf(
 		model,
 		"Bookshelf_E1",
 		xInnerMax - 0.48,
-		zInnerMin + 2.80,
+		zInnerMin + 1.95,
 		xInnerMax - 0.06,
-		zInnerMin + 5.20,
+		zInnerMin + 3.95,
 		floorY,
 		"West"
 	)
@@ -1733,19 +2425,89 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		model,
 		"Bookshelf_E2",
 		xInnerMax - 0.48,
-		zInnerMin + 5.80,
+		zInnerMin + 4.35,
 		xInnerMax - 0.06,
-		zInnerMin + 8.20,
+		zInnerMin + 6.35,
+		floorY,
+		"West"
+	)
+	buildBookshelf(
+		model,
+		"Bookshelf_E3",
+		xInnerMax - 0.48,
+		zInnerMin + 6.75,
+		xInnerMax - 0.06,
+		zInnerMin + 8.75,
 		floorY,
 		"West"
 	)
 
+	-- Rich literacy displays on clear wall sections
+	makeStudentWorkBoard(
+		model,
+		"MadingLiterasi",
+		Vector3.new(cx, floorY + 2.52, zInnerMax - 0.08),
+		2.50,
+		0.92,
+		Vector3.new(0, 0, -1),
+		"MADING LITERASI & RESENSI SISWA",
+		{ "Cerita Rakyat", "Dongeng", "Puisi", "Resensi Buku", "Fabel", "Komik Edu" }
+	)
+	makeDecorativePoster(
+		model,
+		"PosterJendelaDunia",
+		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 2.95),
+		1.45,
+		0.68,
+		Vector3.new(-1, 0, 0),
+		Color3.fromRGB(254, 246, 212),
+		Color3.fromRGB(36, 92, 48),
+		"BUKU ADALAH JENDELA DUNIA",
+		"Membaca Membuka Wawasan & Masa Depan"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterPohonLiterasi",
+		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 5.35),
+		1.45,
+		0.68,
+		Vector3.new(-1, 0, 0),
+		Color3.fromRGB(232, 248, 232),
+		Color3.fromRGB(32, 102, 48),
+		"POHON LITERASI",
+		"1 Daun = 1 Buku Selesai Dibaca"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterBukuFavorit",
+		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 7.75),
+		1.45,
+		0.68,
+		Vector3.new(-1, 0, 0),
+		Color3.fromRGB(228, 244, 254),
+		Color3.fromRGB(26, 72, 128),
+		"DAFTAR BUKU FAVORIT",
+		"Ensiklopedia • Cerita Nusantara • Sains SD"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterAturanPerpus",
+		Vector3.new(xInnerMin + 0.07, floorY + 2.56, zInnerMin + 1.55),
+		1.12,
+		0.72,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(252, 238, 232),
+		Color3.fromRGB(122, 48, 42),
+		"ATURAN PERPUSTAKAAN",
+		"• Tenang & Rapi\n• Kembalikan Buku ke Rak"
+	)
+
 	-- 4 low wooden reading tables arranged in a spacious 2x2 grid with central entrance aisle
 	local tableSpecs = {
-		{ x = cx - 1.90, z = zInnerMin + 3.55 },
-		{ x = cx + 1.90, z = zInnerMin + 3.55 },
-		{ x = cx - 1.90, z = zInnerMin + 6.45 },
-		{ x = cx + 1.90, z = zInnerMin + 6.45 },
+		{ x = cx - 1.90, z = zInnerMin + 3.25 },
+		{ x = cx + 1.90, z = zInnerMin + 3.25 },
+		{ x = cx - 1.90, z = zInnerMin + 5.95 },
+		{ x = cx + 1.90, z = zInnerMin + 5.95 },
 	}
 	for tIdx, spec in ipairs(tableSpecs) do
 		local tableCX = spec.x
@@ -1879,10 +2641,10 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 
 	addCeilingFan(model, cx - 2.20, cz, ceilingY - 0.08)
 	addCeilingFan(model, cx + 2.20, cz, ceilingY - 0.08)
-	addCeilingLamp(model, "CeilingLamp_NW", cx - 2.40, cz - 2.20, ceilingY - 0.08, 0.9, 28)
-	addCeilingLamp(model, "CeilingLamp_NE", cx + 2.40, cz - 2.20, ceilingY - 0.08, 0.9, 28)
-	addCeilingLamp(model, "CeilingLamp_SW", cx - 2.40, cz + 2.20, ceilingY - 0.08, 0.9, 28)
-	addCeilingLamp(model, "CeilingLamp_SE", cx + 2.40, cz + 2.20, ceilingY - 0.08, 0.9, 28)
+	addCeilingLamp(model, "CeilingLamp_NW", cx - 2.40, cz - 2.00, ceilingY - 0.08, 0.45, 28)
+	addCeilingLamp(model, "CeilingLamp_NE", cx + 2.40, cz - 2.00, ceilingY - 0.08, 0.45, 28)
+	addCeilingLamp(model, "CeilingLamp_SW", cx - 2.40, cz + 2.00, ceilingY - 0.08, 0.45, 28)
+	addCeilingLamp(model, "CeilingLamp_SE", cx + 2.40, cz + 2.00, ceilingY - 0.08, 0.45, 28)
 end
 
 local function buildMushola(parent: Folder, z: ZoneDef)
@@ -1891,13 +2653,19 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 	local floorY = getFloorY(z)
 	local ceilingY = getCeilingY(z)
 
-	-- Keep carpet cleanly inside the enclosed prayer hall (East veranda 1.30 m, South veranda 0.45 m)
+	-- Keep carpet cleanly inside the enclosed prayer hall (synced veranda insets from Config)
 	local x1 = mt.x_min + 0.25
-	local x2 = mt.x_max - 1.30 - 0.20
+	local x2 = mt.x_max - MUSHOLA_EAST_VERANDA_M - 0.20
 	local z1 = mt.z_min + 0.25
-	local z2 = mt.z_max - 0.45 - 0.20
+	local z2 = mt.z_max - MUSHOLA_SOUTH_VERANDA_M - 0.20
 	local cz = (z1 + z2) / 2
 	local cx = (x1 + x2) / 2
+
+	-- Rich green/wood wainscoting inside Mushola
+	local musholaWain = Color3.fromRGB(58, 128, 76)
+	makeWainscoting(model, "WainscotWest", x1, z1, x1 + 0.035, z2, floorY, 0.92, musholaWain)
+	makeWainscoting(model, "WainscotNorth", x1, z1, x2, z1 + 0.035, floorY, 0.92, musholaWain)
+	makeWainscoting(model, "WainscotSouth", x1, z2 - 0.035, x2, z2, floorY, 0.92, musholaWain)
 
 	-- Full red prayer carpet
 	MapUtils.makeBoxM(
@@ -2102,9 +2870,99 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		true
 	)
 
+	-- 3 Gold-Framed Calligraphy Panels above/flanking the Mihrab on West (Qibla) wall
+	local calSpecs = {
+		{ name = "Calligraphy_Allah", z = cz + 1.55, text = "ALLAH\nالله" },
+		{
+			name = "Calligraphy_Center",
+			z = cz,
+			text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+		},
+		{ name = "Calligraphy_Muhammad", z = cz - 1.55, text = "MUHAMMAD\nمحمد" },
+	}
+	for idx, cSpec in ipairs(calSpecs) do
+		local py = if idx == 2 then floorY + 3.05 else floorY + 2.38
+		local pw = if idx == 2 then 1.85 else 0.72
+		local ph = if idx == 2 then 0.56 else 0.72
+		local pcf = CFrame.lookAt(
+			Vector3.new(mihrabX + 0.06, py, cSpec.z) * STUDS,
+			Vector3.new(mihrabX + 1.06, py, cSpec.z) * STUDS
+		)
+		MapUtils.makePart(
+			model,
+			cSpec.name .. "_Frame",
+			Vector3.new((pw + 0.10) * STUDS, (ph + 0.10) * STUDS, 0.04 * STUDS),
+			pcf,
+			GOLD_COLOR,
+			SchoolPalette.Materials.Silver,
+			false
+		)
+		MapUtils.makeSign(
+			model,
+			cSpec.name,
+			Vector3.new(pw * STUDS, ph * STUDS, 0.03 * STUDS),
+			pcf * CFrame.new(0, 0, -0.025 * STUDS),
+			CALLIGRAPHY_BG,
+			GOLD_COLOR,
+			cSpec.text,
+			Enum.NormalId.Front,
+			Enum.Font.GothamBold
+		)
+	end
+
+	-- Islamic educational posters on North & South interior walls
+	makeDecorativePoster(
+		model,
+		"PosterWudhu",
+		Vector3.new(cx - 1.15, floorY + 1.72, z1 + 0.06),
+		1.02,
+		0.86,
+		Vector3.new(0, 0, 1),
+		Color3.fromRGB(234, 248, 242),
+		Color3.fromRGB(22, 86, 54),
+		"TATA CARA WUDHU",
+		"Niat • Cuci Tangan\nBerkumur • Wajah\nLengan • Kepala • Kaki"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterSholat",
+		Vector3.new(cx + 1.15, floorY + 1.72, z1 + 0.06),
+		1.02,
+		0.86,
+		Vector3.new(0, 0, 1),
+		Color3.fromRGB(252, 246, 224),
+		Color3.fromRGB(36, 78, 42),
+		"TATA CARA SHOLAT",
+		"Niat • Takbir • Al-Fatihah\nRukuk • I'tidal • Sujud\nTahiyat • Salam"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterAsmaulHusna",
+		Vector3.new(cx - 1.15, floorY + 1.72, z2 - 0.06),
+		1.02,
+		0.86,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(232, 246, 236),
+		Color3.fromRGB(24, 82, 48),
+		"ASMAUL HUSNA",
+		"Ar-Rahman • Ar-Rahim\nAl-Malik • Al-Quddus\nAs-Salam • Al-Mu'min"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterJadwalSholat",
+		Vector3.new(cx + 1.15, floorY + 1.72, z2 - 0.06),
+		1.02,
+		0.86,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(228, 242, 254),
+		Color3.fromRGB(26, 68, 118),
+		"JADWAL WAKTU SHOLAT",
+		"Subuh • Dzuhur\nAshar • Maghrib\nIsya • Dhuha Sekolah"
+	)
+
 	addCeilingFan(model, cx, cz, ceilingY - 0.30)
-	addCeilingLamp(model, "CeilingLamp_N", cx, cz - 1.90, ceilingY - 0.25, 0.95, 30)
-	addCeilingLamp(model, "CeilingLamp_S", cx, cz + 1.90, ceilingY - 0.25, 0.95, 30)
+	addCeilingLamp(model, "CeilingLamp_N", cx, cz - 1.80, ceilingY - 0.25, 0.45, 30)
+	addCeilingLamp(model, "CeilingLamp_S", cx, cz + 1.80, ceilingY - 0.25, 0.45, 30)
 end
 
 local function buildRuangAlatOlahraga(parent: Folder, z: ZoneDef)
@@ -2284,8 +3142,57 @@ local function buildRuangAlatOlahraga(parent: Folder, z: ZoneDef)
 		)
 	end
 
-	addCeilingLamp(model, "CeilingLamp_W", cx - 1.80, cz, ceilingY - 0.08, 0.85, 24)
-	addCeilingLamp(model, "CeilingLamp_E", cx + 1.80, cz, ceilingY - 0.08, 0.85, 24)
+	-- Wainscot trim & PJOK posters inside Ruang Alat Olahraga
+	local sportWain = Color3.fromRGB(118, 126, 132)
+	makeWainscoting(
+		model,
+		"WainscotWest",
+		xInnerMin,
+		zInnerMin,
+		xInnerMin + 0.035,
+		zInnerMax,
+		floorY,
+		0.88,
+		sportWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotSouth",
+		xInnerMin,
+		zInnerMax - 0.035,
+		xInnerMax,
+		zInnerMax,
+		floorY,
+		0.88,
+		sportWain
+	)
+	makeDecorativePoster(
+		model,
+		"PosterCabangOlahraga",
+		Vector3.new(xInnerMin + 1.60, floorY + 1.68, zInnerMax - 0.06),
+		1.15,
+		0.86,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(228, 244, 254),
+		Color3.fromRGB(26, 72, 128),
+		"CABANG OLAHRAGA SD",
+		"Sepak Bola • Bola Voli\nBasket • Bulu Tangkis\nAtletik & Senam"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterPemanasanPJOK",
+		Vector3.new(xInnerMin + 3.20, floorY + 1.68, zInnerMax - 0.06),
+		1.15,
+		0.86,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(238, 248, 232),
+		Color3.fromRGB(36, 98, 48),
+		"PEMANASAN PJOK",
+		"• Peregangan Kepala\n• Bahu & Lengan\n• Pinggang & Kaki"
+	)
+
+	addCeilingLamp(model, "CeilingLamp_W", cx - 1.80, cz, ceilingY - 0.08, 0.45, 24)
+	addCeilingLamp(model, "CeilingLamp_E", cx + 1.80, cz, ceilingY - 0.08, 0.45, 24)
 end
 
 local function buildKantin(parent: Folder, z: ZoneDef)
@@ -2296,11 +3203,12 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 	local cx = (mt.x_min + mt.x_max) / 2
 	local cz = (mt.z_min + mt.z_max) / 2
 
-	-- Interior serving counter aligned with SchoolBuilder's East serving window (z_min + 1.75 .. 3.85)
-	local counterX1 = mt.x_max - 0.92
-	local counterX2 = mt.x_max - 0.34
-	local counterZ1 = mt.z_min + 1.75
-	local counterZ2 = math.min(mt.z_max - 0.45, mt.z_min + 4.15)
+	-- 6.50 m wide open-East Kantin: solid West wall (no back door), North doorway to Dapur, South passage to Toilet East hallway
+	-- Serving counter sits along the North-West/West-Center side with glass snack display, keeping East entrance wide open
+	local counterX1 = mt.x_min + 0.32
+	local counterX2 = mt.x_min + 2.85
+	local counterZ1 = mt.z_min + 0.34
+	local counterZ2 = mt.z_min + 0.96
 
 	MapUtils.makeBoxM(
 		model,
@@ -2318,15 +3226,30 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 	MapUtils.makeBoxM(
 		model,
 		"CounterTop",
-		counterX1 - 0.05,
+		counterX1 - 0.04,
 		counterZ1 - 0.04,
-		counterX2 + 0.05,
+		counterX2 + 0.04,
 		counterZ2 + 0.04,
 		floorY + 0.84,
 		0.05,
 		SchoolPalette.Interior.DeskDarkWood,
 		SchoolPalette.Materials.Wood,
 		true
+	)
+	-- Glass snack display case on top of serving counter
+	MapUtils.makeBoxM(
+		model,
+		"DisplayGlass",
+		counterX1 + 0.16,
+		counterZ1 + 0.08,
+		counterX1 + 1.48,
+		counterZ2 - 0.08,
+		floorY + 0.89,
+		0.42,
+		Color3.fromRGB(224, 244, 248),
+		SchoolPalette.Materials.Glass,
+		false,
+		0.55
 	)
 
 	-- Snack jars on countertop
@@ -2336,10 +3259,9 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(76, 158, 72),
 		Color3.fromRGB(186, 128, 72),
 	}
-	local jarSpan = math.max(0.4, (counterZ2 - counterZ1 - 0.50) / math.max(1, #jarColors - 1))
 	for i, jCol in ipairs(jarColors) do
-		local jz = counterZ1 + 0.25 + (i - 1) * jarSpan
-		local jx = (counterX1 + counterX2) / 2
+		local jx = counterX1 + 1.65 + (i - 1) * 0.24
+		local jz = (counterZ1 + counterZ2) / 2
 		makeCylinderM(
 			model,
 			"SnackJar_" .. tostring(i),
@@ -2365,11 +3287,16 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		)
 	end
 
-	-- 2 neat wooden dining tables + benches along West side (clear of North & West doorways)
-	local tableX1 = mt.x_min + 0.36
-	local tableX2 = mt.x_min + 1.56
-	local tableCentersZ = { mt.z_min + 1.45, mt.z_min + 3.25 }
-	for tIdx, tz in ipairs(tableCentersZ) do
+	-- 3 neat wooden dining tables + benches inside the wide 6.50 m kantin (leaving East walkway & North Dapur door clear)
+	local tableSpecs = {
+		{ x1 = mt.x_min + 0.55, x2 = mt.x_min + 1.95, z = mt.z_min + 2.45 },
+		{ x1 = mt.x_min + 0.55, x2 = mt.x_min + 1.95, z = mt.z_min + 4.25 },
+		{ x1 = mt.x_min + 2.65, x2 = mt.x_min + 4.05, z = mt.z_min + 3.45 },
+	}
+	for tIdx, tSpec in ipairs(tableSpecs) do
+		local tableX1 = tSpec.x1
+		local tableX2 = tSpec.x2
+		local tz = tSpec.z
 		local tName = "KantinTable_" .. tostring(tIdx)
 		MapUtils.makeBoxM(
 			model,
@@ -2435,23 +3362,45 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		end
 	end
 
-	MapUtils.makeSign(
+	-- Kantin signage & Menu Sehat / Jajanan Bersih posters on the solid West wall
+	makeWainscoting(
 		model,
-		"KantinSign",
-		Vector3.new(0.04 * STUDS, 0.34 * STUDS, 1.50 * STUDS),
-		CFrame.new(
-			(counterX1 - 0.02) * STUDS,
-			(floorY + 2.02) * STUDS,
-			((counterZ1 + counterZ2) / 2) * STUDS
-		),
-		Color3.fromRGB(246, 178, 52),
-		Color3.fromRGB(72, 42, 16),
-		"KANTIN SEKOLAH",
-		Enum.NormalId.Left,
-		Enum.Font.GothamBold
+		"WainscotWest",
+		mt.x_min + 0.22,
+		mt.z_min + 0.22,
+		mt.x_min + 0.255,
+		mt.z_max - 0.22,
+		floorY,
+		0.85,
+		Color3.fromRGB(214, 168, 72)
+	)
+	makeDecorativePoster(
+		model,
+		"PapanMenuSehat",
+		Vector3.new(mt.x_min + 0.27, floorY + 1.66, mt.z_min + 1.95),
+		1.42,
+		0.88,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(254, 246, 212),
+		Color3.fromRGB(92, 52, 16),
+		"MENU SEHAT & HARGA",
+		"Soto Ayam Rp 5.000\nNasi Rames Rp 5.000\nEs Teh / Susu Rp 2.000\nBuah Potong Rp 2.000"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterJajananBersih",
+		Vector3.new(mt.x_min + 0.27, floorY + 1.66, mt.z_min + 3.85),
+		1.32,
+		0.88,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(232, 248, 232),
+		Color3.fromRGB(28, 92, 46),
+		"JAJANAN BERSIH & SEHAT",
+		"Bebas Pengawet\nCuci Tangan Sebelum Makan\nBuang Sampah di Tempatnya"
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.85, 24)
+	addCeilingLamp(model, "CeilingLamp_W", cx - 1.25, cz, ceilingY - 0.08, 0.45, 24)
+	addCeilingLamp(model, "CeilingLamp_E", cx + 1.25, cz, ceilingY - 0.08, 0.45, 24)
 end
 
 local function buildDapur(parent: Folder, z: ZoneDef)
@@ -2462,11 +3411,11 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 	local cx = (mt.x_min + mt.x_max) / 2
 	local cz = (mt.z_min + mt.z_max) / 2
 
-	-- Sink counter along West wall (keeping central N-S doorway path clear)
+	-- Wide 6.50 m Dapur (accessed from Kantin North doorway): sink, stove, prep counter & dish rack
 	local sx1 = mt.x_min + 0.24
-	local sx2 = mt.x_min + 0.88
-	local sz1 = mt.z_min + 0.42
-	local sz2 = mt.z_max - 0.42
+	local sx2 = mt.x_min + 0.90
+	local sz1 = mt.z_min + 0.35
+	local sz2 = mt.z_max - 0.35
 	MapUtils.makeBoxM(
 		model,
 		"SinkCounter",
@@ -2505,11 +3454,82 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 		false
 	)
 
-	-- Prep table along East wall (keeping central N-S doorway path clear)
+	-- Stove & prep counter along North wall
+	local nx1 = mt.x_min + 1.25
+	local nx2 = mt.x_max - 1.25
+	local nz1 = mt.z_min + 0.26
+	local nz2 = mt.z_min + 0.90
+	MapUtils.makeBoxM(
+		model,
+		"StoveCounter",
+		nx1,
+		nz1,
+		nx2,
+		nz2,
+		floorY,
+		0.84,
+		SchoolPalette.Exterior.TerracePillarWhite,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+	-- Two-burner stove top
+	MapUtils.makeBoxM(
+		model,
+		"StoveBody",
+		nx1 + 0.25,
+		nz1 + 0.12,
+		nx1 + 1.15,
+		nz2 - 0.12,
+		floorY + 0.84,
+		0.08,
+		METAL_RACK,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	for _, bx in ipairs({ nx1 + 0.48, nx1 + 0.92 }) do
+		makeCylinderM(
+			model,
+			"StoveBurner",
+			Vector3.new(bx, floorY + 0.93, (nz1 + nz2) / 2),
+			0.03,
+			0.18,
+			CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(36, 38, 42),
+			SchoolPalette.Materials.Iron,
+			false
+		)
+	end
+	makeCylinderM(
+		model,
+		"CookingPot_1",
+		Vector3.new(nx1 + 0.48, floorY + 1.02, (nz1 + nz2) / 2),
+		0.18,
+		0.26,
+		CFrame.Angles(0, 0, math.rad(90)),
+		SchoolPalette.Mushola.MustakaSilver,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	-- Dish rack on East side of North counter
+	MapUtils.makeBoxM(
+		model,
+		"DishRack",
+		nx2 - 0.95,
+		nz1 + 0.14,
+		nx2 - 0.15,
+		nz2 - 0.14,
+		floorY + 0.84,
+		0.26,
+		SchoolPalette.Exterior.PvcWhite,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- Prep table along East wall
 	local px1 = mt.x_max - 0.94
 	local px2 = mt.x_max - 0.24
-	local pz1 = mt.z_min + 0.42
-	local pz2 = mt.z_max - 0.42
+	local pz1 = mt.z_min + 0.35
+	local pz2 = mt.z_max - 0.35
 	MapUtils.makeBoxM(
 		model,
 		"PrepTable",
@@ -2523,30 +3543,21 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Wood,
 		true
 	)
-	makeCylinderM(
+
+	makeDecorativePoster(
 		model,
-		"CookingPot_1",
-		Vector3.new((px1 + px2) / 2, floorY + 0.94, cz - 0.55),
-		0.18,
-		0.28,
-		CFrame.Angles(0, 0, math.rad(90)),
-		SchoolPalette.Mushola.MustakaSilver,
-		SchoolPalette.Materials.Silver,
-		false
-	)
-	makeCylinderM(
-		model,
-		"CookingPot_2",
-		Vector3.new((px1 + px2) / 2, floorY + 0.92, cz + 0.45),
-		0.14,
-		0.24,
-		CFrame.Angles(0, 0, math.rad(90)),
-		SchoolPalette.Mushola.MustakaSilver,
-		SchoolPalette.Materials.Silver,
-		false
+		"PosterKeamananPangan",
+		Vector3.new(cx, floorY + 1.66, mt.z_min + 0.26),
+		1.55,
+		0.82,
+		Vector3.new(0, 0, 1),
+		Color3.fromRGB(234, 248, 238),
+		Color3.fromRGB(26, 86, 48),
+		"KEAMANAN PANGAN & HIGIENITAS",
+		"• Cuci Tangan & Peralatan\n• Tutup Makanan Rapat\n• Jaga Kebersihan Dapur"
 	)
 
-	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.85, 22)
+	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.45, 22)
 end
 
 local function buildToilet(parent: Folder, z: ZoneDef)
@@ -2555,25 +3566,26 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 	local floorY = getFloorY(z)
 	local ceilingY = getCeilingY(z)
 
-	-- Match SchoolBuilder: 4 cubicles on east side, covered 0.95 m corridor on west side
-	local corridorW = 0.95
-	local stallMaxX = mt.x_max - 0.22
+	-- Match Revision v5 layout: 4 clean WC stalls on the WEST side (x_min .. x_min + 3.80)
+	-- facing EAST into the open hallway (x_min + 3.80 .. x_max)
+	local stallMinX = mt.x_min + 0.22
+	local stallMaxX = mt.x_min + 3.80
+	local hallwayMidX = (stallMaxX + mt.x_max) * 0.5
 	local cubicleCount = 4
 	local stallDepth = mt.depth_m / cubicleCount
-	local corridorMidX = mt.x_min + corridorW * 0.5
 
 	for i = 1, cubicleCount do
 		local sz1 = mt.z_min + (i - 1) * stallDepth
 		local sz2 = sz1 + stallDepth
 		local midZ = (sz1 + sz2) / 2
 
-		-- Clean porcelain squat toilet base block (east side of stall, clear of doorway)
+		-- Clean porcelain squat toilet base block (west side of stall, facing East hallway)
 		MapUtils.makeBoxM(
 			model,
 			"SquatBase_" .. tostring(i),
-			stallMaxX - 1.15,
+			stallMinX + 0.35,
 			midZ - 0.30,
-			stallMaxX - 0.30,
+			stallMinX + 1.25,
 			midZ + 0.30,
 			floorY,
 			0.12,
@@ -2584,9 +3596,9 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		MapUtils.makeBoxM(
 			model,
 			"SquatSlot_" .. tostring(i),
-			stallMaxX - 1.00,
+			stallMinX + 0.50,
 			midZ - 0.08,
-			stallMaxX - 0.45,
+			stallMinX + 1.10,
 			midZ + 0.08,
 			floorY + 0.115,
 			0.02,
@@ -2595,11 +3607,11 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 			false
 		)
 
-		-- Water bak (bak mandi) tucked neatly in North-East corner of stall
-		local bx1 = stallMaxX - 1.05
-		local bx2 = stallMaxX - 0.20
-		local bz1 = sz1 + 0.24
-		local bz2 = sz1 + 1.04
+		-- Water bak (bak mandi) tucked neatly in North-West corner of stall
+		local bx1 = stallMinX + 0.24
+		local bx2 = stallMinX + 1.10
+		local bz1 = sz1 + 0.26
+		local bz2 = sz1 + 1.06
 		MapUtils.makeBoxM(
 			model,
 			"BakMandi_" .. tostring(i),
@@ -2628,17 +3640,43 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 			0.35
 		)
 
-		-- One corridor ceiling lamp centered in front of each cubicle
+		-- One hallway ceiling lamp centered in front of each cubicle
 		addCeilingLamp(
 			model,
 			"CeilingLamp_" .. tostring(i),
-			corridorMidX,
+			hallwayMidX,
 			midZ,
 			ceilingY - 0.08,
-			0.75,
+			0.45,
 			22
 		)
 	end
+
+	-- Hygiene posters facing East into the open toilet hallway
+	makeDecorativePoster(
+		model,
+		"PosterCuciTangan",
+		Vector3.new(stallMaxX + 0.08, floorY + 1.85, mt.z_min + stallDepth * 0.85),
+		1.35,
+		0.78,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(228, 244, 254),
+		Color3.fromRGB(24, 72, 128),
+		"CUCI TANGAN 6 LANGKAH",
+		"1. Telapak  2. Punggung\n3. Sela Jari  4. Mengunci\n5. Ibu Jari  6. Ujung Jari"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterJagaKebersihan",
+		Vector3.new(stallMaxX + 0.08, floorY + 1.85, mt.z_min + stallDepth * 2.55),
+		1.35,
+		0.78,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(234, 248, 236),
+		Color3.fromRGB(28, 92, 48),
+		"JAGA KEBERSIHAN TOILET",
+		"Siram Bersih Setelah Pakai\nHemat Air • Matikan Keran"
+	)
 end
 
 function InteriorBuilder.build(parent: Folder, denah: any)

@@ -21,27 +21,27 @@ type LightingKeyframe = {
 
 -- Bantul morning progression: golden sunrise -> warm bright morning -> clear late morning
 local KEY_EARLY: LightingKeyframe = {
-	brightness = 2.45,
-	ambient = Color3.fromRGB(120, 134, 148),
-	outdoorAmbient = Color3.fromRGB(148, 168, 190),
+	brightness = 1.75,
+	ambient = Color3.fromRGB(108, 118, 126),
+	outdoorAmbient = Color3.fromRGB(134, 148, 162),
 	density = 0.28,
 	offset = 0.16,
 	haze = 1.25,
 }
 
 local KEY_MID: LightingKeyframe = {
-	brightness = 2.85,
-	ambient = Color3.fromRGB(132, 146, 158),
-	outdoorAmbient = Color3.fromRGB(168, 186, 204),
+	brightness = 1.95,
+	ambient = Color3.fromRGB(116, 126, 134),
+	outdoorAmbient = Color3.fromRGB(146, 160, 172),
 	density = 0.23,
 	offset = 0.12,
 	haze = 0.95,
 }
 
 local KEY_LATE: LightingKeyframe = {
-	brightness = 3.1,
-	ambient = Color3.fromRGB(140, 152, 164),
-	outdoorAmbient = Color3.fromRGB(180, 194, 208),
+	brightness = 2.15,
+	ambient = Color3.fromRGB(122, 132, 140),
+	outdoorAmbient = Color3.fromRGB(156, 168, 180),
 	density = 0.2,
 	offset = 0.09,
 	haze = 0.8,

@@ -134,7 +134,7 @@ local function computeLayoutBounds(denah: any): LayoutBounds
 
 	local roadX1 = if jalan then jalan.meters.x_min else 0.57
 	local roadX2 = if jalan then jalan.meters.x_max else 5.14
-	local minWest = -26.0
+	local minWest = -28.21
 	for _, z in ipairs({ dapur, kantin, toilet }) do
 		if z and z.meters.x_min < minWest then
 			minWest = z.meters.x_min
@@ -5198,18 +5198,18 @@ end
 local function configureLightingAndStreaming(): ()
 	pcall(function()
 		Lighting.ClockTime = 7.5
-		Lighting.Brightness = 2.6
+		Lighting.Brightness = 1.85
 		Lighting.ColorShift_Top = Color3.fromRGB(255, 240, 210)
 		Lighting.ColorShift_Bottom = Color3.fromRGB(165, 190, 215)
-		Lighting.Ambient = Color3.fromRGB(122, 138, 152)
-		Lighting.OutdoorAmbient = Color3.fromRGB(152, 174, 196)
+		Lighting.Ambient = Color3.fromRGB(110, 120, 128)
+		Lighting.OutdoorAmbient = Color3.fromRGB(138, 152, 166)
 		Lighting.GlobalShadows = true
 		Lighting.ShadowSoftness = 0.25
 		Lighting.GeographicLatitude = -8.0
 	end)
 	pcall(function()
-		Lighting.EnvironmentDiffuseScale = 0.8
-		Lighting.EnvironmentSpecularScale = 0.5
+		Lighting.EnvironmentDiffuseScale = 0.45
+		Lighting.EnvironmentSpecularScale = 0.30
 	end)
 
 	for _, name in ipairs({
@@ -5238,8 +5238,8 @@ local function configureLightingAndStreaming(): ()
 	pcall(function()
 		local cc = Instance.new("ColorCorrectionEffect")
 		cc.Name = "NeighborhoodMorningColor"
-		cc.Brightness = 0.02
-		cc.Contrast = 0.08
+		cc.Brightness = 0.0
+		cc.Contrast = 0.06
 		cc.Saturation = 0.08
 		cc.TintColor = Color3.fromRGB(255, 250, 242)
 		cc.Parent = Lighting
@@ -5248,9 +5248,9 @@ local function configureLightingAndStreaming(): ()
 	pcall(function()
 		local bloom = Instance.new("BloomEffect")
 		bloom.Name = "NeighborhoodMorningBloom"
-		bloom.Intensity = 0.22
+		bloom.Intensity = 0.06
 		bloom.Size = 18
-		bloom.Threshold = 1.8
+		bloom.Threshold = 2.5
 		bloom.Parent = Lighting
 	end)
 

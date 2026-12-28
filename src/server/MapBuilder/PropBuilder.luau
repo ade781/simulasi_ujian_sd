@@ -1340,6 +1340,150 @@ local function buildTrafficCone(
 	return model
 end
 
+-- Build large architectural monument plaque "SIMULASI SDN CIMPON / MADE BY ADE7" (#3)
+-- positioned cleanly at the NW front courtyard corner of Perpustakaan Tunas Ilmu facing NW
+local function buildAde7LibraryMonument(parent: Instance, sayapSelatan: MapUtils.ZoneDef): Model
+	local model = Instance.new("Model")
+	model.Name = "CreatorMonument_Perpustakaan"
+	model.Parent = parent
+
+	-- Placed cleanly at the NW courtyard corner in front of Perpustakaan (clear of porch, stairs & gazebo)
+	local monX = sayapSelatan.meters.x_min + 2.70
+	local monZ = sayapSelatan.meters.z_min - 2.54
+	local origin = CFrame.new(monX * STUDS, 0, monZ * STUDS) * CFrame.Angles(0, math.rad(32), 0)
+
+	local stoneBaseCol = SchoolPalette.Exterior.DarkCharcoalPlinth
+	local stoneTrimCol = SchoolPalette.Courtyard.PodiumConcrete
+	local darkGreenCol = Color3.fromRGB(20, 48, 36)
+	local metalFrameCol = SchoolPalette.Exterior.FenceBlackTrim
+	local goldCol = Color3.fromRGB(232, 192, 76)
+	local textWhite = Color3.fromRGB(246, 248, 244)
+
+	local boardW = 2.80
+	local boardH = 1.10
+	local baseH = 0.24
+	local plinthH = 0.36
+	local boardBottomY = baseH + plinthH
+
+	-- Stepped concrete base pad
+	MapUtils.makePart(
+		model,
+		"MonumentBasePad",
+		Vector3.new(3.26 * STUDS, baseH * STUDS, 0.56 * STUDS),
+		localCF(origin, 0, baseH / 2, 0),
+		stoneBaseCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Concrete pedestal plinth under sign board
+	MapUtils.makePart(
+		model,
+		"MonumentPlinth",
+		Vector3.new(3.04 * STUDS, plinthH * STUDS, 0.38 * STUDS),
+		localCF(origin, 0, baseH + plinthH / 2, 0),
+		stoneTrimCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+
+	-- Gold base reveal strip above pedestal
+	MapUtils.makePart(
+		model,
+		"GoldBaseStrip",
+		Vector3.new(3.00 * STUDS, 0.045 * STUDS, 0.40 * STUDS),
+		localCF(origin, 0, boardBottomY + 0.01, 0),
+		goldCol,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+
+	-- Flanking dark-green steel & stone frame pillars with gold caps
+	for _, side in ipairs({ -1, 1 }) do
+		local px = side * (boardW / 2 + 0.11)
+		local pTag = if side < 0 then "L" else "R"
+		MapUtils.makePart(
+			model,
+			"FramePillar_" .. pTag,
+			Vector3.new(0.18 * STUDS, (boardH + 0.16) * STUDS, 0.28 * STUDS),
+			localCF(origin, px, boardBottomY + (boardH + 0.16) / 2, 0),
+			metalFrameCol,
+			SchoolPalette.Materials.Iron,
+			true
+		)
+		MapUtils.makePart(
+			model,
+			"PillarGoldCap_" .. pTag,
+			Vector3.new(0.22 * STUDS, 0.06 * STUDS, 0.32 * STUDS),
+			localCF(origin, px, boardBottomY + boardH + 0.19, 0),
+			goldCol,
+			SchoolPalette.Materials.Iron,
+			false
+		)
+	end
+
+	-- Main dark-green framed backing core
+	local boardCenterY = boardBottomY + boardH / 2 + 0.04
+	MapUtils.makePart(
+		model,
+		"SignBacking",
+		Vector3.new((boardW + 0.08) * STUDS, (boardH + 0.08) * STUDS, 0.18 * STUDS),
+		localCF(origin, 0, boardCenterY, 0),
+		metalFrameCol,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+
+	-- Top protective cornice cap with gold trim line
+	MapUtils.makePart(
+		model,
+		"TopCornice",
+		Vector3.new((boardW + 0.30) * STUDS, 0.10 * STUDS, 0.30 * STUDS),
+		localCF(origin, 0, boardBottomY + boardH + 0.13, 0),
+		metalFrameCol,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	MapUtils.makePart(
+		model,
+		"GoldTopStrip",
+		Vector3.new((boardW + 0.04) * STUDS, 0.04 * STUDS, 0.20 * STUDS),
+		localCF(origin, 0, boardBottomY + boardH + 0.055, 0),
+		goldCol,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+
+	-- Front face (NW) large bold title panel
+	local plaqueText = "SIMULASI SDN CIMPON\n" .. Config.CREATOR_CREDIT
+	MapUtils.makeSign(
+		model,
+		"PlaqueFace_Front",
+		Vector3.new(boardW * STUDS, boardH * STUDS, 0.05 * STUDS),
+		localCF(origin, 0, boardCenterY, -0.095),
+		darkGreenCol,
+		goldCol,
+		plaqueText,
+		Enum.NormalId.Front,
+		Enum.Font.GothamBold
+	)
+
+	-- Subtle white-on-dark-green back face for players leaving Perpustakaan
+	MapUtils.makeSign(
+		model,
+		"PlaqueFace_Back",
+		Vector3.new(boardW * STUDS, boardH * STUDS, 0.05 * STUDS),
+		localCF(origin, 0, boardCenterY, 0.095),
+		darkGreenCol,
+		textWhite,
+		plaqueText,
+		Enum.NormalId.Back,
+		Enum.Font.GothamBold
+	)
+
+	return model
+end
+
 -- Build outdoor PapanPengumuman (Welcome & Report Card Board) near the gate/courtyard side with ReportPrompt
 local function buildBulletinBoard(parent: Instance, gerbang: MapUtils.ZoneDef): Model
 	local model = Instance.new("Model")
@@ -1410,7 +1554,7 @@ local function buildBulletinBoard(parent: Instance, gerbang: MapUtils.ZoneDef): 
 		false
 	)
 
-	-- Neat footer credit bar featuring "MADE BY ADE7"
+	-- Neat footer bar showing school identity (distinct from the 3 big MADE BY ADE7 plaques)
 	MapUtils.makeSign(
 		model,
 		"FooterCredit",
@@ -1418,7 +1562,7 @@ local function buildBulletinBoard(parent: Instance, gerbang: MapUtils.ZoneDef): 
 		localCF(origin, 0, 0.96, -0.052),
 		Color3.fromRGB(28, 44, 36),
 		Color3.fromRGB(224, 246, 228),
-		Config.CREATOR_CREDIT,
+		"SDN CIMPON • NPSN " .. Config.SCHOOL_NPSN,
 		Enum.NormalId.Front,
 		Enum.Font.GothamBold
 	)
@@ -1713,14 +1857,14 @@ function PropBuilder.build(parent: Folder, denah: any)
 	local benchNorthZ = (kelas4.meters.z_max + kelas5.meters.z_min) / 2
 	buildBench(terraceFolder, "WaitingBench_North", westEdgeX, benchNorthZ, 0.0, -math.pi / 2)
 
-	-- Bench 2 in the clear gap between Ruang Guru stairs (z_max ~ 4.98) & Kelas 6 stairs (z_min ~ 8.42)
-	local benchSouthZ = kelas6.meters.z_min + 0.90
+	-- Bench 2 in the clear gap between Ruang Guru stairs (z_max ~ 4.84) & Kelas 6 stairs (z_min ~ 7.59)
+	local benchSouthZ = kelas6.meters.z_min + 0.25
 	buildBench(terraceFolder, "WaitingBench_South", westEdgeX, benchSouthZ, 0.0, -math.pi / 2)
 
 	-- Terracotta flower pots neatly flanking benches & corners, clear of stairs & walkways
 	local potPositions = {
 		{ name = "Pot_BenchNorth_N", x = westEdgeX, z = benchNorthZ - 1.35 },
-		{ name = "Pot_BenchNorth_S", x = westEdgeX, z = benchNorthZ + 1.35 },
+		{ name = "Pot_BenchNorth_S", x = westEdgeX, z = benchNorthZ + 1.05 },
 		{ name = "Pot_Kelas5South", x = westEdgeX, z = kelas5.meters.z_max - 2.15 },
 		{
 			name = "Pot_MusholaSW",
@@ -1756,7 +1900,7 @@ function PropBuilder.build(parent: Folder, denah: any)
 		courtyardFolder,
 		"CuciTangan_Utara",
 		westEdgeX,
-		kelas4.meters.z_min + 1.15,
+		kelas4.meters.z_min + 0.45,
 		0.0,
 		-math.pi / 2
 	)
@@ -1781,11 +1925,14 @@ function PropBuilder.build(parent: Folder, denah: any)
 	buildTrashBinPair(
 		courtyardFolder,
 		"TrashBins_Perpustakaan",
-		sayapSelatan.meters.center_x_m + 2.15,
-		sayapSelatan.meters.z_min - 0.42,
+		sayapSelatan.meters.x_max - 1.00,
+		sayapSelatan.meters.z_min - 0.45,
 		0.0,
 		0
 	)
+
+	-- Large architectural "MADE BY ADE7" monument (#3) at NW front courtyard corner of Perpustakaan
+	buildAde7LibraryMonument(courtyardFolder, sayapSelatan)
 
 	-- Green octagonal courtyard gazebo right in front of Perpustakaan (000816.png)
 	buildOctagonalGazebo(
@@ -1796,7 +1943,7 @@ function PropBuilder.build(parent: Folder, denah: any)
 		0.0
 	)
 
-	-- School bulletin board (PapanPengumuman) near gate/courtyard side with ReportPrompt & MADE BY ADE7 footer
+	-- School bulletin board (PapanPengumuman) near gate/courtyard side with ReportPrompt
 	buildBulletinBoard(courtyardFolder, gerbang)
 
 	-- 5. Roadside & South Ditch Props (at true ROAD_ELEVATION_M = 0.40 m)

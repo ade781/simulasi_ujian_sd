@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
-  "status": "locked_v4_true_scale_2026",
+  "status": "locked_v5_spacious_2026",
   "pixels_per_meter": 7.0,
-  "studs_per_meter": 3.57,
-  "note": "7.0 px/m diukur presisi dari batang garis skala 10 m Google Maps (x=1771..1840 = 70 px, tidak termasuk teks '10 m'); skala Roblox 1:1 resmi 3.57 studs/m (1 stud = 0.28 m) agar proporsi avatar R15, 9-12 meja per kelas, dan luas tanah ~1.556-1.870 m2 akurat. Halaman berada di Y=0.0 m (lebih rendah 0.40 m dari jalan aspal Y=+0.40 m), lantai kelas di Y=+0.65 m (4 anak tangga dari halaman).",
+  "studs_per_meter": 4.25,
+  "note": "7.0 px/m (batang skala 10 m Google Maps = 70 px); skala Roblox v5 diperbesar ke 4.25 studs/m agar ruang kelas, lorong depan (2.40 m), dan area belakang (6.50 m) terasa lega & proporsional dengan avatar R15. Halaman Y=0.0 m, jalan Y=+0.40 m, lantai kelas Y=+0.65 m.",
   "floor_elevation_m": 0.65,
   "road_elevation_m": 0.4,
   "step_count_default": 4,
+  "terrace_depth_m": 2.4,
+  "mushola_east_veranda_m": 2.2,
+  "mushola_south_veranda_m": 1.2,
+  "library_porch_m": 2.3,
   "origin_px": [
     892.0,
     508.0

@@ -47,13 +47,13 @@ local Exterior = table.freeze({
 })
 
 local Interior = table.freeze({
-	ClassroomWallPaleMint = Color3.fromRGB(234, 229, 204),
-	ClassroomWallLeafGreen = Color3.fromRGB(224, 220, 194),
-	OfficeWallCream = Color3.fromRGB(236, 230, 206),
-	LibraryWallLimeGreen = Color3.fromRGB(168, 208, 158),
-	FloorCreamCeramic = Color3.fromRGB(214, 210, 198),
-	FloorCeramicGrout = Color3.fromRGB(178, 174, 164),
-	CeilingEternitWhite = Color3.fromRGB(240, 238, 228),
+	ClassroomWallPaleMint = Color3.fromRGB(204, 212, 188),
+	ClassroomWallLeafGreen = Color3.fromRGB(168, 192, 152),
+	OfficeWallCream = Color3.fromRGB(214, 204, 180),
+	LibraryWallLimeGreen = Color3.fromRGB(162, 194, 154),
+	FloorCreamCeramic = Color3.fromRGB(186, 174, 152),
+	FloorCeramicGrout = Color3.fromRGB(138, 126, 108),
+	CeilingEternitWhite = Color3.fromRGB(218, 214, 202),
 	CeilingEternitGrid = Color3.fromRGB(132, 98, 64),
 	DeskDarkWood = Color3.fromRGB(108, 72, 42),
 	ChairDarkWood = Color3.fromRGB(98, 64, 38),
@@ -92,12 +92,12 @@ local Gate = table.freeze({
 
 local Mushola = table.freeze({
 	BrightGreenWall = Color3.fromRGB(98, 178, 96),
-	CarpetRed = Color3.fromRGB(168, 42, 42),
+	CarpetRed = Color3.fromRGB(142, 34, 34),
 	MustakaSilver = Color3.fromRGB(204, 210, 216),
 	RoofTerracotta = Color3.fromRGB(156, 78, 52),
 	WaterTowerBlue = Color3.fromRGB(42, 118, 196),
 	TowerSteel = Color3.fromRGB(82, 88, 94),
-	WhiteCeramicFloor = Color3.fromRGB(232, 234, 232),
+	WhiteCeramicFloor = Color3.fromRGB(172, 182, 174),
 	GalvalumCanopy = Color3.fromRGB(204, 212, 220),
 	AsbestosEave = Color3.fromRGB(108, 110, 108),
 	PvcGutter = Color3.fromRGB(238, 240, 242),

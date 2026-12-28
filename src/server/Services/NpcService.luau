@@ -9,9 +9,9 @@ local Config = require(Shared:WaitForChild("Config"))
 local NpcService = {}
 
 local UPDATE_INTERVAL = 0.05 -- 20 Hz single loop for smooth, lightweight animation
-local TEACHER_SPEED = 1.8 -- studs/sec calm proctor stroll at 3.57 studs/m
-local TEACHER_SCALE = 1.04 -- realistic adult height (~4.7-4.9 studs) calibrated for 3.57 studs/m
-local TEACHER_WALK_PHASE_RATE = 3.5 -- stride cadence matched to 1.8 studs/sec
+local TEACHER_SPEED = 2.1 -- studs/sec calm proctor stroll at 4.25 studs/m
+local TEACHER_SCALE = 1.20 -- realistic adult height (~5.3 studs) calibrated for 4.25 studs/m
+local TEACHER_WALK_PHASE_RATE = 3.8 -- stride cadence matched to 2.1 studs/sec
 local TEACHER_TURN_RATE = 4.5 -- rad/sec smooth turn toward movement direction
 local TEACHER_PAUSE_MIN = 1.2
 local TEACHER_PAUSE_MAX = 2.2
@@ -402,7 +402,7 @@ local function spawnStudent(
 	local model = Instance.new("Model")
 	model.Name = string.format("Student_K%d_%02d", grade, index)
 
-	local scale = 0.78 + (math.clamp(grade, 1, 6) - 1) * 0.032
+	local scale = 0.92 + (math.clamp(grade, 1, 6) - 1) * 0.032
 	local isGirl = rng:NextNumber() < 0.5
 	local hasHijab = isGirl and rng:NextNumber() < 0.45
 	local skinColor = SKIN_TONES[rng:NextInteger(1, #SKIN_TONES)]
@@ -553,7 +553,7 @@ local function spawnStudent(
 	makeNpcPart(
 		model,
 		"ExamPaper",
-		Vector3.new(0.76, 0.022, 1.02),
+		Vector3.new(0.88, 0.022, 1.12),
 		paperCF,
 		SD_COLORS.PaperWhite,
 		Enum.Material.SmoothPlastic
@@ -561,8 +561,8 @@ local function spawnStudent(
 	makeNpcPart(
 		model,
 		"PaperHeader",
-		Vector3.new(0.60, 0.025, 0.11),
-		paperCF * CFrame.new(0, 0.004, -0.34),
+		Vector3.new(0.68, 0.025, 0.12),
+		paperCF * CFrame.new(0, 0.004, -0.37),
 		SD_COLORS.PaperLine,
 		Enum.Material.SmoothPlastic
 	)

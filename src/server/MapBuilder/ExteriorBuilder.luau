@@ -1749,80 +1749,6 @@ local function makeMainGatePillar(
 	return model
 end
 
--- Sleek metal/acrylic "MADE BY ADE7" architectural credit plaque mounted on South Gate Pillar
-local function buildCreatorCreditPlaque(
-	parent: Instance,
-	pillarXM: number,
-	pillarZM: number,
-	pillarWM: number,
-	roadYM: number
-): Model
-	local model = Instance.new("Model")
-	model.Name = "CreatorCreditPlaque"
-	model.Parent = parent
-
-	local hw = pillarWM / 2
-	local plaqueW = 0.48
-	local plaqueH = 0.36
-	local frameBg = Color3.fromRGB(24, 34, 30)
-	local accentLime = SchoolPalette.Exterior.VividLimeWall
-	local textWhite = Color3.fromRGB(244, 248, 244)
-	local plaqueText = "SIMULASI SDN CIMPON\n" .. Config.CREATOR_CREDIT
-
-	local mounts = {
-		{
-			tag = "East",
-			x = pillarXM + hw + 0.024,
-			face = Enum.NormalId.Right,
-			centerY = roadYM + 1.24,
-		},
-		{
-			tag = "West",
-			x = pillarXM - hw - 0.024,
-			face = Enum.NormalId.Left,
-			centerY = roadYM + 1.08,
-		},
-	}
-
-	for _, m in ipairs(mounts) do
-		-- Sleek dark-metal backing frame
-		MapUtils.makePart(
-			model,
-			"PlaqueFrame_" .. m.tag,
-			Vector3.new(0.028 * STUDS, (plaqueH + 0.04) * STUDS, (plaqueW + 0.04) * STUDS),
-			CFrame.new(m.x * STUDS, m.centerY * STUDS, pillarZM * STUDS),
-			SchoolPalette.Exterior.FenceBlackTrim,
-			SchoolPalette.Materials.Iron,
-			false
-		)
-		-- Accent header bar
-		MapUtils.makePart(
-			model,
-			"PlaqueAccent_" .. m.tag,
-			Vector3.new(0.036 * STUDS, 0.028 * STUDS, plaqueW * STUDS),
-			CFrame.new(m.x * STUDS, (m.centerY + plaqueH / 2 - 0.02) * STUDS, pillarZM * STUDS),
-			accentLime,
-			Enum.Material.SmoothPlastic,
-			false
-		)
-		-- Acrylic face with crisp text
-		local faceOffset = if m.face == Enum.NormalId.Right then 0.012 else -0.012
-		MapUtils.makeSign(
-			model,
-			"PlaqueFace_" .. m.tag,
-			Vector3.new(0.02 * STUDS, plaqueH * STUDS, plaqueW * STUDS),
-			CFrame.new((m.x + faceOffset) * STUDS, m.centerY * STUDS, pillarZM * STUDS),
-			frameBg,
-			textWhite,
-			plaqueText,
-			m.face,
-			Enum.Font.GothamBold
-		)
-	end
-
-	return model
-end
-
 -- Two-tier Javanese Limasan tile gate roof (GateRoofDarkTile, Slate) with white hip ribs & warm wood fascia (000848.png)
 local function buildGateLimasanRoof(
 	parent: Instance,
@@ -2172,9 +2098,6 @@ local function buildMainGate(parent: Folder, layout: LayoutMetrics): (number, nu
 		roadY,
 		soffitBaseY
 	)
-
-	-- Physical "SIMULASI SDN CIMPON / MADE BY ADE7" plaque on South Gate Pillar (East & West faces)
-	buildCreatorCreditPlaque(folder, gateX, layout.southGatePillarZ, pillarW, roadY)
 
 	-- Limasan dark reddish-brown tile roof (Slate) with white hip ribs & warm wood fascia
 	local soffitSpanZ = (layout.gateZMax - layout.gateZMin) + 1.00

@@ -9,8 +9,8 @@
   ],
   "scale": {
     "pixels_per_meter": 7.0,
-    "studs_per_meter": 3.57,
-    "note": "Locked v4 (True 1:1 Scale & Street View Juni 2026): 7.0 px/m diukur presisi dari batang garis 10 m Google Maps (70 px); skala Roblox 1:1 resmi 3.57 studs/m; halaman Y=0.0 m (lebih rendah 0.40 m dari jalan aspal Y=+0.40 m); lantai kelas Y=+0.65 m (4 anak tangga).",
+    "studs_per_meter": 4.25,
+    "note": "Locked v5: 7.0 px/m, 4.25 studs/m; lorong depan diperlebar (2.40 m), Mushola veranda (2.20/1.20 m), Perpus porch (2.30 m); area belakang (kantin, dapur, toilet) diperluas ke 6.50 m.",
     "road_elevation_m": 0.4
   },
   "origin": {
@@ -278,7 +278,7 @@
       "height_m": 2.8,
       "floor_elevation_m": 0.45,
       "build_mode": "interior",
-      "note": "Sebelah utara Kantin",
+      "note": "Dapur di sebelah Utara Kantin; akses utama lewat pintu Utara Kantin (tanpa pintu belakang Barat)",
       "px_rect": [
         710.0,
         454.0,
@@ -286,13 +286,13 @@
         480.0
       ],
       "meters": {
-        "x_min": -26.0,
+        "x_min": -28.21,
         "z_min": -7.71,
         "x_max": -21.71,
         "z_max": -4.0,
-        "width_m": 4.29,
+        "width_m": 6.5,
         "depth_m": 3.71,
-        "center_x_m": -23.86,
+        "center_x_m": -24.96,
         "center_z_m": -5.86
       }
     },
@@ -304,7 +304,7 @@
       "height_m": 2.8,
       "floor_elevation_m": 0.45,
       "build_mode": "interior",
-      "note": "Lurus belakang Selasar Tengah",
+      "note": "Kantin terbuka tanpa tembok Timur & tanpa pintu belakang Barat; pintu Utara menuju Dapur; akses ke lorong Selatan menuju Toilet",
       "px_rect": [
         710.0,
         480.0,
@@ -312,13 +312,13 @@
         519.0
       ],
       "meters": {
-        "x_min": -26.0,
+        "x_min": -28.21,
         "z_min": -4.0,
         "x_max": -21.71,
         "z_max": 1.57,
-        "width_m": 4.29,
+        "width_m": 6.5,
         "depth_m": 5.57,
-        "center_x_m": -23.86,
+        "center_x_m": -24.96,
         "center_z_m": -1.21
       }
     },
@@ -330,7 +330,7 @@
       "height_m": 2.8,
       "floor_elevation_m": 0.45,
       "build_mode": "interior",
-      "note": "Deretan bilik WC di belakang sayap barat selatan",
+      "note": "Toilet/WC 4 bilik di sisi Barat dengan lorong akses terbuka di sisi Timur (masuk dari Timur, bukan Barat)",
       "px_rect": [
         710.0,
         519.0,
@@ -338,13 +338,13 @@
         672.0
       ],
       "meters": {
-        "x_min": -26.0,
+        "x_min": -28.21,
         "z_min": 1.57,
         "x_max": -21.71,
         "z_max": 23.43,
-        "width_m": 4.29,
+        "width_m": 6.5,
         "depth_m": 21.86,
-        "center_x_m": -23.86,
+        "center_x_m": -24.96,
         "center_z_m": 12.5
       }
     },
@@ -678,13 +678,13 @@
         690.0
       ],
       "meters": {
-        "x_min": -38.86,
+        "x_min": -41.07,
         "z_min": -24.0,
-        "x_max": -26.0,
+        "x_max": -28.21,
         "z_max": 26.0,
         "width_m": 12.86,
         "depth_m": 50.0,
-        "center_x_m": -32.43,
+        "center_x_m": -34.64,
         "center_z_m": 1.0
       }
     }
