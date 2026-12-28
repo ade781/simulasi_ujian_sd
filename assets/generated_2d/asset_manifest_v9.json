@@ -1,0 +1,1417 @@
+{
+  "source_sheets": 40,
+  "total_assets": 152,
+  "total_mb": 10.93,
+  "by_category": {
+    "book_covers": {
+      "count": 32,
+      "total_kb": 1758.5
+    },
+    "library_signs": {
+      "count": 5,
+      "total_kb": 342.9
+    },
+    "mading": {
+      "count": 7,
+      "total_kb": 1204.5
+    },
+    "karya_siswa": {
+      "count": 27,
+      "total_kb": 1319.4
+    },
+    "posters_kelas": {
+      "count": 16,
+      "total_kb": 1411.3
+    },
+    "posters_ruangan": {
+      "count": 20,
+      "total_kb": 1804.9
+    },
+    "banners_dan_papan": {
+      "count": 11,
+      "total_kb": 945.6
+    },
+    "ilustrasi_buku": {
+      "count": 18,
+      "total_kb": 792.0
+    },
+    "textures_seamless": {
+      "count": 12,
+      "total_kb": 1394.1
+    },
+    "props_2d": {
+      "count": 4,
+      "total_kb": 219.4
+    }
+  },
+  "assets": [
+    {
+      "id": "cover_timun_mas",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_timun_mas.png",
+      "source": "sesi_1/s1_01.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 46.5
+    },
+    {
+      "id": "cover_prambanan",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_prambanan.png",
+      "source": "sesi_1/s1_01.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 51.6
+    },
+    {
+      "id": "cover_ki_hajar",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_ki_hajar.png",
+      "source": "sesi_1/s1_01.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 51.4
+    },
+    {
+      "id": "cover_lutung",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_lutung.png",
+      "source": "sesi_1/s1_01.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 57.3
+    },
+    {
+      "id": "cover_beringin",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_beringin.png",
+      "source": "sesi_1/s1_02.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 55.1
+    },
+    {
+      "id": "cover_pramuka",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_pramuka.png",
+      "source": "sesi_1/s1_02.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 47.6
+    },
+    {
+      "id": "cover_hewan_endemik",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_hewan_endemik.png",
+      "source": "sesi_1/s1_02.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 61.3
+    },
+    {
+      "id": "cover_samudra",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_samudra.png",
+      "source": "sesi_1/s1_02.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 50.1
+    },
+    {
+      "id": "cover_rawa_pening",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_rawa_pening.png",
+      "source": "sesi_1/s1_03.png",
+      "width": 275,
+      "height": 374,
+      "size_kb": 47.4
+    },
+    {
+      "id": "cover_kancil_opak",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_kancil_opak.png",
+      "source": "sesi_1/s1_03.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 56.5
+    },
+    {
+      "id": "cover_parangtritis",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_parangtritis.png",
+      "source": "sesi_1/s1_03.png",
+      "width": 277,
+      "height": 374,
+      "size_kb": 46.6
+    },
+    {
+      "id": "cover_diponegoro",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_diponegoro.png",
+      "source": "sesi_1/s1_03.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 50.1
+    },
+    {
+      "id": "cover_rara_cimpon",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_rara_cimpon.png",
+      "source": "sesi_1/s1_04.png",
+      "width": 272,
+      "height": 374,
+      "size_kb": 52.8
+    },
+    {
+      "id": "cover_proses_hujan",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_proses_hujan.png",
+      "source": "sesi_1/s1_04.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 46.9
+    },
+    {
+      "id": "cover_tata_surya",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_tata_surya.png",
+      "source": "sesi_1/s1_04.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 53.8
+    },
+    {
+      "id": "cover_kelas_3_bersih",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_kelas_3_bersih.png",
+      "source": "sesi_1/s1_04.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 54.2
+    },
+    {
+      "id": "cover_biji_mangga",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_biji_mangga.png",
+      "source": "sesi_1/s1_05.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 57.4
+    },
+    {
+      "id": "cover_unggah_ungguh",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_unggah_ungguh.png",
+      "source": "sesi_1/s1_05.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 63.7
+    },
+    {
+      "id": "cover_gizi_seimbang",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_gizi_seimbang.png",
+      "source": "sesi_1/s1_05.png",
+      "width": 277,
+      "height": 374,
+      "size_kb": 54.6
+    },
+    {
+      "id": "cover_batik_parang",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_batik_parang.png",
+      "source": "sesi_1/s1_05.png",
+      "width": 276,
+      "height": 374,
+      "size_kb": 72.5
+    },
+    {
+      "id": "cover_membaca_menulis",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_membaca_menulis.png",
+      "source": "sesi_1/s1_06.png",
+      "width": 273,
+      "height": 374,
+      "size_kb": 57.4
+    },
+    {
+      "id": "cover_kamus_inggris",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_kamus_inggris.png",
+      "source": "sesi_1/s1_06.png",
+      "width": 273,
+      "height": 374,
+      "size_kb": 54.4
+    },
+    {
+      "id": "cover_pancasila",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_pancasila.png",
+      "source": "sesi_1/s1_06.png",
+      "width": 273,
+      "height": 374,
+      "size_kb": 56.1
+    },
+    {
+      "id": "cover_hak_kewajiban",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_hak_kewajiban.png",
+      "source": "sesi_1/s1_06.png",
+      "width": 274,
+      "height": 374,
+      "size_kb": 45.6
+    },
+    {
+      "id": "cover_aksara_jawa",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_aksara_jawa.png",
+      "source": "sesi_1/s1_07.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 62.5
+    },
+    {
+      "id": "cover_wudhu_sholat",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_wudhu_sholat.png",
+      "source": "sesi_1/s1_07.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 49.7
+    },
+    {
+      "id": "cover_seni_gamelan",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_seni_gamelan.png",
+      "source": "sesi_1/s1_07.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 67.1
+    },
+    {
+      "id": "cover_olahraga_pjok",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_olahraga_pjok.png",
+      "source": "sesi_1/s1_07.png",
+      "width": 271,
+      "height": 374,
+      "size_kb": 48.7
+    },
+    {
+      "id": "cover_perkalian",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_perkalian.png",
+      "source": "sesi_1/s1_08.png",
+      "width": 272,
+      "height": 374,
+      "size_kb": 56.1
+    },
+    {
+      "id": "cover_pecahan",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_pecahan.png",
+      "source": "sesi_1/s1_08.png",
+      "width": 272,
+      "height": 374,
+      "size_kb": 63.8
+    },
+    {
+      "id": "cover_energi_magnet",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_energi_magnet.png",
+      "source": "sesi_1/s1_08.png",
+      "width": 272,
+      "height": 374,
+      "size_kb": 58.6
+    },
+    {
+      "id": "cover_tubuh_kita",
+      "category": "book_covers",
+      "path": "assets/generated_2d/book_covers/cover_tubuh_kita.png",
+      "source": "sesi_1/s1_08.png",
+      "width": 273,
+      "height": 374,
+      "size_kb": 61.1
+    },
+    {
+      "id": "rak_cerita_rakyat_fabel",
+      "category": "library_signs",
+      "path": "assets/generated_2d/library_signs/rak_cerita_rakyat_fabel.png",
+      "source": "sesi_1/s1_09.png",
+      "width": 420,
+      "height": 217,
+      "size_kb": 53.2
+    },
+    {
+      "id": "rak_sains_ensiklopedia",
+      "category": "library_signs",
+      "path": "assets/generated_2d/library_signs/rak_sains_ensiklopedia.png",
+      "source": "sesi_1/s1_09.png",
+      "width": 420,
+      "height": 217,
+      "size_kb": 51.0
+    },
+    {
+      "id": "rak_buku_pelajaran_sd",
+      "category": "library_signs",
+      "path": "assets/generated_2d/library_signs/rak_buku_pelajaran_sd.png",
+      "source": "sesi_1/s1_09.png",
+      "width": 420,
+      "height": 218,
+      "size_kb": 51.4
+    },
+    {
+      "id": "rak_bahasa_jawa_budaya",
+      "category": "library_signs",
+      "path": "assets/generated_2d/library_signs/rak_bahasa_jawa_budaya.png",
+      "source": "sesi_1/s1_09.png",
+      "width": 420,
+      "height": 218,
+      "size_kb": 58.5
+    },
+    {
+      "id": "banner_perpustakaan_tunas_ilmu",
+      "category": "library_signs",
+      "path": "assets/generated_2d/library_signs/banner_perpustakaan_tunas_ilmu.png",
+      "source": "sesi_1/s1_10.png",
+      "width": 864,
+      "height": 288,
+      "size_kb": 128.8
+    },
+    {
+      "id": "mading_kelas_1",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_1.png",
+      "source": "sesi_2/s2_01.png",
+      "width": 768,
+      "height": 425,
+      "size_kb": 155.0
+    },
+    {
+      "id": "mading_kelas_2",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_2.png",
+      "source": "sesi_2/s2_02.png",
+      "width": 768,
+      "height": 433,
+      "size_kb": 169.4
+    },
+    {
+      "id": "mading_kelas_3",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_3.png",
+      "source": "sesi_2/s2_03.png",
+      "width": 768,
+      "height": 432,
+      "size_kb": 177.7
+    },
+    {
+      "id": "mading_kelas_4",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_4.png",
+      "source": "sesi_2/s2_04.png",
+      "width": 768,
+      "height": 432,
+      "size_kb": 182.1
+    },
+    {
+      "id": "mading_kelas_5",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_5.png",
+      "source": "sesi_2/s2_05.png",
+      "width": 768,
+      "height": 432,
+      "size_kb": 177.0
+    },
+    {
+      "id": "mading_kelas_6",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_kelas_6.png",
+      "source": "sesi_2/s2_06.png",
+      "width": 768,
+      "height": 432,
+      "size_kb": 171.4
+    },
+    {
+      "id": "mading_perpus",
+      "category": "mading",
+      "path": "assets/generated_2d/mading/mading_perpus.png",
+      "source": "sesi_2/s2_07.png",
+      "width": 768,
+      "height": 432,
+      "size_kb": 171.9
+    },
+    {
+      "id": "karya_k1_apel",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_apel.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 51.9
+    },
+    {
+      "id": "karya_k1_kucing",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_kucing.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 49.2
+    },
+    {
+      "id": "karya_k1_rumah",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_rumah.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 47.7
+    },
+    {
+      "id": "karya_k1_matahari",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_matahari.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 52.4
+    },
+    {
+      "id": "karya_k1_pohon",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_pohon.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 49.1
+    },
+    {
+      "id": "karya_k1_bunga",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k1_bunga.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 48.5
+    },
+    {
+      "id": "karya_k2_origami_kapal",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k2_origami_kapal.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 44.0
+    },
+    {
+      "id": "karya_k2_kelinci",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k2_kelinci.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 52.5
+    },
+    {
+      "id": "karya_k2_pelangi",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k2_pelangi.png",
+      "source": "sesi_2/s2_08.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 47.3
+    },
+    {
+      "id": "karya_k3_daun",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k3_daun.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 51.0
+    },
+    {
+      "id": "karya_k3_bunga_sepatu",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k3_bunga_sepatu.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 50.4
+    },
+    {
+      "id": "karya_k3_pantai_parangtritis",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k3_pantai_parangtritis.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 45.2
+    },
+    {
+      "id": "karya_k4_batik_parang",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k4_batik_parang.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 59.1
+    },
+    {
+      "id": "karya_k4_kupu_kupu",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k4_kupu_kupu.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 52.3
+    },
+    {
+      "id": "karya_k4_rumah_joglo",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k4_rumah_joglo.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 49.7
+    },
+    {
+      "id": "karya_k4_magnet",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k4_magnet.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 50.3
+    },
+    {
+      "id": "karya_k4_panel_surya",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k4_panel_surya.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 48.9
+    },
+    {
+      "id": "karya_k3_akar_tanaman",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k3_akar_tanaman.png",
+      "source": "sesi_2/s2_09.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 52.1
+    },
+    {
+      "id": "karya_k5_siklus_air",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k5_siklus_air.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 42.9
+    },
+    {
+      "id": "karya_k5_diponegoro",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k5_diponegoro.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 269,
+      "height": 280,
+      "size_kb": 44.5
+    },
+    {
+      "id": "karya_k5_rantai_makanan",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k5_rantai_makanan.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 48.7
+    },
+    {
+      "id": "karya_k6_tata_surya",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k6_tata_surya.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 280,
+      "height": 268,
+      "size_kb": 46.3
+    },
+    {
+      "id": "karya_k6_batik_kawung",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k6_batik_kawung.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 280,
+      "height": 278,
+      "size_kb": 50.8
+    },
+    {
+      "id": "karya_k6_rangkaian_listrik",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k6_rangkaian_listrik.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 280,
+      "height": 268,
+      "size_kb": 46.6
+    },
+    {
+      "id": "karya_k6_bangun_ruang",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k6_bangun_ruang.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 278,
+      "height": 280,
+      "size_kb": 45.2
+    },
+    {
+      "id": "karya_k5_peta_indonesia",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k5_peta_indonesia.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 268,
+      "height": 280,
+      "size_kb": 44.1
+    },
+    {
+      "id": "karya_k6_ornamen_kaligrafi",
+      "category": "karya_siswa",
+      "path": "assets/generated_2d/karya_siswa/karya_k6_ornamen_kaligrafi.png",
+      "source": "sesi_2/s2_10.png",
+      "width": 278,
+      "height": 280,
+      "size_kb": 48.7
+    },
+    {
+      "id": "poster_k1_huruf_az",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k1_huruf_az.png",
+      "source": "sesi_3/s3_01.png",
+      "width": 335,
+      "height": 454,
+      "size_kb": 81.6
+    },
+    {
+      "id": "poster_k1_angka_1_20",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k1_angka_1_20.png",
+      "source": "sesi_3/s3_01.png",
+      "width": 335,
+      "height": 454,
+      "size_kb": 84.5
+    },
+    {
+      "id": "poster_k1_hari_bulan",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k1_hari_bulan.png",
+      "source": "sesi_3/s3_01.png",
+      "width": 335,
+      "height": 454,
+      "size_kb": 82.7
+    },
+    {
+      "id": "poster_k2_bangun_datar",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k2_bangun_datar.png",
+      "source": "sesi_3/s3_01.png",
+      "width": 335,
+      "height": 454,
+      "size_kb": 85.7
+    },
+    {
+      "id": "poster_k3_tabel_perkalian",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k3_tabel_perkalian.png",
+      "source": "sesi_3/s3_02.png",
+      "width": 334,
+      "height": 454,
+      "size_kb": 90.6
+    },
+    {
+      "id": "poster_k3_arah_mata_angin",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k3_arah_mata_angin.png",
+      "source": "sesi_3/s3_02.png",
+      "width": 334,
+      "height": 454,
+      "size_kb": 93.2
+    },
+    {
+      "id": "poster_k4_pecahan_sudut",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k4_pecahan_sudut.png",
+      "source": "sesi_3/s3_02.png",
+      "width": 333,
+      "height": 454,
+      "size_kb": 85.1
+    },
+    {
+      "id": "poster_k4_daur_hidup",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k4_daur_hidup.png",
+      "source": "sesi_3/s3_02.png",
+      "width": 333,
+      "height": 454,
+      "size_kb": 94.2
+    },
+    {
+      "id": "poster_k5_sistem_pencernaan",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k5_sistem_pencernaan.png",
+      "source": "sesi_3/s3_03.png",
+      "width": 340,
+      "height": 450,
+      "size_kb": 89.0
+    },
+    {
+      "id": "poster_k5_rantai_makanan",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k5_rantai_makanan.png",
+      "source": "sesi_3/s3_03.png",
+      "width": 340,
+      "height": 449,
+      "size_kb": 79.9
+    },
+    {
+      "id": "poster_k5_peta_indonesia",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k5_peta_indonesia.png",
+      "source": "sesi_3/s3_03.png",
+      "width": 340,
+      "height": 450,
+      "size_kb": 102.4
+    },
+    {
+      "id": "poster_k6_tata_surya",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k6_tata_surya.png",
+      "source": "sesi_3/s3_03.png",
+      "width": 340,
+      "height": 449,
+      "size_kb": 88.5
+    },
+    {
+      "id": "poster_k6_aksara_jawa",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k6_aksara_jawa.png",
+      "source": "sesi_3/s3_04.png",
+      "width": 318,
+      "height": 454,
+      "size_kb": 93.0
+    },
+    {
+      "id": "poster_k6_rumus_luas_volume",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k6_rumus_luas_volume.png",
+      "source": "sesi_3/s3_04.png",
+      "width": 318,
+      "height": 454,
+      "size_kb": 79.3
+    },
+    {
+      "id": "poster_pancasila",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_pancasila.png",
+      "source": "sesi_3/s3_04.png",
+      "width": 319,
+      "height": 454,
+      "size_kb": 89.3
+    },
+    {
+      "id": "poster_k6_target_tka_2026",
+      "category": "posters_kelas",
+      "path": "assets/generated_2d/posters_kelas/poster_k6_target_tka_2026.png",
+      "source": "sesi_3/s3_04.png",
+      "width": 317,
+      "height": 454,
+      "size_kb": 92.3
+    },
+    {
+      "id": "poster_mushola_bismillah",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_mushola_bismillah.png",
+      "source": "sesi_3/s3_05.png",
+      "width": 328,
+      "height": 454,
+      "size_kb": 94.5
+    },
+    {
+      "id": "poster_mushola_tata_wudhu",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_mushola_tata_wudhu.png",
+      "source": "sesi_3/s3_05.png",
+      "width": 329,
+      "height": 454,
+      "size_kb": 90.8
+    },
+    {
+      "id": "poster_mushola_tata_sholat",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_mushola_tata_sholat.png",
+      "source": "sesi_3/s3_05.png",
+      "width": 328,
+      "height": 454,
+      "size_kb": 81.1
+    },
+    {
+      "id": "poster_mushola_doa_belajar",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_mushola_doa_belajar.png",
+      "source": "sesi_3/s3_05.png",
+      "width": 329,
+      "height": 454,
+      "size_kb": 94.0
+    },
+    {
+      "id": "poster_uks_cuci_tangan",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_uks_cuci_tangan.png",
+      "source": "sesi_3/s3_06.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 96.5
+    },
+    {
+      "id": "poster_uks_isi_piringku",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_uks_isi_piringku.png",
+      "source": "sesi_3/s3_06.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 84.8
+    },
+    {
+      "id": "poster_uks_kotak_p3k",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_uks_kotak_p3k.png",
+      "source": "sesi_3/s3_06.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 88.8
+    },
+    {
+      "id": "poster_uks_kebersihan_gigi",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_uks_kebersihan_gigi.png",
+      "source": "sesi_3/s3_06.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 88.4
+    },
+    {
+      "id": "poster_kantin_menu_sehat",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_kantin_menu_sehat.png",
+      "source": "sesi_3/s3_07.png",
+      "width": 324,
+      "height": 454,
+      "size_kb": 93.6
+    },
+    {
+      "id": "poster_dapur_pangan_aman",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_dapur_pangan_aman.png",
+      "source": "sesi_3/s3_07.png",
+      "width": 324,
+      "height": 454,
+      "size_kb": 89.9
+    },
+    {
+      "id": "poster_kantin_pilah_sampah",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_kantin_pilah_sampah.png",
+      "source": "sesi_3/s3_07.png",
+      "width": 324,
+      "height": 454,
+      "size_kb": 82.7
+    },
+    {
+      "id": "poster_hemat_air_listrik",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_hemat_air_listrik.png",
+      "source": "sesi_3/s3_07.png",
+      "width": 324,
+      "height": 454,
+      "size_kb": 90.2
+    },
+    {
+      "id": "poster_guru_visi_misi",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_guru_visi_misi.png",
+      "source": "sesi_3/s3_08.png",
+      "width": 328,
+      "height": 454,
+      "size_kb": 95.6
+    },
+    {
+      "id": "poster_guru_struktur_organisasi",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_guru_struktur_organisasi.png",
+      "source": "sesi_3/s3_08.png",
+      "width": 329,
+      "height": 454,
+      "size_kb": 86.3
+    },
+    {
+      "id": "poster_pjok_pemanasan",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_pjok_pemanasan.png",
+      "source": "sesi_3/s3_08.png",
+      "width": 329,
+      "height": 454,
+      "size_kb": 88.7
+    },
+    {
+      "id": "poster_lab_keselamatan_ipa",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_lab_keselamatan_ipa.png",
+      "source": "sesi_3/s3_08.png",
+      "width": 329,
+      "height": 454,
+      "size_kb": 85.0
+    },
+    {
+      "id": "poster_budaya_rumah_joglo",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_budaya_rumah_joglo.png",
+      "source": "sesi_3/s3_09.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 86.5
+    },
+    {
+      "id": "poster_budaya_batik_parang",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_budaya_batik_parang.png",
+      "source": "sesi_3/s3_09.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 98.0
+    },
+    {
+      "id": "poster_budaya_batik_kawung",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_budaya_batik_kawung.png",
+      "source": "sesi_3/s3_09.png",
+      "width": 330,
+      "height": 454,
+      "size_kb": 101.1
+    },
+    {
+      "id": "poster_budaya_gamelan_jawa",
+      "category": "posters_ruangan",
+      "path": "assets/generated_2d/posters_ruangan/poster_budaya_gamelan_jawa.png",
+      "source": "sesi_3/s3_09.png",
+      "width": 331,
+      "height": 454,
+      "size_kb": 88.4
+    },
+    {
+      "id": "mural_made_by_ade7",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/mural_made_by_ade7.png",
+      "source": "sesi_3/s3_10.png",
+      "width": 864,
+      "height": 288,
+      "size_kb": 105.2
+    },
+    {
+      "id": "spanduk_selamat_datang",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/spanduk_selamat_datang.png",
+      "source": "sesi_4/s4_01.png",
+      "width": 821,
+      "height": 352,
+      "size_kb": 140.0
+    },
+    {
+      "id": "spanduk_sekolah_ramah_anak",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/spanduk_sekolah_ramah_anak.png",
+      "source": "sesi_4/s4_02.png",
+      "width": 864,
+      "height": 288,
+      "size_kb": 140.3
+    },
+    {
+      "id": "papan_toko_mbak_sati",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_toko_mbak_sati.png",
+      "source": "sesi_4/s4_03.png",
+      "width": 480,
+      "height": 239,
+      "size_kb": 68.0
+    },
+    {
+      "id": "papan_nana_pancing",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_nana_pancing.png",
+      "source": "sesi_4/s4_03.png",
+      "width": 480,
+      "height": 238,
+      "size_kb": 72.7
+    },
+    {
+      "id": "papan_warung_pojok",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_warung_pojok.png",
+      "source": "sesi_4/s4_03.png",
+      "width": 480,
+      "height": 238,
+      "size_kb": 67.6
+    },
+    {
+      "id": "papan_suro_garage",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_suro_garage.png",
+      "source": "sesi_4/s4_03.png",
+      "width": 480,
+      "height": 237,
+      "size_kb": 67.3
+    },
+    {
+      "id": "papan_bengkel_las",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_bengkel_las.png",
+      "source": "sesi_4/s4_04.png",
+      "width": 480,
+      "height": 240,
+      "size_kb": 66.1
+    },
+    {
+      "id": "papan_pos_ronda",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_pos_ronda.png",
+      "source": "sesi_4/s4_04.png",
+      "width": 480,
+      "height": 241,
+      "size_kb": 72.6
+    },
+    {
+      "id": "papan_batas_dusun",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/papan_batas_dusun.png",
+      "source": "sesi_4/s4_04.png",
+      "width": 480,
+      "height": 241,
+      "size_kb": 73.6
+    },
+    {
+      "id": "rambu_kawasan_sekolah",
+      "category": "banners_dan_papan",
+      "path": "assets/generated_2d/banners_dan_papan/rambu_kawasan_sekolah.png",
+      "source": "sesi_4/s4_04.png",
+      "width": 480,
+      "height": 243,
+      "size_kb": 72.2
+    },
+    {
+      "id": "ilus_cerita_rawa_pening",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_rawa_pening.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 33.8
+    },
+    {
+      "id": "ilus_cerita_kancil_buaya",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_kancil_buaya.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 43.1
+    },
+    {
+      "id": "ilus_cerita_timun_mas",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_timun_mas.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 40.8
+    },
+    {
+      "id": "ilus_cerita_prambanan",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_prambanan.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 43.5
+    },
+    {
+      "id": "ilus_cerita_lutung_kasarung",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_lutung_kasarung.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 45.8
+    },
+    {
+      "id": "ilus_cerita_diponegoro",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_diponegoro.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 40.4
+    },
+    {
+      "id": "ilus_cerita_ki_hajar",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_ki_hajar.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 49.0
+    },
+    {
+      "id": "ilus_cerita_parangtritis",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_parangtritis.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 36.4
+    },
+    {
+      "id": "ilus_cerita_sawah_cimpon",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_cerita_sawah_cimpon.png",
+      "source": "sesi_4/s4_05.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 41.8
+    },
+    {
+      "id": "ilus_mapel_pecahan_pizza",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_pecahan_pizza.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 45.0
+    },
+    {
+      "id": "ilus_mapel_jam_0730",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_jam_0730.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 49.2
+    },
+    {
+      "id": "ilus_mapel_bangun_datar",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_bangun_datar.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 44.8
+    },
+    {
+      "id": "ilus_mapel_siklus_air",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_siklus_air.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 41.7
+    },
+    {
+      "id": "ilus_mapel_tata_surya",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_tata_surya.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 279,
+      "size_kb": 50.2
+    },
+    {
+      "id": "ilus_mapel_magnet",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_magnet.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 279,
+      "height": 280,
+      "size_kb": 46.8
+    },
+    {
+      "id": "ilus_mapel_rangkaian_listrik",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_rangkaian_listrik.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 42.8
+    },
+    {
+      "id": "ilus_mapel_pencernaan",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_pencernaan.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 49.6
+    },
+    {
+      "id": "ilus_mapel_hewan_endemik",
+      "category": "ilustrasi_buku",
+      "path": "assets/generated_2d/ilustrasi_buku/ilus_mapel_hewan_endemik.png",
+      "source": "sesi_4/s4_06.png",
+      "width": 280,
+      "height": 280,
+      "size_kb": 47.3
+    },
+    {
+      "id": "tex_keramik_kelas_krem",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_keramik_kelas_krem.png",
+      "source": "sesi_4/s4_07.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 113.0
+    },
+    {
+      "id": "tex_paving_halaman",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_paving_halaman.png",
+      "source": "sesi_4/s4_07.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 123.2
+    },
+    {
+      "id": "tex_aspal_jalan_desa",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_aspal_jalan_desa.png",
+      "source": "sesi_4/s4_07.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 124.2
+    },
+    {
+      "id": "tex_lantai_kayu_jati",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_lantai_kayu_jati.png",
+      "source": "sesi_4/s4_07.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 103.6
+    },
+    {
+      "id": "tex_genteng_terracotta",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_genteng_terracotta.png",
+      "source": "sesi_4/s4_08.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 102.3
+    },
+    {
+      "id": "tex_dinding_mint_sekolah",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_dinding_mint_sekolah.png",
+      "source": "sesi_4/s4_08.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 118.2
+    },
+    {
+      "id": "tex_bata_merah_desa",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_bata_merah_desa.png",
+      "source": "sesi_4/s4_08.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 106.6
+    },
+    {
+      "id": "tex_anyaman_bambu_gedek",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_anyaman_bambu_gedek.png",
+      "source": "sesi_4/s4_08.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 121.7
+    },
+    {
+      "id": "tex_sawah_padi_hijau",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_sawah_padi_hijau.png",
+      "source": "sesi_4/s4_09.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 112.1
+    },
+    {
+      "id": "tex_rumput_halaman",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_rumput_halaman.png",
+      "source": "sesi_4/s4_09.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 123.5
+    },
+    {
+      "id": "tex_tanah_kebun_cokelat",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_tanah_kebun_cokelat.png",
+      "source": "sesi_4/s4_09.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 124.9
+    },
+    {
+      "id": "tex_semak_daun_tropis",
+      "category": "textures_seamless",
+      "path": "assets/generated_2d/textures_seamless/tex_semak_daun_tropis.png",
+      "source": "sesi_4/s4_09.png",
+      "width": 384,
+      "height": 384,
+      "size_kb": 120.8
+    },
+    {
+      "id": "prop_jam_dinding_0700",
+      "category": "props_2d",
+      "path": "assets/generated_2d/props_2d/prop_jam_dinding_0700.png",
+      "source": "sesi_4/s4_10.png",
+      "width": 320,
+      "height": 320,
+      "size_kb": 58.7
+    },
+    {
+      "id": "prop_kalender_dinding",
+      "category": "props_2d",
+      "path": "assets/generated_2d/props_2d/prop_kalender_dinding.png",
+      "source": "sesi_4/s4_10.png",
+      "width": 320,
+      "height": 320,
+      "size_kb": 51.4
+    },
+    {
+      "id": "prop_papan_tulis_semangat",
+      "category": "props_2d",
+      "path": "assets/generated_2d/props_2d/prop_papan_tulis_semangat.png",
+      "source": "sesi_4/s4_10.png",
+      "width": 320,
+      "height": 320,
+      "size_kb": 53.5
+    },
+    {
+      "id": "prop_pelat_motor_ab2026sd",
+      "category": "props_2d",
+      "path": "assets/generated_2d/props_2d/prop_pelat_motor_ab2026sd.png",
+      "source": "sesi_4/s4_10.png",
+      "width": 320,
+      "height": 320,
+      "size_kb": 55.8
+    }
+  ]
+}
