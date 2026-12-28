@@ -7,8 +7,53 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 
 local MapUtils = require(script.Parent.MapUtils)
+
+local function applySignImage(
+	part: BasePart,
+	face: Enum.NormalId,
+	assetId: string,
+	bg: Color3?
+): boolean
+	if assetId == "" then
+		return false
+	end
+
+	for _, child in ipairs(part:GetChildren()) do
+		if child:IsA("SurfaceGui") and child.Face == face then
+			child:Destroy()
+		end
+	end
+
+	if bg ~= nil then
+		part.Color = bg
+	end
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "SignImageGui_" .. face.Name
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 64
+	gui.LightInfluence = 0.25
+	gui.AlwaysOnTop = false
+	gui.Parent = part
+
+	local img = Instance.new("ImageLabel")
+	img.Name = "SignImage"
+	img.Size = UDim2.fromScale(1, 1)
+	img.BackgroundTransparency = if bg ~= nil then 0 else 1
+	if bg ~= nil then
+		img.BackgroundColor3 = bg
+	end
+	img.BorderSizePixel = 0
+	img.Image = assetId
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = gui
+
+	return true
+end
 
 local NeighborhoodBuilder = {}
 
@@ -1545,7 +1590,7 @@ local function buildRoadSign(parent: Instance, xM: number, baseYM: number, zM: n
 		Enum.Material.SmoothPlastic,
 		false
 	)
-	MapUtils.makeSign(
+	local board = MapUtils.makeSign(
 		sign,
 		"Board",
 		Vector3.new(0.05 * STUDS, 0.62 * STUDS, 1.56 * STUDS),
@@ -1555,6 +1600,12 @@ local function buildRoadSign(parent: Instance, xM: number, baseYM: number, zM: n
 		"DUSUN CIMPON\nTIRTOSARI - KRETEK",
 		Enum.NormalId.Left,
 		Enum.Font.GothamBold
+	)
+	applySignImage(
+		board,
+		Enum.NormalId.Left,
+		AssetIds.BannersDanPapan.rambu_kawasan_sekolah,
+		Color3.fromRGB(252, 212, 34)
 	)
 end
 
@@ -4027,7 +4078,7 @@ local function buildSuroGarage(
 		PALETTE_EXTRA.GarageWall,
 		SchoolPalette.Materials.Wall
 	)
-	MapUtils.makeSign(
+	local garageSign = MapUtils.makeSign(
 		model,
 		"GarageSign",
 		Vector3.new(0.12 * STUDS, 0.78 * STUDS, 4.6 * STUDS),
@@ -4037,6 +4088,12 @@ local function buildSuroGarage(
 		"SURO GARAGE",
 		Enum.NormalId.Left,
 		Enum.Font.GothamBlack
+	)
+	applySignImage(
+		garageSign,
+		Enum.NormalId.Left,
+		AssetIds.BannersDanPapan.papan_suro_garage,
+		Color3.fromRGB(29, 30, 28)
 	)
 end
 
@@ -4225,7 +4282,7 @@ local function buildBengkelLasElektronik(
 		PALETTE_EXTRA.HouseWallBlueGrey,
 		SchoolPalette.Materials.Wall
 	)
-	MapUtils.makeSign(
+	local bengkelSign = MapUtils.makeSign(
 		model,
 		"BengkelSign",
 		Vector3.new(0.14 * STUDS, 0.95 * STUDS, 5.6 * STUDS),
@@ -4235,6 +4292,12 @@ local function buildBengkelLasElektronik(
 		"BENGKEL LAS & SERVIS ELEKTRONIK",
 		Enum.NormalId.Left,
 		Enum.Font.GothamBlack
+	)
+	applySignImage(
+		bengkelSign,
+		Enum.NormalId.Left,
+		AssetIds.BannersDanPapan.papan_bengkel_las,
+		Color3.fromRGB(224, 224, 220)
 	)
 end
 

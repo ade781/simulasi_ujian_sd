@@ -5,8 +5,53 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 
 local MapUtils = require(script.Parent.MapUtils)
+
+local function applySignImage(
+	part: BasePart,
+	face: Enum.NormalId,
+	assetId: string,
+	bg: Color3?
+): boolean
+	if assetId == "" then
+		return false
+	end
+
+	for _, child in ipairs(part:GetChildren()) do
+		if child:IsA("SurfaceGui") and child.Face == face then
+			child:Destroy()
+		end
+	end
+
+	if bg ~= nil then
+		part.Color = bg
+	end
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "SignImageGui_" .. face.Name
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 64
+	gui.LightInfluence = 0.25
+	gui.AlwaysOnTop = false
+	gui.Parent = part
+
+	local img = Instance.new("ImageLabel")
+	img.Name = "SignImage"
+	img.Size = UDim2.fromScale(1, 1)
+	img.BackgroundTransparency = if bg ~= nil then 0 else 1
+	if bg ~= nil then
+		img.BackgroundColor3 = bg
+	end
+	img.BorderSizePixel = 0
+	img.Image = assetId
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = gui
+
+	return true
+end
 
 local ExteriorBuilder = {}
 
@@ -2595,7 +2640,9 @@ local function buildIdentitySigns(
 		z2: number,
 		textColor: Color3,
 		text: string,
-		hasSraTriStripe: boolean
+		hasSraTriStripe: boolean,
+		imageId: string?,
+		imageBg: Color3?
 	)
 		local m = Instance.new("Model")
 		m.Name = name
@@ -2662,7 +2709,7 @@ local function buildIdentitySigns(
 		)
 
 		-- East-facing (+X) crisp white signboard facing the road
-		MapUtils.makeSign(
+		local boardFace = MapUtils.makeSign(
 			m,
 			"BoardFace",
 			Vector3.new(0.04 * STUDS, heightM * STUDS, widthM * STUDS),
@@ -2673,8 +2720,11 @@ local function buildIdentitySigns(
 			Enum.NormalId.Right,
 			Enum.Font.GothamBold
 		)
+		local hasImage = if imageId ~= nil
+			then applySignImage(boardFace, Enum.NormalId.Right, imageId, imageBg)
+			else false
 
-		if hasSraTriStripe then
+		if hasSraTriStripe and not hasImage then
 			local segW = widthM / 3
 			local stripeY = bottomY + heightM - 0.085
 			local stripeH = 0.085
@@ -2716,6 +2766,8 @@ local function buildIdentitySigns(
 			color = SchoolPalette.Exterior.FadedRedText,
 			text = "SEKOLAH RAMAH ANAK\nSD NEGERI CIMPON",
 			triStripe = true,
+			imageId = AssetIds.BannersDanPapan.spanduk_sekolah_ramah_anak,
+			imageBg = Color3.fromRGB(247, 239, 225),
 		},
 		{
 			name = "Sign3_TPUKS",
@@ -2740,7 +2792,7 @@ local function buildIdentitySigns(
 	for i, s in ipairs(signs) do
 		local z1 = rowNorthZ + (i - 1) * (boardW + gap)
 		local z2 = z1 + boardW
-		makeContiguousSign(s.name, z1, z2, s.color, s.text, s.triStripe)
+		makeContiguousSign(s.name, z1, z2, s.color, s.text, s.triStripe, s.imageId, s.imageBg)
 	end
 end
 

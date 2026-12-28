@@ -5,8 +5,53 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 
 local MapUtils = require(script.Parent.MapUtils)
+
+local function applySignImage(
+	part: BasePart,
+	face: Enum.NormalId,
+	assetId: string,
+	bg: Color3?
+): boolean
+	if assetId == "" then
+		return false
+	end
+
+	for _, child in ipairs(part:GetChildren()) do
+		if child:IsA("SurfaceGui") and child.Face == face then
+			child:Destroy()
+		end
+	end
+
+	if bg ~= nil then
+		part.Color = bg
+	end
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "SignImageGui_" .. face.Name
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 64
+	gui.LightInfluence = 0.25
+	gui.AlwaysOnTop = false
+	gui.Parent = part
+
+	local img = Instance.new("ImageLabel")
+	img.Name = "SignImage"
+	img.Size = UDim2.fromScale(1, 1)
+	img.BackgroundTransparency = if bg ~= nil then 0 else 1
+	if bg ~= nil then
+		img.BackgroundColor3 = bg
+	end
+	img.BorderSizePixel = 0
+	img.Image = assetId
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = gui
+
+	return true
+end
 
 local HorizonBuilder = {}
 
@@ -398,6 +443,17 @@ local function buildTreelinePerimeter(parent: Folder): ()
 end
 
 local function attachGateSignGui(board: Part, face: Enum.NormalId): ()
+	if
+		applySignImage(
+			board,
+			face,
+			AssetIds.BannersDanPapan.papan_batas_dusun,
+			Color3.fromRGB(101, 46, 20)
+		)
+	then
+		return
+	end
+
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = face
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud

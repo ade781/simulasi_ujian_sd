@@ -5,8 +5,53 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 
 local MapUtils = require(script.Parent.MapUtils)
+
+local function applySignImage(
+	part: BasePart,
+	face: Enum.NormalId,
+	assetId: string,
+	bg: Color3?
+): boolean
+	if assetId == "" then
+		return false
+	end
+
+	for _, child in ipairs(part:GetChildren()) do
+		if child:IsA("SurfaceGui") and child.Face == face then
+			child:Destroy()
+		end
+	end
+
+	if bg ~= nil then
+		part.Color = bg
+	end
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "SignImageGui_" .. face.Name
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 64
+	gui.LightInfluence = 0.25
+	gui.AlwaysOnTop = false
+	gui.Parent = part
+
+	local img = Instance.new("ImageLabel")
+	img.Name = "SignImage"
+	img.Size = UDim2.fromScale(1, 1)
+	img.BackgroundTransparency = if bg ~= nil then 0 else 1
+	if bg ~= nil then
+		img.BackgroundColor3 = bg
+	end
+	img.BorderSizePixel = 0
+	img.Image = assetId
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = gui
+
+	return true
+end
 
 local STUDS = Config.STUDS_PER_METER
 local DEFAULT_ELEV = Config.FLOOR_ELEVATION_M
@@ -2560,7 +2605,7 @@ local function buildSelasarTengah(parent: Folder, denah: any, wingEaveY: number)
 		SchoolPalette.Materials.Iron,
 		false
 	)
-	MapUtils.makeSign(
+	local creatorPlaque = MapUtils.makeSign(
 		model,
 		"CreatorPlaqueADE7",
 		Vector3.new(creditT * STUDS, creditH * STUDS, creditW * STUDS),
@@ -2570,6 +2615,12 @@ local function buildSelasarTengah(parent: Folder, denah: any, wingEaveY: number)
 		Config.CREATOR_CREDIT,
 		Enum.NormalId.Right,
 		Enum.Font.GothamBlack
+	)
+	applySignImage(
+		creatorPlaque,
+		Enum.NormalId.Right,
+		AssetIds.BannersDanPapan.mural_made_by_ade7,
+		Color3.fromRGB(198, 227, 204)
 	)
 	-- Steel mount brackets attaching plaque firmly behind it to the eave header beam
 	for _, dz in ipairs({ -creditW * 0.34, creditW * 0.34 }) do
@@ -4766,7 +4817,7 @@ local function buildLibrary(parent: Folder, denah: any)
 	end
 
 	-- Sign facing North onto courtyard
-	MapUtils.makeSign(
+	local librarySign = MapUtils.makeSign(
 		model,
 		"LibrarySignNorth",
 		Vector3.new(3.10 * STUDS, 0.44 * STUDS, 0.08 * STUDS),
@@ -4779,6 +4830,12 @@ local function buildLibrary(parent: Folder, denah: any)
 		SchoolPalette.Exterior.SignTextBlue,
 		"PERPUSTAKAAN TUNAS ILMU",
 		Enum.NormalId.Front
+	)
+	applySignImage(
+		librarySign,
+		Enum.NormalId.Front,
+		AssetIds.LibrarySigns.banner_perpustakaan_tunas_ilmu,
+		Color3.fromRGB(238, 232, 206)
 	)
 
 	-- 4 dark grey concrete steps with sloped side cheeks on North entrance
@@ -5136,34 +5193,43 @@ local function buildBikeParking(parent: Folder, denah: any)
 		false,
 		1
 	)
-	local sGui = Instance.new("SurfaceGui")
-	sGui.Face = Enum.NormalId.Back
-	sGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	sGui.PixelsPerStud = 35
-	sGui.AlwaysOnTop = false
-	sGui.Parent = southSignBoard
+	if
+		not applySignImage(
+			southSignBoard,
+			Enum.NormalId.Back,
+			AssetIds.BannersDanPapan.spanduk_selamat_datang,
+			nil
+		)
+	then
+		local sGui = Instance.new("SurfaceGui")
+		sGui.Face = Enum.NormalId.Back
+		sGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sGui.PixelsPerStud = 35
+		sGui.AlwaysOnTop = false
+		sGui.Parent = southSignBoard
 
-	local line1 = Instance.new("TextLabel")
-	line1.Name = "Line1"
-	line1.Size = UDim2.fromScale(0.94, 0.46)
-	line1.Position = UDim2.fromScale(0.03, 0.04)
-	line1.BackgroundTransparency = 1
-	line1.Text = "SELAMAT DATANG"
-	line1.TextColor3 = SchoolPalette.Exterior.FadedRedText
-	line1.TextScaled = true
-	line1.Font = Enum.Font.GothamBlack
-	line1.Parent = sGui
+		local line1 = Instance.new("TextLabel")
+		line1.Name = "Line1"
+		line1.Size = UDim2.fromScale(0.94, 0.46)
+		line1.Position = UDim2.fromScale(0.03, 0.04)
+		line1.BackgroundTransparency = 1
+		line1.Text = "SELAMAT DATANG"
+		line1.TextColor3 = SchoolPalette.Exterior.FadedRedText
+		line1.TextScaled = true
+		line1.Font = Enum.Font.GothamBlack
+		line1.Parent = sGui
 
-	local line2 = Instance.new("TextLabel")
-	line2.Name = "Line2"
-	line2.Size = UDim2.fromScale(0.90, 0.44)
-	line2.Position = UDim2.fromScale(0.05, 0.50)
-	line2.BackgroundTransparency = 1
-	line2.Text = "DI SDN CIMPON"
-	line2.TextColor3 = Color3.fromRGB(72, 102, 130)
-	line2.TextScaled = true
-	line2.Font = Enum.Font.GothamBlack
-	line2.Parent = sGui
+		local line2 = Instance.new("TextLabel")
+		line2.Name = "Line2"
+		line2.Size = UDim2.fromScale(0.90, 0.44)
+		line2.Position = UDim2.fromScale(0.05, 0.50)
+		line2.BackgroundTransparency = 1
+		line2.Text = "DI SDN CIMPON"
+		line2.TextColor3 = Color3.fromRGB(72, 102, 130)
+		line2.TextScaled = true
+		line2.Font = Enum.Font.GothamBlack
+		line2.Parent = sGui
+	end
 
 	-- Low protective wheel curb on West end (North side stays open for bike entry)
 	MapUtils.makeBoxM(

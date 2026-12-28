@@ -226,12 +226,18 @@ local leftPage1IconHost: Frame? = nil
 local leftPage1TitleLabel: TextLabel? = nil
 local leftPage1MetaLabel: TextLabel? = nil
 local leftChapterLabel: TextLabel? = nil
+local leftIllusFrame: Frame? = nil
+local leftIllusImage: ImageLabel? = nil
+local leftIllusCaption: TextLabel? = nil
 local leftBodyLabel: TextLabel? = nil
 local leftPageNumLabel: TextLabel? = nil
 local leftRibbon: Frame? = nil
 local rightScroll: ScrollingFrame? = nil
 local rightRunningHeaderLabel: TextLabel? = nil
 local rightChapterLabel: TextLabel? = nil
+local rightIllusFrame: Frame? = nil
+local rightIllusImage: ImageLabel? = nil
+local rightIllusCaption: TextLabel? = nil
 local rightBodyLabel: TextLabel? = nil
 local rightPageNumLabel: TextLabel? = nil
 local rightRibbon: Frame? = nil
@@ -2086,6 +2092,39 @@ local function getBookCoverAssetId(coverKey: string): string
 	return ""
 end
 
+local BOOK_ILLUSTRATIONS: { [string]: string } = {
+	rawa_pening = AssetIds.IlustrasiBuku.ilus_cerita_rawa_pening,
+	kancil_opak = AssetIds.IlustrasiBuku.ilus_cerita_kancil_buaya,
+	timun_mas = AssetIds.IlustrasiBuku.ilus_cerita_timun_mas,
+	roro_jonggrang = AssetIds.IlustrasiBuku.ilus_cerita_prambanan,
+	lutung_kasarung = AssetIds.IlustrasiBuku.ilus_cerita_lutung_kasarung,
+	diponegoro = AssetIds.IlustrasiBuku.ilus_cerita_diponegoro,
+	ki_hajar_dewantara = AssetIds.IlustrasiBuku.ilus_cerita_ki_hajar,
+	parangtritis = AssetIds.IlustrasiBuku.ilus_cerita_parangtritis,
+	rara_cimpon = AssetIds.IlustrasiBuku.ilus_cerita_sawah_cimpon,
+	buku_pecahan_bangun = AssetIds.IlustrasiBuku.ilus_mapel_pecahan_pizza,
+	buku_perkalian_pembagian = AssetIds.IlustrasiBuku.ilus_mapel_jam_0730,
+	proses_hujan = AssetIds.IlustrasiBuku.ilus_mapel_siklus_air,
+	tata_surya = AssetIds.IlustrasiBuku.ilus_mapel_tata_surya,
+	buku_energi_magnet = AssetIds.IlustrasiBuku.ilus_mapel_magnet,
+	buku_tubuh_kita = AssetIds.IlustrasiBuku.ilus_mapel_pencernaan,
+	hewan_endemik = AssetIds.IlustrasiBuku.ilus_mapel_hewan_endemik,
+	buku_seni_gamelan = AssetIds.PostersRuangan.poster_budaya_gamelan_jawa,
+	batik_parang = AssetIds.PostersRuangan.poster_budaya_batik_parang,
+	buku_wudhu_sholat = AssetIds.PostersRuangan.poster_mushola_tata_wudhu,
+	buku_aksara_jawa = AssetIds.PostersKelas.poster_k6_aksara_jawa,
+	buku_pancasila_bhinneka = AssetIds.PostersKelas.poster_pancasila,
+	gizi_seimbang = AssetIds.PostersRuangan.poster_uks_isi_piringku,
+	buku_olahraga_pjok = AssetIds.PostersRuangan.poster_pjok_pemanasan,
+}
+
+local function getBookIllustrationAssetId(bookId: string): string
+	if bookId == "" then
+		return ""
+	end
+	return normalizeAssetId(BOOK_ILLUSTRATIONS[bookId])
+end
+
 local function parseColor(raw: any, fallbackIndex: number): Color3
 	if typeof(raw) == "Color3" then
 		return raw
@@ -2814,9 +2853,52 @@ local function renderReaderPage(): ()
 			if leftPage1IconHost then
 				clearChildren(leftPage1IconHost)
 				leftPage1IconHost.BackgroundColor3 = book.coverColor
-				buildProceduralCoverArt(leftPage1IconHost, book, 16, true)
+				local miniCoverAssetId = getBookCoverAssetId(book.coverKey)
+				if miniCoverAssetId ~= "" then
+					local miniImg = Instance.new("ImageLabel")
+					miniImg.Name = "MiniCoverImage"
+					miniImg.Size = UDim2.fromScale(1, 1)
+					miniImg.BackgroundTransparency = 1
+					miniImg.Image = miniCoverAssetId
+					miniImg.ScaleType = Enum.ScaleType.Crop
+					miniImg.ZIndex = 17
+					miniImg.Parent = leftPage1IconHost
+				else
+					buildProceduralCoverArt(leftPage1IconHost, book, 16, true)
+				end
 			end
 		end
+	end
+
+	-- Page 1 illustration: right page in two-page spread, left page in single-page mode (or 1-page book)
+	local illusAssetId = getBookIllustrationAssetId(book.id)
+	local showIllusOnLeft = (currentPageIndex == 1)
+		and (illusAssetId ~= "")
+		and ((not spread) or not hasRightPage)
+	local showIllusOnRight = spread
+		and hasRightPage
+		and (currentPageIndex == 1)
+		and (illusAssetId ~= "")
+	local illusCaptionText = "Ilustrasi: " .. book.title
+
+	if leftIllusFrame then
+		leftIllusFrame.Visible = showIllusOnLeft
+	end
+	if leftIllusImage then
+		leftIllusImage.Image = if showIllusOnLeft then illusAssetId else ""
+	end
+	if leftIllusCaption then
+		leftIllusCaption.Text = if showIllusOnLeft then illusCaptionText else ""
+	end
+
+	if rightIllusFrame then
+		rightIllusFrame.Visible = showIllusOnRight
+	end
+	if rightIllusImage then
+		rightIllusImage.Image = if showIllusOnRight then illusAssetId else ""
+	end
+	if rightIllusCaption then
+		rightIllusCaption.Text = if showIllusOnRight then illusCaptionText else ""
 	end
 
 	-- Populate left page
@@ -3187,53 +3269,57 @@ local function buildShelfCards(): ()
 		)
 		card.Parent = slot
 
-		-- Rich procedural vector illustration filling the cover
-		buildProceduralCoverArt(card, book, 5, false)
-
-		-- Optional uploaded cover artwork layered cleanly ONLY when AssetIds.BookCovers has a non-empty ID
+		-- Use uploaded illustrated cover PNG directly when available so titles are never double-rendered
 		local coverAssetId = getBookCoverAssetId(book.coverKey)
-		if coverAssetId ~= "" then
+		local hasCoverImage = (coverAssetId ~= "")
+
+		if hasCoverImage then
 			local coverImg = Instance.new("ImageLabel")
 			coverImg.Name = "CoverImage"
 			coverImg.Size = UDim2.fromScale(1, 1)
 			coverImg.BackgroundTransparency = 1
 			coverImg.Image = coverAssetId
 			coverImg.ScaleType = Enum.ScaleType.Crop
-			coverImg.ZIndex = 12
+			coverImg.ZIndex = 5
 			coverImg.Parent = card
+		else
+			-- Rich procedural vector illustration filling the cover (fallback when no uploaded PNG exists)
+			buildProceduralCoverArt(card, book, 5, false)
+
+			-- Deepened bottom gradient scrim so the title & category pill always stay super readable
+			local scrim = Instance.new("Frame")
+			scrim.Name = "BottomScrim"
+			scrim.AnchorPoint = Vector2.new(0, 1)
+			scrim.Position = UDim2.fromScale(0, 1)
+			scrim.Size = UDim2.fromScale(1, 0.46)
+			scrim.BackgroundColor3 = darkenColor(book.coverColor, 0.36)
+			scrim.BorderSizePixel = 0
+			scrim.ZIndex = 13
+			scrim.Parent = card
+
+			local scrimGrad = Instance.new("UIGradient")
+			scrimGrad.Rotation = 90
+			scrimGrad.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 1),
+				NumberSequenceKeypoint.new(0.28, 0.38),
+				NumberSequenceKeypoint.new(1, 0.05),
+			})
+			scrimGrad.Parent = scrim
 		end
 
-		-- Deepened bottom gradient scrim so the title & category pill always stay super readable
-		local scrim = Instance.new("Frame")
-		scrim.Name = "BottomScrim"
-		scrim.AnchorPoint = Vector2.new(0, 1)
-		scrim.Position = UDim2.fromScale(0, 1)
-		scrim.Size = UDim2.fromScale(1, 0.46)
-		scrim.BackgroundColor3 = darkenColor(book.coverColor, 0.36)
-		scrim.BorderSizePixel = 0
-		scrim.ZIndex = 13
-		scrim.Parent = card
-
-		local scrimGrad = Instance.new("UIGradient")
-		scrimGrad.Rotation = 90
-		scrimGrad.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.28, 0.38),
-			NumberSequenceKeypoint.new(1, 0.05),
-		})
-		scrimGrad.Parent = scrim
-
-		-- Realistic vertical hardcover spine on left edge (with highlight ridge & hinge groove)
+		-- Realistic vertical hardcover spine shadow on left edge
+		local spineWidth = if hasCoverImage then 10 else 13
 		local spine = Instance.new("Frame")
 		spine.Name = "BookSpine"
-		spine.Size = UDim2.new(0, 13, 1, 0)
+		spine.Size = UDim2.new(0, spineWidth, 1, 0)
 		spine.BackgroundColor3 = darkenColor(book.coverColor, 0.62)
+		spine.BackgroundTransparency = if hasCoverImage then 0.55 else 0
 		spine.BorderSizePixel = 0
 		spine.ZIndex = 14
 		spine.Parent = card
 
 		local spineHighlight = Instance.new("Frame")
-		spineHighlight.Position = UDim2.fromOffset(10, 0)
+		spineHighlight.Position = UDim2.fromOffset(spineWidth - 3, 0)
 		spineHighlight.Size = UDim2.new(0, 2, 1, 0)
 		spineHighlight.BackgroundColor3 = Colors.White
 		spineHighlight.BackgroundTransparency = 0.72
@@ -3242,7 +3328,7 @@ local function buildShelfCards(): ()
 		spineHighlight.Parent = spine
 
 		local hingeGroove = Instance.new("Frame")
-		hingeGroove.Position = UDim2.fromOffset(12, 0)
+		hingeGroove.Position = UDim2.fromOffset(spineWidth - 1, 0)
 		hingeGroove.Size = UDim2.new(0, 2, 1, 0)
 		hingeGroove.BackgroundColor3 = Color3.new(0, 0, 0)
 		hingeGroove.BackgroundTransparency = 0.65
@@ -3253,71 +3339,13 @@ local function buildShelfCards(): ()
 		-- Subtle cream/gold inner cover decorative border frame
 		local innerBorder = Instance.new("Frame")
 		innerBorder.Name = "GoldCoverFrame"
-		innerBorder.Position = UDim2.fromOffset(18, 6)
-		innerBorder.Size = UDim2.new(1, -24, 1, -12)
+		innerBorder.Position = UDim2.fromOffset(if hasCoverImage then 12 else 18, 6)
+		innerBorder.Size = UDim2.new(1, if hasCoverImage then -18 else -24, 1, -12)
 		innerBorder.BackgroundTransparency = 1
 		innerBorder.ZIndex = 15
 		addCorner(innerBorder, 4)
-		addStroke(innerBorder, Colors.GoldCream, 1, 0.48)
+		addStroke(innerBorder, Colors.GoldCream, 1, if hasCoverImage then 0.62 else 0.48)
 		innerBorder.Parent = card
-
-		-- Top bar on front cover: Grade pill + Page count chip
-		local topRow = Instance.new("Frame")
-		topRow.Name = "CoverTopBar"
-		topRow.Position = UDim2.fromOffset(22, 10)
-		topRow.Size = UDim2.new(1, -30, 0, 20)
-		topRow.BackgroundTransparency = 1
-		topRow.ZIndex = 16
-		topRow.Parent = card
-
-		local gradeTag = Instance.new("Frame")
-		gradeTag.Name = "GradeTag"
-		gradeTag.AutomaticSize = Enum.AutomaticSize.X
-		gradeTag.Size = UDim2.fromOffset(0, 18)
-		gradeTag.BackgroundColor3 = Colors.GradeBadgeBg
-		gradeTag.BorderSizePixel = 0
-		gradeTag.ZIndex = 16
-		addCorner(gradeTag, 4)
-		addPadding(gradeTag, 0, 6, 0, 6)
-		gradeTag.Parent = topRow
-
-		local gradeLbl = makeLabel(
-			gradeTag,
-			book.gradeRange,
-			9,
-			Colors.GradeBadgeText,
-			Enum.Font.GothamBold,
-			Enum.TextXAlignment.Center
-		)
-		gradeLbl.AutomaticSize = Enum.AutomaticSize.X
-		gradeLbl.Size = UDim2.fromScale(0, 1)
-		gradeLbl.ZIndex = 17
-
-		local pagesChip = Instance.new("Frame")
-		pagesChip.Name = "PageCountChip"
-		pagesChip.AnchorPoint = Vector2.new(1, 0)
-		pagesChip.Position = UDim2.fromScale(1, 0)
-		pagesChip.AutomaticSize = Enum.AutomaticSize.X
-		pagesChip.Size = UDim2.fromOffset(0, 18)
-		pagesChip.BackgroundColor3 = Color3.new(0, 0, 0)
-		pagesChip.BackgroundTransparency = 0.5
-		pagesChip.BorderSizePixel = 0
-		pagesChip.ZIndex = 16
-		addCorner(pagesChip, 4)
-		addPadding(pagesChip, 0, 5, 0, 5)
-		pagesChip.Parent = topRow
-
-		local pagesLbl = makeLabel(
-			pagesChip,
-			string.format("%d h", #book.pages),
-			9,
-			Colors.White,
-			Enum.Font.GothamBold,
-			Enum.TextXAlignment.Center
-		)
-		pagesLbl.AutomaticSize = Enum.AutomaticSize.X
-		pagesLbl.Size = UDim2.fromScale(0, 1)
-		pagesLbl.ZIndex = 17
 
 		-- Miniature crimson bookmark ribbon peeking down top-right when bookmarked
 		if bmPage ~= nil then
@@ -3352,147 +3380,241 @@ local function buildShelfCards(): ()
 			miniTip.Parent = miniRibbon
 		end
 
-		-- Bottom title & category block right on the front cover!
-		local titleBlock = Instance.new("Frame")
-		titleBlock.Name = "CoverTitleBlock"
-		titleBlock.AnchorPoint = Vector2.new(0, 1)
-		titleBlock.Position = UDim2.new(0, 21, 1, -10)
-		titleBlock.Size = UDim2.new(1, -29, 0, 92)
-		titleBlock.BackgroundTransparency = 1
-		titleBlock.ZIndex = 16
-		titleBlock.Parent = card
+		if hasCoverImage then
+			-- Tiny corner status pill ONLY when read or currently held
+			if isRead or isHeld then
+				local statusPill = Instance.new("Frame")
+				statusPill.Name = "CoverStatusPill"
+				statusPill.AnchorPoint = Vector2.new(1, 1)
+				statusPill.Position = UDim2.new(1, -7, 1, -7)
+				statusPill.AutomaticSize = Enum.AutomaticSize.X
+				statusPill.Size = UDim2.fromOffset(0, 18)
+				statusPill.BackgroundColor3 = if isRead then Colors.CompleteBg else Colors.GoldBg
+				statusPill.BorderSizePixel = 0
+				statusPill.ZIndex = 18
+				addCorner(statusPill, 5)
+				addStroke(
+					statusPill,
+					if isRead then Colors.CompleteBorder else Colors.GoldLine,
+					1,
+					0.15
+				)
+				addPadding(statusPill, 0, 6, 0, 6)
+				statusPill.Parent = card
 
-		local tbLayout = Instance.new("UIListLayout")
-		tbLayout.FillDirection = Enum.FillDirection.Vertical
-		tbLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-		tbLayout.Padding = UDim.new(0, 4)
-		tbLayout.SortOrder = Enum.SortOrder.LayoutOrder
-		tbLayout.Parent = titleBlock
+				local statusLbl = makeLabel(
+					statusPill,
+					if isRead then "✓ Dibaca" else "Dipegang",
+					8,
+					if isRead then Colors.CompleteText else Colors.GoldText,
+					Enum.Font.GothamBold,
+					Enum.TextXAlignment.Center
+				)
+				statusLbl.AutomaticSize = Enum.AutomaticSize.X
+				statusLbl.Size = UDim2.fromScale(0, 1)
+				statusLbl.ZIndex = 19
+			end
+		else
+			-- Top bar on procedural fallback cover: Grade pill + Page count chip
+			local topRow = Instance.new("Frame")
+			topRow.Name = "CoverTopBar"
+			topRow.Position = UDim2.fromOffset(22, 10)
+			topRow.Size = UDim2.new(1, -30, 0, 20)
+			topRow.BackgroundTransparency = 1
+			topRow.ZIndex = 16
+			topRow.Parent = card
 
-		-- Subtle gold rule above category/title
-		local goldDivider = Instance.new("Frame")
-		goldDivider.LayoutOrder = 1
-		goldDivider.Size = UDim2.new(0.45, 0, 0, 1.5)
-		goldDivider.BackgroundColor3 = Colors.GoldCream
-		goldDivider.BackgroundTransparency = 0.25
-		goldDivider.BorderSizePixel = 0
-		goldDivider.ZIndex = 16
-		goldDivider.Parent = titleBlock
+			local gradeTag = Instance.new("Frame")
+			gradeTag.Name = "GradeTag"
+			gradeTag.AutomaticSize = Enum.AutomaticSize.X
+			gradeTag.Size = UDim2.fromOffset(0, 18)
+			gradeTag.BackgroundColor3 = Colors.GradeBadgeBg
+			gradeTag.BorderSizePixel = 0
+			gradeTag.ZIndex = 16
+			addCorner(gradeTag, 4)
+			addPadding(gradeTag, 0, 6, 0, 6)
+			gradeTag.Parent = topRow
 
-		-- Category pill + optional status chip
-		local pillRow = Instance.new("Frame")
-		pillRow.LayoutOrder = 2
-		pillRow.Size = UDim2.new(1, 0, 0, 18)
-		pillRow.BackgroundTransparency = 1
-		pillRow.ZIndex = 16
-		pillRow.Parent = titleBlock
-
-		local pillLayout = Instance.new("UIListLayout")
-		pillLayout.FillDirection = Enum.FillDirection.Horizontal
-		pillLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-		pillLayout.Padding = UDim.new(0, 4)
-		pillLayout.Parent = pillRow
-
-		local catPill = Instance.new("Frame")
-		catPill.AutomaticSize = Enum.AutomaticSize.X
-		catPill.Size = UDim2.fromOffset(0, 16)
-		catPill.BackgroundColor3 = Colors.White
-		catPill.BackgroundTransparency = 0.1
-		catPill.BorderSizePixel = 0
-		catPill.ZIndex = 16
-		addCorner(catPill, 4)
-		addPadding(catPill, 0, 5, 0, 5)
-		catPill.Parent = pillRow
-
-		local catLbl = makeLabel(
-			catPill,
-			book.category,
-			8,
-			darkenColor(book.coverColor, 0.55),
-			Enum.Font.GothamBold,
-			Enum.TextXAlignment.Center
-		)
-		catLbl.AutomaticSize = Enum.AutomaticSize.X
-		catLbl.Size = UDim2.fromScale(0, 1)
-		catLbl.ZIndex = 17
-
-		if isRead then
-			local donePill = Instance.new("Frame")
-			donePill.AutomaticSize = Enum.AutomaticSize.X
-			donePill.Size = UDim2.fromOffset(0, 16)
-			donePill.BackgroundColor3 = Colors.CompleteBg
-			donePill.BorderSizePixel = 0
-			donePill.ZIndex = 16
-			addCorner(donePill, 4)
-			addPadding(donePill, 0, 5, 0, 5)
-			donePill.Parent = pillRow
-
-			local dLbl = makeLabel(
-				donePill,
-				"✓ Dibaca",
-				8,
-				Colors.CompleteText,
+			local gradeLbl = makeLabel(
+				gradeTag,
+				book.gradeRange,
+				9,
+				Colors.GradeBadgeText,
 				Enum.Font.GothamBold,
 				Enum.TextXAlignment.Center
 			)
-			dLbl.AutomaticSize = Enum.AutomaticSize.X
-			dLbl.Size = UDim2.fromScale(0, 1)
-			dLbl.ZIndex = 17
-		elseif isHeld then
-			local hPill = Instance.new("Frame")
-			hPill.AutomaticSize = Enum.AutomaticSize.X
-			hPill.Size = UDim2.fromOffset(0, 16)
-			hPill.BackgroundColor3 = Colors.GoldBg
-			hPill.BorderSizePixel = 0
-			hPill.ZIndex = 16
-			addCorner(hPill, 4)
-			addPadding(hPill, 0, 5, 0, 5)
-			hPill.Parent = pillRow
+			gradeLbl.AutomaticSize = Enum.AutomaticSize.X
+			gradeLbl.Size = UDim2.fromScale(0, 1)
+			gradeLbl.ZIndex = 17
 
-			local hLbl = makeLabel(
-				hPill,
-				"Dipegang",
-				8,
-				Colors.GoldText,
+			local pagesChip = Instance.new("Frame")
+			pagesChip.Name = "PageCountChip"
+			pagesChip.AnchorPoint = Vector2.new(1, 0)
+			pagesChip.Position = UDim2.fromScale(1, 0)
+			pagesChip.AutomaticSize = Enum.AutomaticSize.X
+			pagesChip.Size = UDim2.fromOffset(0, 18)
+			pagesChip.BackgroundColor3 = Color3.new(0, 0, 0)
+			pagesChip.BackgroundTransparency = 0.5
+			pagesChip.BorderSizePixel = 0
+			pagesChip.ZIndex = 16
+			addCorner(pagesChip, 4)
+			addPadding(pagesChip, 0, 5, 0, 5)
+			pagesChip.Parent = topRow
+
+			local pagesLbl = makeLabel(
+				pagesChip,
+				string.format("%d h", #book.pages),
+				9,
+				Colors.White,
 				Enum.Font.GothamBold,
 				Enum.TextXAlignment.Center
 			)
-			hLbl.AutomaticSize = Enum.AutomaticSize.X
-			hLbl.Size = UDim2.fromScale(0, 1)
-			hLbl.ZIndex = 17
+			pagesLbl.AutomaticSize = Enum.AutomaticSize.X
+			pagesLbl.Size = UDim2.fromScale(0, 1)
+			pagesLbl.ZIndex = 17
+
+			-- Bottom title & category block right on the procedural fallback cover
+			local titleBlock = Instance.new("Frame")
+			titleBlock.Name = "CoverTitleBlock"
+			titleBlock.AnchorPoint = Vector2.new(0, 1)
+			titleBlock.Position = UDim2.new(0, 21, 1, -10)
+			titleBlock.Size = UDim2.new(1, -29, 0, 92)
+			titleBlock.BackgroundTransparency = 1
+			titleBlock.ZIndex = 16
+			titleBlock.Parent = card
+
+			local tbLayout = Instance.new("UIListLayout")
+			tbLayout.FillDirection = Enum.FillDirection.Vertical
+			tbLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+			tbLayout.Padding = UDim.new(0, 4)
+			tbLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			tbLayout.Parent = titleBlock
+
+			-- Subtle gold rule above category/title
+			local goldDivider = Instance.new("Frame")
+			goldDivider.LayoutOrder = 1
+			goldDivider.Size = UDim2.new(0.45, 0, 0, 1.5)
+			goldDivider.BackgroundColor3 = Colors.GoldCream
+			goldDivider.BackgroundTransparency = 0.25
+			goldDivider.BorderSizePixel = 0
+			goldDivider.ZIndex = 16
+			goldDivider.Parent = titleBlock
+
+			-- Category pill + optional status chip
+			local pillRow = Instance.new("Frame")
+			pillRow.LayoutOrder = 2
+			pillRow.Size = UDim2.new(1, 0, 0, 18)
+			pillRow.BackgroundTransparency = 1
+			pillRow.ZIndex = 16
+			pillRow.Parent = titleBlock
+
+			local pillLayout = Instance.new("UIListLayout")
+			pillLayout.FillDirection = Enum.FillDirection.Horizontal
+			pillLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+			pillLayout.Padding = UDim.new(0, 4)
+			pillLayout.Parent = pillRow
+
+			local catPill = Instance.new("Frame")
+			catPill.AutomaticSize = Enum.AutomaticSize.X
+			catPill.Size = UDim2.fromOffset(0, 16)
+			catPill.BackgroundColor3 = Colors.White
+			catPill.BackgroundTransparency = 0.1
+			catPill.BorderSizePixel = 0
+			catPill.ZIndex = 16
+			addCorner(catPill, 4)
+			addPadding(catPill, 0, 5, 0, 5)
+			catPill.Parent = pillRow
+
+			local catLbl = makeLabel(
+				catPill,
+				book.category,
+				8,
+				darkenColor(book.coverColor, 0.55),
+				Enum.Font.GothamBold,
+				Enum.TextXAlignment.Center
+			)
+			catLbl.AutomaticSize = Enum.AutomaticSize.X
+			catLbl.Size = UDim2.fromScale(0, 1)
+			catLbl.ZIndex = 17
+
+			if isRead then
+				local donePill = Instance.new("Frame")
+				donePill.AutomaticSize = Enum.AutomaticSize.X
+				donePill.Size = UDim2.fromOffset(0, 16)
+				donePill.BackgroundColor3 = Colors.CompleteBg
+				donePill.BorderSizePixel = 0
+				donePill.ZIndex = 16
+				addCorner(donePill, 4)
+				addPadding(donePill, 0, 5, 0, 5)
+				donePill.Parent = pillRow
+
+				local dLbl = makeLabel(
+					donePill,
+					"✓ Dibaca",
+					8,
+					Colors.CompleteText,
+					Enum.Font.GothamBold,
+					Enum.TextXAlignment.Center
+				)
+				dLbl.AutomaticSize = Enum.AutomaticSize.X
+				dLbl.Size = UDim2.fromScale(0, 1)
+				dLbl.ZIndex = 17
+			elseif isHeld then
+				local hPill = Instance.new("Frame")
+				hPill.AutomaticSize = Enum.AutomaticSize.X
+				hPill.Size = UDim2.fromOffset(0, 16)
+				hPill.BackgroundColor3 = Colors.GoldBg
+				hPill.BorderSizePixel = 0
+				hPill.ZIndex = 16
+				addCorner(hPill, 4)
+				addPadding(hPill, 0, 5, 0, 5)
+				hPill.Parent = pillRow
+
+				local hLbl = makeLabel(
+					hPill,
+					"Dipegang",
+					8,
+					Colors.GoldText,
+					Enum.Font.GothamBold,
+					Enum.TextXAlignment.Center
+				)
+				hLbl.AutomaticSize = Enum.AutomaticSize.X
+				hLbl.Size = UDim2.fromScale(0, 1)
+				hLbl.ZIndex = 17
+			end
+
+			-- Actual book short title right on the illustrated cover!
+			local titleLbl = makeLabel(
+				titleBlock,
+				book.title,
+				math.floor(13 * math.clamp(textScale, 0.9, 1.12) + 0.5),
+				Colors.White,
+				Enum.Font.Merriweather,
+				Enum.TextXAlignment.Left
+			)
+			titleLbl.LayoutOrder = 3
+			titleLbl.Size = UDim2.new(1, 0, 0, 44)
+			titleLbl.TextWrapped = true
+			titleLbl.TextYAlignment = Enum.TextYAlignment.Bottom
+			titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			titleLbl.TextStrokeColor3 = Color3.new(0, 0, 0)
+			titleLbl.TextStrokeTransparency = 0.55
+			titleLbl.ZIndex = 16
+
+			-- Author micro line
+			local authorLbl = makeLabel(
+				titleBlock,
+				book.author,
+				9,
+				Color3.fromRGB(246, 238, 220),
+				Enum.Font.GothamMedium,
+				Enum.TextXAlignment.Left
+			)
+			authorLbl.LayoutOrder = 4
+			authorLbl.Size = UDim2.new(1, 0, 0, 12)
+			authorLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			authorLbl.ZIndex = 16
 		end
-
-		-- Actual book short title right on the illustrated cover!
-		local titleLbl = makeLabel(
-			titleBlock,
-			book.title,
-			math.floor(13 * math.clamp(textScale, 0.9, 1.12) + 0.5),
-			Colors.White,
-			Enum.Font.Merriweather,
-			Enum.TextXAlignment.Left
-		)
-		titleLbl.LayoutOrder = 3
-		titleLbl.Size = UDim2.new(1, 0, 0, 44)
-		titleLbl.TextWrapped = true
-		titleLbl.TextYAlignment = Enum.TextYAlignment.Bottom
-		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
-		titleLbl.TextStrokeColor3 = Color3.new(0, 0, 0)
-		titleLbl.TextStrokeTransparency = 0.55
-		titleLbl.ZIndex = 16
-
-		-- Author micro line
-		local authorLbl = makeLabel(
-			titleBlock,
-			book.author,
-			9,
-			Color3.fromRGB(246, 238, 220),
-			Enum.Font.GothamMedium,
-			Enum.TextXAlignment.Left
-		)
-		authorLbl.LayoutOrder = 4
-		authorLbl.Size = UDim2.new(1, 0, 0, 12)
-		authorLbl.TextTruncate = Enum.TextTruncate.AtEnd
-		authorLbl.ZIndex = 16
 
 		card.Activated:Connect(function()
 			playClick()
@@ -3901,6 +4023,61 @@ local function buildSinglePageColumn(
 	rule.ZIndex = 15
 	rule.Parent = scroll
 
+	local illusFrame = Instance.new("Frame")
+	illusFrame.Name = "IllustrationFrame"
+	illusFrame.LayoutOrder = 3
+	illusFrame.Size = UDim2.fromScale(1, 0)
+	illusFrame.AutomaticSize = Enum.AutomaticSize.Y
+	illusFrame.BackgroundColor3 = Color3.fromRGB(246, 238, 218)
+	illusFrame.BorderSizePixel = 0
+	illusFrame.Visible = false
+	illusFrame.ZIndex = 15
+	addCorner(illusFrame, 8)
+	addStroke(illusFrame, Colors.PageRule, 1, 0.25)
+	addPadding(illusFrame, 8, 8, 6, 8)
+	illusFrame.Parent = scroll
+
+	local illusLayout = Instance.new("UIListLayout")
+	illusLayout.FillDirection = Enum.FillDirection.Vertical
+	illusLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	illusLayout.Padding = UDim.new(0, 4)
+	illusLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	illusLayout.Parent = illusFrame
+
+	local illusImage = Instance.new("ImageLabel")
+	illusImage.Name = "IllustrationImage"
+	illusImage.LayoutOrder = 1
+	illusImage.Size = UDim2.new(1, 0, 0, 152)
+	illusImage.BackgroundTransparency = 1
+	illusImage.ScaleType = Enum.ScaleType.Fit
+	illusImage.ZIndex = 16
+	addCorner(illusImage, 5)
+	illusImage.Parent = illusFrame
+
+	local illusCaption = makeLabel(
+		illusFrame,
+		"",
+		10,
+		Colors.SepiaMuted,
+		Enum.Font.GothamMedium,
+		Enum.TextXAlignment.Center
+	)
+	illusCaption.Name = "IllustrationCaption"
+	illusCaption.LayoutOrder = 2
+	illusCaption.Size = UDim2.new(1, 0, 0, 16)
+	illusCaption.TextTruncate = Enum.TextTruncate.AtEnd
+	illusCaption.ZIndex = 16
+
+	if isRight then
+		rightIllusFrame = illusFrame
+		rightIllusImage = illusImage
+		rightIllusCaption = illusCaption
+	else
+		leftIllusFrame = illusFrame
+		leftIllusImage = illusImage
+		leftIllusCaption = illusCaption
+	end
+
 	local bodyLbl = makeLabel(
 		scroll,
 		"",
@@ -3910,7 +4087,7 @@ local function buildSinglePageColumn(
 		Enum.TextXAlignment.Left
 	)
 	bodyLbl.Name = "BodyText"
-	bodyLbl.LayoutOrder = 3
+	bodyLbl.LayoutOrder = 4
 	bodyLbl.Size = UDim2.fromScale(1, 0)
 	bodyLbl.AutomaticSize = Enum.AutomaticSize.Y
 	bodyLbl.TextWrapped = true
@@ -4104,9 +4281,40 @@ local function buildModal(gui: ScreenGui)
 	addPadding(shelf, 10, 14, 12, 14)
 	shelfView = shelf
 
+	-- Library shelf banner above category tabs & grid
+	local signsTable = (AssetIds :: any).LibrarySigns
+	local bannerAssetId = if type(signsTable) == "table"
+		then normalizeAssetId(signsTable.banner_perpustakaan_tunas_ilmu)
+		else ""
+	local bannerOffset = 0
+	if bannerAssetId ~= "" then
+		local bannerHeight = 88
+		bannerOffset = bannerHeight + 8
+
+		local bannerFrame = Instance.new("Frame")
+		bannerFrame.Name = "ShelfBanner"
+		bannerFrame.Position = UDim2.fromOffset(0, 0)
+		bannerFrame.Size = UDim2.new(1, 0, 0, bannerHeight)
+		bannerFrame.BackgroundColor3 = Color3.fromRGB(191, 227, 204)
+		bannerFrame.BorderSizePixel = 0
+		bannerFrame.ClipsDescendants = true
+		addCorner(bannerFrame, 10)
+		addStroke(bannerFrame, Colors.ShelfBorder, 1, 0.35)
+		bannerFrame.Parent = shelf
+
+		local bannerImg = Instance.new("ImageLabel")
+		bannerImg.Name = "BannerImage"
+		bannerImg.Size = UDim2.fromScale(1, 1)
+		bannerImg.BackgroundTransparency = 1
+		bannerImg.Image = bannerAssetId
+		bannerImg.ScaleType = Enum.ScaleType.Fit
+		bannerImg.Parent = bannerFrame
+	end
+
 	-- Horizontally scrollable category tab strip (includes "Pelajaran", all >= 44px touch target)
 	local tabScroll = Instance.new("ScrollingFrame")
 	tabScroll.Name = "CategoryTabs"
+	tabScroll.Position = UDim2.fromOffset(0, bannerOffset)
 	tabScroll.Size = UDim2.new(1, -118, 0, MIN_TOUCH_SIZE + 6)
 	tabScroll.BackgroundTransparency = 1
 	tabScroll.BorderSizePixel = 0
@@ -4153,7 +4361,7 @@ local function buildModal(gui: ScreenGui)
 		makeButton(shelf, "Buku Tamu", Colors.IvoryPaper, Colors.SepiaTitle, 12)
 	guestbookShortcut.Name = "OpenGuestbookButton"
 	guestbookShortcut.AnchorPoint = Vector2.new(1, 0)
-	guestbookShortcut.Position = UDim2.new(1, 0, 0, 1)
+	guestbookShortcut.Position = UDim2.new(1, 0, 0, bannerOffset + 1)
 	guestbookShortcut.Size = UDim2.fromOffset(108, MIN_TOUCH_SIZE)
 	addCorner(guestbookShortcut, 10)
 	addStroke(guestbookShortcut, Colors.PaperBorder, 1.5)
@@ -4172,15 +4380,15 @@ local function buildModal(gui: ScreenGui)
 		Enum.TextXAlignment.Left
 	)
 	countBar.Name = "CountLabel"
-	countBar.Position = UDim2.fromOffset(0, MIN_TOUCH_SIZE + 8)
+	countBar.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 8)
 	countBar.Size = UDim2.new(1, 0, 0, 22)
 	countBar.TextTruncate = Enum.TextTruncate.AtEnd
 	shelfCountLabel = countBar
 
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "BookGridScroll"
-	scroll.Position = UDim2.fromOffset(0, MIN_TOUCH_SIZE + 34)
-	scroll.Size = UDim2.new(1, 0, 1, -(MIN_TOUCH_SIZE + 34))
+	scroll.Position = UDim2.fromOffset(0, bannerOffset + MIN_TOUCH_SIZE + 34)
+	scroll.Size = UDim2.new(1, 0, 1, -(bannerOffset + MIN_TOUCH_SIZE + 34))
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 6

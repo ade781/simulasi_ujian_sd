@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local MapUtils = require(script.Parent.MapUtils)
@@ -40,11 +41,21 @@ local ART_ACCENTS = {
 	Color3.fromRGB(226, 122, 54),
 }
 
+local SHELF_SIGN_ASSETS: { [string]: string } = {
+	["CERITA RAKYAT"] = AssetIds.LibrarySigns.rak_cerita_rakyat_fabel,
+	["FIKSI & CERPEN"] = AssetIds.LibrarySigns.rak_cerita_rakyat_fabel,
+	["SAINS & IPAS"] = AssetIds.LibrarySigns.rak_sains_ensiklopedia,
+	["SEJARAH & BUDAYA"] = AssetIds.LibrarySigns.rak_bahasa_jawa_budaya,
+	["BAHASA JAWA"] = AssetIds.LibrarySigns.rak_bahasa_jawa_budaya,
+	["KOLEKSI UMUM"] = AssetIds.LibrarySigns.rak_buku_pelajaran_sd,
+}
+
 type PosterSpec = {
 	title: string,
 	body: string,
 	bg: Color3,
 	fg: Color3,
+	assetKey: string?,
 }
 
 type GradeDecorSpec = {
@@ -66,18 +77,21 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "A B C D E F G\nH I J K L M N\nO P Q R S T U\nV W X Y Z",
 				bg = Color3.fromRGB(255, 248, 216),
 				fg = Color3.fromRGB(152, 62, 28),
+				assetKey = "poster_k1_huruf_az",
 			},
 			{
 				title = "ANGKA 1–20",
 				body = "1 2 3 4 5\n6 7 8 9 10\n11 12 13 14 15\n16 17 18 19 20",
 				bg = Color3.fromRGB(226, 246, 255),
 				fg = Color3.fromRGB(24, 88, 142),
+				assetKey = "poster_k1_angka_1_20",
 			},
 			{
 				title = "HARI & BULAN",
 				body = "Senin–Minggu\nJan • Feb • Mar\nApr • Mei • Jun\nJul–Desember",
 				bg = Color3.fromRGB(232, 250, 226),
 				fg = Color3.fromRGB(36, 108, 48),
+				assetKey = "poster_k1_hari_bulan",
 			},
 			{
 				title = "JADWAL PIKET KLS 1",
@@ -97,18 +111,21 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "5 + 4 = 9\n12 + 8 = 20\n15 - 6 = 9\nLatihan Teliti!",
 				bg = Color3.fromRGB(228, 244, 255),
 				fg = Color3.fromRGB(28, 76, 138),
+				assetKey = "poster_k1_angka_1_20",
 			},
 			{
 				title = "BANGUN DATAR",
 				body = "Persegi • Segitiga\nLingkaran\nPersegi Panjang\nTrapesium",
 				bg = Color3.fromRGB(252, 244, 218),
 				fg = Color3.fromRGB(122, 74, 24),
+				assetKey = "poster_k2_bangun_datar",
 			},
 			{
 				title = "DONGENG FABEL",
 				body = "Si Kancil & Buaya\nSemut & Belalang\nKelinci & Kura-kura\nPesan Moral Baik",
 				bg = Color3.fromRGB(236, 250, 236),
 				fg = Color3.fromRGB(38, 102, 58),
+				assetKey = "poster_k1_hari_bulan",
 			},
 			{
 				title = "JADWAL PIKET KLS 2",
@@ -129,12 +146,14 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "2×5=10 • 3×4=12\n4×6=24 • 5×7=35\n6×8=48 • 7×9=63\nHafalkan Setiap Hari",
 				bg = Color3.fromRGB(232, 248, 234),
 				fg = Color3.fromRGB(28, 92, 52),
+				assetKey = "poster_k3_tabel_perkalian",
 			},
 			{
 				title = "ARAH MATA ANGIN",
 				body = "U: Utara • S: Selatan\nT: Timur • B: Barat\nTL • TG • BD • BL\nKompas Sekolah",
 				bg = Color3.fromRGB(228, 242, 254),
 				fg = Color3.fromRGB(26, 72, 126),
+				assetKey = "poster_k3_arah_mata_angin",
 			},
 			{
 				title = "PETA LINGKUNGAN SEKOLAH",
@@ -160,18 +179,21 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "1/2 = 0,5 = 50%\n1/4 = 0,25 = 25%\nSiku-siku = 90°\nLurus = 180°",
 				bg = Color3.fromRGB(234, 248, 238),
 				fg = Color3.fromRGB(26, 86, 46),
+				assetKey = "poster_k4_pecahan_sudut",
 			},
 			{
 				title = "DAUR HIDUP HEWAN",
 				body = "Telur → Ulat\n→ Kepompong\n→ Kupu-kupu\nMetamorfosis Sempurna",
 				bg = Color3.fromRGB(254, 246, 218),
 				fg = Color3.fromRGB(122, 72, 22),
+				assetKey = "poster_k4_daur_hidup",
 			},
 			{
 				title = "RUMAH ADAT NUSANTARA",
 				body = "Joglo (DIY/Jateng)\nGadang (Sumbar)\nTongkonan (Sulsel)\nHonai (Papua)",
 				bg = Color3.fromRGB(228, 244, 252),
 				fg = Color3.fromRGB(28, 72, 122),
+				assetKey = "poster_budaya_rumah_joglo",
 			},
 			{
 				title = "JADWAL PIKET KLS 4",
@@ -191,18 +213,21 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "Mulut → Kerongkongan\n→ Lambung → Usus Halus\n→ Usus Besar\nMakan Makanan Sehat!",
 				bg = Color3.fromRGB(226, 242, 254),
 				fg = Color3.fromRGB(24, 68, 118),
+				assetKey = "poster_k5_sistem_pencernaan",
 			},
 			{
 				title = "RANTAI MAKANAN",
 				body = "Padi (Produsen)\n→ Belalang → Katak\n→ Ular → Elang\n→ Pengurai",
 				bg = Color3.fromRGB(232, 248, 232),
 				fg = Color3.fromRGB(32, 92, 46),
+				assetKey = "poster_k5_rantai_makanan",
 			},
 			{
 				title = "PETA INDONESIA",
 				body = "Sumatera • Jawa\nKalimantan • Sulawesi\nBali • Nusa Tenggara\nMaluku • Papua",
 				bg = Color3.fromRGB(252, 246, 224),
 				fg = Color3.fromRGB(112, 72, 26),
+				assetKey = "poster_k5_peta_indonesia",
 			},
 			{
 				title = "JADWAL PIKET KLS 5",
@@ -222,24 +247,28 @@ local GRADE_DECOR: { [number]: GradeDecorSpec } = {
 				body = "Fokus • Jujur • Teliti\nLatihan Soal Harian\nManajemen Waktu Ujian\nSiap Lulus Terbaik!",
 				bg = Color3.fromRGB(254, 244, 212),
 				fg = Color3.fromRGB(118, 68, 18),
+				assetKey = "poster_k6_target_tka_2026",
 			},
 			{
 				title = "TATA SURYA",
 				body = "Merkurius • Venus\nBumi • Mars • Jupiter\nSaturnus • Uranus\nNeptunus",
 				bg = Color3.fromRGB(224, 236, 252),
 				fg = Color3.fromRGB(26, 52, 112),
+				assetKey = "poster_k6_tata_surya",
 			},
 			{
 				title = "AKSARA JAWA",
 				body = "HA NA CA RA KA\nDA TA SA WA LA\nPA DHA JA YA NYA\nMA GA BA THA NGA",
 				bg = Color3.fromRGB(246, 240, 222),
 				fg = Color3.fromRGB(88, 56, 24),
+				assetKey = "poster_k6_aksara_jawa",
 			},
 			{
 				title = "RUMUS LUAS & VOLUME",
 				body = "L○ = πr² • K○ = 2πr\nV Kubus = s³\nV Balok = p × l × t\nV Tabung = πr²t",
 				bg = Color3.fromRGB(232, 248, 238),
 				fg = Color3.fromRGB(28, 86, 48),
+				assetKey = "poster_k6_rumus_luas_volume",
 			},
 			{
 				title = "JADWAL PIKET KLS 6",
@@ -284,6 +313,45 @@ local BOOK_COLORS = {
 
 local function getFloorY(z: ZoneDef): number
 	return (z.floor_elevation_m or Config.FLOOR_ELEVATION_M) + 0.08
+end
+
+local function applySurfaceImage(
+	part: BasePart,
+	face: Enum.NormalId,
+	assetId: string?,
+	scaleType: Enum.ScaleType?,
+	bgColor: Color3?
+): boolean
+	if assetId == nil or assetId == "" then
+		return false
+	end
+	for _, child in ipairs(part:GetChildren()) do
+		if child:IsA("SurfaceGui") and child.Face == face then
+			child:Destroy()
+		end
+	end
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "ImageSurfaceGui"
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 64
+	gui.LightInfluence = 0.25
+	gui.AlwaysOnTop = false
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.Parent = part
+
+	local img = Instance.new("ImageLabel")
+	img.Name = "SurfaceImage"
+	img.Size = UDim2.fromScale(1, 1)
+	img.Position = UDim2.fromScale(0, 0)
+	img.BackgroundColor3 = bgColor or Color3.fromRGB(248, 244, 232)
+	img.BackgroundTransparency = 0
+	img.BorderSizePixel = 0
+	img.Image = assetId
+	img.ScaleType = scaleType or Enum.ScaleType.Fit
+	img.Parent = gui
+
+	return true
 end
 
 local function getCeilingY(z: ZoneDef): number
@@ -406,7 +474,8 @@ local function makeDecorativePoster(
 	bgColor: Color3,
 	textColor: Color3,
 	title: string,
-	body: string
+	body: string,
+	assetId: string?
 ): Model
 	local posterModel = Instance.new("Model")
 	posterModel.Name = name
@@ -423,18 +492,33 @@ local function makeDecorativePoster(
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	local text = if body ~= "" then (title .. "\n" .. body) else title
-	MapUtils.makeSign(
-		posterModel,
-		"Sheet",
-		Vector3.new(widthM * STUDS, heightM * STUDS, 0.02 * STUDS),
-		cf * CFrame.new(0, 0, -0.02 * STUDS),
-		bgColor,
-		textColor,
-		text,
-		Enum.NormalId.Front,
-		Enum.Font.GothamBold
-	)
+	local sheetCF = cf * CFrame.new(0, 0, -0.02 * STUDS)
+	local sheetSize = Vector3.new(widthM * STUDS, heightM * STUDS, 0.02 * STUDS)
+	if assetId ~= nil and assetId ~= "" then
+		local sheet = MapUtils.makePart(
+			posterModel,
+			"Sheet",
+			sheetSize,
+			sheetCF,
+			bgColor,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		applySurfaceImage(sheet, Enum.NormalId.Front, assetId, Enum.ScaleType.Fit, bgColor)
+	else
+		local text = if body ~= "" then (title .. "\n" .. body) else title
+		MapUtils.makeSign(
+			posterModel,
+			"Sheet",
+			sheetSize,
+			sheetCF,
+			bgColor,
+			textColor,
+			text,
+			Enum.NormalId.Front,
+			Enum.Font.GothamBold
+		)
+	end
 	return posterModel
 end
 
@@ -485,6 +569,22 @@ local function makeStudentWorkBoard(
 		madingPrompt.HoldDuration = 0
 		madingPrompt:SetAttribute("MadingId", madingId)
 		madingPrompt.Parent = corkBacking
+
+		local madingAssetId = AssetIds.Mading[madingId]
+		local madingScale = if (widthM / heightM) > 2.5
+			then Enum.ScaleType.Fit
+			else Enum.ScaleType.Crop
+		if
+			applySurfaceImage(
+				corkBacking,
+				Enum.NormalId.Front,
+				madingAssetId,
+				madingScale,
+				CORK_BOARD_BG
+			)
+		then
+			return boardModel
+		end
 	end
 	-- Header banner strip along top of the mading board
 	local headerH = 0.22
@@ -594,17 +694,39 @@ local function makeCreatorPlaque(
 		SchoolPalette.Materials.Silver,
 		false
 	)
-	MapUtils.makeSign(
-		plaque,
-		"PlaqueFace",
-		Vector3.new(widthM * STUDS, heightM * STUDS, 0.03 * STUDS),
-		cf * CFrame.new(0, 0, -0.04 * STUDS),
-		PLAQUE_GREEN,
-		GOLD_COLOR,
-		Config.CREATOR_CREDIT,
-		Enum.NormalId.Front,
-		Enum.Font.GothamBlack
-	)
+	local plaqueAssetId = AssetIds.BannersDanPapan.mural_made_by_ade7
+	local plaqueSize = Vector3.new(widthM * STUDS, heightM * STUDS, 0.03 * STUDS)
+	local plaqueCF = cf * CFrame.new(0, 0, -0.04 * STUDS)
+	if plaqueAssetId ~= "" then
+		local face = MapUtils.makePart(
+			plaque,
+			"PlaqueFace",
+			plaqueSize,
+			plaqueCF,
+			PLAQUE_GREEN,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		applySurfaceImage(
+			face,
+			Enum.NormalId.Front,
+			plaqueAssetId,
+			Enum.ScaleType.Crop,
+			PLAQUE_GREEN
+		)
+	else
+		MapUtils.makeSign(
+			plaque,
+			"PlaqueFace",
+			plaqueSize,
+			plaqueCF,
+			PLAQUE_GREEN,
+			GOLD_COLOR,
+			Config.CREATOR_CREDIT,
+			Enum.NormalId.Front,
+			Enum.Font.GothamBlack
+		)
+	end
 end
 
 local function addCeilingFan(parent: Instance, cxM: number, czM: number, ceilingYM: number)
@@ -693,32 +815,46 @@ local function makeWallCalendarSouthWall(
 		SchoolPalette.Materials.Iron,
 		false
 	)
-	-- Red header strip facing North (-Z)
-	MapUtils.makePart(
-		calModel,
-		"HeaderBand",
-		Vector3.new(calW * STUDS, 0.11 * STUDS, 0.02 * STUDS),
-		CFrame.new(
-			centerXM * STUDS,
-			(centerYM + calH / 2 - 0.055) * STUDS,
-			(wallZM - 0.012) * STUDS
-		),
-		CALENDAR_RED,
-		SchoolPalette.Materials.Ceramic,
-		false
-	)
-	-- Printed calendar sheet facing North (-Z)
-	MapUtils.makeSign(
-		calModel,
-		"Sheet",
-		Vector3.new(calW * STUDS, (calH - 0.11) * STUDS, 0.02 * STUDS),
-		CFrame.new(centerXM * STUDS, (centerYM - 0.055) * STUDS, (wallZM - 0.012) * STUDS),
-		CLOCK_FACE,
-		Color3.fromRGB(44, 52, 64),
-		"KALENDER\nS  S  R  K  J  S\n1  2  3  4  5  6\n8  9 10 11 12 13\n15 16 17 18 19 20",
-		Enum.NormalId.Front,
-		Enum.Font.GothamMedium
-	)
+	local calAssetId = AssetIds.Props2D.prop_kalender_dinding
+	if calAssetId ~= "" then
+		local sheet = MapUtils.makePart(
+			calModel,
+			"Sheet",
+			Vector3.new(calW * STUDS, calH * STUDS, 0.02 * STUDS),
+			CFrame.new(centerXM * STUDS, centerYM * STUDS, (wallZM - 0.012) * STUDS),
+			CLOCK_FACE,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		applySurfaceImage(sheet, Enum.NormalId.Front, calAssetId, Enum.ScaleType.Fit, CLOCK_FACE)
+	else
+		-- Red header strip facing North (-Z)
+		MapUtils.makePart(
+			calModel,
+			"HeaderBand",
+			Vector3.new(calW * STUDS, 0.11 * STUDS, 0.02 * STUDS),
+			CFrame.new(
+				centerXM * STUDS,
+				(centerYM + calH / 2 - 0.055) * STUDS,
+				(wallZM - 0.012) * STUDS
+			),
+			CALENDAR_RED,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		-- Printed calendar sheet facing North (-Z)
+		MapUtils.makeSign(
+			calModel,
+			"Sheet",
+			Vector3.new(calW * STUDS, (calH - 0.11) * STUDS, 0.02 * STUDS),
+			CFrame.new(centerXM * STUDS, (centerYM - 0.055) * STUDS, (wallZM - 0.012) * STUDS),
+			CLOCK_FACE,
+			Color3.fromRGB(44, 52, 64),
+			"KALENDER\nS  S  R  K  J  S\n1  2  3  4  5  6\n8  9 10 11 12 13\n15 16 17 18 19 20",
+			Enum.NormalId.Front,
+			Enum.Font.GothamMedium
+		)
+	end
 end
 
 local function makeCornerFlag(parent: Instance, cxM: number, czM: number, floorY: number)
@@ -930,7 +1066,7 @@ local function makeWallClockSouthWall(
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	makeCylinderM(
+	local face = makeCylinderM(
 		clockModel,
 		"Face",
 		Vector3.new(centerXM, centerYM, wallZM - 0.02),
@@ -941,6 +1077,24 @@ local function makeWallClockSouthWall(
 		SchoolPalette.Materials.Ceramic,
 		false
 	)
+	if
+		applySurfaceImage(
+			face,
+			Enum.NormalId.Right,
+			AssetIds.Props2D.prop_jam_dinding_0700,
+			Enum.ScaleType.Fit,
+			CLOCK_FACE
+		)
+	then
+		local imgGui = face:FindFirstChild("ImageSurfaceGui")
+		local imgLabel = if imgGui then imgGui:FindFirstChild("SurfaceImage") else nil
+		if imgLabel and imgLabel:IsA("ImageLabel") then
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0.5, 0)
+			corner.Parent = imgLabel
+		end
+		return
+	end
 	-- Clock hands (set around 08:00 exam start time)
 	MapUtils.makePart(
 		clockModel,
@@ -1782,6 +1936,9 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	for i, pSpec in ipairs(decor.posters) do
 		local frac = if posterCount > 1 then (i - 1) / (posterCount - 1) else 0.5
 		local px = posterStartX + posterW / 2 + frac * math.max(0.1, posterSpan - posterW)
+		local posterAssetId = if pSpec.assetKey
+			then AssetIds.PostersKelas[pSpec.assetKey] or AssetIds.PostersRuangan[pSpec.assetKey]
+			else nil
 		makeDecorativePoster(
 			model,
 			"GradePoster_" .. tostring(i),
@@ -1792,7 +1949,8 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 			pSpec.bg,
 			pSpec.fg,
 			pSpec.title,
-			pSpec.body
+			pSpec.body,
+			posterAssetId
 		)
 	end
 
@@ -1808,7 +1966,8 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 			Color3.fromRGB(238, 248, 236),
 			Color3.fromRGB(36, 98, 56),
 			"5S & TATA TERTIB",
-			"Senyum • Salam\nSapa • Sopan • Santun\nJaga Kebersihan Kelas"
+			"Senyum • Salam\nSapa • Sopan • Santun\nJaga Kebersihan Kelas",
+			AssetIds.PostersRuangan.poster_hemat_air_listrik
 		)
 		makeDecorativePoster(
 			model,
@@ -1820,7 +1979,8 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 			Color3.fromRGB(244, 246, 254),
 			Color3.fromRGB(34, 64, 128),
 			"18 KARAKTER",
-			"Religius • Jujur\nDisiplin • Kerja Keras\nMandiri • Cinta Tanah Air"
+			"Religius • Jujur\nDisiplin • Kerja Keras\nMandiri • Cinta Tanah Air",
+			AssetIds.PostersKelas.poster_pancasila
 		)
 	end
 
@@ -2223,7 +2383,8 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(238, 248, 236),
 		Color3.fromRGB(28, 86, 46),
 		"VISI & MISI SEKOLAH",
-		"Berakhlak Mulia • Berprestasi\nBerbudaya Lingkungan\n& Ramah Anak"
+		"Berakhlak Mulia • Berprestasi\nBerbudaya Lingkungan\n& Ramah Anak",
+		AssetIds.PostersRuangan.poster_guru_visi_misi
 	)
 	makeDecorativePoster(
 		model,
@@ -2235,7 +2396,8 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(232, 244, 254),
 		Color3.fromRGB(26, 66, 122),
 		"STRUKTUR ORGANISASI GURU",
-		"Kepala Sekolah\nGuru Kelas 1–6\nGuru PAI & PJOK"
+		"Kepala Sekolah\nGuru Kelas 1–6\nGuru PAI & PJOK",
+		AssetIds.PostersRuangan.poster_guru_struktur_organisasi
 	)
 	makeDecorativePoster(
 		model,
@@ -2501,6 +2663,18 @@ local function makeShelfCategorySign(
 			SchoolPalette.Materials.Iron,
 			false
 		)
+	end
+
+	if
+		applySurfaceImage(
+			board,
+			normalFace,
+			SHELF_SIGN_ASSETS[title],
+			Enum.ScaleType.Fit,
+			accentColor
+		)
+	then
+		return
 	end
 
 	local gui = Instance.new("SurfaceGui")
@@ -3432,7 +3606,8 @@ local function buildRuangAlatLab(parent: Instance, mt: any, floorY: number, ceil
 		Color3.fromRGB(254, 248, 224),
 		Color3.fromRGB(154, 48, 36),
 		"KESELAMATAN LAB",
-		"• Hati-hati Benda Kaca\n• Gunakan Alat dengan Rapi\n• Laporkan Tumpahan\n• Cuci Tangan Setelah Praktik"
+		"• Hati-hati Benda Kaca\n• Gunakan Alat dengan Rapi\n• Laporkan Tumpahan\n• Cuci Tangan Setelah Praktik",
+		AssetIds.PostersRuangan.poster_lab_keselamatan_ipa
 	)
 
 	addCeilingLamp(labModel, "CeilingLamp_Lab", cxLab, czLab, ceilingY - 0.08, 0.50, 22)
@@ -4059,7 +4234,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(254, 246, 212),
 		Color3.fromRGB(36, 92, 48),
 		"BUKU ADALAH JENDELA DUNIA",
-		"Membaca Membuka Wawasan & Masa Depan"
+		"Membaca Membuka Wawasan & Masa Depan",
+		AssetIds.PostersRuangan.poster_budaya_rumah_joglo
 	)
 	makeDecorativePoster(
 		model,
@@ -4071,7 +4247,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(232, 248, 232),
 		Color3.fromRGB(32, 102, 48),
 		"POHON LITERASI",
-		"1 Daun = 1 Buku Selesai Dibaca"
+		"1 Daun = 1 Buku Selesai Dibaca",
+		AssetIds.PostersRuangan.poster_budaya_batik_parang
 	)
 	makeDecorativePoster(
 		model,
@@ -4083,7 +4260,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(228, 244, 254),
 		Color3.fromRGB(26, 72, 128),
 		"DAFTAR BUKU FAVORIT",
-		"Ensiklopedia • Cerita Nusantara • Sains SD"
+		"Ensiklopedia • Cerita Nusantara • Sains SD",
+		AssetIds.PostersRuangan.poster_budaya_batik_kawung
 	)
 	makeDecorativePoster(
 		model,
@@ -4095,7 +4273,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(252, 238, 232),
 		Color3.fromRGB(122, 48, 42),
 		"ATURAN PERPUSTAKAAN",
-		"• Tenang & Rapi\n• Kembalikan Buku ke Rak"
+		"• Tenang & Rapi\n• Kembalikan Buku ke Rak",
+		AssetIds.PostersRuangan.poster_budaya_gamelan_jawa
 	)
 
 	-- 4 low wooden reading tables positioned cleanly to open space for the SE Pojok Baca corner
@@ -4511,17 +4690,38 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 			SchoolPalette.Materials.Silver,
 			false
 		)
-		MapUtils.makeSign(
-			model,
-			cSpec.name,
-			Vector3.new(pw * STUDS, ph * STUDS, 0.03 * STUDS),
-			pcf * CFrame.new(0, 0, -0.025 * STUDS),
-			CALLIGRAPHY_BG,
-			GOLD_COLOR,
-			cSpec.text,
-			Enum.NormalId.Front,
-			Enum.Font.GothamBold
-		)
+		local panelSize = Vector3.new(pw * STUDS, ph * STUDS, 0.03 * STUDS)
+		local panelCF = pcf * CFrame.new(0, 0, -0.025 * STUDS)
+		if idx == 2 and AssetIds.PostersRuangan.poster_mushola_bismillah ~= "" then
+			local panel = MapUtils.makePart(
+				model,
+				cSpec.name,
+				panelSize,
+				panelCF,
+				CALLIGRAPHY_BG,
+				SchoolPalette.Materials.Ceramic,
+				false
+			)
+			applySurfaceImage(
+				panel,
+				Enum.NormalId.Front,
+				AssetIds.PostersRuangan.poster_mushola_bismillah,
+				Enum.ScaleType.Fit,
+				CALLIGRAPHY_BG
+			)
+		else
+			MapUtils.makeSign(
+				model,
+				cSpec.name,
+				panelSize,
+				panelCF,
+				CALLIGRAPHY_BG,
+				GOLD_COLOR,
+				cSpec.text,
+				Enum.NormalId.Front,
+				Enum.Font.GothamBold
+			)
+		end
 	end
 
 	-- Islamic educational posters on North & South interior walls
@@ -4535,7 +4735,8 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(234, 248, 242),
 		Color3.fromRGB(22, 86, 54),
 		"TATA CARA WUDHU",
-		"Niat • Cuci Tangan\nBerkumur • Wajah\nLengan • Kepala • Kaki"
+		"Niat • Cuci Tangan\nBerkumur • Wajah\nLengan • Kepala • Kaki",
+		AssetIds.PostersRuangan.poster_mushola_tata_wudhu
 	)
 	makeDecorativePoster(
 		model,
@@ -4547,7 +4748,8 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(252, 246, 224),
 		Color3.fromRGB(36, 78, 42),
 		"TATA CARA SHOLAT",
-		"Niat • Takbir • Al-Fatihah\nRukuk • I'tidal • Sujud\nTahiyat • Salam"
+		"Niat • Takbir • Al-Fatihah\nRukuk • I'tidal • Sujud\nTahiyat • Salam",
+		AssetIds.PostersRuangan.poster_mushola_tata_sholat
 	)
 	makeDecorativePoster(
 		model,
@@ -4559,7 +4761,8 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(232, 246, 236),
 		Color3.fromRGB(24, 82, 48),
 		"ASMAUL HUSNA",
-		"Ar-Rahman • Ar-Rahim\nAl-Malik • Al-Quddus\nAs-Salam • Al-Mu'min"
+		"Ar-Rahman • Ar-Rahim\nAl-Malik • Al-Quddus\nAs-Salam • Al-Mu'min",
+		AssetIds.PostersRuangan.poster_mushola_doa_belajar
 	)
 	makeDecorativePoster(
 		model,
@@ -4802,7 +5005,8 @@ local function buildRuangAlatOlahraga(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(238, 248, 232),
 		Color3.fromRGB(36, 98, 48),
 		"PEMANASAN PJOK",
-		"• Peregangan Kepala\n• Bahu & Lengan\n• Pinggang & Kaki"
+		"• Peregangan Kepala\n• Bahu & Lengan\n• Pinggang & Kaki",
+		AssetIds.PostersRuangan.poster_pjok_pemanasan
 	)
 
 	addCeilingLamp(model, "CeilingLamp_W", cx - 1.80, cz, ceilingY - 0.08, 0.45, 24)
@@ -4998,7 +5202,8 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(254, 246, 212),
 		Color3.fromRGB(92, 52, 16),
 		"MENU SEHAT & HARGA",
-		"Soto Ayam Rp 5.000\nNasi Rames Rp 5.000\nEs Teh / Susu Rp 2.000\nBuah Potong Rp 2.000"
+		"Soto Ayam Rp 5.000\nNasi Rames Rp 5.000\nEs Teh / Susu Rp 2.000\nBuah Potong Rp 2.000",
+		AssetIds.PostersRuangan.poster_kantin_menu_sehat
 	)
 	makeDecorativePoster(
 		model,
@@ -5010,7 +5215,8 @@ local function buildKantin(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(232, 248, 232),
 		Color3.fromRGB(28, 92, 46),
 		"JAJANAN BERSIH & SEHAT",
-		"Bebas Pengawet\nCuci Tangan Sebelum Makan\nBuang Sampah di Tempatnya"
+		"Bebas Pengawet\nCuci Tangan Sebelum Makan\nBuang Sampah di Tempatnya",
+		AssetIds.PostersRuangan.poster_kantin_pilah_sampah
 	)
 
 	addCeilingLamp(model, "CeilingLamp_W", cx - 1.25, cz, ceilingY - 0.08, 0.45, 24)
@@ -5168,7 +5374,8 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(234, 248, 238),
 		Color3.fromRGB(26, 86, 48),
 		"KEAMANAN PANGAN & HIGIENITAS",
-		"• Cuci Tangan & Peralatan\n• Tutup Makanan Rapat\n• Jaga Kebersihan Dapur"
+		"• Cuci Tangan & Peralatan\n• Tutup Makanan Rapat\n• Jaga Kebersihan Dapur",
+		AssetIds.PostersRuangan.poster_dapur_pangan_aman
 	)
 
 	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.45, 22)
@@ -5524,7 +5731,7 @@ local function buildUks(parent: Folder, z: ZoneDef)
 		"North"
 	)
 
-	-- 3 Health Posters: P3K, PHBS SEKOLAH, GIZI SEIMBANG
+	-- 4 Health Posters: P3K, PHBS SEKOLAH, GIZI SEIMBANG, KEBERSIHAN GIGI
 	makeDecorativePoster(
 		model,
 		"PosterP3K",
@@ -5535,7 +5742,8 @@ local function buildUks(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(254, 242, 242),
 		Color3.fromRGB(168, 34, 34),
 		"P3K — PERTOLONGAN PERTAMA",
-		"• Tenang & Aman\n• Bersihkan Luka\n• Kompres / Balut Rapi\n• Hubungi Guru UKS"
+		"• Tenang & Aman\n• Bersihkan Luka\n• Kompres / Balut Rapi\n• Hubungi Guru UKS",
+		AssetIds.PostersRuangan.poster_uks_kotak_p3k
 	)
 	makeDecorativePoster(
 		model,
@@ -5547,7 +5755,8 @@ local function buildUks(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(232, 248, 242),
 		Color3.fromRGB(24, 96, 68),
 		"PHBS SEKOLAH",
-		"• Cuci Tangan Sabun\n• Jajan Sehat & Bersih\n• Buang Sampah Rapi\n• Olahraga Teratur"
+		"• Cuci Tangan Sabun\n• Jajan Sehat & Bersih\n• Buang Sampah Rapi\n• Olahraga Teratur",
+		AssetIds.PostersRuangan.poster_uks_cuci_tangan
 	)
 	makeDecorativePoster(
 		model,
@@ -5559,7 +5768,21 @@ local function buildUks(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(254, 248, 224),
 		Color3.fromRGB(36, 98, 48),
 		"GIZI SEIMBANG",
-		"Makanan Pokok • Lauk Pauk\nSayuran • Buah-buahan\nMinum Air Putih Cukup"
+		"Makanan Pokok • Lauk Pauk\nSayuran • Buah-buahan\nMinum Air Putih Cukup",
+		AssetIds.PostersRuangan.poster_uks_isi_piringku
+	)
+	makeDecorativePoster(
+		model,
+		"PosterKebersihanGigi",
+		Vector3.new(cx, floorY + 1.66, zInnerMax - 0.06),
+		1.06,
+		0.86,
+		Vector3.new(0, 0, -1),
+		Color3.fromRGB(232, 246, 254),
+		Color3.fromRGB(26, 76, 126),
+		"KEBERSIHAN GIGI",
+		"Sikat Gigi 2x Sehari\nKurangi Makanan Manis\nPeriksa Gigi Rutin",
+		AssetIds.PostersRuangan.poster_uks_kebersihan_gigi
 	)
 
 	addCeilingLamp(model, "CeilingLamp_N", cx, cz - 1.55, ceilingY - 0.08, 0.45, 22)
@@ -5714,7 +5937,8 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(228, 244, 254),
 		Color3.fromRGB(24, 72, 128),
 		"CUCI TANGAN 6 LANGKAH",
-		"1. Telapak  2. Punggung\n3. Sela Jari  4. Mengunci\n5. Ibu Jari  6. Ujung Jari"
+		"1. Telapak  2. Punggung\n3. Sela Jari  4. Mengunci\n5. Ibu Jari  6. Ujung Jari",
+		AssetIds.PostersRuangan.poster_uks_cuci_tangan
 	)
 	makeDecorativePoster(
 		model,
@@ -5726,7 +5950,8 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		Color3.fromRGB(234, 248, 236),
 		Color3.fromRGB(28, 92, 48),
 		"JAGA KEBERSIHAN TOILET",
-		"Siram Bersih Setelah Pakai\nHemat Air • Matikan Keran"
+		"Siram Bersih Setelah Pakai\nHemat Air • Matikan Keran",
+		AssetIds.PostersRuangan.poster_hemat_air_listrik
 	)
 end
 

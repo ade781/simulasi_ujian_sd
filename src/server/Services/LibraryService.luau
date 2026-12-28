@@ -4,6 +4,9 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
+
 local LibraryService = {}
 
 type BookMeta = {
@@ -11,6 +14,7 @@ type BookMeta = {
 	title: string,
 	author: string,
 	category: string,
+	coverKey: string,
 	accentColor: Color3,
 	pageCount: number,
 }
@@ -215,11 +219,17 @@ local function loadBooksMetadata()
 							then math.max(1, #rawPages)
 							else 1
 
+						local rawCoverKey = item.cover_key or item.coverKey or rawId
+						local coverKey = if type(rawCoverKey) == "string"
+							then rawCoverKey
+							else rawId
+
 						booksById[rawId] = {
 							id = rawId,
 							title = title,
 							author = author,
 							category = category,
+							coverKey = coverKey,
 							accentColor = parseColor(
 								item.accent_color or item.cover_color or item.coverColor,
 								loadedCount + 1
@@ -414,6 +424,25 @@ local function weldToHandle(handle: BasePart, part: BasePart, offset: CFrame)
 	weld.Parent = part
 end
 
+local function getBookCoverAssetId(coverKey: string): string
+	local coverTable = (AssetIds :: any).BookCovers
+	if type(coverTable) ~= "table" or coverKey == "" then
+		return ""
+	end
+	local raw = coverTable[coverKey]
+	if type(raw) ~= "string" then
+		return ""
+	end
+	local trimmed = string.match(raw, "^%s*(.-)%s*$") or ""
+	if trimmed == "" then
+		return ""
+	end
+	if string.match(trimmed, "^%d+$") then
+		return "rbxassetid://" .. trimmed
+	end
+	return trimmed
+end
+
 local function attachCoverSurfaceGui(cover: BasePart, face: Enum.NormalId, book: BookMeta)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "CoverLabel"
@@ -422,6 +451,18 @@ local function attachCoverSurfaceGui(cover: BasePart, face: Enum.NormalId, book:
 	gui.PixelsPerStud = 120
 	gui.LightInfluence = 0.35
 	gui.Parent = cover
+
+	local coverAssetId = getBookCoverAssetId(book.coverKey)
+	if coverAssetId ~= "" then
+		local coverImg = Instance.new("ImageLabel")
+		coverImg.Name = "CoverImage"
+		coverImg.Size = UDim2.fromScale(1, 1)
+		coverImg.BackgroundTransparency = 1
+		coverImg.Image = coverAssetId
+		coverImg.ScaleType = Enum.ScaleType.Crop
+		coverImg.Parent = gui
+		return
+	end
 
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.fromScale(1, 1)
