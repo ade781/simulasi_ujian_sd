@@ -1,6 +1,6 @@
 # VPS Cronjob 10-Phase Master Plan — Simulasi Ujian SD (SDN Cimpon)
 
-Dokumen ini adalah panduan **self-contained** untuk melanjutkan pengembangan **Simulasi Ujian SD Kelas 1–6 (SD Negeri Cimpon, Bantul, DIY)** secara otomatis di **VPS Linux (headless)** menggunakan **cronjob per 1 jam** dengan **5 subagent paralel per fase**.
+Dokumen ini adalah panduan **self-contained** untuk melanjutkan pengembangan **Simulasi Ujian SD Kelas 1–6 (SD Negeri Cimpon, Bantul, DIY)** secara otomatis di **VPS Linux (headless)** menggunakan **cronjob setiap 40 menit sekali** dengan **5 subagent paralel per fase**.
 
 > **Instruksi cepat untuk AI Agent yang membaca file ini:**
 > 1. Baca [`docs/vps_cron_state.json`](docs/vps_cron_state.json) terlebih dulu untuk melihat `current_phase` dan status fase terakhir.
@@ -55,7 +55,7 @@ Dokumen ini adalah panduan **self-contained** untuk melanjutkan pengembangan **S
 
 ---
 
-## 2. Setup VPS Linux & Cronjob (1 Jam Sekali)
+## 2. Setup VPS Linux & Cronjob (Setiap 40 Menit Sekali)
 
 ### A. Dependensi VPS
 ```bash
@@ -72,16 +72,17 @@ cd /path/to/simulasi_ujian_sd
 rokit install --no-trust-check
 ```
 
-### B. Konfigurasi Crontab (Tiap 1 Jam)
+### B. Konfigurasi Crontab (Tiap 40 Menit)
 Jadikan script eksekusi executable:
 ```bash
 chmod +x tools/run_vps_phase.sh
 ```
 Tambahkan ke crontab (`crontab -e`):
 ```cron
-# Jalankan 1 fase penuh setiap jam (dengan flock mutex agar tidak tumpang tindih)
-0 * * * * cd /path/to/simulasi_ujian_sd && AGENT_CMD="gemini -p" /usr/bin/bash tools/run_vps_phase.sh >> logs/vps_cron.log 2>&1
+# Jalankan 1 fase penuh setiap 40 menit (dengan flock mutex agar tidak tumpang tindih)
+*/40 * * * * cd /path/to/simulasi_ujian_sd && AGENT_CMD="gemini -p" /usr/bin/bash tools/run_vps_phase.sh >> logs/vps_cron.log 2>&1
 ```
+> **Catatan cron:** pada cron standar, `*/40 * * * *` berjalan di menit `:00` dan `:40` tiap jam (bukan interval 40 menit persis lintas pergantian jam). Jika butuh interval tepat 40 menit, gunakan `systemd` timer (`OnUnitActiveSec=40min`).
 > Ganti `AGENT_CMD` sesuai CLI agent yang terpasang di VPS (`gemini -p`, `codex exec`, `claude -p`, dll.). Script `tools/run_vps_phase.sh` otomatis:
 > - mengunci proses memakai `flock` agar dua cron tidak bertabrakan,
 > - `git pull --ff-only origin main`,
@@ -113,7 +114,7 @@ Sebelum menjalankan cronjob pertama atau melakukan `git push`, agent VPS **WAJIB
      ```
    - Di `tools/run_vps_phase.sh`, override bisa dipasang lewat env var `GIT_AUTHOR_NAME` & `GIT_AUTHOR_EMAIL` (juga otomatis dipakai sebagai `GIT_COMMITTER_NAME` & `GIT_COMMITTER_EMAIL`), contoh di crontab:
      ```cron
-     0 * * * * cd /path/to/simulasi_ujian_sd && GIT_AUTHOR_NAME="ade781" GIT_AUTHOR_EMAIL="adabtasi.baru@Gmail.com" AGENT_CMD="gemini -p" /usr/bin/bash tools/run_vps_phase.sh >> logs/vps_cron.log 2>&1
+     */40 * * * * cd /path/to/simulasi_ujian_sd && GIT_AUTHOR_NAME="ade781" GIT_AUTHOR_EMAIL="adabtasi.baru@Gmail.com" AGENT_CMD="gemini -p" /usr/bin/bash tools/run_vps_phase.sh >> logs/vps_cron.log 2>&1
      ```
 
 ---

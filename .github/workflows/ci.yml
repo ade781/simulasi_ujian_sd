@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rokit
+        run: |
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+
+      - name: Install Roblox toolchain via Rokit
+        run: rokit install --no-trust-check
+
+      - name: Check Luau formatting (StyLua)
+        run: stylua --check src
+
+      - name: Lint Luau code (Selene)
+        run: selene src
+
+      - name: Check Python tool syntax
+        run: python3 -m py_compile tools/*.py
+
+      - name: Validate data strictly
+        run: python3 tools/validate_data.py --strict
+
+      - name: Build Roblox place (Rojo)
+        run: mkdir -p build && rojo build default.project.json -o build/SimulasiUjianSD.rbxl && rm -rf build

@@ -57,6 +57,7 @@ Hasil pengecekan & setup:
 | [`PHOTO_AND_DATA_CHECKLIST.md`](./PHOTO_AND_DATA_CHECKLIST.md) | Daftar lengkap foto, ukuran, denah, alamat, lingkungan luar, & detail ruangan yang perlu dikumpulkan user |
 | [`ARCHITECTURE_AND_SETUP.md`](./ARCHITECTURE_AND_SETUP.md) | Panduan install Roblox Studio, Rojo, struktur repo, alur GitHub Public, & pembagian kerja VPS vs PC |
 | [`CURRICULUM_AND_QUESTION_BANK.md`](./CURRICULUM_AND_QUESTION_BANK.md) | Cakupan kurikulum Yogyakarta/Bantul, daftar mapel, format JSON soal, Mode Cepat vs Mode Asli |
+| [`VPS_CRON_10_PHASE_PLAN.md`](./VPS_CRON_10_PHASE_PLAN.md) | Rencana pengembangan otomatis 10 fase di VPS Linux (headless), 5 subagent paralel per fase, dengan jadwal cron 40 menit |
 
 ## Langkah Berikutnya
 1. User mengumpulkan **denah, alamat/titik peta, ukuran kasar, dan foto-foto** mengikuti [`PHOTO_AND_DATA_CHECKLIST.md`](./PHOTO_AND_DATA_CHECKLIST.md).

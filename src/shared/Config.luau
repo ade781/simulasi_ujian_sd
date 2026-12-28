@@ -27,6 +27,15 @@ local Config = {
 	CREATOR_CREDIT = "MADE BY ADE7",
 	DATASTORE_NAME = "SimulasiUjianSD_v1",
 	EXAM_PROMPT_MAX_DISTANCE = 10,
+	EXPANSION_ENABLED = true,
+	EXPANSION_BOUNDS_M = table.freeze({
+		xMin = 0.57,
+		xMax = 95.0,
+		zMin = -55.0,
+		zMax = 95.0,
+	}),
+	STREAMING_MIN_RADIUS_M = 48,
+	STREAMING_TARGET_RADIUS_M = 110,
 
 	SEMESTERS = table.freeze({ 1, 2 }),
 
@@ -58,6 +67,11 @@ local Config = {
 			[5] = 12,
 			[6] = 12,
 		}),
+	}),
+
+	REAL_MODE_DEFAULTS = table.freeze({
+		minQuestionCount = 25,
+		aspdQuestionCount = 35,
 	}),
 
 	ROOM_GRADE_MAP = table.freeze({

@@ -12,6 +12,7 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DENAH_PATH = ROOT_DIR / "data" / "map" / "sdn_cimpon_denah.json"
+EXPANDED_DENAH_PATH = ROOT_DIR / "data" / "map" / "dusun_cimpon_expanded.json"
 QUESTIONS_DIR = ROOT_DIR / "data" / "questions"
 EXAMPLE_QUESTION_PATH = ROOT_DIR / "docs" / "references" / "question_schema_example.json"
 
@@ -32,6 +33,7 @@ ALLOWED_SEMESTERS = frozenset({1, 2})
 ALLOWED_EXAM_TYPES = frozenset({"sts", "sas", "aspd_tka"})
 EXPECTED_GRADES = frozenset(range(1, 7))
 OVERLAP_TOLERANCE_M = 0.15
+NON_GROUND_BUILD_MODES = frozenset({"interior", "exterior_only", "structure", "open_roof"})
 
 
 def is_int(value: Any) -> bool:
@@ -104,10 +106,51 @@ def get_zone_bounds_m(
     return None
 
 
+def check_box_overlaps(
+    boxes_a: list[tuple[str, tuple[float, float, float, float], str]],
+    boxes_b: list[tuple[str, tuple[float, float, float, float], str]],
+    label_a: str,
+    label_b: str,
+    *,
+    same_list: bool = False,
+    kind: str = "non-ground",
+    skip_both_interior: bool = False,
+) -> list[str]:
+    overlaps: list[str] = []
+    for i in range(len(boxes_a)):
+        id_a, (ax1, az1, ax2, az2), mode_a = boxes_a[i]
+        start_j = i + 1 if same_list else 0
+        for j in range(start_j, len(boxes_b)):
+            id_b, (bx1, bz1, bx2, bz2), mode_b = boxes_b[j]
+            if skip_both_interior and mode_a == "interior" and mode_b == "interior":
+                continue
+            ox = min(ax2, bx2) - max(ax1, bx1)
+            oz = min(az2, bz2) - max(az1, bz1)
+            if ox > OVERLAP_TOLERANCE_M and oz > OVERLAP_TOLERANCE_M:
+                if same_list:
+                    overlaps.append(
+                        f"{label_a}: {kind} overlap between '{id_a}' and '{id_b}' "
+                        f"({ox:.2f}m x {oz:.2f}m > tolerance {OVERLAP_TOLERANCE_M:.2f}m)"
+                    )
+                else:
+                    overlaps.append(
+                        f"cross-file overlap between {label_a} '{id_a}' and {label_b} '{id_b}' "
+                        f"({ox:.2f}m x {oz:.2f}m > tolerance {OVERLAP_TOLERANCE_M:.2f}m)"
+                    )
+    return overlaps
+
+
 def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
-    meta: dict[str, Any] = {"file": rel(path), "zones": 0, "interior": 0}
+    meta: dict[str, Any] = {
+        "file": rel(path),
+        "zones": 0,
+        "interior": 0,
+        "estimated": 0,
+        "non_ground_boxes": [],
+        "zone_records": [],
+    }
 
     data, err = load_json(path)
     if err is not None:
@@ -158,7 +201,9 @@ def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
     seen_ids: set[str] = set()
     seen_grades: set[int] = set()
     has_any_grade = False
-    interior_boxes: list[tuple[str, tuple[float, float, float, float]]] = []
+    interior_boxes: list[tuple[str, tuple[float, float, float, float], str]] = []
+    non_ground_boxes: list[tuple[str, tuple[float, float, float, float], str]] = []
+    zone_records: list[tuple[str, str, str, float]] = []
 
     for idx, zone in enumerate(zones):
         ctx = f"{rel(path)} zones[{idx}]"
@@ -217,30 +262,97 @@ def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
             else:
                 seen_grades.add(grade)
 
-        if zone.get("build_mode") == "interior":
+        note = zone.get("note")
+        if isinstance(note, str) and "[ESTIMATED]" in note:
+            meta["estimated"] += 1
+
+        build_mode = zone.get("build_mode")
+        bounds = get_zone_bounds_m(zone, origin_px, ppm)
+        if bounds is not None:
+            category = zone.get("category") if isinstance(zone.get("category"), str) else ""
+            label = zone.get("label") if isinstance(zone.get("label"), str) else ""
+            zone_records.append((zid_label, category, label, bounds[1]))
+
+        if build_mode == "interior":
             meta["interior"] += 1
-            bounds = get_zone_bounds_m(zone, origin_px, ppm)
             if bounds is not None:
-                interior_boxes.append((zid_label, bounds))
+                interior_boxes.append((zid_label, bounds, "interior"))
             else:
                 errors.append(f"{ctx}: cannot determine meter bounds for overlap check")
 
-    for i in range(len(interior_boxes)):
-        id_a, (ax1, az1, ax2, az2) = interior_boxes[i]
-        for j in range(i + 1, len(interior_boxes)):
-            id_b, (bx1, bz1, bx2, bz2) = interior_boxes[j]
-            ox = min(ax2, bx2) - max(ax1, bx1)
-            oz = min(az2, bz2) - max(az1, bz1)
-            if ox > OVERLAP_TOLERANCE_M and oz > OVERLAP_TOLERANCE_M:
-                errors.append(
-                    f"{rel(path)}: interior overlap between '{id_a}' and '{id_b}' "
-                    f"({ox:.2f}m x {oz:.2f}m > tolerance {OVERLAP_TOLERANCE_M:.2f}m)"
-                )
+        if isinstance(build_mode, str) and build_mode in NON_GROUND_BUILD_MODES:
+            if bounds is not None:
+                non_ground_boxes.append((zid_label, bounds, build_mode))
+
+    errors.extend(
+        check_box_overlaps(
+            interior_boxes,
+            interior_boxes,
+            rel(path),
+            rel(path),
+            same_list=True,
+            kind="interior",
+        )
+    )
+    meta["non_ground_boxes"] = non_ground_boxes
+    meta["zone_records"] = zone_records
 
     if has_any_grade:
         missing = sorted(EXPECTED_GRADES - seen_grades)
         if missing:
             errors.append(f"{rel(path)}: missing grade zone(s): {missing}")
+
+    return errors, warnings, meta
+
+
+def validate_expanded_denah(
+    path: Path, base_meta: dict[str, Any] | None
+) -> tuple[list[str], list[str], dict[str, Any]]:
+    errors, warnings, meta = validate_denah(path)
+    exp_boxes: list[tuple[str, tuple[float, float, float, float], str]] = meta[
+        "non_ground_boxes"
+    ]
+
+    # Check non-ground overlaps within expanded denah (interior-interior already checked above)
+    errors.extend(
+        check_box_overlaps(
+            exp_boxes,
+            exp_boxes,
+            meta["file"],
+            meta["file"],
+            same_list=True,
+            kind="non-ground",
+            skip_both_interior=True,
+        )
+    )
+
+    # Check cross-file non-ground overlaps between base school denah and expanded denah
+    if base_meta is not None:
+        base_boxes: list[tuple[str, tuple[float, float, float, float], str]] = base_meta[
+            "non_ground_boxes"
+        ]
+        errors.extend(
+            check_box_overlaps(
+                base_boxes,
+                exp_boxes,
+                base_meta["file"],
+                meta["file"],
+                same_list=False,
+            )
+        )
+
+    # Verify no mushola/masjid zone exists south of the school (z_min > 0)
+    for zid_label, category, label, z_min in meta["zone_records"]:
+        is_mosque = (
+            category.lower() in ("mushola", "masjid")
+            or "masjid" in zid_label.lower()
+            or "masjid" in label.lower()
+        )
+        if is_mosque and z_min > 0:
+            errors.append(
+                f"{meta['file']} zone '{zid_label}': mushola/masjid zone is not allowed "
+                f"south of the school (z_min={z_min:.2f}m > 0)"
+            )
 
     return errors, warnings, meta
 
@@ -265,12 +377,18 @@ def validate_mode_config(
 
 
 def validate_question_file(
-    path: Path, global_ids: dict[str, str]
+    path: Path, global_ids: dict[str, str], min_questions: int = 0
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
     ctx = rel(path)
-    meta: dict[str, Any] = {"file": ctx, "questions": 0, "quick": None}
+    meta: dict[str, Any] = {
+        "file": ctx,
+        "grade": None,
+        "subject": None,
+        "questions": 0,
+        "quick": None,
+    }
 
     data, err = load_json(path)
     if err is not None:
@@ -286,12 +404,16 @@ def validate_question_file(
     grade = data.get("grade")
     if not is_int(grade) or grade not in EXPECTED_GRADES:
         errors.append(f"{ctx}: grade must be an integer in 1..6")
+    else:
+        meta["grade"] = grade
 
     subject = data.get("subject")
     if subject not in ALLOWED_SUBJECTS:
         errors.append(
             f"{ctx}: subject '{subject}' not in allowed list {sorted(ALLOWED_SUBJECTS)}"
         )
+    else:
+        meta["subject"] = subject
 
     semester = data.get("semester")
     if not is_int(semester) or semester not in ALLOWED_SEMESTERS:
@@ -318,6 +440,10 @@ def validate_question_file(
     if quick_count is not None and len(questions) < quick_count:
         warnings.append(
             f"{ctx}: has {len(questions)} question(s), fewer than quick_mode.question_count ({quick_count})"
+        )
+    if min_questions > 0 and len(questions) < min_questions:
+        warnings.append(
+            f"{ctx}: has {len(questions)} question(s), fewer than --min-questions ({min_questions})"
         )
 
     for idx, q in enumerate(questions):
@@ -411,6 +537,50 @@ def print_summary(
     )
 
 
+def print_report(question_metas: list[dict[str, Any]], estimated_zones: int) -> None:
+    print("Coverage Report:")
+    rows: list[tuple[str, str, str, str]] = []
+    all_subjects: set[str] = set()
+    total_packets = 0
+    total_questions = 0
+
+    for grade in sorted(EXPECTED_GRADES):
+        grade_metas = [m for m in question_metas if m.get("grade") == grade]
+        packets = len(grade_metas)
+        questions = sum(m.get("questions", 0) for m in grade_metas)
+        subjects = sorted(
+            {m["subject"] for m in grade_metas if isinstance(m.get("subject"), str)}
+        )
+        all_subjects.update(subjects)
+        total_packets += packets
+        total_questions += questions
+        rows.append(
+            (str(grade), str(packets), str(questions), ", ".join(subjects) if subjects else "-")
+        )
+
+    rows.append(
+        (
+            "Total",
+            str(total_packets),
+            str(total_questions),
+            f"{len(all_subjects)}/{len(ALLOWED_SUBJECTS)} subjects",
+        )
+    )
+
+    g_w = max(len("Grade"), *(len(r[0]) for r in rows))
+    p_w = max(len("Packets"), *(len(r[1]) for r in rows))
+    q_w = max(len("Questions"), *(len(r[2]) for r in rows))
+    s_w = max(len("Subjects"), *(len(r[3]) for r in rows))
+    print(f"{'Grade':<{g_w}}  {'Packets':>{p_w}}  {'Questions':>{q_w}}  {'Subjects':<{s_w}}")
+    print(f"{'-' * g_w}  {'-' * p_w}  {'-' * q_w}  {'-' * s_w}")
+    for i, (g, p, q, s) in enumerate(rows):
+        if i == len(rows) - 1:
+            print(f"{'-' * g_w}  {'-' * p_w}  {'-' * q_w}  {'-' * s_w}")
+        print(f"{g:<{g_w}}  {p:>{p_w}}  {q:>{q_w}}  {s:<{s_w}}")
+    print(f"[ESTIMATED] map zones: {estimated_zones}")
+    print()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Validate SDN Cimpon denah and question bank JSON files."
@@ -425,20 +595,38 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also validate docs/references/question_schema_example.json.",
     )
+    parser.add_argument(
+        "--min-questions",
+        type=int,
+        default=0,
+        help="Warn if any question packet has fewer than N questions (default: 0, disabled).",
+    )
+    parser.add_argument(
+        "--report",
+        action="store_true",
+        help="Print a subject/grade coverage table and [ESTIMATED] map zone count.",
+    )
     args = parser.parse_args(argv)
+
+    if args.min_questions < 0:
+        parser.error("--min-questions must be >= 0")
 
     all_errors: list[str] = []
     all_warnings: list[str] = []
     summary_rows: list[tuple[str, str, int, int]] = []
+    estimated_zones = 0
+    base_denah_meta: dict[str, Any] | None = None
 
     if DENAH_PATH.is_file():
         errs, warns, meta = validate_denah(DENAH_PATH)
+        base_denah_meta = meta
+        estimated_zones += meta["estimated"]
         all_errors.extend(errs)
         all_warnings.extend(warns)
         summary_rows.append(
             (
                 meta["file"],
-                f"{meta['zones']} zones ({meta['interior']} interior)",
+                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED])",
                 len(errs),
                 len(warns),
             )
@@ -446,12 +634,30 @@ def main(argv: list[str] | None = None) -> int:
     else:
         summary_rows.append((rel(DENAH_PATH), "skipped (not found)", 0, 0))
 
+    if EXPANDED_DENAH_PATH.is_file():
+        errs, warns, meta = validate_expanded_denah(EXPANDED_DENAH_PATH, base_denah_meta)
+        estimated_zones += meta["estimated"]
+        all_errors.extend(errs)
+        all_warnings.extend(warns)
+        summary_rows.append(
+            (
+                meta["file"],
+                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED])",
+                len(errs),
+                len(warns),
+            )
+        )
+
     global_ids: dict[str, str] = {}
+    question_metas: list[dict[str, Any]] = []
     q_files = collect_question_files(args.include_example)
     if not q_files:
         summary_rows.append(("data/questions/**/*.json", "0 files found", 0, 0))
     for qpath in q_files:
-        errs, warns, meta = validate_question_file(qpath, global_ids)
+        errs, warns, meta = validate_question_file(
+            qpath, global_ids, min_questions=args.min_questions
+        )
+        question_metas.append(meta)
         all_errors.extend(errs)
         all_warnings.extend(warns)
         quick = meta["quick"] if meta["quick"] is not None else "?"
@@ -463,6 +669,9 @@ def main(argv: list[str] | None = None) -> int:
                 len(warns),
             )
         )
+
+    if args.report:
+        print_report(question_metas, estimated_zones)
 
     print_summary(summary_rows, all_errors, all_warnings, args.strict)
     if all_errors or (args.strict and all_warnings):
