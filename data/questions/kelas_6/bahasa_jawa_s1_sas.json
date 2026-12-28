@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_bjw_s1_sas_001",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Ukara ngoko \"Bapak lunga menyang kantor numpak sepedha\" yen diowahi dadi basa krama alus sing bener yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bapak tindak dhateng kantor nitih sepedha.",
+        "Bapak kesah dhateng kantor nitih sepedha.",
+        "Bapak tindak dhateng kantor numpak sepedha.",
+        "Bapak bidhal dhateng kantor numpak sepedha."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kanggo wong tuwa nganggo krama inggil: lunga → tindak, menyang → dhateng, numpak → nitih.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_002",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Tembung krama inggil saka tembung ngoko \"maca\" yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "maosaken",
+        "maos",
+        "midhanget",
+        "nyerat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Maca (ngoko) → maos (krama/krama inggil). Midhanget tegese krungu, nyerat tegese nulis.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_003",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Nalika Bapak rawuh saka nyambut gawe, ukara pitakon marang Bapak sing paling sopan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pak, panjenengan wis mangan apa durung?",
+        "Pak, kula sampun dhahar dereng?",
+        "Pak, panjenengan sampun dhahar punapa dereng?",
+        "Pak, panjenengan sampun nedha punapa dereng?"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Marang Bapak nganggo krama alus: \"panjenengan\" lan \"dhahar\" (ora pareng \"nedha\" utawa \"mangan\").",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_004",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Tembung \"omah\" ing basa krama inggil kanggo wong sing diajeni diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "griya",
+        "pawon",
+        "pendhapa",
+        "dalem"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Omah (ngoko) → griya (krama lugu, bisa kanggo awake dhewe) → dalem (krama inggil kanggo wong liya sing diajeni).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_005",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Ukara sing cocog diucapake dening murid nalika menehi buku marang Ibu Guru yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bu, punika buku kula aturaken dhateng panjenengan.",
+        "Bu, punika buku kula paringaken dhateng panjenengan.",
+        "Bu, iki bukune tak caosake marang kowe.",
+        "Bu, punika buku kula pundhutaken saking griya."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saka wong enom marang wong sepuh/guru migunakake tembung \"aturaken\" (ngaturake), dudu \"paringaken\" (maringi).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_006",
+      "topic": "Unggah-ungguh Basa",
+      "prompt": "Ngoko lugu lumrahe digunakake nalika guneman karo ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "guru ing kelas",
+        "kanca sapantaran sing wis raket banget",
+        "eyang kakung ing dalem",
+        "tamu sepuh sing durung kenal"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ngoko lugu dienggo kanggo kanca sapantaran sing wis akrab, wong tuwa marang anak, utawa guru marang murid.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_007",
+      "topic": "Tembang Macapat",
+      "prompt": "Tembang macapat Kinanthi dumadi saka 6 gatra kanthi paugeran ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12u, 6a, 8i, 12a",
+        "7u, 10u, 12i, 8u, 8o",
+        "8u, 8i, 8a, 8i, 8a, 8i",
+        "8a, 11i, 8u, 7a, 12u, 8a, 8i"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Paugeran Kinanthi: 6 gatra kanthi guru wilangan lan guru lagu 8u, 8i, 8a, 8i, 8a, 8i.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_008",
+      "topic": "Tembang Macapat",
+      "prompt": "Tembang macapat Pangkur dumadi saka 7 gatra. Guru wilangan lan guru lagu gatra pungkasan tembang Pangkur yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12a",
+        "8o",
+        "7u",
+        "8i"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Paugeran Pangkur yaiku 7 gatra: 8a, 11i, 8u, 7a, 12u, 8a, 8i. Gatra kapitu (pungkasan) yaiku 8i.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_009",
+      "topic": "Tembang Macapat",
+      "prompt": "Tibaning swara vokal (a, i, u, e, o) ing pungkasaning saben gatra tembang macapat diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "guru lagu",
+        "guru gatra",
+        "guru wilangan",
+        "pupuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Guru lagu (dhong-dhing) yaiku tibaning swara vokal ing pungkasaning saben larik/gatra.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_010",
+      "topic": "Tembang Macapat",
+      "prompt": "Wacanen cakepan tembang Gambuh iki:\n\"Samengko ingsun tutur / sembah catur supaya lumuntur\"\nTembung \"catur\" ing gatra kasebut tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dolanan",
+        "papat",
+        "siji",
+        "wolu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ing basa kawi/Jawa klasik, \"catur\" tegese papat (sembah raga, cipta, jiwa, lan rasa).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_011",
+      "topic": "Tembang Macapat",
+      "prompt": "Tembang macapat kang nggambarake laire bayi menyang alam donya yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pocung",
+        "Megatruh",
+        "Mijil",
+        "Gambuh"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mijil tegese metu utawa lair, nggambarake manungsa nalika lair ing donya. Pocung nggambarake manungsa nalika seda.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_012",
+      "topic": "Paribasan / Bebasan / Saloka",
+      "prompt": "Paribasan \"Mikul dhuwur mendhem jero\" nduweni teges ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "gawe geger ing lingkungan masyarakat",
+        "golek ngelmu nganti negara adoh",
+        "urip hemat lan ora boros",
+        "njaga jeneng becik lan nutupi kekurangane wong tuwa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "\"Mikul dhuwur\" tegese njunjung drajat/jeneng becike wong tuwa, dene \"mendhem jero\" tegese nutupi cacad utawa kekurangane.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_013",
+      "topic": "Paribasan / Bebasan / Saloka",
+      "prompt": "Bebasan \"Adigang, adigung, adiguna\" iku nggambarake watak wong sing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ngendel-endelake kekuwatan, kaluhuran, lan kapinterane",
+        "seneng tetulung marang tangga teparo",
+        "andhap asor lan ora sombong",
+        "taberi sinau lan sregep nyambut gawe"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Adigang (ngendelake kekuwatan), adigung (ngendelake kaluhuran/pangkat), adiguna (ngendelake kapinteran).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_014",
+      "topic": "Paribasan / Bebasan / Saloka",
+      "prompt": "Tegese paribasan \"Aja dumeh\" yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "aja lali mangan esuk",
+        "aja sombong utawa ngremehake liyan amarga duwe kaluwihan",
+        "aja dolan yen wayah udan",
+        "aja gelem diajak kerja bakti"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "\"Aja dumeh\" iku pitutur Jawa supaya ora sombong utawa mentang-mentang duwe pangkat, bandha, utawa kapinteran.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_015",
+      "topic": "Paribasan / Bebasan / Saloka",
+      "prompt": "Saloka \"Gajah ngidak rapah\" tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "wong cilik sing wani nglawan raja",
+        "wong sing seneng nyumbang wong miskin",
+        "wong sing nerak wewalere (aturan) dhewe",
+        "kewan gedhe sing mlaku ing alas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Gajah ngidak rapah\" tegese wong sing nggawe aturan dhewe nanging malah nglanggar aturane dhewe.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_016",
+      "topic": "Paribasan / Bebasan / Saloka",
+      "prompt": "Ukara sing nuduhake teges \"Sepi ing pamrih, rame ing gawe\" yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "nyambut gawe yen dibayar larang wae",
+        "akeh omong nanging ora gelem tumindak",
+        "seneng ngaso lan ora gelem repot",
+        "sregep tumindak becik tanpa ngarep-arep upah utawa pamrih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "\"Sepi ing pamrih\" tegese ora golek keuntungan pribadi, \"rame ing gawe\" tegese sregep nyambut gawe utawa tetulung.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_017",
+      "topic": "Wayang (Pandawa)",
+      "prompt": "Paraga Pandawa pambarep sing nduweni watak sabar, jujur, ora tau nesu, lan duwe pusaka Jamus Kalimasada yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Yudhistira (Puntadewa)",
+        "Werkudara (Bima)",
+        "Arjuna (Janaka)",
+        "Nakula"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Yudhistira (Prabu Puntadewa) iku pambarepe Pandawa, ratu ing Ngamarta, pusakane Jamus Kalimasada.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_018",
+      "topic": "Wayang (Pandawa)",
+      "prompt": "Pusaka kuku Pancanaka diduweni dening paraga Pandawa sing gagah perkasa, yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Arjuna",
+        "Werkudara (Bima)",
+        "Sadewa",
+        "Yudhistira"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Werkudara (Bima) iku panenggak Pandawa sing nduweni kuku Pancanaka lan Gada Rujakpala.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_019",
+      "topic": "Budaya Yogyakarta & Bantul",
+      "prompt": "Ing Kabupaten Bantul ana sentra kerajinan batik tulis kang kondhang ing Desa Wukirsari, Kecamatan Imogiri, yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotagede",
+        "Kasongan",
+        "Giriloyo",
+        "Manding"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kampung Batik Giriloyo (Wukirsari, Imogiri, Bantul) misuwur minangka sentra batik tulis klasik motif Ngayogyakarta.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_020",
+      "topic": "Budaya Yogyakarta & Bantul",
+      "prompt": "Kawasan bersejarah ing Kutha Yogyakarta kang misuwur minangka sentra kerajinan perak yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malioboro",
+        "Parangtritis",
+        "Kasongan",
+        "Kotagede"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kotagede iku tilas ibukota Kerajaan Mataram Islam lan nganti saiki misuwur minangka sentra kerajinan perak.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_021",
+      "topic": "Wayang (Punakawan)",
+      "prompt": "Ing klompok Punakawan, paraga sing irunge dawa, awake dhuwur, lan pinter ngomong/dagelan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Petruk",
+        "Gareng",
+        "Semar",
+        "Bagong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Petruk nduweni ciri awake dhuwur lan irunge dawa (Kantong Bolong). Gareng cendhek/kaki pincang, Bagong mripate amba.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_022",
+      "topic": "Sesorah (Pidhato)",
+      "prompt": "Perangan pisanan ing sesorah (pidhato) resmi sadurunge purwaka basa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dudutan",
+        "salam pambuka",
+        "surasa basa",
+        "wasana basa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan sesorah diwiwiti saka salam pambuka (contone Assalamu'alaikum utawa Sugeng enjing), banjur purwaka basa.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_023",
+      "topic": "Sesorah (Pidhato)",
+      "prompt": "Nalika sesorah ing ngarepe wong akeh, sikap awak lan swara sing becik yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ndhingkluk terus lan ngomong lirih banget",
+        "tangan mlebu sak celana lan ngomong kesusu",
+        "ngadeg jejeg, pandeleng sumebar, lan swara cetha",
+        "mlaku-mlaku rana-rene tanpa ngawasi tamu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Wicara ing sesorah kudu cetha (lafal, intonasi), solah bawa sopan, ngadeg jejeg, lan netra ngawasi para rawuh.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_024",
+      "topic": "Sesorah (Pidhato)",
+      "prompt": "Sesorah kang ancas utawa tujuane menehi panglipur supaya para rawuh seneng diarani sesorah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pambagyaharja",
+        "pangajak (persuasif)",
+        "pawarta (informatif)",
+        "panglipur (rekreatif)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sesorah rekreatif utawa panglipur tujuane gawe seneng utawa nglipur para tamu (contone ing acara syukuran/hiburan).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_025",
+      "topic": "Sesorah (Pidhato)",
+      "prompt": "Ukara ing sesorah \"Bapak Kepala Sekolah saha Bapak Ibu Guru ingkang kula urmati\" kalebu perangan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "purwaka basa (atur pakurmatan)",
+        "surasa basa",
+        "wasana basa",
+        "salam panutup"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Atur pakurmatan marang para tamu kalebu bageyan wiwitan ing purwaka basa.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul"
+    },
+    {
+      "id": "k6_bjw_s1_sas_026",
+      "topic": "Aksara Jawa (Sandhangan)",
+      "prompt": "Ing Aksara Jawa, tembung \"sega\" lan \"lele\" pada-pada duwe aksara \"e\". Bedane sandhangan swara sing dienggo yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sega nganggo taling, lele nganggo pepet",
+        "sega nganggo pepet, lele nganggo taling",
+        "kalorone nganggo wulu",
+        "kalorone nganggo taling tarung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Swara e ing \"sega\" (e pepet/lemah) nganggo sandhangan pepet. Swara e ing \"lele\" (e taling/terang) nganggo sandhangan taling.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul (deskripsi Latin tanpa Unicode Aksara Jawa)"
+    },
+    {
+      "id": "k6_bjw_s1_sas_027",
+      "topic": "Aksara Jawa (Sandhangan Panyigeg Wanda)",
+      "prompt": "Sandhangan panyigeg wanda sing dienggo kanggo nulis swara mati \"-ng\" ing tembung \"kucing\" yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "layar",
+        "wignyan",
+        "cecak",
+        "pangkon"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cecak dienggo kanggo swara mati \"-ng\" ing pungkasaning wanda (contone: kucing, gunung, abang).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul (deskripsi Latin tanpa Unicode Aksara Jawa)"
+    },
+    {
+      "id": "k6_bjw_s1_sas_028",
+      "topic": "Aksara Jawa (Sandhangan Wyanjana)",
+      "prompt": "Nalika nulis tembung \"prabu\" utawa \"krama\" nganggo Aksara Jawa, swara sisipan \"-r-\" ing antarane konsonan lan vokal ditulis nganggo sandhangan wyanjana ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "keret",
+        "pengkal",
+        "layar",
+        "cakra"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Cakra kanggo sisipan \"-ra-\" (prabu, krama). Keret kanggo \"-rê-\" (sregep). Pengkal kanggo \"-ya-\" (kyai).",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul (deskripsi Latin tanpa Unicode Aksara Jawa)"
+    },
+    {
+      "id": "k6_bjw_s1_sas_029",
+      "topic": "Aksara Jawa (Pasangan)",
+      "prompt": "Ing panulisan tembung \"bapak tindak\" nganggo Aksara Jawa, aksara \"ka\" ing \"bapak\" dipateni supaya ora muni \"bapaka\". Cara mateni sing bener yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "aksara \"ta\" ing \"tindak\" ditulis nganggo pasangan ta ing ngisore aksara ka",
+        "aksara \"ka\" dipangku ing tengah ukara",
+        "aksara \"ka\" diwenehi cecak",
+        "aksara \"ta\" ditulis nganggo pasangan sejajar ing mburine ka"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pasangan \"ta\" ora kalebu klompok ha/sa/pa, mula ditulis ing ngisore aksara \"ka\" kanggo mateni aksara \"ka\" ing tengah ukara.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul (deskripsi Latin tanpa Unicode Aksara Jawa)"
+    },
+    {
+      "id": "k6_bjw_s1_sas_030",
+      "topic": "Aksara Jawa (Carakan)",
+      "prompt": "Urutan aksara nglegena (carakan) larik katelu sabubare \"da, ta, sa, wa, la\" yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ma, ga, ba, tha, nga",
+        "pa, dha, ja, ya, nya",
+        "ha, na, ca, ra, ka",
+        "ja, ya, nya, pa, dha"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan carakan: (1) ha-na-ca-ra-ka, (2) da-ta-sa-wa-la, (3) pa-dha-ja-ya-nya, (4) ma-ga-ba-tha-nga.",
+      "source_note": "Adaptasi Muatan Lokal Bahasa Jawa Kelas 6 DIY/Bantul (deskripsi Latin tanpa Unicode Aksara Jawa)"
+    }
+  ]
+}

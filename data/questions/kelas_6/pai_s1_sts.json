@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_pai_s1_sts_001",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Surah Ad-Duha terdiri dari 11 ayat dan diturunkan di Kota Makkah, sehingga termasuk golongan surah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makkiyah",
+        "Madaniyah",
+        "Kufiyyah",
+        "Syamiyah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Q.S. Ad-Duha adalah surah ke-93 dalam Al-Qur'an, terdiri atas 11 ayat, dan termasuk surah Makkiyah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_002",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Arti nama surah \"Ad-Duha\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Waktu malam",
+        "Waktu duha (pagi ketika matahari sepenggalahan naik)",
+        "Waktu subuh",
+        "Waktu asar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ad-Duha berarti waktu pagi saat matahari sedang naik sepenggalahan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_003",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Q.S. Ad-Duha diturunkan untuk menghibur Nabi Muhammad saw. karena saat itu sempat terhenti wahyu yang turun. Pesan Allah dalam ayat 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allah menyuruh berdagang ke luar kota",
+        "Allah memerintahkan puasa sepanjang tahun",
+        "Allah tidak meninggalkan dan tidak membenci Nabi Muhammad saw.",
+        "Allah melarang Nabi Muhammad saw. berdakwah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ayat 3 Q.S. Ad-Duha berbunyi \"ma wadda'aka rabbuka wa ma qala\", artinya Tuhanmu tidak meninggalkanmu dan tidak pula membencimu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_004",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Menurut Q.S. Ad-Duha ayat 9, sikap kita terhadap anak yatim adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengabaikannya",
+        "Menghardiknya",
+        "Menjauhinya",
+        "Tidak berlaku sewenang-wenang dan menyayanginya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ayat 9 melarang berlaku sewenang-wenang terhadap anak yatim (fa ammal-yatima fa la taqhar).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_005",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Terhadap orang yang meminta-minta, Q.S. Ad-Duha ayat 10 mengajarkan kita agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak menghardiknya",
+        "Memarahinya dengan keras",
+        "Menutup pintu rapat-rapat",
+        "Mengejek keadaannya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayat 10 berpesan agar tidak menghardik orang yang meminta-minta (wa ammas-sa'ila fa la tanhar).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_006",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Perintah Allah Swt. pada ayat terakhir Q.S. Ad-Duha (ayat 11) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyembunyikan nikmat Allah",
+        "Menceritakan atau menampakkan rasa syukur atas nikmat Allah",
+        "Menghitung-hitung harta kekayaan",
+        "Berbangga diri di hadapan teman"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayat 11 (wa amma bini'mati rabbika fahaddits) memerintahkan kita mensyukuri dan menyebut nikmat Tuhan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_007",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Dalam ilmu tajwid, huruf ra' (ر) yang dibaca tebal disebut bacaan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tarqiq",
+        "Idgam",
+        "Tafkhim",
+        "Iqlab"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tafkhim berarti tebal, sedangkan tarqiq berarti tipis.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_008",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Hadis Nabi Muhammad saw. menyatakan bahwa \"Tangan di atas lebih baik daripada tangan di bawah\". Maksud \"tangan di atas\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Orang yang meminta-minta",
+        "Orang yang pelit",
+        "Orang yang suka pamer",
+        "Orang yang memberi atau bersedekah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tangan di atas melambangkan orang yang memberi/bersedekah, sedangkan tangan di bawah melambangkan orang yang meminta.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_009",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Contoh sikap memberi (bersedekah) yang bisa dilakukan oleh siswa SD dengan ikhlas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbagi makanan atau meminjamkan alat tulis kepada teman yang membutuhkan",
+        "Memberi barang rusak supaya dipuji guru",
+        "Menyebut-nyebut kebaikan agar teman berutang budi",
+        "Menolak menyumbang saat ada penggalangan dana bencana"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sedekah tidak harus berupa uang banyak; berbagi bekal atau menolong teman dengan ikhlas juga bernilai sedekah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_010",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Pesan Q.S. Ad-Duha ayat 4 mengajarkan bahwa kehidupan akhirat lebih baik daripada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masa depan",
+        "Kehidupan dunia yang fana (permulaan)",
+        "Hari esok",
+        "Nikmat surga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayat 4 menjelaskan bahwa kesudahan (akhirat) itu lebih baik bagimu daripada permulaan (dunia).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_011",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Asmaulhusna \"Al-Gaffar\" memiliki arti bahwa Allah Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maha Esa",
+        "Maha Dibutuhkan",
+        "Maha Pengampun",
+        "Maha Melihat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-Gaffar berarti Allah Maha Pengampun, yang mengampuni dosa hamba-Nya berulang kali jika mau bertobat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_012",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Asmaulhusna \"Al-Afuw\" berarti Allah Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maha Mendengar",
+        "Maha Kuasa",
+        "Maha Besar",
+        "Maha Pemaaf (menghapus kesalahan)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Al-Afuw artinya Allah Maha Pemaaf yang menghapus dan menghilangkan jejak kesalahan hamba-Nya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_013",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Keyakinan bahwa Allah itu Maha Esa dan tidak ada sekutu bagi-Nya sesuai dengan Asmaulhusna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Wahid",
+        "Al-Gaffar",
+        "As-Samad",
+        "Al-Afuw"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Wahid berarti Allah Maha Esa (Tunggal), tidak beranak dan tidak diperanakkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_014",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Asmaulhusna \"As-Samad\" artinya Allah Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maha Pemaaf",
+        "Maha Dibutuhkan (tempat bergantung segala sesuatu)",
+        "Maha Pengasih",
+        "Maha Pencipta"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "As-Samad terdapat dalam Q.S. Al-Ikhlas ayat 2, yang artinya Allah adalah tempat meminta dan bergantung semua makhluk.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_015",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Contoh meneladani Asmaulhusna Al-Gaffar dalam kehidupan sehari-hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyimpan dendam kepada teman",
+        "Meminta bantuan dukun",
+        "Membuka pintu maaf dan menutupi aib teman yang bertobat",
+        "Mengungkit-ungkit kesalahan orang lain"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Meneladani Al-Gaffar dapat dilakukan dengan mudah memaafkan dan tidak menyebarkan keburukan orang lain.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_016",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Cara meneladani sifat Allah As-Samad sebagai seorang pelajar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermalas-malasan menunggu bantuan orang lain",
+        "Hanya mau berteman dengan orang kaya",
+        "Menolak menolong teman yang kesulitan",
+        "Menjadi pribadi yang bermanfaat dan siap membantu sesama"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Selain hanya bergantung kepada Allah, kita meneladani As-Samad dengan menjadi tempat berbagi kebaikan dan ringan tangan membantu teman.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_017",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Perbuatan menyekutukan Allah Swt. dengan selain-Nya bertentangan dengan Asmaulhusna Al-Wahid dan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Syirik",
+        "Ikhlas",
+        "Tawakal",
+        "Syukur"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Syirik adalah dosa besar karena menyekutukan Allah yang Maha Esa (Al-Wahid).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_018",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Apabila kita merasa telah melakukan kesalahan kepada Allah Swt., kalimat tayibah yang sebaiknya segera diucapkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Subhanallah",
+        "Astaghfirullahal 'adzim",
+        "Alhamdulillah",
+        "Masya Allah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Istigfar (Astaghfirullahal 'adzim) adalah ucapan memohon ampunan kepada Allah yang Maha Pengampun.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_019",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Jumlah seluruh Asmaulhusna yang disebutkan dalam hadis Nabi Muhammad saw. adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "25 nama",
+        "66 nama",
+        "99 nama",
+        "114 nama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Allah memiliki 99 Asmaulhusna (nama-nama yang baik dan indah).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_020",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Rafi selalu berdoa hanya kepada Allah Swt. sebelum menghadapi ujian dan tidak percaya pada jimat. Perilaku Rafi mencerminkan keimanan pada Asmaulhusna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Gaffar",
+        "Al-Afuw",
+        "Al-Halim",
+        "As-Samad dan Al-Wahid"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hanya berdoa dan bergantung kepada Allah menunjukkan keyakinan bahwa Allah Maha Esa (Al-Wahid) dan Maha Dibutuhkan (As-Samad).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_021",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Sikap yang paling mulia ketika teman tanpa sengaja menyenggol kotak pensil kita hingga jatuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memaafkannya dengan ikhlas",
+        "Membalas menjatuhkan tasnya",
+        "Berteriak marah di depan kelas",
+        "Tidak mau mengajaknya bicara selamanya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Memaafkan kesalahan orang lain dengan lapang dada adalah akhlak terpuji yang menciptakan kedamaian.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_022",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Syarat utama ketika seseorang mengakui kesalahan dan meminta maaf kepada temannya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalahkan keadaan sekitar",
+        "Menyesali perbuatan dan berjanji tidak mengulanginya",
+        "Meminta maaf sambil bercanda",
+        "Menunggu orang lain meminta maaf duluan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Permintaan maaf yang tulus disertai rasa menyesal, rendah hati, dan tekad memperbaiki diri.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_023",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Lawan dari sikap pemaaf yang harus kita jauhi karena dapat merusak pertemanan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sabar",
+        "Amanah",
+        "Pendendam",
+        "Jujur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sifat pendendam membuat hati tidak tenang dan memutus tali silaturahmi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_024",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Salah satu hikmah yang dirasakan oleh orang yang gemar memaafkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dijauhi oleh teman-teman",
+        "Dianggap lemah oleh semua orang",
+        "Hatinya selalu gelisah",
+        "Hati menjadi tenang dan hubungan persaudaraan semakin erat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memaafkan mendatangkan ketenangan batin, pahala dari Allah, dan mempererat persahabatan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_025",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Saling memaafkan sangat erat kaitannya dengan meneladani Asmaulhusna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Afuw dan Al-Gaffar",
+        "Al-Wahid dan As-Samad",
+        "Al-Malik dan Al-Aziz",
+        "Al-Quddus dan As-Salam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Afuw (Maha Pemaaf) dan Al-Gaffar (Maha Pengampun) menjadi teladan bagi umat Islam untuk saling memaafkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_026",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Nabi Muhammad saw. memberikan teladan luar biasa dalam hal memaafkan saat peristiwa penaklukan Kota Makkah (Fathu Makkah), yaitu dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghukum semua penduduk Makkah",
+        "Memberi pengampunan massal kepada penduduk Makkah yang dulu memusuhinya",
+        "Mengusir seluruh penduduk dari kota",
+        "Merusak rumah-rumah penduduk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat Fathu Makkah, Rasulullah saw. memaafkan penduduk Quraisy meskipun dahulu mereka menyakiti beliau.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_027",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Apabila ada teman yang pernah berbuat salah lalu meminta maaf dengan sungguh-sungguh, sikap kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menolak permohonan maafnya",
+        "Menyuruhnya membayar denda besar",
+        "Memaafkan dan melupakan kesalahannya tanpa mengungkit kembali",
+        "Menceritakan kesalahannya kepada seluruh kelas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Orang yang tulus memaafkan tidak akan mengungkit-ungkit kesalahan yang sudah dimaafkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_028",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Dalam Islam, batas waktu maksimal seorang muslim diperbolehkan mendiamkan saudaranya karena marah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satu bulan",
+        "Satu minggu",
+        "Sepuluh hari",
+        "Tiga hari"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rasulullah saw. melarang seorang muslim mendiamkan saudaranya lebih dari tiga hari tiga malam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_029",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Keberanian untuk mengakui kesalahan dan meminta maaf terlebih dahulu menunjukkan bahwa seseorang memiliki sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rendah hati dan berjiwa besar",
+        "Sombong dan keras kepala",
+        "Penakut dan tidak percaya diri",
+        "Iri hati dan dengki"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Meminta maaf lebih dulu bukan tanda kelemahan, melainkan bukti kedewasaan dan jiwa besar.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sts_030",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Tradisi silaturahmi saling bermaaf-maafan di Indonesia yang sangat dikenal saat Idulfitri disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Qurban",
+        "Halalbihalal / Syawalan",
+        "Akikah",
+        "Zakat fitrah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Halalbihalal atau Syawalan merupakan tradisi baik umat Islam di Indonesia dan DIY untuk mempererat silaturahmi dan saling memaafkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

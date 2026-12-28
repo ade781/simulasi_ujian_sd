@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ppkn_s2_sts_001",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Makna semboyan \"Bhinneka Tunggal Ika\" bagi bangsa Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbeda-beda tetapi tetap satu jua",
+        "Satu bahasa menghilangkan semua bahasa daerah",
+        "Hanya ada satu suku di Indonesia",
+        "Perbedaan selalu menimbulkan perpecahan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika berarti walaupun berbeda-beda suku, budaya, dan agama, bangsa Indonesia tetap satu kesatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_002",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Sikap yang paling tepat ketika teman baru di kelas berasal dari daerah lain dan berbicara dengan logat berbeda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menertawakan cara bicaranya di depan teman lain",
+        "Menyambutnya dengan ramah dan berteman tanpa membeda-bedakan",
+        "Menghindarinya agar tidak tertular logatnya",
+        "Melarangnya berbicara di dalam kelas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghormati keberagaman asal daerah dan logat bahasa mempererat persatuan di sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_003",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Pakaian adat dari Daerah Istimewa Yogyakarta yang terkenal antara lain ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ulos",
+        "Baju Bodo",
+        "Surjan dan kebaya",
+        "Koteka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Surjan (untuk pria) dan kebaya dengan kain batik (untuk wanita) merupakan pakaian adat khas Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_004",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Cara melestarikan keberagaman budaya Indonesia yang dapat dilakukan oleh siswa SD adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merasa malu menggunakan produk budaya lokal",
+        "Menjelek-jelekkan tarian daerah lain",
+        "Hanya menyukai budaya asing",
+        "Mempelajari tarian, lagu daerah, atau kerajinan tradisional"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ikut mempelajari dan memperkenalkan kesenian atau tradisi daerah membantu menjaga warisan budaya bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_005",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Berikut ini yang merupakan pasangan agama dan tempat ibadah yang benar di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hindu - Pura",
+        "Buddha - Masjid",
+        "Kristen - Kelenteng",
+        "Islam - Vihara"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Umat Hindu beribadah di Pura, Islam di Masjid, Kristen/Katolik di Gereja, Buddha di Vihara, dan Khonghucu di Kelenteng.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_006",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Sikap saling menghormati dan menghargai antarpemeluk agama yang berbeda agar hidup rukun disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Egoisme",
+        "Toleransi",
+        "Fanatisme sempit",
+        "Diskriminasi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Toleransi adalah sikap saling menghargai dan menghormati perbedaan keyakinan maupun budaya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_007",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Keberagaman suku bangsa, bahasa daerah, dan kesenian di Indonesia merupakan kekayaan bangsa yang harus kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hapuskan",
+        "Pertentangkan",
+        "Syukuri dan lestarikan",
+        "Sembunyikan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Keberagaman budaya adalah anugerah Tuhan dan identitas bangsa yang patut disyukuri serta dilestarikan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_008",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Dampak negatif apabila masyarakat tidak mau menghargai perbedaan budaya dan agama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masyarakat semakin rukun",
+        "Pembangunan berjalan lebih cepat",
+        "Pariwisata daerah semakin maju",
+        "Terjadinya konflik dan perpecahan bangsa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sikap tidak toleran dapat memicu perselisihan, permusuhan, dan mengancam persatuan NKRI.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_009",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Rumah adat tradisional dari daerah Sumatra Barat yang memiliki atap melengkung seperti tanduk kerbau adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rumah Gadang",
+        "Rumah Joglo",
+        "Rumah Honai",
+        "Rumah Tongkonan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rumah Gadang adalah rumah adat masyarakat Minangkabau di Sumatra Barat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_010",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Saat perayaan hari besar agama teman, ucapan selamat atau menjaga ketertiban di sekitar rumah mereka merupakan contoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sikap acuh tak acuh",
+        "Toleransi antarumat beragama",
+        "Pemaksaan keyakinan",
+        "Persaingan antarwarga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menjaga ketertiban dan saling menghormati perayaan keagamaan menunjukkan kerukunan hidup beragama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_011",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Bahasa yang berfungsi sebagai pemersatu seluruh suku bangsa di Indonesia adalah bahasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jawa",
+        "Sunda",
+        "Indonesia",
+        "Bali"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bahasa Indonesia adalah bahasa resmi dan bahasa persatuan sebagaimana diikrarkan dalam Sumpah Pemuda.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_012",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Rumah adat khas masyarakat Jawa dan Daerah Istimewa Yogyakarta yang terkenal dengan tiang soko guru adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lamin",
+        "Panggung",
+        "Betang",
+        "Joglo"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rumah Joglo memiliki empat tiang utama di tengah yang disebut soko guru.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_013",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Menganggap suku atau budaya sendiri paling baik dan merendahkan budaya lain adalah sikap yang harus dihindari karena disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Etnosentrisme",
+        "Patriotisme",
+        "Nasionalisme",
+        "Toleransi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Etnosentrisme dapat merusak persatuan karena merendahkan budaya kelompok masyarakat lain.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_014",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Contoh festival budaya atau tradisi khas di Daerah Istimewa Yogyakarta yang turut memperkaya budaya nasional adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rambu Solo",
+        "Sekaten dan Grebeg",
+        "Ngaben",
+        "Tabuik"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sekaten dan Grebeg merupakan tradisi budaya khas Keraton Yogyakarta yang sangat terkenal.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_015",
+      "topic": "Menghormati Perbedaan Budaya dan Agama",
+      "prompt": "Apabila di sekolah diadakan pekan budaya, sikap siswa yang tepat saat menyaksikan tarian daerah dari luar pulaunya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meninggalkan lapangan karena tidak mengerti",
+        "Mengejek kostum penarinya",
+        "Menonton dengan tertib dan memberi tepuk tangan apresiasi",
+        "Sibuk bermain ponsel"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengapresiasi pertunjukan budaya daerah lain menunjukkan rasa bangga terhadap kekayaan Nusantara.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_016",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Negara Kesatuan Republik Indonesia (NKRI) dibagi menjadi daerah-daerah provinsi. Kepala pemerintahan di tingkat provinsi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bupati",
+        "Wali kota",
+        "Camat",
+        "Gubernur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Provinsi dipimpin oleh seorang Gubernur, sedangkan kabupaten dipimpin Bupati dan kota dipimpin Wali Kota.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_017",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Kabupaten Bantul merupakan salah satu bagian wilayah dari provinsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daerah Istimewa Yogyakarta",
+        "Jawa Tengah",
+        "Jawa Timur",
+        "Jawa Barat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "DIY terdiri dari 4 kabupaten (Bantul, Sleman, Kulon Progo, Gunungkidul) dan 1 kota (Yogyakarta).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_018",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Hak, wewenang, dan kewajiban daerah otonom untuk mengatur dan mengurus sendiri urusan pemerintahannya disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sentralisasi penuh",
+        "Otonomi daerah",
+        "Monopoli daerah",
+        "Federalisme"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Otonomi daerah memberi kewenangan pemerintah daerah untuk mengembangkan potensi daerahnya sesuai kepentingan masyarakat setempat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_019",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Meskipun memiliki kewenangan mengurus daerahnya sendiri, setiap provinsi wajib tetap setia dan tunduk pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Peraturan negara lain",
+        "Kepentingan kepala daerah semata",
+        "Konstitusi (UUD 1945) dan Pemerintah Pusat NKRI",
+        "Keinginan kelompok tertentu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Indonesia adalah negara kesatuan, sehingga seluruh daerah tetap berada di bawah naungan UUD NRI 1945 dan NKRI.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_020",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Bentuk negara Indonesia sebagaimana tercantum dalam Pasal 1 ayat (1) UUD NRI Tahun 1945 adalah negara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Serikat",
+        "Kerajaan",
+        "Persemakmuran",
+        "Kesatuan yang berbentuk Republik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pasal 1 ayat (1) UUD 1945 menyatakan Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_021",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Tujuan dibentuknya otonomi daerah adalah untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meningkatkan pelayanan publik dan kesejahteraan masyarakat daerah",
+        "Memisahkan provinsi dari Indonesia",
+        "Mengurangi peran masyarakat dalam pembangunan",
+        "Menciptakan persaingan bermusuhan antarprovinsi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Otonomi daerah bertujuan mempercepat pembangunan dan mendekatkan pelayanan pemerintah kepada rakyat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_022",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Berdasarkan jumlah provinsi saat ini (setelah pemekaran wilayah di Papua), Indonesia memiliki ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "34 provinsi",
+        "38 provinsi",
+        "32 provinsi",
+        "27 provinsi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setelah pemekaran 4 provinsi baru di Papua pada 2022, jumlah provinsi di Indonesia menjadi 38 provinsi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_023",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Contoh potensi wisata dan budaya di Kabupaten Bantul yang turut mendukung perekonomian daerah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Candi Borobudur",
+        "Gunung Bromo",
+        "Pantai Parangtritis dan kerajinan gerabah Kasongan",
+        "Danau Toba"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis dan Desa Wisata Kasongan merupakan ikon wisata serta ekonomi kreatif Kabupaten Bantul, DIY.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_024",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Di Daerah Istimewa Yogyakarta, gubernur dijabat secara istimewa berdasarkan sejarah oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Presiden RI",
+        "Ketua DPR",
+        "Bupati tertua",
+        "Sri Sultan Hamengku Buwono yang bertahta"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Berdasarkan UU Keistimewaan DIY, Gubernur DIY dijabat oleh Sultan Hamengku Buwono dan Wakil Gubernur oleh Adipati Paku Alam.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_025",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Wilayah Negara Kesatuan Republik Indonesia terbentang luas dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sabang sampai Merauke",
+        "Jakarta sampai Bali",
+        "Bandung sampai Surabaya",
+        "Medan sampai Makassar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ungkapan dari Sabang (Aceh) sampai Merauke (Papua Selatan) menggambarkan kesatuan seluruh wilayah NKRI.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_026",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Salah satu cara siswa menunjukkan rasa bangga terhadap provinsinya sebagai bagian dari NKRI adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjelek-jelekkan provinsi tetangga",
+        "Menjaga kebersihan lingkungan dan mengenal sejarah daerahnya",
+        "Merusak fasilitas umum di taman kota",
+        "Enggan belajar tentang budaya lokal"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menjaga kebersihan fasilitas umum serta mempelajari sejarah dan budaya daerah merupakan wujud cinta tanah air.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_027",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Di tingkat kabupaten atau kota, pemerintahan daerah dipimpin oleh seorang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gubernur",
+        "Lurah",
+        "Bupati atau Wali Kota",
+        "Ketua RW"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kabupaten dipimpin oleh Bupati, sedangkan kota dipimpin oleh Wali Kota.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_028",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Provinsi di Indonesia yang berbatasan langsung di sebelah utara, timur, dan barat dengan Daerah Istimewa Yogyakarta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jawa Barat",
+        "Banten",
+        "Bali",
+        "Jawa Tengah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "DIY berbatasan darat dengan Provinsi Jawa Tengah di sebelah utara, timur, dan barat, serta Samudra Hindia di sebelah selatan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_029",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Kerja sama antarprovinsi dalam menyalurkan bantuan saat terjadi bencana alam menunjukkan nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan dan kepedulian sebagai satu bangsa",
+        "Persaingan antardaerah",
+        "Keegoisan wilayah",
+        "Perpecahan nasional"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saling membantu saat bencana membuktikan rasa senasib sepenanggungan antarwarga NKRI.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sts_030",
+      "topic": "Provinsiku Bagian dari Wilayah NKRI",
+      "prompt": "Peringatan Hari Proklamasi Kemerdekaan Indonesia setiap tanggal 17 Agustus diperingati serentak oleh seluruh provinsi di Indonesia untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melupakan jasa pahlawan",
+        "Memperkuat semangat persatuan dan mengenang jasa pahlawan",
+        "Menonjolkan perbedaan antardaerah",
+        "Mengurangi rasa cinta tanah air"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Peringatan kemerdekaan menyatukan seluruh masyarakat untuk bersyukur dan meneruskan perjuangan para pahlawan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

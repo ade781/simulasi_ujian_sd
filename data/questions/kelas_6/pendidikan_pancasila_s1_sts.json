@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ppkn_s1_sts_001",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Kelima sila Pancasila tidak dapat dipisahkan satu sama lain karena merupakan satu kesatuan yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Utuh dan saling berkaitan",
+        "Berdiri sendiri-sendiri",
+        "Berlaku hanya pada saat upacara",
+        "Dapat dipilih salah satu saja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sila-sila Pancasila merupakan satu kesatuan yang utuh, saling melengkapi, dan saling menjiwai satu sama lain.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_002",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Sila pertama Pancasila menjiwai sila-sila berikutnya. Contoh perilaku menghormati sesama yang dilandasi iman kepada Tuhan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengejek teman yang berbeda logat bicara",
+        "Membantu korban bencana tanpa memandang agama mereka",
+        "Hanya mau berteman dengan satu agama saja",
+        "Menolak kerja kelompok dengan teman berbeda suku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keimanan kepada Tuhan (sila 1) mendorong sikap kemanusiaan yang adil dan beradab (sila 2), yaitu menolong sesama tanpa membeda-bedakan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_003",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Saat bermusyawarah menentukan jadwal piket kelas, siswa berdoa terlebih dahulu lalu menghargai pendapat semua teman. Kegiatan tersebut menunjukkan keterkaitan antara sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kedua dan ketiga saja",
+        "Ketiga dan kelima saja",
+        "Pertama, kedua, dan keempat",
+        "Keempat dan kelima saja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Berdoa mencerminkan sila 1, menghargai sesama mencerminkan sila 2, dan bermusyawarah mencerminkan sila 4.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_004",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Pancasila berasal dari bahasa Sanskerta, yaitu \"panca\" yang berarti lima dan \"sila\" yang berarti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tujuan",
+        "Bintang",
+        "Semangat",
+        "Dasar atau asas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Secara etimologis, Pancasila berarti lima dasar atau lima asas yang menjadi pedoman bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_005",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Warga dusun di Kabupaten Bantul bergotong royong memperbaiki jalan kampung yang rusak akibat hujan deras. Sikap tersebut terutama mencerminkan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketiga",
+        "Pertama",
+        "Keempat",
+        "Kelima"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong membangun fasilitas bersama mempererat persatuan dan kesatuan sesuai sila ketiga Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_006",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Simbol kepala banteng pada perisai Garuda Pancasila menggambarkan nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kemakmuran dan kesejahteraan rakyat",
+        "Musyawarah dalam mengambil keputusan bersama",
+        "Persatuan seluruh suku bangsa",
+        "Ketakwaan kepada Tuhan Yang Maha Esa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kepala banteng melambangkan sila keempat karena banteng adalah hewan sosial yang suka berkumpul, seperti musyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_007",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Rumusan resmi Pancasila sebagai dasar negara Indonesia tercantum di dalam ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sumpah Pemuda tahun 1928",
+        "Teks Proklamasi Kemerdekaan",
+        "Pembukaan UUD NRI Tahun 1945 alinea keempat",
+        "Peraturan daerah tingkat kabupaten"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rumusan sah dan resmi Pancasila tercantum pada alinea keempat Pembukaan UUD NRI Tahun 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_008",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Sikap yang tidak sesuai dengan nilai Pancasila ketika berada di perpustakaan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membaca buku dengan tenang",
+        "Mengembalikan buku tepat pada waktunya",
+        "Menjaga kebersihan meja baca",
+        "Berteriak-teriak sehingga mengganggu teman lain"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengganggu hak teman untuk membaca dengan tenang bertentangan dengan nilai kemanusiaan dan keadilan sosial.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_009",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Lambang padi dan kapas pada Garuda Pancasila bermakna kebutuhan pokok rakyat, yaitu pangan dan sandang, untuk mewujudkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keadilan sosial bagi seluruh rakyat Indonesia",
+        "Keberagaman suku dan budaya daerah",
+        "Kebebasan beribadah sesuai keyakinan",
+        "Keberanian membela tanah air"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Padi (pangan) dan kapas (sandang) adalah simbol sila kelima, Keadilan sosial bagi seluruh rakyat Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_010",
+      "topic": "Belajar Pancasila dengan Menyenangkan",
+      "prompt": "Ketika ada teman yang sakit dan tidak masuk sekolah selama beberapa hari, wujud pengamalan sila kedua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyebarkan berita yang tidak benar tentangnya",
+        "Menjenguk dan mendoakannya agar cepat sembuh",
+        "Membiarkan saja tanpa peduli",
+        "Menertawakan nilai ulangannya yang tertinggal"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menjenguk dan mendoakan teman yang sakit menunjukkan rasa empati dan kepedulian sesuai sila kedua Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_011",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Pancasila sebagai pandangan hidup bangsa artinya Pancasila menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hiasan dinding di ruang kelas",
+        "Bahasa resmi seluruh masyarakat",
+        "Pedoman dalam bersikap dan bertingkah laku sehari-hari",
+        "Daftar hari libur nasional di Indonesia"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sebagai pandangan hidup (way of life), Pancasila menuntun warga negara dalam bertindak di kehidupan sehari-hari.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_012",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Kedudukan Pancasila sebagai sumber dari segala sumber hukum di Indonesia menunjukkan fungsinya sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kebiasaan daerah",
+        "Simbol persahabatan",
+        "Tradisi turun-temurun",
+        "Dasar negara"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sebagai dasar negara, semua peraturan perundang-undangan di Indonesia harus bersumber dan tidak bertentangan dengan Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_013",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Contoh pengamalan Pancasila sebagai ideologi bangsa yang bersifat terbuka di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggunakan teknologi belajar secara bijak tanpa meninggalkan sopan santun",
+        "Meniru semua kebiasaan asing tanpa menyaringnya",
+        "Menolak semua perkembangan ilmu pengetahuan",
+        "Meninggalkan bahasa daerah dan bahasa Indonesia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pancasila mampu menyesuaikan perkembangan zaman seperti teknologi sambil tetap berpegang pada nilai luhur bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_014",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Di rumah, kakak dan adik saling berbagi tugas membersihkan halaman serta menghormati orang tua. Hal ini akan menciptakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perselisihan antarkeluarga",
+        "Suasana keluarga yang rukun dan bahagia",
+        "Perasaan iri dan dengki",
+        "Sikap saling menyalahkan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pengamalan Pancasila di lingkungan keluarga mewujudkan kerukunan, kasih sayang, dan kebahagiaan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_015",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Tokoh bangsa yang menyampaikan usulan dasar negara pada sidang BPUPKI tanggal 1 Juni 1945 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ki Hajar Dewantara",
+        "Jenderal Soedirman",
+        "Ir. Soekarno",
+        "Pangeran Diponegoro"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ir. Soekarno mengusulkan nama Pancasila pada pidato sidang BPUPKI tanggal 1 Juni 1945 yang kini diperingati sebagai Hari Lahir Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_016",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Hari Lahir Pancasila diperingati bangsa Indonesia setiap tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "17 Agustus",
+        "10 November",
+        "28 Oktober",
+        "1 Juni"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila berdasarkan pidato Ir. Soekarno tahun 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_017",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Memilih membeli produk buatan dalam negeri seperti batik khas Bantul daripada barang impor yang tidak perlu merupakan wujud pengamalan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketiga",
+        "Pertama",
+        "Kedua",
+        "Keempat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cinta produk dalam negeri menumbuhkan semangat nasionalisme dan persatuan bangsa sesuai sila ketiga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_018",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Apa manfaat utama mengamalkan Pancasila dalam kehidupan bermasyarakat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat warga saling bermusuhan",
+        "Terciptanya kedamaian, persatuan, dan kesejahteraan bersama",
+        "Menghilangkan seluruh perbedaan budaya daerah",
+        "Menyebabkan orang menjadi egois"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pengamalan nilai Pancasila menjaga keharmonisan, memperkuat persatuan, dan mewujudkan kesejahteraan masyarakat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_019",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Sikap hidup sederhana dan tidak pamer harta di depan teman merupakan pengamalan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertama",
+        "Ketiga",
+        "Kelima",
+        "Keempat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menghindari sikap boros dan bergaya hidup mewah sesuai dengan sila kelima Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_020",
+      "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "prompt": "Apabila dalam rapat warga terjadi perbedaan pendapat tentang lokasi pembangunan pos ronda, tindakan yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat pos ronda sendiri tanpa izin",
+        "Meninggalkan rapat sambil marah-marah",
+        "Memaksa ketua RT memilih usulan kita",
+        "Bermusyawarah dengan tenang untuk mencari solusi terbaik bersama"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Perbedaan pendapat dalam rapat diselesaikan melalui musyawarah untuk mencapai mufakat demi kepentingan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_021",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Salah satu contoh sikap toleransi antarumat beragama di lingkungan tempat tinggal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjaga ketenangan saat tetangga yang berbeda agama sedang beribadah",
+        "Mengikuti seluruh tata cara ibadah agama lain",
+        "Melarang tetangga membangun tempat ibadah resmi",
+        "Mengganggu perayaan hari besar agama lain"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Toleransi beragama berarti saling menghormati kebebasan beribadah tanpa mencampuradukkan keyakinan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_022",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Dalam kegiatan kerja kelompok, seorang ketua kelompok membagi tugas sesuai kemampuan masing-masing anggota secara adil. Sikap ini mencerminkan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertama",
+        "Kelima",
+        "Ketiga",
+        "Keempat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bersikap adil dan membagi tugas secara proporsional merupakan cerminan sila kelima Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_023",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Saat melaksanakan upacara bendera di sekolah, siswa berdiri tegak dan memberi hormat kepada bendera Merah Putih. Sikap tersebut menumbuhkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rasa sombong",
+        "Sikap malas",
+        "Cinta tanah air dan persatuan",
+        "Perbedaan antarsiswa"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengikuti upacara dengan khidmat menumbuhkan rasa nasionalisme dan cinta tanah air (sila ketiga).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_024",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Apabila usulan kita tidak diterima dalam pemilihan tujuan karya wisata kelas, sikap yang mencerminkan sila keempat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak mau ikut karya wisata",
+        "Mengajak teman memboikot acara sekolah",
+        "Mengeluh terus-menerus di media sosial",
+        "Menerima dan melaksanakan hasil keputusan bersama dengan ikhlas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menerima dan melaksanakan hasil musyawarah dengan tanggung jawab adalah inti dari sila keempat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_025",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Menghormati hasil karya teman meskipun belum sempurna dan tidak merusaknya merupakan wujud penghargaan sesuai sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelima",
+        "Pertama",
+        "Keempat",
+        "Ketiga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Salah satu butir sila kelima Pancasila adalah menghargai hasil karya orang lain yang bermanfaat bagi kemajuan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_026",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Sikap berani membela kebenaran dan keadilan ketika melihat teman dirundung di halaman sekolah merupakan contoh pengamalan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Keempat",
+        "Kelima"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membela teman yang dizalimi dan menjunjung tinggi nilai kemanusiaan merupakan pengamalan sila kedua Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_027",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Gotong royong merupakan ciri khas bangsa Indonesia. Salah satu kegiatan yang tidak boleh dilakukan dengan bergotong royong adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan selokan sekolah",
+        "Menanam pohon di taman kelas",
+        "Mencontek saat ujian berlangsung",
+        "Mendirikan tenda pramuka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gotong royong dilakukan untuk kebaikan bersama, bukan untuk kecurangan seperti mencontek saat ujian.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_028",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Sila pertama Pancasila mengajarkan kita untuk bersyukur kepada Tuhan. Wujud rasa syukur siswa atas kesempatan belajar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sering membolos sekolah",
+        "Tidur saat guru menjelaskan pelajaran",
+        "Menunda-nunda tugas rumah",
+        "Belajar dengan tekun dan menghormati guru"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Belajar dengan sungguh-sungguh dan menghormati guru merupakan wujud rasa syukur atas nikmat pendidikan dari Tuhan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_029",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Bapak/Ibu guru memperlakukan seluruh siswa di kelas tanpa memandang latar belakang ekonomi orang tuanya. Hal ini mencerminkan nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keadilan sosial dan persamaan derajat",
+        "Persaingan tidak sehat",
+        "Diskriminasi sosial",
+        "Kepentingan pribadi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Memperlakukan semua siswa secara setara tanpa membedakan status ekonomi adalah bentuk keadilan dan penghormatan martabat manusia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sts_030",
+      "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "prompt": "Mematikan keran air di kamar mandi sekolah setelah selesai digunakan mencerminkan sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Boros sumber daya",
+        "Tanggung jawab dan hemat sesuai sila kelima",
+        "Tidak peduli lingkungan",
+        "Melanggar tata tertib sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghemat air dan menjaga fasilitas umum agar dapat dinikmati bersama merupakan wujud sila kelima Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

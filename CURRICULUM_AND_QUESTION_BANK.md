@@ -101,3 +101,22 @@ Satu file per `(kelas, mapel, semester, jenis_ujian)`, contoh path:
 ```
 
 > Catatan indeks: di JSON memakai `0..3` (standar umum validator Python/Node); di Luau saat membaca tinggal `+1` untuk array `1..4`. Validator otomatis di VPS akan memeriksa tidak ada `correct_index` di luar rentang, tidak ada opsi kosong, tidak ada ID duplikat, dan semua soal punya `explanation`.
+
+---
+
+## 6. Status Bank Soal Aktual (K1–K6 Lengkap — Pasca Fase 5)
+
+Seluruh **9 mata pelajaran** telah terisi untuk **Kelas 1 sampai Kelas 6** dengan keseimbangan kunci jawaban **0 paket skewed** (`node tools/check_question_balance.js --strict` → `159 balanced, 0 skewed`):
+
+| Kelas | Paket | Total Soal | Cakupan Mapel |
+|---|---:|---:|---|
+| Kelas 1 | 24 | 600 | 9/9 mapel (`matematika`, `bahasa_indonesia`, `pendidikan_pancasila` × 4; lainnya × 2) |
+| Kelas 2 | 24 | 600 | 9/9 mapel (`matematika`, `bahasa_indonesia`, `pendidikan_pancasila` × 4; lainnya × 2) |
+| Kelas 3 | 24 | 600 | 9/9 mapel (`matematika`, `bahasa_indonesia`, `ipas` × 4; lainnya × 2) |
+| Kelas 4 | 24 | 600 | 9/9 mapel (`matematika`, `bahasa_indonesia`, `ipas` × 4; lainnya × 2) |
+| Kelas 5 | 24 | 600 | 9/9 mapel (`matematika`, `bahasa_indonesia`, `ipas` × 4; lainnya × 2) |
+| Kelas 6 | 39 | 1.128 | 9/9 mapel (`S1/S2 STS & SAS` lengkap + 3 paket `aspd_tka` × 36 soal) |
+| **Total** | **159** | **4.128** | **100% mapel K1–K6, 0 error skema** |
+
+Distribusi kunci jawaban keseluruhan (`correct_index` `0/1/2/3`): `A=1.137`, `B=1.015`, `C=989`, `D=987`.
+Audit lanjutan (33 grup prompt mirip lintas kelas & catatan EYD huruf kapital): lihat [`docs/references/question_bank_audit.md`](./docs/references/question_bank_audit.md).

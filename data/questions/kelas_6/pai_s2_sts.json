@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_pai_s2_sts_001",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Surah Al-A'la merupakan surah ke-87 dalam Al-Qur'an dan terdiri atas ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "19 ayat",
+        "11 ayat",
+        "15 ayat",
+        "7 ayat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Q.S. Al-A'la terdiri dari 19 ayat dan termasuk golongan surah Makkiyah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_002",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Arti nama surah \"Al-A'la\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Yang Maha Pemaaf",
+        "Yang Paling Tinggi",
+        "Waktu Pagi",
+        "Hari Kiamat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Al-A'la artinya Yang Paling Tinggi, merujuk kepada keagungan Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_003",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Ayat pertama Q.S. Al-A'la \"Sabbihisma rabbikal a'la\" berisi perintah untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berpuasa di bulan Ramadan",
+        "Berzakat fitrah",
+        "Menyucikan (bertasbih kepada) nama Tuhanmu Yang Paling Tinggi",
+        "Bepergian menuntut ilmu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sabbihisma rabbikal a'la berarti: Sucikanlah nama Tuhanmu Yang Maha Tinggi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_004",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Menurut Q.S. Al-A'la ayat 14-15, orang yang beruntung adalah orang yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengumpulkan harta sebanyak-banyaknya",
+        "Sombong dengan ilmunya",
+        "Mementingkan dunia saja",
+        "Menyucikan diri, mengingat nama Tuhan, dan melaksanakan salat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Qad aflaha man tazakka (sungguh beruntung orang yang menyucikan diri, berzikir, dan salat).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_005",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Ayat 16-17 Q.S. Al-A'la mengingatkan manusia agar tidak terlalu mengutamakan kehidupan dunia karena kehidupan akhirat lebih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baik dan lebih kekal",
+        "Singkat dan mudah hilang",
+        "Membosankan",
+        "Sama saja dengan dunia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Wal-akhiratu khairuw wa abqa: sedangkan kehidupan akhirat itu lebih baik dan lebih kekal.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_006",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Pada ayat terakhir Q.S. Al-A'la, disebutkan bahwa ajaran tersebut juga terdapat dalam suhuf (lembaran kitab) terdahulu, yaitu suhuf Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adam a.s. dan Nuh a.s.",
+        "Ibrahim a.s. dan Musa a.s.",
+        "Daud a.s. dan Sulaiman a.s.",
+        "Yunus a.s. dan Ayyub a.s."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayat 19 berbunyi \"suhufi ibrahima wa musa\" (yaitu kitab-kitab Ibrahim dan Musa).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_007",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Kalimat tasbih yang dibaca ketika sujud dalam salat sesuai dengan perintah ayat pertama Q.S. Al-A'la adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allahu Akbar",
+        "Alhamdulillah",
+        "Subhana rabbiyal a'la",
+        "Astaghfirullah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saat sujud, umat Islam dianjurkan membaca tasbih \"Subhana rabbiyal a'la\" (Mahasuci Tuhanku Yang Maha Tinggi).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_008",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Salah satu pesan pokok Q.S. Al-A'la tentang kekuasaan Allah Swt. adalah Allah yang menciptakan alam semesta lalu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membiarkannya tanpa aturan",
+        "Menyerahkannya kepada malaikat saja",
+        "Mengubahnya menjadi padang pasir",
+        "Menyempurnakan, menentukan kadar, dan memberi petunjuk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ayat 2-3 menjelaskan Allah menciptakan, menyempurnakan, menentukan ukuran masing-masing, lalu memberi petunjuk.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_009",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Cara mengamalkan Q.S. Al-A'la dalam kehidupan siswa sehari-hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rajin berzikir, disiplin salat, dan menjaga kebersihan hati",
+        "Hanya memikirkan permainan hingga lupa salat",
+        "Merasa diri paling hebat di sekolah",
+        "Mengabaikan nasihat orang tua"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Q.S. Al-A'la mengajak kita senantiasa bertasbih, salat tepat waktu, dan menyucikan diri dari sifat buruk.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_010",
+      "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "prompt": "Q.S. Al-A'la ayat 16 \"Bal tu'tsirunal hayad-dunya\" mengingatkan bahwa kebanyakan manusia terlalu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Takut kepada Allah",
+        "Mengutamakan kehidupan dunia",
+        "Rajin bersedekah",
+        "Suka memaafkan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayat 16 mengingatkan manusia agar tidak terlalu mendahulukan kesenangan dunia dan melupakan akhirat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_011",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Beriman kepada Qada dan Qadar merupakan rukun iman yang ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tiga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rukun iman keenam adalah percaya kepada Qada dan Qadar (ketetapan dan takdir Allah Swt.).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_012",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Ketetapan Allah Swt. sejak zaman azali (sebelum makhluk diciptakan) disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikhtiar",
+        "Tawakal",
+        "Doa",
+        "Qada"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Qada adalah ketetapan Allah sejak zaman azali, sedangkan Qadar adalah perwujudan ketetapan itu dalam ukuran tertentu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_013",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Takdir yang masih dapat diusahakan atau diubah melalui ikhtiar dan doa manusia disebut takdir ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Muallaq",
+        "Mubram",
+        "Azali",
+        "Mutlak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Takdir muallaq adalah takdir yang berkaitan dengan usaha manusia, misalnya kepandaian, kesehatan, dan rezeki.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_014",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Berikut ini yang merupakan contoh takdir mubram (tidak dapat diubah oleh usaha manusia) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjadi juara kelas",
+        "Jenis kelamin saat lahir dan waktu kematian (ajal)",
+        "Kesembuhan dari penyakit",
+        "Keahlian bermain sepak bola"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Takdir mubram pasti terjadi sesuai ketetapan Allah, seperti kelahiran, jenis kelamin, ajal, dan hari kiamat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_015",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Usaha sungguh-sungguh yang dilakukan manusia untuk mencapai suatu tujuan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tawakal",
+        "Qada",
+        "Ikhtiar",
+        "Putus asa"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ikhtiar berarti berusaha sekuat tenaga dengan cara yang baik dan halal.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_016",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Menyerahkan segala hasil usaha hanya kepada Allah Swt. setelah berikhtiar dan berdoa disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Riya",
+        "Takabur",
+        "Malas",
+        "Tawakal"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tawakal dilakukan setelah kita berusaha maksimal dan berdoa kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_017",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Dimas ingin lulus ujian dengan nilai terbaik. Sikap yang benar sesuai keimanan kepada Qada dan Qadar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Belajar tekun, berdoa, lalu bertawakal atas hasilnya",
+        "Tidak belajar karena menganggap nilai sudah ditakdirkan",
+        "Hanya berdoa tanpa pernah membaca buku",
+        "Mencontek agar mendapat nilai tinggi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam Islam, takdir tidak membuat kita pasrah tanpa usaha; kita wajib berikhtiar, berdoa, dan bertawakal.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_018",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Apabila menerima keberhasilan atau hadiah prestasi, sikap orang yang beriman kepada takdir adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong dan merendahkan teman",
+        "Bersyukur kepada Allah dan tetap rendah hati",
+        "Pamer terus-menerus",
+        "Merasa itu murni kekuatannya sendiri"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keberhasilan adalah karunia Allah atas ikhtiar kita, sehingga wajib disyukuri tanpa merasa sombong.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_019",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Saat mengalami kegagalan dalam lomba atau musibah, hikmah beriman kepada Qada dan Qadar membuat kita menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mudah putus asa dan marah",
+        "Menyalahkan Allah Swt.",
+        "Sabar, tabah, dan bersemangat mencoba lagi",
+        "Iri terhadap pemenang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Iman kepada takdir menumbuhkan ketenangan hati, kesabaran, dan optimisme dalam menghadapi ujian hidup.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_020",
+      "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "prompt": "Kalimat tayibah yang diucapkan ketika seseorang tertimpa musibah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Subhanallah",
+        "Alhamdulillah",
+        "Masya Allah",
+        "Inna lillahi wa inna ilaihi raji'un"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat istirja' (Inna lillahi wa inna ilaihi raji'un) artinya sesungguhnya kita milik Allah dan kepada-Nya kita kembali.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_021",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Manusia diciptakan Allah Swt. di bumi sebagai \"khalifah\", yang salah satu tugasnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjaga, merawat, dan memakmurkan bumi",
+        "Menebang semua pohon tanpa menanam lagi",
+        "Membuang limbah ke sungai seenaknya",
+        "Mengeksploitasi alam sampai habis"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sebagai khalifah di bumi, manusia wajib menjaga kelestarian alam dan tidak membuat kerusakan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_022",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Lingkungan yang terdiri dari benda-benda hidup seperti tumbuhan, hewan, dan manusia disebut lingkungan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abiotik",
+        "Biotik",
+        "Buatan",
+        "Teknologi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Komponen biotik adalah makhluk hidup, sedangkan abiotik adalah benda tak hidup seperti tanah, air, dan udara.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_023",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Menurut hadis Nabi Muhammad saw., kebersihan adalah sebagian dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kekayaan",
+        "Kebiasaan",
+        "Iman",
+        "Kekuasaan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "An-nazafatu minal iman: kebersihan adalah sebagian dari iman.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_024",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Contoh perbuatan merusak lingkungan yang dilarang oleh Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menanam pohon di halaman sekolah",
+        "Memilah sampah organik dan anorganik",
+        "Menghemat air saat berwudu",
+        "Membuang sampah plastik sembarangan ke sungai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah ke sungai mencemari air dan dapat menyebabkan banjir serta merusak ekosistem.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_025",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Dalam Islam, menanam pohon atau tumbuhan yang hasilnya dapat dinikmati manusia dan hewan bernilai sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sedekah",
+        "Perbuatan sia-sia",
+        "Pemborosan waktu",
+        "Pelanggaran aturan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rasulullah saw. bersabda bahwa setiap muslim yang menanam tanaman lalu dimakan burung atau manusia, itu bernilai sedekah baginya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_026",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Sikap hemat air saat berwudu atau mencuci tangan sesuai dengan ajaran Islam yang melarang perilaku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sabar",
+        "Israf (berlebihan atau boros)",
+        "Tawakal",
+        "Dermawan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Islam melarang bersikap berlebihan (israf) bahkan ketika menggunakan air untuk berwudu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_027",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Langkah sederhana untuk mengurangi sampah plastik di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membeli minuman kemasan plastik setiap istirahat",
+        "Membakar sampah plastik di belakang kelas",
+        "Membawa botol minum (tumbler) dan kotak bekal sendiri",
+        "Membuang bungkus jajanan di laci meja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membawa tumbler dan kotak bekal guna ulang mengurangi limbah plastik sekali pakai secara nyata.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_028",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Menjaga kelestarian lingkungan sekitar seperti sungai dan pepohonan akan memberikan manfaat berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Udara menjadi kotor dan pengap",
+        "Bencana kekeringan meningkat",
+        "Banyak nyamuk bersarang",
+        "Udara segar, air bersih terjaga, dan hidup lebih sehat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lingkungan yang bersih dan hijau mencegah banjir, menyediakan oksigen segar, serta menjaga kesehatan warga.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_029",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Sikap peduli terhadap hewan peliharaan yang sesuai dengan ajaran Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memberi makan, minum, dan tidak menyiksanya",
+        "Menyiksa dan mengurungnya tanpa makanan",
+        "Melemparinya dengan batu",
+        "Membiarkannya kelaparan berhari-hari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Islam mengajarkan kasih sayang terhadap semua makhluk hidup, termasuk hewan dan tumbuhan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sts_030",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Salah satu akibat dari sikap serakah manusia yang merusak alam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Panen raya melimpah",
+        "Terjadinya banjir, tanah longsor, dan pencemaran",
+        "Air sungai menjadi jernih",
+        "Hutan menjadi semakin lebat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sebagaimana diingatkan Al-Qur'an, kerusakan di darat dan laut terjadi akibat ulah tangan manusia sendiri.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

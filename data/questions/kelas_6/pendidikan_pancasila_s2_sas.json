@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ppkn_s2_sas_001",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Keragaman agama di Indonesia diakui dan dilindungi oleh negara dalam UUD NRI Tahun 1945 pasal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "29 ayat 2",
+        "31 ayat 1",
+        "33 ayat 1",
+        "34 ayat 1"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pasal 29 ayat (2) UUD 1945 menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agama dan beribadat menurut agama serta kepercayaannya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_002",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Sikap yang mencerminkan Bhinneka Tunggal Ika di lingkungan sekolah yang majemuk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memilih teman hanya dari satu suku",
+        "Bekerja sama dalam kelompok dengan menghargai perbedaan",
+        "Mengejek makanan tradisional daerah lain",
+        "Menolak memakai bahasa Indonesia saat diskusi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kerja sama tanpa membeda-bedakan latar belakang adalah wujud nyata semangat Bhinneka Tunggal Ika.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_003",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Tari Saman yang terkenal dengan gerakan tepuk tangan kompak dan cepat berasal dari provinsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bali",
+        "Jawa Timur",
+        "Aceh",
+        "Sulawesi Selatan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tari Saman adalah tarian tradisional masyarakat Gayo dari Provinsi Aceh.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_004",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Kain batik Indonesia telah diakui oleh UNESCO sebagai warisan budaya tak benda dunia. Sikap siswa untuk melestarikannya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merasa malu saat memakai seragam batik",
+        "Mencoret-coret kain batik",
+        "Hanya mau memakai pakaian merek luar negeri",
+        "Bangga memakai seragam batik dan mengenal motif batik daerah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memakai batik dengan bangga dan mengenali motif khas daerah (seperti batik Bantul/Imogiri) membantu melestarikan budaya bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_005",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Alat musik tradisional gamelan yang sering dimainkan pada acara budaya di DIY termasuk alat musik yang dimainkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dipukul",
+        "Ditiup",
+        "Digesek",
+        "Dipetik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sebagian besar instrumen gamelan seperti saron, bonang, dan gong dimainkan dengan cara dipukul.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_006",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Salah satu manfaat keberagaman budaya bagi bangsa Indonesia di mata dunia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat negara lain enggan berkunjung",
+        "Menjadi daya tarik pariwisata dan identitas bangsa yang unik",
+        "Memperbanyak konflik antarwarga",
+        "Menghambat kemajuan ekonomi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keberagaman seni, tradisi, dan kuliner menjadikan Indonesia kaya dan menarik bagi wisatawan dunia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_007",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Ketika berinteraksi di media sosial, sikap toleransi terhadap perbedaan ditunjukkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menulis komentar yang menghina suku tertentu",
+        "Menyebarkan berita bohong tentang agama lain",
+        "Berbahasa santun dan tidak menyebarkan ujaran kebencian",
+        "Memaksa orang lain setuju dengan pendapat kita"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menjaga etika berbahasa dan menghindari ujaran kebencian di dunia digital penting untuk merawat persatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_008",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Perayaan Hari Raya Waisak diperingati oleh umat beragama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hindu",
+        "Islam",
+        "Khonghucu",
+        "Buddha"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hari Raya Waisak merupakan hari besar keagamaan umat Buddha.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_009",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Salah satu permainan tradisional anak-anak di Jawa dan DIY yang melatih kekompakan serta kelincahan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gobak sodor",
+        "Gim daring sendirian",
+        "Menonton televisi seharian",
+        "Tidur di kamar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gobak sodor dimainkan secara beregu sehingga melatih sportivitas, strategi, dan kerja sama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_010",
+      "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "prompt": "Agama yang memiliki hari besar Imlek dan Cap Go Meh di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hindu",
+        "Khonghucu",
+        "Kristen",
+        "Islam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tahun Baru Imlek dan Cap Go Meh dirayakan oleh umat Khonghucu serta masyarakat Tionghoa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_011",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Sebab utama bangsa Indonesia memilih bentuk negara kesatuan (NKRI) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar setiap pulau mempunyai negara sendiri",
+        "Agar hanya satu pulau yang maju",
+        "Untuk mempersatukan wilayah dan keberagaman suku bangsa dalam satu negara",
+        "Supaya tidak perlu memiliki pemerintah pusat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Negara kesatuan menjaga keutuhan seluruh pulau dan suku bangsa dari Sabang sampai Merauke.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_012",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Wilayah Daerah Istimewa Yogyakarta terdiri atas 4 kabupaten dan 1 kota, yaitu Kota Yogyakarta serta Kabupaten ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bantul, Magelang, Klaten, dan Sleman",
+        "Sleman, Kulon Progo, Purworejo, dan Bantul",
+        "Gunungkidul, Wonogiri, Bantul, dan Klaten",
+        "Bantul, Sleman, Kulon Progo, dan Gunungkidul"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "DIY terdiri dari Kabupaten Bantul, Sleman, Kulon Progo, Gunungkidul, serta Kota Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_013",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Contoh urusan pemerintahan yang tetap menjadi kewenangan mutlak Pemerintah Pusat (bukan daerah) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertahanan negara dan kebijakan mata uang (moneter)",
+        "Pengelolaan sampah desa",
+        "Penataan taman kota",
+        "Pemeliharaan pasar tradisional"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pertahanan, keamanan, politik luar negeri, yustisi, agama, dan moneter/fiskal nasional dipegang Pemerintah Pusat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_014",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Pemerintah daerah provinsi bekerja sama dengan Dewan Perwakilan Rakyat Daerah (DPRD) untuk menetapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Undang-Undang Dasar negara",
+        "Peraturan Daerah (Perda)",
+        "Perjanjian antarnegara",
+        "Lambang negara Indonesia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kepala daerah bersama DPRD menyusun Peraturan Daerah (Perda) yang tidak bertentangan dengan peraturan di atasnya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_015",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Provinsi paling barat di wilayah Negara Kesatuan Republik Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sumatra Utara",
+        "Bali",
+        "Aceh",
+        "Papua"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Provinsi Aceh (termasuk Kota Sabang) merupakan wilayah paling barat Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_016",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Contoh provinsi lain di Indonesia yang juga memiliki status daerah istimewa atau khusus selain DIY adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jawa Timur",
+        "Lampung",
+        "Kalimantan Barat",
+        "Aceh dan Daerah Khusus Jakarta"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Selain DIY, Aceh, Jakarta, dan provinsi di Papua memiliki status daerah istimewa atau otonomi khusus.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_017",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Samudra yang berbatasan langsung dengan pantai selatan Kabupaten Bantul adalah Samudra ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hindia",
+        "Pasifik",
+        "Atlantik",
+        "Arktik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pantai selatan Pulau Jawa, termasuk Pantai Parangtritis dan Depok di Bantul, berhadapan dengan Samudra Hindia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_018",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Kepala daerah bertugas melayani masyarakat. Apabila seorang warga ingin membuat KTP atau mengurus administrasi penduduk, ia dapat mendatangi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kantor polisi lalu lintas",
+        "Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil)",
+        "Sekolah dasar terdekat",
+        "Rumah sakit umum"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Disdukcapil merupakan dinas pemerintah daerah yang melayani administrasi kependudukan warga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_019",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Menjaga kelestarian hutan, sungai, dan pantai di daerah kita merupakan bentuk kecintaan terhadap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Negara tetangga",
+        "Kepentingan pribadi",
+        "Tanah air Indonesia",
+        "Perusahaan asing"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Merawat alam di lingkungan daerah sendiri berarti ikut menjaga kekayaan alam Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_020",
+      "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "prompt": "Ikrar yang menguatkan kesatuan bangsa pada tanggal 28 Oktober 1928 berisi pengakuan satu tanah air, satu bangsa, dan menjunjung bahasa persatuan yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Teks Proklamasi",
+        "Piagam Jakarta",
+        "Pancasila",
+        "Sumpah Pemuda"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sumpah Pemuda menegaskan persatuan bertumpah darah satu, berbangsa satu, dan berbahasa persatuan Bahasa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_021",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Manfaat utama kegiatan gotong royong dalam masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pekerjaan berat menjadi ringan, cepat selesai, dan mempererat persaudaraan",
+        "Menambah biaya pengeluaran warga",
+        "Membuat warga jarang berkomunikasi",
+        "Menumbuhkan sifat individualisme"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong membuat pekerjaan selesai lebih cepat sekaligus menguatkan tali silaturahmi antarwarga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_022",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Tradisi gotong royong membersihkan kampung dan membangun fasilitas desa di masyarakat Jawa/DIY sering disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ngaben",
+        "Kerja bakti atau sambatan",
+        "Karapan sapi",
+        "Pasola"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di masyarakat Jawa dan Yogyakarta, tradisi saling membantu membangun rumah atau fasilitas disebut sambatan atau kerja bakti.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_023",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Perilaku bela negara sederhana yang dapat dilakukan oleh siswa kelas 6 SD adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikut berperang membawa senjata",
+        "Membolos demi bermain bersama teman",
+        "Belajar tekun, disiplin, dan mematuhi aturan sekolah",
+        "Merusak fasilitas umum"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bagi pelajar, bela negara diwujudkan dengan belajar sungguh-sungguh, berdisiplin, dan berprestasi mengharumkan bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_024",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Dalam kegiatan piket kelas, jika ada satu teman yang tidak mengerjakan tugasnya, sikap yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langsung memukulnya",
+        "Ikut berhenti bekerja agar kelas kotor",
+        "Memusuhinya sampai lulus sekolah",
+        "Mengingatkannya dengan sopan agar mau bekerja sama"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengingatkan dengan baik dan sopan menjaga kekompakan sekaligus menyelesaikan tanggung jawab piket.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_025",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Persatuan dan kesatuan di lingkungan masyarakat akan tetap kuat apabila warga mengutamakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kepentingan bersama di atas kepentingan pribadi",
+        "Kepentingan pribadi di atas segalanya",
+        "Kemenangan kelompok sendiri",
+        "Sikap saling curiga antarwarga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengutamakan kepentingan umum mencegah perselisihan dan menjaga persatuan bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_026",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Contoh kegiatan gotong royong di lingkungan sekolah untuk menjaga kesehatan bersama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang sampah di laci meja",
+        "Kerja bakti membersihkan selokan dan taman sekolah (Jumat Bersih)",
+        "Mencoret dinding kamar mandi",
+        "Membiarkan genangan air di pot bunga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kegiatan Jumat Bersih bersama warga sekolah mencegah sarang nyamuk dan menciptakan lingkungan belajar yang sehat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_027",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Rela berkorban demi kepentingan bangsa dan negara disebut juga sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Individualisme",
+        "Egoisme",
+        "Patriotisme",
+        "Apatisme"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Patriotisme adalah semangat cinta tanah air yang disertai sikap rela berkorban untuk kejayaan bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_028",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Salah satu ancaman yang dapat merusak persatuan di kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Belajar kelompok bersama",
+        "Saling membantu saat teman kesulitan",
+        "Mengucapkan salam saat bertemu guru",
+        "Perundungan (bullying) dan saling mengejek"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Perundungan dan saling mengejek menimbulkan permusuhan serta merusak kerukunan di sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_029",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Pepatah \"Bersatu kita teguh, bercerai kita runtuh\" mengandung pesan bahwa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan membuat bangsa menjadi kuat, sedangkan perpecahan melemahkannya",
+        "Lebih baik bekerja sendiri tanpa bantuan orang lain",
+        "Perbedaan tidak mungkin disatukan",
+        "Kita harus menghindari kerja sama"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kekuatan bangsa Indonesia terletak pada persatuan dan kerja sama seluruh rakyatnya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s2_sas_030",
+      "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "prompt": "Saat terjadi bencana gempa atau banjir di daerah tetangga, kegiatan siswa di sekolah yang mencerminkan semangat gotong royong adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membiarkan berita tersebut berlalu",
+        "Menggalang dana dan bantuan perlengkapan sekolah bersama",
+        "Menjadikan bencana sebagai bahan bercanda",
+        "Menyebarkan foto korban tanpa izin"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menggalang bantuan kemanusiaan secara bersama-sama adalah bentuk kepedulian dan gotong royong.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

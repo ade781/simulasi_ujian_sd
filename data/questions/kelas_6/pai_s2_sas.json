@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_pai_s2_sas_001",
+      "topic": "Q.S. Al-A'la",
+      "prompt": "Pesan utama dalam Q.S. Al-A'la yang menganjurkan kita menyucikan diri, berzikir, dan salat terdapat pada ayat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "14 dan 15",
+        "1 dan 2",
+        "6 dan 7",
+        "18 dan 19"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayat 14-15 Q.S. Al-A'la menjelaskan keberuntungan orang yang menyucikan diri, mengingat Allah, dan mendirikan salat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_002",
+      "topic": "Q.S. Al-A'la",
+      "prompt": "Perumpamaan dalam Q.S. Al-A'la ayat 4-5 bahwa Allah menumbuhkan rumput yang hijau lalu menjadikannya kering kehitam-hitaman mengajarkan bahwa kehidupan dunia bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kekal selamanya",
+        "Sementara (fana)",
+        "Tidak berharga sama sekali",
+        "Tanpa awal"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keindahan dunia itu sementara seperti rumput hijau yang kelak mengering; akhiratlah yang kekal.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_003",
+      "topic": "Q.S. Al-A'la",
+      "prompt": "Hukum bacaan apabila huruf nun sukun (نْ) bertemu dengan huruf mim (م) disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Izhar halqi",
+        "Iqlab",
+        "Idgam bigunnah",
+        "Ikhfa haqiqi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nun sukun atau tanwin bertemu huruf ي، ن، م، و dibaca idgam bigunnah (dilebur dengan dengung).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_004",
+      "topic": "Iman kepada Qada dan Qadar",
+      "prompt": "Perbedaan utama antara takdir muallaq dan takdir mubram adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keduanya pasti terjadi tanpa bisa diusahakan",
+        "Takdir mubram bisa diubah dengan belajar keras",
+        "Takdir muallaq hanya berlaku pada tumbuhan",
+        "Takdir muallaq dapat berubah dengan ikhtiar dan doa, sedangkan takdir mubram tidak dapat diubah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Takdir muallaq berkaitan dengan ikhtiar manusia, sedangkan takdir mubram adalah ketetapan mutlak Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_005",
+      "topic": "Iman kepada Qada dan Qadar",
+      "prompt": "Seseorang yang sakit lalu berobat ke dokter dan berdoa memohon kesembuhan kepada Allah Swt. sedang mengamalkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikhtiar dan doa",
+        "Putus asa",
+        "Syirik",
+        "Riya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berobat merupakan bentuk ikhtiar (usaha), sedangkan memohon kesembuhan adalah doa kepada Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_006",
+      "topic": "Iman kepada Qada dan Qadar",
+      "prompt": "Sikap yang paling tepat ketika teman memenangkan lomba sementara kita belum berhasil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merasa dengki dan tidak mau menyapanya",
+        "Mengucapkan selamat, bersabar, dan bertekad berlatih lebih giat",
+        "Menuduh juri berlaku curang",
+        "Berhenti mengikuti semua lomba selamanya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Orang beriman menerima ketetapan Allah dengan lapang dada, tidak iri, dan terus memperbaiki ikhtiar.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_007",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Gerakan 3R yang sangat membantu menjaga kebersihan lingkungan sekolah dan rumah terdiri dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Read, Run, Rest",
+        "Red, Round, Right",
+        "Reduce, Reuse, Recycle",
+        "Ring, Roll, Repair"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Reduce (mengurangi sampah), Reuse (menggunakan kembali), dan Recycle (mendaur ulang).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_008",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Mematikan lampu dan kipas angin kelas saat jam pelajaran berakhir merupakan wujud kepedulian lingkungan dalam hal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Boros listrik",
+        "Merusak fasilitas",
+        "Menambah polusi",
+        "Menghemat energi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menghemat listrik membantu menjaga ketersediaan sumber daya energi dan mengurangi dampak pemanasan global.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_009",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Sampah organik seperti daun kering dan sisa sayuran dapat dimanfaatkan menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pupuk kompos yang menyuburkan tanaman",
+        "Limbah berbahaya bagi tanah",
+        "Asap beracun",
+        "Sampah plastik baru"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengolah sampah organik menjadi kompos mengurangi volume sampah dan membantu menyuburkan tanah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_010",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Hukum melaksanakan puasa sunah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Wajib bagi semua orang",
+        "Mendapat pahala jika dikerjakan dan tidak berdosa jika ditinggalkan",
+        "Berdosa jika dikerjakan",
+        "Tidak memiliki keutamaan apa pun"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ibadah sunah berpahala besar bila dilaksanakan dan tidak menimbulkan dosa bila tidak sempat dikerjakan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_011",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah yang dikerjakan setiap tanggal 9 Zulhijah (ketika jemaah haji wukuf di Padang Arafah) disebut puasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Syawal",
+        "Senin-Kamis",
+        "Arafah",
+        "Asyura"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Puasa Arafah dilaksanakan pada 9 Zulhijah dan memiliki keutamaan menghapus dosa setahun yang lalu dan setahun yang akan datang.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_012",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah selama 6 hari yang dianjurkan dikerjakan setelah Hari Raya Idulfitri adalah puasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ramadan",
+        "Tarwiyah",
+        "Ayyamul Bidh",
+        "Syawal"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Puasa enam hari di bulan Syawal berpahala seperti berpuasa selama satu tahun penuh jika digabung dengan Ramadan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_013",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah Ayyamul Bidh dilaksanakan pada setiap bulan Hijriah tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "13, 14, dan 15",
+        "1, 2, dan 3",
+        "8, 9, dan 10",
+        "28, 29, dan 30"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayyamul Bidh berarti hari-hari putih (saat bulan purnama bersinar terang), yaitu tanggal 13, 14, dan 15 setiap bulan Hijriah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_014",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah Asyura dikerjakan pada bulan Muharam tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 Muharam",
+        "10 Muharam",
+        "20 Muharam",
+        "30 Muharam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puasa Asyura jatuh pada 10 Muharam dan dianjurkan diiringi puasa Tasua pada 9 Muharam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_015",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Berikut ini adalah hari yang diharamkan untuk berpuasa dalam Islam, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hari Senin",
+        "Hari Kamis",
+        "Hari Raya Idulfitri (1 Syawal) dan Iduladha (10 Zulhijah)",
+        "Tanggal 9 Zulhijah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Umat Islam diharamkan berpuasa pada Idulfitri (1 Syawal), Iduladha (10 Zulhijah), dan hari Tasyrik (11, 12, 13 Zulhijah).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_016",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah yang dikerjakan secara selang-seling (sehari puasa, sehari tidak) disebut puasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Syawal",
+        "Arafah",
+        "Asyura",
+        "Daud"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Puasa Daud adalah puasa sunah paling utama dengan cara sehari berpuasa dan sehari berbuka.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_017",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Salah satu hikmah membiasakan diri berpuasa sunah sejak kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melatih kesabaran, disiplin, dan empati kepada orang yang kekurangan",
+        "Membuat badan selalu lemas dan malas belajar",
+        "Mengurangi rasa syukur kepada Allah",
+        "Menjadikan diri mudah marah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Puasa melatih pengendalian diri, ketaatan, serta menumbuhkan rasa peduli terhadap sesama.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_018",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Sahabat yang menjabat sebagai Khalifah ketiga dalam urutan Khulafaurrasyidin adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Umar bin Khattab",
+        "Utsman bin Affan",
+        "Ali bin Abi Thalib",
+        "Abu Bakar Ash-Siddiq"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan Khulafaurrasyidin adalah Abu Bakar, Umar bin Khattab, Utsman bin Affan, lalu Ali bin Abi Thalib.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_019",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Gelar \"Dzun Nurain\" yang diberikan kepada Utsman bin Affan memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pembeda kebenaran dan kebatilan",
+        "Pintu gerbang ilmu pengetahuan",
+        "Pemilik dua cahaya",
+        "Yang paling jujur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Utsman diberi gelar Dzun Nurain karena menikahi dua putri Rasulullah saw. secara bergantian (Ruqayyah dan Ummu Kultsum).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_020",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Jasa besar Khalifah Utsman bin Affan yang manfaatnya terus dirasakan umat Islam hingga hari ini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menetapkan kalender Hijriah",
+        "Mendirikan kota Kufah",
+        "Membuat sistem pos surat",
+        "Membukukan dan menyeragamkan penulisan mushaf Al-Qur'an (Mushaf Utsmani)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Utsman bin Affan menyalin dan menyeragamkan mushaf Al-Qur'an untuk mencegah perbedaan bacaan di berbagai wilayah Islam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_021",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Sifat terpuji Utsman bin Affan yang sangat terkenal hingga ia menyumbangkan sumur Raumah untuk warga Madinah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sangat dermawan dan pemalu",
+        "Pelit dan kikir",
+        "Mudah marah",
+        "Suka pamer harta"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Utsman dikenal dermawan, pemurah, dan memiliki rasa malu yang tinggi (menjaga kesopanan).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_022",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Pada masa pemerintahan Khalifah Utsman bin Affan, juga dibentuk armada pertahanan laut Islam yang pertama karena wilayah Islam sudah meluas hingga ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kutub Utara",
+        "Pesisir laut Afrika Utara dan kepulauan sekitar",
+        "Benua Amerika",
+        "Australia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Perluasan wilayah ke daerah pesisir mendorong pembentukan armada laut pertama pada masa Utsman bin Affan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_023",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Khalifah keempat dalam Khulafaurrasyidin yang sekaligus menjadi sepupu dan menantu Nabi Muhammad saw. adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abu Bakar Ash-Siddiq",
+        "Umar bin Khattab",
+        "Ali bin Abi Thalib",
+        "Zaid bin Tsabit"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ali bin Abi Thalib adalah sepupu sekaligus suami Fatimah az-Zahra, putri Rasulullah saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_024",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Julukan \"Babul Ilmi\" yang disematkan kepada Ali bin Abi Thalib berarti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Orang yang paling kaya",
+        "Pemimpin yang keras",
+        "Penjaga sumur",
+        "Pintu gerbang ilmu pengetahuan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ali bin Abi Thalib dikenal sangat cerdas dan luas wawasan ilmunya sehingga dijuluki Babul Ilmi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_025",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Keberanian Ali bin Abi Thalib saat peristiwa hijrah Nabi Muhammad saw. ke Madinah ditunjukkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggantikan Nabi tidur di tempat tidurnya untuk mengecoh musuh",
+        "Bersembunyi di luar kota",
+        "Meninggalkan rumah sebelum Nabi berangkat",
+        "Melaporkan rencana hijrah kepada musuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ali bin Abi Thalib rela mempertaruhkan nyawanya tidur di ranjang Nabi agar Nabi dapat hijrah dengan aman.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_026",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Pada masa Khalifah Ali bin Abi Thalib, perkembangan ilmu tata bahasa Arab (Nahwu) mulai dirintis melalui perintah beliau kepada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Imam Bukhari",
+        "Abul Aswad ad-Du'ali",
+        "Ibnu Sina",
+        "Al-Khawarizmi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ali bin Abi Thalib memerintahkan Abul Aswad ad-Du'ali menyusun kaidah dasar bahasa Arab agar non-Arab dapat membaca Al-Qur'an dengan benar.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_027",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Teladan yang paling tepat diterapkan seorang pelajar dari kisah Ali bin Abi Thalib adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malas membaca buku pelajaran",
+        "Takut membela kebenaran",
+        "Semangat menuntut ilmu, cerdas, dan berani membela kebenaran",
+        "Suka bertengkar dengan teman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ali bin Abi Thalib adalah panutan generasi muda dalam hal semangat belajar, keberanian, dan kesederhanaan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_028",
+      "topic": "Mengamalkan Puasa Sunah",
+      "prompt": "Puasa sunah yang rutin dikerjakan Rasulullah saw. dua kali dalam seminggu karena pada hari tersebut amal manusia diangkat adalah puasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rabu dan Jumat",
+        "Selasa dan Sabtu",
+        "Sabtu dan Ahad",
+        "Senin dan Kamis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Puasa sunah Senin dan Kamis adalah kebiasaan rutin Rasulullah saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_029",
+      "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "prompt": "Wujud keteladanan siswa SD terhadap sifat dermawan Utsman bin Affan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gemar berbagi alat tulis atau menyisihkan uang jajan untuk infak",
+        "Menyimpan semua uang jajan tanpa mau berbagi",
+        "Memamerkan barang mahal di sekolah",
+        "Menolak membantu teman yang kesulitan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berbagi dengan ikhlas meski jumlahnya kecil mencerminkan semangat kedermawanan Utsman bin Affan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s2_sas_030",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Mengucapkan syukur atas keindahan alam Kabupaten Bantul dan DIY serta ikut menjaganya agar tetap lestari merupakan cerminan sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak peduli terhadap sesama",
+        "Iman, syukur, dan tanggung jawab sebagai khalifah di bumi",
+        "Boros sumber daya alam",
+        "Mengabaikan kebersihan lingkungan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menjaga kelestarian alam adalah wujud nyata rasa syukur kepada Allah dan tanggung jawab manusia sebagai khalifah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

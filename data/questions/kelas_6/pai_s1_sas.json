@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_pai_s1_sas_001",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Dalam Q.S. Ad-Duha ayat 6, Allah Swt. mengingatkan bahwa dahulu Nabi Muhammad saw. dalam keadaan yatim, kemudian Allah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melindunginya (memberi tempat bernaung)",
+        "Membiarkannya sendirian",
+        "Memberinya kerajaan besar",
+        "Menyuruhnya meninggalkan Makkah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayat 6 Q.S. Ad-Duha berbunyi \"alam yajidka yatiman fa awa\", artinya bukankah Dia mendapatimu sebagai yatim lalu melindungimu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_002",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Lanjutan ayat Q.S. Ad-Duha \"wa wajadaka 'a'ilan fa ...\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hada",
+        "Agna",
+        "Awa",
+        "Qala"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayat 8 Q.S. Ad-Duha berbunyi \"wa wajadaka 'a'ilan fa agna\" (dan Dia mendapatimu sebagai orang yang kekurangan lalu Dia memberikan kecukupan).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_003",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Salah satu keutamaan memberi atau bersedekah menurut ajaran Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat harta cepat habis sia-sia",
+        "Membuat orang lain bergantung selamanya",
+        "Membersihkan harta dan mendapat pahala berlipat dari Allah",
+        "Membuat kita dipuji semua teman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sedekah yang ikhlas tidak mengurangi harta, melainkan mendatangkan keberkahan dan pahala dari Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_004",
+      "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "prompt": "Huruf ra' (ر) yang berharakat kasrah (رِ) dibaca tipis atau disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tafkhim",
+        "Qalqalah",
+        "Izhar",
+        "Tarqiq"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ra' berharakat kasrah wajib dibaca tarqiq (tipis).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_005",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Jika seseorang bertobat dengan sungguh-sungguh, Allah akan menghapus dosanya karena Allah bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Gaffar dan Al-Afuw",
+        "As-Samad dan Al-Wahid",
+        "Al-Mu'min dan Al-Muhaimin",
+        "Al-Khaliq dan Al-Bari'"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Gaffar (Maha Pengampun) dan Al-Afuw (Maha Pemaaf) menandakan kasih sayang Allah terhadap hamba yang bertobat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_006",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Makna kalimat \"Allahu As-Samad\" dalam Q.S. Al-Ikhlas ayat 2 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allah Maha Pengasih",
+        "Allah tempat meminta segala sesuatu",
+        "Allah tidak beranak",
+        "Allah Maha Mendengar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "As-Samad artinya tempat bergantung dan meminta segala kebutuhan makhluk.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_007",
+      "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "prompt": "Meneladani sifat Al-Wahid dapat diwujudkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Beribadah agar dilihat teman",
+        "Meminta bantuan benda keramat",
+        "Hanya menyembah Allah Swt. semata dalam setiap ibadah",
+        "Sombong atas prestasi belajar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-Wahid mengajarkan ketauhidan, yaitu hanya beribadah dan mengikhlaskan amal kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_008",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Salah satu penghalang utama seseorang sulit memaafkan orang lain adalah sifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tawadu",
+        "Ikhlas",
+        "Sabar",
+        "Sombong dan pendendam"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kesombongan dan dendam menutup hati seseorang dari rasa empati dan keinginan untuk memaafkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_009",
+      "topic": "Hidup Damai dengan Saling Memaafkan",
+      "prompt": "Jika kita tidak sengaja merusak buku milik teman, tindakan yang paling bertanggung jawab adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meminta maaf dengan tulus dan membantu memperbaikinya atau menggantinya",
+        "Menyembunyikan buku tersebut agar tidak ketahuan",
+        "Menuduh teman lain yang merusaknya",
+        "Pura-pura tidak tahu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Meminta maaf dan bertanggung jawab memperbaiki kerusakan menunjukkan kejujuran dan akhlak mulia.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_010",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Secara bahasa, kata \"halal\" artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dilarang dan berdosa",
+        "Diperbolehkan atau diizinkan",
+        "Wajib dikerjakan",
+        "Sangat berbahaya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Halal berarti sesuatu yang dibolehkan atau diizinkan menurut syariat Islam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_011",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Sesuatu yang apabila dikerjakan atau dikonsumsi mendapat dosa dan dilarang oleh syariat Islam disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Halal",
+        "Sunah",
+        "Haram",
+        "Mubah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Haram adalah segala sesuatu yang dilarang oleh Allah Swt. dan Rasul-Nya; meninggalkannya berpahala, mengerjakannya berdosa.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_012",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Sumber hukum utama dalam menetapkan halal dan haram bagi umat Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kebiasaan warga sekitar",
+        "Iklan di televisi",
+        "Pendapat teman sebaya",
+        "Al-Qur'an dan Hadis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penetapan halal dan haram bersumber dari wahyu Allah dalam Al-Qur'an dan penjelasan Nabi dalam Hadis.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_013",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Salah satu contoh makanan yang haram karena zatnya (haram lizatih) dalam Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daging babi dan bangkai",
+        "Ayam goreng yang disembelih sesuai syariat",
+        "Ikan laut yang masih segar",
+        "Buah-buahan hasil panen kebun sendiri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Daging babi, bangkai, darah, dan minuman keras (khamr) termasuk makanan/minuman yang haram secara zatnya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_014",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Buah mangga yang sebenarnya halal dapat berubah hukumnya menjadi haram apabila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Diberikan oleh kakek",
+        "Diambil dengan cara mencuri milik tetangga",
+        "Dibeli di pasar tradisional",
+        "Ditanam di halaman rumah sendiri"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Makanan yang diperoleh dengan cara batil seperti mencuri menjadi haram karena cara memperolehnya (haram li gairih).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_015",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Perintah Allah dalam Al-Qur'an menganjurkan manusia mengonsumsi makanan yang \"halalan tayyiban\", artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mahal dan mewah",
+        "Banyak dan cepat habis",
+        "Halal menurut syariat serta baik/bergizi bagi tubuh",
+        "Asing dan sedang tren"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Halalan artinya boleh secara agama, dan tayyiban artinya baik, bersih, sehat, serta bergizi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_016",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Dua jenis bangkai yang halal dimakan dalam syariat Islam adalah bangkai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayam dan kambing",
+        "Sapi dan kerbau",
+        "Kelinci dan burung",
+        "Ikan dan belalang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Berdasarkan hadis Nabi saw., dua bangkai yang dihalalkan adalah ikan dan belalang.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_017",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Saat membeli makanan kemasan di warung atau minimarket, hal pertama yang perlu diperiksa oleh siswa muslim adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Label/logo halal resmi dan tanggal kedaluwarsa",
+        "Warna bungkus yang mencolok saja",
+        "Harga yang paling mahal",
+        "Hadiah mainan di dalamnya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Memeriksa logo halal dan tanggal kedaluwarsa memastikan makanan itu halal sekaligus aman dikonsumsi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_018",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Hikmah mengonsumsi makanan dan minuman yang halal bagi seorang pelajar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat tubuh mudah sakit",
+        "Menjaga kesehatan, menenangkan hati, dan doa mudah dikabulkan",
+        "Membuat malas beribadah",
+        "Menyebabkan pikiran mudah marah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Makanan halal menyehatkan jasmani dan rohani serta menjadi salah satu sebab dikabulkannya doa.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_019",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Berikut ini yang merupakan contoh perilaku atau perbuatan yang diharamkan dalam Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantu orang tua",
+        "Menghormati guru",
+        "Berbohong, mencuri, dan memakan harta anak yatim",
+        "Berinfak di masjid"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Selain makanan, perbuatan tercela seperti berbohong, mencuri, dan berjudi juga diharamkan Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_020",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Arti \"Khulafaurrasyidin\" adalah para pemimpin pengganti Rasulullah saw. yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya berkuasa di Makkah",
+        "Menolak ajaran Al-Qur'an",
+        "Mengutamakan kekayaan pribadi",
+        "Mendapat petunjuk yang lurus dari Allah Swt."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Khulafaurrasyidin berarti para khalifah (pemimpin) yang mendapat petunjuk setelah wafatnya Nabi Muhammad saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_021",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Sahabat yang menjadi Khalifah pertama setelah wafatnya Nabi Muhammad saw. adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abu Bakar Ash-Siddiq",
+        "Umar bin Khattab",
+        "Utsman bin Affan",
+        "Ali bin Abi Thalib"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Abu Bakar Ash-Siddiq adalah khalifah pertama dalam urutan Khulafaurrasyidin.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_022",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Gelar \"Ash-Siddiq\" yang diberikan kepada Abu Bakar berarti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Yang tegas dan berani",
+        "Yang selalu membenarkan dan jujur",
+        "Yang memiliki dua cahaya",
+        "Singa padang pasir"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Abu Bakar diberi gelar Ash-Siddiq karena ia langsung membenarkan peristiwa Isra' Mi'raj Nabi Muhammad saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_023",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Salah satu jasa besar Khalifah Abu Bakar Ash-Siddiq bagi umat Islam di seluruh dunia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menetapkan kalender Hijriah",
+        "Membangun Baitul Hikmah",
+        "Memerintahkan pengumpulan ayat-ayat Al-Qur'an dalam satu mushaf",
+        "Membentuk angkatan laut pertama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Atas usul Umar bin Khattab, Abu Bakar memerintahkan Zaid bin Tsabit untuk mengumpulkan tulisan Al-Qur'an menjadi mushaf.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_024",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Khalifah kedua yang dikenal sangat tegas, adil, dan pemberani serta bergelar Al-Faruq adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abu Bakar Ash-Siddiq",
+        "Utsman bin Affan",
+        "Ali bin Abi Thalib",
+        "Umar bin Khattab"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Umar bin Khattab bergelar Al-Faruq yang berarti pembeda antara kebenaran (haq) dan kebatilan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_025",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Salah satu jasa besar Khalifah Umar bin Khattab yang masih digunakan oleh umat Islam hingga sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penetapan kalender Hijriah sebagai penanggalan resmi umat Islam",
+        "Pengiriman pasukan gajah",
+        "Pembuatan mata uang kertas pertama",
+        "Pembangunan gedung pencakar langit"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Umar bin Khattab menetapkan tahun Hijriah dimulai dari peristiwa hijrah Nabi Muhammad saw. ke Madinah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_026",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Lembaga pengelola keuangan negara dan kesejahteraan rakyat yang dikembangkan pada masa Umar bin Khattab disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baitul Hikmah",
+        "Baitul Mal",
+        "Majelis Syura",
+        "Kementerian Perdagangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Baitul Mal bertugas mengelola harta negara seperti zakat dan pajak demi kesejahteraan rakyat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_027",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Teladan utama yang dapat ditiru seorang siswa dari kepemimpinan Abu Bakar Ash-Siddiq adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sifat keras kepala",
+        "Suka pamer kekayaan",
+        "Kejujuran, kelembutan hati, dan rela berkorban untuk kebaikan",
+        "Enggan mendengarkan saran orang lain"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Abu Bakar dikenal jujur (Ash-Siddiq), dermawan, lemah lembut, dan selalu mengutamakan kebenaran.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_028",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Meskipun menjabat sebagai khalifah yang berkuasa luas, Umar bin Khattab selalu memilih hidup ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mewah dan berfoya-foya",
+        "Boros harta negara",
+        "Sombong terhadap rakyat kecil",
+        "Sederhana dan peduli kepada rakyatnya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Umar bin Khattab terkenal sering berkeliling malam untuk memastikan tidak ada rakyatnya yang kelaparan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_029",
+      "topic": "Hukum Halal dan Haram",
+      "prompt": "Tujuan utama Allah Swt. menetapkan aturan halal dan haram dalam Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melindungi kesehatan jiwa, raga, dan akal manusia",
+        "Menyulitkan kehidupan sehari-hari",
+        "Membatasi umat Islam untuk bekerja",
+        "Membuat manusia tidak boleh menikmati rezeki"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Aturan halal dan haram bertujuan menjaga kebaikan serta keselamatan manusia di dunia dan akhirat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pai_s1_sas_030",
+      "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "prompt": "Sikap ketegasan Umar bin Khattab dalam menegakkan keadilan dapat diteladani siswa di sekolah dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membela teman dekat meskipun ia bersalah",
+        "Berani berkata jujur dan disiplin mematuhi tata tertib",
+        "Menghukum teman secara sembarangan",
+        "Meninggalkan piket kelas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berani berlaku jujur, adil, dan disiplin adalah cerminan keteladanan Umar bin Khattab bagi pelajar.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

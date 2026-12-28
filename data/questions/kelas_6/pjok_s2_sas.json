@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pjok",
+  "subject_label": "PJOK",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_pjok_s2_sas_001",
+      "topic": "Kesehatan - Kebersihan Diri",
+      "prompt": "Salah satu cara menjaga kebersihan dan kesehatan tubuh saat memasuki masa pubertas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mandi teratur dua kali sehari dan mengganti pakaian dalam yang lembap",
+        "Jarang mandi saat cuaca panas",
+        "Mengenakan pakaian kotor berhari-hari",
+        "Tidak mencuci tangan setelah beraktivitas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pada masa pubertas, kelenjar keringat lebih aktif sehingga kebersihan tubuh dan pakaian sangat penting.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_002",
+      "topic": "Kesehatan - Gizi Seimbang",
+      "prompt": "Zat gizi utama yang berfungsi sebagai sumber tenaga terbesar bagi aktivitas fisik tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Vitamin saja", "Karbohidrat", "Air mineral", "Serat saja"],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Karbohidrat seperti nasi, jagung, kentang, dan roti menjadi sumber energi utama tubuh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_003",
+      "topic": "Kesehatan - Gizi Seimbang",
+      "prompt": "Makanan sumber protein seperti telur, ikan, tempe, dan tahu terutama berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Mewarnai kulit", "Membuat cepat mengantuk", "Pertumbuhan dan memperbaiki sel tubuh yang rusak", "Menggantikan oksigen"],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Protein adalah zat pembangun yang sangat penting bagi pertumbuhan anak usia sekolah.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_004",
+      "topic": "Kesehatan - Bahaya Rokok",
+      "prompt": "Organ tubuh utama yang paling berisiko mengalami kerusakan berat akibat kebiasaan merokok adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Telinga", "Kuku", "Rambut", "Paru-paru"],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Asap rokok mengandung zat berbahaya seperti nikotin dan tar yang merusak jaringan paru-paru.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_005",
+      "topic": "Kesehatan - Perokok Pasif",
+      "prompt": "Seseorang yang tidak merokok tetapi ikut menghirup asap rokok dari orang di sekitarnya disebut perokok ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Pasif", "Aktif", "Mandiri", "Sehat"],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Perokok pasif tetap menanggung risiko gangguan kesehatan akibat paparan asap rokok.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_006",
+      "topic": "Kesehatan - Istirahat",
+      "prompt": "Durasi tidur malam yang ideal untuk anak usia sekolah dasar (kelas 6) agar tubuh bugar keesokan harinya adalah sekitar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["3–4 jam", "8–10 jam", "1–2 jam", "16 jam"],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tidur cukup 8–10 jam membantu pemulihan otot, pertumbuhan, dan konsentrasi belajar.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_007",
+      "topic": "Pencegahan Cedera dan P3K",
+      "prompt": "Langkah pertama yang tepat dilakukan saat mengalami luka gores kecil akibat terjatuh di lapangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menutup luka dengan tanah",
+        "Membiarkan kotoran menempel",
+        "Membersihkan luka dengan air mengalir lalu diobati antiseptik",
+        "Menggaruk luka dengan kuku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membersihkan luka dengan air bersih mengalir membantu mencegah infeksi.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_008",
+      "topic": "Pencegahan Cedera dan P3K",
+      "prompt": "Penanganan awal untuk cedera terkilir (keseleo) dengan prinsip RICE, huruf 'I' (Ice) berarti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Memijat sekuat tenaga", "Merendam air panas mendidih", "Mengikat sangat kencang", "Mengompres bagian cedera dengan es"],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kompres dingin (es terbungkus kain) membantu mengurangi nyeri dan pembengkakan awal.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_009",
+      "topic": "Pencegahan Cedera dan P3K",
+      "prompt": "Ketika teman mengalami mimisan (keluar darah dari hidung), posisi duduk yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Duduk tegak sedikit menunduk ke depan sambil menekan pangkal hidung lunak",
+        "Berbaring telentang dengan kepala mendongak tinggi",
+        "Berlari memutari lapangan",
+        "Melompat-lompat di tempat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sedikit menunduk ke depan mencegah darah mengalir masuk ke tenggorokan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_010",
+      "topic": "Pencegahan Cedera dan P3K",
+      "prompt": "Singkatan P3K adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertolongan Pertama Pada Kelelahan",
+        "Pertolongan Pertama Pada Kecelakaan",
+        "Perawatan Penyakit Pada Kesehatan",
+        "Pencegahan Penyakit Pada Keluarga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "P3K merupakan penanganan darurat awal sebelum korban mendapatkan perawatan medis lanjutan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_011",
+      "topic": "Kesehatan - Air Minum",
+      "prompt": "Agar tubuh tidak kekurangan cairan (dehidrasi) saat berolahraga, kita perlu cukup minum ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Minuman bersoda dingin", "Kopi pekat", "Air putih bersih", "Sirup sangat manis"],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air putih adalah pilihan terbaik untuk menggantikan cairan tubuh yang hilang melalui keringat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_012",
+      "topic": "Kebugaran Jasmani - Review",
+      "prompt": "Tes kebugaran jasmani siswa SD biasanya mencakup lari cepat, angkat tubuh, baring duduk, loncat tegak, dan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Main gim daring", "Tidur siang", "Menonton televisi", "Lari sedang (daya tahan)"],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lari sedang mengukur daya tahan jantung dan paru-paru peserta tes.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_013",
+      "topic": "Permainan Invasi - Review",
+      "prompt": "Kombinasi passing, dribbling, dan shooting ke gawang merupakan ciri khas permainan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Sepak bola", "Bulu tangkis", "Tenis meja", "Lompat jauh"],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sepak bola memadukan kontrol bola dengan kaki, operan, menggiring, dan menendang ke gawang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_014",
+      "topic": "Permainan Net - Review",
+      "prompt": "Berikut ini yang seluruhnya termasuk kelompok permainan net adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sepak bola, basket, kasti",
+        "Bola voli, bulu tangkis, tenis meja",
+        "Lari estafet, lompat jauh, tolak peluru",
+        "Pencak silat, karate, renang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Permainan net dipisahkan oleh jaring di tengah lapangan antara kedua pihak yang bertanding.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_015",
+      "topic": "Atletik - Review",
+      "prompt": "Nomor lari, lompat, dan lempar merupakan bagian dari cabang olahraga ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Senam irama", "Akuatik", "Atletik", "Bela diri"],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Atletik dikenal sebagai induk dari banyak cabang olahraga karena mencakup jalan, lari, lompat, dan lempar.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_016",
+      "topic": "Senam Lantai - Review",
+      "prompt": "Saat melakukan guling depan, dagu harus menempel pada dada agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Kaki menjadi lurus", "Tangan tidak menyentuh matras", "Bisa melompat jauh", "Leher terlindung dan tumpuan tepat pada tengkuk"],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menempelkan dagu ke dada menjaga keselamatan tulang leher saat berguling.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_017",
+      "topic": "Kesehatan - Napza",
+      "prompt": "Sikap tegas yang harus dimiliki pelajar ketika ditawari rokok atau zat berbahaya (napza) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menolak dengan tegas dan menjauh serta melapor kepada orang dewasa tepercaya",
+        "Mencoba sedikit karena penasaran",
+        "Menyimpannya di dalam tas sekolah",
+        "Membagikannya kepada teman"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menolak tegas dan menjaga pergaulan sehat melindungi masa depan dan kesehatan tubuh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_018",
+      "topic": "Kesehatan - Kebersihan Lingkungan",
+      "prompt": "Membiasakan mencuci tangan dengan sabun dan air mengalir sebelum makan berguna untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Membuat tangan kasar", "Mencegah kuman penyebab penyakit masuk ke tubuh", "Menghabiskan air", "Mengotori pakaian"],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan pakai sabun efektif memutus penularan kuman penyebab diare dan flu.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_019",
+      "topic": "Aktivitas Air - Review",
+      "prompt": "Teknik mengambil napas yang benar ketika berenang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menarik napas panjang di dasar kolam",
+        "Menahan napas terus selama berenang",
+        "Menghirup udara di permukaan lalu mengembuskannya di dalam air",
+        "Menutup mulut dan hidung terus-menerus"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ritme napas teratur membantu perenang tetap rileks dan tidak cepat lelah.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_020",
+      "topic": "Bela Diri - Review",
+      "prompt": "Gerakan menyerang menggunakan kaki dalam pencak silat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Tangkisan", "Pukulan", "Kuda-kuda", "Tendangan"],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tendangan (seperti tendangan lurus atau sabit) memanfaatkan jangkauan dan kekuatan kaki.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_021",
+      "topic": "Pencegahan Cedera",
+      "prompt": "Mengalami kekejangan otot secara tiba-tiba yang terasa nyeri saat berolahraga berat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Kram otot", "Mimisan", "Demam", "Sakit gigi"],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kram otot sering dipicu kurang pemanasan, kelelahan, atau kekurangan cairan dan elektrolit.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_022",
+      "topic": "Kesehatan - Gizi Seimbang",
+      "prompt": "Buah-buahan dan sayuran segar banyak mengandung ... yang membantu menjaga daya tahan tubuh.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Lemak jenuh tinggi", "Vitamin, mineral, dan serat", "Gula buatan", "Pewarna sintetis"],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Konsumsi sayur dan buah setiap hari menjaga sistem imun serta kesehatan pencernaan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_023",
+      "topic": "Gerak Berirama - Review",
+      "prompt": "Tahapan gerakan ringan di akhir senam irama untuk mengembalikan denyut jantung ke kondisi normal disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Pemanasan", "Gerakan inti", "Pendinginan", "Lompatan awal"],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pendinginan menurunkan ketegangan otot setelah mengikuti rangkaian gerak inti.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_024",
+      "topic": "Kesehatan - Pola Hidup Sehat",
+      "prompt": "Kebiasaan berikut ini yang termasuk pola hidup sehat sehari-hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Begadang bermain gawai hingga larut malam",
+        "Melewatkan sarapan setiap pagi",
+        "Jarang bergerak di luar rumah",
+        "Berolahraga teratur, makan bergizi, dan tidur cukup"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kombinasi olahraga, nutrisi seimbang, dan istirahat cukup menjaga kebugaran jasmani dan rohani.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_pjok_s2_sas_025",
+      "topic": "Permainan Invasi - Review",
+      "prompt": "Sikap saling menghormati antar pemain dan tidak bermain kasar saat bertanding disebut menjunjung tinggi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": ["Sportivitas", "Keegoisan", "Kecurangan", "Emosi berlebihan"],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sportivitas membuat pertandingan berlangsung aman, adil, dan menyenangkan bagi semua peserta.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ppkn_s1_sas_001",
+      "topic": "Keterkaitan Nilai-nilai Pancasila",
+      "prompt": "Hubungan yang tepat antara sila ketiga dan sila keempat Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Musyawarah dilakukan dengan mengutamakan persatuan dan kesatuan bangsa",
+        "Persatuan membuat warga menolak musyawarah",
+        "Musyawarah hanya boleh diikuti kelompok tertentu",
+        "Persatuan dicapai dengan memaksakan pendapat pribadi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam musyawarah (sila 4), setiap peserta mengutamakan kepentingan bersama dan persatuan bangsa (sila 3).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_002",
+      "topic": "Keterkaitan Nilai-nilai Pancasila",
+      "prompt": "Rani menyisihkan uang jajannya untuk menyumbang korban banjir karena ia yakin Tuhan menyukai orang yang suka menolong. Perilaku Rani memadukan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketiga dan keempat",
+        "Pertama, kedua, dan kelima",
+        "Keempat saja",
+        "Ketiga saja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keyakinan kepada Tuhan (sila 1), kepedulian kemanusiaan (sila 2), dan semangat berbagi/tidak boros (sila 5) saling berkaitan dalam tindakan Rani.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_003",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Peraturan sekolah yang melarang perundungan dibuat agar seluruh siswa merasa aman. Hal ini sejalan dengan fungsi Pancasila sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lambang pariwisata daerah",
+        "Cerita rakyat Nusantara",
+        "Dasar negara dan sumber hukum",
+        "Mata pelajaran tambahan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aturan di sekolah maupun negara harus selaras dengan nilai kemanusiaan dan keadilan dalam Pancasila sebagai dasar negara.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_004",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Sebagai ideologi bangsa, Pancasila menjadi cita-cita bersama bangsa Indonesia untuk mewujudkan masyarakat yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya mementingkan satu golongan",
+        "Menutup diri dari dunia luar",
+        "Mengutamakan kekayaan pribadi saja",
+        "Bersatu, berdaulat, adil, dan makmur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Cita-cita ideologi Pancasila adalah terwujudnya masyarakat Indonesia yang bersatu, berdaulat, adil, dan makmur.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_005",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Lagu kebangsaan \"Indonesia Raya\" pertama kali diperdengarkan pada peristiwa bersejarah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kongres Pemuda II tanggal 28 Oktober 1928",
+        "Hari Pendidikan Nasional",
+        "Pertempuran Surabaya",
+        "Berdirinya BPUPKI"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lagu Indonesia Raya ciptaan W.R. Supratman diperdengarkan pertama kali saat Kongres Pemuda II (Sumpah Pemuda).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_006",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Sila \"Kemanusiaan yang adil dan beradab\" mengajak kita untuk memperlakukan setiap manusia sesuai dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Banyaknya harta yang dimiliki",
+        "Harkat dan martabatnya sebagai makhluk Tuhan",
+        "Asal daerah atau suku tertentu",
+        "Jabatan orang tuanya di masyarakat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setiap manusia memiliki harkat dan martabat yang sama di hadapan Tuhan sehingga wajib diperlakukan dengan adil dan beradab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_007",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Semboyan \"Bhinneka Tunggal Ika\" yang dicengkeram oleh burung Garuda Pancasila diambil dari kitab ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Negarakertagama",
+        "Pararaton",
+        "Sutasoma",
+        "Ramayana"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Semboyan Bhinneka Tunggal Ika berasal dari Kitab Sutasoma karya Mpu Tantular.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_008",
+      "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "prompt": "Tanggal 1 Oktober diperingati bangsa Indonesia sebagai Hari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lahir Pancasila",
+        "Sumpah Pemuda",
+        "Kebangkitan Nasional",
+        "Kesaktian Pancasila"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hari Kesaktian Pancasila diperingati setiap 1 Oktober, sedangkan Hari Lahir Pancasila diperingati setiap 1 Juni.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_009",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Aturan atau kaidah yang berlaku dalam masyarakat dan bersumber dari wahyu Tuhan disebut norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agama",
+        "Kesopanan",
+        "Kesusilaan",
+        "Hukum"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Norma agama bersumber dari wahyu atau ajaran Tuhan Yang Maha Esa yang terdapat dalam kitab suci.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_010",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Sanksi bagi pelanggar norma kesusilaan biasanya berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Denda uang ke negara",
+        "Rasa bersalah, malu, dan penyesalan dalam hati nurani",
+        "Hukuman penjara",
+        "Pencabutan surat izin mengemudi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Norma kesusilaan bersumber dari hati nurani manusia, sehingga sanksinya berupa rasa menyesal dan gelisah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_011",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Membungkukkan badan sedikit dan mengucapkan \"permisi\" atau \"ndherek langkung\" saat melewati orang tua di jalan termasuk norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hukum",
+        "Agama",
+        "Kesopanan",
+        "Lalu lintas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Norma kesopanan mengatur tata krama dan pergaulan yang baik di masyarakat, termasuk unggah-ungguh di DIY.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_012",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Norma yang memiliki sifat paling tegas, memaksa, dan sanksi nyata dari lembaga negara adalah norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kesopanan",
+        "Kebiasaan",
+        "Kesusilaan",
+        "Hukum"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Norma hukum dibuat oleh lembaga negara yang berwenang dan memiliki sanksi tegas seperti denda atau pidana.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_013",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Pengendara sepeda motor wajib memakai helm SNI dan mematuhi lampu lalu lintas. Contoh tersebut merupakan pelaksanaan norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hukum",
+        "Kesusilaan",
+        "Kesopanan",
+        "Adat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Aturan lalu lintas merupakan bagian dari norma hukum tertulis demi keselamatan pengguna jalan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_014",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Sesuatu yang harus kita lakukan dengan penuh tanggung jawab disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hak",
+        "Kewajiban",
+        "Hadiah",
+        "Keinginan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kewajiban adalah segala sesuatu yang wajib atau harus dilaksanakan oleh seseorang dengan penuh tanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_015",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Berikut ini yang termasuk hak seorang anak di lingkungan rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan kamar tidur sendiri",
+        "Membantu ibu mencuci piring",
+        "Mendapatkan kasih sayang, makan, dan tempat tinggal yang layak",
+        "Menghormati nasihat orang tua"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mendapatkan kasih sayang, makanan, dan tempat tinggal yang layak adalah hak anak yang harus dipenuhi oleh keluarga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_016",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Agar kehidupan berjalan seimbang dan tertib, pelaksanaan hak dan kewajiban sebaiknya dilakukan secara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menuntut hak tanpa mau menjalankan kewajiban",
+        "Mengabaikan keduanya",
+        "Menjalankan kewajiban saat diawasi saja",
+        "Seimbang, dengan mendahulukan kewajiban sebelum menuntut hak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hak dan kewajiban harus dilaksanakan secara seimbang dan penuh kesadaran agar tercipta ketertiban bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_017",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Contoh kewajiban siswa di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mematuhi tata tertib sekolah dan menghormati guru",
+        "Mendapat nilai ulangan dari guru",
+        "Meminjam buku di perpustakaan",
+        "Menggunakan ruang kelas untuk belajar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mematuhi tata tertib dan menghormati guru adalah kewajiban siswa, sedangkan mendapat nilai dan fasilitas adalah hak siswa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_018",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Menurut Konvensi Hak Anak, salah satu hak anak di sekolah adalah hak perlindungan dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kegiatan ekstrakurikuler",
+        "Kekerasan fisik maupun perundungan (bullying)",
+        "Pembelajaran di kelas",
+        "Pemberian tugas rumah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setiap anak berhak belajar dalam lingkungan sekolah yang aman serta bebas dari kekerasan dan perundungan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_019",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Pasal dalam UUD NRI Tahun 1945 yang menyatakan bahwa setiap warga negara berhak mendapat pendidikan adalah pasal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "28 ayat 1",
+        "29 ayat 2",
+        "31 ayat 1",
+        "33 ayat 1"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pasal 31 ayat (1) UUD NRI Tahun 1945 menyatakan bahwa setiap warga negara berhak mendapat pendidikan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_020",
+      "topic": "Norma, Hak, dan Kewajiban",
+      "prompt": "Manfaat utama mematuhi norma yang berlaku di masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membatasi kebebasan bermain selamanya",
+        "Menyebabkan konflik antarwarga",
+        "Membuat orang merasa takut keluar rumah",
+        "Menciptakan kehidupan yang aman, tertib, dan damai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Norma berfungsi sebagai pedoman agar hubungan antarwarga berjalan aman, tertib, dan harmonis.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_021",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Musyawarah dilakukan dengan tujuan utama untuk mencapai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mufakat atau kesepakatan bersama",
+        "Kemenangan kelompok mayoritas saja",
+        "Keuntungan pribadi ketua rapat",
+        "Pertengkaran antarpeserta rapat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tujuan utama musyawarah adalah mencapai kata mufakat yang dapat diterima dan menguntungkan semua pihak.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_022",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Jika dalam musyawarah belum tercapai mufakat meskipun sudah berdiskusi panjang, cara demokratis berikutnya yang dapat ditempuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengakhiri rapat tanpa keputusan",
+        "Pemungutan suara terbanyak (voting)",
+        "Menyerahkan keputusan kepada yang paling keras suaranya",
+        "Membubarkan kelas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Apabila mufakat benar-benar tidak tercapai, keputusan dapat diambil melalui pemungutan suara terbanyak (voting).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_023",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Sikap yang harus dijaga ketika teman sedang menyampaikan pendapat dalam rapat kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memotong pembicaraannya sebelum selesai",
+        "Menertawakan usulannya",
+        "Mendengarkan dengan sopan sampai selesai",
+        "Berbicara sendiri dengan teman di sebelahnya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menyimak pendapat orang lain hingga selesai menunjukkan rasa hormat dan etika bermusyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_024",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Prinsip musyawarah yang sesuai dengan nilai Pancasila adalah keputusan yang diambil harus dapat dipertanggungjawabkan secara moral kepada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Teman dekat saja",
+        "Pemenang voting saja",
+        "Ketua kelompok saja",
+        "Tuhan Yang Maha Esa dan kepentingan bersama"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keputusan musyawarah harus menjunjung tinggi nilai kebenaran, keadilan, dan dapat dipertanggungjawabkan kepada Tuhan serta masyarakat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_025",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Berikut ini yang bukan merupakan contoh kegiatan musyawarah di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengerjakan soal ulangan individu",
+        "Pemilihan pengurus kelas",
+        "Menentukan tema pameran karya kelas",
+        "Menyusun tata tertib piket kelas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ulangan individu harus dikerjakan secara mandiri, bukan melalui diskusi atau musyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_026",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Di dalam musyawarah keluarga, setiap anggota keluarga berhak menyampaikan pendapat. Hal ini menunjukkan bahwa musyawarah menjunjung tinggi nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemaksaan kehendak",
+        "Persamaan hak dan kebersamaan",
+        "Kekerasan fisik",
+        "Perbedaan derajat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setiap peserta musyawarah memiliki hak dan kedudukan yang sama dalam mengemukakan gagasan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_027",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Saat ingin mengusulkan ide dalam diskusi kelas, sebaiknya kita menyampaikan pendapat dengan bahasa yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasar dan menyindir teman",
+        "Berteriak agar didengar",
+        "Sopan, jelas, dan logis",
+        "Menggunakan bahasa yang menyinggung SARA"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pendapat yang disampaikan dengan sopan, jelas, dan masuk akal akan lebih mudah dipahami dan diterima peserta lain.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_028",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Perhatikan langkah berikut: (1) Menyampaikan usul, (2) Melaksanakan hasil keputusan, (3) Membuka rapat dan menjelaskan masalah, (4) Menyepakati hasil mufakat. Urutan musyawarah yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1)-(2)-(3)-(4)",
+        "(2)-(3)-(1)-(4)",
+        "(3)-(4)-(1)-(2)",
+        "(3)-(1)-(4)-(2)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Musyawarah dimulai dari membuka rapat dan menyampaikan masalah, lalu menyampaikan usul, menyepakati hasil, dan melaksanakannya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_029",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Kunci utama agar pelaksanaan hasil keputusan musyawarah berjalan lancar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanggung jawab dan kerja sama seluruh peserta",
+        "Saling menyalahkan jika terjadi kendala",
+        "Mengandalkan satu orang saja",
+        "Mengubah keputusan secara diam-diam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keputusan bersama harus dilaksanakan secara bersama-sama dengan penuh tanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k6_ppkn_s1_sas_030",
+      "topic": "Belajar Bermusyawarah",
+      "prompt": "Contoh sikap pemimpin musyawarah (moderator) yang bijaksana adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya memberi kesempatan bicara kepada sahabatnya",
+        "Bersikap adil, netral, dan menengahi perbedaan pendapat",
+        "Memaksa peserta menyetujui idenya sendiri",
+        "Mengabaikan peserta yang pendiam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pemimpin musyawarah wajib bersikap adil, memberi kesempatan merata, dan mengarahkan diskusi menuju mufakat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}
