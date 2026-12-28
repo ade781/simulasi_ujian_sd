@@ -9,12 +9,12 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 35,
-    "duration_minutes": 120
+    "question_count": 36,
+    "duration_minutes": 90
   },
   "quick_mode": {
     "question_count": 10,
-    "duration_minutes": 15
+    "duration_minutes": 12
   },
   "questions": [
     {
@@ -219,6 +219,414 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Program pertukaran pelajar dan beasiswa antarnegara anggota bertujuan meningkatkan kualitas sumber daya manusia di bidang pendidikan serta sosial budaya.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_013",
+      "topic": "Sistem Gerak Manusia",
+      "prompt": "Sendi yang memungkinkan gerakan ke satu arah saja, seperti pada siku dan lutut, disebut sendi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "engsel",
+        "peluru",
+        "putar",
+        "pelana"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sendi engsel bekerja seperti engsel pintu sehingga hanya memungkinkan gerakan ke satu arah (menekuk dan meluruskan), misalnya di siku dan lutut.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_014",
+      "topic": "Sistem Saraf Manusia",
+      "prompt": "Ketika tangan tanpa sengaja menyentuh panci panas, tangan segera ditarik kembali sebelum otak sempat memikirkannya. Gerakan cepat dan tidak disadari tersebut disebut gerak refleks yang pusat koordinasinya berada di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "otak besar",
+        "sumsum tulang belakang",
+        "jantung",
+        "paru-paru"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerak refleks diproses secara singkat melalui sumsum tulang belakang agar tubuh terlindung lebih cepat dari bahaya.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_015",
+      "topic": "Sistem Pernapasan Manusia",
+      "prompt": "Pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru manusia berlangsung pada bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "trakea",
+        "bronkus",
+        "alveolus",
+        "hidung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Alveolus berupa kantong udara sangat kecil berdinding tipis yang dikelilingi pembuluh kapiler darah tempat pertukaran O₂ dan CO₂ terjadi.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_016",
+      "topic": "Sistem Pencernaan Manusia",
+      "prompt": "Proses penyerapan sari-sari makanan ke dalam aliran darah terutama terjadi di dalam ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kerongkongan",
+        "lambung",
+        "usus besar",
+        "usus halus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dinding dalam usus halus memiliki jonjot usus (vili) yang memperluas permukaan untuk menyerap sari makanan ke dalam darah.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_017",
+      "topic": "Peredaran Darah Manusia",
+      "prompt": "Bagian jantung yang berfungsi memompa darah kaya oksigen ke seluruh tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bilik kiri",
+        "bilik kanan",
+        "serambi kiri",
+        "serambi kanan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bilik kiri memiliki otot dinding paling tebal karena bertugas memompa darah kaya oksigen melalui aorta ke seluruh tubuh.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_018",
+      "topic": "Perkembangbiakan Tumbuhan",
+      "prompt": "Tanaman pisang dan bambu berkembang biak secara vegetatif alami dengan cara membentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "umbi lapis",
+        "tunas",
+        "spora",
+        "geragih (stolon)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pisang dan bambu menumbuhkan anakan baru dari pangkal batang di dekat induknya yang disebut tunas.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_019",
+      "topic": "Simbiosis Makhluk Hidup",
+      "prompt": "Hubungan antara kupu-kupu dan bunga merupakan contoh simbiosis mutualisme karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kupu-kupu untung sedangkan bunga dirugikan",
+        "bunga untung sedangkan kupu-kupu tidak terpengaruh",
+        "kupu-kupu mendapat nektar dan bunga terbantu penyerbukannya",
+        "keduanya bersaing memperebutkan sinar matahari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Simbiosis mutualisme menguntungkan kedua pihak: kupu-kupu memperoleh makanan (nektar), sementara bunga dibantu proses penyerbukannya.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_020",
+      "topic": "Daur Air",
+      "prompt": "Kegiatan manusia yang dapat mengganggu proses peresapan air hujan ke dalam tanah (infiltrasi) sehingga memicu banjir adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuat lubang biopori di halaman rumah",
+        "menanam pohon di lahan kosong",
+        "membuat sumur resapan di lingkungan sekolah",
+        "menutup seluruh permukaan tanah dengan beton dan aspal"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Beton dan aspal bersifat kedap air sehingga air hujan tidak dapat meresap ke dalam tanah dan mengalir deras di permukaan.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_021",
+      "topic": "Sifat-Sifat Magnet",
+      "prompt": "Apabila kutub utara sebuah magnet didekatkan dengan kutub utara magnet lain, peristiwa yang terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "keduanya akan tolak-menolak",
+        "keduanya akan tarik-menarik kuat",
+        "sifat magnet keduanya langsung hilang",
+        "tidak terjadi reaksi apa pun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sifat dasar magnet: kutub yang senama (utara–utara atau selatan–selatan) tolak-menolak, sedangkan kutub tidak senama tarik-menarik.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_022",
+      "topic": "Perubahan Energi",
+      "prompt": "Alat elektronik yang mengubah energi listrik menjadi energi gerak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "setrika listrik dan penanak nasi",
+        "kipas angin dan blender",
+        "lampu LED dan televisi",
+        "radio dan bel sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kipas angin dan blender memanfaatkan motor listrik untuk mengubah energi listrik menjadi putaran (energi gerak).",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_023",
+      "topic": "Sifat Bunyi",
+      "prompt": "Dinding studio musik atau bioskop sering dilapisi busa peredam suara dan karpet tebal. Tujuannya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memperkuat gema agar suara memantul berkali-kali",
+        "mengubah bunyi menjadi cahaya terang",
+        "menyerap bunyi agar tidak terjadi gaung atau gema",
+        "mempercepat rambat bunyi ke luar ruangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Benda lunak seperti busa dan karpet menyerap energi bunyi sehingga mencegah pantulan yang mengganggu kejernihan suara.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_024",
+      "topic": "Tata Surya (Planet)",
+      "prompt": "Urutan planet dalam tata surya mulai dari yang terdekat dengan Matahari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Venus – Merkurius – Bumi – Mars",
+        "Merkurius – Bumi – Venus – Mars",
+        "Mars – Venus – Bumi – Merkurius",
+        "Merkurius – Venus – Bumi – Mars"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Empat planet dalam secara berurutan dari Matahari adalah Merkurius, Venus, Bumi, lalu Mars.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_025",
+      "topic": "Revolusi Bumi",
+      "prompt": "Salah satu akibat utama dari revolusi Bumi mengelilingi Matahari dengan sumbu miring 23,5° adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pergantian musim di belahan Bumi utara dan selatan",
+        "terjadinya siang dan malam setiap hari",
+        "perbedaan waktu antarwilayah di Bumi",
+        "gerak semu harian Matahari dari timur ke barat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pergantian musim terjadi karena revolusi Bumi dengan poros miring. Pilihan lain merupakan akibat dari rotasi Bumi.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_026",
+      "topic": "Pemanasan Global",
+      "prompt": "Tindakan sederhana siswa yang ikut membantu mengurangi laju pemanasan global adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menyalakan lampu kelas sepanjang siang saat cuaca cerah",
+        "bersepeda atau berjalan kaki ke sekolah jika jaraknya dekat",
+        "membakar sampah plastik di belakang rumah setiap sore",
+        "menggunakan kantong plastik sekali pakai sebanyak mungkin"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bersepeda atau berjalan kaki mengurangi pemakaian bahan bakar fosil sehingga menekan emisi gas rumah kaca.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_027",
+      "topic": "Kondisi Geografis Indonesia",
+      "prompt": "Indonesia dikenal sebagai negara maritim sekaligus negara agraris karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hanya memiliki sedikit pulau dan seluruh wilayahnya berupa gurun",
+        "seluruh penduduknya bekerja di sektor pertambangan saja",
+        "memiliki wilayah perairan luas sekaligus tanah subur yang cocok untuk pertanian",
+        "tidak memiliki garis pantai dan berada di benua es"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Maritim merujuk pada luasnya laut/perairan, sedangkan agraris merujuk pada banyaknya penduduk yang bertani di tanah yang subur.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_028",
+      "topic": "Sejarah Kedatangan Bangsa Eropa",
+      "prompt": "Tujuan utama bangsa-bangsa Eropa datang ke kepulauan Nusantara pada abad ke-16 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membangun jalan tol antarpulau",
+        "mengirimkan bantuan guru sekolah dasar",
+        "belajar membatik dari perajin Yogyakarta",
+        "mencari rempah-rempah (semangat Gold, Glory, Gospel)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rempah-rempah seperti cengkih, pala, dan lada bernilai sangat tinggi di Eropa sehingga memicu kedatangan bangsa Eropa dengan semboyan 3G (Gold, Glory, Gospel).",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_029",
+      "topic": "Sejarah Perjuangan Kemerdekaan",
+      "prompt": "Pahlawan nasional yang terkenal dengan perang gerilya melawan Belanda saat mempertahankan kemerdekaan, termasuk di wilayah Yogyakarta dan Bantul, adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jenderal Soedirman",
+        "Kapitan Pattimura",
+        "Pangeran Antasari",
+        "Cut Nyak Dien"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jenderal Soedirman memimpin perang gerilya dengan rute melintasi wilayah DIY (termasuk Bantul) hingga Jawa Timur untuk mempertahankan kemerdekaan.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_030",
+      "topic": "Proklamasi Kemerdekaan RI",
+      "prompt": "Tokoh yang menjahit bendera Merah Putih pertama untuk dikibarkan pada Proklamasi 17 Agustus 1945 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "R.A. Kartini",
+        "Fatmawati",
+        "Martha Christina Tiahahu",
+        "Dewi Sartika"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ibu Fatmawati (istri Bung Karno) adalah tokoh yang menjahit bendera Sang Saka Merah Putih untuk upacara Proklamasi 17 Agustus 1945.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_031",
+      "topic": "Warisan Budaya Takbenda DIY",
+      "prompt": "Batik tulis dengan corak klasik dan kesenian wayang kulit asal Yogyakarta merupakan contoh warisan budaya yang harus dilestarikan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menyimpannya tanpa pernah diperlihatkan kepada generasi muda",
+        "mengganti seluruh motif tradisional dengan logo merek asing",
+        "mempelajari, bangga menggunakannya, serta mengenalkannya kepada dunia",
+        "membiarkannya punah karena dianggap tidak modern"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pelestarian budaya aktif dilakukan dengan mempelajari keterampilan, mengenakan produk lokal, dan mempromosikannya kepada generasi muda maupun wisatawan.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Bahasa dan Budaya DIY / IPAS SD"
+    },
+    {
+      "id": "k6_ipas_s2_tka_032",
+      "topic": "Benua dan Samudra",
+      "prompt": "Benua terbesar di dunia berdasarkan luas wilayahnya tempat Indonesia berada adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benua Afrika",
+        "Benua Amerika",
+        "Benua Eropa",
+        "Benua Asia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Benua Asia adalah benua terluas di dunia, dan Indonesia terletak di kawasan Asia Tenggara.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_033",
+      "topic": "Kegiatan Ekonomi",
+      "prompt": "Perajin di Kasongan mengolah tanah liat menjadi pot hias dan guci untuk dijual. Dalam kegiatan ekonomi, tindakan perajin tersebut termasuk kegiatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "produksi",
+        "distribusi",
+        "konsumsi",
+        "impor"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Produksi adalah kegiatan menghasilkan atau menambah nilai guna suatu barang, seperti mengubah tanah liat menjadi gerabah.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_034",
+      "topic": "Mitigasi Bencana (Gempa Bumi)",
+      "prompt": "Jika terjadi gempa bumi saat sedang belajar di dalam ruang kelas, langkah penyelamatan diri pertama yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "berdesakan keluar pintu kelas sambil berlari secepatnya",
+        "berlindung di bawah meja yang kokoh sambil melindungi kepala dan leher",
+        "berdiri tepat di bawah kaca jendela atau lemari tinggi",
+        "menggunakan lift jika berada di gedung bertingkat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat guncangan berlangsung di dalam ruangan, terapkan Drop–Cover–Hold On: merunduk, berlindung di bawah meja kokoh, dan melindungi kepala dari benda jatuh.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_035",
+      "topic": "Pemanfaatan Energi Listrik Secara Aman",
+      "prompt": "Salah satu perilaku aman saat menggunakan peralatan listrik di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mencolokkan steker saat tangan masih basah",
+        "menumpuk banyak colokan listrik dalam satu stopkontak",
+        "memegang bagian plastik steker dengan tangan kering saat mencabutnya",
+        "membiarkan kabel terkelupas tergeletak di lantai"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air dapat menghantarkan listrik dan beban berlebih memicu korsleting. Memegang bagian isolator (plastik) dengan tangan kering mencegah sengatan listrik.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
+    },
+    {
+      "id": "k6_ipas_s2_tka_036",
+      "topic": "Keanekaragaman Flora dan Fauna Indonesia",
+      "prompt": "Burung Cenderawasih dan Komodo merupakan contoh satwa khas yang hanya hidup alami di habitat tertentu di Indonesia. Satwa yang hanya ditemukan di wilayah tertentu disebut satwa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "migrasi",
+        "domestik",
+        "predator",
+        "endemik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Satwa endemik adalah hewan asli yang hidup terbatas di wilayah geografis tertentu saja, misalnya Komodo di Nusa Tenggara Timur.",
       "source_note": "Adaptasi format TKA / TKAD (ASPD) IPAS SD DIY"
     }
   ]

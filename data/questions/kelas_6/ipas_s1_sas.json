@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ipas_s1_sas_001",
+      "topic": "Enam Benua di Dunia",
+      "prompt": "Urutan benua dari yang terbesar hingga terkecil di antara pilihan berikut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Asia – Afrika – Amerika – Australia",
+        "Australia – Eropa – Afrika – Asia",
+        "Amerika – Asia – Australia – Afrika",
+        "Eropa – Asia – Afrika – Australia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Asia adalah benua terbesar, disusul Afrika, Amerika, dan Australia sebagai benua terkecil yang berpenduduk tetap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_002",
+      "topic": "Ciri Geografis Benua",
+      "prompt": "Benua yang terkenal dengan gurun terluas di dunia (Gurun Sahara) dan sungai terpanjang (Sungai Nil) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benua Asia",
+        "Benua Afrika",
+        "Benua Amerika",
+        "Benua Australia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gurun Sahara dan Sungai Nil terletak di Benua Afrika bagian utara.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_003",
+      "topic": "Benua Australia",
+      "prompt": "Hewan berkantung khas (endemik) yang menjadi ikon Benua Australia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "komodo dan orangutan",
+        "panda dan harimau siberia",
+        "kanguru dan koala",
+        "zebra dan jerapah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kanguru dan koala adalah fauna marsupial khas Benua Australia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_004",
+      "topic": "Globalisasi",
+      "prompt": "Contoh nyata globalisasi yang memudahkan siswa belajar dengan cepat di masa sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hanya boleh membaca buku cetak yang diterbitkan di kota sendiri",
+        "tidak dapat menghubungi kerabat yang tinggal di luar pulau",
+        "semua negara menutup jalur perdagangan internasional",
+        "dapat mengakses ensiklopedia dan berdiskusi daring dengan teman dari berbagai negara"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Globalisasi menghubungkan berbagai negara melalui teknologi informasi, transportasi, dan perdagangan lintas batas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_005",
+      "topic": "Ekspor dan Impor",
+      "prompt": "Perajin gerabah di Kasongan, Bantul menjual produk vas bunganya kepada pembeli di Jepang dan Eropa. Kegiatan perdagangan tersebut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ekspor",
+        "impor",
+        "barter",
+        "migrasi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ekspor adalah kegiatan menjual barang atau jasa dari dalam negeri ke luar negeri.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_006",
+      "topic": "Ekspor dan Impor",
+      "prompt": "Indonesia membeli gandum dari Australia dan mesin berteknologi tinggi dari Jerman untuk memenuhi kebutuhan dalam negeri. Kegiatan tersebut dinamakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ekspor",
+        "impor",
+        "produksi lokal",
+        "reboisasi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Impor adalah kegiatan mendatangkan atau membeli barang dari luar negeri ke dalam negeri.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_007",
+      "topic": "ASEAN",
+      "prompt": "Organisasi kerja sama negara-negara di kawasan Asia Tenggara yang didirikan pada 8 Agustus 1967 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "UNESCO",
+        "WHO",
+        "ASEAN",
+        "FIFA"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "ASEAN (Association of Southeast Asian Nations) dibentuk di Bangkok melalui Deklarasi Bangkok tahun 1967.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_008",
+      "topic": "Tokoh Pendiri ASEAN",
+      "prompt": "Perwakilan Indonesia yang turut menandatangani Deklarasi Bangkok sebagai pendiri ASEAN adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ir. Soekarno",
+        "Drs. Moh. Hatta",
+        "Jenderal Soedirman",
+        "Adam Malik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lima menteri luar negeri pendiri ASEAN: Adam Malik (Indonesia), Tun Abdul Razak (Malaysia), S. Rajaratnam (Singapura), Thanat Khoman (Thailand), dan Narciso Ramos (Filipina).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_009",
+      "topic": "Warisan Budaya Dunia",
+      "prompt": "Berikut ini yang merupakan warisan budaya takbenda Indonesia yang diakui oleh UNESCO adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batik, Angklung, dan Wayang Kulit",
+        "Menara Eiffel dan Piramida Mesir",
+        "Tembok Besar Tiongkok dan Taj Mahal",
+        "Colosseum dan Patung Liberty"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Batik, Wayang Kulit, Angklung, Gamelan, dan Tari Saman termasuk warisan budaya takbenda Indonesia yang diakui UNESCO.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_010",
+      "topic": "Cinta Produk Dalam Negeri",
+      "prompt": "Salah satu manfaat membeli dan menggunakan produk lokal seperti batik, gerabah, dan makanan tradisional di era globalisasi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuat perajin lokal kehilangan pekerjaan",
+        "memajukan ekonomi masyarakat dan melestarikan budaya bangsa",
+        "menghilangkan seluruh budaya daerah",
+        "meningkatkan ketergantungan pada barang impor"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menggunakan produk lokal memperkuat usaha kecil masyarakat serta menjaga keberlanjutan budaya Indonesia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_011",
+      "topic": "Sistem Gerak Manusia",
+      "prompt": "Sendi pelana memungkinkan gerakan dua arah (maju-mundur dan ke samping). Contoh letak sendi pelana terdapat pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "antara tulang tengkorak dan tulang leher",
+        "pada siku dan lutut",
+        "pada pangkal ibu jari",
+        "pada sambungan bahu dan lengan atas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sendi pelana terdapat di pangkal ibu jari sehingga ibu jari dapat bergerak ke dua arah dengan leluasa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_012",
+      "topic": "Sistem Gerak Manusia",
+      "prompt": "Saat lengan bawah ditekuk ke atas, otot bisep berkontraksi sedangkan otot trisep berelaksasi. Kerja kedua otot tersebut bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sinergis (searah)",
+        "acak tanpa aturan",
+        "pasif selamanya",
+        "antagonis (berlawanan)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Otot bisep dan trisep bekerja berlawanan (antagonis): saat satu berkontraksi, pasangannya berelaksasi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_013",
+      "topic": "Sejarah Kemerdekaan",
+      "prompt": "Pembacaan teks Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 dilaksanakan di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jalan Pegangsaan Timur Nomor 56, Jakarta",
+        "Gedung Merdeka, Bandung",
+        "Tugu Pahlawan, Surabaya",
+        "Keraton Ngayogyakarta Hadiningrat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Proklamasi dibacakan di kediaman Ir. Soekarno, Jalan Pegangsaan Timur No. 56 Jakarta.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_014",
+      "topic": "Adaptasi Geografis",
+      "prompt": "Masyarakat Jepang membangun gedung-gedung modern dengan struktur khusus tahan guncangan karena letak geografis Jepang berada di kawasan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "gurun pasir yang kering",
+        "jalur cincin api Pasifik yang rawan gempa bumi",
+        "kutub utara yang selalu membeku",
+        "tengah padang rumput luas tanpa pegunungan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jepang terletak di pertemuan lempeng tektonik (Ring of Fire) sehingga sering mengalami gempa dan beradaptasi dengan bangunan tahan gempa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_015",
+      "topic": "Kerja Sama Antarnegara",
+      "prompt": "Contoh kerja sama Indonesia di bidang pendidikan dengan negara lain adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membatasi ekspor hasil pertanian ke negara tetangga",
+        "melarang pelajar mengikuti olimpiade sains internasional",
+        "program pertukaran pelajar dan pemberian beasiswa antarnegara",
+        "menutup akses informasi ilmu pengetahuan dari luar negeri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pertukaran pelajar dan beasiswa meningkatkan kualitas sumber daya manusia serta mempererat persahabatan antarbangsa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_016",
+      "topic": "Benua Eropa",
+      "prompt": "Benua Eropa dikenal sebagai \"Benua Biru\" dan umumnya memiliki empat musim dalam setahun, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hujan, kemarau, badai, dan kabut",
+        "panas, kering, banjir, dan topan",
+        "muson barat, muson timur, kering, dan lembap",
+        "semi, panas, gugur, dan dingin"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sebagian besar wilayah Eropa beriklim subtropis/sedang sehingga mengalami empat musim: semi, panas, gugur, dan dingin.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_017",
+      "topic": "Benua Amerika",
+      "prompt": "Hutan hujan tropis terluas di dunia yang dijuluki \"paru-paru dunia\" terletak di Benua Amerika Selatan, yaitu Hutan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Amazon",
+        "Sahara",
+        "Taiga",
+        "Gobi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Hutan Amazon di Amerika Selatan menghasilkan oksigen dalam jumlah sangat besar dan memiliki keanekaragaman hayati tinggi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_018",
+      "topic": "Dampak Globalisasi",
+      "prompt": "Dampak negatif globalisasi yang perlu dihindari oleh pelajar SD adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mudah mempelajari bahasa asing dan ilmu baru",
+        "melupakan budaya lokal dan bersikap konsumtif berlebihan",
+        "menjalin pertemanan yang baik antarbudaya",
+        "cepat mengetahui perkembangan sains dunia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pelajar harus menyaring pengaruh asing agar tidak melupakan jati diri budaya bangsa dan tidak hidup boros.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_019",
+      "topic": "SDGs / Tujuan Pembangunan Berkelanjutan",
+      "prompt": "Salah satu tujuan bersama negara-negara dunia (SDGs) yang dapat dimulai dari lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuang air bersih sebanyak-banyaknya",
+        "menebang seluruh pohon di halaman sekolah",
+        "menjaga sanitasi, menghemat air, dan mengurangi sampah plastik",
+        "menggunakan listrik sepanjang hari tanpa dimatikan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tindakan sederhana hemat air, sanitasi bersih, dan kurangi sampah mendukung pencapaian tujuan pembangunan berkelanjutan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_020",
+      "topic": "Peran Indonesia di Dunia",
+      "prompt": "Pasukan perdamaian Indonesia yang dikirim ke berbagai negara konflik di bawah naungan PBB dikenal dengan sebutan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasukan Rimba",
+        "Kontingen Nusantara",
+        "Tim Srikandi",
+        "Kontingen Garuda"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kontingen Garuda merupakan wujud nyata peran Indonesia ikut melaksanakan ketertiban dan perdamaian dunia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_021",
+      "topic": "Fungsi Saraf",
+      "prompt": "Bagian otak yang berperan penting mengatur keseimbangan tubuh dan koordinasi gerak saat kita bersepeda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "otak kecil (serebelum)",
+        "tulang pipi",
+        "saraf mata",
+        "tulang rusuk"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Otak kecil (serebelum) mengatur keseimbangan, postur tubuh, dan kehalusan gerakan otot.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_022",
+      "topic": "Kelainan Sistem Gerak",
+      "prompt": "Kelainan tulang belakang yang melengkung terlalu ke depan di bagian pinggang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kifosis",
+        "lordosis",
+        "skoliosis",
+        "osteoporosis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lordosis adalah kelengkungan tulang belakang bagian bawah (pinggang) yang terlalu menjorok ke depan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_023",
+      "topic": "Sistem Tanam Paksa",
+      "prompt": "Kebijakan penjajah Belanda yang mewajibkan petani menanam komoditas ekspor seperti kopi, tebu, dan nila untuk dijual murah kepada Belanda dikenal sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Politik Etis",
+        "Kerja Rodi",
+        "Tanam Paksa (Cultuurstelsel)",
+        "Sumpah Pemuda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sistem Tanam Paksa (Cultuurstelsel) sangat menyengsarakan rakyat karena memaksa petani menanam tanaman ekspor bagi Belanda.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_024",
+      "topic": "Situs Warisan Dunia",
+      "prompt": "Candi Buddha terbesar di dunia yang berada di Jawa Tengah dan masuk daftar warisan dunia UNESCO adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Candi Ijo",
+        "Candi Mendut",
+        "Candi Kalasan",
+        "Candi Borobudur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Candi Borobudur di Magelang merupakan candi Buddha terbesar di dunia dan menjadi warisan budaya dunia UNESCO sejak 1991.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_025",
+      "topic": "Perbedaan Kondisi Negara",
+      "prompt": "Selandia Baru memiliki banyak padang rumput luas beriklim sejuk, sehingga salah satu komoditas ekspor utamanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "produk peternakan seperti susu, daging, dan wol",
+        "minyak bumi dari tengah gurun pasir",
+        "buah kurma dari dataran tandus",
+        "kayu jati dari hutan hujan khatulistiwa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Padang rumput luas sangat ideal untuk peternakan sapi perah dan domba.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_026",
+      "topic": "Samudra di Dunia",
+      "prompt": "Indonesia terletak di posisi strategis karena diapit oleh dua samudra, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Samudra Atlantik dan Samudra Arktik",
+        "Samudra Hindia dan Samudra Pasifik",
+        "Samudra Pasifik dan Samudra Atlantik",
+        "Samudra Hindia dan Samudra Arktik"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Letak geografis Indonesia berada di antara dua benua (Asia dan Australia) serta dua samudra (Hindia dan Pasifik).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_027",
+      "topic": "Kerja Sama Ekonomi",
+      "prompt": "Kegiatan memperkenalkan tarian daerah Indonesia dalam festival budaya di luar negeri membawa manfaat berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mengurangi jumlah wisatawan mancanegara",
+        "membuat budaya daerah cepat terlupakan",
+        "meningkatkan citra bangsa dan menarik minat wisatawan ke Indonesia",
+        "menutup hubungan diplomatik dengan negara lain"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Diplomasi budaya memperkenalkan kekayaan tradisi Indonesia sekaligus mendorong sektor pariwisata.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_028",
+      "topic": "Menjaga Kesehatan Tulang",
+      "prompt": "Mineral utama yang berperan penting menjaga kepadatan tulang agar terhindar dari osteoporosis saat tua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "gula pasir",
+        "lemak jenuh",
+        "karbon dioksida",
+        "kalsium"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalsium (dari susu, ikan teri, tempe, sayuran hijau) sangat dibutuhkan untuk menjaga tulang tetap padat dan kuat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_029",
+      "topic": "Makna Kemerdekaan",
+      "prompt": "Cara terbaik seorang siswa SD dalam mengisi dan memaknai kemerdekaan Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rajin belajar, disiplin, menjaga persatuan, dan peduli lingkungan",
+        "bermalas-malasan karena Indonesia sudah merdeka",
+        "sering bertengkar dengan teman berbeda suku",
+        "merusak fasilitas umum di taman kota"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pelajar mengisi kemerdekaan melalui belajar sungguh-sungguh, berakhlak baik, dan menjaga persatuan bangsa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sas_030",
+      "topic": "Diplomasi Budaya DIY",
+      "prompt": "Sumbu Filosofi Yogyakarta yang membentang dari Panggung Krapyak, Keraton Yogyakarta, hingga Tugu Golong-Gilig telah diakui UNESCO sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pusat industri berat terbesar di Asia",
+        "Warisan Budaya Dunia",
+        "taman nasional laut terdalam",
+        "kawasan gurun pasir terlindungi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sumbu Filosofi Yogyakarta ditetapkan UNESCO sebagai Warisan Dunia pada tahun 2023 karena nilai tata ruang dan filosofi Jawa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

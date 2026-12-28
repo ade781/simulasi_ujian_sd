@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_bind_s2_sas_001",
+      "topic": "Imbuhan ter-",
+      "prompt": "Pada kalimat \"Dina adalah pelari tercepat di kelasnya\", imbuhan ter- memiliki makna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paling",
+        "Tidak sengaja",
+        "Dapat di-",
+        "Dalam keadaan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Imbuhan ter- yang melekat pada kata sifat (\"cepat\") bermakna paling (superlatif).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_002",
+      "topic": "Imbuhan ter-",
+      "prompt": "Kalimat yang menggunakan imbuhan ter- bermakna \"tidak sengaja\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku itu adalah buku termahal di toko.",
+        "Kaki Andi tersandung batu saat berjalan.",
+        "Pintu kelas itu sudah tertutup rapat.",
+        "Tulisan di papan tulis terbaca dengan jelas."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "\"Tersandung\" menunjukkan perbuatan yang terjadi secara tidak sengaja.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_003",
+      "topic": "Imbuhan ter-",
+      "prompt": "Pada kalimat \"Suara guru terdengar sampai ke barisan belakang\", kata \"terdengar\" bermakna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paling dengar",
+        "Saling mendengar",
+        "Dapat didengar",
+        "Menjadi dengar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Imbuhan ter- pada kata \"terdengar\" menyatakan makna dapat didengar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_004",
+      "topic": "Kata Hubung Antarkalimat",
+      "prompt": "\"Sampah plastik menumpuk di selokan. ..., air hujan tidak dapat mengalir lancar sehingga terjadi banjir.\"\nKata hubung antarkalimat yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selain itu,",
+        "Akan tetapi,",
+        "Walaupun begitu,",
+        "Oleh karena itu,"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hubungan kedua kalimat adalah sebab-akibat, sehingga kata hubung yang tepat adalah \"Oleh karena itu,\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_005",
+      "topic": "Kata Hubung Antarkalimat",
+      "prompt": "Kata hubung antarkalimat yang digunakan untuk menyatakan pertentangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oleh karena itu",
+        "Namun",
+        "Selain itu",
+        "Dengan demikian"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata hubung \"Namun,\" dan \"Akan tetapi,\" digunakan untuk menyatakan pertentangan antarkalimat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_006",
+      "topic": "Kata Hubung Antarkalimat",
+      "prompt": "\"Menanam pohon dapat membuat udara lebih sejuk. ..., akar pohon membantu menyerap air hujan ke dalam tanah.\"\nKata hubung penambahan informasi yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sebaliknya,",
+        "Namun,",
+        "Selain itu,",
+        "Oleh sebab itu,"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Selain itu,\" dipakai untuk menambahkan informasi atau gagasan pendukung baru.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_007",
+      "topic": "Pantun",
+      "prompt": "Ciri-ciri pantun yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya terdiri atas 2 baris kalimat panjang",
+        "Terdiri atas 6 baris dan tidak memiliki sampiran",
+        "Semua baris berisi nasihat tanpa rima",
+        "Terdiri atas 4 baris dalam satu bait dan bersajak a-b-a-b"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pantun memiliki 4 baris per bait, rima/sajak a-b-a-b, baris 1–2 sampiran, dan baris 3–4 isi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_008",
+      "topic": "Pantun",
+      "prompt": "Pada sebuah pantun, baris pertama dan kedua disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampiran",
+        "Isi",
+        "Judul",
+        "Amanat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Baris 1 dan 2 berfungsi sebagai sampiran (pengantar rima), sedangkan baris 3 dan 4 adalah isi pantun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_009",
+      "topic": "Pantun Nasihat",
+      "prompt": "Perhatikan pantun berikut:\nJalan-jalan ke Kota Bantul,\nJangan lupa membeli geplak.\nKalau belajar haruslah tekun,\nSupaya pintar di masa depan kelak.\nPantun tersebut termasuk jenis pantun ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jenaka",
+        "Teka-teki",
+        "Nasihat",
+        "Kiasan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Isi pantun mengajak pembaca agar tekun belajar supaya pintar, sehingga termasuk pantun nasihat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_010",
+      "topic": "Pantun Jenaka",
+      "prompt": "Pantun yang isinya bertujuan menghibur pembaca dengan cerita atau kejadian lucu disebut pantun ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agama",
+        "Duka",
+        "Nasihat",
+        "Jenaka"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pantun jenaka mengandung unsur humor yang membuat pembaca tersenyum atau tertawa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_011",
+      "topic": "Pidato",
+      "prompt": "Bagian pidato yang berisi ungkapan \"Selamat pagi, salam sejahtera untuk kita semua\" disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salam pembuka",
+        "Isi pidato",
+        "Penutup pidato",
+        "Salam penutup"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Salam pembuka diucapkan di awal pidato untuk menyapa hadirin.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_012",
+      "topic": "Pidato",
+      "prompt": "Bagian pidato yang memuat pesan utama, ajakan, atau penjelasan topik yang ingin disampaikan kepada pendengar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salam pembuka",
+        "Isi pidato",
+        "Ucapan terima kasih",
+        "Salam penutup"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Isi pidato adalah bagian inti yang memuat gagasan dan pesan utama pembicara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_013",
+      "topic": "Pidato",
+      "prompt": "Kalimat yang tepat untuk bagian PENUTUP pidato adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selamat siang, hadirin yang saya hormati.",
+        "Hadirin, sampah plastik harus kita kurangi mulai hari ini.",
+        "Pertama-tama, marilah kita panjatkan puji syukur.",
+        "Demikian yang dapat saya sampaikan, mohon maaf apabila ada kata yang kurang berkenan. Terima kasih."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penutup pidato biasanya berisi simpulan singkat, permohonan maaf atas kekurangan, dan ucapan terima kasih.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_014",
+      "topic": "Kalimat Majemuk Bertingkat",
+      "prompt": "Kalimat majemuk bertingkat yang menyatakan hubungan sebab-akibat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sungai menjadi bersih karena warga rajin membersihkannya.",
+        "Dina membaca komik sedangkan kakaknya belajar.",
+        "Ibu membeli bayam dan wortel di pasar.",
+        "Kamu mau naik sepeda atau berjalan kaki?"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata hubung \"karena\" menunjukkan hubungan sebab-akibat dalam kalimat majemuk bertingkat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_015",
+      "topic": "Teks Eksposisi",
+      "prompt": "Teks yang berisi pendapat disertai alasan dan fakta untuk meyakinkan pembaca disebut teks ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dongeng",
+        "Eksposisi",
+        "Puisi",
+        "Pantun"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Teks eksposisi memaparkan gagasan/pendapat penulis yang didukung alasan dan fakta objektif.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_016",
+      "topic": "Ringkasan Paragraf",
+      "prompt": "Langkah pertama yang paling tepat sebelum membuat ringkasan dari suatu teks bacaan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langsung menyalin paragraf terakhir saja",
+        "Menghapus seluruh kalimat utama",
+        "Membaca teks secara keseluruhan dan mencatat ide pokok tiap paragraf",
+        "Menambah cerita imajinasi baru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ringkasan disusun dari gabungan ide-ide pokok setiap paragraf secara runtut dan singkat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_017",
+      "topic": "Kalimat Efektif",
+      "prompt": "Kalimat berikut yang merupakan kalimat efektif (tidak boros kata) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Para siswa sedang mengikuti upacara di lapangan.",
+        "Para siswa-siswa sekalian sedang upacara di lapangan.",
+        "Banyak para tamu-tamu datang ke acara itu.",
+        "Rini naik ke atas tangga menuju lantai dua."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat efektif tidak mengulang makna jamak (\"para siswa-siswa\") atau kata yang mubazir (\"naik ke atas\").",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_018",
+      "topic": "Fakta dan Opini",
+      "prompt": "Manakah yang termasuk kalimat fakta?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang sampah di sungai mungkin membuat pemandangan terlihat biasa saja.",
+        "Pakaian warna biru selalu tampak lebih bagus daripada warna merah.",
+        "Satu tahun terdiri atas dua belas bulan.",
+        "Liburan di desa sepertinya lebih seru daripada di kota."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah bulan dalam setahun adalah 12 — hal ini merupakan fakta yang pasti benar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_019",
+      "topic": "Singkatan dan Akronim",
+      "prompt": "Kata \"Puskesmas\" termasuk contoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Singkatan",
+        "Akronim",
+        "Imbuhan",
+        "Majas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puskesmas (Pusat Kesehatan Masyarakat) dibaca sebagai satu kata utuh sehingga termasuk akronim.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_020",
+      "topic": "Surat Elektronik",
+      "prompt": "Saat mengirim tugas sekolah lewat surel kepada guru, sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengirim file tanpa menuliskan isi pesan sama sekali",
+        "Mengirimkan pesan berisi candaan saja",
+        "Memakai huruf kapital semua tanpa tanda baca",
+        "Menggunakan salam pembuka, bahasa sopan, dan menyebutkan nama serta kelas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Etika surel yang sopan meliputi subjek jelas, salam pembuka, perkenalan diri, maksud pengiriman, dan salam penutup.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_021",
+      "topic": "Kalimat Perintah",
+      "prompt": "Kalimat \"Jangan lupa mematikan lampu saat meninggalkan kelas!\" berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengingatkan / melarang lalai",
+        "Menanyakan waktu",
+        "Menceritakan kejadian kemarin",
+        "Menghitung jumlah lampu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat tersebut berupa peringatan atau perintah larangan agar tidak lupa mematikan lampu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_022",
+      "topic": "Teks Eksplanasi",
+      "prompt": "Dalam teks eksplanasi tentang banjir, kalimat yang menjelaskan \"hujan deras terus-menerus menyebabkan volume air sungai meluap\" termasuk bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salam pembuka",
+        "Deretan penjelas (sebab-akibat)",
+        "Daftar isi",
+        "Biodata penulis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Deretan penjelas menguraikan proses serta hubungan sebab-akibat terjadinya suatu fenomena.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_023",
+      "topic": "Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Menghemat air dapat dimulai dari kebiasaan kecil di rumah. Kita bisa menutup keran saat menyabuni tangan atau menggosok gigi. Selain itu, gunakan air bekas cucian sayur untuk menyiram tanaman di halaman.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jenis tanaman hias di halaman",
+        "Alat untuk menggosok gigi",
+        "Manfaat makan sayur setiap hari",
+        "Cara menghemat air dari kebiasaan kecil di rumah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama menjadi kalimat utama yang merangkum seluruh contoh penghematan air di rumah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_024",
+      "topic": "Sinonim dan Antonim",
+      "prompt": "Pasangan kata berikut yang merupakan sinonim adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi - rendah",
+        "Bersih - kotor",
+        "Lestari - abadi",
+        "Panjang - pendek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lestari dan abadi memiliki persamaan makna (bertahan lama/tetap ada), sedangkan pasangan lain adalah antonim.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sas_025",
+      "topic": "Membaca Poster",
+      "prompt": "Tujuan poster bertuliskan \"Hemat Energi, Selamatkan Bumi!\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengajak masyarakat menghemat penggunaan energi demi kelestarian bumi",
+        "Menjual bola lampu di toko elektronik",
+        "Memberitahukan jadwal ujian sekolah",
+        "Menceritakan dongeng tentang planet"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Poster bertema lingkungan bertujuan menggugah kesadaran dan mengajak pembaca melakukan tindakan positif.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    }
+  ]
+}

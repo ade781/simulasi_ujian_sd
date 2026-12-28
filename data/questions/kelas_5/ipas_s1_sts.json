@@ -24,12 +24,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Merambat lurus",
         "Dibiaskan",
+        "Merambat lurus",
         "Dipantulkan",
         "Diserap"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Cahaya mengalami pembiasan (dibelokkan arah rambatnya) saat melewati dua zat bening yang berbeda kerapatannya, yaitu udara dan air.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -41,12 +41,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Menembus benda bening",
         "Mengalami penguraian",
+        "Menembus benda bening",
         "Membentuk bayangan hitam",
         "Berhenti saat terkena kaca"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Benda bening seperti kaca atau air jernih meneruskan cahaya sehingga objek di baliknya dapat terlihat dengan jelas.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -59,11 +59,11 @@
       "image_alt": null,
       "options": [
         "Alis mata",
-        "Iris",
         "Bulu mata",
+        "Iris",
         "Kelopak mata"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Iris (selaput pelangi) mengatur besar kecilnya pupil sehingga jumlah cahaya yang masuk ke mata tetap sesuai.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -76,11 +76,11 @@
       "image_alt": null,
       "options": [
         "Ruang angkasa terlalu terang",
-        "Bunyi memerlukan zat perantara (medium) untuk merambat",
+        "Suhu di ruang angkasa terlalu dingin",
         "Bunyi hanya bisa bergerak ke bawah",
-        "Suhu di ruang angkasa terlalu dingin"
+        "Bunyi memerlukan zat perantara (medium) untuk merambat"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Bunyi merambat melalui getaran partikel pada zat padat, cair, atau gas. Tanpa udara atau zat perantara, bunyi tidak bisa merambat.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -128,10 +128,10 @@
       "options": [
         "Padi dan rumput",
         "Belalang dan ulat",
-        "Jamur dan bakteri",
-        "Elang dan harimau"
+        "Elang dan harimau",
+        "Jamur dan bakteri"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Jamur dan bakteri adalah pengurai (dekomposer) yang mengembalikan nutrisi dari bangkai dan daun kering ke dalam tanah agar subur.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -161,11 +161,11 @@
       "image_alt": null,
       "options": [
         "Populasi",
-        "Jaring-jaring makanan",
         "Habitat",
+        "Jaring-jaring makanan",
         "Metamorfosis"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Di alam nyata, satu hewan bisa memakan lebih dari satu jenis makanan sehingga berbagai rantai makanan saling terhubung membentuk jaring-jaring makanan.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
@@ -179,12 +179,267 @@
       "options": [
         "Elang sebagai konsumen puncak",
         "Ular sebagai konsumen tingkat II",
-        "Padi dan rumput sebagai produsen",
-        "Burung hantu sebagai pemangsa malam"
+        "Burung hantu sebagai pemangsa malam",
+        "Padi dan rumput sebagai produsen"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Produsen berada di dasar piramida makanan karena menyediakan energi utama bagi seluruh konsumen di atasnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_011",
+      "topic": "Sifat-Sifat Cahaya",
+      "prompt": "Sinar matahari yang masuk melalui celah ventilasi kamar terlihat seperti garis lurus. Hal ini membuktikan bahwa cahaya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merambat lurus",
+        "Dibiaskan",
+        "Diuraikan",
+        "Dipantulkan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cahaya selalu merambat lurus dalam satu medium yang sama.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_012",
+      "topic": "Sifat-Sifat Cahaya",
+      "prompt": "Terbentuknya pelangi di langit setelah hujan turun menunjukkan sifat cahaya, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dapat diserap",
+        "Dapat diuraikan",
+        "Menembus benda gelap",
+        "Tidak memiliki warna"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Cahaya matahari berwarna putih diuraikan oleh titik-titik air hujan menjadi spektrum warna pelangi (dispersi).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_013",
+      "topic": "Cermin dan Pemanfaatannya",
+      "prompt": "Kaca spion sepeda motor dan mobil menggunakan cermin cembung karena cermin cembung menghasilkan bayangan yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lebih besar dan terbalik",
+        "Gelap dan tidak tampak",
+        "Sama besar seperti benda asli",
+        "Maya, tegak, dan diperkecil sehingga jangkauan pandang lebih luas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Cermin cembung memiliki sifat menyebarkan cahaya dan memperkecil bayangan sehingga area belakang kendaraan terlihat lebih luas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_014",
+      "topic": "Indra Penglihatan",
+      "prompt": "Bagian mata yang berfungsi memfokuskan cahaya agar bayangan jatuh tepat pada retina adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lensa mata",
+        "Alis mata",
+        "Bulu mata",
+        "Daun telinga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lensa mata dapat mencembung atau memipih (daya akomodasi) untuk memfokuskan bayangan tepat di retina.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_015",
+      "topic": "Gangguan Penglihatan",
+      "prompt": "Seseorang yang tidak dapat melihat benda-benda jauh dengan jelas (rabun jauh) dapat dibantu menggunakan kacamata berlensa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cembung (positif)",
+        "Cekung (negatif)",
+        "Datar",
+        "Warna"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Rabun jauh (miopi) ditolong dengan kacamata berlensa cekung (lensa negatif).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_016",
+      "topic": "Menjaga Kesehatan Mata",
+      "prompt": "Kebiasaan berikut yang baik untuk menjaga kesehatan mata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membaca buku sambil tiduran di tempat gelap",
+        "Menonton layar ponsel sangat dekat berjam-jam",
+        "Membaca di tempat cukup cahaya dengan jarak sekitar 30 cm",
+        "Mengucek mata dengan tangan kotor"
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Produsen berada di dasar piramida makanan karena menyediakan energi utama bagi seluruh konsumen di atasnya.",
+      "explanation": "Pencahayaan cukup dan jarak baca yang ideal (~30 cm) mencegah mata cepat lelah dan rusak.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_017",
+      "topic": "Sifat-Sifat Bunyi",
+      "prompt": "Saat kita berteriak di dekat dinding tebing gunung, beberapa saat kemudian suara kita terdengar kembali dengan jelas. Bunyi pantul tersebut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gema",
+        "Gaung",
+        "Desah",
+        "Nada"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gema adalah bunyi pantul yang terdengar lengkap setelah bunyi asli selesai diucapkan karena jarak dinding pantul jauh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_018",
+      "topic": "Peredam Bunyi",
+      "prompt": "Dinding gedung bioskop biasanya dilapisi busa, karpet, atau wol. Tujuannya adalah untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memperkeras suara keluar ruangan",
+        "Membuat ruangan menjadi gelap total",
+        "Menyerap bunyi agar tidak terjadi gaung",
+        "Menghasilkan gema yang panjang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bahan lunak dan berpori seperti busa/karpet dapat menyerap bunyi untuk mencegah gaung/kerdam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_019",
+      "topic": "Indra Pendengaran",
+      "prompt": "Bagian telinga dalam yang berbentuk seperti rumah siput dan berfungsi mengubah getaran bunyi menjadi sinyal saraf ke otak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gendang telinga",
+        "Koklea",
+        "Saluran telinga",
+        "Daun telinga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Koklea (rumah siput) menangkap getaran dari tulang pendengaran dan mengirimkannya melalui saraf pendengaran ke otak.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_020",
+      "topic": "Sifat-Sifat Bunyi",
+      "prompt": "Bunyi paling cepat merambat melalui zat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gas (udara)",
+        "Cair (air)",
+        "Hampa udara",
+        "Padat (besi/kayu)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Partikel pada zat padat paling rapat sehingga getaran bunyi merambat paling cepat melalui zat padat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_021",
+      "topic": "Peran Makhluk Hidup dalam Ekosistem",
+      "prompt": "Tumbuhan hijau disebut produsen dalam ekosistem karena mampu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat makanan sendiri melalui fotosintesis",
+        "Memakan hewan lain untuk bertahan hidup",
+        "Menguraikan bangkai di dalam tanah",
+        "Menghasilkan bunyi di malam hari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tumbuhan berklorofil dapat menghasilkan makanan sendiri dari air, karbon dioksida, dan cahaya matahari lewat fotosintesis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_022",
+      "topic": "Konsumen dalam Rantai Makanan",
+      "prompt": "Dalam rantai makanan: Rumput → Belalang → Katak → Ular, hewan yang berperan sebagai konsumen tingkat I adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rumput",
+        "Belalang",
+        "Katak",
+        "Ular"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Konsumen tingkat I adalah hewan herbivora yang memakan produsen secara langsung, yaitu belalang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_023",
+      "topic": "Keseimbangan Ekosistem",
+      "prompt": "Tindakan manusia berikut yang dapat merusak keseimbangan ekosistem sungai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menanam pohon di tepi sungai",
+        "Melarang penangkapan ikan dengan setrum atau racun",
+        "Menjaga kebersihan bantaran sungai",
+        "Membuang limbah dan sampah plastik ke sungai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah dan limbah ke sungai mencemari air dan mematikan makhluk hidup di dalamnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_024",
+      "topic": "Transfer Energi dalam Ekosistem",
+      "prompt": "Sumber energi utama yang menggerakkan hampir seluruh rantai makanan di bumi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air hujan",
+        "Batu bara",
+        "Cahaya matahari",
+        "Angin malam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cahaya matahari digunakan tumbuhan untuk berfotosintesis sehingga menghasilkan energi bagi makhluk hidup lain.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sts_025",
+      "topic": "Rantai Makanan di Kebun",
+      "prompt": "Manakah urutan rantai makanan yang benar di ekosistem kebun?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daun → Ulat → Burung → Kucing",
+        "Ulat → Daun → Burung → Kucing",
+        "Burung → Daun → Kucing → Ulat",
+        "Kucing → Burung → Ulat → Daun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rantai makanan selalu dimulai dari produsen (daun), dimakan ulat (konsumen I), burung (konsumen II), dan kucing (konsumen III).",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
     }
   ]

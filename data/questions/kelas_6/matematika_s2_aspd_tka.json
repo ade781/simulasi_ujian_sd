@@ -9,12 +9,12 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 30,
-    "duration_minutes": 120
+    "question_count": 36,
+    "duration_minutes": 90
   },
   "quick_mode": {
     "question_count": 10,
-    "duration_minutes": 15
+    "duration_minutes": 12
   },
   "questions": [
     {
@@ -219,6 +219,414 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Data diurutkan: 70, 70, 75, 80, 80, 80, 85, 90, 95. Median adalah data ke-5 yaitu 80. Modus (nilai paling sering muncul, 3 kali) juga 80.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_013",
+      "topic": "Operasi Hitung Pecahan dan Desimal",
+      "prompt": "Ibu membeli 2 1/2 kg tepung terigu untuk membuat kue geplak Bantul. Sebanyak 0,75 kg tepung digunakan, lalu ibu membeli lagi 1 1/4 kg. Persediaan tepung terigu ibu sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 kg",
+        "2,5 kg",
+        "3,25 kg",
+        "3,5 kg"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ubah ke desimal: 2 1/2 = 2,5 dan 1 1/4 = 1,25. Hitung: 2,5 − 0,75 + 1,25 = 1,75 + 1,25 = 3 kg.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_014",
+      "topic": "Perbandingan Senilai",
+      "prompt": "Perbandingan uang saku Bima dan Sinta adalah 3 : 5. Jika selisih uang saku mereka Rp14.000,00, jumlah uang saku keduanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp42.000,00",
+        "Rp56.000,00",
+        "Rp48.000,00",
+        "Rp64.000,00"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Selisih perbandingan = 5 − 3 = 2 bagian = Rp14.000,00, sehingga 1 bagian = Rp7.000,00. Jumlah perbandingan = 3 + 5 = 8 bagian, maka jumlah uang = 8 × Rp7.000,00 = Rp56.000,00.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_015",
+      "topic": "Perbandingan Berbalik Nilai",
+      "prompt": "Perbaikan saluran irigasi di Imogiri dapat diselesaikan oleh 12 pekerja dalam 15 hari. Jika pekerjaan tersebut harus selesai dalam 10 hari, banyak pekerja tambahan yang dibutuhkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18 orang",
+        "8 orang",
+        "6 orang",
+        "4 orang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Total beban kerja = 12 × 15 = 180 pekerja-hari. Untuk selesai dalam 10 hari diperlukan 180 ÷ 10 = 18 pekerja. Jadi pekerja tambahan = 18 − 12 = 6 orang.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_016",
+      "topic": "Pecahan dalam Kehidupan Sehari-hari",
+      "prompt": "Pak Harjo memiliki lahan seluas 1.200 m². Sebanyak 1/3 bagian ditanami padi, 2/5 bagian ditanami jagung, dan sisanya ditanami kedelai. Luas lahan yang ditanami kedelai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "240 m²",
+        "280 m²",
+        "360 m²",
+        "320 m²"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lahan padi = 1/3 × 1.200 = 400 m². Lahan jagung = 2/5 × 1.200 = 480 m². Sisa untuk kedelai = 1.200 − (400 + 480) = 1.200 − 880 = 320 m².",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_017",
+      "topic": "Bilangan Berpangkat dan Akar",
+      "prompt": "Hasil dari 15² + √625 − 12² adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "106",
+        "104",
+        "116",
+        "96"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "15² = 225, √625 = 25, dan 12² = 144. Jadi 225 + 25 − 144 = 250 − 144 = 106.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_018",
+      "topic": "Volume dan Debit",
+      "prompt": "Sebuah tandon air berkapasitas 360 liter diisi dari keadaan kosong menggunakan keran berdebit 12 liter/menit. Waktu yang diperlukan hingga tandon penuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20 menit",
+        "30 menit",
+        "36 menit",
+        "45 menit"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Waktu = volume ÷ debit = 360 ÷ 12 = 30 menit.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_019",
+      "topic": "Satuan Berat",
+      "prompt": "Sebuah truk mengangkut 2,4 ton bawang merah dari Kecamatan Kretek. Di pasar pertama diturunkan 8 kuintal dan di pasar kedua diturunkan 650 kg. Sisa bawang merah di dalam truk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "850 kg",
+        "1.050 kg",
+        "950 kg",
+        "1.150 kg"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ubah semua ke kg: 2,4 ton = 2.400 kg, 8 kuintal = 800 kg. Sisa = 2.400 − 800 − 650 = 950 kg.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_020",
+      "topic": "Satuan Waktu",
+      "prompt": "Pementasan sendratari dimulai pukul 19.30 dan berlangsung selama 1 jam 45 menit termasuk jeda istirahat 15 menit. Pementasan tersebut berakhir pada pukul ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20.45",
+        "21.00",
+        "21.30",
+        "21.15"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Karena jeda istirahat 15 menit sudah termasuk di dalam durasi 1 jam 45 menit, waktu selesai cukup dihitung: 19.30 + 1 jam 45 menit = 21.15.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_021",
+      "topic": "Keliling Lingkaran",
+      "prompt": "Sebuah roda sepeda memiliki jari-jari 28 cm (π = 22/7). Jika roda tersebut berputar penuh sebanyak 50 kali, jarak yang ditempuh sepeda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "88 m",
+        "44 m",
+        "880 m",
+        "176 m"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keliling roda = 2 × 22/7 × 28 = 176 cm. Jarak = 176 × 50 = 8.800 cm. Karena 1 m = 100 cm, maka 8.800 ÷ 100 = 88 m.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_022",
+      "topic": "Luas Bagian Lingkaran",
+      "prompt": "Luas daerah yang merupakan 3/4 bagian dari sebuah lingkaran berjari-jari 14 cm (π = 22/7) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "308 cm²",
+        "462 cm²",
+        "528 cm²",
+        "616 cm²"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Luas lingkaran penuh = 22/7 × 14 × 14 = 616 cm². Maka 3/4 × 616 = 3 × 154 = 462 cm².",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_023",
+      "topic": "Luas Bangun Datar (Trapesium)",
+      "prompt": "Sebuah kebun berbentuk trapesium memiliki panjang dua sisi sejajar masing-masing 18 m dan 26 m, serta tinggi 12 m. Luas kebun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "240 m²",
+        "252 m²",
+        "264 m²",
+        "528 m²"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Luas trapesium = (jumlah sisi sejajar × tinggi) ÷ 2 = ((18 + 26) × 12) ÷ 2 = (44 × 12) ÷ 2 = 44 × 6 = 264 m².",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_024",
+      "topic": "Sudut Segitiga",
+      "prompt": "Sebuah segitiga sama kaki memiliki besar sudut puncak 50°. Besar masing-masing sudut pada kakinya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "50°",
+        "55°",
+        "60°",
+        "65°"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jumlah sudut dalam segitiga = 180°. Dua sudut kaki segitiga sama kaki besarnya sama, jadi masing-masing = (180° − 50°) ÷ 2 = 130° ÷ 2 = 65°.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_025",
+      "topic": "Volume Tabung",
+      "prompt": "Sebuah kaleng berbentuk tabung memiliki jari-jari alas 7 cm dan tinggi 20 cm (π = 22/7). Volume kaleng tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3.080 cm³",
+        "2.860 cm³",
+        "3.140 cm³",
+        "1.540 cm³"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Volume tabung = π × r × r × t = 22/7 × 7 × 7 × 20 = 154 × 20 = 3.080 cm³.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_026",
+      "topic": "Volume Prisma Segitiga",
+      "prompt": "Sebuah tenda pramuka berbentuk prisma segitiga memiliki alas segitiga berukuran lebar 2 m dan tinggi 1,5 m. Jika panjang tenda 3 m, volume udara di dalam tenda tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3,5 m³",
+        "4,5 m³",
+        "6 m³",
+        "9 m³"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Luas alas segitiga = 1/2 × 2 × 1,5 = 1,5 m². Volume prisma = luas alas × panjang tenda = 1,5 × 3 = 4,5 m³.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_027",
+      "topic": "Luas Permukaan Balok",
+      "prompt": "Sebuah kardus berbentuk balok tertutup memiliki panjang 40 cm, lebar 25 cm, dan tinggi 20 cm. Luas permukaan seluruh kardus tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2.300 cm²",
+        "4.200 cm²",
+        "4.600 cm²",
+        "5.000 cm²"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Luas permukaan balok = 2 × (p×l + p×t + l×t) = 2 × (40×25 + 40×20 + 25×20) = 2 × (1.000 + 800 + 500) = 2 × 2.300 = 4.600 cm².",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_028",
+      "topic": "Unsur Bangun Ruang",
+      "prompt": "Banyak rusuk, titik sudut, dan sisi pada sebuah bangun ruang kubus berturut-turut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8, 12, dan 6",
+        "12, 6, dan 8",
+        "6, 8, dan 12",
+        "12, 8, dan 6"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kubus memiliki 12 rusuk sama panjang, 8 titik sudut, dan 6 sisi berbentuk persegi yang kongruen.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_029",
+      "topic": "Diagram Lingkaran (Persentase)",
+      "prompt": "Hasil panen buah di kebun warga berjumlah 400 kg yang terdiri atas 35% mangga, 25% jambu, 15% pisang, dan sisanya pepaya. Banyak hasil panen pepaya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "100 kg",
+        "60 kg",
+        "120 kg",
+        "140 kg"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Persentase pepaya = 100% − (35% + 25% + 15%) = 100% − 75% = 25%. Jadi berat pepaya = 25% × 400 = 100 kg.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_030",
+      "topic": "Diagram Lingkaran (Derajat)",
+      "prompt": "Dalam diagram lingkaran kegemaran olahraga 72 siswa kelas 6 di Kasihan, juring sepak bola 150°, bulu tangkis 90°, berenang 60°, dan sisanya tenis meja. Banyak siswa yang gemar tenis meja adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10 siswa",
+        "12 siswa",
+        "18 siswa",
+        "24 siswa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sudut juring tenis meja = 360° − (150° + 90° + 60°) = 60°. Banyak siswa = 60°/360° × 72 = 1/6 × 72 = 12 siswa.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_031",
+      "topic": "Statistika (Mean dari Frekuensi)",
+      "prompt": "Data nilai ulangan 10 siswa adalah sebagai berikut: 2 siswa mendapat nilai 70, 5 siswa mendapat nilai 80, dan 3 siswa mendapat nilai 90. Rata-rata nilai ulangan tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "79",
+        "80",
+        "81",
+        "82"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah nilai = (2 × 70) + (5 × 80) + (3 × 90) = 140 + 400 + 270 = 810. Rata-rata = 810 ÷ 10 = 81.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_032",
+      "topic": "Peluang Sederhana",
+      "prompt": "Di dalam kotak terdapat 5 kelereng merah, 3 kelereng biru, dan 2 kelereng kuning. Jika satu kelereng diambil secara acak tanpa melihat, peluang terambilnya kelereng biru adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/5",
+        "1/2",
+        "3/5",
+        "3/10"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jumlah seluruh kelereng = 5 + 3 + 2 = 10 butir. Peluang terambil biru = 3/10.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_033",
+      "topic": "Pola Bilangan",
+      "prompt": "Perhatikan pola bilangan berikut: 4, 9, 16, 25, 36, ... Dua bilangan berikutnya untuk melengkapi pola tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "49 dan 64",
+        "45 dan 56",
+        "48 dan 63",
+        "49 dan 62"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola tersebut adalah bilangan kuadrat berurutan: 2², 3², 4², 5², 6². Dua suku berikutnya adalah 7² = 49 dan 8² = 64.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_034",
+      "topic": "Mengurutkan Pecahan",
+      "prompt": "Urutan bilangan 3/4, 65%, 0,7, dan 4/5 dari yang terkecil hingga terbesar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0,7; 65%; 3/4; 4/5",
+        "65%; 0,7; 3/4; 4/5",
+        "65%; 3/4; 0,7; 4/5",
+        "3/4; 4/5; 0,7; 65%"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ubah ke desimal: 65% = 0,65; 0,7 = 0,70; 3/4 = 0,75; dan 4/5 = 0,80. Urutan dari terkecil adalah 65%; 0,7; 3/4; 4/5.",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_035",
+      "topic": "Koordinat Kartesius",
+      "prompt": "Pada bidang koordinat Kartesius, titik A(2, 1), B(6, 1), C(6, 5), dan D dihubungkan sehingga membentuk bangun persegi. Koordinat titik D adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(5, 2)",
+        "(2, 6)",
+        "(2, 5)",
+        "(1, 5)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Panjang sisi AB = 6 − 2 = 4 satuan dan BC = 5 − 1 = 4 satuan. Agar berbentuk persegi, titik D harus sejajar x dengan A (x = 2) dan sejajar y dengan C (y = 5), yaitu (2, 5).",
+      "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
+    },
+    {
+      "id": "k6_mtk_s2_tka_036",
+      "topic": "Simetri Bangun Datar",
+      "prompt": "Bangun datar persegi panjang (bukan persegi) memiliki ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 simetri lipat dan 4 simetri putar",
+        "2 simetri lipat dan 4 simetri putar",
+        "4 simetri lipat dan 2 simetri putar",
+        "2 simetri lipat dan 2 simetri putar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Persegi panjang dapat dilipat tepat saling menutup melalui 2 sumbu (vertikal dan horizontal) serta tepat menempati bingkainya saat diputar 180° dan 360°, sehingga memiliki 2 simetri lipat dan 2 simetri putar.",
       "source_note": "Adaptasi format TKA / TKAD (ASPD) Matematika SD DIY"
     }
   ]

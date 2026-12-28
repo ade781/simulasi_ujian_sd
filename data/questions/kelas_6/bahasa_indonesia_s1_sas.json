@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_bind_s1_sas_001",
+      "topic": "Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Taman Nasional Komodo di Nusa Tenggara Timur menjadi habitat asli hewan purba komodo. Selain komodo, kawasan ini juga memiliki perairan jernih yang kaya terumbu karang dan beragam jenis ikan. Karena keunikannya, Taman Nasional Komodo ditetapkan sebagai salah satu situs warisan dunia oleh UNESCO.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keunikan Taman Nasional Komodo sebagai habitat asli dan warisan dunia",
+        "Cara memancing ikan di perairan Nusa Tenggara Timur",
+        "Daftar makanan kesukaan hewan purba komodo",
+        "Biaya perjalanan menuju Taman Nasional Komodo"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Seluruh kalimat membahas keunikan Taman Nasional Komodo, mulai dari habitat komodo, kekayaan laut, hingga status warisan dunia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_002",
+      "topic": "Fakta dan Mitos/Legenda",
+      "prompt": "Perhatikan pernyataan berikut:\n(1) Candi Prambanan dibangun oleh seribu jin atas permintaan Bandung Bondowoso.\n(2) Candi Prambanan terletak di perbatasan DIY dan Jawa Tengah.\nPernyataan yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keduanya adalah fakta sejarah",
+        "(1) merupakan legenda/mitos dan (2) merupakan fakta",
+        "(1) merupakan fakta dan (2) merupakan mitos",
+        "Keduanya adalah opini pribadi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kisah pembangunan oleh seribu jin adalah legenda rakyat (Roro Jonggrang), sedangkan lokasi candi dapat dibuktikan secara geografis (fakta).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_003",
+      "topic": "Majas Simile",
+      "prompt": "Kalimat berikut yang mengandung majas simile (perbandingan langsung menggunakan kata bagai, seperti, bak, atau laksana) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ombak berlari-lari mengejar langkah kaki kami.",
+        "Hatinya sekeras batu saat menolak nasihat.",
+        "Wajah adik bersinar bagaikan bulan purnama.",
+        "Ia adalah buah hati kesayangan kedua orang tuanya."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Majas simile membandingkan dua hal berbeda secara eksplisit menggunakan kata pembanding seperti \"bagaikan\", \"seperti\", atau \"laksana\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_004",
+      "topic": "Kalimat Aktif dan Pasif",
+      "prompt": "Bentuk kalimat pasif yang tepat dari kalimat aktif \"Siswa kelas enam menanam bibit mangrove di Pantai Baros.\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di Pantai Baros, siswa kelas enam menanam bibit mangrove.",
+        "Bibit mangrove menanam siswa kelas enam di Pantai Baros.",
+        "Pantai Baros ditanam oleh bibit mangrove dan siswa kelas enam.",
+        "Bibit mangrove ditanam oleh siswa kelas enam di Pantai Baros."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Untuk mengubah kalimat aktif ke pasif, objek (bibit mangrove) dijadikan subjek, dan predikat berawalan meN- (menanam) diubah menjadi di- (ditanam).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_005",
+      "topic": "Teks Eksplanasi Ilmiah",
+      "prompt": "Istilah \"krisis iklim\" dalam bacaan lingkungan hidup memiliki makna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "perubahan drastis suhu dan pola cuaca bumi yang berdampak buruk bagi kehidupan",
+        "pergantian musim kemarau ke musim hujan yang terjadi setiap tahun",
+        "berkurangnya jumlah buku bacaan di perpustakaan sekolah",
+        "meningkatnya harga tiket wisata pantai saat libur panjang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Krisis iklim merujuk pada kondisi darurat akibat perubahan iklim jangka panjang yang memicu cuaca ekstrem, kekeringan, dan kenaikan permukaan laut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_006",
+      "topic": "Struktur Teks Eksplanasi",
+      "prompt": "Bagian teks eksplanasi yang berisi uraian langkah-langkah atau urutan sebab-akibat terjadinya suatu fenomena alam disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pernyataan umum",
+        "deretan penjelas",
+        "daftar pustaka",
+        "orientasi tokoh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Struktur teks eksplanasi terdiri atas pernyataan umum (pembuka), deretan penjelas (sebab-akibat/proses), dan interpretasi (penutup/simpulan).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_007",
+      "topic": "Kalimat Langsung ke Tidak Langsung",
+      "prompt": "Ubah kalimat tidak langsung berikut menjadi kalimat langsung yang tepat:\nGuru mengatakan bahwa besok pagi kita akan mengadakan kerja bakti.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Guru berkata, \"bahwa besok pagi kita akan mengadakan kerja bakti.\"",
+        "\"Guru mengatakan besok pagi kita akan mengadakan kerja bakti.\"",
+        "Guru berkata, \"Besok pagi kita akan mengadakan kerja bakti.\"",
+        "Guru berkata: besok pagi kita akan mengadakan kerja bakti."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat langsung menggunakan tanda koma setelah kata pengiring, tanda petik ganda, dan huruf kapital pada awal kutipan tanpa kata \"bahwa\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_008",
+      "topic": "Membaca Tabel / Data",
+      "prompt": "Data jumlah pengunjung Taman Bacaan Desa selama 4 hari: Senin 25 orang, Selasa 32 orang, Rabu 28 orang, dan Kamis 40 orang. Pernyataan yang sesuai dengan data tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pengunjung paling banyak datang pada hari Selasa",
+        "Pengunjung hari Rabu lebih sedikit daripada hari Senin",
+        "Jumlah pengunjung selalu naik setiap hari secara berurutan",
+        "Pengunjung paling sedikit datang pada hari Senin"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Senin memiliki 25 pengunjung (paling sedikit) dan Kamis 40 pengunjung (paling banyak).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_009",
+      "topic": "Kosakata Baku",
+      "prompt": "Kelompok kata yang seluruhnya merupakan kata baku menurut KBBI adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "apotek, praktik, risiko",
+        "apotik, praktek, resiko",
+        "apotek, praktek, risiko",
+        "apotik, praktik, risiko"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bentuk baku menurut KBBI adalah apotek (bukan apotik), praktik (bukan praktek), dan risiko (bukan resiko).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_010",
+      "topic": "Imbuhan Ber- dan MeN-",
+      "prompt": "Kalimat yang menggunakan kata berimbuhan dengan makna \"melakukan pekerjaan atau tindakan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rumah itu bercat hijau muda.",
+        "Rina menulis laporan pengamatan di buku tugas.",
+        "Bapak memakai kemeja berlengan panjang.",
+        "Adik tertidur pulas di sofa ruang tamu."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata \"menulis\" (meN- + tulis) bermakna melakukan tindakan menulis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_011",
+      "topic": "Catatan Perjalanan",
+      "prompt": "Salah satu hal penting yang sebaiknya dicantumkan dalam catatan perjalanan wisata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "daftar nilai ulangan semua teman sekelas",
+        "rumus volume kubus dan balok secara lengkap",
+        "tempat yang dikunjungi, waktu perjalanan, dan pengalaman menarik",
+        "alamat rumah seluruh warga di lokasi wisata"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Catatan perjalanan berisi kronologi waktu, tempat yang dikunjungi, kegiatan, serta kesan atau pengalaman penulis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_012",
+      "topic": "Poster Lingkungan",
+      "prompt": "Kalimat slogan yang paling cocok untuk poster ajakan mengurangi sampah plastik di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Plastik sangat berguna untuk membungkus makanan panas!",
+        "Buanglah sampah di sungai agar lingkungan sekolah bersih.",
+        "Beli botol air minum sekali pakai sebanyak-banyaknya!",
+        "Bawa botol minummu sendiri, kurangi sampah plastik mulai hari ini!"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Slogan poster harus singkat, jelas, persuasif, dan sesuai tujuan mengurangi penggunaan plastik sekali pakai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_013",
+      "topic": "Sinonim",
+      "prompt": "Pada kalimat \"Hutan mangrove berperan mencegah abrasi di sepanjang pesisir pantai\", kata \"abrasi\" bermakna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pengikisan tanah pantai oleh gelombang laut",
+        "pencemaran udara oleh asap kendaraan bermotor",
+        "penebangan pohon di daerah pegunungan",
+        "pembakaran sampah plastik di tempat terbuka"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Abrasi adalah pengikisan batuan atau daratan pantai oleh tenaga gelombang laut dan arus laut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_014",
+      "topic": "Kalimat Pendukung",
+      "prompt": "Perhatikan ide pokok berikut: \"Menjaga kebersihan sungai dapat mencegah banjir.\"\nKalimat penjelas yang paling tepat untuk mendukung ide pokok tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sungai memiliki air yang terasa tawar dan sejuk.",
+        "Sungai yang bebas sampah membuat aliran air hujan tidak tersumbat sehingga tidak meluap.",
+        "Banyak wisatawan berfoto di jembatan dekat sungai.",
+        "Warna air sungai dapat berubah ketika hari mulai malam."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat penjelas harus berkaitan langsung dengan sebab-akibat kebersihan sungai terhadap pencegahan banjir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_015",
+      "topic": "Tanda Baca",
+      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli gula pasir kopi dan teh di pasar.",
+        "Ibu membeli gula pasir, kopi dan, teh di pasar.",
+        "Ibu membeli gula pasir, kopi, dan teh di pasar.",
+        "Ibu, membeli gula pasir kopi, dan teh di pasar."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada pemerincian tiga unsur atau lebih, tanda koma dipakai di antara unsur-unsur tersebut termasuk sebelum kata \"dan\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_016",
+      "topic": "Opini",
+      "prompt": "Kalimat berikut yang termasuk kalimat opini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matahari terbenam di sebelah barat.",
+        "Indonesia memiliki dua musim, yaitu musim hujan dan kemarau.",
+        "Satu tahun terdiri atas dua belas bulan.",
+        "Menurut saya, bersepeda di pagi hari adalah olahraga paling menyenangkan."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata \"menurut saya\" dan \"paling menyenangkan\" menunjukkan pendapat pribadi (opini) yang penilaiannya bisa berbeda tiap orang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_017",
+      "topic": "Surat Pribadi",
+      "prompt": "Kalimat pembuka surat pribadi untuk teman yang paling akrab dan sopan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hai, Sari! Apa kabar? Semoga kamu dan keluarga sehat selalu.",
+        "Dengan hormat, bersama surat ini kami sampaikan pengumuman.",
+        "Menindaklanjuti rapat kemarin, kami mengundang Saudara hadir.",
+        "Nomor: 015/SDN/2026 tentang Undangan Rapat."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Surat pribadi memakai bahasa santai, akrab, dan sopan tanpa nomor surat resmi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_018",
+      "topic": "Ringkasan",
+      "prompt": "Langkah pertama yang harus dilakukan sebelum menulis ringkasan dari sebuah bacaan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mengubah nama tokoh dan latar tempat sesuai keinginan",
+        "membaca seluruh teks dengan saksama untuk menemukan gagasan utama",
+        "langsung menyalin kalimat terakhir setiap paragraf",
+        "menambahkan pendapat pribadi di awal teks"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membaca teks secara menyeluruh penting agar dapat menangkap ide pokok sebelum menyusun ringkasan yang padat dan akurat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_019",
+      "topic": "Unsur Intrinsik Cerita",
+      "prompt": "Tokoh yang memiliki watak baik dan biasanya menghadapi konflik dalam sebuah cerita disebut tokoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "antagonis",
+        "figuran",
+        "protagonis",
+        "narator"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tokoh protagonis adalah tokoh utama yang mendukung alur cerita dan umumnya berwatak baik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_020",
+      "topic": "Teks Laporan Hasil Pengamatan",
+      "prompt": "Bahasa yang digunakan dalam penulisan teks laporan hasil pengamatan sebaiknya bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "penuh khayalan dan tidak nyata",
+        "gaul dan banyak singkatan tidak baku",
+        "emosional dan memihak salah satu pihak",
+        "objektif, jelas, dan berdasarkan fakta pengamatan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Laporan hasil pengamatan harus objektif, lugas, dan sesuai kenyataan yang diamati di lapangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_021",
+      "topic": "Antonim",
+      "prompt": "Antonim dari kata \"boros\" dalam kalimat \"Penggunaan listrik secara boros membuat biaya bulanan membengkak\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hemat",
+        "mahal",
+        "banyak",
+        "luas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari \"boros\" (berlebih-lebihan memakai uang/energi) adalah \"hemat\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_022",
+      "topic": "Menyunting Ejaan",
+      "prompt": "Perhatikan kalimat: \"bulan agustus nanti, kami sekeluarga akan pergi ke bandung.\"\nPerbaikan huruf kapital yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan agustus nanti, kami sekeluarga akan pergi ke Bandung.",
+        "Bulan Agustus nanti, kami sekeluarga akan pergi ke Bandung.",
+        "Bulan Agustus nanti, Kami sekeluarga akan pergi ke Bandung.",
+        "bulan Agustus nanti, kami sekeluarga akan pergi ke bandung."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital dipakai di awal kalimat (Bulan), nama bulan (Agustus), dan nama kota (Bandung).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_023",
+      "topic": "Infografis",
+      "prompt": "Sebuah infografis menyajikan gambar komposisi sampah: 60% sampah organik, 25% plastik, dan 15% kertas/lainnya. Informasi utama dari infografis tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampah plastik memiliki jumlah paling besar",
+        "Sampah kertas lebih banyak daripada sampah plastik",
+        "Sebagian besar sampah merupakan sampah organik",
+        "Tidak ada sampah organik di dalam data tersebut"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Persentase sampah organik adalah 60%, yaitu lebih dari setengah total sampah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_024",
+      "topic": "Majas Personifikasi",
+      "prompt": "Kalimat berikut yang mengandung majas personifikasi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik menangis dengan air mata menganak sungai.",
+        "Suhu udara siang ini terasa sangat panas.",
+        "Ayah membeli buah tangan dari Yogyakarta.",
+        "Ranting pohon bambu menari-nari mengikuti irama angin."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Majas personifikasi memberikan perilaku manusia (menari-nari) kepada benda mati/tumbuhan (ranting pohon bambu).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_025",
+      "topic": "Kalimat Majemuk Sebab-Akibat",
+      "prompt": "Gabungkan dua kalimat berikut menjadi satu kalimat majemuk sebab-akibat yang tepat!\nKalimat 1: Hujan turun sangat deras sejak sore.\nKalimat 2: Jalanan di depan pasar menjadi tergenang.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hujan turun sangat deras sejak sore sehingga jalanan di depan pasar menjadi tergenang.",
+        "Hujan turun sangat deras sejak sore tetapi jalanan di depan pasar menjadi tergenang.",
+        "Hujan turun sangat deras sejak sore atau jalanan di depan pasar menjadi tergenang.",
+        "Hujan turun sangat deras sejak sore walaupun jalanan di depan pasar menjadi tergenang."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Konjungsi \"sehingga\" menyatakan hubungan sebab-akibat dengan tepat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_026",
+      "topic": "Formulir",
+      "prompt": "Pada formulir peminjaman buku perpustakaan terdapat petunjuk: \"Isilah dengan huruf kapital dan tinta hitam.\" Arti petunjuk tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua jawaban ditulis miring dengan pensil",
+        "Semua tulisan menggunakan huruf besar menggunakan pulpen hitam",
+        "Hanya nama depan saja yang boleh ditulis",
+        "Formulir boleh diisi dengan spidol warna merah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital berarti huruf besar semua agar tulisan mudah dibaca dan rapi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_027",
+      "topic": "Menentukan Pertanyaan Sesuai Teks",
+      "prompt": "Bacalah kalimat berikut: \"Pohon bakau ditanam di pesisir Pantai Baros sejak tahun 2003 untuk mencegah abrasi.\"\nPertanyaan yang jawabannya terdapat dalam kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa biaya penanaman pohon bakau setiap tahun?",
+        "Siapa kepala desa yang meresmikan kegiatan tersebut?",
+        "Mengapa pohon bakau ditanam di pesisir Pantai Baros?",
+        "Berapa tinggi rata-rata pohon bakau saat ini?"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pertanyaan \"mengapa\" dijawab oleh frasa \"untuk mencegah abrasi\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_028",
+      "topic": "Kosakata Umum",
+      "prompt": "Kata \"konservasi\" dalam kalimat \"Kawasan konservasi penyu di Pantai Goa Cemara dijaga oleh warga\" berarti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "perdagangan bebas hewan laut",
+        "pertunjukan sirkus di tepi pantai",
+        "pembangunan gedung pencakar langit",
+        "pemeliharaan dan perlindungan secara teratur untuk mencegah kerusakan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Konservasi adalah upaya pelestarian dan perlindungan lingkungan atau satwa agar tidak punah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_029",
+      "topic": "Kalimat Utama di Akhir Paragraf",
+      "prompt": "Bacalah paragraf berikut!\n\"Setiap pagi Dito menyapu halaman rumah. Ia juga membantu ibu menyiram tanaman dan merapikan kamarnya sendiri. Tidak lupa ia memisahkan sampah organik dan anorganik. Semua itu menunjukkan bahwa Dito anak yang rajin dan peduli lingkungan.\"\nIde pokok paragraf tersebut terletak di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "akhir paragraf (induktif)",
+        "awal paragraf (deduktif)",
+        "tengah paragraf",
+        "tidak memiliki ide pokok"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat simpulan sekaligus kalimat utama berada di akhir paragraf (paragraf induktif).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s1_sas_030",
+      "topic": "Pesan Moral Bacaan",
+      "prompt": "Mengapa kita perlu menjaga situs warisan dunia seperti Candi Borobudur dan Taman Nasional Komodo?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar harga makanan di sekitarnya terus turun",
+        "Agar warisan budaya dan alam tetap lestari untuk generasi mendatang",
+        "Supaya tidak ada wisatawan asing yang boleh berkunjung",
+        "Karena situs tersebut dapat dipindahkan ke negara lain"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pelestarian situs warisan dunia bertujuan menjaga nilai sejarah, budaya, dan kelestarian alam bagi generasi berikutnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

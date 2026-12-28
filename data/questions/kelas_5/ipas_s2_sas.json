@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_ipas_s2_sas_001",
+      "topic": "Sistem Pernapasan",
+      "prompt": "Bagian sistem pernapasan yang menjadi tempat keluar masuknya udara sekaligus menyaring debu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hidung",
+        "Lambung",
+        "Usus halus",
+        "Ginjal"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rongga hidung memiliki rambut halus dan lendir untuk menyaring debu dari udara yang dihirup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_002",
+      "topic": "Sistem Pencernaan",
+      "prompt": "Penyerapan sari-sari makanan ke dalam darah berlangsung di organ ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kerongkongan",
+        "Usus halus",
+        "Lambung",
+        "Usus besar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Usus halus berfungsi menyerap nutrisi dari makanan yang telah dicerna.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_003",
+      "topic": "Pertumbuhan Manusia",
+      "prompt": "Salah satu cara terbaik yang dapat dilakukan saat masa pubertas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sering bergadang setiap malam",
+        "Menyendiri dan tidak mau belajar",
+        "Menjaga kebersihan tubuh, makan bergizi, dan berdiskusi dengan orang tua jika bingung",
+        "Jarang berolahraga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gaya hidup sehat dan komunikasi terbuka dengan orang tua/guru membantu remaja menjalani pubertas dengan baik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_004",
+      "topic": "Sistem Pencernaan",
+      "prompt": "Gerak peristaltik terjadi pada organ ... untuk mendorong makanan menuju lambung.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jantung",
+        "Hidung",
+        "Paru-paru",
+        "Kerongkongan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dinding otot kerongkongan melakukan gerak peristaltik untuk mendorong makanan ke lambung.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_005",
+      "topic": "Sistem Pernapasan",
+      "prompt": "Gas yang kita embuskan keluar dari paru-paru sebagai sisa pernapasan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oksigen (O₂)",
+        "Karbon dioksida (CO₂)",
+        "Nitrogen murni",
+        "Helium"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat ekspirasi (mengembuskan napas), tubuh mengeluarkan karbon dioksida dan uap air.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_006",
+      "topic": "Letak Geografis Indonesia",
+      "prompt": "Secara geografis, Indonesia terletak di antara dua benua, yaitu benua ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Eropa dan Asia",
+        "Asia dan Afrika",
+        "Asia dan Australia",
+        "Amerika dan Australia"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Indonesia berada di antara Benua Asia (di utara/barat laut) dan Benua Australia (di selatan/tenggara).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_007",
+      "topic": "Letak Geografis Indonesia",
+      "prompt": "Dua samudra yang mengapit wilayah kepulauan Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Samudra Atlantik dan Arktik",
+        "Samudra Atlantik dan Samudra Hindia",
+        "Samudra Arktik dan Pasifik",
+        "Samudra Hindia dan Samudra Pasifik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Indonesia terletak di antara Samudra Hindia (selatan/barat) dan Samudra Pasifik (timur/utara).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_008",
+      "topic": "Zona Waktu Indonesia",
+      "prompt": "Daerah Istimewa Yogyakarta (DIY) termasuk dalam zona waktu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "WIB (Waktu Indonesia Barat)",
+        "WITA (Waktu Indonesia Tengah)",
+        "WIT (Waktu Indonesia Timur)",
+        "GMT"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pulau Jawa, termasuk DIY, berada di zona Waktu Indonesia Barat (WIB).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_009",
+      "topic": "Zona Waktu Indonesia",
+      "prompt": "Jika di Bantul (WIB) menunjukkan pukul 08.00, maka di Bali (WITA) menunjukkan pukul ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "07.00",
+        "08.00",
+        "09.00",
+        "10.00"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "WITA lebih cepat 1 jam daripada WIB, jadi 08.00 WIB = 09.00 WITA.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_010",
+      "topic": "Negara Maritim",
+      "prompt": "Indonesia disebut negara maritim karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sebagian besar wilayahnya berupa daratan tinggi",
+        "Seluruh penduduknya bekerja di pabrik mobil",
+        "Tidak memiliki pulau sama sekali",
+        "Wilayah perairan/lautannya lebih luas daripada daratannya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Negara maritim memiliki wilayah laut yang sangat luas sehingga kaya sumber daya laut dan jalur pelayaran.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_011",
+      "topic": "Negara Agraris",
+      "prompt": "Indonesia juga dikenal sebagai negara agraris karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanahnya subur sehingga banyak penduduk bermata pencaharian di bidang pertanian",
+        "Hanya memiliki padang pasir",
+        "Tidak memiliki gunung berapi",
+        "Seluruh bahan pangan diimpor dari luar negeri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Iklim tropis dan tanah vulkanik yang subur mendukung sektor pertanian di Indonesia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_012",
+      "topic": "Sumber Daya Alam",
+      "prompt": "Sumber daya alam berikut yang DAPAT diperbarui adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minyak bumi dan batu bara",
+        "Hutan, air, dan hasil pertanian",
+        "Biji besi dan emas",
+        "Gas alam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tumbuhan, hewan, air, dan sinar matahari dapat diperbarui atau terus tersedia secara alami.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_013",
+      "topic": "Sumber Daya Alam",
+      "prompt": "Minyak bumi dan batu bara disebut sumber daya alam yang tidak dapat diperbarui karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berasal dari air hujan",
+        "Dapat ditanam kembali dalam waktu satu minggu",
+        "Jumlahnya tidak akan pernah habis",
+        "Proses pembentukannya membutuhkan waktu jutaan tahun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sumber daya tambang seperti minyak bumi dan batu bara terbatas jumlahnya dan perlu jutaan tahun untuk terbentuk.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_014",
+      "topic": "Keanekaragaman Hayati",
+      "prompt": "Hewan endemik khas Pulau Komodo (tipe Peralihan) di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Komodo",
+        "Kanguru",
+        "Harimau Sumatra",
+        "Orangutan Kalimantan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Komodo merupakan reptil purba endemik Indonesia yang hidup di kawasan Kepulauan Komodo, NTT.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_015",
+      "topic": "Keanekaragaman Hayati",
+      "prompt": "Salah satu contoh fauna Indonesia bagian timur (tipe Australis) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gajah Sumatra",
+        "Burung cenderawasih",
+        "Badak bercula satu",
+        "Harimau"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Burung cenderawasih berasal dari Papua yang termasuk kawasan fauna tipe Australis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_016",
+      "topic": "Warisan Budaya",
+      "prompt": "Warisan budaya tak benda asal Indonesia yang diakui UNESCO dan sangat terkenal di Yogyakarta serta Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Piramida Mesir",
+        "Menara Eiffel",
+        "Batik dan wayang kulit",
+        "Patung Liberty"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Batik, wayang kulit, dan keris adalah warisan budaya tak benda Indonesia yang diakui UNESCO.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_017",
+      "topic": "Warisan Budaya DIY",
+      "prompt": "Tradisi upacara adat yang rutin diadakan oleh Keraton Yogyakarta di Alun-Alun Utara untuk memperingati Maulid Nabi Muhammad SAW adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sekaten",
+        "Ngaben",
+        "Tor-Tor",
+        "Karapan Sapi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sekaten adalah tradisi budaya dan pasar malam rakyat khas Yogyakarta (serta Surakarta) untuk memperingati Maulid Nabi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_018",
+      "topic": "Warisan Budaya Benda",
+      "prompt": "Contoh warisan budaya BENDA (tangible) di daerah DIY adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lagu daerah",
+        "Tarian daerah",
+        "Candi Prambanan dan Keraton Yogyakarta",
+        "Cerita rakyat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Warisan budaya benda berbentuk fisik dan dapat dilihat/disentuh seperti candi, keraton, atau gerabah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_019",
+      "topic": "Kegiatan Ekonomi",
+      "prompt": "Kegiatan menghasilkan barang atau jasa untuk memenuhi kebutuhan manusia disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Distribusi",
+        "Produksi",
+        "Konsumsi",
+        "Pelestarian"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Produksi menghasilkan barang/jasa, distribusi menyalurkannya, dan konsumsi menggunakan/menghabiskannya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_020",
+      "topic": "Kegiatan Ekonomi",
+      "prompt": "Pak Darto mengantarkan gerabah hasil buatan Kasongan ke toko-toko suvenir di Malioboro. Kegiatan Pak Darto termasuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Produksi",
+        "Impor",
+        "Konsumsi",
+        "Distribusi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menyalurkan barang dari produsen ke penjual atau pembeli disebut kegiatan distribusi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_021",
+      "topic": "Potensi Ekonomi Lokal Bantul",
+      "prompt": "Desa wisata di Kabupaten Bantul yang sangat terkenal dengan kerajinan gerabah dari tanah liat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasongan",
+        "Ubud",
+        "Lembang",
+        "Toraja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kasongan (Bangunjiwo, Kasihan, Bantul) terkenal sebagai sentra industri kreatif gerabah dan keramik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_022",
+      "topic": "Kegiatan Ekonomi",
+      "prompt": "Usaha kuliner seperti menjual geplak dan gudeg khas Yogyakarta merupakan contoh kegiatan ekonomi di bidang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertambangan",
+        "Kuliner dan perdagangan",
+        "Perikanan laut lepas",
+        "Perkebunan sawit"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Penjualan makanan khas daerah menggerakkan sektor kuliner, UMKM, dan pariwisata.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_023",
+      "topic": "Pelestarian Lingkungan",
+      "prompt": "Prinsip 3R dalam mengelola sampah agar lingkungan tetap bersih adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Redup, Ringan, Ramah",
+        "Rusak, Rendam, Rebus",
+        "Rampas, Rakit, Rajut",
+        "Reduce (mengurangi), Reuse (menggunakan kembali), Recycle (mendaur ulang)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "3R (Reduce, Reuse, Recycle) membantu mengurangi volume sampah dan menjaga kelestarian alam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_024",
+      "topic": "Energi Terbarukan",
+      "prompt": "Sumber energi ramah lingkungan yang memanfaatkan sinar matahari untuk menghasilkan listrik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minyak solar",
+        "Batu bara",
+        "Panel surya (PLTS)",
+        "Bensin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Panel surya mengubah energi cahaya matahari yang melimpah dan bersih menjadi energi listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sas_025",
+      "topic": "Keanekaragaman Budaya",
+      "prompt": "Sikap yang tepat terhadap keragaman suku, bahasa, dan budaya di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling menghormati dan bangga melestarikan budaya daerah maupun nasional",
+        "Hanya mau berteman dengan satu suku saja",
+        "Mengejek tarian atau bahasa daerah lain",
+        "Melupakan kebudayaan daerah sendiri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keragaman adalah kekayaan bangsa yang harus disikapi dengan toleransi sesuai semboyan Bhinneka Tunggal Ika.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    }
+  ]
+}

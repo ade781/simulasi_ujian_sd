@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_bind_s2_sts_001",
+      "topic": "Teks Biografi",
+      "prompt": "Teks biografi merupakan bacaan nonfiksi yang berisi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "riwayat hidup seorang tokoh nyata yang ditulis oleh orang lain",
+        "cerita khayalan tentang hewan yang dapat berbicara",
+        "langkah-langkah membuat makanan tradisional",
+        "ramalan cuaca harian dari stasiun televisi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Biografi menceritakan kisah hidup, perjuangan, dan keteladanan tokoh nyata yang ditulis oleh penulis lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_002",
+      "topic": "Meneladani Tokoh",
+      "prompt": "Bacalah penggalan biografi singkat berikut!\n\"Melati dan Isabel Wijsen memulai kampanye mengurangi kantong plastik di Bali sejak usia remaja. Meski sempat diragukan, mereka terus mengedukasi masyarakat hingga akhirnya kebijakan pengurangan plastik diterapkan.\"\nSikap yang dapat diteladani dari tokoh tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mudah putus asa ketika mendapat kritik",
+        "gigih memperjuangkan kepedulian lingkungan sejak muda",
+        "menunggu dewasa sebelum berbuat kebaikan",
+        "mengabaikan pendapat masyarakat sekitar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kedua tokoh tetap tekun dan konsisten berjuang meski diragukan, menunjukkan kegigihan dan kepedulian lingkungan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_003",
+      "topic": "Struktur Teks Pidato",
+      "prompt": "Urutan struktur teks pidato yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "isi – salam pembuka – penutup – salam penutup",
+        "penutup – isi – salam pembuka – sapaan",
+        "salam pembuka – pendahuluan – isi – penutup – salam penutup",
+        "judul – alamat pengirim – lampiran – tanda tangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pidato dimulai dengan salam pembuka, pendahuluan/sapaan, inti/isi pidato, penutup/simpulan, dan diakhiri salam penutup.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_004",
+      "topic": "Isi Pidato",
+      "prompt": "Kutipan pidato: \"Demikian yang dapat saya sampaikan. Mohon maaf apabila ada tutur kata yang kurang berkenan. Atas perhatian Bapak, Ibu, dan teman-teman, saya ucapkan terima kasih.\"\nKutipan tersebut merupakan bagian ... pidato.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "salam pembuka",
+        "pendahuluan",
+        "isi utama",
+        "penutup"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Permohonan maaf dan ucapan terima kasih kepada hadirin merupakan ciri khas bagian penutup pidato.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_005",
+      "topic": "Kata Mutiara / Kutipan",
+      "prompt": "Perhatikan kutipan Ki Hajar Dewantara berikut: \"Ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani.\"\nArti \"tut wuri handayani\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "di belakang memberikan dorongan atau semangat",
+        "di depan selalu memberikan perintah",
+        "di tengah mencari keuntungan sendiri",
+        "membiarkan orang lain berjalan tanpa arah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semboyan pendidikan Ki Hajar Dewantara: di depan memberi teladan, di tengah membangun semangat, di belakang memberi dorongan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_006",
+      "topic": "Peribahasa",
+      "prompt": "Peribahasa \"Berakit-rakit ke hulu, berenang-renang ke tepian\" memiliki makna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hobi berenang sangat baik untuk kesehatan",
+        "Bersusah-susah dahulu, bersenang-senang kemudian",
+        "Jangan pernah pergi ke sungai saat hujan",
+        "Semua masalah pasti selesai tanpa usaha"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Peribahasa tersebut menasihati kita untuk bekerja keras terlebih dahulu agar kelak menikmati keberhasilan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_007",
+      "topic": "Ungkapan",
+      "prompt": "Dalam kalimat \"Ayah selalu membanting tulang demi membiayai sekolah anak-anaknya\", arti ungkapan \"membanting tulang\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "jatuh dari tangga rumah",
+        "berolahraga di pagi hari",
+        "bekerja keras dengan penuh semangat",
+        "beristirahat terlalu lama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Membanting tulang\" adalah ungkapan yang bermakna bekerja sangat keras.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_008",
+      "topic": "Blog / Catatan Daring",
+      "prompt": "Seorang siswa menulis pengalaman liburan perpisahan kelas ke Pantai Parangtritis di blog pribadinya. Ciri bahasa yang tepat untuk tulisan blog pribadi siswa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sangat kaku seperti surat dinas pemerintah",
+        "memakai bahasa kasar dan mengejek teman",
+        "hanya terdiri dari angka dan kode rahasia",
+        "komunikatif, menarik, santun, dan tetap memperhatikan ejaan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Blog pribadi bersifat santai dan komunikatif, tetapi tetap harus santun dan mudah dibaca.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_009",
+      "topic": "Iklan dan Brosur",
+      "prompt": "Tujuan utama sebuah brosur wisata yang dibagikan di stasiun atau terminal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memperkenalkan dan menarik minat pembaca untuk mengunjungi destinasi wisata",
+        "melaporkan nilai ujian akhir siswa SD",
+        "mengirim surat pribadi kepada kerabat",
+        "mencatat daftar hadir karyawan kantor"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Brosur wisata berisi informasi penting (lokasi, fasilitas, daya tarik) untuk mempromosikan tempat wisata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_010",
+      "topic": "Kuitansi / Nota",
+      "prompt": "Pada selembar kuitansi pembayaran sewa bus wisata terdapat bagian \"Uang sejumlah: Dua juta lima ratus ribu rupiah\". Bagian tersebut berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menulis alamat tujuan perjalanan",
+        "menegaskan nominal pembayaran dalam bentuk huruf agar tidak mudah diubah",
+        "mencantumkan daftar nama seluruh siswa",
+        "menulis jadwal keberangkatan bus"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menulis nominal dengan huruf (terbilang) mencegah terjadinya kesalahan baca atau pemalsuan angka pada kuitansi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_011",
+      "topic": "Kalimat Majemuk Bertingkat",
+      "prompt": "Kalimat \"Raka membawa payung karena langit terlihat sangat gelap\" memiliki hubungan makna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pertentangan",
+        "pilihan",
+        "sebab-akibat",
+        "perbandingan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata penghubung \"karena\" menyatakan alasan atau sebab dilakukannya suatu tindakan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_012",
+      "topic": "Kalimat Majemuk Setara",
+      "prompt": "Pilih kata penghubung yang tepat untuk kalimat pilihan berikut: \"Kamu ingin membeli oleh-oleh bakpia ... geplak Bantul?\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tetapi",
+        "karena",
+        "sehingga",
+        "atau"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Konjungsi \"atau\" menyatakan pilihan di antara dua alternatif.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_013",
+      "topic": "Fiksi dan Nonfiksi",
+      "prompt": "Di antara judul buku berikut yang termasuk buku nonfiksi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Panduan Mudah Menanam Sayur Hidroponik",
+        "Petualangan Kancil di Negeri Awan",
+        "Putri Bulan dan Naga Emas",
+        "Legenda Raksasa di Hutan Larangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Buku panduan hidroponik berisi informasi nyata dan ilmu pengetahuan sehingga termasuk nonfiksi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_014",
+      "topic": "Menyusun Anggaran / Teks Fungsional",
+      "prompt": "Sebelum merencanakan liburan kelas, panitia siswa membuat daftar perkiraan biaya transportasi, tiket masuk, dan makan siang. Tujuan kegiatan tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memilih siapa yang tidak boleh ikut",
+        "menghitung dan mengelola keuangan secara transparan dan hemat",
+        "menghabiskan seluruh uang kas tanpa catatan",
+        "menunda jadwal ujian akhir semester"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Rencana anggaran membantu menentukan biaya secara jelas, hemat, dan dapat dipertanggungjawabkan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_015",
+      "topic": "Kalimat Saran",
+      "prompt": "Kalimat saran yang santun ketika teman mengusulkan tujuan wisata yang terlalu jauh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Usulmu buruk sekali, tidak ada yang setuju!",
+        "Kamu tidak usah ikut rapat saja kalau idemu aneh.",
+        "Menurutku, sebaiknya kita memilih tempat yang lebih dekat agar tidak terlalu lelah di perjalanan.",
+        "Pokoknya harus ikut usul saya tanpa bantahan."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saran yang baik disampaikan secara santun, memakai kata \"sebaiknya\", dan disertai alasan yang masuk akal.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_016",
+      "topic": "Kosakata Baku",
+      "prompt": "Kata baku yang tepat untuk menggantikan kata \"jadual\" dan \"bis\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "jadwal dan bis",
+        "jadual dan bus",
+        "jadwall dan bus",
+        "jadwal dan bus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menurut KBBI, bentuk baku yang benar adalah \"jadwal\" dan \"bus\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_017",
+      "topic": "Membandingkan Teks",
+      "prompt": "Perbedaan utama antara pengumuman dan surat pribadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pengumuman ditujukan kepada orang banyak/umum, sedangkan surat pribadi kepada perorangan tertentu",
+        "Surat pribadi dipasang di papan mading sekolah",
+        "Pengumuman selalu berisi cerita rakyat fiktif",
+        "Pengumuman tidak boleh mencantumkan tanggal kegiatan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pengumuman menyampaikan informasi kepada khalayak ramai, sedangkan surat pribadi bersifat personal antara pengirim dan satu penerima.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_018",
+      "topic": "Teks Pidato",
+      "prompt": "Sikap tubuh dan suara yang baik saat membacakan pidato di depan kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membaca sangat cepat sambil menunduk terus",
+        "berdiri tegak, menatap hadirin, dan berbicara dengan suara jelas serta intonasi tepat",
+        "memasukkan kedua tangan ke saku sambil berbisik",
+        "membelakangi penonton saat membaca teks"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gestur percaya diri, kontak mata, pelafalan jelas, dan intonasi yang tepat membuat pidato mudah dipahami dan menarik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_019",
+      "topic": "Peribahasa",
+      "prompt": "Arti peribahasa \"Bagai air di daun talas\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "seseorang yang sangat hemat dan disiplin",
+        "orang yang selalu menjaga kebersihan alam",
+        "seseorang yang pendiriannya mudah berubah-ubah",
+        "teman yang selalu setia dalam suka dan duka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air di atas daun talas mudah menggelinding ke sana kemari, melambangkan sifat orang yang tidak punya pendirian tetap.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_020",
+      "topic": "Makna Kata",
+      "prompt": "Pada kalimat \"Kita harus memiliki tekad kuat untuk meraih cita-cita\", makna kata \"tekad\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rasa takut menghadapi ujian",
+        "kebiasaan menunda pekerjaan",
+        "peralatan yang dibawa saat bepergian",
+        "kemauan atau niat yang sungguh-sungguh dan bulat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menurut KBBI, tekad berarti kemauan (kehendak) yang pasti atau kebulatan hati.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_021",
+      "topic": "Menentukan Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Karya kerajinan dari bahan daur ulang memiliki banyak manfaat. Selain mengurangi tumpukan sampah, kerajinan ini juga dapat melatih kreativitas siswa. Produk seperti pot bunga dari botol bekas bahkan bisa memiliki nilai jual.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Manfaat karya kerajinan dari bahan daur ulang",
+        "Cara memotong botol plastik dengan gunting",
+        "Harga jual pot bunga di pasar Bantul",
+        "Jenis sampah yang tidak boleh didaur ulang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat utama di awal paragraf menyatakan bahwa kerajinan daur ulang memiliki banyak manfaat, lalu dirinci pada kalimat berikutnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_022",
+      "topic": "Ungkapan",
+      "prompt": "Arti ungkapan \"rendah hati\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "merasa malu dan tidak percaya diri",
+        "tidak sombong meskipun berprestasi",
+        "mudah marah kepada teman",
+        "suka menyombongkan kekayaan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "\"Rendah hati\" berarti tidak sombong atau santun (berbeda dengan \"rendah diri\" yang berarti kurang percaya diri).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_023",
+      "topic": "Kalimat Tidak Efektif",
+      "prompt": "Perhatikan kalimat berikut: \"Agar supaya acara berjalan lancar, semua peserta diharapkan datang tepat waktu.\"\nKata yang sebaiknya dihilangkan agar kalimat menjadi efektif adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "peserta",
+        "tepat waktu",
+        "agar atau supaya (gunakan salah satu saja)",
+        "acara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Agar\" dan \"supaya\" memiliki makna yang sama sehingga cukup digunakan salah satunya agar tidak mubazir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_024",
+      "topic": "Tanda Baca",
+      "prompt": "Penulisan tanda titik dua (:) yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli: buah jeruk, apel, dan mangga.",
+        "Kami pergi ke: pasar, toko buku, dan taman.",
+        "Siti menyukai: pelajaran IPA dan seni.",
+        "Peralatan yang harus dibawa adalah sebagai berikut: pensil, penghapus, dan penggaris."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda titik dua dipakai sesudah pernyataan lengkap yang diikuti pemerincian.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_025",
+      "topic": "Teks Debat / Berpendapat",
+      "prompt": "Ketika menyampaikan alasan untuk mendukung suatu pendapat dalam diskusi, kita sebaiknya menyertakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "fakta atau contoh nyata yang logis",
+        "suara teriakan agar didengar",
+        "ejekan kepada kelompok lawan",
+        "cerita yang tidak ada hubungannya dengan topik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Argumen yang kuat didukung oleh bukti, fakta, dan penalaran yang masuk akal.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_026",
+      "topic": "Membuat Pengumuman",
+      "prompt": "Sebuah pengumuman lomba kebersihan kelas belum mencantumkan informasi tanggal pelaksanaan. Akibat yang mungkin terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua peserta langsung tahu jadwal yang tepat",
+        "Peserta menjadi bingung kapan lomba dilaksanakan",
+        "Pengumuman menjadi lebih mudah dipahami",
+        "Hadiah lomba otomatis bertambah besar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tanggal dan tempat adalah informasi pokok dalam pengumuman agar pembaca dapat mempersiapkan diri tepat waktu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_027",
+      "topic": "Peta Pikiran Tokoh",
+      "prompt": "Pada peta pikiran biografi seorang ilmuwan, cabang \"Karya atau Penemuan\" paling tepat diisi dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "warna baju kesukaan saat kecil",
+        "nama makanan favorit di sekolah",
+        "temuan teknologi atau buku penting yang dihasilkan",
+        "tempat membeli sepatu baru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cabang karya/penemuan berisi kontribusi penting tokoh tersebut bagi ilmu pengetahuan dan masyarakat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_028",
+      "topic": "Sinonim",
+      "prompt": "Sinonim kata \"kreasi\" dalam kalimat \"Para siswa memamerkan kreasi kerajinan bambu\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kebiasaan",
+        "tontonan",
+        "bantuan",
+        "ciptaan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kreasi berarti hasil daya cipta atau karya ciptaan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_029",
+      "topic": "Antonim",
+      "prompt": "Antonim kata \"optimis\" pada kalimat \"Kami optimis tim sekolah akan tampil maksimal\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pesimis",
+        "yakin",
+        "semangat",
+        "tekun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Optimis berarti berpandangan penuh harapan/yakin, sedangkan lawannya pesimis (berpandangan kurang berpengharapan).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sts_030",
+      "topic": "Menyimpulkan Bacaan",
+      "prompt": "Bacalah teks berikut!\n\"Setelah bertahun-tahun menabung uang jajannya, Fira akhirnya mampu membeli sepeda untuk pergi ke sekolah. Ia tidak lagi perlu berjalan kaki terlalu jauh di bawah terik matahari.\"\nSimpulan yang tepat dari teks tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fira mendapatkan sepeda gratis dari undian",
+        "Kebiasaan menabung Fira membantunya membeli sepeda untuk bersekolah",
+        "Fira tidak suka belajar di sekolah",
+        "Sepeda Fira rusak karena kehujanan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Usaha Fira menabung bertahun-tahun menghasilkan sepeda yang memudahkannya berangkat sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

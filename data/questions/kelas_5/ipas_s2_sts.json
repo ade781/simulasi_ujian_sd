@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_ipas_s2_sts_001",
+      "topic": "Organ Pernapasan Manusia",
+      "prompt": "Urutan jalannya udara pernapasan saat kita menarik napas (inspirasi) yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hidung → Tenggorokan (trakea) → Bronkus → Paru-paru (alveolus)",
+        "Mulut → Kerongkongan → Lambung → Usus",
+        "Hidung → Paru-paru → Tenggorokan → Bronkus",
+        "Tenggorokan → Hidung → Bronkus → Paru-paru"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Udara masuk lewat hidung, melewati trakea dan bronkus, lalu berakhir di alveolus paru-paru.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_002",
+      "topic": "Fungsi Organ Pernapasan",
+      "prompt": "Rambut-rambut halus dan lendir di dalam rongga hidung berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengunyah makanan",
+        "Menyaring debu dan kotoran dari udara yang masuk",
+        "Menyerap sari-sari makanan",
+        "Memompa darah ke seluruh tubuh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bulu hidung dan lendir menyaring debu serta menghangatkan/melembapkan udara sebelum masuk ke paru-paru.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_003",
+      "topic": "Pertukaran Gas Pernapasan",
+      "prompt": "Pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru terjadi pada bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Trakea",
+        "Bronkus",
+        "Alveolus",
+        "Hidung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Alveolus adalah kantong udara kecil berdinding tipis tempat pertukaran O₂ dan CO₂ dengan pembuluh darah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_004",
+      "topic": "Mekanisme Pernapasan",
+      "prompt": "Saat kita menarik napas (inspirasi), otot diafragma akan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengendur dan melengkung ke atas",
+        "Menekan perut ke atas",
+        "Berhenti bergerak sementara",
+        "Berkontraksi dan mendatar sehingga rongga dada membesar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Diafragma yang mendatar memperbesar volume rongga dada sehingga tekanan turun dan udara masuk ke paru-paru.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_005",
+      "topic": "Gangguan Pernapasan",
+      "prompt": "Gangguan pernapasan yang ditandai penyempitan saluran napas dan sesak napas, misalnya karena alergi debu atau udara dingin, adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maag",
+        "Asma",
+        "Diare",
+        "Sariawan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Asma menyebabkan saluran napas menyempit dan meradang sehingga penderita sulit bernapas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_006",
+      "topic": "Menjaga Kesehatan Pernapasan",
+      "prompt": "Cara tepat menjaga kesehatan sistem pernapasan kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sering menghirup asap pembakaran sampah",
+        "Menutup semua jendela rumah agar udara tidak masuk",
+        "Berolahraga teratur, memakai masker saat berdebu, dan menghindari asap rokok",
+        "Menahan napas terlalu lama setiap hari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Udara bersih, olahraga rutin, dan menghindari asap rokok menjaga paru-paru tetap sehat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_007",
+      "topic": "Organ Pencernaan Manusia",
+      "prompt": "Urutan sistem pencernaan makanan manusia yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mulut → Lambung → Kerongkongan → Usus halus → Anus",
+        "Mulut → Tenggorokan → Lambung → Usus besar → Usus halus → Anus",
+        "Hidung → Kerongkongan → Lambung → Usus halus → Anus",
+        "Mulut → Kerongkongan → Lambung → Usus halus → Usus besar → Anus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Makanan melewati mulut, kerongkongan, lambung, usus halus, usus besar, lalu sisanya dibuang lewat anus.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_008",
+      "topic": "Pencernaan di Mulut",
+      "prompt": "Pencernaan mekanis di dalam mulut dilakukan dengan bantuan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gigi dan lidah",
+        "Asam lambung",
+        "Usus halus",
+        "Empedu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gigi mengunyah dan menghancurkan makanan secara mekanis dibantu lidah yang mengatur posisi makanan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_009",
+      "topic": "Gerak Peristaltik",
+      "prompt": "Gerakan meremas-remas dan mendorong makanan dari kerongkongan menuju lambung disebut gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rotasi",
+        "Refleks",
+        "Peristaltik",
+        "Getaran"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gerak peristaltik adalah kontraksi otot dinding kerongkongan yang mendorong bolus makanan turun ke lambung.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_010",
+      "topic": "Fungsi Lambung",
+      "prompt": "Organ pencernaan yang menghasilkan asam klorida untuk membunuh kuman yang ikut masuk bersama makanan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mulut",
+        "Kerongkongan",
+        "Usus besar",
+        "Lambung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lambung menghasilkan asam lambung (HCl) dan enzim untuk mencerna makanan serta membunuh kuman.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_011",
+      "topic": "Fungsi Usus Halus",
+      "prompt": "Penyerapan sari-sari makanan (nutrisi) untuk diedarkan ke seluruh tubuh sebagian besar terjadi di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Usus halus",
+        "Lambung",
+        "Mulut",
+        "Kerongkongan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dinding usus halus memiliki jonjot (vili) yang menyerap sari-sari makanan hasil pencernaan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_012",
+      "topic": "Fungsi Usus Besar",
+      "prompt": "Fungsi utama usus besar dalam sistem pencernaan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghancurkan makanan keras",
+        "Menyerap kembali air dan garam mineral dari sisa makanan",
+        "Memproduksi air liur",
+        "Menyaring debu dari udara"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Usus besar menyerap kelebihan air sehingga sisa makanan memadat menjadi feses.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_013",
+      "topic": "Zat Gizi Makanan",
+      "prompt": "Nasi, kentang, jagung, dan roti merupakan sumber utama zat gizi ... yang berfungsi sebagai penghasil energi.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Serat saja",
+        "Vitamin C",
+        "Air mineral",
+        "Karbohidrat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Karbohidrat adalah sumber tenaga utama bagi tubuh untuk beraktivitas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_014",
+      "topic": "Zat Gizi Makanan",
+      "prompt": "Makanan yang banyak mengandung protein untuk pertumbuhan dan perbaikan sel tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telur, ikan, tahu, dan tempe",
+        "Permen dan gula pasir",
+        "Minyak goreng saja",
+        "Es sirop"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Telur, ikan, daging, tahu, dan tempe kaya protein hewani dan nabati.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_015",
+      "topic": "Pola Makan Sehat",
+      "prompt": "Sayur-sayuran dan buah-buahan penting dikonsumsi setiap hari karena kaya akan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minyak dan lemak jenuh",
+        "Vitamin, mineral, dan serat",
+        "Garam berlebihan",
+        "Bahan pengawet"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Vitamin, mineral, dan serat melancarkan pencernaan dan menjaga daya tahan tubuh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_016",
+      "topic": "Gangguan Pencernaan",
+      "prompt": "Penyakit pencernaan yang ditandai dengan feses encer dan sering buang air besar akibat makanan kurang bersih atau bakteri adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Flu",
+        "Asma",
+        "Diare",
+        "Rabun jauh"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Diare umumnya disebabkan infeksi kuman dari makanan/minuman yang tidak higienis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_017",
+      "topic": "Menjaga Kesehatan Pencernaan",
+      "prompt": "Kebiasaan baik yang mencegah penyakit maag dan sembelit adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makan teratur, cukup minum air putih, dan banyak makan serat",
+        "Sering melewatkan sarapan pagi",
+        "Jarang minum air putih",
+        "Makan makanan terlalu pedas setiap hari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola makan teratur, air cukup, dan sayur/buah menjaga kerja lambung dan usus tetap lancar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_018",
+      "topic": "Tahapan Pertumbuhan Manusia",
+      "prompt": "Urutan tahapan pertumbuhan dan perkembangan manusia yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Anak-anak → Bayi → Remaja → Dewasa → Lansia",
+        "Bayi → Remaja → Anak-anak → Dewasa → Lansia",
+        "Bayi → Balita → Anak-anak → Remaja → Dewasa → Lansia",
+        "Balita → Bayi → Dewasa → Remaja → Lansia"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tahapan usia manusia berurutan mulai dari bayi, balita, anak-anak, remaja, dewasa, hingga lanjut usia (lansia).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_019",
+      "topic": "Pertumbuhan dan Perkembangan",
+      "prompt": "Contoh perubahan PERTUMBUHAN fisik pada manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bertambah pandai membaca buku",
+        "Bertambahnya tinggi dan berat badan",
+        "Mampu berhitung dengan cepat",
+        "Belajar mengendalikan emosi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pertumbuhan bersifat kuantitatif (dapat diukur), seperti tinggi badan, berat badan, dan ukuran tubuh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_020",
+      "topic": "Pertumbuhan dan Perkembangan",
+      "prompt": "Perbedaan antara pertumbuhan dan perkembangan adalah perkembangan lebih menekankan pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perubahan ukuran tubuh saja",
+        "Bertambahnya ukuran sepatu saja",
+        "Berhentinya pertumbuhan tulang",
+        "Kematangan fungsi organ, kemampuan berpikir, dan emosi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Perkembangan berkaitan dengan peningkatan kecakapan, kedewasaan emosi, dan kematangan fungsi tubuh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_021",
+      "topic": "Masa Pubertas",
+      "prompt": "Masa peralihan dari masa anak-anak menuju masa dewasa yang disertai perubahan fisik dan emosional disebut masa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pubertas (remaja awal)",
+        "Balita",
+        "Lansia",
+        "Bayi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pubertas adalah masa remaja awal saat organ reproduksi mulai matang dan muncul ciri fisik sekunder.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_022",
+      "topic": "Ciri Pubertas Laki-Laki",
+      "prompt": "Salah satu ciri perubahan fisik sekunder pada laki-laki saat memasuki masa pubertas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pinggul melebar",
+        "Suara menjadi lebih berat/besar dan tumbuh jakun",
+        "Suara menjadi lebih nyaring",
+        "Menstruasi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pada laki-laki, pubertas ditandai antara lain oleh suara memberat, tumbuhnya jakun, dan bahu bidang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_023",
+      "topic": "Ciri Pubertas Perempuan",
+      "prompt": "Salah satu ciri perubahan fisik sekunder pada perempuan saat memasuki masa pubertas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tumbuh jakun",
+        "Suara menjadi sangat berat",
+        "Tumbuh kumis lebat",
+        "Pinggul mulai melebar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pada perempuan, pubertas ditandai antara lain oleh pinggul yang melebar dan mulainya menstruasi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_024",
+      "topic": "Menjaga Kebersihan Saat Pubertas",
+      "prompt": "Saat masa pubertas, kelenjar keringat dan minyak bekerja lebih aktif. Cara menjaga kebersihan diri yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memakai pakaian basah berkeringat sepanjang hari",
+        "Jarang mandi agar kulit tidak kering",
+        "Mandi teratur 2 kali sehari dan mengganti pakaian bersih",
+        "Mengurangi minum air putih"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mandi teratur, memakai pakaian menyerap keringat, dan mengganti pakaian dalam menjaga tubuh tetap bersih dan sehat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_ipas_s2_sts_025",
+      "topic": "Keterkaitan Organ Tubuh",
+      "prompt": "Mengapa saat berlari kencang, napas kita menjadi lebih cepat dan dalam?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena tubuh membutuhkan lebih banyak oksigen untuk menghasilkan energi",
+        "Karena lambung berhenti bekerja",
+        "Karena tulang kaki menjadi lebih pendek",
+        "Karena mata terlalu lelah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Aktivitas berat memerlukan energi lebih banyak sehingga paru-paru mengambil lebih banyak oksigen.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 2 DIY"
+    }
+  ]
+}

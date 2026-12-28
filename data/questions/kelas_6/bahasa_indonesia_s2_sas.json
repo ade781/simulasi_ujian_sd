@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_bind_s2_sas_001",
+      "topic": "Empati dalam Cerita",
+      "prompt": "Bacalah kutipan cerita berikut!\n\"Melihat Rudi kesulitan berjalan karena kakinya terkilir, Bayu segera menghampirinya, membawakan tas Rudi, dan memapahnya hingga ke ruang UKS.\"\nNilai karakter yang ditunjukkan tokoh Bayu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "empati dan suka menolong",
+        "iri hati dan sombong",
+        "malas dan tidak peduli",
+        "ceroboh dan tergesa-gesa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bayu peka terhadap kesulitan teman dan langsung membantu, yang mencerminkan sikap empati dan kepedulian.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_002",
+      "topic": "Puisi",
+      "prompt": "Bacalah bait puisi berikut!\n\"Pahlawan tanpa tanda jasa,\nMengajar tanpa lelah setiap masa,\nMenyalakan pelita ilmu di jiwa,\nAgar kami siap menatap dunia.\"\nMakna kata \"pelita ilmu\" pada puisi tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "lampu minyak yang dipasang di meja guru",
+        "pengetahuan yang menerangi dan membimbing masa depan",
+        "api unggun saat kegiatan pramuka",
+        "bintang yang bersinar di malam hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "\"Pelita ilmu\" merupakan kiasan untuk pengetahuan yang menerangi pikiran dan masa depan siswa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_003",
+      "topic": "Resensi Buku",
+      "prompt": "Kalimat berikut yang menyatakan keunggulan sebuah buku dalam teks resensi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ukuran huruf pada beberapa halaman terlalu kecil.",
+        "Jilid buku mudah terlepas jika sering dibuka.",
+        "Cerita disajikan dengan bahasa sederhana dan ilustrasi penuh warna sehingga menarik dibaca.",
+        "Harga buku ini terasa terlalu mahal bagi pelajar."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bahasa yang sederhana dan ilustrasi menarik adalah nilai positif (keunggulan) buku.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_004",
+      "topic": "Daftar Pustaka",
+      "prompt": "Dalam penulisan laporan atau karya tulis sederhana, fungsi utama daftar pustaka di bagian akhir tulisan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mencatat daftar hadir pembaca buku",
+        "menulis sambutan kepala sekolah",
+        "menjelaskan makna gambar sampul depan",
+        "mencantumkan sumber buku atau bacaan yang dijadikan rujukan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Daftar pustaka berisi identitas sumber referensi yang dikutip penulis agar tulisan dapat dipertanggungjawabkan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_005",
+      "topic": "Keamanan di Dunia Maya",
+      "prompt": "Tindakan yang paling aman untuk menjaga data pribadi saat menggunakan internet adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tidak membagikan kata sandi, alamat rumah, atau nomor telepon kepada orang asing",
+        "mengunggah foto kartu pelajar lengkap ke media sosial publik",
+        "menggunakan tanggal lahir yang sama sebagai kata sandi semua akun",
+        "mengklik semua tautan hadiah dari pengirim tidak dikenal"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menjaga kerahasiaan kata sandi dan data pribadi melindungi diri dari penipuan atau penyalahgunaan di dunia maya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_006",
+      "topic": "Hoaks vs Fakta",
+      "prompt": "Ketika menerima pesan berantai di grup yang isinya menghebohkan dan belum jelas kebenarannya, langkah paling bijak yang harus dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "langsung meneruskan ke semua kontak agar cepat viral",
+        "memeriksa kebenaran informasi melalui sumber resmi terlebih dahulu",
+        "mempercayai isi pesan tanpa bertanya kepada siapa pun",
+        "menambahkan komentar menakut-nakuti lalu menyebarkannya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebiasaan verifikasi ke sumber tepercaya (\"saring sebelum sharing\") mencegah penyebaran berita bohong (hoaks).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_007",
+      "topic": "Jejak Digital",
+      "prompt": "Yang dimaksud dengan \"jejak digital\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bekas jari tangan pada layar kaca ponsel",
+        "gambar telapak kaki yang dipotret di pasir pantai",
+        "rekaman aktivitas seseorang di internet, seperti komentar, foto, atau riwayat unggahan",
+        "nomor halaman pada buku cetak pelajaran"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap unggahan, komentar, dan aktivitas daring dapat tersimpan lama sebagai jejak digital yang memengaruhi reputasi kita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_008",
+      "topic": "Teks Argumentasi",
+      "prompt": "Paragraf yang berisi pendapat penulis disertai alasan, bukti, atau fakta untuk meyakinkan pembaca disebut teks ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "narasi",
+        "deskripsi",
+        "prosedur",
+        "argumentasi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Teks argumentasi bertujuan meyakinkan pembaca melalui gagasan yang didukung alasan dan bukti logis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_009",
+      "topic": "Menghindari Perundungan",
+      "prompt": "Jika melihat seorang teman diejek terus-menerus di kolom komentar grup kelas, sikap empati yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membela dengan santun, memberi dukungan kepada teman, dan melapor kepada guru atau orang tua",
+        "ikut menertawakan komentar tersebut agar dianggap keren",
+        "merekam layar lalu menyebarkannya ke sekolah lain",
+        "menyuruh teman tersebut membalas dengan kata-kata kasar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menolak perundungan siber (cyberbullying) dilakukan dengan mendukung korban dan melapor ke orang dewasa tepercaya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_010",
+      "topic": "Kalimat Perintah / Ajakan",
+      "prompt": "Kalimat berikut yang menggunakan tanda seru (!) sesuai kaidah EYD V adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siapa yang bertugas menyapu kelas hari ini!",
+        "Mari kita jaga kebersihan ruang kelas bersama-sama!",
+        "Ibu membeli sayur di pasar pagi ini!",
+        "Tanggal berapa ujian sekolah dimulai!"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tanda seru digunakan pada akhir kalimat perintah, seruan, atau ajakan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_011",
+      "topic": "Peribahasa",
+      "prompt": "Peribahasa \"Tong kosong nyaring bunyinya\" ditujukan untuk mengingatkan kita agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sering memukul kaleng di halaman rumah",
+        "tidak menyimpan air di dalam tong plastik",
+        "tidak banyak bicara menyombongkan diri padahal ilmunya sedikit",
+        "selalu berteriak keras saat menjawab pertanyaan guru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Peribahasa tersebut menggambarkan orang yang kurang berilmu tetapi banyak bicara atau menyombongkan diri.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_012",
+      "topic": "Ungkapan",
+      "prompt": "Kalimat \"Nadia dikenal sebagai anak yang ringan tangan di kampungnya\" bermakna bahwa Nadia ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memiliki tangan yang kurus",
+        "tidak kuat membawa beban berat",
+        "sering kehilangan barang pribadi",
+        "suka menolong orang lain tanpa diminta"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ungkapan \"ringan tangan\" berarti rajin atau suka membantu orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_013",
+      "topic": "Unsur Puisi",
+      "prompt": "Persamaan bunyi pada akhir baris-baris puisi disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rima",
+        "bait",
+        "tema",
+        "amanat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rima adalah pengulangan bunyi yang sama atau mirip di akhir larik/baris puisi sehingga terdengar merdu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_014",
+      "topic": "Pidato",
+      "prompt": "Pada acara perpisahan kelas 6, wakil siswa membacakan pidato. Kalimat yang paling tepat untuk bagian isi pidato perpisahan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selamat pagi dan salam sejahtera untuk kita semua.",
+        "Terima kasih kami sampaikan kepada Bapak dan Ibu Guru yang telah membimbing kami selama enam tahun.",
+        "Cukup sekian pidato saya, mohon maaf bila ada kesalahan.",
+        "Apakah suara saya terdengar dari belakang?"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ucapan terima kasih dan pesan kenangan selama belajar enam tahun adalah bagian inti (isi) pidato perpisahan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_015",
+      "topic": "Teks Prosedur",
+      "prompt": "Cermati kalimat berikut: \"(1) Bilas tangan dengan air bersih. (2) Usapkan sabun ke seluruh telapak tangan. (3) Basahi tangan dengan air mengalir. (4) Keringkan tangan dengan lap bersih.\"\nUrutan langkah mencuci tangan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1) – (2) – (3) – (4)",
+        "(2) – (3) – (1) – (4)",
+        "(3) – (2) – (1) – (4)",
+        "(3) – (1) – (2) – (4)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutan logis: basahi tangan (3) → usapkan sabun (2) → bilas air bersih (1) → keringkan tangan (4).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_016",
+      "topic": "Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Membaca buku setiap hari dapat memperluas wawasan siswa. Selain itu, membaca juga melatih daya konsentrasi dan memperkaya kosakata. Siswa yang gemar membaca biasanya lebih mudah memahami berbagai pelajaran di sekolah.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cara membeli buku murah di toko buku",
+        "Jenis-jenis buku cerita rakyat Indonesia",
+        "Alasan siswa tidak suka pergi ke perpustakaan",
+        "Beragam manfaat kebiasaan membaca buku setiap hari"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Paragraf menjelaskan berbagai manfaat membaca: memperluas wawasan, melatih konsentrasi, memperkaya kosakata, dan memudahkan belajar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_017",
+      "topic": "Kosakata Baku",
+      "prompt": "Perbaikan penulisan kata baku yang tepat untuk kalimat \"Para peserta lomba diminta mengisi kwitansi dan menyerahkan potokopi kartu pelajar\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kuitansi dan fotokopi",
+        "kwitansi dan fotokopi",
+        "kuitansi dan potokopi",
+        "kuitansi dan foto kopi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menurut KBBI, bentuk baku yang tepat adalah \"kuitansi\" dan \"fotokopi\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_018",
+      "topic": "Fakta vs Opini",
+      "prompt": "Kalimat berikut yang merupakan fakta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Esai adalah jenis tulisan yang paling sulit dibuat.",
+        "Indonesia memproklamasikan kemerdekaannya pada 17 Agustus 1945.",
+        "Buku cerita itu sangat membosankan bagi semua anak.",
+        "Hari ini pasti akan menjadi hari terbaik sepanjang tahun."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tanggal proklamasi kemerdekaan Indonesia merupakan peristiwa sejarah yang pasti dan dapat dibuktikan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_019",
+      "topic": "Menulis Esai Pendek",
+      "prompt": "Tiga bagian pokok dalam menyusun sebuah esai pendek adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kop surat, lampiran, dan stempel",
+        "bait, rima, dan sampiran",
+        "pendahuluan, isi (pembahasan), dan penutup (simpulan)",
+        "judul, nomor kuitansi, dan harga barang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Struktur dasar esai terdiri atas paragraf pendahuluan, paragraf isi/argumen, dan paragraf penutup/simpulan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_020",
+      "topic": "Imbuhan Ter-",
+      "prompt": "Makna imbuhan ter- pada kata \"tercepat\" dalam kalimat \"Dito menjadi pelari tercepat di kelasnya\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tidak sengaja dilakukan",
+        "dalam keadaan sudah terjadi",
+        "dapat dilakukan dengan mudah",
+        "paling"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Awalan ter- yang melekat pada kata sifat (cepat) menyatakan tingkat superlatif yang bermakna \"paling\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_021",
+      "topic": "Kalimat Efektif",
+      "prompt": "Perhatikan kalimat berikut: \"Kepada Bapak Kepala Sekolah waktu dan tempat kami persilakan.\"\nPerbaikan agar kalimat tersebut efektif adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bapak Kepala Sekolah kami persilakan menyampaikan sambutan.",
+        "Kepada waktu dan tempat kami persilakan Bapak Kepala Sekolah.",
+        "Waktu dan tempat dipersilakan untuk semua bapak kepala sekolah.",
+        "Kepada Bapak Kepala Sekolah, waktu dan tempat kami persilakan maju."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Yang dipersilakan adalah orangnya (Bapak Kepala Sekolah), bukan waktu dan tempatnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_022",
+      "topic": "Sinonim",
+      "prompt": "Kata \"privasi\" dalam dunia digital paling dekat maknanya dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pengumuman umum",
+        "kerahasiaan pribadi",
+        "permainan daring",
+        "undangan terbuka"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Privasi berkaitan dengan hak menjaga kerahasiaan data dan kehidupan pribadi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_023",
+      "topic": "Antonim",
+      "prompt": "Antonim kata \"maya\" pada istilah \"dunia maya\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "digital",
+        "siber",
+        "nyata",
+        "daring"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "\"Maya\" (tidak berwujud fisik/virtual) berlawanan makna dengan \"nyata\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_024",
+      "topic": "Penggunaan Tanda Hubung",
+      "prompt": "Penggunaan tanda hubung (-) yang benar menurut EYD V terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Anak anak sedang bermain di halaman sekolah.",
+        "Ibu membeli sayur-sayur an di pasar pagi.",
+        "Kakak berada di urutan ke dua dalam lomba lari.",
+        "Para siswa saling bersalam-salaman seusai upacara."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda hubung digunakan untuk menyambung unsur kata ulang seperti \"bersalam-salaman\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_025",
+      "topic": "Menyimpulkan Amanat Cerita",
+      "prompt": "Bacalah penggalan cerita!\n\"Ketika proyek kelompok mereka gagal pada percobaan pertama, Maya mengajak teman-temannya tidak saling menyalahkan. Mereka memeriksa ulang catatan bersama-sama hingga akhirnya berhasil pada percobaan kedua.\"\nAmanat cerita tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saat menghadapi kegagalan, kerja sama dan evaluasi lebih baik daripada saling menyalahkan",
+        "Jangan pernah mencoba percobaan baru bersama teman",
+        "Kalau gagal sekali, sebaiknya proyek langsung ditinggalkan",
+        "Sebaiknya semua tugas dikerjakan sendiri tanpa berdiskusi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sikap Maya mengajarkan pentingnya kerja sama, tenang, dan memperbaiki kesalahan ketika menghadapi kegagalan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_026",
+      "topic": "Resensi Buku",
+      "prompt": "Bagian identitas buku pada sebuah resensi biasanya mencantumkan informasi berikut, kecuali ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "judul buku dan nama penulis",
+        "jumlah siswa yang tidak menyukai matematika",
+        "nama penerbit dan tahun terbit",
+        "jumlah halaman buku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Identitas buku memuat judul, penulis, penerbit, tahun terbit, dan tebal halaman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_027",
+      "topic": "Kata Ganti",
+      "prompt": "Kalimat sapaan yang paling santun ketika meminta izin bertanya kepada narasumber yang lebih tua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Eh, kamu bisa jawab pertanyaanku tidak?",
+        "Cepat jelaskan bagaimana cara membuat batik!",
+        "Permisi, Bapak/Ibu, bolehkah saya mengajukan satu pertanyaan?",
+        "Woi, tunggu dulu, aku mau nanya."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Penggunaan kata \"permisi\", sapaan \"Bapak/Ibu\", dan kalimat izin \"bolehkah saya\" menunjukkan kesantunan berbahasa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_028",
+      "topic": "Kalimat Majemuk",
+      "prompt": "Konjungsi yang tepat untuk melengkapi kalimat: \"Rencana piknik tetap berjalan lancar ... pagi harinya sempat turun gerimis.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sehingga",
+        "karena",
+        "agar",
+        "walaupun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hubungan kedua klausa bersifat pertentangan sehingga tepat dihubungkan oleh \"walaupun\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_029",
+      "topic": "Teks Laporan",
+      "prompt": "Jika ingin mengetahui tanggal dan tempat dilaksanakannya pengamatan dalam sebuah laporan, kita melihat bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "waktu dan lokasi pengamatan",
+        "kesimpulan dan saran",
+        "daftar riwayat hidup",
+        "judul sampul belakang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Laporan hasil pengamatan selalu mencantumkan waktu dan lokasi pelaksanaan di bagian identitas pengamatan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_bind_s2_sas_030",
+      "topic": "Membaca Kontekstual",
+      "prompt": "Bacalah paragraf berikut!\n\"Keterampilan memilah informasi di internet sangat dibutuhkan pelajar masa kini. Sebelum mempercayai sebuah berita, kita dapat memeriksa siapa penulisnya, kapan diterbitkan, dan apakah ada sumber resmi lain yang membenarkannya.\"\nTujuan utama penulis menyampaikan paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "melarang pelajar menggunakan komputer selamanya",
+        "membimbing pelajar agar cerdas dan teliti memeriksa kebenaran berita daring",
+        "mengajak pelajar menyebarkan semua pesan yang diterima",
+        "menjelaskan sejarah berdirinya jaringan internet pertama"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Paragraf memberikan panduan literasi digital agar pelajar tidak mudah tertipu informasi palsu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_ipas_s1_sas_001",
+      "topic": "Sifat-Sifat Cahaya",
+      "prompt": "Cermin yang digunakan sehari-hari di rumah untuk bercermin dan menghasilkan bayangan sama besar dengan bendanya adalah cermin ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Datar",
+        "Cekung",
+        "Cembung",
+        "Ganda"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cermin datar menghasilkan bayangan maya, tegak, sama besar, dan menghadap terbalik (kiri-kanan).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_002",
+      "topic": "Indra Penglihatan",
+      "prompt": "Bagian mata yang berwarna hitam di tengah iris dan berfungsi sebagai pintu masuk cahaya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Retina",
+        "Pupil",
+        "Sklera",
+        "Kornea"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pupil adalah lubang di tengah iris yang membesar di tempat gelap dan mengecil di tempat terang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_003",
+      "topic": "Sifat-Sifat Bunyi",
+      "prompt": "Tinggi rendahnya nada suatu bunyi ditentukan oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Warna alat musik",
+        "Ukuran ruangan saja",
+        "Frekuensi (banyak getaran per detik)",
+        "Arah angin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Makin tinggi frekuensi getaran suatu benda, makin tinggi pula nada bunyi yang dihasilkan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_004",
+      "topic": "Ekosistem",
+      "prompt": "Hubungan saling ketergantungan antara makhluk hidup dan lingkungannya disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Reboisasi",
+        "Adaptasi",
+        "Metamorfosis",
+        "Ekosistem"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ekosistem adalah kesatuan interaksi antara komponen biotik (makhluk hidup) dan abiotik (benda tak hidup).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_005",
+      "topic": "Sifat-Sifat Magnet",
+      "prompt": "Bagian magnet yang memiliki gaya tarik paling kuat terletak pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengah magnet",
+        "Kutub-kutub magnet (utara dan selatan)",
+        "Seluruh permukaan sama lemah",
+        "Sisi samping tipis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gaya magnet selalu paling kuat di kedua ujung atau kutubnya (utara dan selatan).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_006",
+      "topic": "Interaksi Kutub Magnet",
+      "prompt": "Jika kutub utara sebuah magnet didekatkan dengan kutub utara magnet lainnya, maka keduanya akan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tarik-menarik",
+        "Menempel erat",
+        "Tolak-menolak",
+        "Berubah menjadi batu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kutub magnet yang senama (U-U atau S-S) akan saling tolak-menolak, sedangkan yang tidak senama saling tarik-menarik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_007",
+      "topic": "Benda Magnetis dan Nonmagnetis",
+      "prompt": "Kelompok benda berikut yang seluruhnya dapat ditarik oleh magnet (feromagnetis) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kayu, plastik, dan kaca",
+        "Aluminium foil tipis, pensil kayu, dan penghapus",
+        "Kertas, karet, dan kain",
+        "Paku besi, jarum baja, dan peniti"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Besi dan baja merupakan bahan magnetis yang kuat ditarik magnet.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_008",
+      "topic": "Pemanfaatan Magnet",
+      "prompt": "Alat yang memanfaatkan jarum bermagnet untuk menunjukkan arah mata angin utara dan selatan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kompas",
+        "Termometer",
+        "Stopwatch",
+        "Lup"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jarum kompas berupa magnet ringan yang selalu mengarah ke utara dan selatan bumi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_009",
+      "topic": "Cara Membuat Magnet",
+      "prompt": "Paku besi yang dililiti kawat tembaga lalu dihubungkan dengan baterai akan menjadi magnet sementara yang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Magnet alam",
+        "Magnet permanen",
+        "Elektromagnet",
+        "Kompas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Elektromagnet adalah magnet yang dibuat dengan mengalirkan arus listrik melalui lilitan kawat pada inti besi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_010",
+      "topic": "Rangkaian Listrik",
+      "prompt": "Rangkaian listrik di rumah-rumah umumnya dipasang secara PARALEL karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lampu menjadi lebih redup",
+        "Hanya membutuhkan satu sakelar untuk semua ruangan",
+        "Tidak memerlukan kabel listrik sama sekali",
+        "Jika satu lampu mati, lampu lainnya tetap menyala"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pada rangkaian paralel, setiap lampu memiliki cabang sendiri sehingga bisa dinyalakan/dimatikan secara terpisah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_011",
+      "topic": "Rangkaian Listrik",
+      "prompt": "Kelemahan utama dari rangkaian listrik seri adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jika satu lampu putus, semua lampu ikut padam",
+        "Membutuhkan sangat banyak kabel cabang",
+        "Tidak bisa digunakan dengan baterai",
+        "Nyala lampu terlalu terang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pada rangkaian seri, arus mengalir dalam satu jalur; jika satu titik terputus maka seluruh aliran terhenti.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_012",
+      "topic": "Konduktor dan Isolator Listrik",
+      "prompt": "Bagian luar kabel listrik dibungkus dengan karet atau plastik karena bahan tersebut bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Konduktor (menghantarkan listrik)",
+        "Isolator (tidak menghantarkan listrik)",
+        "Magnetis",
+        "Mudah terbakar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Karet dan plastik adalah isolator listrik yang melindungi manusia dari sengatan listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_013",
+      "topic": "Perubahan Energi Listrik",
+      "prompt": "Perubahan energi yang terjadi saat setrika listrik digunakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi listrik menjadi energi gerak",
+        "Energi kimia menjadi energi bunyi",
+        "Energi gerak menjadi energi cahaya",
+        "Energi listrik menjadi energi panas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setrika listrik mengubah energi listrik menjadi energi panas untuk merapikan pakaian.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_014",
+      "topic": "Penghematan Listrik",
+      "prompt": "Salah satu cara sederhana menghemat listrik di sekolah maupun di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mematikan lampu dan kipas angin saat ruangan tidak digunakan",
+        "Membiarkan lampu kelas menyala saat siang hari terang",
+        "Membuka pintu kulkas terus-menerus",
+        "Menyalakan televisi semalaman tanpa ditonton"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mematikan peralatan listrik saat tidak terpakai menghemat biaya dan mengurangi pemborosan energi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_015",
+      "topic": "Keselamatan Listrik",
+      "prompt": "Mengapa kita tidak boleh menyentuh sakelar listrik dengan tangan basah?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena sakelar akan menjadi kotor",
+        "Karena air dapat menghantarkan arus listrik sehingga berisiko tersengat listrik",
+        "Karena lampu akan berubah warna",
+        "Karena tangan basah membuat sakelar berbunyi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Air (terutama yang mengandung mineral) adalah penghantar listrik sehingga berbahaya jika terkena tangan basah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_016",
+      "topic": "Lapisan Bumi",
+      "prompt": "Lapisan udara yang menyelimuti bumi disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Litosfer",
+        "Hidrosfer",
+        "Atmosfer",
+        "Kerak bumi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Atmosfer adalah lapisan gas/udara yang melindungi bumi dan menyediakan oksigen untuk bernapas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_017",
+      "topic": "Lapisan Bumi",
+      "prompt": "Lapisan perairan di permukaan bumi seperti laut, sungai, danau, dan gletser disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hidrosfer",
+        "Litosfer",
+        "Atmosfer",
+        "Inti bumi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Hidrosfer (hidro = air) mencakup seluruh perairan di bumi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_018",
+      "topic": "Lapisan Bumi",
+      "prompt": "Lapisan batuan paling luar tempat manusia, hewan, dan tumbuhan hidup disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atmosfer",
+        "Inti dalam bumi",
+        "Litosfer (kerak bumi)",
+        "Mantel bawah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Litosfer adalah lapisan kulit/kerak bumi yang tersusun atas batuan dan tanah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_019",
+      "topic": "Siklus Air",
+      "prompt": "Proses penguapan air laut, sungai, dan danau akibat panas matahari dalam siklus air disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kondensasi",
+        "Evaporasi",
+        "Presipitasi",
+        "Infiltrasi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Evaporasi adalah perubahan air cair di permukaan bumi menjadi uap air yang naik ke atmosfer.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_020",
+      "topic": "Siklus Air",
+      "prompt": "Perubahan uap air di langit yang dingin menjadi titik-titik air pembentuk awan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Evaporasi",
+        "Transpirasi",
+        "Erosi",
+        "Kondensasi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kondensasi (pengembunan) terjadi saat uap air naik ke tempat dingin dan berubah membentuk awan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_021",
+      "topic": "Siklus Air",
+      "prompt": "Turunnya titik-titik air dari awan ke permukaan bumi dalam bentuk hujan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Presipitasi",
+        "Evaporasi",
+        "Infiltrasi",
+        "Kondensasi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Presipitasi adalah proses jatuhnya air dari awan ke bumi sebagai hujan (atau salju di daerah dingin).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_022",
+      "topic": "Perubahan Permukaan Bumi",
+      "prompt": "Pengikisan tanah di lereng gundul oleh aliran air hujan yang deras disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Evaporasi",
+        "Erosi",
+        "Kondensasi",
+        "Pelangi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Erosi adalah pengikisan tanah/batuan oleh air, angin, atau es.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_023",
+      "topic": "Perubahan Permukaan Bumi",
+      "prompt": "Aktivitas manusia berikut yang membantu menjaga permukaan tanah agar tidak mudah longsor adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menebang hutan secara liar",
+        "Menutup seluruh tanah halaman dengan aspal",
+        "Mengeruk lereng bukit tanpa perhitungan",
+        "Melakukan reboisasi (penanaman kembali hutan)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Akar pohon hasil reboisasi mencengkeram tanah dan menyerap air hujan sehingga mencegah erosi dan longsor.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_024",
+      "topic": "Listrik",
+      "prompt": "Alat yang berfungsi memutus dan menyambungkan arus listrik pada sebuah rangkaian adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baterai",
+        "Bohlam",
+        "Sakelar",
+        "Kabel"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sakelar bekerja seperti jembatan penghubung atau pemutus aliran listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_ipas_s1_sas_025",
+      "topic": "Magnet",
+      "prompt": "Manakah benda sehari-hari yang memanfaatkan magnet di dalamnya?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pintu kulkas agar dapat menutup rapat",
+        "Karet penghapus",
+        "Sendok kayu",
+        "Botol kaca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karet pada pintu kulkas berisi strip magnet agar pintu menutup rapat dan udara dingin tidak keluar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 5 Semester 1 DIY"
+    }
+  ]
+}

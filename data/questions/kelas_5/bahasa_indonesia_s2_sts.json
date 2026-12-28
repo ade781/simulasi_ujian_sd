@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_bind_s2_sts_001",
+      "topic": "Singkatan",
+      "prompt": "Penulisan singkatan nama jalan yang tepat menurut ejaan bahasa Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jl. Malioboro",
+        "Jln Malioboro",
+        "jl Malioboro",
+        "JL, Malioboro"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Singkatan umum seperti \"Jalan\" ditulis \"Jl.\" dengan huruf awal kapital dan diakhiri tanda titik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_002",
+      "topic": "Akronim",
+      "prompt": "Kata \"Pemilu\" merupakan akronim (gabungan suku kata) dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pembangunan Ilmu",
+        "Pemilihan Umum",
+        "Pemerintah Maju",
+        "Pemuda Indonesia Maju"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pemilu adalah akronim dari Pemilihan Umum.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_003",
+      "topic": "Akronim",
+      "prompt": "Manakah di bawah ini yang termasuk contoh AKRONIM (bukan singkatan yang dieja per huruf)?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "SDN",
+        "KTP",
+        "Kemendikdasmen",
+        "RI"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Akronim dilafalkan seperti kata biasa, contohnya \"Kemendikdasmen\" atau \"Posyandu\". SDN, KTP, dan RI adalah singkatan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_004",
+      "topic": "Singkatan",
+      "prompt": "Penulisan singkatan \"dan lain-lain\" yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dll",
+        "d.l.l",
+        "d.ll.",
+        "dll."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Singkatan tiga huruf atau lebih dari gabungan kata diakhiri satu tanda titik: \"dll.\", \"dsb.\", \"dst.\"",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_005",
+      "topic": "Fakta dan Opini",
+      "prompt": "Kalimat berikut yang merupakan FAKTA adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menurutku, soto adalah makanan paling lezat di dunia.",
+        "Indonesia merdeka pada tanggal 17 Agustus 1945.",
+        "Pantai Parangtritis tampak sangat menawan dibandingkan pantai lain.",
+        "Besok mungkin seluruh kota akan diguyur hujan deras."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Fakta adalah pernyataan yang terbukti kebenarannya dan tidak terbantahkan, seperti tanggal kemerdekaan Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_006",
+      "topic": "Fakta dan Opini",
+      "prompt": "Kalimat berikut yang merupakan OPINI (pendapat) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu kota Daerah Istimewa Yogyakarta adalah Kota Yogyakarta.",
+        "Satu minggu terdiri atas tujuh hari.",
+        "Pelajaran Matematika lebih mudah daripada Bahasa Indonesia.",
+        "Gunung Merapi terletak di perbatasan DIY dan Jawa Tengah."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Opini berisi pendapat atau penilaian pribadi yang bisa berbeda-beda bagi setiap orang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_007",
+      "topic": "Iklan",
+      "prompt": "Tujuan utama dari sebuah iklan produk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menceritakan dongeng rakyat",
+        "Menuliskan biodata pribadi penulis",
+        "Melaporkan nilai ulangan siswa",
+        "Membujuk atau menarik minat masyarakat untuk membeli atau menggunakan produk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Iklan bersifat persuasif, yaitu mengajak atau memengaruhi pembaca agar tertarik pada produk/jasa yang ditawarkan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_008",
+      "topic": "Ciri Bahasa Iklan",
+      "prompt": "Bahasa yang digunakan dalam iklan sebaiknya bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Singkat, jelas, menarik, dan mudah diingat",
+        "Panjang, bertele-tele, dan rumit",
+        "Rahasia dan hanya dimengerti penulis",
+        "Sedih dan menakutkan pembaca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Iklan harus menggunakan bahasa yang singkat, padat, jelas, serta persuasif agar cepat dipahami pembaca.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_009",
+      "topic": "Surat Elektronik (Surel)",
+      "prompt": "Kolom \"Subjek\" pada surat elektronik (email) berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menuliskan alamat email pengirim",
+        "Melampirkan foto berukuran besar",
+        "Menuliskan judul singkat atau garis besar isi email",
+        "Menghapus pesan yang sudah terkirim"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Subjek membantu penerima mengetahui topik atau maksud utama email sebelum membukanya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_010",
+      "topic": "Informasi Daring",
+      "prompt": "Jika kamu ingin mencari informasi di internet tentang cara membuat kerajinan gerabah di Kasongan, kata kunci yang paling efektif adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aku mau tanya tentang tanah liat di mana ya",
+        "Resep kue bolu kukus",
+        "Berita olahraga minggu lalu",
+        "Cara membuat kerajinan gerabah Kasongan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata kunci pencarian sebaiknya singkat, spesifik, dan langsung mengarah pada topik yang dicari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_011",
+      "topic": "Keamanan Digital",
+      "prompt": "Informasi pribadi berikut yang TIDAK boleh dibagikan sembarangan di internet adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kata sandi (password) akun dan alamat rumah lengkap",
+        "Hobi membaca buku cerita",
+        "Judul film anak favorit",
+        "Warna kesukaan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata sandi, alamat lengkap, dan nomor telepon adalah data pribadi sensitif yang harus dijaga demi keamanan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_012",
+      "topic": "Kalimat Perintah",
+      "prompt": "\"Marilah kita menjaga kebersihan lingkungan sekolah!\" Kalimat tersebut merupakan kalimat perintah yang bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Larangan",
+        "Ajakan",
+        "Sindiran",
+        "Pertanyaan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata \"marilah\" atau \"ayo\" menunjukkan kalimat perintah berupa ajakan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_013",
+      "topic": "Kalimat Perintah",
+      "prompt": "Kalimat perintah yang berisi LARANGAN adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayo kita berkunjung ke perpustakaan!",
+        "Silakan duduk di kursi yang sudah tersedia.",
+        "Tolong ambilkan kapur tulis di meja guru.",
+        "Dilarang membuang sampah ke dalam selokan!"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata \"dilarang\" atau \"jangan\" menandai kalimat perintah larangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_014",
+      "topic": "Kalimat Perintah",
+      "prompt": "\"Tolong tutup jendela kelas karena hujan mulai turun.\" Kalimat tersebut adalah kalimat perintah yang berisi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permintaan",
+        "Larangan",
+        "Ajakan",
+        "Ejekan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata \"tolong\" menyatakan kalimat permintaan secara sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_015",
+      "topic": "Penulisan Angka dan Bilangan",
+      "prompt": "Menurut ejaan bahasa Indonesia (EYD V), penulisan bilangan yang dapat dinyatakan dengan satu kata di awal atau tengah kalimat sebaiknya ditulis dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Angka Romawi",
+        "Huruf",
+        "Simbol",
+        "Tanda baca"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bilangan yang dapat dinyatakan dengan satu kata ditulis dengan huruf, kecuali jika dipakai berurutan dalam perincian.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_016",
+      "topic": "Penulisan Angka dan Bilangan",
+      "prompt": "Penulisan kalimat yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di perpustakaan itu ada 3 lemari buku.",
+        "3 lemari buku ada di perpustakaan itu.",
+        "Di perpustakaan itu ada tiga lemari buku.",
+        "Di perpustakaan itu ada III lemari buku."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata \"tiga\" dapat dinyatakan dengan satu kata sehingga lebih tepat ditulis dengan huruf.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_017",
+      "topic": "Teks Eksplanasi",
+      "prompt": "Teks yang menjelaskan proses terjadinya suatu peristiwa alam atau sosial beserta hubungan sebab-akibatnya disebut teks ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Eksplanasi",
+        "Prosedur",
+        "Narasi",
+        "Pantun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks eksplanasi menjelaskan bagaimana dan mengapa suatu fenomena (seperti hujan, pelangi, atau banjir) terjadi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_018",
+      "topic": "Teks Eksplanasi",
+      "prompt": "Bagian awal teks eksplanasi yang berisi gambaran umum tentang fenomena yang akan dibahas disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dialog tokoh",
+        "Deretan penjelas",
+        "Pernyataan umum",
+        "Daftar pustaka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Struktur teks eksplanasi terdiri dari pernyataan umum, deretan penjelas (sebab-akibat), dan interpretasi/penutup.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_019",
+      "topic": "Pengumuman",
+      "prompt": "Hal terpenting yang harus tercantum dalam sebuah pengumuman kegiatan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cerita lucu dan teka-teki",
+        "Isi kegiatan, waktu, tempat, dan pembuat pengumuman",
+        "Daftar harga mainan di pasar",
+        "Riwayat hidup seluruh siswa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pengumuman harus jelas memuat apa kegiatannya, kapan, di mana, siapa sasarannya, dan siapa pengirimnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_020",
+      "topic": "Brosur Wisata",
+      "prompt": "Informasi yang biasanya kita temukan pada brosur museum atau tempat wisata seperti Taman Pintar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Soal ulangan akhir semester",
+        "Cara membuat keripik singkong",
+        "Daftar nilai rapor siswa kelas 5",
+        "Jam buka, harga tiket masuk, dan lokasi wisata"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Brosur wisata memuat informasi praktis untuk pengunjung seperti lokasi, jam operasional, fasilitas, dan harga tiket.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_021",
+      "topic": "Fakta dalam Iklan",
+      "prompt": "Perhatikan kalimat iklan: \"Susu Sehatku mengandung kalsium dan vitamin D. Rasanya paling enak sejagat raya!\"\nBagian yang merupakan FAKTA adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Susu Sehatku mengandung kalsium dan vitamin D.",
+        "Rasanya paling enak sejagat raya!",
+        "Keduanya adalah opini.",
+        "Tidak ada informasi sama sekali."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kandungan gizi dapat dibuktikan secara ilmiah (fakta), sedangkan \"paling enak sejagat raya\" adalah opini promosi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_022",
+      "topic": "Singkatan Gelar/Sapaan",
+      "prompt": "Penulisan singkatan \"yang terhormat\" pada surat resmi yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "y.t.h",
+        "Yth.",
+        "YTH",
+        "yth,"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Singkatan \"yang terhormat\" ditulis \"Yth.\" (huruf Y kapital dan diakhiri satu tanda titik).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_023",
+      "topic": "Huruf Kapital dalam Judul",
+      "prompt": "Penulisan judul karangan yang tepat sesuai EYD adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berlibur ke pantai parangtritis",
+        "berlibur ke pantai Parangtritis",
+        "Berlibur Ke Pantai Parangtritis",
+        "Berlibur ke Pantai Parangtritis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Semua kata utama pada judul diawali huruf kapital, sedangkan kata tugas seperti \"ke\", \"di\", \"dan\" ditulis huruf kecil (kecuali di awal judul).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_024",
+      "topic": "Membedakan Fakta dan Opini",
+      "prompt": "Kata penanda yang sering muncul dalam kalimat opini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanggal dan angka pasti",
+        "Berdasarkan catatan resmi",
+        "Menurut saya, sebaiknya, mungkin",
+        "Pada pukul 07.00 WIB"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata seperti \"menurut saya\", \"sebaiknya\", \"mungkin\", dan \"sangat\" sering menunjukkan pendapat pribadi (opini).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    },
+    {
+      "id": "k5_bind_s2_sts_025",
+      "topic": "Akronim",
+      "prompt": "\"Posyandu\" merupakan akronim dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pos Pelayanan Terpadu",
+        "Posko Anak dan Ibu",
+        "Pusat Layanan Desa Utama",
+        "Program Saya dan Kamu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Posyandu adalah akronim dari Pos Pelayanan Terpadu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
+    }
+  ]
+}

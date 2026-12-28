@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_mtk_s2_sas_001",
+      "topic": "Skala Peluang",
+      "prompt": "Kejadian \"matahari terbit dari arah barat pada pagi hari\" pada skala peluang termasuk kejadian yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mustahil terjadi",
+        "mungkin terjadi",
+        "pasti terjadi",
+        "sangat mungkin terjadi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Secara alamiah matahari selalu terbit dari timur, sehingga terbit dari barat adalah kejadian yang mustahil terjadi (peluang = 0).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_002",
+      "topic": "Skala Peluang",
+      "prompt": "Kejadian berikut yang memiliki peluang \"pasti terjadi\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besok siang akan turun hujan lebat di Bantul",
+        "Setelah hari Senin adalah hari Selasa",
+        "Muncul angka 6 saat melempar dadu satu kali",
+        "Siswa kelas 6 memenangkan undian sepeda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan hari bersifat tetap sehingga setelah Senin pasti hari Selasa (peluang = 1).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_003",
+      "topic": "Peluang Pengambilan Bola",
+      "prompt": "Sebuah kantong berisi 7 kelereng merah, 2 kelereng biru, dan 1 kelereng kuning. Jika satu kelereng diambil secara acak, warna yang paling mungkin terambil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kuning",
+        "biru",
+        "merah",
+        "hijau"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kelereng merah berjumlah paling banyak (7 dari 10), sehingga peluang terambilnya paling besar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_004",
+      "topic": "Peluang Pengambilan Bola",
+      "prompt": "Di dalam kotak terdapat 3 bola merah, 4 bola hijau, dan 5 bola putih. Peluang terambilnya bola hijau pada satu kali pengambilan acak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/4",
+        "5/12",
+        "1/2",
+        "1/3"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Total bola = 3 + 4 + 5 = 12. Peluang bola hijau = 4/12 = 1/3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_005",
+      "topic": "Peluang Dadu",
+      "prompt": "Sebuah dadu bernomor 1 sampai 6 dilempar sekali. Peluang munculnya mata dadu bilangan genap adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2",
+        "1/3",
+        "2/3",
+        "1/6"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mata dadu genap ada 3 yaitu {2, 4, 6} dari 6 kemungkinan. Peluang = 3/6 = 1/2.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_006",
+      "topic": "Peluang Dadu",
+      "prompt": "Pada pelemparan satu buah dadu bersisi enam, peluang munculnya mata dadu lebih dari 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2",
+        "1/3",
+        "2/3",
+        "1/6"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mata dadu lebih dari 4 adalah {5, 6} (2 kemungkinan). Peluang = 2/6 = 1/3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_007",
+      "topic": "Peluang Uang Logam",
+      "prompt": "Sebuah uang logam (sisi Angka dan Gambar) dilempar sekali. Pernyataan peluang yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Peluang muncul Angka lebih besar dari Gambar",
+        "Peluang muncul Gambar lebih besar dari Angka",
+        "Peluang muncul Angka dan Gambar sama besar (50%)",
+        "Muncul Gambar mustahil terjadi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Koin seimbang memiliki 2 sisi sama besar, sehingga masing-masing berpeluang 1/2 atau 50%.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_008",
+      "topic": "Permainan Adil",
+      "prompt": "Raka dan Dini bermain melempar dadu. Raka mendapat poin jika muncul angka 1, 2, atau 3. Dini mendapat poin jika muncul angka 4, 5, atau 6. Permainan tersebut bersifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menguntungkan Raka",
+        "menguntungkan Dini",
+        "mustahil selesai",
+        "adil karena peluang keduanya sama besar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Raka punya 3 angka {1, 2, 3} dan Dini punya 3 angka {4, 5, 6}, masing-masing berpeluang 3/6 = 1/2.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_009",
+      "topic": "Membandingkan Peluang",
+      "prompt": "Kotak A berisi 4 kelereng merah dan 4 kelereng biru. Kotak B berisi 6 kelereng merah dan 2 kelereng biru. Jika ingin peluang paling besar mengambil kelereng merah, kamu sebaiknya memilih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotak B",
+        "Kotak A",
+        "Kedua kotak peluangnya sama",
+        "Tidak dapat ditentukan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Peluang merah di Kotak A = 4/8 = 1/2. Di Kotak B = 6/8 = 3/4. Karena 3/4 > 1/2, Kotak B lebih besar peluangnya.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_010",
+      "topic": "Frekuensi Harapan Sederhana",
+      "prompt": "Sebuah koin seimbang dilempar sebanyak 40 kali. Banyak kemunculan sisi Gambar yang diharapkan adalah sekitar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10 kali",
+        "20 kali",
+        "30 kali",
+        "40 kali"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Frekuensi harapan = peluang × banyak percobaan = 1/2 × 40 = 20 kali.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_011",
+      "topic": "Peluang Kartu Angka",
+      "prompt": "Terdapat 8 kartu bernomor 1, 2, 3, 4, 5, 6, 7, 8. Jika satu kartu diambil acak, peluang terambilnya kartu bilangan kelipatan 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/8",
+        "3/8",
+        "1/4",
+        "1/2"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kelipatan 3 di antara 1 sampai 8 adalah {3, 6} (2 kartu). Peluang = 2/8 = 1/4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_012",
+      "topic": "Peluang Roda Putar",
+      "prompt": "Sebuah roda putar dibagi menjadi 8 juring sama besar: 5 juring berwarna biru, 2 hijau, dan 1 merah. Urutan warna dari yang paling kecil peluangnya hingga paling besar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "biru, hijau, merah",
+        "hijau, merah, biru",
+        "merah, biru, hijau",
+        "merah, hijau, biru"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan jumlah juring dari terkecil ke terbesar: merah (1) < hijau (2) < biru (5).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_013",
+      "topic": "Volume Kubus",
+      "prompt": "Sebuah rubik berbentuk kubus memiliki panjang rusuk 6 cm. Volume rubik tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "216 cm³",
+        "144 cm³",
+        "180 cm³",
+        "36 cm³"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Volume kubus = 6 × 6 × 6 = 216 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_014",
+      "topic": "Volume Balok",
+      "prompt": "Kolam ikan kecil berbentuk balok memiliki panjang 2 meter, lebar 1,5 meter, dan kedalaman 1 meter. Volume air kolam saat penuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2,5 m³",
+        "3 m³",
+        "3,5 m³",
+        "4,5 m³"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Volume = 2 × 1,5 × 1 = 3 m³ (setara 3.000 liter).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_015",
+      "topic": "Konversi Satuan Volume",
+      "prompt": "Sebuah tangki air menampung 2.500 liter air. Jika dinyatakan dalam meter kubik (m³), volumenya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "250 m³",
+        "25 m³",
+        "2,5 m³",
+        "0,25 m³"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "1 m³ = 1.000 dm³ = 1.000 liter. Maka 2.500 liter = 2.500 ÷ 1.000 = 2,5 m³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_016",
+      "topic": "Luas Permukaan Kubus",
+      "prompt": "Sebuah kotak kayu berbentuk kubus berusuk 9 cm akan dicat seluruh permukaannya. Luas permukaan yang dicat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "324 cm²",
+        "729 cm²",
+        "405 cm²",
+        "486 cm²"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Luas permukaan kubus = 6 × 9 × 9 = 6 × 81 = 486 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_017",
+      "topic": "Luas Permukaan Balok",
+      "prompt": "Sebuah kotak kado berbentuk balok berukuran 15 cm × 10 cm × 6 cm. Luas permukaan kotak tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "600 cm²",
+        "900 cm²",
+        "540 cm²",
+        "300 cm²"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "LP = 2 × (15×10 + 15×6 + 10×6) = 2 × (150 + 90 + 60) = 2 × 300 = 600 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_018",
+      "topic": "Mencari Rusuk Kubus",
+      "prompt": "Volume sebuah kotak berbentuk kubus adalah 1.331 cm³. Panjang rusuk kotak tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9 cm",
+        "11 cm",
+        "12 cm",
+        "13 cm"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "11 × 11 × 11 = 121 × 11 = 1.331. Jadi panjang rusuknya 11 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_019",
+      "topic": "Volume Gabungan",
+      "prompt": "Tiga buah kubus kecil berusuk 3 cm ditumpuk membentuk menara balok. Volume menara tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "27 cm³",
+        "54 cm³",
+        "81 cm³",
+        "108 cm³"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Volume 1 kubus = 3³ = 27 cm³. Volume 3 kubus = 3 × 27 = 81 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_020",
+      "topic": "Mencari Tinggi Balok",
+      "prompt": "Sebuah wadah balok memiliki luas alas 120 cm² dan mampu menampung volume 960 cm³. Tinggi wadah tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 cm",
+        "7 cm",
+        "9 cm",
+        "8 cm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tinggi = Volume ÷ Luas alas = 960 ÷ 120 = 8 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_021",
+      "topic": "Sistem Berpetak",
+      "prompt": "Titik A berada di (3, 2) dan titik B berada di (3, 7) pada bidang koordinat. Jarak kedua titik tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 satuan",
+        "4 satuan",
+        "6 satuan",
+        "9 satuan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena nilai x sama (3), jaraknya adalah selisih y: 7 − 2 = 5 satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_022",
+      "topic": "Sistem Berpetak",
+      "prompt": "Pada peta berpetak, sebuah perahu bergerak dari (2, 1) ke arah utara sejauh 3 satuan, lalu ke timur sejauh 4 satuan. Koordinat akhir perahu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(5, 5)",
+        "(6, 4)",
+        "(4, 6)",
+        "(5, 4)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Utara menambah y: 1 + 3 = 4. Timur menambah x: 2 + 4 = 6. Koordinat akhir (6, 4).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_023",
+      "topic": "Jaring-Jaring Balok",
+      "prompt": "Sebuah balok memiliki 6 sisi. Jika dibuka menjadi jaring-jaring balok utuh, maka ukuran sisi-sisi yang saling berhadapan saat dilipat kembali adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "berbeda ukuran semua",
+        "hanya alas dan tutup yang sama",
+        "sama bentuk dan sama luas",
+        "berbentuk segitiga siku-siku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap pasangan sisi berhadapan pada balok memiliki bentuk dan ukuran yang sama persis.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_024",
+      "topic": "Peluang dan Pecahan",
+      "prompt": "Dalam sebuah toples terdapat 15 permen rasa jeruk dan 5 permen rasa mint. Peluang terambilnya permen rasa jeruk dalam bentuk persen adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "25%",
+        "50%",
+        "60%",
+        "75%"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Total permen = 15 + 5 = 20. Peluang jeruk = 15/20 = 3/4 = 75%.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_025",
+      "topic": "Peluang Tidak Terjadi",
+      "prompt": "Sebuah kotak berisi 2 bola rusak dan 8 bola bagus. Peluang terambilnya bola yang TIDAK rusak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4/5",
+        "1/5",
+        "3/5",
+        "2/5"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bola tidak rusak = 8 dari 10 total bola. Peluang = 8/10 = 4/5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_026",
+      "topic": "Peluang Huruf",
+      "prompt": "Kartu huruf disusun membentuk kata \"BANTUL\". Jika satu kartu diambil secara acak, peluang terambilnya huruf vokal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata BANTUL memiliki 6 huruf dengan 2 huruf vokal yaitu A dan U. Peluang = 2/6 = 1/3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_027",
+      "topic": "Frekuensi Harapan Dadu",
+      "prompt": "Sebuah dadu bersisi enam dilempar sebanyak 60 kali. Frekuensi harapan munculnya mata dadu angka 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 kali",
+        "6 kali",
+        "10 kali",
+        "12 kali"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Peluang muncul angka 5 adalah 1/6. Frekuensi harapan = 1/6 × 60 = 10 kali.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_028",
+      "topic": "Rasio dan Volume",
+      "prompt": "Dua ember memiliki rasio volume 2 : 3. Jika volume ember kecil adalah 12 liter, jumlah volume kedua ember tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18 liter",
+        "24 liter",
+        "36 liter",
+        "30 liter"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "1 bagian rasio = 12 ÷ 2 = 6 liter. Jumlah rasio = 2 + 3 = 5 bagian, sehingga total = 5 × 6 = 30 liter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_029",
+      "topic": "Operasi Pecahan Kontekstual",
+      "prompt": "Seorang peternak memiliki 18 kg pakan ayam. Setiap hari ayam-ayamnya menghabiskan 3/4 kg pakan. Pakan tersebut akan habis dalam waktu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24 hari",
+        "18 hari",
+        "20 hari",
+        "14 hari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "18 ÷ 3/4 = 18 × 4/3 = 72/3 = 24 hari.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sas_030",
+      "topic": "Panjang Kerangka Gabungan",
+      "prompt": "Dua buah kerangka kubus masing-masing memiliki panjang rusuk 10 cm. Total panjang kawat yang dibutuhkan untuk membuat keduanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "120 cm",
+        "240 cm",
+        "200 cm",
+        "180 cm"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "1 kerangka kubus = 12 × 10 = 120 cm. 2 kerangka kubus = 2 × 120 = 240 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

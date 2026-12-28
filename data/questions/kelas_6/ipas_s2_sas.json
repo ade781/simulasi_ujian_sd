@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_ipas_s2_sas_001",
+      "topic": "Pemanasan Global",
+      "prompt": "Peningkatan suhu rata-rata permukaan Bumi akibat menumpuknya gas rumah kaca di atmosfer disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pemanasan global",
+        "gerhana bulan",
+        "reboisasi hutan",
+        "siklus air alami"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gas rumah kaca (seperti CO₂ dan metana) memerangkap panas matahari sehingga suhu Bumi naik secara bertahap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_002",
+      "topic": "Aktivitas Perusak Lingkungan",
+      "prompt": "Aktivitas manusia yang paling mempercepat peningkatan gas karbon dioksida (CO₂) di atmosfer adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menanam pohon buah di pekarangan rumah",
+        "pembakaran bahan bakar fosil dan penebangan hutan secara liar",
+        "bersepeda menuju sekolah setiap pagi",
+        "membuat pupuk kompos dari daun kering"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Asap kendaraan/pabrik melepaskan CO₂, sedangkan penebangan hutan mengurangi jumlah pohon penyerap CO₂.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_003",
+      "topic": "Dampak Pemanasan Global",
+      "prompt": "Salah satu dampak berbahaya pemanasan global bagi wilayah pesisir seperti pantai selatan Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hilangnya seluruh gelombang laut",
+        "turunnya hujan salju setiap siang",
+        "mencairnya es di kutub yang menyebabkan naiknya permukaan air laut",
+        "bertambah luasnya pulau-pulau kecil secara cepat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Naiknya suhu bumi mencairkan es kutub sehingga permukaan laut naik dan meningkatkan risiko rob serta abrasi pantai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_004",
+      "topic": "Prinsip 3R",
+      "prompt": "Membawa tas kain sendiri saat berbelanja ke pasar untuk mengurangi penggunaan kantong plastik merupakan penerapan prinsip ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "recycle (daur ulang)",
+        "reboisasi",
+        "polusi",
+        "reduce (mengurangi)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Reduce berarti mengurangi timbulan sampah sejak awal dengan memilih barang yang tidak sekali pakai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_005",
+      "topic": "Prinsip 3R",
+      "prompt": "Mengolah botol plastik bekas menjadi pot tanaman atau kerajinan tempat pensil termasuk contoh kegiatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "recycle / reuse (memanfaatkan kembali / mendaur ulang)",
+        "pembakaran sampah terbuka",
+        "pembuangan limbah ke sungai",
+        "eksploitasi hutan lindung"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengubah barang bekas menjadi benda baru yang bermanfaat merupakan bentuk daur ulang kreatif dan penggunaan kembali.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_006",
+      "topic": "Sampah Organik dan Anorganik",
+      "prompt": "Jenis sampah yang mudah terurai secara alami dan dapat diolah menjadi pupuk kompos adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kaleng aluminium dan botol kaca",
+        "daun kering, sisa sayur, dan kulit buah",
+        "kantong kresek dan styrofoam",
+        "pecahan keramik dan baterai bekas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sampah organik berasal dari makhluk hidup sehingga dapat diuraikan mikroorganisme menjadi kompos penyubur tanah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_007",
+      "topic": "Pengendalian Erosi / Longsor",
+      "prompt": "Upaya yang paling tepat untuk mencegah tanah longsor di daerah perbukitan yang gundul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuka lahan tambang batu besar-besaran",
+        "menebang semua sisa pohon besar",
+        "melakukan reboisasi (penghijauan) dan membuat terasering",
+        "mengalirkan seluruh limbah air ke lereng bukit"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Akar pepohonan hasil reboisasi mengikat tanah, dan terasering menahan laju aliran air hujan di lereng.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_008",
+      "topic": "Pencemaran Air",
+      "prompt": "Membuang limbah deterjen dan sampah rumah tangga langsung ke sungai dapat menyebabkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "air sungai menjadi lebih jernih untuk diminum",
+        "populasi ikan sungai meningkat pesat",
+        "terbentuknya terumbu karang di sungai",
+        "pencemaran air dan matinya organisme air"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Limbah kimia dan sampah mengurangi kadar oksigen terlarut serta meracuni ikan dan biota sungai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_009",
+      "topic": "Tumbuhan Penyerap Karbon",
+      "prompt": "Proses pada tumbuhan hijau yang membantu mengurangi gas karbon dioksida di udara sekaligus menghasilkan oksigen adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "fotosintesis",
+        "pernapasan manusia",
+        "penguapan air laut",
+        "pembakaran bahan bakar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat fotosintesis, tumbuhan menyerap CO₂ dan air dengan bantuan cahaya matahari lalu melepaskan oksigen (O₂).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_010",
+      "topic": "Energi Terbarukan",
+      "prompt": "Manakah pasangan sumber energi dan pembangkit listriknya yang tepat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "PLTA – cahaya matahari",
+        "PLTS – cahaya matahari",
+        "PLTB – minyak bumi",
+        "PLTU – angin laut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "PLTS (Tenaga Surya) memanfaatkan cahaya matahari; PLTA memakai air; PLTB memakai angin (bayu); PLTU umumnya memakai uap hasil pemanasan batu bara.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_011",
+      "topic": "Tata Surya",
+      "prompt": "Benda langit yang mengorbit sebuah planet disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bintang",
+        "komet",
+        "satelit",
+        "meteoroid"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Satelit adalah benda langit yang mengelilingi planet, misalnya Bulan yang menjadi satelit alami Bumi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_012",
+      "topic": "Rotasi dan Revolusi",
+      "prompt": "Mengapa di Indonesia tidak terjadi empat musim (semi, panas, gugur, dingin) seperti di Jepang atau Belanda?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena Indonesia tidak terkena sinar Matahari",
+        "Karena Indonesia tidak ikut berotasi bersama Bumi",
+        "Karena luas daratan Indonesia terlalu kecil",
+        "Karena Indonesia berada di daerah khatulistiwa (iklim tropis) yang disinari Matahari sepanjang tahun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Wilayah khatulistiwa mendapat penyinaran matahari hampir merata sepanjang tahun sehingga hanya memiliki dua musim: hujan dan kemarau.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_013",
+      "topic": "Gerhana Matahari",
+      "prompt": "Ketika mengamati gerhana Matahari, mengapa kita tidak boleh melihat langsung ke arah Matahari dengan mata telanjang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Radiasi sinar Matahari yang kuat dapat merusak retina mata",
+        "Matahari akan langsung berubah menjadi gelap selamanya",
+        "Bulan akan terlepas dari orbitnya",
+        "Hujan meteor pasti langsung turun di sekitar kita"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menatap langsung gerhana matahari tanpa kacamata khusus berisiko membakar dan merusak penglihatan permanen.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_014",
+      "topic": "Pasang Surut Air Laut",
+      "prompt": "Peristiwa pasang naik dan surut air laut di bumi terutama dipengaruhi oleh gaya gravitasi dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "planet Mars",
+        "Bulan (dan sebagian oleh Matahari)",
+        "awan di langit",
+        "angin darat malam hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tarikan gravitasi Bulan menyebabkan permukaan air laut di bumi mengalami pasang naik dan surut secara berkala.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_015",
+      "topic": "Proyek Akhir / Metode Ilmiah",
+      "prompt": "Langkah pertama yang dilakukan dalam menyusun sebuah proyek penyelidikan ilmiah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "langsung membuat kesimpulan tanpa data",
+        "membuang semua catatan pengamatan",
+        "merumuskan masalah atau pertanyaan penelitian",
+        "mencetak poster sebelum melakukan percobaan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Penelitian ilmiah selalu diawali dengan mengamati gejala dan merumuskan pertanyaan masalah yang ingin dijawab.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_016",
+      "topic": "Metode Ilmiah",
+      "prompt": "Dugaan sementara yang dibuat peneliti sebelum melakukan percobaan berdasarkan pengamatan awal disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kesimpulan akhir",
+        "daftar pustaka",
+        "variabel tetap",
+        "hipotesis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hipotesis adalah jawaban sementara atas rumusan masalah yang nantinya diuji kebenarannya melalui percobaan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_017",
+      "topic": "Sikap Ilmiah",
+      "prompt": "Seorang siswa mencatat hasil percobaan apa adanya sesuai pengamatan di lapangan meskipun berbeda dari dugaan awalnya. Sikap ilmiah yang ditunjukkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "jujur dan objektif",
+        "keras kepala dan sombong",
+        "curang dan tergesa-gesa",
+        "malas dan tidak teliti"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Peneliti harus melaporkan data secara jujur dan objektif tanpa memanipulasi hasil.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_018",
+      "topic": "Konservasi Energi",
+      "prompt": "Mengapa penggunaan energi listrik secara berlebihan ikut berkontribusi terhadap pemanasan global?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena kabel listrik memancarkan gas oksigen berlebih",
+        "Karena sebagian besar pembangkit listrik masih membakar bahan bakar fosil seperti batu bara",
+        "Karena lampu LED mendinginkan suhu bumi terlalu cepat",
+        "Karena listrik menghancurkan air hujan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pemborosan listrik memaksa pembangkit berbahan bakar batu bara bekerja lebih keras dan melepas lebih banyak gas rumah kaca.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_019",
+      "topic": "Limbah Berbahaya (B3)",
+      "prompt": "Benda bekas berikut yang termasuk limbah berbahaya (B3) sehingga tidak boleh dibuang sembarangan ke tanah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "daun pisang kering",
+        "kulit jagung",
+        "baterai bekas dan lampu neon rusak",
+        "potongan ranting pohon"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Baterai dan lampu neon mengandung logam berat beracun (seperti merkuri atau timbal) yang mencemari tanah dan air tanah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_020",
+      "topic": "Sistem Tata Surya",
+      "prompt": "Planet luar yang tersusun sebagian besar dari gas dan es serta dikenal berwarna biru kehijauan dengan sumbu rotasi sangat miring adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merkurius",
+        "Venus",
+        "Mars",
+        "Uranus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Uranus memiliki sumbu rotasi miring hampir mendatar dan tampak biru kehijauan karena gas metana di atmosfernya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_021",
+      "topic": "Fase Bulan",
+      "prompt": "Saat seluruh permukaan Bulan yang menghadap Bumi tersinari penuh oleh Matahari, fase Bulan yang tampak dari Bumi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan purnama",
+        "Bulan baru (mati)",
+        "Bulan sabit",
+        "Bulan perbani akhir"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bulan purnama terlihat berbentuk lingkaran penuh yang terang di langit malam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_022",
+      "topic": "Polusi Udara",
+      "prompt": "Tanaman lidah mertua, pohon beringin, dan hutan kota sangat bermanfaat di daerah perkotaan karena mampu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "meningkatkan suara bising jalan raya",
+        "menyerap polutan udara serta meneduhkan suhu lingkungan",
+        "mempercepat banjir saat musim hujan",
+        "mengurangi jumlah oksigen di atmosfer"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ruang terbuka hijau membantu menyaring udara kotor, menyerap karbon, dan menurunkan efek panas kota.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_023",
+      "topic": "Konservasi Air",
+      "prompt": "Pembuatan lubang resapan biopori di halaman sekolah berfungsi untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "menyimpan sampah plastik di dalam tanah",
+        "menghambat air hujan agar selalu menggenang",
+        "meningkatkan penyerapan air hujan ke dalam tanah dan mencegah genangan",
+        "memperkeras permukaan halaman dengan beton"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Biopori memperbesar daya resap tanah sekaligus mengolah sampah organik di dalamnya menjadi kompos.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_024",
+      "topic": "Daur Air",
+      "prompt": "Menutup seluruh permukaan tanah dengan aspal dan beton tanpa menyisakan lahan resapan akan mengganggu siklus air karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuat air laut berubah menjadi tawar",
+        "menghentikan penguapan di samudra",
+        "memperbanyak cadangan air tanah dalam",
+        "menghambat infiltrasi (peresapan air) sehingga meningkatkan risiko banjir"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Air hujan sulit meresap ke tanah berbeton sehingga mengalir di permukaan dan memicu genangan atau banjir.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_025",
+      "topic": "Energi Biomassa",
+      "prompt": "Contoh sumber energi terbarukan dari golongan biomassa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sekam padi, kayu bakar berkelanjutan, dan limbah pertanian",
+        "bensin dan solar dari minyak bumi",
+        "batu bara dari tambang bawah tanah",
+        "gas alam cair"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Biomassa berasal dari bahan organik tumbuhan/limbah pertanian yang dapat diperbarui.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_026",
+      "topic": "Meteor dan Meteorit",
+      "prompt": "Batuan luar angkasa yang terbakar saat memasuki atmosfer Bumi sering tampak seperti bintang jatuh dan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "asteroid",
+        "meteor",
+        "satelit",
+        "planet kerdil"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Meteor adalah lintasan cahaya akibat gesekan meteoroid dengan atmosfer Bumi; jika sampai ke tanah disebut meteorit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_027",
+      "topic": "Efek Rumah Kaca",
+      "prompt": "Dalam kadar alami, efek rumah kaca sebenarnya bermanfaat bagi Bumi karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membuat semua lautan di Bumi mendidih",
+        "menghilangkan seluruh oksigen di atmosfer",
+        "menjaga suhu Bumi tetap hangat sehingga layak dihuni makhluk hidup",
+        "memicu hujan asam setiap hari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanpa efek rumah kaca alami, suhu rata-rata Bumi akan terlalu dingin (beku) untuk kehidupan; masalah timbul ketika kadarnya berlebihan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_028",
+      "topic": "Pengamatan Proyek Akhir",
+      "prompt": "Agar hasil pengamatan perubahan pertumbuhan tanaman di proyek IPAS lebih mudah dibandingkan antarhari, data sebaiknya disajikan dalam bentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "cerita fiksi tanpa angka",
+        "tebakan acak tanpa pengukuran",
+        "puisi bebas tentang taman",
+        "tabel pengukuran atau grafik garis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tabel dan grafik memudahkan membaca pola perubahan tinggi tanaman secara jelas dan akurat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_029",
+      "topic": "Mitigasi Sampah Makanan",
+      "prompt": "Mengambil porsi makanan secukupnya dan menghabiskannya ikut membantu menyelamatkan bumi karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mengurangi sampah makanan yang menghasilkan gas metana saat membusuk",
+        "membuat lahan pertanian menjadi semakin gersang",
+        "meningkatkan jumlah plastik di lautan",
+        "memboroskan air dan energi pengolahan pangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Limbah makanan yang menumpuk di TPA membusuk tanpa oksigen dan melepas gas metana yang memperparah pemanasan global.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s2_sas_030",
+      "topic": "Tanggung Jawab Lingkungan",
+      "prompt": "Tindakan nyata yang dapat dilakukan bersama warga sekolah untuk mewujudkan \"Sekolah Ramah Bumi\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "membakar sampah plastik di belakang kelas",
+        "memilah sampah, menanam pohon, dan menjalankan gerakan hemat listrik serta air",
+        "membiarkan keran kamar mandi menetes terus",
+        "mewajibkan seluruh siswa memakai kantong plastik baru setiap hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kolaborasi memilah sampah, penghijauan, dan hemat energi menciptakan lingkungan sekolah yang sehat dan lestari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}

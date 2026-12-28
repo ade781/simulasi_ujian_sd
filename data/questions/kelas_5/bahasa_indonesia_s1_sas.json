@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 5,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k5_bind_s1_sas_001",
+      "topic": "Teks Prosedur",
+      "prompt": "Ciri kebahasaan yang paling menonjol dalam teks prosedur adalah penggunaan kata kerja ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perintah (imperatif)",
+        "Tanya",
+        "Sifat",
+        "Ganti orang pertama"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks prosedur berisi langkah-langkah sehingga banyak menggunakan kata kerja perintah seperti potong, masukkan, aduk, dan tuangkan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_002",
+      "topic": "Teks Prosedur",
+      "prompt": "Perhatikan langkah acak membuat teh hangat berikut:\n(1) Tuangkan air panas ke dalam gelas.\n(2) Siapkan gelas, teh celup, gula, dan air panas.\n(3) Aduk hingga gula larut.\n(4) Masukkan teh celup dan gula ke dalam gelas.\nUrutan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(2) - (1) - (3) - (4)",
+        "(2) - (4) - (1) - (3)",
+        "(4) - (2) - (1) - (3)",
+        "(1) - (2) - (4) - (3)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Siapkan bahan (2), masukkan teh dan gula (4), tuang air panas (1), lalu aduk hingga larut (3).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_003",
+      "topic": "Imbuhan me-",
+      "prompt": "Kata dasar \"sapu\" jika mendapat imbuhan me- berubah menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mensapu",
+        "Mesapu",
+        "Menyapu",
+        "Mengsapu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Fonem \"s\" luluh saat diberi awalan me-, sehingga menjadi \"menyapu\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_004",
+      "topic": "Imbuhan me-",
+      "prompt": "Penulisan kata berimbuhan me- yang tepat di bawah ini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mentulis",
+        "Metulis",
+        "Mengtulis",
+        "Menulis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Huruf awal \"t\" pada kata dasar \"tulis\" luluh ketika mendapat awalan me-, sehingga menjadi \"menulis\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_005",
+      "topic": "Akhiran -kan dan -lah",
+      "prompt": "\"... pintu itu dengan pelan agar tidak mengganggu adik yang sedang tidur!\"\nKata berakhiran yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tutupi",
+        "Tutuplah",
+        "Tertutup",
+        "Penutup"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Akhiran -lah digunakan untuk memperhalus kalimat perintah: \"Tutuplah pintu itu...\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_006",
+      "topic": "Surat Pribadi",
+      "prompt": "Bagian surat pribadi yang berisi kalimat pembuka ramah seperti \"Apa kabar, sahabatku? Semoga kamu selalu sehat.\" disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alamat dan tanggal surat",
+        "Penutup surat",
+        "Salam pembuka dan paragraf pembuka",
+        "Tanda tangan pengirim"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Paragraf pembuka pada surat pribadi biasanya menanyakan kabar dan mendoakan penerima surat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_007",
+      "topic": "Surat Pribadi",
+      "prompt": "Penulisan tempat dan tanggal surat pribadi yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bantul - 12 November 2025",
+        "Bantul: 12 November 2025.",
+        "bantul, 12 november 2025",
+        "Bantul, 12 November 2025"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Nama kota dan bulan diawali huruf kapital, dipisahkan tanda koma tanpa tanda titik di akhir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_008",
+      "topic": "Ide Pokok",
+      "prompt": "Bacalah paragraf berikut!\n\"Bantul memiliki banyak wisata pantai yang indah. Pantai Parangtritis terkenal dengan ombak dan gumuk pasirnya. Sementara itu, Pantai Depok dikenal sebagai pusat kuliner hasil laut segar. Wisatawan dari berbagai kota sering datang ke sana saat liburan.\"\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keindahan wisata pantai di Bantul",
+        "Kuliner hasil laut di Pantai Depok",
+        "Ombak tinggi di Pantai Parangtritis",
+        "Jadwal liburan sekolah siswa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat utama berada di awal paragraf dan merangkum seluruh isi: Bantul memiliki banyak wisata pantai yang indah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_009",
+      "topic": "Idiom / Ungkapan",
+      "prompt": "Rani anak yang \"ringan tangan\", ia selalu membantu ibu membereskan rumah. Arti ungkapan ringan tangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suka memukul",
+        "Cepat marah",
+        "Suka menolong",
+        "Malas bekerja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Idiom \"ringan tangan\" dalam konteks positif bermakna rajin dan suka menolong sesama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_010",
+      "topic": "Idiom / Ungkapan",
+      "prompt": "Orang tua sangat menyayangi \"buah hati\" mereka. Makna ungkapan buah hati adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oleh-oleh",
+        "Tetangga dekat",
+        "Teman kerja",
+        "Anak kesayangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ungkapan \"buah hati\" berarti anak atau orang yang sangat disayangi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_011",
+      "topic": "Wawancara",
+      "prompt": "Orang yang memberikan informasi atau menjawab pertanyaan dalam kegiatan wawancara disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Narasumber",
+        "Pewawancara",
+        "Notulis",
+        "Pembaca berita"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Narasumber adalah pihak yang diwawancarai karena memiliki informasi atau keahlian sesuai topik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_012",
+      "topic": "Kata Tanya ADIKSIMBA",
+      "prompt": "Untuk menanyakan proses atau cara suatu kerajinan gerabah dibuat, kata tanya yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siapa",
+        "Bagaimana",
+        "Kapan",
+        "Di mana"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata tanya \"bagaimana\" digunakan untuk menanyakan cara, proses, atau keadaan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_013",
+      "topic": "Kata Tanya ADIKSIMBA",
+      "prompt": "Kata tanya yang digunakan untuk menanyakan alasan terjadinya suatu peristiwa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apa",
+        "Siapa",
+        "Berapa",
+        "Mengapa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "\"Mengapa\" digunakan untuk menanyakan sebab atau alasan terjadinya sesuatu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_014",
+      "topic": "Penggunaan Huruf Kapital",
+      "prompt": "Kalimat berikut yang menggunakan huruf kapital dengan benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayah pergi ke Yogyakarta pada hari Minggu.",
+        "Ayah pergi ke yogyakarta pada hari minggu.",
+        "ayah pergi ke Yogyakarta pada hari minggu.",
+        "Ayah pergi ke yogyakarta pada Hari Minggu."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital dipakai di awal kalimat, nama kota (Yogyakarta), dan nama hari (Minggu).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_015",
+      "topic": "Majas Personifikasi",
+      "prompt": "Kalimat berikut yang menggunakan majas personifikasi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suara bel sekolah itu sekeras suara petir.",
+        "Bel sekolah berbunyi nyaring memanggil siswa masuk kelas.",
+        "Bel sekolah berada di dinding dekat kantor guru.",
+        "Budi menekan tombol bel sekolah tiga kali."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bel (benda mati) seolah-olah bisa \"memanggil\" siswa seperti manusia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_016",
+      "topic": "Sinonim",
+      "prompt": "Sinonim kata \"gigih\" pada kalimat \"Petani itu bekerja dengan gigih di sawah\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lemah",
+        "Takut",
+        "Tekun",
+        "Ragu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gigih memiliki persamaan arti dengan tekun, ulet, atau bersungguh-sungguh.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_017",
+      "topic": "Antonim",
+      "prompt": "Antonim dari kata \"berani\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penakut",
+        "Kuat",
+        "Tangguh",
+        "Tegas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari berani adalah takut atau penakut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_018",
+      "topic": "Kalimat Majemuk Setara",
+      "prompt": "\"Siti membaca buku cerita, ... adiknya bermain balok kayu.\" Kata hubung yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sehingga",
+        "karena",
+        "sedangkan",
+        "atau"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata hubung \"sedangkan\" membandingkan dua kegiatan berbeda yang dilakukan bersamaan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_019",
+      "topic": "Unsur Intrinsik Cerita",
+      "prompt": "Urutan rangkaian peristiwa dalam sebuah cerita dari awal hingga akhir disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tema",
+        "Alur",
+        "Amanat",
+        "Watak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Alur (plot) adalah jalan cerita yang tersusun dari pengenalan, konflik, hingga penyelesaian.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_020",
+      "topic": "Bagian Buku",
+      "prompt": "Untuk mengetahui halaman suatu bab tertentu di dalam buku pelajaran secara cepat, kita dapat melihat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Biodata penulis",
+        "Glosarium",
+        "Halaman sampul belakang",
+        "Daftar isi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Daftar isi memuat judul bab/subbab beserta nomor halamannya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_021",
+      "topic": "Teks Nonfiksi",
+      "prompt": "Teks yang ditulis berdasarkan kenyataan, fakta, dan pengamatan disebut teks ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nonfiksi",
+        "Fiksi",
+        "Dongeng",
+        "Fabel"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks nonfiksi menyajikan informasi faktual dan nyata, seperti berita, laporan, dan ensiklopedia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_022",
+      "topic": "Kata Sifat",
+      "prompt": "Tentukan pasangan kata sifat yang memiliki arti berlawanan (antonim)!",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rajin - tekun",
+        "Jujur - bohong",
+        "Cerdas - pandai",
+        "Indah - elok"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jujur dan bohong adalah dua sifat yang berlawanan arti.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_023",
+      "topic": "Kalimat Langsung",
+      "prompt": "Penulisan kalimat langsung yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pak Guru bertanya, siapa yang belum \"mengumpulkan tugas?\"",
+        "Pak Guru bertanya \"Siapa yang belum mengumpulkan tugas?\"",
+        "\"Pak Guru bertanya, siapa yang belum mengumpulkan tugas?\"",
+        "Pak Guru bertanya, \"Siapa yang belum mengumpulkan tugas?\""
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gunakan koma setelah kata pengiring, lalu apit seluruh kalimat ucapan dengan tanda petik ganda.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_024",
+      "topic": "Teks Prosedur",
+      "prompt": "Bagian pada teks prosedur yang menyebutkan benda-benda yang diperlukan untuk membuat sesuatu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tujuan",
+        "Penutup",
+        "Alat dan bahan",
+        "Kesimpulan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Alat dan bahan mendaftar semua perlengkapan serta komposisi yang dibutuhkan sebelum memulai langkah-langkah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_bind_s1_sas_025",
+      "topic": "Wawancara",
+      "prompt": "Sikap yang baik saat melakukan wawancara dengan narasumber adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggunakan bahasa yang sopan dan mendengarkan dengan saksama",
+        "Memotong pembicaraan narasumber terus-menerus",
+        "Bermain ponsel saat narasumber menjawab",
+        "Tidak mengucapkan terima kasih setelah selesai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pewawancara harus bersikap santun, menyimak jawaban dengan baik, dan mengucapkan terima kasih.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
+    }
+  ]
+}

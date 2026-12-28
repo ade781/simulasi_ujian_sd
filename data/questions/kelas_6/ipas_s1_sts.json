@@ -9,8 +9,8 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 25,
-    "duration_minutes": 60
+    "question_count": 30,
+    "duration_minutes": 75
   },
   "quick_mode": {
     "question_count": 10,
@@ -219,6 +219,312 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kalsium menguatkan tulang, sinar matahari pagi membantu pembentukan vitamin D untuk penyerapan kalsium, dan olahraga rutin menjaga kelenturan sendi serta kekuatan otot.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_013",
+      "topic": "Fungsi Rangka",
+      "prompt": "Bagian rangka manusia yang berfungsi utama melindungi organ vital seperti jantung dan paru-paru adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tulang rusuk dan tulang dada",
+        "tulang tengkorak",
+        "tulang panggul",
+        "tulang lengan atas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tulang rusuk dan tulang dada membentuk rongga dada yang melindungi jantung dan paru-paru dari benturan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_014",
+      "topic": "Jenis Sendi",
+      "prompt": "Sendi yang hanya memungkinkan gerakan satu arah seperti engsel pintu, terdapat pada siku dan lutut, adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sendi putar",
+        "sendi engsel",
+        "sendi pelana",
+        "sendi geser"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sendi engsel memungkinkan gerak membuka dan menutup satu arah, misalnya pada siku tangan dan lutut kaki.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_015",
+      "topic": "Jenis Sendi",
+      "prompt": "Saat kamu menggelengkan kepala ke kiri dan ke kanan untuk mengatakan \"tidak\", sendi yang bekerja antara tulang tengkorak dan tulang leher (atlas) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sendi peluru",
+        "sendi pelana",
+        "sendi putar",
+        "sendi engsel"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sendi putar memungkinkan gerakan memutar pada satu poros, seperti pada leher (atlas dan tulang tengkorak).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_016",
+      "topic": "Jenis Otot",
+      "prompt": "Otot yang melekat pada rangka tulang dan bekerja berdasarkan perintah sadar kita (volunter) disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "otot polos",
+        "otot jantung",
+        "otot lambung",
+        "otot lurik (otot rangka)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Otot lurik melekat pada rangka sehingga kita dapat menggerakkan tangan, kaki, dan tubuh secara sadar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_017",
+      "topic": "Otot Jantung",
+      "prompt": "Ciri khusus otot jantung yang membedakannya dari otot rangka adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bekerja terus-menerus tanpa sadar dan memiliki serabut bercabang",
+        "hanya bekerja ketika kita sedang berjalan kaki",
+        "melekat pada tulang betis dan lengan atas",
+        "cepat merasa lelah seperti otot tangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Otot jantung bercabang, berlurik, dan bekerja otomatis tanpa kesadaran untuk memompa darah seumur hidup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_018",
+      "topic": "Kelainan Sistem Gerak",
+      "prompt": "Kelainan tulang belakang yang melengkung terlalu ke belakang sehingga membuat punggung tampak bungkuk disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "lordosis",
+        "kifosis",
+        "skoliosis",
+        "rakitis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kifosis adalah kondisi punggung atas melengkung ke belakang (membungkuk), sering dipicu kebiasaan duduk membungkuk.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_019",
+      "topic": "Kelainan Tulang",
+      "prompt": "Kekurangan vitamin D dan kalsium pada masa pertumbuhan anak dapat menyebabkan tulang melunak dan kaki berbentuk huruf O atau X. Penyakit ini disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kram otot",
+        "keseleo",
+        "rakitis",
+        "rematik"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rakitis terjadi akibat kekurangan vitamin D, kalsium, atau fosfor selama masa pertumbuhan tulang anak.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_020",
+      "topic": "Sistem Saraf",
+      "prompt": "Bagian sistem saraf pusat yang berfungsi mengatur pikiran, ingatan, kecerdasan, dan gerakan sadar manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pembuluh darah",
+        "tulang belakang",
+        "otot polos",
+        "otak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Otak merupakan pusat pengendali utama tubuh yang mengatur kesadaran, emosi, ingatan, pancaindra, dan gerakan sadar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_021",
+      "topic": "Alat Gerak Aktif dan Pasif",
+      "prompt": "Dalam sistem gerak manusia, otot disebut alat gerak aktif sedangkan tulang disebut alat gerak pasif karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "otot dapat berkontraksi dan berelaksasi untuk menggerakkan tulang",
+        "tulang dapat bergerak sendiri tanpa bantuan otot",
+        "otot hanya ada di bagian kepala saja",
+        "tulang terbuat dari jaringan yang lunak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tulang tidak bisa bergerak sendiri; ototlah yang berkontraksi (memendek) dan berelaksasi (memanjang) sehingga menarik tulang bergerak.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_022",
+      "topic": "Kedatangan Bangsa Asing",
+      "prompt": "Kongsi dagang Belanda yang dibentuk tahun 1602 untuk memonopoli perdagangan rempah-rempah di Nusantara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "BPUPKI",
+        "VOC",
+        "PPKI",
+        "ASEAN"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "VOC (Vereenigde Oostindische Compagnie) adalah persekutuan dagang Belanda yang memonopoli perdagangan rempah di Nusantara.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_023",
+      "topic": "Pahlawan Nasional",
+      "prompt": "Pahlawan wanita dari Aceh yang gigih memimpin perlawanan rakyat melawan tentara Belanda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "R.A. Kartini",
+        "Dewi Sartika",
+        "Cut Nyak Dien",
+        "Fatmawati"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cut Nyak Dien bersama Teuku Umar memimpin perjuangan rakyat Aceh dalam Perang Aceh melawan Belanda.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_024",
+      "topic": "Pergerakan Nasional",
+      "prompt": "Organisasi pergerakan nasional modern pertama di Indonesia yang berdiri pada tanggal 20 Mei 1908 dan diperingati sebagai Hari Kebangkitan Nasional adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sarekat Islam",
+        "Indische Partij",
+        "Taman Siswa",
+        "Budi Utomo"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Budi Utomo didirikan pada 20 Mei 1908 oleh para pelajar STOVIA, menandai dimulainya era perjuangan melalui organisasi modern.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_025",
+      "topic": "Tokoh Proklamasi",
+      "prompt": "Tokoh yang mengetik naskah teks Proklamasi Kemerdekaan Indonesia pada malam menjelang 17 Agustus 1945 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sayuti Melik",
+        "Ahmad Soebardjo",
+        "Latief Hendraningrat",
+        "Laksamana Maeda"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sayuti Melik mengetik naskah proklamasi yang semula ditulis tangan oleh Ir. Soekarno.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_026",
+      "topic": "Tokoh Proklamasi",
+      "prompt": "Bendera Merah Putih pertama yang dikibarkan saat Proklamasi Kemerdekaan 17 Agustus 1945 dijahit oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "R.A. Kartini",
+        "Ibu Fatmawati",
+        "Cut Meutia",
+        "Siti Hartinah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ibu Fatmawati (istri Ir. Soekarno) menjahit Bendera Pusaka Sang Saka Merah Putih.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_027",
+      "topic": "Mempertahankan Kemerdekaan di Yogyakarta",
+      "prompt": "Serangan Umum 1 Maret 1949 di Yogyakarta bertujuan untuk menunjukkan kepada dunia internasional bahwa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rakyat Indonesia menyerah kepada tentara Belanda",
+        "Belanda berhasil membangun benteng baru di Bantul",
+        "Republik Indonesia dan Tentara Nasional Indonesia masih ada dan berdaulat",
+        "ibu kota Indonesia dipindahkan ke luar negeri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Serangan Umum 1 Maret 1949 membuktikan bahwa TNI masih kuat dan Indonesia tetap berdiri sehingga memperkuat posisi diplomasi RI di PBB.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_028",
+      "topic": "Perjuangan Sebelum dan Sesudah 1908",
+      "prompt": "Salah satu kelemahan perjuangan rakyat Indonesia melawan penjajah sebelum tahun 1908 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memiliki jumlah pasukan yang sangat modern",
+        "sudah bersatu di seluruh kepulauan Nusantara",
+        "didukung oleh organisasi nasional yang rapi",
+        "masih bersifat kedaerahan sehingga mudah diadu domba"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sebelum 1908, perlawanan bersifat lokal/kedaerahan dan bergantung pada satu pemimpin sehingga mudah dipatahkan taktik adu domba.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_029",
+      "topic": "Rempah-Rempah Nusantara",
+      "prompt": "Berikut ini yang termasuk rempah-rempah asli Nusantara yang sangat dicari bangsa Eropa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "cengkih, pala, dan lada",
+        "gandum, apel, dan anggur",
+        "kentang, stroberi, dan zaitun",
+        "kurma, saffron, dan kopi arabika"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cengkih, pala, dan lada (terutama dari Maluku dan Sumatra) merupakan komoditas bernilai tinggi di Eropa pada masa lalu.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_ipas_s1_sts_030",
+      "topic": "Benua di Dunia",
+      "prompt": "Benua yang seluruh permukaannya tertutup lapisan es tebal, tidak memiliki penduduk tetap, dan umumnya digunakan untuk penelitian ilmiah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benua Australia",
+        "Benua Antarktika",
+        "Benua Afrika",
+        "Benua Eropa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Antarktika terletak di Kutub Selatan, bersuhu sangat dingin, tertutup es, dan dihuni sementara oleh para peneliti.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     }
   ]

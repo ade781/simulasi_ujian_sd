@@ -24,12 +24,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Ribuan",
         "Puluh ribuan",
+        "Ribuan",
         "Ratus ribuan",
         "Ratusan"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Urutan nilai tempat dari kanan: 8 (satuan), 2 (puluhan), 5 (ratusan), 4 (ribuan), dan 7 (puluh ribuan, bernilai 70.000).",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -42,11 +42,11 @@
       "image_alt": null,
       "options": [
         "14.000",
-        "14.500",
         "15.000",
+        "14.500",
         "15.500"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Jumlahkan terlebih dahulu: 12.450 + 8.750 = 21.200. Kemudian kurangkan: 21.200 - 6.200 = 15.000.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -60,10 +60,10 @@
       "options": [
         "Rp75.000",
         "Rp80.000",
-        "Rp85.000",
-        "Rp90.000"
+        "Rp90.000",
+        "Rp85.000"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kalikan harga satuan dengan jumlah bungkus: 6 × Rp15.000 = Rp90.000.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -77,10 +77,10 @@
       "options": [
         "6",
         "24",
-        "36",
-        "72"
+        "72",
+        "36"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kelipatan 12: 12, 24, 36, ... Kelipatan 18: 18, 36, ... Kelipatan persekutuan yang paling kecil adalah 36.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -93,11 +93,11 @@
       "image_alt": null,
       "options": [
         "6",
-        "8",
         "12",
+        "8",
         "18"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Faktor 24 = 2³ × 3 dan faktor 36 = 2² × 3². Ambil faktor prima yang sama dengan pangkat terkecil: 2² × 3 = 12.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -128,10 +128,10 @@
       "options": [
         "3/9",
         "3/6",
-        "5/6",
-        "5/9"
+        "5/9",
+        "5/6"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Samakan penyebut menjadi 6: 2/3 = 4/6. Lalu jumlahkan pembilangnya: 4/6 + 1/6 = 5/6.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
@@ -179,12 +179,267 @@
       "options": [
         "30 m",
         "48 m",
-        "60 m",
-        "216 m"
+        "216 m",
+        "60 m"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rumus keliling persegi panjang adalah 2 × (panjang + lebar) = 2 × (18 + 12) = 2 × 30 = 60 m.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_011",
+      "topic": "Membaca dan Menulis Bilangan Cacah",
+      "prompt": "Lambang bilangan dari \"delapan puluh tiga ribu empat ratus tujuh\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "83.407",
+        "83.470",
+        "83.047",
+        "80.347"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Delapan puluh tiga ribu = 83.000, empat ratus = 400, tujuh = 7. Digabungkan menjadi 83.407.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_012",
+      "topic": "Penjumlahan Bilangan Cacah",
+      "prompt": "Hasil dari 45.600 + 38.250 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "83.750",
+        "83.850",
+        "82.850",
+        "84.850"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan dari satuan: 600 + 250 = 850, dan 45.000 + 38.000 = 83.000. Totalnya adalah 83.850.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_013",
+      "topic": "Pengurangan Bilangan Cacah",
+      "prompt": "Pak Darto membawa uang Rp80.000 untuk berbelanja di Pasar Bantul. Jika total belanjaannya Rp46.375, sisa uang Pak Darto adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp34.375",
+        "Rp34.625",
+        "Rp33.725",
+        "Rp33.625"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kurangkan 80.000 - 46.375 = 33.625. Cek: 33.625 + 46.375 = 80.000.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_014",
+      "topic": "Perkalian Bilangan Cacah",
+      "prompt": "Sebuah toko menjual 24 kotak pensil. Setiap kotak berisi uang kupon senilai Rp1.500. Total nilai kupon seluruhnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp36.000",
+        "Rp34.500",
+        "Rp32.000",
+        "Rp38.000"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalikan 24 × 1.500 = (20 × 1.500) + (4 × 1.500) = 30.000 + 6.000 = Rp36.000.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_015",
+      "topic": "Pembagian Bilangan Cacah",
+      "prompt": "Ibu membeli 12 kg beras seharga Rp126.000. Harga 1 kg beras tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp10.200",
+        "Rp10.500",
+        "Rp11.000",
+        "Rp11.500"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bagi 126.000 dengan 12: 120.000 ÷ 12 = 10.000 dan 6.000 ÷ 12 = 500. Jadi harganya Rp10.500 per kg.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_016",
+      "topic": "KPK dalam Kehidupan Sehari-hari",
+      "prompt": "Dina berlatih tari setiap 6 hari sekali, sedangkan Sinta setiap 8 hari sekali. Jika hari ini mereka berlatih bersama, mereka akan berlatih bersama lagi setelah ... hari.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "14",
+        "16",
+        "24",
+        "48"
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Rumus keliling persegi panjang adalah 2 × (panjang + lebar) = 2 × (18 + 12) = 2 × 30 = 60 m.",
+      "explanation": "Kelipatan 6: 6, 12, 18, 24. Kelipatan 8: 8, 16, 24. KPK dari 6 dan 8 adalah 24 hari.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_017",
+      "topic": "FPB",
+      "prompt": "Faktor Persekutuan Terbesar (FPB) dari 18 dan 24 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "3",
+        "9",
+        "12"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Faktor 18 = 2 × 3² dan 24 = 2³ × 3. Faktor persekutuan dengan pangkat terkecil: 2 × 3 = 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_018",
+      "topic": "Soal Cerita FPB",
+      "prompt": "Bu Guru memiliki 20 buku tulis dan 30 pensil yang akan dibagikan sama banyak kepada beberapa siswa. Jumlah siswa terbanyak yang dapat menerima bagian yang sama adalah ... orang.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "10",
+        "15"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cari FPB dari 20 dan 30. 20 = 2² × 5 dan 30 = 2 × 3 × 5. FPB = 2 × 5 = 10 siswa.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_019",
+      "topic": "Penjumlahan Pecahan Campuran",
+      "prompt": "Hasil dari 1 1/2 + 2 1/4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 2/6",
+        "3 3/4",
+        "3 1/2",
+        "4 1/4"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan bilangan bulat: 1 + 2 = 3. Samakan penyebut pecahan: 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Hasilnya 3 3/4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_020",
+      "topic": "Pengurangan Pecahan",
+      "prompt": "Hasil dari 5/6 - 1/3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4/3",
+        "4/6",
+        "2/3",
+        "1/2"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ubah 1/3 menjadi 2/6. Maka 5/6 - 2/6 = 3/6. Disederhanakan menjadi 1/2.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_021",
+      "topic": "Soal Cerita Pecahan",
+      "prompt": "Siti memiliki pita sepanjang 3/4 meter. Ia memakai 1/2 meter untuk membungkus kado. Sisa pita Siti sekarang adalah ... meter.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/4",
+        "2/6",
+        "1/8",
+        "1/2"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kurangkan 3/4 - 1/2 = 3/4 - 2/4 = 1/4 meter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_022",
+      "topic": "Membandingkan Pecahan",
+      "prompt": "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 3/5 ... 2/3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        ">",
+        "<",
+        "=",
+        "≥"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Samakan penyebut menjadi 15: 3/5 = 9/15 dan 2/3 = 10/15. Karena 9/15 < 10/15, tandanya adalah <.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_023",
+      "topic": "Keliling Persegi",
+      "prompt": "Sebuah bingkai foto berbentuk persegi memiliki panjang sisi 14 cm. Keliling bingkai foto tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "28 cm",
+        "42 cm",
+        "196 cm",
+        "56 cm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rumus keliling persegi = 4 × sisi = 4 × 14 = 56 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_024",
+      "topic": "Keliling Segitiga",
+      "prompt": "Sebuah segitiga sama kaki memiliki dua sisi sama panjang masing-masing 15 cm dan sisi alas 20 cm. Keliling segitiga tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "35 cm",
+        "45 cm",
+        "50 cm",
+        "55 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Keliling segitiga adalah jumlah ketiga sisinya: 15 + 15 + 20 = 50 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
+    },
+    {
+      "id": "k5_mtk_s1_sts_025",
+      "topic": "Soal Cerita Keliling Bangun Datar",
+      "prompt": "Lapangan berbentuk persegi panjang memiliki panjang 25 m dan lebar 15 m. Beni berlari mengelilingi lapangan itu sebanyak 2 putaran. Jarak tempuh Beni adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "160 m",
+        "120 m",
+        "80 m",
+        "375 m"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keliling 1 putaran = 2 × (25 + 15) = 2 × 40 = 80 m. Untuk 2 putaran: 2 × 80 = 160 m.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
     }
   ]

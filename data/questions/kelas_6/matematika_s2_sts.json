@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "grade": 6,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 30,
+    "duration_minutes": 75
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k6_mtk_s2_sts_001",
+      "topic": "Unsur Kubus",
+      "prompt": "Banyak sisi, rusuk, dan titik sudut pada sebuah bangun ruang kubus berturut-turut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 sisi, 12 rusuk, dan 8 titik sudut",
+        "6 sisi, 8 rusuk, dan 12 titik sudut",
+        "8 sisi, 12 rusuk, dan 6 titik sudut",
+        "4 sisi, 12 rusuk, dan 8 titik sudut"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kubus memiliki 6 sisi berbentuk persegi sama luas, 12 rusuk sama panjang, dan 8 titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_002",
+      "topic": "Unsur Balok",
+      "prompt": "Sebuah kotak sepatu berbentuk balok. Pernyataan berikut yang benar tentang sifat-sifat balok adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua sisinya pasti berbentuk persegi yang sama besar",
+        "Memiliki 3 pasang sisi berhadapan yang sama bentuk dan ukuran",
+        "Hanya memiliki 6 rusuk sejajar",
+        "Tidak memiliki titik sudut siku-siku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Balok memiliki 6 sisi yang terdiri atas 3 pasang sisi berhadapan yang kongruen (sama bentuk dan ukuran).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_003",
+      "topic": "Volume Kubus",
+      "prompt": "Sebuah wadah penyimpanan mainan berbentuk kubus dengan panjang rusuk 8 cm. Volume wadah tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "64 cm³",
+        "256 cm³",
+        "512 cm³",
+        "384 cm³"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Volume kubus = s × s × s = 8 × 8 × 8 = 512 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_004",
+      "topic": "Volume Kubus",
+      "prompt": "Panjang rusuk sebuah bak mandi berbentuk kubus adalah 10 dm. Volume air maksimal yang dapat ditampung bak tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "100 liter",
+        "300 liter",
+        "600 liter",
+        "1.000 liter"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Volume = 10 × 10 × 10 = 1.000 dm³. Karena 1 dm³ = 1 liter, maka volumenya 1.000 liter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_005",
+      "topic": "Mencari Rusuk Kubus",
+      "prompt": "Sebuah kotak kapur berbentuk kubus memiliki volume 343 cm³. Panjang rusuk kotak kapur tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7 cm",
+        "6 cm",
+        "8 cm",
+        "9 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cari bilangan yang dipangkatkan 3 menghasilkan 343: 7 × 7 × 7 = 343. Jadi panjang rusuknya 7 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_006",
+      "topic": "Volume Balok",
+      "prompt": "Sebuah akuarium berbentuk balok memiliki panjang 50 cm, lebar 30 cm, dan tinggi 40 cm. Volume akuarium tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6.000 cm³",
+        "60.000 cm³",
+        "12.000 cm³",
+        "54.000 cm³"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Volume balok = p × l × t = 50 × 30 × 40 = 60.000 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_007",
+      "topic": "Volume Balok dan Liter",
+      "prompt": "Bak air di kebun sekolah berukuran panjang 60 cm, lebar 40 cm, dan tinggi 50 cm. Jika diisi penuh, banyak air dalam bak tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12 liter",
+        "100 liter",
+        "120 liter",
+        "150 liter"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Volume = 60 × 40 × 50 = 120.000 cm³. Karena 1 liter = 1.000 cm³, maka 120.000 ÷ 1.000 = 120 liter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_008",
+      "topic": "Mencari Tinggi Balok",
+      "prompt": "Sebuah balok memiliki volume 480 cm³, panjang 12 cm, dan lebar 8 cm. Tinggi balok tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 cm",
+        "6 cm",
+        "8 cm",
+        "5 cm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tinggi = Volume ÷ (p × l) = 480 ÷ (12 × 8) = 480 ÷ 96 = 5 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_009",
+      "topic": "Luas Permukaan Kubus",
+      "prompt": "Luas permukaan sebuah dadu besar berbentuk kubus dengan panjang rusuk 5 cm adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "150 cm²",
+        "125 cm²",
+        "100 cm²",
+        "175 cm²"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Luas permukaan kubus = 6 × s × s = 6 × 5 × 5 = 6 × 25 = 150 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_010",
+      "topic": "Luas Permukaan Kubus",
+      "prompt": "Dina ingin membungkus kotak kado berbentuk kubus berusuk 12 cm dengan kertas kado. Luas minimal kertas kado yang dibutuhkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "576 cm²",
+        "864 cm²",
+        "720 cm²",
+        "1.728 cm²"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Luas permukaan = 6 × 12 × 12 = 6 × 144 = 864 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_011",
+      "topic": "Luas Permukaan Balok",
+      "prompt": "Sebuah kotak kardus berbentuk balok berukuran panjang 10 cm, lebar 6 cm, dan tinggi 4 cm. Luas permukaan kotak tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "240 cm²",
+        "124 cm²",
+        "248 cm²",
+        "220 cm²"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "LP = 2 × (pl + pt + lt) = 2 × (60 + 40 + 24) = 2 × 124 = 248 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_012",
+      "topic": "Luas Permukaan Balok Tanpa Tutup",
+      "prompt": "Sebuah wadah kayu berbentuk balok tanpa tutup memiliki panjang 10 cm, lebar 8 cm, dan tinggi 5 cm. Luas permukaan bagian luar wadah tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "340 cm²",
+        "280 cm²",
+        "240 cm²",
+        "260 cm²"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanpa tutup: pl + 2pt + 2lt = (10 × 8) + 2(10 × 5) + 2(8 × 5) = 80 + 100 + 80 = 260 cm².",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_013",
+      "topic": "Panjang Kerangka Kubus",
+      "prompt": "Edo membuat kerangka kubus dari kawat dengan panjang rusuk 15 cm. Panjang kawat minimal yang dibutuhkan untuk satu kerangka kubus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "180 cm",
+        "120 cm",
+        "90 cm",
+        "225 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kubus memiliki 12 rusuk sama panjang. Panjang kawat = 12 × 15 = 180 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_014",
+      "topic": "Panjang Kerangka Balok",
+      "prompt": "Kerangka balok berukuran panjang 12 cm, lebar 8 cm, dan tinggi 5 cm dibuat dari lidi. Total panjang lidi yang diperlukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "75 cm",
+        "100 cm",
+        "80 cm",
+        "120 cm"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Total rusuk balok = 4 × (p + l + t) = 4 × (12 + 8 + 5) = 4 × 25 = 100 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_015",
+      "topic": "Jaring-Jaring Kubus",
+      "prompt": "Banyak persegi sama besar yang menyusun sebuah jaring-jaring kubus utuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 persegi",
+        "5 persegi",
+        "6 persegi",
+        "8 persegi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Karena kubus memiliki 6 sisi berbentuk persegi yang kongruen, jaring-jaring kubus selalu tersusun dari 6 persegi.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_016",
+      "topic": "Jaring-Jaring Kubus",
+      "prompt": "Sebuah jaring-jaring kubus berbentuk tanda tambah (+) dengan empat persegi berjajar mendatar bernomor 1, 2, 3, 4. Persegi bernomor 5 menempel di atas persegi 2 dan nomor 6 di bawah persegi 2. Jika persegi 2 menjadi alas, sisi tutup atasnya adalah persegi nomor ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1",
+        "3",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pada deretan mendatar 1-2-3-4, sisi yang berhadapan selalu terpisah satu persegi: 2 berhadapan dengan 4, dan 1 berhadapan dengan 3. Jadi jika 2 alas, tutupnya adalah 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_017",
+      "topic": "Kubus Satuan",
+      "prompt": "Sebuah balok tersusun dari kubus satuan dengan ukuran panjang 4 kubus, lebar 3 kubus, dan tinggi 2 kubus. Banyak seluruh kubus satuan yang digunakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24 kubus satuan",
+        "9 kubus satuan",
+        "18 kubus satuan",
+        "36 kubus satuan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Banyak kubus satuan = p × l × t = 4 × 3 × 2 = 24 kubus satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_018",
+      "topic": "Susunan Kubus Satuan",
+      "prompt": "Sebuah tumpukan balok dari kubus satuan terdiri dari 2 lapis. Lapis bawah memiliki 6 kubus satuan (2 × 3), sedangkan lapis atas hanya memiliki 2 kubus satuan di salah satu sisi. Total kubus satuan pada tumpukan tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 kubus satuan",
+        "8 kubus satuan",
+        "10 kubus satuan",
+        "12 kubus satuan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan tiap lapis: 6 (bawah) + 2 (atas) = 8 kubus satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_019",
+      "topic": "Volume Gabungan",
+      "prompt": "Dua buah kubus identik dengan panjang rusuk 4 cm disusun berdampingan sehingga membentuk sebuah balok. Volume gabungan bangun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "64 cm³",
+        "96 cm³",
+        "128 cm³",
+        "256 cm³"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Volume 1 kubus = 4 × 4 × 4 = 64 cm³. Volume 2 kubus = 2 × 64 = 128 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_020",
+      "topic": "Volume Gabungan",
+      "prompt": "Bangun gabungan terdiri atas kubus berusuk 5 cm di atas balok berukuran 10 cm × 5 cm × 4 cm. Volume total bangun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "200 cm³",
+        "275 cm³",
+        "350 cm³",
+        "325 cm³"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Volume kubus = 5³ = 125 cm³. Volume balok = 10 × 5 × 4 = 200 cm³. Volume total = 125 + 200 = 325 cm³.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_021",
+      "topic": "Visualisasi Spasial",
+      "prompt": "Sebuah kubus memiliki 6 sisi. Jika dilihat lurus dari arah tepat depan (sejajar dengan satu sisi), bentuk bangun datar yang tampak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "persegi",
+        "segitiga",
+        "lingkaran",
+        "trapesium"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tampak depan ortogonal dari sebuah kubus adalah satu sisi persegi.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_022",
+      "topic": "Kubus Kecil dalam Kubus Besar",
+      "prompt": "Sebuah kardus berbentuk kubus berusuk 20 cm akan diisi kotak kubus kecil berusuk 5 cm hingga penuh. Banyak kotak kecil yang muat di dalam kardus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16 kotak",
+        "64 kotak",
+        "32 kotak",
+        "8 kotak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Volume kardus = 20³ = 8.000 cm³. Volume kotak kecil = 5³ = 125 cm³. Banyak kotak = 8.000 ÷ 125 = 64 kotak (atau (20/5)³ = 4³ = 64).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_023",
+      "topic": "Sistem Berpetak",
+      "prompt": "Pada bidang berpetak, kolom diberi huruf A–F (kiri ke kanan) dan baris diberi angka 1–6 (bawah ke atas). Jika perpustakaan berada di petak B2, untuk menuju kantin di petak E2, siswa harus bergerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 petak ke kiri",
+        "3 petak ke atas",
+        "3 petak ke kanan",
+        "2 petak ke kanan dan 1 petak ke atas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dari kolom B ke E bergeser 3 langkah ke kanan (C, D, E) pada baris yang sama yaitu baris 2.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_024",
+      "topic": "Sistem Berpetak",
+      "prompt": "Sebuah pion berdiri di titik (2, 3) pada bidang koordinat. Jika pion digeser 4 satuan ke kanan dan 1 satuan ke bawah, posisi akhir pion adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(6, 4)",
+        "(3, 7)",
+        "(5, 2)",
+        "(6, 2)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Geser 4 ke kanan: x = 2 + 4 = 6. Geser 1 ke bawah: y = 3 − 1 = 2. Jadi posisi akhir (6, 2).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_025",
+      "topic": "Rute Terpendek Berpetak",
+      "prompt": "Dalam permainan peta sekolah berpetak, posisi taman berada di (1, 1) dan aula berada di (4, 3). Jika hanya boleh bergerak ke kanan atau ke atas sepanjang garis petak, banyak langkah terpendek dari taman ke aula adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 langkah",
+        "4 langkah",
+        "6 langkah",
+        "7 langkah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Langkah horizontal = 4 − 1 = 3 langkah ke kanan. Langkah vertikal = 3 − 1 = 2 langkah ke atas. Total langkah terpendek = 3 + 2 = 5 langkah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_026",
+      "topic": "Volume Air Setengah Penuh",
+      "prompt": "Sebuah bak mandi berbentuk balok memiliki panjang 100 cm, lebar 60 cm, dan tinggi 80 cm. Bak tersebut hanya terisi air setengah bagian. Volume air di dalam bak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "480 liter",
+        "240 liter",
+        "200 liter",
+        "320 liter"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Volume penuh = 100 × 60 × 80 = 480.000 cm³ = 480 liter. Setengah penuh = 480 ÷ 2 = 240 liter.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_027",
+      "topic": "Mencari Lebar Balok",
+      "prompt": "Volume sebuah kotak pensil berbentuk balok adalah 360 cm³. Jika panjangnya 15 cm dan tingginya 4 cm, lebar kotak pensil tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 cm",
+        "5 cm",
+        "6 cm",
+        "8 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lebar = Volume ÷ (p × t) = 360 ÷ (15 × 4) = 360 ÷ 60 = 6 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_028",
+      "topic": "Perubahan Volume Kubus",
+      "prompt": "Jika panjang rusuk sebuah kubus diubah menjadi 2 kali lipat dari semula, maka volume kubus tersebut menjadi ... kali volume semula.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 kali",
+        "4 kali",
+        "6 kali",
+        "8 kali"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Volume kubus baru = (2s)³ = 8s³, sehingga menjadi 8 kali volume semula.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_029",
+      "topic": "Arah Mata Angin pada Berpetak",
+      "prompt": "Pada peta berpetak dengan arah utara di bagian atas, rumah Bima berada 2 petak di sebelah barat dari sekolah. Jika sekolah berada di petak (5, 4), posisi rumah Bima adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(3, 4)",
+        "(7, 4)",
+        "(5, 2)",
+        "(5, 6)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Barat berarti ke arah kiri (sumbu x berkurang). Jadi x = 5 − 2 = 3 dan y tetap 4, sehingga posisi rumah Bima (3, 4).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    },
+    {
+      "id": "k6_mtk_s2_sts_030",
+      "topic": "Luas Permukaan Kubus",
+      "prompt": "Diketahui luas permukaan sebuah kubus adalah 216 cm². Panjang rusuk kubus tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 cm",
+        "6 cm",
+        "7 cm",
+        "8 cm"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Luas 1 sisi = 216 ÷ 6 = 36 cm². Panjang rusuk = √36 = 6 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
+    }
+  ]
+}
