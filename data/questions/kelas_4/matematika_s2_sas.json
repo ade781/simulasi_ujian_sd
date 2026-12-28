@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_mtk_s2_sas_001",
+      "topic": "Segi Banyak Beraturan",
+      "prompt": "Ciri utama dari bangun segi banyak beraturan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua sisinya sama panjang dan semua sudutnya sama besar",
+        "Memiliki sisi melengkung di bagian tepinya",
+        "Hanya memiliki 2 sisi yang sejajar",
+        "Semua sudutnya selalu sudut siku-siku"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Segi banyak beraturan dibatasi ruas garis lurus yang semua panjang sisinya sama dan semua sudutnya sama besar.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_002",
+      "topic": "Contoh Segi Banyak Beraturan",
+      "prompt": "Di antara bangun datar berikut, yang termasuk segi banyak beraturan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persegi panjang",
+        "Segitiga sama sisi",
+        "Trapesium siku-siku",
+        "Jajar genjang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Segitiga sama sisi memiliki 3 sisi sama panjang dan 3 sudut sama besar (60°).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_003",
+      "topic": "Bukan Segi Banyak",
+      "prompt": "Bangun berikut yang BUKAN merupakan bangun segi banyak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segi lima",
+        "Belah ketupat",
+        "Lingkaran",
+        "Layang-layang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lingkaran dibatasi oleh garis lengkung, bukan ruas garis lurus, sehingga bukan segi banyak.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_004",
+      "topic": "Ciri Segiempat",
+      "prompt": "Bangun segiempat yang keempat sisinya sama panjang tetapi sudutnya TIDAK harus siku-siku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persegi panjang",
+        "Trapesium",
+        "Layang-layang",
+        "Belah ketupat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Belah ketupat memiliki 4 sisi sama panjang, sedangkan sudut yang berhadapan sama besar (tidak harus 90°).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_005",
+      "topic": "Ciri Trapesium",
+      "prompt": "Ciri khas yang membedakan trapesium dari jajar genjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Trapesium hanya memiliki tepat sepasang sisi yang sejajar",
+        "Trapesium tidak memiliki sudut",
+        "Trapesium memiliki 5 buah sisi",
+        "Semua sisi trapesium sama panjang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jajar genjang memiliki dua pasang sisi sejajar, sedangkan trapesium hanya memiliki tepat satu pasang sisi sejajar.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_006",
+      "topic": "Jenis Segitiga",
+      "prompt": "Sebuah segitiga memiliki panjang sisi 6 cm, 6 cm, dan 9 cm. Berdasarkan panjang sisinya, segitiga tersebut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga sama sisi",
+        "Segitiga sama kaki",
+        "Segitiga sembarang",
+        "Segitiga tumpul"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Segitiga sama kaki memiliki tepat dua sisi yang sama panjang (6 cm dan 6 cm).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_007",
+      "topic": "Komposisi Bangun Datar",
+      "prompt": "Jika dua buah segitiga siku-siku yang sama besar digabungkan pada sisi miringnya, bangun datar yang terbentuk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Segi lima",
+        "Persegi panjang",
+        "Trapesium"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dua segitiga siku-siku kongruen yang digabung di sisi miring membentuk persegi panjang (atau persegi jika kedua sisi tegaknya sama).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_008",
+      "topic": "Piktogram",
+      "prompt": "Dalam piktogram hasil panen salak pondoh di Sleman, 1 gambar keranjang mewakili 20 kg salak. Jika tercatat 5 gambar keranjang, maka berat salaknya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "25 kg",
+        "60 kg",
+        "80 kg",
+        "100 kg"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "5 gambar × 20 kg = 100 kg salak.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_009",
+      "topic": "Diagram Batang",
+      "prompt": "Data tinggi batang pengunjung perpustakaan SD: Senin 30 siswa, Selasa 45 siswa, Rabu 25 siswa, Kamis 40 siswa. Selisih pengunjung terbanyak dan tersedikit adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20 siswa",
+        "15 siswa",
+        "10 siswa",
+        "25 siswa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Terbanyak = Selasa (45 siswa), tersedikit = Rabu (25 siswa). Selisih = 45 - 25 = 20 siswa.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_010",
+      "topic": "Jumlah Data Tabel",
+      "prompt": "Hasil survei hobi siswa kelas 4: Membaca 8, Olahraga 12, Menggambar 6, Musik 4. Jumlah seluruh siswa yang disurvei adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "26 siswa",
+        "30 siswa",
+        "28 siswa",
+        "32 siswa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "8 + 12 + 6 + 4 = 30 siswa.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_011",
+      "topic": "Membaca Diagram Batang",
+      "prompt": "Data penjualan bakpia dalam 4 hari: Jumat 40 kotak, Sabtu 75 kotak, Minggu 85 kotak, Senin 50 kotak. Penjualan yang melebihi 60 kotak terjadi pada hari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jumat dan Senin",
+        "Sabtu dan Senin",
+        "Sabtu dan Minggu",
+        "Minggu dan Senin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Yang lebih dari 60 adalah Sabtu (75 kotak) dan Minggu (85 kotak).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_012",
+      "topic": "Luas Persegi Panjang",
+      "prompt": "Sebuah halaman rumah di Sewon berbentuk persegi panjang berukuran 15 m × 10 m. Luas halaman tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "50 m²",
+        "100 m²",
+        "125 m²",
+        "150 m²"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Luas = p × l = 15 × 10 = 150 m².",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_013",
+      "topic": "Luas Persegi",
+      "prompt": "Sebuah papan catur berbentuk persegi memiliki sisi 40 cm. Luas papan catur tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1.600 cm²",
+        "160 cm²",
+        "800 cm²",
+        "1.200 cm²"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Luas persegi = 40 × 40 = 1.600 cm².",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_014",
+      "topic": "Keliling Persegi Panjang",
+      "prompt": "Kain batik berukuran panjang 200 cm dan lebar 100 cm akan diberi renda di sekeliling tepinya. Panjang renda yang dibutuhkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "300 cm",
+        "600 cm",
+        "500 cm",
+        "20.000 cm"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keliling = 2 × (200 + 100) = 2 × 300 = 600 cm.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_015",
+      "topic": "Volume Baku",
+      "prompt": "Sebuah ember berisi 5 liter air. Air tersebut dituangkan ke dalam botol-botol berukuran 500 mL hingga habis. Banyak botol yang terisi penuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 botol",
+        "8 botol",
+        "10 botol",
+        "12 botol"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "5 liter = 5.000 mL. Banyak botol = 5.000 ÷ 500 = 10 botol.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_016",
+      "topic": "Volume Kubus Satuan",
+      "prompt": "Sebuah kubus besar tersusun rapi dari kubus satuan dengan panjang 3 satuan, lebar 3 satuan, dan tinggi 3 satuan. Volume kubus besar tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9 kubus satuan",
+        "18 kubus satuan",
+        "24 kubus satuan",
+        "27 kubus satuan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Volume = 3 × 3 × 3 = 27 kubus satuan.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_017",
+      "topic": "Jenis Sudut",
+      "prompt": "Sudut yang besarnya tepat 90 derajat seperti pada pojok buku tulis disebut sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siku-siku",
+        "Lancip",
+        "Tumpul",
+        "Lurus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sudut siku-siku besarnya tepat 90°. Sudut lancip kurang dari 90°, sedangkan sudut tumpul antara 90° dan 180°.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_018",
+      "topic": "Dekomposisi Bangun",
+      "prompt": "Sebuah bangun persegi panjang dapat dipotong menjadi dua bangun persegi yang sama besar jika ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Panjangnya tiga kali lebarnya",
+        "Panjangnya dua kali lebarnya",
+        "Panjangnya sama dengan lebarnya",
+        "Lebarnya lebih besar dari panjangnya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Misalnya persegi panjang berukuran 10 × 5 cm dapat dipotong tepat di tengah menjadi dua persegi berukuran 5 × 5 cm.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_019",
+      "topic": "Piktogram Setengah Gambar",
+      "prompt": "Pada piktogram penjualan buku, 1 gambar buku mewakili 10 eksemplar. Jika ada 3 gambar buku utuh dan 1 setengah gambar buku, jumlah buku yang terjual adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "30 eksemplar",
+        "32 eksemplar",
+        "35 eksemplar",
+        "40 eksemplar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "3 utuh = 30 eksemplar, setengah gambar = 5 eksemplar. Totalnya 30 + 5 = 35 eksemplar.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_020",
+      "topic": "Pecahan (Ulasan)",
+      "prompt": "Dari 24 buah apel, sebanyak 1/3 bagian diberikan kepada tetangga. Banyak apel yang tersisa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8 apel",
+        "12 apel",
+        "18 apel",
+        "16 apel"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "1/3 dari 24 = 8 apel diberikan. Sisanya = 24 - 8 = 16 apel.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_021",
+      "topic": "Modus Sederhana Data",
+      "prompt": "Nilai ulangan Matematika 7 siswa adalah: 80, 90, 80, 70, 80, 90, 100. Nilai yang paling sering muncul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "80",
+        "70",
+        "90",
+        "100"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Nilai 80 muncul 3 kali, 90 muncul 2 kali, 70 dan 100 masing-masing 1 kali.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_022",
+      "topic": "Ulasan Operasi Hitung",
+      "prompt": "Sebanyak 144 buku tulis dibagi rata kepada 6 kelas. Setiap kelas menerima ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "22 buku",
+        "24 buku",
+        "26 buku",
+        "28 buku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "144 ÷ 6 = (120 ÷ 6) + (24 ÷ 6) = 20 + 4 = 24 buku.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_023",
+      "topic": "Keliling Segi Banyak Beraturan",
+      "prompt": "Sebuah segi enam beraturan memiliki panjang sisi 11 cm. Keliling segi enam tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "44 cm",
+        "55 cm",
+        "66 cm",
+        "77 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Segi enam beraturan memiliki 6 sisi sama panjang. Keliling = 6 × 11 = 66 cm.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_024",
+      "topic": "Ulasan Pola Bilangan",
+      "prompt": "Suku berikutnya dari pola bilangan 4, 8, 16, 32, ... adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "40",
+        "48",
+        "56",
+        "64"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setiap bilangan dikalikan 2 dari bilangan sebelumnya. 32 × 2 = 64.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_mtk_s2_sas_025",
+      "topic": "Diagram Batang Selisih",
+      "prompt": "Jumlah siswa kelas 4A ada 28 anak dan kelas 4B ada 32 anak. Jika pada diagram batang setiap kotak skala bernilai 4 anak, tinggi batang kelas 4B adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8 kotak",
+        "7 kotak",
+        "6 kotak",
+        "9 kotak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "32 ÷ 4 = 8 kotak skala.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 2 DIY"
+    }
+  ]
+}

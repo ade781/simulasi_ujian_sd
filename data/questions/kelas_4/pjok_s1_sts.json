@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "pjok",
+  "subject_label": "PJOK",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_pjok_s1_sts_001",
+      "topic": "Permainan Bola Besar - Sepak Bola",
+      "prompt": "Bagian kaki yang biasa digunakan untuk menendang bola jarak pendek agar arahnya lebih akurat adalah kaki bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dalam",
+        "Tumit",
+        "Lutut",
+        "Ujung jari kaki"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kaki bagian dalam memiliki bidang sentuh lebar sehingga operan jarak pendek lebih terarah dan akurat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_002",
+      "topic": "Permainan Bola Besar - Sepak Bola",
+      "prompt": "Gerakan menghentikan laju bola yang datang dari arah teman dalam sepak bola disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dribbling",
+        "Controlling (mengontrol)",
+        "Heading",
+        "Shooting"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Controlling adalah teknik menghentikan atau mengontrol bola agar mudah dikuasai untuk langkah berikutnya.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_003",
+      "topic": "Permainan Bola Besar - Bola Voli",
+      "prompt": "Dalam permainan bola voli, pukulan awal untuk memulai permainan dari garis belakang lapangan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Smash",
+        "Blocking",
+        "Servis",
+        "Passing"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Servis adalah pukulan pembuka untuk memulai satu reli dalam permainan bola voli.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_004",
+      "topic": "Permainan Bola Besar - Bola Voli",
+      "prompt": "Posisi kedua lengan saat melakukan passing bawah dalam permainan bola voli adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ditekuk tinggi di atas kepala",
+        "Terbuka lebar ke samping",
+        "Diletakkan di pinggang",
+        "Lurus ke depan dan kedua telapak tangan dirapatkan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat passing bawah, kedua lengan diluruskan ke depan dengan tangan saling mengait agar bola memantul stabil.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_005",
+      "topic": "Permainan Bola Besar - Bola Basket",
+      "prompt": "Gerakan memantul-mantulkan bola ke lantai sambil berjalan atau berlari dalam bola basket disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dribbling (menggiring)",
+        "Shooting",
+        "Passing",
+        "Rebound"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dribbling dalam bola basket dilakukan dengan memantulkan bola menggunakan satu tangan secara terkendali.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_006",
+      "topic": "Permainan Bola Besar - Bola Basket",
+      "prompt": "Operan bola setinggi dada dalam permainan bola basket disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bounce pass",
+        "Chest pass",
+        "Overhead pass",
+        "Side pass"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Chest pass adalah operan cepat lurus setinggi dada menuju rekan satu tim.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_007",
+      "topic": "Permainan Bola Kecil - Kasti",
+      "prompt": "Berikut ini yang merupakan tiga teknik dasar dalam permainan bola kasti adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menendang, menyundul, dan menggiring",
+        "Servis, smash, dan blocking",
+        "Melempar, menangkap, dan memukul bola",
+        "Meluncur, bernapas, dan mengayun kaki"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Permainan kasti bertumpu pada gerak manipulatif melempar, menangkap, dan memukul bola kecil.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_008",
+      "topic": "Permainan Bola Kecil - Kasti",
+      "prompt": "Agar bola hasil lemparan dapat melaju tinggi jauh ke atas, jenis lemparan yang digunakan dalam kasti adalah lemparan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyusur tanah",
+        "Mendatar",
+        "Memantul",
+        "Melambung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lemparan melambung menghasilkan lintasan bola parabola tinggi untuk jarak jauh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_009",
+      "topic": "Permainan Bola Kecil - Kasti",
+      "prompt": "Alat yang digunakan untuk memukul bola dalam permainan kasti terbuat dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kayu",
+        "Besi berat",
+        "Kaca",
+        "Kertas karton"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tongkat pemukul kasti umumnya terbuat dari kayu ringan dan kuat dengan pegangan yang nyaman.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_010",
+      "topic": "Permainan Bola Kecil - Bulu Tangkis",
+      "prompt": "Bola ringan berbulu yang digunakan dalam permainan bulu tangkis disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bola tenis",
+        "Kok (shuttlecock)",
+        "Bola pingpong",
+        "Bola kasti"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Permainan bulu tangkis menggunakan raket dan kok (shuttlecock).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_011",
+      "topic": "Atletik Dasar - Jalan dan Lari",
+      "prompt": "Perbedaan utama antara gerak jalan dan gerak lari adalah pada saat melangkah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jalan dilakukan sambil melompat",
+        "Lari selalu dilakukan mundur",
+        "Pada jalan selalu ada kaki menyentuh tanah, sedangkan pada lari ada saat melayang",
+        "Jalan menggunakan dua tangan di tanah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saat berlari terdapat momen melayang di udara (kedua kaki tidak menyentuh tanah), sedangkan berjalan selalu ada tumpuan kaki.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_012",
+      "topic": "Atletik Dasar - Lari Cepat",
+      "prompt": "Jenis start yang digunakan dalam perlombaan lari jarak pendek (sprint) adalah start ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berdiri",
+        "Melayang",
+        "Duduk",
+        "Jongkok"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lari jarak pendek menggunakan start jongkok agar menghasilkan dorongan awal yang maksimal.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_013",
+      "topic": "Atletik Dasar - Lompat Jauh",
+      "prompt": "Saat mendarat di bak pasir pada latihan lompat jauh, sebaiknya menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kedua kaki secara bersamaan dengan lutut mengeper",
+        "Satu kaki lurus dan kaku",
+        "Bagian punggung terlebih dahulu",
+        "Kedua tangan menghadap belakang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mendarat dengan kedua kaki dan lutut ditekuk (mengeper) membantu meredam benturan dan mencegah cedera.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_014",
+      "topic": "Atletik Dasar - Lempar",
+      "prompt": "Gerakan menolak atau melempar bola/turbo ke depan melatih kekuatan otot ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Betis",
+        "Lengan dan bahu",
+        "Leher",
+        "Telapak kaki"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerak melempar memanfaatkan tenaga dorong otot lengan, bahu, dan tubuh bagian atas.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_015",
+      "topic": "Gerak Dasar - Lokomotor",
+      "prompt": "Kombinasi gerak lokomotor pada olahraga atletik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menekuk lutut di tempat",
+        "Memutar lengan di tempat",
+        "Berjalan lalu berlari dan melompat",
+        "Mengayun badan ke kanan dan kiri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Berjalan, berlari, dan melompat sama-sama menyebabkan tubuh berpindah tempat (gerak lokomotor).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_016",
+      "topic": "Gerak Dasar - Nonlokomotor",
+      "prompt": "Gerakan pemanasan berupa menekuk kepala, memutar bahu, dan membungkukkan badan di tempat termasuk gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lokomotor",
+        "Manipulatif",
+        "Akrobatik",
+        "Nonlokomotor"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gerak nonlokomotor adalah gerak yang tidak berpindah tempat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_017",
+      "topic": "Pencak Silat Dasar",
+      "prompt": "Posisi dasar pijakan kedua kaki untuk memperkuat keseimbangan dalam pencak silat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuda-kuda",
+        "Servis",
+        "Dribbling",
+        "Guling depan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kuda-kuda adalah sikap dasar kaki agar tubuh kokoh saat menyerang maupun bertahan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_018",
+      "topic": "Pencak Silat Dasar",
+      "prompt": "Seni bela diri tradisional asli Indonesia yang melatih ketangkasan, disiplin, dan budi pekerti adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karate",
+        "Pencak silat",
+        "Taekwondo",
+        "Judo"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pencak silat adalah warisan seni bela diri asli Nusantara.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_019",
+      "topic": "Pencak Silat Dasar",
+      "prompt": "Usaha pembelaan diri dengan cara menahan atau mengalihkan arah serangan lawan menggunakan lengan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tendangan",
+        "Pukulan",
+        "Tangkisan",
+        "Lompatan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tangkisan dilakukan dengan kontak langsung untuk menggagalkan atau mengalihkan serangan lawan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_020",
+      "topic": "Pemanasan & Pendinginan",
+      "prompt": "Tujuan utama melakukan pemanasan sebelum berolahraga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat badan cepat lelah",
+        "Menurunkan suhu tubuh secara drastis",
+        "Mempercepat rasa lapar",
+        "Menyiapkan otot dan persendian agar terhindar dari cedera"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pemanasan menaikkan suhu tubuh dan melenturkan otot sehingga risiko cedera berkurang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_021",
+      "topic": "Sportivitas",
+      "prompt": "Sikap yang harus ditunjukkan saat tim kita mengalami kekalahan dalam pertandingan olahraga di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menerima dengan lapang dada dan memberi selamat kepada tim pemenang",
+        "Menyalahkan wasit dengan marah-marah",
+        "Meninggalkan lapangan tanpa berjabat tangan",
+        "Mengejek teman satu tim sendiri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sportivitas berarti bermain jujur, menghormati lawan, dan menerima menang atau kalah dengan baik.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_022",
+      "topic": "Pendinginan",
+      "prompt": "Setelah selesai berolahraga berat, kegiatan yang sebaiknya dilakukan untuk mengembalikan detak jantung ke kondisi normal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langsung tidur terlentang di lapangan",
+        "Pendinginan (cooling down)",
+        "Minum es sebanyak-banyaknya sekaligus",
+        "Berlari sprint tambahan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pendinginan membantu menurunkan detak jantung perlahan dan mencegah kram otot.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_023",
+      "topic": "Aba-aba Start Jongkok",
+      "prompt": "Urutan aba-aba pada start jongkok lari jarak pendek adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lari, siap, bersedia",
+        "Siap, bersedia, ya",
+        "Bersedia, siap, ya",
+        "Maju, jalan, lari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aba-aba resmi start jongkok adalah 'Bersedia!', 'Siap!', dan 'Ya!' (atau bunyi peluit/pistol).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_024",
+      "topic": "Permainan Tradisional DIY",
+      "prompt": "Permainan tradisional seperti gobak sodor bermanfaat untuk melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kemampuan menggambar",
+        "Daya ingat hafalan saja",
+        "Keterampilan memasak",
+        "Kelincahan, kecepatan, dan kerja sama tim"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gobak sodor membutuhkan gerak lari lincah, strategi menghindari penjaga, dan kerja sama kelompok.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s1_sts_025",
+      "topic": "Pencak Silat Dasar",
+      "prompt": "Dalam pencak silat, arah langkah ke depan, belakang, kiri, dan kanan dikenal dengan istilah pola langkah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Empat penjuru",
+        "Lingkaran penuh",
+        "Lompat jauh",
+        "Acak tanpa aturan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola langkah dasar melatih kelincahan berpindah posisi ke empat arah penjuru.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

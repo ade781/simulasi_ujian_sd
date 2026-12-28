@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pjok",
+  "subject_label": "PJOK",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_pjok_s2_sas_001",
+      "topic": "Senam Lantai",
+      "prompt": "Alas empuk yang digunakan untuk menjaga keselamatan saat latihan senam lantai disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matras",
+        "Karpet tipis",
+        "Kardus",
+        "Tikar pandan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Matras meredam benturan saat melakukan gerakan senam lantai seperti guling depan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_002",
+      "topic": "Senam Lantai",
+      "prompt": "Pada gerakan guling depan (roll depan), bagian tubuh yang pertama menyentuh matras setelah telapak tangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dahi",
+        "Tengkuk (bagian belakang leher)",
+        "Hidung",
+        "Perut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menempelkan dagu ke dada membantu tengkuk menyentuh matras dengan aman saat mengguling.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_003",
+      "topic": "Senam Lantai",
+      "prompt": "Sikap kapal terbang dilakukan dengan menumpu berat badan pada ... kaki.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dua",
+        "Tidak ada",
+        "Satu",
+        "Tiga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sikap kapal terbang bertumpu pada satu kaki dengan badan membungkuk dan satu kaki diangkat lurus ke belakang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_004",
+      "topic": "Senam Lantai",
+      "prompt": "Gerakan menumpu dengan kedua tangan dan kaki membentuk lengkungan seperti jembatan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Push-up",
+        "Sit-up",
+        "Lompat jongkok",
+        "Kayang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kayang melatih kelenturan otot punggung dan kekuatan lengan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_005",
+      "topic": "Aktivitas Gerak Berirama",
+      "prompt": "Senam yang dilakukan mengikuti iringan musik atau hitungan teratur disebut senam ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Irama (ritmik)",
+        "Lantai bebas",
+        "Atletik",
+        "Bela diri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Senam irama menekankan keserasian antara gerak tubuh dengan ketukan atau musik.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_006",
+      "topic": "Aktivitas Gerak Berirama",
+      "prompt": "Berikut ini yang merupakan alat pendukung yang sering digunakan dalam senam irama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Raket dan kok",
+        "Pita, simpai, atau bola",
+        "Tongkat kasti",
+        "Matras tebal"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Senam irama dapat dilakukan tanpa alat maupun memakai simpai (hulahoop), pita, dan bola.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_007",
+      "topic": "Aktivitas Gerak Berirama",
+      "prompt": "Gerakan melangkahkan kaki ke kanan dan ke kiri secara bergantian sesuai irama disebut langkah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melompat jauh",
+        "Lari cepat",
+        "Langkah samping",
+        "Guling belakang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Langkah samping adalah gerak dasar sederhana yang umum dipakai pada senam irama siswa SD.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_008",
+      "topic": "Aktivitas Gerak Berirama",
+      "prompt": "Manfaat mengikuti senam pagi bersama di halaman sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat badan lemas sepanjang hari",
+        "Menambah rasa kantuk di kelas",
+        "Mengurangi konsentrasi belajar",
+        "Membuat tubuh segar, sehat, dan bersemangat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Senam pagi melancarkan peredaran darah sehingga siswa lebih siap belajar.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_009",
+      "topic": "Aktivitas Air (Renang)",
+      "prompt": "Sebelum masuk ke kolam renang, kita wajib melakukan ... terlebih dahulu.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemanasan dan membilas tubuh",
+        "Makan porsi besar",
+        "Lari di tepi kolam yang licin",
+        "Langsung menyelam ke dasar kolam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pemanasan mencegah kram otot di air, dan membilas tubuh menjaga kebersihan air kolam.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_010",
+      "topic": "Aktivitas Air (Renang)",
+      "prompt": "Aturan keselamatan penting saat berada di sekitar kolam renang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling mendorong teman ke dalam air",
+        "Tidak berlarian di tepi kolam yang licin",
+        "Berenang tanpa pengawasan guru atau orang dewasa",
+        "Makan permen karet sambil berenang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lantai kolam renang yang basah sangat licin dan berbahaya jika dipakai berlarian.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_011",
+      "topic": "Aktivitas Air (Renang)",
+      "prompt": "Alat bantu renang yang sering digunakan pemula untuk latihan mengambang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bola besi",
+        "Sepatu olahraga",
+        "Pelampung atau papan luncur",
+        "Tongkat kayu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pelampung dan papan luncur membantu tubuh tetap terapung saat belajar gerakan kaki.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_012",
+      "topic": "Aktivitas Air (Renang)",
+      "prompt": "Latihan dasar renang yang bertujuan membuat tubuh bergerak maju lurus di permukaan air dengan kedua tangan di depan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyelam",
+        "Berjalan mundur",
+        "Lompat indah",
+        "Meluncur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Meluncur adalah teknik dasar penting untuk menguasai berbagai gaya renang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_013",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Permainan gerobak dorong bersama teman bermanfaat untuk melatih kekuatan otot ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lengan dan bahu",
+        "Telinga",
+        "Jari kaki saja",
+        "Rahang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat berjalan dengan tangan dalam permainan gerobak dorong, otot lengan dan bahu bekerja keras.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_014",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Berlari santai mengelilingi lapangan selama beberapa menit melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kekuatan leher",
+        "Daya tahan jantung dan paru-paru",
+        "Kelenturan jari",
+        "Ketajaman mata"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Joging teratur meningkatkan daya tahan kardiorespirasi (jantung dan paru-paru).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_015",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Latihan lompat tali (skipping) sangat baik untuk melatih kekuatan otot tungkai dan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengkuk",
+        "Siku",
+        "Koordinasi gerak tangan dan kaki",
+        "Kelopak mata"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lompat tali menuntut ketepatan ayunan tangan memutar tali dengan waktu lompatan kaki.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_016",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Kegiatan membuang waktu luang dengan aktivitas ringan yang menyenangkan dan tidak melelahkan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bekerja lembur",
+        "Bergadang",
+        "Berlari maraton",
+        "Rekreasi atau istirahat aktif"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rekreasi menyegarkan pikiran sehingga semangat belajar kembali meningkat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_017",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Contoh sumber makanan yang mengandung protein untuk membantu pertumbuhan tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telur, ikan, tahu, dan tempe",
+        "Permen dan gulali",
+        "Garam dapur saja",
+        "Air es"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Protein membantu membangun sel-sel tubuh dan sangat penting bagi masa pertumbuhan anak.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_018",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Menggosok gigi secara teratur paling baik dilakukan pada waktu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siang hari saja",
+        "Setelah makan pagi dan sebelum tidur malam",
+        "Seminggu sekali",
+        "Setelah bangun tidur saja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menyikat gigi minimal dua kali sehari mencegah gigi berlubang dan bau mulut.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_019",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Dampak buruk jika seorang anak sering jajan makanan terbuka yang dihinggapi lalat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Badan menjadi lebih kuat",
+        "Mata semakin sehat",
+        "Mudah sakit perut atau diare",
+        "Gigi semakin putih"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lalat dapat membawa kuman penyakit yang mencemari makanan terbuka.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_020",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Setelah bermain di lapangan hingga berkeringat banyak, hal yang tepat dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langsung tidur di sofa",
+        "Tidak pernah mengganti baju",
+        "Langsung minum air sangat dingin sambil berlari",
+        "Beristirahat sebentar lalu membersihkan diri dan ganti baju"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengganti pakaian basah karena keringat mencegah kulit gatal dan menjaga tubuh tetap sehat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_021",
+      "topic": "Senam Lantai",
+      "prompt": "Latihan berjalan di atas balok titian sempit berguna untuk melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keseimbangan dan keberanian",
+        "Kecepatan melempar",
+        "Kekuatan memukul",
+        "Kelenturan jari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Balok titian melatih fokus, keseimbangan dinamis, dan kepercayaan diri.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_022",
+      "topic": "Permainan Beregu",
+      "prompt": "Saat bermain estafet lari bersama teman satu regu, kunci utama agar bisa memenangkan lomba adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjatuhkan tongkat berulang kali",
+        "Kecepatan berlari dan kekompakan mengoper tongkat",
+        "Berhenti di tengah lintasan",
+        "Mengganggu pelari tim lawan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Estafet membutuhkan kecepatan sekaligus kerja sama tim yang baik saat pergantian tongkat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_023",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Karbohidrat yang memberi tenaga utama bagi tubuh anak terdapat dalam makanan seperti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air putih dan garam",
+        "Minyak goreng saja",
+        "Nasi, roti, jagung, dan kentang",
+        "Obat vitamin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Karbohidrat berfungsi sebagai sumber energi utama untuk belajar dan bermain.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_024",
+      "topic": "Aktivitas Air (Renang)",
+      "prompt": "Bagian tubuh yang digunakan untuk menggerakkan badan saat berenang gaya bebas di air adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kepala saja",
+        "Hidung dan telinga",
+        "Siku saja",
+        "Kayuhan lengan dan tendangan kaki"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kombinasi kayuhan tangan dan gerakan kaki naik turun mendorong tubuh melaju di air.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s2_sas_025",
+      "topic": "Kesehatan dan Pola Hidup Sehat",
+      "prompt": "Lingkungan sekolah yang sehat harus memiliki saluran air lancar serta banyak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tempat sampah tertutup dan pepohonan hijau",
+        "Tumpukan sampah plastik di sudut kelas",
+        "Genangan air kotor",
+        "Asap pembakaran setiap pagi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pepohonan menghasilkan udara segar dan tempat sampah tertutup mencegah munculnya penyakit.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bind_s2_sas_001",
+      "topic": "Membedakan Fakta dan Opini",
+      "prompt": "Kalimat berikut yang merupakan FAKTA adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kabupaten Bantul berada di Provinsi Daerah Istimewa Yogyakarta.",
+        "Gudeg adalah makanan paling enak di seluruh dunia.",
+        "Pantai Parangtritis tampak sangat menakutkan saat sore.",
+        "Menurutku, warna biru lebih bagus daripada merah."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Fakta adalah hal yang benar-benar terjadi dan dapat dibuktikan kebenarannya. Letak geografis Bantul dapat dibuktikan pada peta.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_002",
+      "topic": "Membedakan Fakta dan Opini",
+      "prompt": "Kalimat berikut yang merupakan OPINI (pendapat) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air mendidih pada suhu 100 derajat Celsius.",
+        "Bermain layang-layang lebih menyenangkan daripada bersepeda.",
+        "Satu minggu terdiri atas tujuh hari.",
+        "Ibu kota Indonesia saat ini adalah Jakarta."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Opini berisi perasaan, penilaian, atau pendapat pribadi yang bisa berbeda bagi setiap orang.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_003",
+      "topic": "Surat Pribadi",
+      "prompt": "Bagian pembuka yang tepat untuk surat pribadi kepada sahabat yang tinggal di luar kota adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dengan hormat, bersama surat ini kami mengundang Bapak.",
+        "Demikian surat ini saya buat.",
+        "Halo, Dita! Apa kabarmu di sana? Semoga sehat selalu, ya.",
+        "Hormat kami, Panitia Lomba."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Surat pribadi kepada teman sebaya menggunakan bahasa yang santai, akrab, dan sopan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_004",
+      "topic": "Teks Sejarah Daerah",
+      "prompt": "Nenek moyang kita sering menuliskan kisah masa lalu daerahnya secara turun-temurun agar generasi muda dapat mengenal ... bangsa. Kata yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kerugian",
+        "kesalahan",
+        "kebosanan",
+        "sejarah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kisah masa lalu daerah disebut sejarah.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_005",
+      "topic": "Paragraf Deduktif",
+      "prompt": "Bacalah paragraf berikut!\n\"Air putih sangat penting bagi kesehatan tubuh kita. Air membantu melancarkan pencernaan dan menjaga suhu tubuh tetap stabil. Kurang minum air putih dapat membuat kita cepat lelah dan sulit berkonsentrasi.\"\n\nBerdasarkan letak kalimat utamanya, paragraf tersebut termasuk paragraf ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Deduktif",
+        "Induktif",
+        "Naratif",
+        "Dialog"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat utama berada di awal paragraf (\"Air putih sangat penting bagi kesehatan tubuh kita\"), sehingga disebut paragraf deduktif.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_006",
+      "topic": "Teks Kesehatan Tubuh",
+      "prompt": "Gejala ketika tubuh kehilangan terlalu banyak cairan sehingga terasa lemas dan haus disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alergi",
+        "Dehidrasi",
+        "Obesitas",
+        "Sariawan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dehidrasi adalah kondisi tubuh kekurangan cairan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_007",
+      "topic": "Swasunting Kalimat",
+      "prompt": "Kalimat \"Kemarin hari Minggu Budi dan keluarganya pergi jalan-jalan ke Kebun Buah Mangunan.\" dapat dipersingkat menjadi kalimat efektif yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kemarin Minggu Budi pergi jalan-jalan.",
+        "Budi dan keluarga kemarin pergi hari Minggu ke Mangunan.",
+        "Minggu kemarin, Budi dan keluarganya berwisata ke Kebun Buah Mangunan.",
+        "Pada kemarin hari Minggu Budi pergi ke Mangunan."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat \"Minggu kemarin, Budi dan keluarganya berwisata ke Kebun Buah Mangunan.\" ringkas, jelas, dan tidak boros kata.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_008",
+      "topic": "Majas Personifikasi",
+      "prompt": "Kalimat \"Ombak di Pantai Kuwaru berlari-lari mengejar kakiku.\" bermakna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ombak benar-benar memiliki kaki",
+        "Pantai Kuwaru tidak memiliki air",
+        "Orang-orang sedang lomba lari",
+        "Ombak bergerak cepat menuju bibir pantai mendekati kaki"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Personifikasi menggambarkan gerakan ombak yang bergulung cepat ke daratan seolah-olah berlari mengejar.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_009",
+      "topic": "Diksi Puisi",
+      "prompt": "Lengkapi baris puisi berikut agar berima akhir \"-a\":\n\"Mentari bersinar di pagi ceria,\nMenyambut senyum seluruh ...\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dunia",
+        "langit",
+        "awan",
+        "bunga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata \"ceria\" dan \"dunia\" memiliki akhiran bunyi vokal \"-ia\" yang serasi.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_010",
+      "topic": "Konjungsi Antarkalimat",
+      "prompt": "Masyarakat Yogyakarta hidup dari beragam suku dan agama. ..., kerukunan antarwarga tetap terjaga dengan baik. Konjungsi yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oleh karena itu",
+        "Meskipun demikian",
+        "Selanjutnya",
+        "Selain itu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Konjungsi \"Meskipun demikian\" menyatakan hubungan pertentangan yang tetap menghasilkan kerukunan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_011",
+      "topic": "Menentukan Topik Teks",
+      "prompt": "Teks yang menjelaskan ciri-ciri candi, lokasi berdirinya, dan peninggalan kerajaan masa lalu membahas topik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Olahraga tradisional",
+        "Resep masakan daerah",
+        "Peninggalan sejarah",
+        "Kesehatan gigi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Candi dan kerajaan masa lalu merupakan bagian dari peninggalan sejarah.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_012",
+      "topic": "Penulisan Daftar Barang",
+      "prompt": "Penggunaan tanda koma yang tepat dalam perincian adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rani membawa pensil penghapus, dan penggaris.",
+        "Rani membawa pensil, penghapus dan, penggaris.",
+        "Rani, membawa pensil, penghapus, dan penggaris.",
+        "Rani membawa pensil, penghapus, dan penggaris."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Koma memisahkan setiap unsur perincian, termasuk sebelum kata \"dan\" untuk lebih dari dua unsur.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_013",
+      "topic": "Penggunaan Awalan ke- dan di-",
+      "prompt": "Penulisan awalan \"di-\" pada kata kerja pasif yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ditanam",
+        "di tanam",
+        "di-tanam",
+        "diTanam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Awalan \"di-\" yang melekat pada kata kerja (tanam -> ditanam) wajib ditulis serangkai.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_014",
+      "topic": "Menanggapi Isi Teks",
+      "prompt": "Dalam sebuah teks diceritakan bahwa banyak anak membuang sampah ke selokan sehingga terjadi banjir saat hujan deras. Tanggapan yang paling bijak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Biar saja, nanti airnya kering sendiri.",
+        "Sebaiknya kita membuang sampah di tempat sampah agar selokan tidak tersumbat.",
+        "Hujan deras memang selalu menyenangkan.",
+        "Kita tidak perlu membersihkan selokan."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tanggapan positif dan solutif mengajak menjaga kebersihan saluran air untuk mencegah banjir.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_015",
+      "topic": "Bagian Surat Undangan",
+      "prompt": "Informasi penting yang WAJIB ada pada surat undangan ulang tahun atau kegiatan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nama hewan peliharaan pengirim",
+        "Daftar harga makanan di kantin",
+        "Hari, tanggal, waktu, dan tempat acara",
+        "Cerita pengalaman liburan tahun lalu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Penerima undangan memerlukan informasi jelas mengenai kapan dan di mana acara dilaksanakan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_016",
+      "topic": "Simpulan Cerita",
+      "prompt": "Meski berasal dari keluarga sederhana, Sari tidak pernah malu. Ia rajin belajar di rumah dan membantu ibunya sepulang sekolah. Akhirnya Sari meraih peringkat pertama di kelasnya. Simpulan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sari sering membolos sekolah",
+        "Kesederhanaan menghalangi seseorang berprestasi",
+        "Sari tidak mau membantu orang tuanya",
+        "Kerja keras dan kerajinan membawa keberhasilan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ketekunan belajar dan bakti kepada orang tua mengantarkan Sari meraih prestasi.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_017",
+      "topic": "Makna Kata Serapan",
+      "prompt": "Kata \"transmigrasi\" dalam teks sejarah perpindahan penduduk memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perpindahan penduduk dari daerah padat ke daerah jarang penduduk",
+        "Pertukaran barang dagangan antarnegara",
+        "Perjalanan wisata ke luar negeri",
+        "Pengiriman surat melalui pos"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Transmigrasi adalah program perpindahan penduduk antarpulau untuk pemerataan penduduk.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_018",
+      "topic": "Kalimat Langsung ke Tidak Langsung",
+      "prompt": "Bentuk kalimat tidak langsung dari \"Ayah berkata, 'Jangan lupa mengunci pintu!'\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayah berkata bahwa jangan lupa pintu.",
+        "Ayah berpesan agar tidak lupa mengunci pintu.",
+        "Ayah bertanya apakah pintu dikunci.",
+        "Ayah menjawab bahwa pintu terkunci."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat perintah langsung diubah menjadi kalimat tidak langsung menggunakan kata \"berpesan agar\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_019",
+      "topic": "Akronim/Singkatan",
+      "prompt": "Kepanjangan dari singkatan \"DIY\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daerah Industri Yogyakarta",
+        "Dinas Informasi Yogyakarta",
+        "Daerah Istimewa Yogyakarta",
+        "Desa Indah Yogyakarta"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "DIY merupakan singkatan resmi dari Provinsi Daerah Istimewa Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_020",
+      "topic": "Penggunaan Tanda Titik",
+      "prompt": "Penulisan tanda titik (.) yang benar terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rapat dimulai pukul 09,00 WIB.",
+        "Siapa namamu.",
+        "Ayo kita berangkat sekarang.",
+        "Rapat dimulai pukul 09.00 WIB."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda titik memisahkan jam dan menit (09.00) serta mengakhiri kalimat berita.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_021",
+      "topic": "Teks Deskripsi Tempat",
+      "prompt": "Bacalah kutipan: \"Pagi itu kabut tipis menyelimuti puncak perbukitan. Dari kejauhan tampak hamparan sawah hijau berpetak-petak.\" Indra yang paling dominan digunakan penulis adalah indra ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penglihatan",
+        "Pendengaran",
+        "Pengecapan",
+        "Penciuman"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata \"tampak\", \"kabut tipis\", dan \"hamparan sawah hijau\" berkaitan dengan indra penglihatan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_022",
+      "topic": "Majas Hiperbola Sederhana",
+      "prompt": "Kalimat \"Suara teriakan penonton itu menggelegar membelah angkasa.\" merupakan ungkapan berlebihan yang menunjukkan bahwa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penonton sangat sepi",
+        "Teriakan penonton terdengar sangat keras",
+        "Langit benar-benar terbelah dua",
+        "Suara penonton berbisik pelan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gaya bahasa hiperbola melebih-lebihkan kenyataan untuk menekankan betapa kerasnya suara penonton.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_023",
+      "topic": "Paragraf Padu",
+      "prompt": "Kalimat yang TIDAK padu pada paragraf tentang kebersihan kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setiap hari siswa melaksanakan piket kelas.",
+        "Meja dan kursi ditata dengan rapi.",
+        "Kemarin saya menonton film kartun di rumah.",
+        "Lantai kelas disapu hingga bebas dari debu."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat tentang menonton film kartun di rumah tidak berkaitan dengan topik kebersihan kelas.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_024",
+      "topic": "Kosa Kata Baku",
+      "prompt": "Pasangan kata yang keduanya merupakan kata baku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "apotik dan aktifitas",
+        "ijin dan nasehat",
+        "caberawit dan kwitansi",
+        "apotek dan aktivitas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bentuk baku dalam KBBI adalah \"apotek\", \"aktivitas\", \"izin\", \"nasihat\", dan \"kuitansi\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sas_025",
+      "topic": "Menentukan Judul Bacaan",
+      "prompt": "Sebuah teks menjelaskan cara mencuci tangan dengan sabun, menggosok sela jari, membilas air mengalir, dan mengeringkannya. Judul yang paling sesuai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langkah Mencuci Tangan yang Benar",
+        "Bahaya Air Kotor di Sungai",
+        "Jenis-Jenis Sabun Mandi Wangi",
+        "Sejarah Kamar Mandi Modern"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Judul harus singkat dan merangkum keseluruhan isi teks, yaitu langkah-langkah mencuci tangan dengan benar.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    }
+  ]
+}

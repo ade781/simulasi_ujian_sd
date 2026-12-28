@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ipas_s1_sas_001",
+      "topic": "Transformasi Energi",
+      "prompt": "Perubahan energi yang terjadi pada kipas angin ketika dihubungkan ke listrik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi listrik menjadi energi gerak",
+        "Energi listrik menjadi energi cahaya",
+        "Energi gerak menjadi energi panas",
+        "Energi kimia menjadi energi bunyi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kipas angin menggunakan arus listrik untuk memutar baling-balingnya sehingga menghasilkan energi gerak.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_002",
+      "topic": "Transformasi Energi",
+      "prompt": "Alat rumah tangga berikut yang mengubah energi listrik menjadi energi panas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Televisi dan radio",
+        "Setrika listrik dan penanak nasi (rice cooker)",
+        "Blender dan bor listrik",
+        "Lampu senter dan bel rumah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setrika dan rice cooker memanfaatkan listrik untuk menghasilkan panas guna merapikan pakaian atau menanak nasi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_003",
+      "topic": "Energi Kimia",
+      "prompt": "Makanan yang kita makan mengandung energi ... yang diubah tubuh menjadi energi gerak dan panas.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Listrik",
+        "Magnet",
+        "Kimia",
+        "Cahaya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Makanan menyimpan energi kimia yang diolah tubuh saat beraktivitas.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_004",
+      "topic": "Energi Bunyi",
+      "prompt": "Ketika seseorang memetik senar gitar, terjadi perubahan energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi panas menjadi cahaya",
+        "Energi listrik menjadi bunyi",
+        "Energi cahaya menjadi gerak",
+        "Energi gerak menjadi bunyi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Getaran dari gerakan memetik senar menghasilkan gelombang bunyi yang kita dengar.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_005",
+      "topic": "Sumber Energi Terbarukan",
+      "prompt": "Di kawasan Pantai Baru Bantul terdapat kincir angin dan panel surya yang memanfaatkan energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi terbarukan (angin dan cahaya matahari)",
+        "Energi fosil (batu bara dan minyak bumi)",
+        "Energi nuklir",
+        "Energi gas alam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angin dan sinar matahari adalah sumber energi terbarukan yang melimpah, ramah lingkungan, dan tidak cepat habis.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_006",
+      "topic": "Sumber Energi Tak Terbarukan",
+      "prompt": "Contoh sumber energi yang dapat habis jika terus-menerus dipakai dan memerlukan jutaan tahun untuk terbentuk kembali adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cahaya matahari",
+        "Batu bara dan minyak bumi",
+        "Aliran air sungai",
+        "Angin laut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Minyak bumi dan batu bara berasal dari fosil purba sehingga termasuk energi tak terbarukan.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_007",
+      "topic": "Energi Listrik dari Baterai",
+      "prompt": "Di dalam batu baterai senter tersimpan energi ... yang saat dinyalakan berubah menjadi energi listrik lalu cahaya.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gerak",
+        "Bunyi",
+        "Kimia",
+        "Pegas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Baterai menyimpan energi kimia yang berubah menjadi listrik saat rangkaian terhubung.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_008",
+      "topic": "Pengaruh Gaya terhadap Benda",
+      "prompt": "Seorang perajin gerabah di Kasongan membentuk segumpal tanah liat menjadi vas bunga yang indah. Hal ini membuktikan bahwa gaya dapat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengubah warna benda",
+        "Membuat benda menghilang",
+        "Mengubah wujud benda menjadi gas",
+        "Mengubah bentuk benda"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tekanan tangan perajin (gaya otot) mengubah bentuk tanah liat yang semula gumpalan menjadi vas bunga.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_009",
+      "topic": "Pengaruh Gaya terhadap Gerak",
+      "prompt": "Saat penjaga gawang menangkap bola yang melaju kencang ke arah gawang, gaya yang diberikannya membuat benda yang bergerak menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berhenti (diam)",
+        "Berubah menjadi cairan",
+        "Berputar lebih cepat",
+        "Meledak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gaya tangkapan menghentikan gerak bola yang semula melaju cepat.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_010",
+      "topic": "Energi Cahaya",
+      "prompt": "Sumber energi cahaya dan panas terbesar bagi kehidupan di bumi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan",
+        "Matahari",
+        "Api unggun",
+        "Lampu jalan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matahari memancarkan cahaya dan panas alami yang menopang fotosintesis, cuaca, dan kehidupan di bumi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_011",
+      "topic": "Penghematan Energi",
+      "prompt": "Tindakan paling tepat untuk menghemat energi listrik di siang hari saat cuaca cerah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalakan semua lampu kamar agar lebih terang",
+        "Menyetel AC pada suhu paling dingin sambil membuka jendela",
+        "Membuka gorden agar cahaya matahari masuk dan mematikan lampu",
+        "Menyalakan televisi meskipun tidak ada yang menonton"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Memanfaatkan cahaya matahari alami mengurangi pemakaian lampu listrik di siang hari.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_012",
+      "topic": "Perubahan Energi pada Fotosintesis",
+      "prompt": "Saat tumbuhan berfotosintesis, terjadi perubahan energi cahaya matahari menjadi energi ... yang disimpan dalam bentuk makanan (glukosa/pati).",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bunyi",
+        "Listrik",
+        "Gerak",
+        "Kimia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Fotosintesis mengubah energi cahaya matahari menjadi energi kimia di dalam daun.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_013",
+      "topic": "Alat Musik dan Bunyi",
+      "prompt": "Gamelan Jawa seperti saron dan gong menghasilkan bunyi ketika dipukul. Bagian yang menghasilkan bunyi pada alat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bilah atau logam yang bergetar",
+        "Udara yang membeku",
+        "Tali senar yang putus",
+        "Baterai di dalamnya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semua sumber bunyi berasal dari benda yang bergetar.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_014",
+      "topic": "Panel Surya",
+      "prompt": "Panel surya yang dipasang di atap rumah berfungsi mengubah energi cahaya matahari menjadi energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gerak",
+        "Listrik",
+        "Kimia baterai",
+        "Magnet"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sel surya (fotovoltaik) menangkap sinar matahari dan mengubahnya menjadi arus listrik.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_015",
+      "topic": "Gaya Magnet pada Kompas",
+      "prompt": "Jarum kompas selalu menunjuk arah utara dan selatan bumi karena memanfaatkan sifat gaya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gesek",
+        "Pegas",
+        "Magnet",
+        "Otot"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jarum kompas adalah magnet ringan yang tertarik oleh medan magnet bumi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_016",
+      "topic": "Perubahan Wujud Zat (Ulasan)",
+      "prompt": "Ketika air dingin dituangkan ke gelas kaca, muncul titik-titik air di bagian luar gelas. Penyebabnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air menembus dinding kaca gelas",
+        "Es batu menguap keluar",
+        "Gelas kaca mencair karena dingin",
+        "Uap air di udara sekitar gelas mengembun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Udara di luar gelas mengandung uap air yang mendingin saat menyentuh dinding gelas lalu berubah menjadi titik-titik air (mengembun).",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_017",
+      "topic": "Fungsi Daun (Ulasan)",
+      "prompt": "Lubang-lubang sangat kecil di permukaan daun yang berfungsi untuk pertukaran gas oksigen dan karbon dioksida disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Stomata",
+        "Akar serabut",
+        "Mahkota",
+        "Kelopak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Stomata (mulut daun) adalah tempat keluar masuknya gas selama fotosintesis dan pernapasan tumbuhan.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_018",
+      "topic": "Energi Gerak Menjadi Listrik",
+      "prompt": "Pembangkit Listrik Tenaga Air (PLTA) memanfaatkan derasnya aliran air untuk memutar turbin. Perubahan energi yang terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Listrik menjadi gerak",
+        "Gerak menjadi listrik",
+        "Panas menjadi cahaya",
+        "Bunyi menjadi gerak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Energi gerak air memutar turbin dan generator sehingga menghasilkan energi listrik.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_019",
+      "topic": "Gaya Gesek Merugikan",
+      "prompt": "Berikut ini merupakan contoh gaya gesek yang merugikan dalam kehidupan sehari-hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rem sepeda membantu menghentikan sepeda",
+        "Penghapus membersihkan coretan pensil",
+        "Ban sepeda menjadi gundul (aus) karena sering bergesekan dengan aspal",
+        "Sandal tidak mudah terpeleset di lantai basah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gesekan terus-menerus antara ban dan aspal membuat permukaan ban terkikis dan cepat aus.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_020",
+      "topic": "Sifat Cahaya",
+      "prompt": "Cahaya matahari dapat masuk ke dalam kamar melalui jendela kaca bening. Hal ini menunjukkan bahwa cahaya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak dapat merambat",
+        "Hanya bisa berbelok",
+        "Membutuhkan kabel listrik",
+        "Dapat menembus benda bening"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kaca bening, air jernih, dan plastik transparan adalah benda bening yang dapat ditembus cahaya.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_021",
+      "topic": "Energi Panas",
+      "prompt": "Saat kamu menggosok-gosokkan kedua telapak tangan dengan cepat, tangan terasa hangat. Peristiwa ini menunjukkan perubahan energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi gerak menjadi energi panas",
+        "Energi panas menjadi energi gerak",
+        "Energi listrik menjadi energi panas",
+        "Energi cahaya menjadi energi bunyi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gesekan dari gerakan kedua tangan menghasilkan energi panas.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_022",
+      "topic": "Bagian Tumbuhan Penyimpan Cadangan Makanan",
+      "prompt": "Tumbuhan yang menyimpan cadangan makanannya di bagian akar (umbi akar) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tebu dan sagu",
+        "Singkong dan wortel",
+        "Padi dan jagung",
+        "Mangga dan pepaya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Singkong dan wortel adalah contoh umbi akar, sedangkan tebu menyimpan cadangan makanan di batang.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_023",
+      "topic": "Energi Listrik dan Keamanan",
+      "prompt": "Mengapa kita tidak boleh menyentuh stopkontak listrik dengan tangan yang masih basah?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar stopkontak tidak berkarat",
+        "Agar air tidak menguap",
+        "Karena air dapat menghantarkan listrik sehingga berisiko tersetrum",
+        "Agar lampu tidak menyala terlalu terang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air (terutama yang mengandung mineral) adalah penghantar listrik yang dapat menyebabkan sengatan listrik berbahaya.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_024",
+      "topic": "Penggunaan Energi Angin",
+      "prompt": "Alat permainan tradisional berikut yang dapat bergerak karena memanfaatkan energi angin adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelereng",
+        "Congklak",
+        "Gasing tali",
+        "Layang-layang dan kincir kertas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tiupan angin mendorong permukaan layang-layang sehingga terbang dan memutar baling-baling kincir kertas.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sas_025",
+      "topic": "Massa Benda",
+      "prompt": "Pernyataan yang tepat tentang perbedaan benda padat dan gas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benda padat memiliki bentuk dan volume tetap, sedangkan gas mengisi seluruh ruangan",
+        "Benda padat tidak memiliki massa, sedangkan gas sangat berat",
+        "Benda padat selalu berbentuk cair, sedangkan gas selalu berwarna",
+        "Gas tidak menempati ruang sama sekali"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Partikel benda padat tersusun rapat sehingga bentuk/volumenya tetap, sedangkan partikel gas bergerak bebas mengisi wadah.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 1 DIY"
+    }
+  ]
+}

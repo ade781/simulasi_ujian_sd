@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bjw_s1_sts_001",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen ketemu bapak utawa ibu guru ing wayah awan, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng siang",
+        "Sugeng enjang",
+        "Sugeng sonten",
+        "Sugeng dalu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Sugeng siang' tegese selamat siang, diucapake nalika ketemu ing wayah awan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_002",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Tembung krama alus saka tembung 'turu' kanggo wong tuwa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tangi",
+        "Sare",
+        "Lenggah",
+        "Dhahar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Basa krama inggile 'turu' yaiku 'sare'. Tuladha: Simbah sampun sare.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_003",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Bapak lagi mangan ing ruang makan. Yen diowahi dadi basa krama alus yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bapak lagi nedha ing ruang makan",
+        "Bapak saweg ngombe ing ruang makan",
+        "Bapak saweg dhahar ing ruang makan",
+        "Bapak sampun sare ing kamar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kanggo wong tuwa, tembung 'mangan' diowahi dadi 'dhahar', lan 'lagi' dadi 'saweg'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_004",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen matur marang ibu guru kudu nganggo basa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ngoko kasar",
+        "Ngoko lugu",
+        "Basa gaul",
+        "Krama alus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Basa krama alus digunakake kanggo ngurmati wong sing luwih tuwa, kaya guru lan wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_005",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Nalika nindakake kaluputan marang kanca, becike kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nyuwun pangapunten",
+        "Matur nuwun",
+        "Sugeng rawuh",
+        "Sugeng tindak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Nyuwun pangapunten' tegese minta maaf, diucapake nalika nduweni salah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_006",
+      "topic": "Kosakata Jawa",
+      "prompt": "Perangane awak ing ngisor iki kanggo ndeleng yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuping",
+        "Mripat",
+        "Irung",
+        "Tangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mripat (krama inggil: paningal) yaiku perangane awak kanggo ndeleng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_007",
+      "topic": "Kosakata Jawa",
+      "prompt": "Basa krama inggile 'sikil' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Asta",
+        "Paningal",
+        "Suku utawa ampeyan",
+        "Talingan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Krama aluse 'sikil' yaiku 'suku' utawa 'ampeyan'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_008",
+      "topic": "Kosakata Jawa",
+      "prompt": "Anak pitik arane ..., dene anak kucing arane ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pedhet - cempe",
+        "Piyik - meri",
+        "Gudel - belo",
+        "Kuthuk - cemeng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Arane anak kewan: anak pitik = kuthuk, anak kucing = cemeng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_009",
+      "topic": "Kosakata Jawa",
+      "prompt": "Swarane sapi iku ..., dene swarane wedhus iku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mbengah - mbek",
+        "Kluruk - meong",
+        "Nggonggong - mbek",
+        "Mbengah - kluruk"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sapi swarane mbengah (emooh), dene wedhus swarane mbek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_010",
+      "topic": "Kosakata Jawa",
+      "prompt": "Krama inggile 'tangan' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mustaka",
+        "Asta",
+        "Waja",
+        "Grana"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Asta' iku basa krama inggile 'tangan'. Dene 'mustaka' tegese sirah, 'grana' tegese irung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_011",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Ing Kabupaten Bantul ana papan wisata pesisir sing misuwur, yaiku Pantai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuta",
+        "Pangandaran",
+        "Parangtritis",
+        "Ancol"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis dumunung ing Kabupaten Bantul, Daerah Istimewa Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_012",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Sentra kerajinan gerabah sing misuwur ing Kabupaten Bantul dumunung ing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotagede",
+        "Malioboro",
+        "Kaliurang",
+        "Kasongan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Desa Wisata Kasongan ing Kapanewon Kasihan, Bantul misuwur amarga kerajinan gerabahe.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_013",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Panganan tradisional khas Bantul sing digawe saka tela (ketela) lan diwenehi gula jawa arane ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Geplak",
+        "Gudeg",
+        "Bakpia",
+        "Soto"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Geplak (digawe saka parutan klapa lan gula) dadi panganan oleh-oleh khas Bantul. Yen saka tela arane gathot/tiwul.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_014",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang 'Cublak-cublak Suweng' lan 'Gundhul-gundhul Pacul' kalebu jinise tembang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tembang pop",
+        "Tembang dolanan",
+        "Tembang mars",
+        "Tembang rock"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tembang dolanan yaiku tembang Jawa sing biasa ditembangake bocah-bocah nalika dolanan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_015",
+      "topic": "Tembang Dolanan",
+      "prompt": "'Padhang bulan, padhange kaya rina...' Tembung 'rina' iku tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bengi",
+        "Udan",
+        "Awan",
+        "Sore"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ing basa Jawa, 'rina' tegese awan (siang), dene 'wengi' tegese bengi (malam).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_016",
+      "topic": "Wacan lan Pawarta",
+      "prompt": "Nalika maca wacan crita kewan (fabel), tokoh sing paling pinter lan seneng akal-akalan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kebo",
+        "Sapi",
+        "Gajah",
+        "Kancil"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ing dongeng Jawa, Kancil asring digambarake minangka kewan sing pinter lan cerdik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_017",
+      "topic": "Kosakata Jawa",
+      "prompt": "Kosok balene (lawan kata) tembung 'dhuwur' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Endhek",
+        "Gede",
+        "Dawa",
+        "Adoh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Dhuwur' (tinggi) kosok balene 'endhek' (pendek/rendah).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_018",
+      "topic": "Kosakata Jawa",
+      "prompt": "Basa kramane angka 'lima' lan 'sepuluh' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setunggal - kalih",
+        "Gangsal - sedasa",
+        "Tiga - sekawan",
+        "Enem - pitu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ing basa krama: 5 = gangsal, 10 = sedasa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_019",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen liwat ing ngarepe simbah sing lagi lenggah, tangan kita ngapusi (ngapurancang) karo ngucap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kula badhe wangsul",
+        "Ayo lunga",
+        "Ndherek langkung",
+        "Sugeng dalu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Ndherek langkung' utawa 'nyuwun sewu' diucapake nalika liwat ing ngarepe wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_020",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Ibu ... buku ing meja. Tembung sing trep kanggo njangkepi ukara yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "nulis",
+        "ndeleng",
+        "mangan",
+        "maos"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kanggo wong tuwa (Ibu), tembung 'maca' krama inggile 'maos'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_021",
+      "topic": "Kosakata Jawa",
+      "prompt": "Tembung 'omah' basa krama inggile yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dalem",
+        "Griya",
+        "Kamar",
+        "Latar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Krama aluse (krama inggil) tembung 'omah' yaiku 'dalem'. Dene 'griya' iku krama lugu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_022",
+      "topic": "Tembang Dolanan",
+      "prompt": "Lirik tembang 'Gundhul-gundhul Pacul' ngelingake kita supaya ora nduweni watak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sregep sinau",
+        "Gumedhe utawa sombong",
+        "Andhap asor",
+        "Seneng tetulung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tembang 'Gundhul-gundhul Pacul' ngandhut pitutur supaya dadi wong sing ora sombong (gumedhe) lan tanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_023",
+      "topic": "Wacan lan Pawarta",
+      "prompt": "Ukara sing nuduhake pitakon (kalimat tanya) ing ngisor iki yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adhik lagi sinau nulis.",
+        "Tutupen lawange!",
+        "Sapa jenengmu?",
+        "Ibu tindak peken."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ukara pitakon nggunakake tembung pitakon kaya 'sapa', 'apa', 'pira', lan dipungkasi tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_024",
+      "topic": "Kosakata Jawa",
+      "prompt": "Tanduran pari iku ditandur dening bapak tani ing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segara",
+        "Alas",
+        "Pasar",
+        "Sawah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pari minangka sumber pangan pokok ditandur ing sawah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s1_sts_025",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Nalika diparingi hadiah dening bapak, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matur nuwun, Pak",
+        "Nyuwun pangapunten, Pak",
+        "Sugeng sare, Pak",
+        "Mangga, Pak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Yen diparingi barang utawa ditulungi, kita kudu ngucapake 'matur nuwun'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

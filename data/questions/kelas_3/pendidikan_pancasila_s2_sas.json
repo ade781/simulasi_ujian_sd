@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ppkn_s2_sas_001",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Indonesia memiliki banyak suku bangsa dari Sabang sampai Merauke. Sikap kita terhadap keragaman suku tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghargai dan tetap menjaga persatuan",
+        "Menganggap suku sendiri paling hebat",
+        "Hanya mau berteman dengan satu suku",
+        "Mengejek adat daerah lain"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keragaman suku bangsa harus disikapi dengan saling menghargai demi menjaga persatuan Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_002",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Bahasa yang berfungsi sebagai bahasa persatuan di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bahasa Jawa",
+        "Bahasa Indonesia",
+        "Bahasa Sunda",
+        "Bahasa Inggris"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bahasa Indonesia mempersatukan warga dari berbagai suku yang memiliki bahasa daerah berbeda.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_003",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Lagu daerah 'Suwe Ora Jamu' dan 'Gundhul-gundhul Pacul' berasal dari wilayah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sumatra Utara",
+        "Kalimantan Barat",
+        "Yogyakarta dan Jawa Tengah",
+        "Maluku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Suwe Ora Jamu' adalah lagu daerah khas Yogyakarta dan Jawa Tengah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_004",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Permainan tradisional seperti egrang, gobak sodor, dan dakon mengajarkan nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermusuhan",
+        "Sombong",
+        "Serakah",
+        "Kebersamaan dan sportivitas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Permainan tradisional melatih kerja sama, kejujuran, dan rasa kebersamaan antarteman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_005",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Agama yang diakui secara resmi di Indonesia berjumlah ... agama.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Enam",
+        "Empat",
+        "Lima",
+        "Tujuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Indonesia mengakui enam agama: Islam, Kristen, Katolik, Hindu, Buddha, dan Khonghucu.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_006",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Saat temanmu sedang merayakan hari raya agamanya, sikap toleransi yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengganggu kegiatannya",
+        "Menghormati dan membiarkannya beribadah dengan tenang",
+        "Menertawakan tradisi ibadahnya",
+        "Membuat suara bising di dekat rumahnya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Toleransi beragama diwujudkan dengan saling menghormati kebebasan beribadah masing-masing.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_007",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Kain batik dari Yogyakarta dan daerah lain di Indonesia telah diakui dunia sebagai warisan budaya yang harus kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lupakan",
+        "Hapuskan",
+        "Lestarikan",
+        "Sembunyikan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kita harus bangga dan ikut melestarikan budaya asli Indonesia seperti batik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_008",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Lambang negara Republik Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bendera Merah Putih",
+        "Lagu Indonesia Raya",
+        "Pohon Beringin",
+        "Garuda Pancasila"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lambang negara Indonesia adalah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_009",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Sila kedua Pancasila yang berbunyi 'Kemanusiaan yang adil dan beradab' dilambangkan dengan gambar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rantai emas",
+        "Bintang emas",
+        "Pohon beringin",
+        "Kepala banteng"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rantai emas melambangkan hubungan manusia yang saling membantu dan tidak terpisahkan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_010",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Mengutamakan kepentingan bersama di atas kepentingan pribadi merupakan cerminan Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertama",
+        "Ketiga",
+        "Kedua",
+        "Kelima"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila ketiga 'Persatuan Indonesia' dilambangkan pohon beringin, mengajarkan cinta tanah air dan persatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_011",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Simbol padi dan kapas pada perisai Garuda Pancasila melambangkan kebutuhan pokok rakyat berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pendidikan dan olahraga",
+        "Hiburan dan permainan",
+        "Pangan dan sandang",
+        "Kendaraan dan jalan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Padi melambangkan makanan (pangan) dan kapas melambangkan pakaian (sandang) sebagai simbol keadilan sosial.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_012",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Contoh pengamalan sila kelima Pancasila di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencontek saat ulangan berlangsung",
+        "Memilih-milih teman bermain",
+        "Menyuruh teman mengerjakan piket sendirian",
+        "Bersikap adil kepada semua teman dan gemar menabung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sila kelima mengajarkan keadilan, hemat, rajin bekerja, dan tidak boros.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_013",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Jumlah bulu pada masing-masing sayap burung Garuda Pancasila adalah 17 helai yang melambangkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanggal kemerdekaan Indonesia",
+        "Bulan kemerdekaan Indonesia",
+        "Tahun kemerdekaan Indonesia",
+        "Jumlah pulau di Indonesia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "17 helai bulu sayap, 8 ekor, 19 pangkal ekor, dan 45 leher melambangkan tanggal 17 Agustus 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_014",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Nilai luhur Sumpah Pemuda tanggal 28 Oktober 1928 mengajarkan kita untuk menjunjung tinggi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persaingan antarprovinsi",
+        "Satu tanah air, satu bangsa, dan satu bahasa Indonesia",
+        "Kepentingan kelompok sendiri",
+        "Perpecahan antardaerah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sumpah Pemuda menjadi tonggak penting semangat persatuan pemuda Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_015",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Sikap suka bergotong royong merawat taman sekolah mencerminkan karakter ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Egois",
+        "Individualis",
+        "Peduli dan bekerja sama",
+        "Malas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gotong royong adalah ciri khas bangsa Indonesia yang menunjukkan kepedulian bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_016",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Ketika berbeda pendapat dalam diskusi kelompok, cara terbaik untuk menyelesaikan masalah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bertengkar sampai menang",
+        "Meninggalkan ruangan kelas",
+        "Memaksakan pendapat sendiri",
+        "Bermusyawarah untuk mufakat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Musyawarah menghasilkan keputusan terbaik yang dapat diterima bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_017",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Perbuatan yang dapat merusak persatuan di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengejek teman yang berbeda daerah",
+        "Belajar kelompok bersama",
+        "Membantu teman yang terjatuh",
+        "Menjaga kebersihan halaman sekolah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengejek perbedaan dapat memicu pertengkaran dan memecah belah persahabatan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_018",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Warna merah pada bendera Sang Saka Merah Putih melambangkan ..., sedangkan putih melambangkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Takut - lemah",
+        "Keberanian - kesucian",
+        "Kemarahan - kesedihan",
+        "Kekayaan - kemewahan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Merah berarti berani dan putih berarti suci.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_019",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Saat mengikuti upacara bendera setiap hari Senin, sikap tubuh yang benar saat menyanyikan lagu 'Indonesia Raya' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Duduk santai sambil mengobrol",
+        "Berlari di barisan",
+        "Berdiri tegak dengan sikap sempurna",
+        "Bercanda dengan teman di samping"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Berdiri tegak dan tertib menunjukkan rasa hormat kepada bendera dan lagu kebangsaan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_020",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Rumah adat Honai yang berbentuk bulat dan beratap jerami berasal dari provinsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aceh",
+        "Bali",
+        "Jawa Timur",
+        "Papua"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Honai adalah rumah adat khas masyarakat di pegunungan Papua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_021",
+      "topic": "Berbeda itu Indah",
+      "prompt": "Cara sederhana seorang siswa mencintai produk dalam negeri adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bangga memakai seragam batik dan sepatu buatan lokal",
+        "Malu menggunakan barang buatan Indonesia",
+        "Menjelek-jelekkan kerajinan daerah sendiri",
+        "Selalu membeli barang impor yang mahal"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menggunakan produk buatan lokal membantu perekonomian dan melestarikan budaya bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_022",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Pahlawan pendidikan Indonesia yang mendirikan Taman Siswa di Yogyakarta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ir. Soekarno",
+        "Ki Hajar Dewantara",
+        "Pangeran Diponegoro",
+        "Cut Nyak Dien"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ki Hajar Dewantara adalah Bapak Pendidikan Nasional yang mendirikan Taman Siswa di Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_023",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Salah satu bentuk menjaga keutuhan lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencoret dinding kelas",
+        "Memetik bunga di taman sembarangan",
+        "Membuang sampah pada tempatnya",
+        "Merusak bangku sekolah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah pada tempatnya menjaga sekolah tetap bersih, sehat, dan nyaman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_024",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Semboyan 'Bersatu kita teguh, bercerai kita runtuh' artinya kita akan menjadi kuat apabila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling bertengkar",
+        "Hidup sendiri-sendiri",
+        "Saling mencurigai",
+        "Hidup rukun dan bersatu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Persatuan dan kerukunan membuat masyarakat kuat menghadapi berbagai tantangan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s2_sas_025",
+      "topic": "Ayo Mengenal Pancasila",
+      "prompt": "Pancasila disebut sebagai dasar negara Indonesia karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjadi pedoman hidup dan landasan dalam berbangsa dan bernegara",
+        "Hanya dihafalkan saat hari Senin",
+        "Hanya berlaku untuk orang dewasa",
+        "Tidak perlu diterapkan di rumah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Nilai-nilai Pancasila menjadi pedoman perilaku seluruh warga negara Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

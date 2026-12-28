@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ppkn_s1_sts_001",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Salah satu informasi yang biasanya tercantum dalam identitas diri seseorang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nama lengkap dan alamat rumah",
+        "Jumlah pohon di halaman sekolah",
+        "Harga buku tulis di toko",
+        "Merek sepeda milik tetangga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Identitas diri mencakup data pribadi penting seperti nama lengkap, tempat tanggal lahir, dan alamat rumah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_002",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Teman barumu berasal dari daerah yang berbeda bahasa denganmu. Sikapmu yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghindarinya agar tidak repot",
+        "Menghormati dan berteman dengan baik",
+        "Menertawakan cara bicaranya",
+        "Melarangnya menggunakan bahasa daerahnya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Perbedaan bahasa daerah harus dihormati karena merupakan kekayaan budaya bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_003",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Keberagaman suku bangsa, agama, dan budaya di Indonesia merupakan anugerah yang harus kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perdebatkan",
+        "Biarkan",
+        "Syukuri dan jaga",
+        "Samakan semuanya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Keberagaman adalah kekayaan bangsa yang harus disyukuri, dihargai, dan dijaga persatuannya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_004",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Alamat sekolahmu berada di wilayah Kabupaten Bantul. Kepala pemerintahan di tingkat kabupaten adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gubernur",
+        "Camat",
+        "Lurah",
+        "Bupati"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kabupaten dipimpin oleh seorang Bupati, sedangkan kota dipimpin oleh Wali Kota.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_005",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Wilayah terkecil di lingkungan tempat tinggal yang dipimpin oleh ketua RT adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rukun Tetangga",
+        "Provinsi",
+        "Kecamatan",
+        "Kabupaten"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "RT merupakan singkatan dari Rukun Tetangga, yaitu kelompok masyarakat paling dekat di sekitar rumah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_006",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Denah tempat tinggal dibuat dengan tujuan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghias buku catatan agar berwarna",
+        "Memudahkan orang menemukan lokasi suatu tempat",
+        "Menghitung jumlah penduduk di desa",
+        "Menggantikan papan nama sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Denah memberikan gambaran arah dan letak suatu tempat sehingga mudah ditemukan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_007",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Ketika berjalan bersama keluarga melewati rumah tetangga di dusun, sikap sopan yang kita lakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berteriak sekeras-kerasnya",
+        "Melempar kerikil ke halaman rumah",
+        "Menyapa dengan ramah dan tersenyum",
+        "Berlari sambil mendorong teman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menyapa tetangga dengan ramah mempererat kerukunan hidup bertetangga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_008",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Rumah Joglo dan pakaian kebaya adat Jawa merupakan contoh keberagaman budaya dari daerah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Papua",
+        "Sumatra Barat",
+        "Sulawesi Selatan",
+        "Yogyakarta dan Jawa Tengah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rumah Joglo merupakan rumah adat khas masyarakat Jawa, termasuk di Daerah Istimewa Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_009",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Semboyan bangsa Indonesia yang artinya berbeda-beda tetapi tetap satu jua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bhinneka Tunggal Ika",
+        "Tut Wuri Handayani",
+        "Ing Ngarsa Sung Tuladha",
+        "Satyam Eva Jayate"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika adalah semboyan negara Indonesia yang terdapat pada pita di kaki burung Garuda.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_010",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Aturan yang dibuat di sekolah wajib dipatuhi oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siswa kelas 6 saja",
+        "Seluruh warga sekolah",
+        "Kepala sekolah saja",
+        "Penjaga kantin saja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tata tertib sekolah berlaku bagi semua warga sekolah agar suasana belajar tertib dan nyaman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_011",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Salah satu contoh kewajiban siswa di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendapat nilai rapor yang bagus",
+        "Menggunakan ruang perpustakaan",
+        "Melaksanakan tugas piket kelas",
+        "Memperoleh penjelasan dari guru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Melaksanakan piket kelas adalah kewajiban siswa untuk menjaga kebersihan kelas.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_012",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Sesuatu yang seharusnya kita terima setelah melaksanakan kewajiban disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sanksi",
+        "Aturan",
+        "Tugas",
+        "Hak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hak adalah sesuatu yang pantas diterima seseorang, sebaiknya diperoleh setelah kewajiban dijalankan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_013",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Jika kita datang terlambat ke sekolah, sikap bertanggung jawab yang harus dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meminta maaf kepada guru dan menjelaskan alasan dengan jujur",
+        "Bersembunyi di belakang sekolah sampai istirahat",
+        "Menyalahkan teman sebangku agar tidak dimarahi",
+        "Langsung masuk kelas tanpa menyapa guru"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Siswa yang bertanggung jawab mau mengakui kesalahan, berkata jujur, dan berusaha tidak mengulanginya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_014",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Manfaat utama mematuhi rambu dan aturan lalu lintas di jalan raya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat jalan menjadi semakin sempit",
+        "Menjaga keselamatan diri sendiri dan orang lain",
+        "Memperlambat semua kendaraan",
+        "Menghabiskan bahan bakar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Aturan lalu lintas dibuat agar semua pengguna jalan aman, tertib, dan terhindar dari kecelakaan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_015",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Di rumah, hak seorang anak yang harus dipenuhi oleh orang tua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyuruh orang tua mengerjakan PR",
+        "Menonton televisi sampai larut malam",
+        "Mendapat kasih sayang dan perlindungan",
+        "Meninggalkan kamar selalu berantakan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Anak berhak mendapatkan kasih sayang, tempat tinggal yang aman, pendidikan, dan perlindungan di rumah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_016",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Pelaksanaan hak dan kewajiban dalam kehidupan sehari-hari sebaiknya dilakukan secara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sesuka hati",
+        "Berat sebelah",
+        "Terpaksa",
+        "Seimbang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hak dan kewajiban harus seimbang agar tercipta kehidupan yang adil dan harmonis.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_017",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Contoh sikap mematuhi aturan di ruang perpustakaan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membaca buku dengan tenang tanpa berteriak",
+        "Makan camilan sambil membuka buku",
+        "Mencoret-coret halaman buku pinjaman",
+        "Menumpuk buku sembarangan di lantai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menjaga ketenangan dan merawat buku merupakan aturan penting di perpustakaan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_018",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Aturan tidak tertulis yang berlaku dan dihormati oleh masyarakat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pengumuman",
+        "Norma atau kebiasaan baik",
+        "Jadwal pelajaran",
+        "Daftar hadir"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di masyarakat ada aturan tidak tertulis berupa norma kesopanan dan adat istiadat yang dihormati bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_019",
+      "topic": "Kerja Sama dan Musyawarah",
+      "prompt": "Kegiatan membersihkan selokan dan jalan kampung bersama-sama warga disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perlombaan",
+        "Pameran",
+        "Kerja bakti",
+        "Upacara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kerja bakti adalah wujud gotong royong masyarakat untuk kepentingan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_020",
+      "topic": "Kerja Sama dan Musyawarah",
+      "prompt": "Saat kelas bermusyawarah memilih ketua kelas, sikapmu yang tepat jika usulmu tidak terpilih adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Marah dan keluar dari kelas",
+        "Tidak mau ikut piket kelas lagi",
+        "Menyuruh teman mengulang pemilihan",
+        "Menerima hasil musyawarah dengan lapang dada"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keputusan musyawarah harus diterima dengan lapang dada dan dilaksanakan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_021",
+      "topic": "Kerja Sama dan Musyawarah",
+      "prompt": "Keuntungan mengerjakan tugas kelompok secara bersama-sama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pekerjaan berat menjadi ringan dan cepat selesai",
+        "Hanya satu anak yang harus bekerja keras",
+        "Tugas tidak akan pernah selesai",
+        "Semua anggota tidak perlu belajar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kerja sama membuat beban pekerjaan terbagi adil sehingga lebih cepat selesai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_022",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kedua",
+        "Pertama",
+        "Ketiga",
+        "Kelima"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila pertama berbunyi 'Ketuhanan Yang Maha Esa', yang mengajarkan toleransi antarumat beragama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_023",
+      "topic": "Kerja Sama dan Musyawarah",
+      "prompt": "Sila keempat Pancasila dilambangkan dengan gambar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang emas",
+        "Pohon beringin",
+        "Kepala banteng",
+        "Padi dan kapas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kepala banteng melambangkan musyawarah dan gotong royong dalam mengambil keputusan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_024",
+      "topic": "Aturan di Sekolah dan Masyarakat",
+      "prompt": "Contoh perbuatan jujur saat berada di kantin sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengambil makanan tanpa membayar",
+        "Berpura-pura lupa membawa uang",
+        "Meninggalkan sampah bungkus di meja",
+        "Membayar sesuai harga makanan yang dibeli"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kejujuran berarti berkata dan bertindak apa adanya, termasuk membayar makanan dengan benar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_ppkn_s1_sts_025",
+      "topic": "Identitas Diri dan Lingkungan",
+      "prompt": "Ketika ada tetangga di sekitar rumah yang terkena musibah, sikap kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikut membantu dan menghibur sesuai kemampuan",
+        "Membiarkannya karena bukan saudara sendiri",
+        "Mengabarkan keburukannya kepada orang lain",
+        "Menutup pintu rumah rapat-rapat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tolong-menolong kepada sesama tanpa memandang perbedaan mencerminkan nilai kemanusiaan dan persatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ipas_s2_sts_001",
+      "topic": "Kenampakan Alam Bantul/DIY",
+      "prompt": "Bagian selatan Kabupaten Bantul berbatasan langsung dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Samudra Hindia",
+        "Laut Jawa",
+        "Gunung Merapi",
+        "Selat Bali"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Deretan pantai di selatan Bantul seperti Parangtritis, Samas, dan Kuwaru menghadap langsung ke Samudra Hindia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_002",
+      "topic": "Sungai di Bantul",
+      "prompt": "Dua sungai besar yang mengalir melintasi wilayah Kabupaten Bantul dan bermuara di pantai selatan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sungai Kapuas dan Mahakam",
+        "Sungai Progo dan Sungai Opak",
+        "Sungai Musi dan Batanghari",
+        "Sungai Brantas dan Solo"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sungai Progo dan Sungai Opak merupakan sungai utama yang mengairi lahan pertanian di Bantul dan bermuara di laut selatan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_003",
+      "topic": "Bentang Alam dan Mata Pencaharian",
+      "prompt": "Mata pencaharian yang paling banyak dilakukan masyarakat di daerah pesisir pantai selatan Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penambang batu bara",
+        "Pemotong kayu hutan",
+        "Nelayan dan pelaku wisata pantai",
+        "Petani teh dataran tinggi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Warga pesisir memanfaatkan sumber daya laut sebagai nelayan, pengolah ikan, serta mengelola wisata bahari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_004",
+      "topic": "Bentang Alam Dataran Tinggi",
+      "prompt": "Tanaman yang sangat cocok dibudidayakan di daerah perbukitan dan dataran tinggi berudara sejuk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bakau dan kelapa pantai",
+        "Kaktus gurun",
+        "Padi pasang surut",
+        "Teh, kopi, dan sayuran"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Suhu sejuk di dataran tinggi sangat ideal untuk tanaman teh, kopi, stroberi, serta sayuran seperti kol dan wortel.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_005",
+      "topic": "Kerajaan Hindu Tertua",
+      "prompt": "Kerajaan Hindu tertua di Indonesia yang terletak di Kalimantan Timur adalah Kerajaan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kutai",
+        "Majapahit",
+        "Sriwijaya",
+        "Mataram Islam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kerajaan Kutai di Kalimantan Timur merupakan kerajaan Hindu tertua di Indonesia dengan peninggalan prasasti Yupa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_006",
+      "topic": "Kerajaan Buddha Maritim",
+      "prompt": "Kerajaan bercorak Buddha di Sumatra yang terkenal sebagai kerajaan maritim dan pusat pendidikan agama Buddha adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tarumanagara",
+        "Sriwijaya",
+        "Singasari",
+        "Pajajaran"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sriwijaya menguasai jalur perdagangan laut di Selat Malaka dan menjadi pusat belajar agama Buddha yang termasyhur.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_007",
+      "topic": "Kerajaan Majapahit",
+      "prompt": "Mahapatih terkenal dari Kerajaan Majapahit yang mengucapkan Sumpah Palapa untuk menyatukan Nusantara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Raden Wijaya",
+        "Mulawarman",
+        "Gajah Mada",
+        "Balaputradewa"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mahapatih Gajah Mada membantu Raja Hayam Wuruk membawa Majapahit ke puncak kejayaannya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_008",
+      "topic": "Sejarah Mataram di DIY",
+      "prompt": "Kawasan Kotagede dan Imogiri di DIY menyimpan banyak peninggalan sejarah penting dari Kerajaan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kutai",
+        "Sriwijaya",
+        "Samudera Pasai",
+        "Mataram Islam"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kotagede adalah ibu kota pertama Kerajaan Mataram Islam, sedangkan Imogiri menjadi kompleks makam raja-raja Mataram.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_009",
+      "topic": "Peninggalan Sejarah",
+      "prompt": "Bangunan candi bercorak Buddha terbesar di Indonesia yang berada di Jawa Tengah (dekat Yogyakarta) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Candi Borobudur",
+        "Candi Prambanan",
+        "Candi Muara Takus",
+        "Candi Penataran"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Candi Borobudur merupakan candi Buddha terbesar di dunia peninggalan Wangsa Syailendra.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_010",
+      "topic": "Candi Hindu di DIY",
+      "prompt": "Candi Prambanan yang berdiri megah di perbatasan Yogyakarta dan Jawa Tengah merupakan peninggalan kerajaan bercorak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buddha",
+        "Hindu",
+        "Islam",
+        "Megalitikum"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Candi Prambanan adalah kompleks candi Hindu yang didedikasikan kepada Trimurti (Brahma, Wisnu, Siwa).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_011",
+      "topic": "Asimilasi dan Kearifan Lokal",
+      "prompt": "Berikut yang merupakan contoh kearifan lokal masyarakat di Bantul dan Yogyakarta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang sampah ke selokan",
+        "Menebang pohon sembarangan",
+        "Gotong royong kerja bakti membersihkan lingkungan dan kenduri bersama",
+        "Menghindari tetangga baru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tradisi gotong royong dan kenduri mencerminkan nilai kebersamaan dan kepedulian sosial khas masyarakat DIY.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_012",
+      "topic": "Potensi Ekonomi Bantul",
+      "prompt": "Desa Kasongan di Kabupaten Bantul sangat terkenal sebagai sentra kerajinan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapal layar",
+        "Sepatu kulit",
+        "Perak murni",
+        "Gerabah dari tanah liat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kasongan dikenal luas sebagai desa wisata dan sentra industri kerajinan gerabah berbahan tanah liat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_013",
+      "topic": "Bentuk Wilayah Indonesia",
+      "prompt": "Indonesia dijuluki sebagai negara kepulauan dan negara maritim karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terdiri atas ribuan pulau dan sebagian besar wilayahnya berupa perairan/lautan",
+        "Seluruh wilayahnya berupa padang pasir",
+        "Tidak memiliki laut sama sekali",
+        "Hanya terdiri atas satu pulau besar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Indonesia memiliki lebih dari 17.000 pulau dengan luas laut yang lebih besar daripada daratan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_014",
+      "topic": "Dampak Perubahan Bentang Alam",
+      "prompt": "Alih fungsi lahan sawah dan bukit hijau menjadi perumahan tanpa daerah resapan air dapat menyebabkan masalah saat musim hujan, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suhu udara menjadi jauh lebih dingin",
+        "Banjir dan tanah longsor",
+        "Hutan menjadi semakin lebat",
+        "Jumlah ikan di laut bertambah drastis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berkurangnya akar pohon dan daerah resapan membuat air hujan langsung mengalir di permukaan sehingga memicu banjir/longsor.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_015",
+      "topic": "Sumber Daya Alam Dapat Diperbarui",
+      "prompt": "Contoh sumber daya alam yang dapat diperbarui adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Emas dan perak",
+        "Batu bara dan gas alam",
+        "Tumbuhan, hewan, dan air",
+        "Minyak bumi dan timah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tumbuhan dan hewan dapat berkembang biak, serta air mengalami siklus terus-menerus di alam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_016",
+      "topic": "Sikap Melestarikan Sejarah",
+      "prompt": "Sikap yang benar saat berkunjung ke candi atau museum peninggalan sejarah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencoret-coret dinding candi sebagai kenangan",
+        "Memanjat arca untuk berfoto",
+        "Membuang bungkus makanan di halaman candi",
+        "Menjaga kebersihan dan tidak merusak benda bersejarah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Peninggalan sejarah adalah warisan bangsa yang wajib dijaga keutuhan dan kebersihannya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_017",
+      "topic": "Keragaman Budaya (Rumah Adat)",
+      "prompt": "Rumah adat tradisional khas daerah Istimewa Yogyakarta dan Jawa Tengah disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Joglo",
+        "Rumah Gadang",
+        "Honai",
+        "Tongkonan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Joglo adalah rumah adat Jawa. Rumah Gadang dari Sumatra Barat, Honai dari Papua, dan Tongkonan dari Sulawesi Selatan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_018",
+      "topic": "Keragaman Budaya (Bahasa Daerah)",
+      "prompt": "Untuk menghormati orang yang lebih tua dalam pergaulan sehari-hari di Yogyakarta, masyarakat menggunakan bahasa Jawa tingkat halus yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bahasa Ngoko kasar",
+        "Bahasa Krama",
+        "Bahasa Sunda",
+        "Bahasa Bali"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bahasa Jawa Krama mencerminkan tata krama dan rasa hormat kepada orang yang lebih tua.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_019",
+      "topic": "Semboyan Bangsa",
+      "prompt": "Semboyan bangsa Indonesia yang bermakna \"Berbeda-beda tetapi tetap satu jua\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tut Wuri Handayani",
+        "Ing Ngarsa Sung Tuladha",
+        "Bhinneka Tunggal Ika",
+        "Pancasila Jaya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika tertulis pada pita lambang negara Garuda Pancasila dan berasal dari kitab Sutasoma.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_020",
+      "topic": "Manfaat Keberagaman",
+      "prompt": "Sikap saling menghargai perbedaan suku, agama, dan budaya antarwarga dapat mewujudkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perselisihan di masyarakat",
+        "Perpecahan antar daerah",
+        "Permusuhan di sekolah",
+        "Persatuan dan kerukunan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Toleransi terhadap keberagaman memperkuat persatuan serta menciptakan lingkungan yang damai dan rukun.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_021",
+      "topic": "Membaca Peta (Legenda)",
+      "prompt": "Bagian pada peta yang berisi keterangan arti simbol-simbol seperti gunung, sungai, dan jalan raya disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Legenda",
+        "Judul peta",
+        "Skala",
+        "Arah mata angin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Legenda membantu pembaca peta memahami arti setiap gambar atau warna simbol.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_022",
+      "topic": "Pengaruh Iklim Terhadap Aktivitas",
+      "prompt": "Indonesia terletak di daerah beriklim tropis yang memiliki dua musim utama, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Musim salju dan gugur",
+        "Musim kemarau dan musim hujan",
+        "Musim semi dan dingin",
+        "Musim panas dan salju"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Letak Indonesia di sekitar garis khatulistiwa menyebabkan dua musim: kemarau dan hujan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_023",
+      "topic": "Peninggalan Kerajaan Islam",
+      "prompt": "Kerajaan Islam pertama di Indonesia yang terletak di Aceh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Demak",
+        "Banten",
+        "Samudera Pasai",
+        "Ternate"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kesultanan Samudera Pasai berdiri pada abad ke-13 di Aceh dan dikenal sebagai kerajaan Islam pertama di Nusantara.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_024",
+      "topic": "Cagar Budaya",
+      "prompt": "Benda kuno seperti arca, keris pusaka, atau prasasti kuno paling tepat disimpan dan dirawat di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasar tradisional",
+        "Taman bermain",
+        "Terminal bus",
+        "Museum"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Museum berfungsi merawat, menjaga, dan memamerkan benda-benda bersejarah untuk bahan belajar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sts_025",
+      "topic": "Toleransi Beragama",
+      "prompt": "Ketika teman yang berbeda agama sedang beribadah, sikap kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghormati dan menjaga ketenangan agar tidak mengganggu",
+        "Mengajak bermain dengan suara keras",
+        "Mengejek cara beribadahnya",
+        "Melarangnya beribadah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menghormati hak beribadah orang lain adalah wujud toleransi antarumat beragama.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 2 DIY"
+    }
+  ]
+}

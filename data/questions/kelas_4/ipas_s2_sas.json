@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ipas_s2_sas_001",
+      "topic": "Kebutuhan Primer",
+      "prompt": "Berikut ini yang merupakan contoh kebutuhan primer (pokok) manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makanan, pakaian, dan tempat tinggal",
+        "Perhiasan emas dan berlian",
+        "Mobil mewah dan liburan ke luar negeri",
+        "Konsol gim terbaru"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kebutuhan primer adalah kebutuhan dasar yang wajib dipenuhi agar manusia dapat bertahan hidup (sandang, pangan, papan).",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_002",
+      "topic": "Kebutuhan Sekunder",
+      "prompt": "Kebutuhan yang dipenuhi setelah kebutuhan primer terpenuhi untuk menunjang kenyamanan hidup, seperti sepeda untuk sekolah atau televisi, disebut kebutuhan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Primer",
+        "Sekunder",
+        "Tersier",
+        "Mewah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebutuhan sekunder merupakan pelengkap setelah kebutuhan dasar terpenuhi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_003",
+      "topic": "Kebutuhan Tersier",
+      "prompt": "Membeli tas bermerek mahal atau perhiasan berlian bagi sebagian besar orang termasuk ke dalam kebutuhan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Primer",
+        "Sekunder",
+        "Tersier",
+        "Mendesak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kebutuhan tersier adalah kebutuhan akan barang mewah yang dipenuhi setelah kebutuhan primer dan sekunder tercukupi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_004",
+      "topic": "Sistem Barter",
+      "prompt": "Salah satu kesulitan dalam sistem barter (tukar barang dengan barang) di masa lalu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Uang logam terlalu berat dibawa",
+        "Semua harga barang sudah tertulis jelas",
+        "Tidak boleh menukar hasil panen",
+        "Sulit menemukan dua orang yang saling membutuhkan barang masing-masing"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Barter membutuhkan kesamaan keinginan dari kedua belah pihak serta sulit menentukan nilai tukar yang adil.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_005",
+      "topic": "Fungsi Uang",
+      "prompt": "Fungsi utama uang dalam kegiatan jual beli sehari-hari adalah sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alat tukar yang sah",
+        "Pengganti makanan pokok",
+        "Bahan pembuat rumah",
+        "Hiasan dinding"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Uang memudahkan transaksi karena diterima secara umum sebagai alat tukar yang sah.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_006",
+      "topic": "Kegiatan Ekonomi (Produksi)",
+      "prompt": "Perajin yang membuat gerabah dari tanah liat di Kasongan melakukan kegiatan ekonomi yang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Konsumsi",
+        "Produksi",
+        "Distribusi",
+        "Promosi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Produksi adalah kegiatan menghasilkan atau menambah nilai guna suatu barang. Pelakunya disebut produsen.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_007",
+      "topic": "Kegiatan Ekonomi (Distribusi)",
+      "prompt": "Sopir truk yang mengantarkan sayur segar dari petani ke Pasar Bantul berperan sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Produsen",
+        "Konsumen",
+        "Distributor",
+        "Kolektor"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Distribusi adalah kegiatan menyalurkan barang dari produsen hingga ke konsumen.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_008",
+      "topic": "Kegiatan Ekonomi (Konsumsi)",
+      "prompt": "Contoh kegiatan konsumsi yang sering dilakukan oleh siswa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menanam padi di sawah",
+        "Membuat roti di pabrik",
+        "Mengirim paket buku ke luar kota",
+        "Membeli dan menggunakan buku tulis untuk belajar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Konsumsi adalah kegiatan memakai atau menghabiskan barang/jasa untuk memenuhi kebutuhan.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_009",
+      "topic": "Norma dan Aturan",
+      "prompt": "Aturan atau kebiasaan yang berlaku di masyarakat sebagai pedoman berperilaku sehari-hari disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Norma",
+        "Hobi",
+        "Bakat",
+        "Iklan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Norma mengatur sikap dan tindakan warga agar tercipta ketertiban dan keharmonisan bersama.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_010",
+      "topic": "Aturan Tertulis",
+      "prompt": "Contoh aturan tertulis yang wajib ditaati oleh seluruh pengguna jalan raya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengucapkan salam saat bertemu guru",
+        "Peraturan lalu lintas seperti berhenti saat lampu merah menyala",
+        "Tersenyum kepada tetangga",
+        "Makan sambil duduk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Aturan tertulis dibuat secara resmi dalam dokumen/peraturan dan memiliki sanksi tegas bagi pelanggarnya.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_011",
+      "topic": "Aturan Tidak Tertulis (Adat Istiadat)",
+      "prompt": "Mengucapkan \"permisi\" atau membungkukkan badan saat berjalan melewati orang yang lebih tua merupakan contoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Undang-undang lalu lintas",
+        "Peraturan perpajakan",
+        "Norma kesopanan / aturan tidak tertulis",
+        "Tata tertib ujian negara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Norma kesopanan tumbuh dari kebiasaan baik dan tradisi masyarakat (tidak tertulis) namun dijunjung tinggi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_012",
+      "topic": "Akibat Melanggar Aturan",
+      "prompt": "Jika banyak pengendara motor menerobos lampu merah di persimpangan jalan, akibat yang paling mungkin terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jalan menjadi lebih sepi dan aman",
+        "Lalu lintas semakin tertib",
+        "Bensin motor menjadi lebih hemat",
+        "Terjadi kemacetan dan kecelakaan lalu lintas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Melanggar peraturan lalu lintas membahayakan keselamatan diri sendiri dan pengguna jalan lain.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_013",
+      "topic": "Hak dan Kewajiban Siswa",
+      "prompt": "Contoh kewajiban siswa di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melaksanakan piket kelas dan mematuhi tata tertib sekolah",
+        "Mendapatkan nilai yang bagus tanpa belajar",
+        "Menggunakan fasilitas perpustakaan",
+        "Mendapat perlindungan saat jam istirahat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kewajiban adalah hal yang harus dikerjakan siswa. Mendapat pelajaran dan memakai fasilitas adalah contoh hak.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_014",
+      "topic": "Keragaman Tarian Daerah",
+      "prompt": "Pasangan tarian tradisional dan daerah asalnya yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tari Saman berasal dari Bali",
+        "Tari Serimpi berasal dari Yogyakarta / Jawa Tengah",
+        "Tari Kecak berasal dari Aceh",
+        "Tari Piring berasal dari Papua"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tari Serimpi berasal dari keraton Jawa (Yogyakarta/Surakarta), Tari Saman dari Aceh, Tari Kecak dari Bali, dan Tari Piring dari Sumatra Barat.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_015",
+      "topic": "Makanan Khas Daerah",
+      "prompt": "Makanan tradisional berbahan dasar nangka muda yang dimasak lama dengan santan dan rempah khas Yogyakarta adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rendang",
+        "Pempek",
+        "Gudeg",
+        "Papeda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gudeg adalah ikon kuliner Yogyakarta; rendang dari Sumatra Barat, pempek dari Palembang, papeda dari Papua/Maluku.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_016",
+      "topic": "Alat Musik Tradisional",
+      "prompt": "Angklung adalah alat musik tradisional dari Jawa Barat yang dimainkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ditiup",
+        "Dipetik",
+        "Dipukul dengan palu",
+        "Digoyangkan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Angklung terbuat dari tabung bambu yang menghasilkan nada saat digoyangkan.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_017",
+      "topic": "Alat Tukar Modern",
+      "prompt": "Sebelum berbelanja menggunakan uang kertas dan koin, masyarakat Indonesia juga mengenal pembayaran digital non-tunai melalui ponsel yang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Uang elektronik / dompet digital",
+        "Barter hasil bumi",
+        "Kulit kerang",
+        "Surat kabar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dompet digital atau kartu pembayaran memudahkan transaksi tanpa membawa banyak uang tunai.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_018",
+      "topic": "Skala Prioritas",
+      "prompt": "Sinta hanya memiliki uang Rp15.000. Ia harus memilih antara membeli buku tulis untuk ujian besok (Rp10.000) atau membeli mainan gantungan kunci (Rp15.000). Pilihan bijak sesuai kebutuhan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membeli mainan karena bentuknya lucu",
+        "Membeli buku tulis terlebih dahulu karena lebih mendesak untuk ujian",
+        "Meminjam uang agar bisa membeli semuanya",
+        "Membuang uang tersebut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebutuhan mendesak (buku tulis untuk belajar/ujian) harus didahulukan daripada keinginan (mainan).",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_019",
+      "topic": "Ulasan Peta dan Arah",
+      "prompt": "Pada peta konvensional yang dipasang di dinding, bagian atas peta selalu menunjukkan arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selatan",
+        "Timur",
+        "Utara",
+        "Barat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aturan umum peta: atas = utara, bawah = selatan, kanan = timur, kiri = barat.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_020",
+      "topic": "Melestarikan Budaya",
+      "prompt": "Sikap yang dapat dilakukan pelajar untuk ikut melestarikan budaya daerah Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malu berbicara bahasa daerah dengan orang tua",
+        "Menjelek-jelekkan tarian tradisional",
+        "Hanya menyukai budaya negara lain",
+        "Mempelajari dan bangga menggunakan produk atau seni budaya daerah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rasa bangga dan kemauan mempelajari seni, bahasa, dan kerajinan lokal menjaga budaya tetap lestari.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_021",
+      "topic": "Ciri Masyarakat Beradab",
+      "prompt": "Berikut ini yang mencerminkan perilaku masyarakat beradab di tempat umum adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengantre dengan tertib dan mendahulukan lansia atau ibu hamil",
+        "Menyerobot antrean di loket stasiun",
+        "Menaruh kaki di atas kursi umum",
+        "Meninggalkan sampah di bangku taman"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Budaya antre dan peduli kepada kelompok rentan menunjukkan peradaban dan empati yang tinggi.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_022",
+      "topic": "Sanksi Norma Hukum",
+      "prompt": "Di antara jenis norma berikut, norma yang memiliki sanksi paling tegas berupa denda atau hukuman penjara dari negara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Norma kesopanan",
+        "Norma hukum",
+        "Norma kesusilaan",
+        "Norma kebiasaan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Norma hukum bersumber dari peraturan negara dan mengikat secara tegas bagi setiap warga.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_023",
+      "topic": "Uang Kartal",
+      "prompt": "Lembaga negara yang berwenang mencetak dan mengedarkan uang rupiah di Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kementerian Pendidikan",
+        "Kantor Pos",
+        "Bank Indonesia",
+        "Koperasi sekolah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bank Indonesia (BI) adalah bank sentral yang memiliki hak tunggal mengedarkan uang rupiah.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_024",
+      "topic": "Kerajaan di Jawa (Ulasan)",
+      "prompt": "Salah satu peninggalan penting Kerajaan Tarumanagara di Jawa Barat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Candi Borobudur",
+        "Masjid Agung Demak",
+        "Istana Maimun",
+        "Prasasti Ciaruteun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Prasasti Ciaruteun memuat gambar sepasang telapak kaki Raja Purnawarman dari Kerajaan Tarumanagara.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_ipas_s2_sas_025",
+      "topic": "Manfaat Pasar",
+      "prompt": "Tempat bertemunya penjual dan pembeli untuk melakukan transaksi jual beli barang atau jasa disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasar",
+        "Gudang",
+        "Bengkel",
+        "Perpustakaan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pasar mempertemukan penjual (penawaran) dan pembeli (permintaan) guna memenuhi kebutuhan.",
+      "source_note": "Adaptasi kisi-kisi SAS IPAS Kelas 4 Semester 2 DIY"
+    }
+  ]
+}

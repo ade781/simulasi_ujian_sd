@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bing_s2_sas_001",
+      "topic": "Rooms at School",
+      "prompt": "We borrow and read many books in the school ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "library",
+        "canteen",
+        "restroom",
+        "parking lot"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Library' artinya perpustakaan, tempat siswa membaca dan meminjam buku.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_002",
+      "topic": "Rooms at School",
+      "prompt": "Students buy snacks and drinks during break time at the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "classroom",
+        "canteen",
+        "teacher's room",
+        "school yard"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Canteen' artinya kantin sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_003",
+      "topic": "Rooms at School",
+      "prompt": "Where do we have the flag ceremony every Monday? In the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kitchen",
+        "bedroom",
+        "school yard",
+        "library"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Upacara bendera dilaksanakan di lapangan atau halaman sekolah ('school yard').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_004",
+      "topic": "Rooms at School",
+      "prompt": "The room where students study with their teacher is called ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "garage",
+        "garden",
+        "office",
+        "classroom"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Classroom' artinya ruang kelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_005",
+      "topic": "Rooms at School",
+      "prompt": "If a student feels sick at school, they can rest in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "school health room (UKS)",
+        "basketball court",
+        "canteen",
+        "warehouse"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ruang UKS dalam bahasa Inggris adalah 'school health room' atau 'infirmary'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_006",
+      "topic": "Classroom Activities",
+      "prompt": "Look! Made is ... a book in the library.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "swimming",
+        "reading",
+        "sleeping",
+        "cooking"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di perpustakaan, aktivitas yang sesuai dengan buku adalah membaca ('reading').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_007",
+      "topic": "Classroom Activities",
+      "prompt": "The teacher is ... on the whiteboard.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "eating",
+        "jumping",
+        "writing",
+        "kicking"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Guru menulis di papan tulis: 'writing on the whiteboard'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_008",
+      "topic": "Classroom Activities",
+      "prompt": "Cici and Aisyah ... sweeping the classroom floor together.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "is",
+        "am",
+        "do",
+        "are"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Subjek jamak (Cici and Aisyah = they) menggunakan to be 'are'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_009",
+      "topic": "Classroom Activities",
+      "prompt": "What are you doing? 'I am ... to the teacher.'",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "listening",
+        "listen",
+        "listened",
+        "listens"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola kalimat sedang berlangsung (present continuous): 'I am + verb-ing' → 'listening'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_010",
+      "topic": "Prepositions of Place",
+      "prompt": "The library is ... the classroom and the teacher's room.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "on",
+        "between",
+        "under",
+        "inside"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Untuk posisi di antara dua tempat digunakan kata depan 'between'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_011",
+      "topic": "Prepositions of Place",
+      "prompt": "The cat is sleeping ... the table.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "between",
+        "next",
+        "under",
+        "from"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Under the table' artinya di bawah meja.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_012",
+      "topic": "Prepositions of Place",
+      "prompt": "The canteen is 'beside' the garden. 'Beside' means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di depan",
+        "Di belakang",
+        "Di atas",
+        "Di samping"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Beside' berarti di samping.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_013",
+      "topic": "Prepositions of Place",
+      "prompt": "The whiteboard is ... the wall in front of the students.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "on",
+        "under",
+        "between",
+        "into"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Benda yang menempel di permukaan dinding menggunakan preposisi 'on'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_014",
+      "topic": "Adjectives and Classroom Objects",
+      "prompt": "The classroom is very ... because the students always sweep the floor.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dirty",
+        "clean",
+        "small",
+        "heavy"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kelas yang selalu disapu menjadi bersih ('clean').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_015",
+      "topic": "Adjectives and Classroom Objects",
+      "prompt": "The opposite of 'big' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "long",
+        "wide",
+        "small",
+        "tall"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari besar ('big') adalah kecil ('small').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_016",
+      "topic": "Adjectives and Classroom Objects",
+      "prompt": "We use a ... to draw a straight line.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "eraser",
+        "sharpener",
+        "crayon",
+        "ruler"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penggaris ('ruler') digunakan untuk membuat garis lurus.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_017",
+      "topic": "Numbers 21-50",
+      "prompt": "How do you write the number 42 in English?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Forty-two",
+        "Fourty-two",
+        "Twenty-four",
+        "Thirty-two"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ejaan bahasa Inggris yang benar untuk 42 adalah 'forty-two' (tanpa huruf 'u').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_018",
+      "topic": "Numbers 21-50",
+      "prompt": "There are thirty chairs in Room A and ten chairs in Room B. Total chairs are ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "twenty",
+        "forty",
+        "fifty",
+        "thirty-five"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "30 + 10 = 40 ('forty').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_019",
+      "topic": "There is / There are",
+      "prompt": "... a big clock on the wall.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "There are",
+        "They are",
+        "There is",
+        "It are"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Untuk benda tunggal ('a big clock'), gunakan 'There is'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_020",
+      "topic": "There is / There are",
+      "prompt": "... five pencils inside my pencil case.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "There is",
+        "He is",
+        "She is",
+        "There are"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Untuk benda jamak ('five pencils'), gunakan 'There are'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_021",
+      "topic": "Weather and Time",
+      "prompt": "It is raining outside. Don't forget to bring your ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "umbrella",
+        "sunglasses",
+        "pillow",
+        "spoon"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat hujan ('raining'), kita membutuhkan payung ('umbrella').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_022",
+      "topic": "Weather and Time",
+      "prompt": "The sky is bright and the sun is shining. The weather is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rainy",
+        "sunny",
+        "windy",
+        "snowy"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Cuaca cerah dengan matahari bersinar disebut 'sunny'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_023",
+      "topic": "Rooms at School",
+      "prompt": "Rearrange the words: is - The - clean - library.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Clean the is library.",
+        "Library the is clean.",
+        "The library is clean.",
+        "Is the library clean."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Susunan kalimat pernyataan yang tepat adalah: 'The library is clean.'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_024",
+      "topic": "Daily Expressions",
+      "prompt": "When you leave school to go home, you say to your teacher: '...'",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Good morning",
+        "Happy birthday",
+        "Nice to eat you",
+        "Goodbye, teacher"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat berpamitan pulang sekolah, kita mengucapkan 'Goodbye' atau 'See you tomorrow'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s2_sas_025",
+      "topic": "Adjectives and Classroom Objects",
+      "prompt": "My school bag is not heavy. It is very ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "light",
+        "dirty",
+        "dark",
+        "slow"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari berat ('heavy') adalah ringan ('light').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

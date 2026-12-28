@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ipas_s1_sas_001",
+      "topic": "Komponen Ekosistem",
+      "prompt": "Berikut ini yang merupakan komponen ABIOTIK (benda tak hidup) di ekosistem sawah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air, tanah, dan cahaya matahari",
+        "Padi, katak, dan belalang",
+        "Rumput, cacing, dan ikan",
+        "Burung, ular, dan tikus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Komponen abiotik adalah komponen tak hidup seperti air, tanah, udara, suhu, dan cahaya matahari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_002",
+      "topic": "Komponen Ekosistem",
+      "prompt": "Kelompok yang termasuk komponen BIOTIK (makhluk hidup) dalam ekosistem kolam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batu, air, dan pasir",
+        "Ikan, teratai, dan katak",
+        "Udara, lumpur, dan sinar matahari",
+        "Kerikil, lumut, dan air"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ikan, tumbuhan teratai, dan katak adalah makhluk hidup (biotik) yang tinggal di ekosistem kolam.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_003",
+      "topic": "Ekosistem Alami dan Buatan",
+      "prompt": "Contoh ekosistem buatan yang banyak ditemui di Kabupaten Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Laut lepas",
+        "Sungai alami di pegunungan",
+        "Sawah dan kolam ikan",
+        "Hutan rimba"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sawah dan kolam ikan dibuat serta dikelola oleh manusia, sehingga disebut ekosistem buatan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_004",
+      "topic": "Hubungan Makhluk Hidup (Simbiosis)",
+      "prompt": "Kupu-kupu menghisap nektar bunga, sedangkan bunga terbantu penyerbukannya. Hubungan yang saling menguntungkan ini disebut simbiosis ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Parasitisme",
+        "Komensalisme",
+        "Predasi",
+        "Mutualisme"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Simbiosis mutualisme adalah hubungan antara dua makhluk hidup yang keduanya sama-sama mendapat keuntungan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_005",
+      "topic": "Simbiosis Parasitisme",
+      "prompt": "Contoh hubungan simbiosis parasitisme (satu untung, satu dirugikan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Benalu yang menempel pada pohon mangga",
+        "Burung jalak memakan kutu di punggung kerbau",
+        "Ikan badut berlindung di antara anemon laut",
+        "Anggrek menempel pada batang pohon besar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Benalu menyerap makanan dari pohon mangga sehingga merugikan pohon inangnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_006",
+      "topic": "Simbiosis Komensalisme",
+      "prompt": "Tumbuhan anggrek menempel di batang pohon untuk mendapat cahaya matahari, namun tidak merugikan pohon tersebut. Hubungan ini disebut simbiosis ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mutualisme",
+        "Komensalisme",
+        "Parasitisme",
+        "Kompetisi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pada komensalisme, satu pihak diuntungkan (anggrek) dan pihak lain tidak untung maupun rugi (pohon).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_007",
+      "topic": "Sumber Energi Utama",
+      "prompt": "Sumber energi panas dan cahaya terbesar bagi kehidupan di Bumi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan",
+        "Lampu listrik",
+        "Matahari",
+        "Baterai"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Matahari adalah sumber energi utama di Bumi yang menghasilkan panas dan cahaya sepanjang hari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_008",
+      "topic": "Perubahan Energi",
+      "prompt": "Saat kita menyalakan kipas angin listrik di rumah, terjadi perubahan energi dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi gerak menjadi energi listrik",
+        "Energi panas menjadi energi bunyi",
+        "Energi cahaya menjadi energi kimia",
+        "Energi listrik menjadi energi gerak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kipas angin menggunakan listrik agar baling-balingnya berputar menghasilkan gerak angin.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_009",
+      "topic": "Perubahan Energi",
+      "prompt": "Perubahan energi yang terjadi pada setrika listrik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi listrik menjadi energi panas",
+        "Energi listrik menjadi energi bunyi",
+        "Energi kimia menjadi energi gerak",
+        "Energi panas menjadi energi listrik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setrika listrik mengubah energi listrik menjadi panas untuk merapikan pakaian.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_010",
+      "topic": "Perubahan Energi",
+      "prompt": "Alat musik angklung dan gitar menghasilkan energi bunyi dari perubahan energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi cahaya",
+        "Energi gerak",
+        "Energi panas",
+        "Energi kimia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Angklung digoyangkan dan senar gitar dipetik (energi gerak) sehingga menghasilkan bunyi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_011",
+      "topic": "Energi Kimia",
+      "prompt": "Sumber energi yang disimpan dalam makanan yang kita makan setiap hari adalah energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi bunyi",
+        "Energi listrik",
+        "Energi kimia",
+        "Energi cahaya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Makanan menyimpan energi kimia yang diubah tubuh menjadi energi gerak dan panas untuk beraktivitas.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_012",
+      "topic": "Energi Alternatif",
+      "prompt": "Panel surya yang dipasang di atap bangunan mengubah energi cahaya matahari menjadi energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi bunyi",
+        "Energi angin",
+        "Energi air",
+        "Energi listrik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Panel surya menangkap sinar matahari dan mengubahnya menjadi energi listrik yang ramah lingkungan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_013",
+      "topic": "Energi Gerak Angin",
+      "prompt": "Pemanfaatan energi gerak dari angin dalam kehidupan sehari-hari contohnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggerakkan perahu layar dan kincir angin",
+        "Menyalakan kompor gas di dapur",
+        "Mendinginkan makanan di dalam kulkas",
+        "Menghaluskan bumbu dengan blender"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Energi angin mendorong layar perahu dan memutar baling-baling kincir angin.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_014",
+      "topic": "Penghematan Energi",
+      "prompt": "Sikap berikut yang menunjukkan perilaku menghemat energi listrik di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalakan televisi meskipun tidak ada yang menonton",
+        "Mematikan lampu ruangan saat siang hari yang terang",
+        "Menyalakan kipas angin terus-menerus saat rumah kosong",
+        "Membuka pintu kulkas terlalu lama"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Memanfaatkan cahaya matahari di siang hari dan mematikan lampu adalah cara sederhana menghemat listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_015",
+      "topic": "Peran Tumbuhan dalam Ekosistem",
+      "prompt": "Tumbuhan hijau disebut produsen karena dapat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memakan hewan kecil di sawah",
+        "Berpindah tempat dengan cepat",
+        "Membuat makanannya sendiri melalui fotosintesis",
+        "Menguraikan bangkai makhluk hidup"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dengan bantuan cahaya matahari, air, dan karbon dioksida, tumbuhan menghasilkan makanannya sendiri (fotosintesis).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_016",
+      "topic": "Rantai Makanan Sederhana",
+      "prompt": "Pada rantai makanan di sawah: Padi -> Tikus -> Ular -> Elang. Makhluk hidup yang berperan memakan tikus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Padi",
+        "Elang",
+        "Belalang",
+        "Ular"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda panah menunjukkan arah \"dimakan oleh\". Tikus dimakan oleh ular.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_017",
+      "topic": "Energi Cahaya",
+      "prompt": "Alat yang mengubah energi listrik menjadi energi cahaya dan panas untuk menerangi ruangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lampu",
+        "Radio",
+        "Bel listrik",
+        "Mixer"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lampu mengubah energi listrik menjadi energi cahaya (dan sedikit panas).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_018",
+      "topic": "Baterai sebagai Sumber Energi",
+      "prompt": "Pada mainan mobil-mobilan bertenaga baterai, terjadi perubahan energi dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Energi gerak menjadi cahaya",
+        "Energi kimia menjadi energi listrik lalu gerak",
+        "Energi bunyi menjadi listrik",
+        "Energi panas menjadi kimia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Baterai menyimpan energi kimia yang berubah menjadi listrik untuk menggerakkan roda mobil mainan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_019",
+      "topic": "Energi Air",
+      "prompt": "Aliran air sungai yang deras dapat dimanfaatkan untuk menghasilkan energi listrik melalui alat bernama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setrika",
+        "Termometer",
+        "Turbin / kincir air",
+        "Kompor"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aliran air memutar turbin yang terhubung ke generator sehingga menghasilkan listrik (PLTA).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_020",
+      "topic": "Energi Bunyi",
+      "prompt": "Televisi yang menyala menghasilkan perubahan energi listrik menjadi energi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gerak dan kimia",
+        "Panas saja",
+        "Kimia saja",
+        "Cahaya dan bunyi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Televisi menampilkan gambar (energi cahaya) dan mengeluarkan suara (energi bunyi).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_021",
+      "topic": "Siklus Hidup Hewan",
+      "prompt": "Hewan yang mengalami tahap kepompong (pupa) dalam siklus hidupnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kupu-kupu dan lebah",
+        "Belalang dan jangkrik",
+        "Kucing dan kelinci",
+        "Ayam dan bebek"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kupu-kupu dan lebah mengalami metamorfosis sempurna yang melewati tahap kepompong (pupa).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_022",
+      "topic": "Pelestarian Ekosistem",
+      "prompt": "Manfaat utama menjaga kelestarian hutan bakau di daerah pesisir pantai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat air laut menjadi panas",
+        "Mencegah pengikisan pantai (abrasi) oleh ombak",
+        "Menghalangi perahu nelayan berlayar",
+        "Mengurangi jumlah ikan di laut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Akar bakau yang kuat menahan gelombang laut sehingga mencegah abrasi dan menjadi tempat hidup biota air.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_023",
+      "topic": "Sumber Energi Terbarukan",
+      "prompt": "Berikut ini yang termasuk sumber energi terbarukan (tidak cepat habis) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minyak bumi dan batu bara",
+        "Bensin dan solar",
+        "Matahari, angin, dan air",
+        "Gas elpiji dan minyak tanah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Energi matahari, angin, dan air terus tersedia di alam dan tidak mudah habis seperti bahan bakar fosil.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_024",
+      "topic": "Pengaruh Cahaya Matahari",
+      "prompt": "Manfaat cahaya matahari bagi petani di Bantul setelah panen padi adalah untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membekukan hasil panen",
+        "Menghilangkan warna padi",
+        "Menyiram tanaman di malam hari",
+        "Mengeringkan gabah hasil panen"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Panas matahari membantu mengeringkan gabah padi secara alami sebelum digiling menjadi beras.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s1_sas_025",
+      "topic": "Keseimbangan Ekosistem (HOTS Ringan)",
+      "prompt": "Jika sebuah sungai tercemar sampah plastik dan limbah pabrik, akibat yang mungkin terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikan mati dan air tidak layak digunakan warga",
+        "Jumlah ikan di sungai bertambah sangat banyak",
+        "Air sungai menjadi semakin jernih dan wangi",
+        "Tumbuhan di sekitar sungai tumbuh lebih cepat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pencemaran air meracuni biota air seperti ikan dan merusak kualitas air yang dibutuhkan manusia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 1 DIY"
+    }
+  ]
+}

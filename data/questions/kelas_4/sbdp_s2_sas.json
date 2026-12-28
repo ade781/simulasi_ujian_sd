@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "sbdp",
+  "subject_label": "SBdP",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_sbdp_s2_sas_001",
+      "topic": "Seni Rupa - Cetak Tinggi",
+      "prompt": "Teknik mencetak dengan menggunakan stempel atau permukaan yang menonjol (seperti potongan kentang atau pelepah pisang) disebut cetak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi",
+        "Dalam",
+        "Datar",
+        "Saring (sablon)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cetak tinggi menggunakan bagian permukaan acuan yang menonjol untuk diberi tinta lalu ditekan ke kertas.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_002",
+      "topic": "Seni Rupa - Komik Sederhana",
+      "prompt": "Cerita bergambar yang dilengkapi balon kata untuk menyampaikan dialog antartokoh disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lukisan abstrak",
+        "Komik",
+        "Mozaik",
+        "Patung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Komik memadukan panel gambar berurutan dan balon teks percakapan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_003",
+      "topic": "Seni Rupa - Layang-layang",
+      "prompt": "Bahan ringan dan lentur yang umum digunakan untuk membuat rangka layang-layang tradisional adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besi tebal",
+        "Tanah liat",
+        "Bambu yang diraut halus",
+        "Kaca"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bambu yang diraut tipis bersifat kuat namun sangat ringan sehingga layang-layang mudah terbang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_004",
+      "topic": "Seni Rupa - Barang Bekas",
+      "prompt": "Membuat celengan hias dari kaleng atau botol bekas dapat melatih sikap hemat sekaligus peduli terhadap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemborosan",
+        "Persaingan",
+        "Kemerahan",
+        "Lingkungan hidup"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memanfaatkan barang bekas menjadi celengan mengurangi jumlah sampah di lingkungan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_005",
+      "topic": "Seni Rupa - Shadow Puppet / Wayang",
+      "prompt": "Dalam membuat wayang sederhana (shadow puppet) dari kardus bekas, bagian agar lengan wayang bisa digerakkan disambung menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tali atau kawat kecil/paper fastener",
+        "Lem beton permanen",
+        "Pasir basah",
+        "Selotip penuh seluruh badan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sambungan kawat kecil/pengait kertas (paper fastener) memungkinkan sendi lengan wayang bergerak bebas.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_006",
+      "topic": "Seni Rupa - Menggambar Komik",
+      "prompt": "Bentuk balon kata bergerigi tajam di dalam komik biasanya menandakan tokoh sedang berbicara dengan emosi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbisik pelan",
+        "Berteriak atau marah",
+        "Melamun dalam hati",
+        "Mengantuk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Balon bergerigi menunjukkan suara keras/teriakan, sedangkan balon berbentuk awan menunjukkan pikiran dalam hati.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_007",
+      "topic": "Seni Rupa - Apresiasi Karya",
+      "prompt": "Menghargai hasil karya gambar teman yang dipajang di dinding kelas disebut kegiatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencela",
+        "Merusak",
+        "Apresiasi seni",
+        "Menyalin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Apresiasi seni adalah sikap menghargai, menilai secara positif, dan menikmati karya seni.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_008",
+      "topic": "Seni Rupa - Unsur Rupa",
+      "prompt": "Gabungan beberapa garis yang menutup satu bidang datar disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Titik",
+        "Tekstur",
+        "Suara",
+        "Bidang/bentuk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Titik membentuk garis, dan garis yang saling bertemu tertutup membentuk bidang (persegi, segitiga, lingkaran).",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_009",
+      "topic": "Seni Tari - Gerak Dasar",
+      "prompt": "Unsur utama dalam sebuah pertunjukan seni tari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gerak tubuh yang berirama",
+        "Lomba lari cepat",
+        "Teks bacaan panjang",
+        "Melukis di kanvas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gerak tubuh yang indah dan berirama merupakan unsur pokok seni tari.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_010",
+      "topic": "Seni Tari - Gerak Maknawi",
+      "prompt": "Gerak tari yang menirukan kegiatan manusia sehari-hari seperti menanam padi atau menyapu disebut gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Murni",
+        "Maknawi",
+        "Acak",
+        "Refleks"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerak maknawi memiliki arti atau meniru aktivitas/alam, sedangkan gerak murni hanya mementingkan keindahan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_011",
+      "topic": "Seni Tari - Pola Lantai",
+      "prompt": "Formasi penari yang berbaris lurus dari depan ke belakang disebut pola lantai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Horizontal",
+        "Lingkaran",
+        "Vertikal",
+        "Melengkung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Vertikal berarti lurus dari depan ke belakang; horizontal berarti lurus menyamping.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_012",
+      "topic": "Seni Tari - Pola Lantai",
+      "prompt": "Tari Kecak dari Bali terkenal menggunakan pola lantai berbentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Diagonal",
+        "Zig-zag",
+        "Lurus satu baris",
+        "Lingkaran"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penari Kecak duduk melingkar rapat membentuk pola lantai lingkaran.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_013",
+      "topic": "Seni Tari - Ekspresi",
+      "prompt": "Dalam tari daerah yang bertema kegembiraan, ekspresi wajah penari sebaiknya terlihat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ceria dan tersenyum",
+        "Menangis sedih",
+        "Cemberut marah",
+        "Mengantuk"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ekspresi wajah (wirasa) harus selaras dengan tema dan suasana tarian.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_014",
+      "topic": "Seni Tari - Properti Tari",
+      "prompt": "Benda pelengkap yang dipegang atau digunakan penari saat menari (seperti selendang, kipas, atau piring) disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Panggung",
+        "Properti tari",
+        "Penonton",
+        "Lampu sorot"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Properti tari memperkuat makna dan keindahan gerak tari.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_015",
+      "topic": "Seni Tari - Iringan",
+      "prompt": "Tari tradisional di Yogyakarta seperti Tari Serimpi atau Gambyong umumnya diiringi oleh musik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Band rock elektrik",
+        "Orkestra piano barat",
+        "Gamelan Jawa",
+        "Musik rap"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Alunan gamelan Jawa menjadi ciri khas iringan tari klasik Yogyakarta dan Jawa Tengah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_016",
+      "topic": "Seni Teater - Pantomim",
+      "prompt": "Pertunjukan seni teater yang menyampaikan cerita hanya melalui gerak tubuh dan ekspresi wajah tanpa suara disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paduan suara",
+        "Dongeng radio",
+        "Pidato",
+        "Pantomim"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pantomim adalah seni peran tanpa kata-kata yang mengandalkan mimik wajah dan bahasa tubuh.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_017",
+      "topic": "Seni Teater - Mimik Wajah",
+      "prompt": "Gerakan alis mengkerut, mata melebar, dan mulut terbuka saat bermain teater menunjukkan ekspresi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terkejut",
+        "Mengantuk",
+        "Bosan",
+        "Tenang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mimik wajah membantu penonton memahami perasaan tokoh secara langsung.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_018",
+      "topic": "Seni Teater - Olah Tubuh",
+      "prompt": "Latihan merenggangkan leher, bahu, pinggang, dan kaki sebelum bermain peran bertujuan agar tubuh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaku dan sulit bergerak",
+        "Lentur dan siap berekspresi",
+        "Cepat mengantuk",
+        "Tidak bisa berjalan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Olah tubuh membuat aktor lebih lentur, percaya diri, dan terhindar dari cedera.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_019",
+      "topic": "Seni Rupa - Motif Batik",
+      "prompt": "Kain tradisional khas Yogyakarta yang dihias dengan malam dan canting disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tenun ikat",
+        "Songket",
+        "Batik tulis",
+        "Sulaman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Batik tulis dibuat secara manual menggunakan canting dan cairan malam (lilin panas).",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_020",
+      "topic": "Seni Rupa - Batik Bantul",
+      "prompt": "Kampung wisata batik tulis yang sangat terkenal di wilayah Imogiri, Kabupaten Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kampung Laweyan",
+        "Kampung Kauman Solo",
+        "Kampung Pekalongan",
+        "Kampung Batik Giriloyo"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Giriloyo di Kapanewon Imogiri, Bantul, dikenal sebagai sentra batik tulis klasik Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_021",
+      "topic": "Seni Rupa - Cetak Tinggi",
+      "prompt": "Berikut ini bahan alam yang mudah diukir menjadi stempel cetak tinggi sederhana di kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Umbi kentang atau wortel",
+        "Batu kali keras",
+        "Besi baja",
+        "Kaca jendela"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kentang, wortel, dan pelepah pisang lunak dan mudah dibentuk menjadi motif stempel.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_022",
+      "topic": "Seni Tari - Level Gerak",
+      "prompt": "Posisi penari yang duduk bersimpuh atau jongkok di lantai termasuk level gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi",
+        "Rendah",
+        "Sedang",
+        "Melayang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Level rendah dilakukan dekat lantai (duduk/jongkok); level sedang berdiri; level tinggi melompat/berjinjit tinggi.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_023",
+      "topic": "Seni Tari - Kekompakan",
+      "prompt": "Hal terpenting saat menari secara berkelompok agar tarian terlihat indah dan rapi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menari secepat mungkin sendiri",
+        "Tidak peduli dengan hitungan musik",
+        "Kekompakan gerak dan keselarasan irama",
+        "Membelakangi arah panggung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tari kelompok membutuhkan kekompakan hitungan, gerak, dan transisi pola lantai.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_024",
+      "topic": "Seni Teater - Tablo",
+      "prompt": "Saat memerankan karakter seekor kelinci dalam drama anak, ciri gerak tubuh yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan merangkak sangat lambat",
+        "Terbang mengepakkan sayap",
+        "Berenang mengayun sirip",
+        "Melompat lincah dengan tangan ditekuk di depan dada"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ciri khas kelinci adalah gerakan melompat lincah dan telinga panjang yang sigap.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_sbdp_s2_sas_025",
+      "topic": "Seni Rupa - Pameran Kelas",
+      "prompt": "Tujuan utama mengadakan pameran karya seni rupa sederhana di dalam kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melatih kepercayaan diri dan saling mengapresiasi karya teman",
+        "Membanding-bandingkan untuk mengejek teman",
+        "Menjual seluruh perlengkapan belajar",
+        "Membuat ruang kelas menjadi kotor"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pameran kelas menumbuhkan rasa bangga, percaya diri, dan budaya apresiasi antarsiswa.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pjok",
+  "subject_label": "PJOK",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_pjok_s1_sts_001",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Gerakan berpindah tempat dari satu titik ke titik lain disebut gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lokomotor",
+        "Non-lokomotor",
+        "Manipulatif",
+        "Statis"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gerak lokomotor ditandai dengan berpindahnya tubuh, misalnya berjalan, berlari, dan melompat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_002",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Contoh gerak lokomotor yang menggunakan tolakan satu kaki adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melompat dengan dua kaki",
+        "Meloncat atau berjingkat",
+        "Mengayun lengan",
+        "Menekuk lutut di tempat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berjingkat atau meloncat dilakukan dengan tumpuan satu kaki untuk berpindah tempat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_003",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Saat melakukan gerakan berlari, sikap badan yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membungkuk sampai menyentuh lutut",
+        "Miring ke kiri atau ke kanan",
+        "Sedikit condong ke depan",
+        "Ditarik jauh ke belakang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Badan sedikit condong ke depan membantu keseimbangan dan kecepatan saat berlari.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_004",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Saat mendarat dari lompatan, kedua lutut sebaiknya sedikit ditekuk dengan tujuan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar melompat lebih tinggi lagi",
+        "Supaya badan terjatuh ke belakang",
+        "Membuat sepatu cepat rusak",
+        "Meredam benturan dan mencegah cedera"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menekuk lutut saat mendarat berfungsi meredam gaya tekan agar persendian tidak cedera.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_005",
+      "topic": "Gerak Dasar Non-lokomotor",
+      "prompt": "Gerakan yang dilakukan di tempat tanpa berpindah posisi disebut gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Non-lokomotor",
+        "Lokomotor",
+        "Manipulatif",
+        "Atletik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Contoh gerak non-lokomotor antara lain memutar pinggang, mengayun lengan, dan menekuk badan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_006",
+      "topic": "Gerak Dasar Non-lokomotor",
+      "prompt": "Tujuan utama melakukan gerakan pemanasan sebelum berolahraga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat tubuh langsung mengantuk",
+        "Menyiapkan otot dan sendi agar terhindar dari cedera",
+        "Menghabiskan waktu pelajaran",
+        "Menurunkan suhu tubuh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pemanasan meningkatkan aliran darah dan kelenturan otot sehingga tubuh siap beraktivitas berat.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_007",
+      "topic": "Gerak Dasar Non-lokomotor",
+      "prompt": "Gerakan memutar kedua lengan ke depan dan ke belakang melatih kelenturan sendi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lutut",
+        "Pergelangan kaki",
+        "Bahu",
+        "Jari kaki"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Memutar lengan membuat persendian bahu menjadi lentur dan rileks.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_008",
+      "topic": "Gerak Dasar Non-lokomotor",
+      "prompt": "Setelah selesai berolahraga berat, kita sebaiknya melakukan gerakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lari secepat mungkin",
+        "Melompat berulang kali",
+        "Langsung tidur di lantai",
+        "Pendinginan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pendinginan menurunkan detak jantung secara bertahap dan mencegah otot kaku.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_009",
+      "topic": "Gerak Dasar Manipulatif",
+      "prompt": "Gerakan melempar, menangkap, dan menendang bola termasuk gerak dasar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Manipulatif",
+        "Lokomotor",
+        "Non-lokomotor",
+        "Keseimbangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gerak manipulatif adalah gerak yang menggunakan alat atau objek seperti bola dan raket.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_010",
+      "topic": "Gerak Dasar Manipulatif",
+      "prompt": "Saat menangkap bola yang melambung tinggi, pandangan mata harus tertuju ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanah di depan kaki",
+        "Arah datangnya bola",
+        "Teman di belakang",
+        "Penonton di pinggir lapangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mengikuti arah bola dengan mata membantu tangan berada di posisi tepat untuk menangkap.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_011",
+      "topic": "Gerak Dasar Manipulatif",
+      "prompt": "Permainan sepak bola menggunakan gerakan dasar utama berupa ... bola.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memukul dengan tongkat",
+        "Menangkap terus-menerus",
+        "Menendang dan menggiring",
+        "Melempar dengan satu tangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sepak bola dimainkan dengan kaki melalui teknik menendang, mengumpan, dan menggiring bola.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_012",
+      "topic": "Permainan Tradisional",
+      "prompt": "Permainan lompat tali menggunakan karet yang dirangkai panjang dapat melatih kekuatan otot ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Leher",
+        "Punggung saja",
+        "Jari tangan",
+        "Kaki dan tungkai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Melompat berulang kali saat bermain lompat tali memperkuat otot tungkai dan kaki.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_013",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Berdiri dengan satu kaki sambil merentangkan kedua tangan ke samping melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keseimbangan tubuh",
+        "Kecepatan lari",
+        "Daya tahan renang",
+        "Kekuatan rahang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sikap kapal terbang atau berdiri satu kaki melatih keseimbangan statis tubuh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_014",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Untuk menjaga tubuh tetap bugar dan sehat, kita sebaiknya berolahraga secara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setahun sekali saja",
+        "Teratur sesuai kemampuan",
+        "Sampai pingsan",
+        "Hanya saat sakit"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Olahraga teratur menjaga kekuatan jantung, otot, dan daya tahan tubuh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_015",
+      "topic": "Kesehatan dan Kebersihan",
+      "prompt": "Istirahat yang paling baik untuk memulihkan tenaga setelah beraktivitas seharian adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain gim sampai pagi",
+        "Menonton televisi di ruang tamu",
+        "Tidur cukup di malam hari",
+        "Minum minuman bersoda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tidur malam yang cukup (sekitar 8-10 jam untuk anak) sangat penting bagi pertumbuhan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_016",
+      "topic": "Kesehatan dan Kebersihan",
+      "prompt": "Contoh makanan sehat yang kaya akan vitamin untuk menjaga daya tahan tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permen warna-warni",
+        "Keripik yang terlalu asin",
+        "Minuman bersoda dingin",
+        "Buah-buahan dan sayuran segar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sayur dan buah mengandung vitamin, mineral, dan serat yang dibutuhkan tubuh anak.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_017",
+      "topic": "Kesehatan dan Kebersihan",
+      "prompt": "Pakaian yang paling tepat dipakai saat mengikuti pelajaran olahraga di lapangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaus olahraga yang menyerap keringat dan sepatu olahraga",
+        "Jaket tebal dan sepatu bot",
+        "Seragam upacara lengkap dengan dasi",
+        "Sandal jepit dan baju tidur"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pakaian olahraga yang nyaman dan sepatu yang pas membantu bergerak bebas dan aman.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_018",
+      "topic": "Sportivitas Permainan",
+      "prompt": "Saat timmu kalah dalam pertandingan kasti di sekolah, sikap sportif yang harus ditunjukkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Marah dan menyalahkan wasit",
+        "Mengucapkan selamat kepada tim yang menang",
+        "Membuat keributan di lapangan",
+        "Tidak mau menyalami lawan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sportivitas berarti menerima kekalahan dengan lapang dada dan menghargai kemenangan lawan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_019",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Berjalan mengikuti garis lurus di halaman sekolah dapat melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kekuatan tangan",
+        "Kelincahan melempar",
+        "Keseimbangan dan konsentrasi",
+        "Kecepatan memukul"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menjaga langkah tetap berada di atas garis lurus melatih keseimbangan dinamis.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_020",
+      "topic": "Gerak Dasar Manipulatif",
+      "prompt": "Gerakan memantulkan bola ke lantai berulang kali sambil berjalan dilakukan pada permainan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulu tangkis",
+        "Catur",
+        "Lompat jauh",
+        "Bola basket"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memantulkan bola sambil berjalan disebut dribbling dalam permainan bola basket.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_021",
+      "topic": "Kesehatan dan Kebersihan",
+      "prompt": "Mencuci tangan menggunakan sabun dan air mengalir sebaiknya dilakukan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sebelum makan dan setelah bermain",
+        "Hanya ketika tangan berlumuran cat",
+        "Seminggu sekali",
+        "Hanya sebelum tidur malam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan dengan sabun mencegah kuman masuk ke tubuh melalui makanan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_022",
+      "topic": "Gerak Dasar Non-lokomotor",
+      "prompt": "Posisi awal gerakan menekuk badan ke depan adalah berdiri tegak dengan kedua kaki ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Disilangkan rapat",
+        "Dibuka selebar bahu",
+        "Diangkat salah satu",
+        "Ditekuk seperti duduk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membuka kaki selebar bahu memberikan tumpuan yang stabil saat menekuk badan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_023",
+      "topic": "Permainan Tradisional",
+      "prompt": "Dalam permainan gobak sodor (galasin), hal utama yang dibutuhkan tim penyerang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kekuatan melempar batu",
+        "Ketepatan menendang bola",
+        "Kelincahan dan kerja sama tim",
+        "Keahlian berenang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gobak sodor melatih kelincahan menghindar serta kerja sama untuk menembus penjagaan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_024",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Saat berolahraga di bawah terik matahari, kita sebaiknya minum ... agar tidak dehidrasi.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kopi panas",
+        "Sirup terlalu kental",
+        "Minuman bersoda",
+        "Air putih secukupnya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Air putih menggantikan cairan tubuh yang hilang melalui keringat saat berolahraga.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pjok_s1_sts_025",
+      "topic": "Gerak Dasar Lokomotor",
+      "prompt": "Berlari berbelok-belok melewati rintangan kun (cone) disebut lari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Zig-zag",
+        "Jarak jauh",
+        "Estafet",
+        "Santai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lari zig-zag adalah berlari berbelok-belok yang sangat baik untuk melatih kelincahan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

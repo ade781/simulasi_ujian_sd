@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bind_s2_sas_001",
+      "topic": "Cerita Rakyat DIY",
+      "prompt": "Dalam cerita rakyat, masyarakat desa bergotong royong membersihkan desa agar tetap aman dan tenteram. Nilai baik yang dapat kita teladani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semangat gotong royong dan kebersamaan",
+        "Sikap mementingkan diri sendiri",
+        "Suka membeda-bedakan tetangga",
+        "Menyerahkan semua pekerjaan kepada satu orang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong membuat pekerjaan berat menjadi ringan serta mempererat kerukunan warga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_002",
+      "topic": "Wawancara Sederhana",
+      "prompt": "Orang yang memberikan informasi atau menjawab pertanyaan dalam kegiatan wawancara disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pewawancara",
+        "Narasumber",
+        "Penyiar",
+        "Pendengar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Narasumber adalah pihak yang diwawancarai dan memberi keterangan sesuai pertanyaan pewawancara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_003",
+      "topic": "Pertanyaan Wawancara",
+      "prompt": "Rani ingin mewawancarai seorang perajin batik di Bantul. Pertanyaan yang paling tepat diajukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa nomor rumah adik Ibu?",
+        "Siapa nama guru kelas saya?",
+        "Bagaimana cara membuat motif batik tulis ini, Pak?",
+        "Di mana letak kantin sekolah kami?"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pertanyaan wawancara harus berkaitan dengan keahlian atau pekerjaan narasumber, yaitu pembuatan batik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_004",
+      "topic": "Ringkasan Paragraf",
+      "prompt": "\"Pohon kelapa sangat bermanfaat bagi manusia. Buahnya dapat diminum untuk melepas dahaga. Daunnya dapat digunakan untuk membuat ketupat, sedangkan batangnya bisa dipakai sebagai bahan bangunan.\"\n\nRingkasan yang tepat untuk paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pohon kelapa hanya tumbuh di pantai.",
+        "Ketupat selalu dibuat dari daun pisang.",
+        "Batang kelapa tidak bisa digunakan untuk bangunan.",
+        "Semua bagian pohon kelapa memiliki manfaat bagi manusia."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ringkasan merangkum inti seluruh kalimat, yaitu berbagai manfaat pohon kelapa dari buah, daun, hingga batangnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_005",
+      "topic": "Fakta dan Opini",
+      "prompt": "Manakah kalimat berikut yang merupakan FAKTA?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matahari terbit di sebelah timur dan terbenam di sebelah barat.",
+        "Bakpia adalah oleh-oleh yang paling enak sedunia.",
+        "Liburan ke pantai jauh lebih seru daripada ke gunung.",
+        "Warna hijau terlihat paling indah di semua ruangan."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Terbit dan terbenamnya matahari adalah kebenaran ilmiah yang pasti dan dapat dibuktikan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_006",
+      "topic": "Fakta dan Opini",
+      "prompt": "Kalimat \"Menurut pendapatku, cuaca hari ini sangat sejuk dan nyaman\" termasuk kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fakta",
+        "Opini",
+        "Perintah",
+        "Tanya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Frasa \"Menurut pendapatku\" menandakan bahwa kalimat tersebut berupa opini atau pendapat pribadi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_007",
+      "topic": "Kata Tanya",
+      "prompt": "Kata tanya \"Bagaimana\" digunakan untuk menanyakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Waktu terjadinya peristiwa",
+        "Jumlah benda yang dihitung",
+        "Cara atau keadaan suatu peristiwa",
+        "Nama orang yang terlibat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata tanya \"bagaimana\" menanyakan cara, proses, atau keadaan sesuatu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_008",
+      "topic": "Membaca Iklan Layanan Masyarakat",
+      "prompt": "Sebuah papan pengumuman bertuliskan: \"Buanglah Sampah pada Tempatnya. Lingkungan Bersih, Badan Sehat!\"\nPesan utama dari kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kita boleh membuang sampah di sungai.",
+        "Sampah sebaiknya dibakar di dalam kelas.",
+        "Lingkungan kotor membuat badan kuat.",
+        "Menjaga kebersihan dengan membuang sampah di tempatnya membuat kita sehat."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat tersebut mengajak pembaca menjaga kebersihan lingkungan demi kesehatan bersama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_009",
+      "topic": "Ejaan dan Tanda Baca",
+      "prompt": "Penulisan kalimat berikut yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu berkata, \"Jangan lupa merapikan kamar tidurmu!\"",
+        "ibu berkata \"jangan lupa merapikan kamar tidurmu\"",
+        "Ibu berkata: \"jangan lupa merapikan kamar tidurmu?\"",
+        "Ibu berkata, \"Jangan lupa merapikan kamar tidurmu\"."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital di awal kalimat dan awal petikan, tanda koma sebelum kutipan, dan tanda seru di dalam tanda petik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_010",
+      "topic": "Sinonim",
+      "prompt": "Persamaan kata \"hemat\" dalam kalimat \"Kita harus hemat menggunakan listrik\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Boros",
+        "Cermat / irit",
+        "Cepat",
+        "Berat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hemat berarti menggunakan sesuatu dengan cermat atau irit sesuai kebutuhan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_011",
+      "topic": "Antonim",
+      "prompt": "Lawan kata dari \"tinggi\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Panjang",
+        "Besar",
+        "Rendah",
+        "Lebar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Antonim (lawan kata) dari tinggi adalah rendah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_012",
+      "topic": "Surat Pendek",
+      "prompt": "Bagian pembuka surat kepada teman yang paling santun adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hei, cepat balas surat ini sekarang!",
+        "Sekian dulu surat dariku, terima kasih.",
+        "Hormat kami, Panitia Lomba.",
+        "Halo Beni, apa kabar? Semoga kamu sehat selalu."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Surat pribadi untuk teman biasanya dibuka dengan salam sapaan yang hangat dan menanyakan kabar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_013",
+      "topic": "Memahami Puisi",
+      "prompt": "\"Terima kasih guruku,\nEngkau membimbing kami tanpa lelah,\nMengajari kami membaca dan berhitung,\nAgar kelak menjadi anak berguna.\"\n\nIsi puisi tersebut menceritakan tentang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rasa terima kasih murid kepada guru",
+        "Suasana liburan di kebun binatang",
+        "Keindahan bunga di halaman rumah",
+        "Pertandingan sepak bola antar kelas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Puisi mengungkapkan penghargaan dan rasa terima kasih atas jasa guru dalam mendidik siswa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_014",
+      "topic": "Kata Depan di/ke",
+      "prompt": "Kalimat berikut yang penulisan kata depannya BENAR adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayah bekerja dikantor pos setiap hari.",
+        "Kucing itu bersembunyi di bawah meja.",
+        "Siti menyimpan buku kedalam tas.",
+        "Mereka bermain sepak bola dilapangan."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata depan \"di\" dan \"ke\" yang menunjukkan tempat harus ditulis terpisah (\"di bawah\").",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_015",
+      "topic": "Struktur Kalimat SPOK",
+      "prompt": "Pada kalimat \"Nenek membuat geplak di dapur\", yang merupakan objek adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nenek",
+        "membuat",
+        "geplak",
+        "di dapur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nenek (S) - membuat (P) - geplak (O) - di dapur (K).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_016",
+      "topic": "Membaca Tabel Informasi",
+      "prompt": "Tabel Peminjaman Buku Perpustakaan:\nKelas 1: 12 buku\nKelas 2: 18 buku\nKelas 3: 25 buku\nKelas 4: 20 buku\nKelas yang paling banyak meminjam buku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelas 1",
+        "Kelas 2",
+        "Kelas 4",
+        "Kelas 3"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Angka peminjaman tertinggi pada tabel adalah 25 buku, yaitu Kelas 3.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_017",
+      "topic": "Kalimat Efektif",
+      "prompt": "Pilihlah kalimat yang paling efektif di bawah ini!",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dina suka membaca buku cerita.",
+        "Dina sangat suka sekali membaca buku cerita.",
+        "Dina suka membaca buku-buku cerita banyak.",
+        "Dina adalah anak yang suka sekali amat membaca."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat efektif tidak boros kata (tidak menggabungkan \"sangat\" dan \"sekali\" sekaligus).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_018",
+      "topic": "Imbuhan me-",
+      "prompt": "Kata dasar \"potong\" jika mendapat imbuhan me- menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mepotong",
+        "memotong",
+        "mempotong",
+        "mengpotong"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf awal 'p' pada kata dasar luluh ketika bertemu imbuhan me-, sehingga menjadi \"memotong\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_019",
+      "topic": "Kata Hubung",
+      "prompt": "Kalimat \"Lampu dimatikan ... kita selesai belajar\" paling tepat dilengkapi kata hubung ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tetapi",
+        "atau",
+        "setelah",
+        "meskipun"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata hubung waktu \"setelah\" tepat untuk menunjukkan urutan kegiatan selesai belajar baru mematikan lampu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_020",
+      "topic": "Ungkapan",
+      "prompt": "Anak yang rajin membaca sering disebut sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buah tangan",
+        "Rendah hati",
+        "Tinggi hati",
+        "Kutu buku"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kutu buku adalah ungkapan untuk orang yang sangat gemar membaca buku.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_021",
+      "topic": "Ungkapan",
+      "prompt": "\"Ayah membawa buah tangan sepulang dari Yogyakarta.\"\nArti ungkapan \"buah tangan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oleh-oleh",
+        "Buah segar",
+        "Surat kabar",
+        "Pakaian baru"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ungkapan \"buah tangan\" bermakna oleh-oleh yang dibawa setelah bepergian.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_022",
+      "topic": "Paragraf Padu",
+      "prompt": "Urutan kalimat yang tepat untuk membuat cerita singkat adalah:\n(1) Keesokan harinya, ia mengembalikan buku itu tepat waktu.\n(2) Beni meminjam buku dongeng di perpustakaan.\n(3) Di rumah, ia membaca buku itu sampai selesai.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1) - (2) - (3)",
+        "(2) - (3) - (1)",
+        "(3) - (2) - (1)",
+        "(2) - (1) - (3)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Alur yang logis: meminjam buku (2), membaca sampai selesai (3), lalu mengembalikan (1).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_023",
+      "topic": "Kosakata Lingkungan",
+      "prompt": "Penanaman kembali hutan yang gundul disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abrasi",
+        "Erosi",
+        "Reboisasi",
+        "Irigasi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Reboisasi adalah kegiatan menanam kembali pohon pada lahan atau hutan yang gundul.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_024",
+      "topic": "Kalimat Saran",
+      "prompt": "Adik kesulitan mengerjakan soal Matematika. Kalimat saran yang tepat untuk adik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Biarkan saja soal itu tidak usah dikerjakan!",
+        "Kamu memang tidak pandai berhitung.",
+        "Jangan pernah membuka buku lagi.",
+        "Sebaiknya kamu berlatih perlahan dan bertanya jika belum paham."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saran yang baik bersifat membangun, menyemangati, dan memberi solusi yang tepat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sas_025",
+      "topic": "Ide Pokok Paragraf",
+      "prompt": "\"Kebersihan sekolah adalah tanggung jawab semua warga sekolah. Siswa, guru, dan penjaga sekolah bekerja sama menjaga ruang kelas serta halaman tetap bersih. Dengan lingkungan bersih, belajar menjadi lebih nyaman.\"\n\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kebersihan sekolah menjadi tanggung jawab seluruh warga sekolah",
+        "Hanya penjaga sekolah yang wajib menyapu halaman",
+        "Belajar di halaman lebih ramai daripada di kelas",
+        "Siswa tidak perlu ikut membersihkan ruang kelas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama merangkum ide pokok paragraf, yaitu tanggung jawab bersama menjaga kebersihan sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bing_s1_sts_001",
+      "topic": "Present Continuous Tense",
+      "prompt": "Aisyah: \"What are you doing, Beni?\" Beni: \"I am ... a book.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "reading",
+        "read",
+        "reads",
+        "readed"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setelah 'I am' untuk kegiatan yang sedang berlangsung digunakan verb-ing, yaitu 'reading'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_002",
+      "topic": "Present Continuous Tense",
+      "prompt": "Look! The students ... football in the schoolyard.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "is playing",
+        "are playing",
+        "am playing",
+        "plays"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Subjek 'The students' berbentuk jamak (lebih dari satu), sehingga menggunakan to be 'are' + 'playing'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_003",
+      "topic": "Present Continuous Tense",
+      "prompt": "My mother is ... in the kitchen right now.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sleeping",
+        "swimming",
+        "cooking",
+        "driving"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kegiatan yang paling tepat dilakukan di dapur (kitchen) adalah memasak (cooking).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_004",
+      "topic": "Present Continuous Tense",
+      "prompt": "Rani ... writing a letter to her friend in Bantul.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "are",
+        "am",
+        "be",
+        "is"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Subjek tunggal 'Rani' (she) berpasangan dengan to be 'is'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_005",
+      "topic": "Present Continuous Tense",
+      "prompt": "What is the correct English sentence for 'Mereka sedang menyapu lantai'?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "They are sweeping the floor.",
+        "They is sweeping the floor.",
+        "He is sweeping the floor.",
+        "They are washing the floor."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Mereka' adalah 'They' (menggunakan 'are') dan 'menyapu lantai' adalah 'sweeping the floor'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_006",
+      "topic": "Numbers 50-100",
+      "prompt": "The number 75 in English is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "fifty-seven",
+        "seventy-five",
+        "sixty-five",
+        "seventy-four"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "70 adalah 'seventy' dan 5 adalah 'five', jadi 75 ditulis 'seventy-five'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_007",
+      "topic": "Numbers 50-100",
+      "prompt": "Sixty plus twenty-two equals ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "seventy-two",
+        "eighty-four",
+        "eighty-two",
+        "ninety-two"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "60 + 22 = 82, yang dalam bahasa Inggris disebut 'eighty-two'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_008",
+      "topic": "Numbers 50-100",
+      "prompt": "One hundred minus fifteen equals ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "seventy-five",
+        "ninety-five",
+        "eighty",
+        "eighty-five"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "100 - 15 = 85, dalam bahasa Inggris adalah 'eighty-five'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_009",
+      "topic": "Numbers 50-100",
+      "prompt": "What number comes right after 'eighty-nine'?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ninety",
+        "Eighty-eight",
+        "Ninety-one",
+        "Seventy"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setelah 89 (eighty-nine) adalah 90 (ninety).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_010",
+      "topic": "Numbers 50-100",
+      "prompt": "Mr. Joko has 'ninety-six' clay pots in his shop. 'Ninety-six' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "69",
+        "96",
+        "86",
+        "99"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Ninety' adalah 90 dan 'six' adalah 6, jadi 'ninety-six' adalah 96.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_011",
+      "topic": "Rooms in the House",
+      "prompt": "We sleep and rest in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bathroom",
+        "garage",
+        "bedroom",
+        "kitchen"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Bedroom' artinya kamar tidur, tempat untuk tidur dan beristirahat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_012",
+      "topic": "Rooms in the House",
+      "prompt": "Father parks his motorcycle in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "living room",
+        "dining room",
+        "bedroom",
+        "garage"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Garage' adalah garasi, tempat untuk memarkir kendaraan seperti sepeda motor atau mobil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_013",
+      "topic": "Rooms in the House",
+      "prompt": "Our family eats dinner together in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dining room",
+        "bathroom",
+        "garden",
+        "garage"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Dining room' artinya ruang makan, tempat keluarga makan bersama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_014",
+      "topic": "Rooms in the House",
+      "prompt": "We take a bath and brush our teeth in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bedroom",
+        "bathroom",
+        "kitchen",
+        "living room"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Bathroom' artinya kamar mandi, tempat untuk mandi dan menyikat gigi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_015",
+      "topic": "Rooms in the House",
+      "prompt": "Guests usually sit on the sofa in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kitchen",
+        "garage",
+        "living room",
+        "bathroom"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Living room' adalah ruang tamu, biasanya dilengkapi sofa untuk menerima tamu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_016",
+      "topic": "Prepositions of Place",
+      "prompt": "The cat is sleeping ... the table. (di bawah meja)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "on",
+        "in",
+        "behind",
+        "under"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Under' artinya di bawah. 'On' di atas menempel, 'in' di dalam, dan 'behind' di belakang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_017",
+      "topic": "Prepositions of Place",
+      "prompt": "There is a vase of flowers ... the table. (di atas meja)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "on",
+        "under",
+        "in",
+        "behind"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Benda yang berada tepat di permukaan atas meja menggunakan preposisi 'on'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_018",
+      "topic": "Prepositions of Place",
+      "prompt": "The library is ... the classroom and the office. (di antara)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "in front of",
+        "between",
+        "under",
+        "on"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Between' artinya di antara dua tempat atau dua benda.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_019",
+      "topic": "Prepositions of Place",
+      "prompt": "The whiteboard is ... the students. (di depan)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "behind",
+        "under",
+        "in front of",
+        "beside"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'In front of' artinya di depan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_020",
+      "topic": "Objects in the House",
+      "prompt": "Mother keeps cold milk and vegetables in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pillow",
+        "wardrobe",
+        "sofa",
+        "refrigerator"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Refrigerator' artinya kulkas atau lemari es untuk menyimpan susu dan sayuran tetap dingin.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_021",
+      "topic": "Reading Comprehension",
+      "prompt": "Text: \"My bedroom is tidy. There is a bed, a desk, and a blue chair.\" What color is the chair?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat 'a blue chair' berarti sebuah kursi berwarna biru.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_022",
+      "topic": "Asking Question",
+      "prompt": "Dina: \"... is the broom?\" Sinta: \"It is behind the door.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "What",
+        "Where",
+        "Who",
+        "How many"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Untuk menanyakan letak/lokasi suatu benda digunakan kata tanya 'Where'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_023",
+      "topic": "Asking Question",
+      "prompt": "Teacher: \"... chairs are there in this room?\" Student: \"There are thirty chairs.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Where",
+        "What time",
+        "How many",
+        "Why"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Untuk menanyakan jumlah benda yang dapat dihitung digunakan 'How many'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_024",
+      "topic": "Adjectives for Rooms",
+      "prompt": "The room is very ... because there is a lot of trash on the floor.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "clean",
+        "tidy",
+        "neat",
+        "dirty"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jika banyak sampah di lantai, ruangan tersebut menjadi kotor ('dirty').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bing_s1_sts_025",
+      "topic": "Present Continuous Tense",
+      "prompt": "Budi is watering the flowers in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "garden",
+        "bathroom",
+        "bedroom",
+        "kitchen"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menyiram bunga ('watering the flowers') dilakukan di taman atau kebun ('garden').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

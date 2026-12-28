@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_pai_s1_sts_001",
+      "topic": "Al-Qur'an dan Surah Pendek",
+      "prompt": "Surah Al-'Alaq adalah surah yang pertama kali diturunkan kepada Nabi Muhammad saw. Ayat pertama diawali dengan perintah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Iqra' (bacalah)",
+        "Berpuasa",
+        "Bersedekah",
+        "Berperang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Wahyu pertama adalah Surah Al-'Alaq ayat 1-5 yang dimulai dengan kata 'Iqra'' artinya bacalah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_002",
+      "topic": "Al-Qur'an dan Surah Pendek",
+      "prompt": "Surah Al-'Alaq ayat 1 sampai 5 diturunkan di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masjid Nabawi",
+        "Gua Hira",
+        "Gua Tsur",
+        "Padang Arafah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. menerima wahyu pertama melalui Malaikat Jibril di Gua Hira.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_003",
+      "topic": "Al-Qur'an dan Surah Pendek",
+      "prompt": "Arti nama surah Al-'Alaq adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertolongan",
+        "Waktu subuh",
+        "Segumpal darah",
+        "Nikmat yang banyak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-'Alaq artinya segumpal darah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_004",
+      "topic": "Al-Qur'an dan Surah Pendek",
+      "prompt": "Lanjutan ayat 'Iqra' bismi rabbikalladzi ...' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "akram",
+        "qalam",
+        "ya'lam",
+        "khalaq"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bunyi lengkap Surah Al-'Alaq ayat 1 adalah 'Iqra' bismi rabbikalladzi khalaq'.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_005",
+      "topic": "Sifat-sifat Allah Swt.",
+      "prompt": "Allah Swt. memiliki sifat Wujud yang artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ada",
+        "Terdahulu",
+        "Kekal",
+        "Maha Mendengar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Wujud adalah sifat wajib bagi Allah Swt. yang artinya Allah itu benar-benar ada.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_006",
+      "topic": "Sifat-sifat Allah Swt.",
+      "prompt": "Sifat wajib bagi Allah Swt. yang artinya 'Kekal' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Qidam",
+        "Baqa'",
+        "Wahdaniyah",
+        "Qudrah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Baqa' artinya Allah Swt. kekal selama-lamanya dan tidak akan binasa.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_007",
+      "topic": "Sifat-sifat Allah Swt.",
+      "prompt": "Asmaulhusna 'Al-Wahhab' artinya Allah Swt. Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengetahui",
+        "Mendengar",
+        "Pemberi Karunia",
+        "Melihat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-Wahhab artinya Maha Pemberi Karunia kepada seluruh makhluk-Nya tanpa mengharap balasan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_008",
+      "topic": "Sifat-sifat Allah Swt.",
+      "prompt": "Jumlah sifat wajib bagi Allah Swt. yang dipelajari dalam akidah Islam ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "15",
+        "25",
+        "20"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sifat wajib bagi Allah Swt. yang wajib diketahui berjumlah 20 sifat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_009",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Berbakti dan menghormati kedua orang tua dalam agama Islam disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Birrul walidain",
+        "Tawakal",
+        "Qana'ah",
+        "Amanah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Birrul walidain artinya berbakti kepada kedua orang tua dengan berkata sopan dan mendoakannya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_010",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Contoh sikap berbakti kepada guru di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengobrol sendiri saat guru menjelaskan",
+        "Mendengarkan pelajaran dengan penuh perhatian",
+        "Membuat gaduh di depan kelas",
+        "Tidak mau mengerjakan tugas rumah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghormati guru ditunjukkan dengan menyimak pelajaran, menyapa dengan ramah, dan menaati nasihatnya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_011",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Menyampaikan pesan atau barang titipan sesuai aslinya disebut sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong",
+        "Kikir",
+        "Amanah",
+        "Boros"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Amanah artinya dapat dipercaya dalam menjalankan tugas maupun menjaga titipan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_012",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Ketika temanmu sedang mengalami kesulitan belajar, sikap terpuji yang dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengejeknya di depan kelas",
+        "Membiarkannya sendirian",
+        "Menyembunyikan bukunya",
+        "Membantunya dengan sabar dan ikhlas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saling menolong dalam kebaikan adalah akhlak terpuji yang diperintahkan dalam Islam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_013",
+      "topic": "Fikih Ibadah (Puasa)",
+      "prompt": "Puasa wajib bagi umat Islam yang dilaksanakan pada bulan Ramadan merupakan rukun Islam ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Empat",
+        "Dua",
+        "Tiga",
+        "Lima"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Urutan rukun Islam: 1. Syahadat, 2. Salat, 3. Zakat, 4. Puasa, 5. Haji.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_014",
+      "topic": "Fikih Ibadah (Puasa)",
+      "prompt": "Puasa dimulai sejak terbit fajar hingga ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengah hari",
+        "Terbenam matahari",
+        "Waktu asar",
+        "Tengah malam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puasa menahan diri dari makan, minum, dan hal yang membatalkannya mulai terbit fajar hingga terbenam matahari (magrib).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_015",
+      "topic": "Fikih Ibadah (Puasa)",
+      "prompt": "Salah satu hal yang membatalkan puasa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidur di siang hari",
+        "Membaca Al-Qur'an",
+        "Makan dan minum dengan sengaja",
+        "Bersedekah kepada fakir miskin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Makan dan minum secara sengaja di siang hari membatalkan puasa.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_016",
+      "topic": "Fikih Ibadah (Puasa)",
+      "prompt": "Makan sebelum waktu subuh saat hendak menjalankan puasa disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbuka",
+        "Sedekah",
+        "Tarawih",
+        "Sahur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sahur adalah sunah sebelum berpuasa yang membantu tubuh kuat sepanjang hari.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_017",
+      "topic": "Fikih Ibadah (Puasa)",
+      "prompt": "Salat sunah yang khusus dikerjakan pada malam hari di bulan Ramadan adalah salat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tarawih",
+        "Duha",
+        "Istikharah",
+        "Idulfitri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Salat tarawih dikerjakan setiap malam selama bulan Ramadan setelah salat isya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_018",
+      "topic": "Sejarah Kebudayaan Islam",
+      "prompt": "Nabi Muhammad saw. dilahirkan di kota ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Madinah",
+        "Mekah",
+        "Yerusalem",
+        "Mesir"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. lahir di kota Mekah pada tahun Gajah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_019",
+      "topic": "Sejarah Kebudayaan Islam",
+      "prompt": "Karena sangat jujur dan dapat dipercaya, Nabi Muhammad saw. mendapat gelar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Faruq",
+        "As-Siddiq",
+        "Al-Amin",
+        "Asadullah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-Amin artinya orang yang terpercaya. Gelar ini diberikan masyarakat Mekah kepada Nabi Muhammad saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_020",
+      "topic": "Sejarah Kebudayaan Islam",
+      "prompt": "Ayah Nabi Muhammad saw. bernama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abu Thalib",
+        "Abdul Muthalib",
+        "Hamzah",
+        "Abdullah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ayah Nabi Muhammad saw. bernama Abdullah bin Abdul Muthalib.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_021",
+      "topic": "Sejarah Kebudayaan Islam",
+      "prompt": "Saat masih anak-anak, Nabi Muhammad saw. membantu pamannya dengan pekerjaan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggembala kambing",
+        "Membangun kapal",
+        "Membuat patung",
+        "Menjadi hakim"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sejak kecil Nabi Muhammad saw. dikenal rajin dan mandiri, termasuk menggembala kambing.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_022",
+      "topic": "Fikih Ibadah",
+      "prompt": "Jumlah rakaat salat fardu dalam sehari semalam ada ... rakaat.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15",
+        "17",
+        "19",
+        "20"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Subuh (2) + Zuhur (4) + Asar (4) + Magrib (3) + Isya (4) = 17 rakaat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_023",
+      "topic": "Al-Qur'an dan Surah Pendek",
+      "prompt": "Sebelum membaca Al-Qur'an sebaiknya kita membaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salam",
+        "Doa tidur",
+        "Ta'awuz dan basmalah",
+        "Doa makan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kita disunahkan membaca ta'awuz dan basmalah sebelum membaca ayat Al-Qur'an.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_024",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Sifat rendah hati dan tidak sombong merupakan ciri anak yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemarah",
+        "Kikir",
+        "Pelit",
+        "Tawaduk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tawaduk artinya rendah hati dan tidak merasa lebih hebat dari orang lain.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s1_sts_025",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Doa sebelum belajar yang baik diawali dengan memohon tambahan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ilmu dan pemahaman yang bermanfaat",
+        "Mainan baru sebanyak-banyaknya",
+        "Libur sekolah yang panjang",
+        "Uang jajan lebih banyak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Doa 'Rabbi zidni 'ilma warzuqni fahma' memohon tambahan ilmu dan pemahaman yang baik.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

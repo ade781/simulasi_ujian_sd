@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bind_s2_sts_001",
+      "topic": "Kalimat Saran",
+      "prompt": "Temanmu membuang bungkus jajanan di bawah meja kelas. Kalimat saran yang santun adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sebaiknya bungkus jajanannya dibuang ke tempat sampah agar kelas bersih.",
+        "Jangan pernah makan jajanan lagi di kelas ini!",
+        "Kenapa kamu selalu membuat kelas menjadi kotor?",
+        "Aku tidak mau duduk di dekatmu lagi."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat saran yang baik disampaikan secara santun, biasanya menggunakan kata \"sebaiknya\" atau \"hendaknya\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_002",
+      "topic": "Kalimat Ajakan",
+      "prompt": "Kalimat berikut yang termasuk kalimat ajakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besok ada ulangan Bahasa Indonesia.",
+        "Ayo kita siram tanaman di taman sekolah bersama-sama!",
+        "Kapan kamu pergi ke rumah nenek?",
+        "Tutup jendela kelas itu sekarang!"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat ajakan ditandai dengan kata \"ayo\" atau \"mari\" untuk mengajak seseorang melakukan sesuatu bersama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_003",
+      "topic": "Teks Prosedur",
+      "prompt": "Perhatikan petunjuk mencuci tangan yang acak berikut:\n(1) Gosok telapak tangan dan sela jari dengan sabun.\n(2) Keringkan tangan dengan lap bersih.\n(3) Basahi tangan dengan air mengalir.\n(4) Bilas tangan hingga busa sabun hilang.\nUrutan yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1) - (3) - (4) - (2)",
+        "(3) - (4) - (1) - (2)",
+        "(3) - (1) - (4) - (2)",
+        "(2) - (3) - (1) - (4)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutan mencuci tangan yang tepat: basahi (3), gosok sabun (1), bilas bersih (4), lalu keringkan (2).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_004",
+      "topic": "Kata Hubung",
+      "prompt": "Kata hubung yang tepat untuk kalimat \"Kamu ingin membaca buku cerita ... menggambar pemandangan?\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dan",
+        "karena",
+        "tetapi",
+        "atau"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat tersebut menanyakan pilihan, sehingga kata hubung yang tepat adalah \"atau\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_005",
+      "topic": "Kata Hubung",
+      "prompt": "Kata hubung yang tepat untuk melengkapi kalimat \"Tono membawa payung ... langit terlihat mendung\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "karena",
+        "atau",
+        "tetapi",
+        "walaupun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bagian kedua merupakan alasan/sebab dari tindakan pertama, sehingga menggunakan kata hubung \"karena\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_006",
+      "topic": "Imbuhan me-",
+      "prompt": "Kata dasar \"sapu\" jika diberi imbuhan me- akan berubah menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mesapu",
+        "menyapu",
+        "mensapu",
+        "mengsapu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata dasar berawalan huruf 's' akan luluh menjadi 'ny' saat diberi imbuhan me-, sehingga menjadi \"menyapu\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_007",
+      "topic": "Imbuhan me-",
+      "prompt": "Kata dasar \"tulis\" jika diberi imbuhan me- akan menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "metulis",
+        "mentulis",
+        "menulis",
+        "mengtulis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata dasar berawalan huruf 't' luluh saat diberi imbuhan me-, sehingga menjadi \"menulis\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_008",
+      "topic": "Membaca Poster",
+      "prompt": "Pada sebuah poster sekolah tertulis: \"Hemat Air, Matikan Keran Setelah Digunakan!\". Tujuan poster tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjual keran air baru",
+        "Melarang siswa mencuci tangan",
+        "Memberi tahu jadwal libur sekolah",
+        "Mengajak warga sekolah menghemat air bersih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Poster layanan masyarakat bertujuan mengajak pembaca melakukan hal positif, dalam hal ini menghemat air.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_009",
+      "topic": "Membaca Denah Sederhana",
+      "prompt": "Sekolah berada di sebelah utara lapangan desa. Jika Budi berjalan dari lapangan desa menuju sekolah, Budi harus berjalan ke arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Utara",
+        "Selatan",
+        "Timur",
+        "Barat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena sekolah berada di sebelah utara lapangan, maka perjalanan dari lapangan ke sekolah menuju arah utara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_010",
+      "topic": "Paragraf Deskripsi",
+      "prompt": "Bacalah teks berikut!\n\"Sepeda baru milik Edo berwarna biru langit. Di bagian depan terdapat keranjang kecil dan bel berbunyi nyaring. Rodanya kokoh dan nyaman dikendarai di jalan desa.\"\n\nBenda yang dideskripsikan pada teks tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tas sekolah",
+        "Sepeda",
+        "Mobil mainan",
+        "Sepatu roda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Teks menjelaskan ciri-ciri sepeda baru milik Edo, mulai dari warna, keranjang, bel, hingga rodanya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_011",
+      "topic": "Membaca Jadwal",
+      "prompt": "Jadwal piket kelas 3:\nSenin: Andi, Rina\nSelasa: Bima, Sari\nRabu: Edo, Lani\nSiswa yang bertugas menyapu kelas pada hari Selasa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Andi dan Rina",
+        "Edo dan Lani",
+        "Bima dan Sari",
+        "Andi dan Bima"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sesuai jadwal, siswa yang bertugas piket pada hari Selasa adalah Bima dan Sari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_012",
+      "topic": "Kata Hubung Pertentangan",
+      "prompt": "\"Adik ingin bermain layang-layang, ... angin di lapangan sedang tidak bertiup.\"\nKata hubung yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dan",
+        "sehingga",
+        "karena",
+        "tetapi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keinginan adik bertentangan dengan kondisi angin, sehingga kata hubung yang tepat adalah \"tetapi\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_013",
+      "topic": "Kalimat Larangan",
+      "prompt": "Kalimat larangan yang tepat untuk dipasang di perpustakaan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dilarang membuat keributan di ruang perpustakaan!",
+        "Mari kita membaca buku dengan tenang!",
+        "Di mana letak rak buku cerita rakyat?",
+        "Buku cerita di perpustakaan sangat lengkap."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat larangan biasanya menggunakan kata \"dilarang\" atau \"jangan\" untuk mencegah tindakan yang mengganggu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_014",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan kalimat yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pada hari minggu, rani pergi ke bantul.",
+        "Pada hari Minggu, Rani pergi ke Bantul.",
+        "Pada Hari Minggu, rani pergi ke bantul.",
+        "Pada hari minggu, Rani pergi ke Bantul."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Awal kalimat (Pada), nama hari (Minggu), nama orang (Rani), dan nama tempat (Bantul) harus diawali huruf kapital.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_015",
+      "topic": "Makna Kata",
+      "prompt": "\"Saat musim kemarau, petani mengairi sawah menggunakan saluran irigasi.\"\nMakna kata \"irigasi\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alat untuk memanen padi",
+        "Pupuk buatan untuk tanaman",
+        "Pengaturan pengairan untuk sawah atau ladang",
+        "Tempat menyimpan hasil panen"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Irigasi berarti sistem atau usaha pengairan tanah pertanian agar tanaman mendapat cukup air.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_016",
+      "topic": "Membuat Kalimat Tanya",
+      "prompt": "Jawaban: \"Rina berjualan kue karena ingin membantu ibunya.\"\nKata tanya yang tepat untuk jawaban tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapan",
+        "Siapa",
+        "Di mana",
+        "Mengapa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jawaban memuat alasan dengan kata \"karena\", sehingga kata tanya yang sesuai adalah \"Mengapa\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_017",
+      "topic": "Sinonim",
+      "prompt": "Persamaan kata \"menolong\" dalam kalimat \"Kita wajib menolong teman yang sedang kesulitan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantu",
+        "Meninggalkan",
+        "Mengganggu",
+        "Memarahi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sinonim dari kata \"menolong\" adalah \"membantu\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_018",
+      "topic": "Teks Pengumuman Pendek",
+      "prompt": "\"Diumumkan kepada seluruh siswa kelas 3 agar membawa bibit tanaman bunga besok hari Jumat untuk kegiatan penghijauan sekolah.\"\n\nApa yang harus dibawa siswa kelas 3 besok?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alat lukis dan kertas",
+        "Bibit tanaman bunga",
+        "Baju olahraga baru",
+        "Buku cerita bergambar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Isi pengumuman menyebutkan dengan jelas bahwa siswa diminta membawa bibit tanaman bunga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_019",
+      "topic": "Menentukan Kalimat Utama",
+      "prompt": "\"Bersepeda adalah kegiatan yang menyehatkan tubuh. Otot kaki menjadi lebih kuat saat mengayuh pedal. Selain itu, bersepeda tidak menghasilkan asap yang mencemari udara.\"\n\nKalimat utama paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Otot kaki menjadi lebih kuat saat mengayuh pedal.",
+        "Bersepeda tidak menghasilkan asap kendaraan.",
+        "Bersepeda adalah kegiatan yang menyehatkan tubuh.",
+        "Sepeda harus dipompa secara rutin."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama memuat gagasan utama yang dijelaskan oleh dua kalimat berikutnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_020",
+      "topic": "Imbuhan ber-",
+      "prompt": "Kalimat berikut yang menggunakan kata berimbuhan \"ber-\" dengan tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kakak berlomba sangat tinggi di langit.",
+        "Adik bersepatu ke dalam lemari buku.",
+        "Ibu memasak berlemak di dapur.",
+        "Siswa kelas 3 berbaris rapi di halaman."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata \"berbaris\" bermakna membentuk barisan, sesuai dengan konteks siswa di halaman sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_021",
+      "topic": "Tanda Baca Dialog",
+      "prompt": "Tanda baca yang digunakan untuk memisahkan nama tokoh dan ucapannya dalam teks percakapan tertulis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanda titik dua (:)",
+        "Tanda tanya (?)",
+        "Tanda seru (!)",
+        "Tanda titik (.)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam naskah percakapan, nama tokoh diikuti tanda titik dua (:) sebelum kalimat yang diucapkan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_022",
+      "topic": "Antonim",
+      "prompt": "Lawan kata dari \"ramai\" pada kalimat \"Pasar tradisional itu sangat ramai\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bising",
+        "Sepi",
+        "Luas",
+        "Rapi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lawan kata (antonim) dari ramai adalah sepi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_023",
+      "topic": "Penggunaan Kata Baku",
+      "prompt": "Kalimat yang menggunakan kata baku dengan benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Beni berangkat ke sekolah naik bis.",
+        "Ibu membeli dua kilo cabe merah.",
+        "Sari mengikuti jadwal latihan sesuai aturan.",
+        "Dino merasa kwatir karena hujan deras."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bentuk baku yang tepat adalah \"jadwal\" (bukan jadual), \"bus\" (bukan bis), \"cabai\" (bukan cabe), dan \"khawatir\" (bukan kwatir).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_024",
+      "topic": "Menyusun Kalimat",
+      "prompt": "Susunlah kata-kata berikut menjadi kalimat yang baik!\n\"buku - mengembalikan - perpustakaan - Budi - ke\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ke perpustakaan buku mengembalikan Budi.",
+        "Buku mengembalikan Budi ke perpustakaan.",
+        "Mengembalikan perpustakaan Budi ke buku.",
+        "Budi mengembalikan buku ke perpustakaan."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Susunan SPOK yang tepat adalah: Budi (S) - mengembalikan (P) - buku (O) - ke perpustakaan (K).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_bind_s2_sts_025",
+      "topic": "Tanggapan Bacaan",
+      "prompt": "\"Saat melihat temannya terjatuh dari sepeda, Adi segera membantu mengangkat sepeda dan mengobati luka temannya.\"\n\nPendapat yang sesuai tentang perbuatan Adi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perbuatan Adi patut ditiru karena menunjukkan kepedulian.",
+        "Adi seharusnya membiarkan temannya berdiri sendiri.",
+        "Adi terlalu ikut campur urusan orang lain.",
+        "Menolong teman hanya membuang waktu bermain."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Membantu teman yang jatuh adalah sikap terpuji dan peduli yang patut dicontoh.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
+    }
+  ]
+}

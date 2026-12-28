@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_mtk_s2_sts_001",
+      "topic": "Unsur Bangun Datar",
+      "prompt": "Banyak sisi dan titik sudut pada bangun datar segitiga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 sisi dan 3 titik sudut",
+        "4 sisi dan 4 titik sudut",
+        "3 sisi dan 4 titik sudut",
+        "2 sisi dan 3 titik sudut"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Segitiga adalah bangun datar yang dibentuk oleh 3 sisi lurus dan memiliki 3 titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_002",
+      "topic": "Sifat Persegi",
+      "prompt": "Pernyataan yang benar tentang bangun datar persegi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya memiliki dua sisi yang sama panjang",
+        "Keempat sisinya sama panjang dan keempat sudutnya siku-siku",
+        "Tidak memiliki titik sudut",
+        "Memiliki dua sudut lancip dan dua sudut tumpul"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Persegi memiliki 4 sisi yang sama panjang dan 4 sudut siku-siku (90°).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_003",
+      "topic": "Sifat Persegi Panjang",
+      "prompt": "Persegi panjang memiliki dua pasang sisi berhadapan yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbeda ukuran semua",
+        "Berpotongan membentuk sudut lancip",
+        "Sama panjang dan sejajar",
+        "Berbentuk garis lengkung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada persegi panjang, sisi yang berhadapan sama panjang dan sejajar, serta keempat sudutnya siku-siku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_004",
+      "topic": "Jenis Sudut",
+      "prompt": "Sudut yang besarnya tepat sama dengan sudut pojok buku tulis disebut sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lancip",
+        "Tumpul",
+        "Lurus",
+        "Siku-siku"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sudut pojok buku tulis besarnya 90°, yaitu sudut siku-siku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_005",
+      "topic": "Jenis Sudut",
+      "prompt": "Sudut yang besarnya lebih kecil dari sudut siku-siku disebut sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lancip",
+        "Tumpul",
+        "Siku-siku",
+        "Refleks"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sudut lancip adalah sudut yang besarnya antara 0° dan 90°, lebih kecil daripada sudut siku-siku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_006",
+      "topic": "Jenis Sudut",
+      "prompt": "Sudut yang besarnya lebih besar dari sudut siku-siku tetapi lebih kecil dari sudut lurus disebut sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lancip",
+        "Tumpul",
+        "Siku-siku",
+        "Nol"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sudut tumpul memiliki besar lebih dari 90° dan kurang dari 180°.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_007",
+      "topic": "Sudut pada Jarum Jam",
+      "prompt": "Pada pukul 03.00, jarum pendek dan jarum panjang jam dinding membentuk sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lancip",
+        "Tumpul",
+        "Siku-siku",
+        "Lurus"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pukul 03.00 jarum pendek di angka 3 dan jarum panjang di angka 12 sehingga membentuk sudut siku-siku (90°).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_008",
+      "topic": "Sudut pada Jarum Jam",
+      "prompt": "Pada pukul 01.00, sudut terkecil yang dibentuk oleh kedua jarum jam adalah sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siku-siku",
+        "Tumpul",
+        "Lurus",
+        "Lancip"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pukul 01.00 jaraknya hanya 1 jam (30°), lebih kecil dari 90°, sehingga merupakan sudut lancip.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_009",
+      "topic": "Sudut pada Jarum Jam",
+      "prompt": "Pada pukul 04.00, sudut terkecil yang dibentuk jarum pendek dan jarum panjang adalah sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tumpul",
+        "Lancip",
+        "Siku-siku",
+        "Penuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jarak antara angka 12 dan angka 4 lebih besar dari 3 jam (120°), sehingga membentuk sudut tumpul.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_010",
+      "topic": "Unsur Segi Banyak",
+      "prompt": "Bangun datar yang memiliki 5 sisi dan 5 titik sudut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segi empat",
+        "Segi lima",
+        "Segi enam",
+        "Segitiga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Segi lima (pentagon) adalah bangun datar dengan 5 sisi lurus dan 5 titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_011",
+      "topic": "Garis Tegak Lurus",
+      "prompt": "Dua garis yang berpotongan dan membentuk sudut siku-siku disebut dua garis yang saling ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sejajar",
+        "Berimpit",
+        "Tegak lurus",
+        "Melengkung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dua garis yang berpotongan membentuk sudut 90° (siku-siku) disebut garis tegak lurus.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_012",
+      "topic": "Garis Sejajar",
+      "prompt": "Contoh dua garis sejajar di lingkungan sekitar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dua sisi segitiga yang bertemu di puncak",
+        "Huruf T pada papan nama",
+        "Jarum jam pada pukul 03.00",
+        "Rel kereta api yang lurus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dua garis sejajar memiliki jarak yang selalu sama dan tidak pernah berpotongan, seperti rel kereta api.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_013",
+      "topic": "Keliling Persegi",
+      "prompt": "Sebuah sapu tangan berbentuk persegi memiliki panjang sisi 18 cm. Keliling sapu tangan tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "72 cm",
+        "36 cm",
+        "54 cm",
+        "68 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keliling persegi = 4 × sisi = 4 × 18 cm = 72 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_014",
+      "topic": "Keliling Persegi Panjang",
+      "prompt": "Kebun sekolah berbentuk persegi panjang dengan panjang 12 m dan lebar 8 m. Keliling kebun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20 m",
+        "40 m",
+        "32 m",
+        "96 m"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keliling persegi panjang = 2 × (panjang + lebar) = 2 × (12 + 8) = 2 × 20 = 40 m.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_015",
+      "topic": "Keliling Segitiga",
+      "prompt": "Sebuah segitiga memiliki panjang sisi 9 cm, 12 cm, dan 15 cm. Keliling segitiga tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "21 cm",
+        "27 cm",
+        "36 cm",
+        "45 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Keliling segitiga = jumlah ketiga sisinya = 9 + 12 + 15 = 36 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_016",
+      "topic": "Mencari Sisi Persegi",
+      "prompt": "Keliling sebuah bingkai foto berbentuk persegi adalah 60 cm. Panjang sisi bingkai tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12 cm",
+        "14 cm",
+        "20 cm",
+        "15 cm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sisi persegi = keliling ÷ 4 = 60 ÷ 4 = 15 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_017",
+      "topic": "Jenis Segitiga",
+      "prompt": "Segitiga yang ketiga sisinya sama panjang disebut segitiga ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sama sisi",
+        "Sama kaki",
+        "Siku-siku",
+        "Sembarang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Segitiga sama sisi memiliki tiga sisi yang sama panjang dan tiga sudut lancip yang sama besar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_018",
+      "topic": "Simetri Lipat",
+      "prompt": "Banyak sumbu simetri (simetri lipat) pada bangun datar persegi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Persegi dapat dilipat menjadi dua bagian sama besar melalui 4 garis: vertikal, horizontal, dan dua diagonal.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_019",
+      "topic": "Simetri Lipat",
+      "prompt": "Banyak sumbu simetri pada persegi panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Persegi panjang memiliki 2 sumbu simetri, yaitu lipatan tegak (vertikal) dan mendatar (horizontal).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_020",
+      "topic": "Sudut pada Bangun Datar",
+      "prompt": "Sebuah segitiga siku-siku memiliki satu sudut siku-siku dan dua sudut lainnya berupa sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tumpul",
+        "Siku-siku",
+        "Lurus",
+        "Lancip"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dua sudut lain pada segitiga siku-siku masing-masing lebih kecil dari 90°, sehingga merupakan sudut lancip.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_021",
+      "topic": "Bukan Segi Banyak",
+      "prompt": "Manakah bangun berikut yang BUKAN termasuk segi banyak?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Persegi",
+        "Segitiga",
+        "Segi enam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Segi banyak dibatasi oleh garis lurus. Lingkaran dibatasi oleh garis lengkung sehingga bukan segi banyak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_022",
+      "topic": "Soal Cerita Keliling",
+      "prompt": "Raka berlari mengelilingi lapangan berbentuk persegi panjang dengan panjang 25 m dan lebar 15 m sebanyak 1 kali putaran. Jarak yang ditempuh Raka adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "40 m",
+        "80 m",
+        "60 m",
+        "100 m"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "1 kali putaran = keliling = 2 × (25 + 15) = 2 × 40 = 80 m.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_023",
+      "topic": "Sifat Trapesium / Jajar Genjang",
+      "prompt": "Bangun datar segi empat yang memiliki sepasang sisi sejajar dan dua sisi lainnya tidak sejajar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persegi",
+        "Persegi panjang",
+        "Trapesium",
+        "Lingkaran"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Trapesium adalah bangun segi empat yang memiliki tepat sepasang sisi berhadapan yang sejajar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_024",
+      "topic": "Benda Berbentuk Bangun Datar",
+      "prompt": "Permukaan ubin lantai kelas di sekolah umumnya berbentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Segitiga",
+        "Segi lima",
+        "Persegi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ubin lantai kelas umumnya memiliki empat sisi sama panjang dan empat sudut siku-siku, yaitu berbentuk persegi.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sts_025",
+      "topic": "Perbandingan Keliling",
+      "prompt": "Persegi A memiliki sisi 10 cm. Segitiga sama sisi B memiliki sisi 12 cm. Pernyataan yang benar tentang keliling keduanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keliling persegi A lebih besar 4 cm dari segitiga B",
+        "Keliling segitiga B lebih besar 4 cm dari persegi A",
+        "Keliling keduanya sama besar",
+        "Keliling persegi A adalah 36 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keliling persegi A = 4 × 10 = 40 cm. Keliling segitiga B = 3 × 12 = 36 cm. Jadi persegi A lebih besar 4 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_mtk_s2_sas_001",
+      "topic": "Penyajian Data",
+      "prompt": "Catatan hasil penjualan bakpia selama 4 hari berturut-turut: Senin 12 kotak, Selasa 18 kotak, Rabu 15 kotak, Kamis 20 kotak. Hari dengan penjualan terbanyak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kamis",
+        "Senin",
+        "Selasa",
+        "Rabu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka paling besar adalah 20 kotak, yang terjadi pada hari Kamis.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_002",
+      "topic": "Membaca Data Tabel",
+      "prompt": "Data banyak siswa kelas 3 yang menyukai buah: Mangga 8 anak, Jeruk 6 anak, Apel 10 anak, Pisang 5 anak. Selisih siswa yang menyukai Apel dan Pisang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 anak",
+        "5 anak",
+        "6 anak",
+        "15 anak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Apel (10 anak) dikurangi Pisang (5 anak) = 5 anak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_003",
+      "topic": "Membaca Data Tabel",
+      "prompt": "Dari data kegemaran olahraga siswa kelas 3: Sepak bola 12 anak, Bulu tangkis 9 anak, Renang 7 anak, Berlari 6 anak. Jumlah seluruh siswa yang didata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32 anak",
+        "33 anak",
+        "34 anak",
+        "35 anak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan semua data: 12 + 9 + 7 + 6 = 34 anak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_004",
+      "topic": "Turus (Tally)",
+      "prompt": "Penulisan jumlah 13 menggunakan turus yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "|||| |||| |||",
+        "||||| ||||| |||",
+        "|||| |||| ||",
+        "||||/ ||||/ |||"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setiap kelompok 5 turus terdiri dari 4 garis tegak dan 1 garis miring pencoret. 13 = 5 + 5 + 3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_005",
+      "topic": "Piktogram",
+      "prompt": "Pada sebuah piktogram, 1 gambar buku mewakili 4 buku di perpustakaan. Jika pada rak A terdapat 6 gambar buku, maka banyak buku di rak A adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24 buku",
+        "10 buku",
+        "20 buku",
+        "28 buku"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "6 gambar × 4 buku per gambar = 24 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_006",
+      "topic": "Piktogram",
+      "prompt": "Dalam piktogram panen salak, 1 gambar keranjang mewakili 5 kg salak. Jika Pak Budi memanen 35 kg salak, berapa gambar keranjang yang harus dibuat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 gambar",
+        "7 gambar",
+        "8 gambar",
+        "9 gambar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "35 kg ÷ 5 kg per gambar = 7 gambar keranjang.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_007",
+      "topic": "Diagram Batang",
+      "prompt": "Pada diagram batang pengunjung taman kota Bantul: Jumat 20 orang, Sabtu 45 orang, Minggu 60 orang. Total pengunjung pada hari Sabtu dan Minggu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "80 orang",
+        "95 orang",
+        "105 orang",
+        "125 orang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pengunjung Sabtu (45) + Minggu (60) = 105 orang.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_008",
+      "topic": "Mengurutkan Data",
+      "prompt": "Nilai ulangan Matematika Dino: 80, 90, 75, 85, 95. Urutan nilai dari yang terendah ke tertinggi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "95, 90, 85, 80, 75",
+        "75, 85, 80, 90, 95",
+        "80, 75, 85, 90, 95",
+        "75, 80, 85, 90, 95"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan nilai dari yang paling kecil adalah 75, 80, 85, 90, 95.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_009",
+      "topic": "Menentukan Nilai Tertinggi dan Terendah",
+      "prompt": "Data tinggi tanaman kacang hijau (cm) selama pengamatan: 12, 15, 9, 18, 14. Selisih tinggi tertinggi dan terendah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9 cm",
+        "6 cm",
+        "8 cm",
+        "10 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tertinggi = 18 cm, terendah = 9 cm. Selisihnya 18 - 9 = 9 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_010",
+      "topic": "Unsur Bangun Datar",
+      "prompt": "Bangun datar segi enam memiliki banyak sisi dan titik sudut masing-masing sebanyak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Segi enam (heksagon) memiliki 6 sisi dan 6 titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_011",
+      "topic": "Jenis Sudut",
+      "prompt": "Pada pukul 05.00, jarum jam dinding membentuk sudut terkecil berupa sudut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lancip",
+        "Siku-siku",
+        "Tumpul",
+        "Nol"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jarak angka 12 ke angka 5 adalah 5 jam (150°), yang lebih besar dari 90° tetapi kurang dari 180°, sehingga sudut tumpul.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_012",
+      "topic": "Sifat Bangun Datar",
+      "prompt": "Perbedaan utama antara persegi dan persegi panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persegi tidak memiliki sudut siku-siku",
+        "Persegi panjang hanya memiliki 3 sisi",
+        "Persegi panjang memiliki 4 sisi sama panjang",
+        "Semua sisi persegi sama panjang, sedangkan pada persegi panjang hanya sisi berhadapan yang sama panjang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keduanya memiliki 4 sudut siku-siku, tetapi persegi memiliki 4 sisi sama panjang sedangkan persegi panjang memiliki 2 pasang sisi berhadapan yang sama panjang.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_013",
+      "topic": "Keliling Persegi",
+      "prompt": "Papan catur berbentuk persegi memiliki sisi 30 cm. Keliling papan catur tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "120 cm",
+        "60 cm",
+        "90 cm",
+        "150 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keliling persegi = 4 × 30 cm = 120 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_014",
+      "topic": "Keliling Persegi Panjang",
+      "prompt": "Sebuah kolam ikan berbentuk persegi panjang berukuran panjang 14 m dan lebar 6 m. Jika sekeliling kolam dipasang pagar, panjang pagar yang dibutuhkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20 m",
+        "40 m",
+        "34 m",
+        "84 m"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keliling = 2 × (14 + 6) = 2 × 20 = 40 m.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_015",
+      "topic": "Mencari Lebar Persegi Panjang",
+      "prompt": "Keliling sebuah taplak meja berbentuk persegi panjang adalah 50 cm. Jika panjangnya 15 cm, maka lebarnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 cm",
+        "20 cm",
+        "10 cm",
+        "35 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setengah keliling = 50 ÷ 2 = 25 cm. Lebar = 25 - 15 = 10 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_016",
+      "topic": "Pecahan Sederhana",
+      "prompt": "Sebuah kue bolu dipotong menjadi 4 bagian sama besar. Jika Rani memakan 1 potong, bagian kue yang dimakan Rani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2",
+        "1/3",
+        "3/4",
+        "1/4"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "1 bagian dari 4 bagian sama besar ditulis sebagai pecahan 1/4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_017",
+      "topic": "Membandingkan Pecahan Sederhana",
+      "prompt": "Pernyataan perbandingan pecahan yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2 lebih besar dari 1/4",
+        "1/4 lebih besar dari 1/2",
+        "1/3 lebih kecil dari 1/4",
+        "1/2 sama dengan 1/4"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Untuk pembilang sama (1), semakin kecil penyebut maka semakin besar nilainya. Jadi 1/2 > 1/4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_018",
+      "topic": "Pengukuran Luas Tidak Baku",
+      "prompt": "Sebuah persegi panjang ditutup penuh oleh ubin persegi satuan sebanyak 4 baris dan setiap baris berisi 6 ubin. Luas persegi panjang tersebut adalah ... persegi satuan.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "24",
+        "20",
+        "16"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Luas = 4 × 6 = 24 persegi satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_019",
+      "topic": "Membaca Data Diagram",
+      "prompt": "Data warna kesukaan siswa: Merah 11, Biru 14, Kuning 7, Hijau 8. Warna yang paling sedikit disukai siswa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merah",
+        "Biru",
+        "Kuning",
+        "Hijau"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah terkecil adalah 7, yaitu warna Kuning.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_020",
+      "topic": "Pengolahan Data",
+      "prompt": "Dari 30 siswa kelas 3, 12 siswa naik sepeda, 9 siswa berjalan kaki, dan sisanya diantar orang tua. Banyak siswa yang diantar orang tua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 siswa",
+        "7 siswa",
+        "8 siswa",
+        "9 siswa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Siswa diantar orang tua = 30 - (12 + 9) = 30 - 21 = 9 siswa.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_021",
+      "topic": "Pengukuran Berat",
+      "prompt": "Berat satu kantong tepung adalah 500 g. Jika Ibu membeli 4 kantong tepung, berat seluruh tepung dalam kg adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 kg",
+        "4 kg",
+        "20 kg",
+        "1 kg"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "4 × 500 g = 2.000 g. Karena 1.000 g = 1 kg, maka 2.000 g = 2 kg.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_022",
+      "topic": "Operasi Hitung Campuran Sederhana",
+      "prompt": "Di taman sekolah terdapat 4 pot bunga. Setiap pot berisi 7 bunga mawar. Jika 9 bunga layu, banyak bunga yang masih segar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18 bunga",
+        "19 bunga",
+        "20 bunga",
+        "21 bunga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Total bunga = 4 × 7 = 28 bunga. Masih segar = 28 - 9 = 19 bunga.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_023",
+      "topic": "Menentukan Lama Waktu",
+      "prompt": "Pentas kesenian di SD Bantul berlangsung dari pukul 09.10 sampai pukul 10.40. Lama pentas tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 jam 10 menit",
+        "1 jam 20 menit",
+        "1 jam 30 menit",
+        "1 jam 40 menit"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dari 09.10 ke 10.10 adalah 1 jam. Dari 10.10 ke 10.40 adalah 30 menit. Total 1 jam 30 menit.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_024",
+      "topic": "Sudut pada Bangun Datar",
+      "prompt": "Berapakah banyak sudut siku-siku pada bangun datar persegi panjang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keempat sudut pada persegi panjang berbentuk siku-siku (90°).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_mtk_s2_sas_025",
+      "topic": "Soal Cerita Data HOTS Ringan",
+      "prompt": "Penjualan keripik di koperasi sekolah: Senin 15 bungkus, Selasa 20 bungkus, Rabu 25 bungkus. Jika pola penjualan meningkat sama banyak setiap hari, perkiraan penjualan hari Kamis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "30 bungkus",
+        "28 bungkus",
+        "35 bungkus",
+        "40 bungkus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Penjualan bertambah 5 bungkus setiap hari (15 ke 20 ke 25). Maka hari Kamis diperkirakan 25 + 5 = 30 bungkus.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 3 Semester 2 DIY"
+    }
+  ]
+}

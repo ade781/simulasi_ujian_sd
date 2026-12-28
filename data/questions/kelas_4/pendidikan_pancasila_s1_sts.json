@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ppkn_s1_sts_001",
+      "topic": "Perumusan Pancasila",
+      "prompt": "Hari Lahir Pancasila diperingati setiap tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 Juni",
+        "17 Agustus",
+        "28 Oktober",
+        "10 November"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "1 Juni ditetapkan sebagai Hari Lahir Pancasila karena pada 1 Juni 1945 Ir. Soekarno menyampaikan pidato tentang dasar negara Pancasila dalam sidang BPUPKI.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_002",
+      "topic": "Perumusan Pancasila",
+      "prompt": "Tiga tokoh yang mengusulkan rumusan dasar negara dalam sidang pertama BPUPKI adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ir. Soekarno, Bung Tomo, dan Pangeran Diponegoro",
+        "Ki Hajar Dewantara, Drs. Moh. Hatta, dan Sudirman",
+        "Mohammad Yamin, Soepomo, dan Ir. Soekarno",
+        "Soepomo, Ahmad Subardjo, dan Agus Salim"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sidang pertama BPUPKI (29 Mei–1 Juni 1945) mendengarkan usulan dasar negara dari Mr. Mohammad Yamin, Prof. Dr. Soepomo, dan Ir. Soekarno.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_003",
+      "topic": "Makna Sila Pancasila",
+      "prompt": "Menghormati teman yang sedang menjalankan ibadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kedua",
+        "Pertama",
+        "Ketiga",
+        "Keempat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila pertama berbunyi Ketuhanan Yang Maha Esa, yang mengajarkan toleransi dan penghormatan antarumat beragama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_004",
+      "topic": "Simbol Pancasila",
+      "prompt": "Lambang sila keempat Pancasila yang bermakna musyawarah untuk mencapai mufakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang emas",
+        "Rantai emas",
+        "Pohon beringin",
+        "Kepala banteng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kepala banteng melambangkan sila keempat karena banteng adalah hewan sosial yang suka berkumpul, seperti manusia yang bermusyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_005",
+      "topic": "Makna Sila Pancasila",
+      "prompt": "Rantai emas pada perisai Garuda Pancasila terdiri atas mata rantai berbentuk lingkaran dan persegi yang melambangkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Laki-laki dan perempuan yang saling membutuhkan",
+        "Kekayaan alam di darat dan di laut",
+        "Siang dan malam yang silih berganti",
+        "Musim hujan dan musim kemarau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mata rantai persegi melambangkan laki-laki dan lingkaran melambangkan perempuan yang saling terkait sebagai simbol sila kedua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_006",
+      "topic": "Nilai Juang Perumus",
+      "prompt": "Sikap para perumus Pancasila yang patut kita teladani saat berbeda pendapat dalam diskusi kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memaksakan pendapat sendiri agar selalu menang",
+        "Meninggalkan ruangan saat usul tidak diterima",
+        "Mengutamakan persatuan dan lapang dada menerima keputusan bersama",
+        "Menyalahkan teman yang mengusulkan ide berbeda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Para perumus Pancasila mengedepankan semangat persatuan, toleransi, dan musyawarah demi kepentingan bangsa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_007",
+      "topic": "Pancasila di Sekolah",
+      "prompt": "Contoh pengamalan sila ketiga Pancasila di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyontek saat ulangan harian",
+        "Mengikuti upacara bendera dengan tertib dan rukun bersama semua teman",
+        "Hanya mau berteman dengan anak yang satu kampung",
+        "Berebut antrean di kantin sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Persatuan Indonesia (sila ketiga) tercermin dari sikap cinta tanah air, mengikuti upacara dengan khidmat, dan berteman tanpa membeda-bedakan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_008",
+      "topic": "Pancasila di Masyarakat",
+      "prompt": "Warga desa di Bantul bekerja bakti membersihkan saluran air menjelang musim hujan. Kegiatan tersebut mencerminkan nilai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Individualisme",
+        "Persaingan bebas",
+        "Egoisme kelompok",
+        "Gotong royong dan persatuan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kerja bakti adalah wujud gotong royong yang mempererat persatuan dan meringankan pekerjaan berat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_009",
+      "topic": "Simbol Pancasila",
+      "prompt": "Padi dan kapas pada sila kelima Pancasila melambangkan kebutuhan pokok rakyat Indonesia, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pangan dan sandang",
+        "Perumahan dan kendaraan",
+        "Teknologi dan komunikasi",
+        "Hiburan dan pariwisata"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Padi melambangkan pangan (makanan) dan kapas melambangkan sandang (pakaian), sebagai tujuan keadilan sosial bagi seluruh rakyat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_010",
+      "topic": "Musyawarah",
+      "prompt": "Apabila musyawarah pemilihan ketua kelas tidak mencapai mufakat, cara terbaik yang dapat dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghentikan pemilihan selamanya",
+        "Memilih secara acak tanpa aturan",
+        "Pemungutan suara (voting) secara adil",
+        "Membiarkan guru menunjuk tanpa mendengar pendapat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Voting atau pemungutan suara adalah langkah sah yang adil jika musyawarah mufakat belum tercapai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_011",
+      "topic": "Konstitusi dan Norma",
+      "prompt": "Aturan atau ketentuan yang mengikat warga dalam masyarakat untuk menciptakan ketertiban disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hadiah",
+        "Norma",
+        "Hiburan",
+        "Kebebasan mutlak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Norma adalah aturan atau kaidah yang menjadi pedoman berperilaku agar kehidupan bersama tertib dan harmonis.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_012",
+      "topic": "Macam-Macam Norma",
+      "prompt": "Sanksi berupa rasa bersalah atau penyesalan dalam hati merupakan akibat pelanggaran norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hukum",
+        "Kesopanan",
+        "Agama",
+        "Kesusilaan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Norma kesusilaan bersumber dari hati nurani manusia, sehingga pelanggarnya merasa bersalah dan menyesal.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_013",
+      "topic": "Macam-Macam Norma",
+      "prompt": "Memakai helm saat dibonceng sepeda motor di jalan raya adalah contoh mematuhi norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hukum",
+        "Kesusilaan",
+        "Adat daerah tertentu saja",
+        "Permainan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Aturan lalu lintas dibuat oleh negara dan memiliki sanksi tegas, sehingga termasuk norma hukum.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_014",
+      "topic": "Macam-Macam Norma",
+      "prompt": "Di Yogyakarta, membungkukkan badan dan mengucapkan 'ndherek langkung' saat berjalan di depan orang yang lebih tua merupakan contoh norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hukum",
+        "Kesopanan",
+        "Agama",
+        "Lalu lintas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Norma kesopanan berkaitan dengan tata krama, adat, dan pergaulan yang pantas di masyarakat setempat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_015",
+      "topic": "Aturan di Rumah",
+      "prompt": "Berikut ini yang merupakan contoh aturan tertulis di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantu ibu menyapu teras rumah",
+        "Mengetuk pintu sebelum masuk rumah orang lain",
+        "Tata tertib jadwal piket dan seragam sekolah",
+        "Mengucapkan salam saat bertemu tetangga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tata tertib sekolah dicetak dan ditempel sebagai aturan tertulis yang wajib ditaati seluruh warga sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_016",
+      "topic": "Aturan Tidak Tertulis",
+      "prompt": "Contoh aturan tidak tertulis yang tetap dihormati dalam kehidupan masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Undang-Undang Lalu Lintas",
+        "Peraturan Daerah tentang Pajak",
+        "Tata tertib perpustakaan yang ditempel di dinding",
+        "Sopan santun berbicara lembut kepada orang tua"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sopan santun kepada orang tua biasanya tidak ditulis dalam buku undang-undang, tetapi hidup dan dipatuhi sebagai kebiasaan baik masyarakat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_017",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Sesuatu yang harus kita laksanakan dengan penuh tanggung jawab disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kewajiban",
+        "Hak",
+        "Keinginan",
+        "Hadiah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kewajiban adalah segala sesuatu yang wajib kita lakukan, sedangkan hak adalah sesuatu yang patut kita terima setelah menjalankan kewajiban.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_018",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Berikut ini yang merupakan hak seorang anak di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan tempat tidur sendiri",
+        "Mendapatkan kasih sayang dan perlindungan dari orang tua",
+        "Menghormati nasihat ayah dan ibu",
+        "Mengerjakan pekerjaan rumah tepat waktu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mendapatkan kasih sayang dan perlindungan adalah hak anak, sedangkan membersihkan tempat tidur dan menghormati orang tua adalah kewajiban.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_019",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Di sekolah, setelah kamu menjaga kebersihan kelas dan belajar dengan tekun, hak yang kamu peroleh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Boleh tidak mengerjakan tugas",
+        "Boleh pulang lebih awal setiap hari",
+        "Mendapat pelajaran dan ruang belajar yang nyaman",
+        "Menghindari jadwal piket kelas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Siswa berhak memperoleh ilmu dan ruang belajar yang bersih dan nyaman setelah ikut menjaganya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_020",
+      "topic": "Keseimbangan Hak dan Kewajiban",
+      "prompt": "Mengapa hak dan kewajiban harus dilaksanakan secara seimbang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar satu orang bisa menguasai semua fasilitas",
+        "Agar aturan tidak perlu dipatuhi lagi",
+        "Agar siswa hanya menerima hak tanpa bekerja",
+        "Agar tercipta ketertiban dan keadilan bagi semua orang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Keseimbangan hak dan kewajiban menjaga agar tidak ada pihak yang dirugikan dan kehidupan berjalan tertib serta adil.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_021",
+      "topic": "Norma Agama",
+      "prompt": "Menjalankan salat lima waktu bagi umat Islam dan beribadah ke gereja bagi umat Kristiani merupakan contoh pelaksanaan norma ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agama",
+        "Hukum",
+        "Kesusilaan",
+        "Kesopanan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Norma agama bersumber dari wahyu Tuhan Yang Maha Esa yang mengatur hubungan manusia dengan Tuhan dan sesama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_022",
+      "topic": "Sikap terhadap Aturan",
+      "prompt": "Jika melihat teman membuang bungkus jajanan di halaman sekolah, sikap yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikut membuang sampah di halaman",
+        "Mengingatkannya dengan sopan agar membuang ke tempat sampah",
+        "Memarahinya dengan kata-kata kasar",
+        "Membiarkannya karena bukan sampah kita"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mengingatkan dengan sopan membantu menegakkan aturan kebersihan sekaligus menjaga kerukunan dengan teman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_023",
+      "topic": "Pengamalan Sila Kelima",
+      "prompt": "Membagi tugas piket kelas secara adil tanpa membedakan teman merupakan pengamalan sila ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Kelima",
+        "Ketiga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sila kelima berbunyi Keadilan Sosial bagi Seluruh Rakyat Indonesia, termasuk berlaku adil dalam pembagian tugas.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_024",
+      "topic": "Konstitusi Dasar",
+      "prompt": "Hukum dasar tertulis tertinggi yang menjadi pedoman penyelenggaraan negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tata tertib sekolah",
+        "Peraturan RT dan RW",
+        "Surat kabar nasional",
+        "UUD NRI Tahun 1945"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 merupakan konstitusi atau hukum dasar tertulis tertinggi di Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s1_sts_025",
+      "topic": "Manfaat Mematuhi Norma",
+      "prompt": "Salah satu manfaat mematuhi norma yang berlaku di masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kehidupan menjadi aman, damai, dan saling menghormati",
+        "Sering terjadi pertengkaran antarwarga",
+        "Lingkungan menjadi tidak teratur",
+        "Setiap orang bebas melanggar hak orang lain"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Norma menjaga perilaku setiap warga sehingga tercipta suasana yang aman, tertib, dan damai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

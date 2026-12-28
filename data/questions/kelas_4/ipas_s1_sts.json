@@ -24,12 +24,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
+        "Akar",
         "Daun",
         "Bunga",
-        "Akar",
         "Buah"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Akar berfungsi menyerap air serta zat hara dari tanah sekaligus menopang tubuh tumbuhan agar berdiri kokoh.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -76,11 +76,11 @@
       "image_alt": null,
       "options": [
         "Batu bata",
-        "Air minum",
         "Pensil kayu",
-        "Penggaris besi"
+        "Penggaris besi",
+        "Air minum"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Air termasuk zat cair. Zat cair memiliki sifat bentuk berubah mengikuti wadahnya, namun volumenya tetap.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -92,12 +92,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Membeku",
         "Mencair",
+        "Membeku",
         "Menguap",
         "Mengembun"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Mencair adalah perubahan wujud dari benda padat (es batu) menjadi cair (air) karena menyerap panas.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -110,11 +110,11 @@
       "image_alt": null,
       "options": [
         "Menguap",
-        "Menyublim",
         "Mengembun",
+        "Menyublim",
         "Mencair"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mengembun adalah perubahan wujud dari gas (uap air di udara) menjadi cair (titik-titik air) saat udara mendingin di malam/pagi hari.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -126,12 +126,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Menyublim",
         "Mengkristal",
         "Membeku",
+        "Menyublim",
         "Menguap"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Menyublim adalah perubahan wujud langsung dari padat menjadi gas tanpa melewati wujud cair terlebih dahulu.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -145,10 +145,10 @@
       "options": [
         "Penggaris",
         "Termometer",
-        "Timbangan",
-        "Jam dinding"
+        "Jam dinding",
+        "Timbangan"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Massa benda diukur menggunakan timbangan atau neraca dengan satuan seperti gram atau kilogram.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
@@ -178,13 +178,268 @@
       "image_alt": null,
       "options": [
         "Gaya magnet",
-        "Gaya pegas",
         "Gaya gravitasi bumi",
+        "Gaya pegas",
         "Gaya listrik"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gaya gravitasi bumi menarik semua benda yang memiliki massa menuju ke arah pusat bumi (bawah).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_011",
+      "topic": "Bagian Tubuh Tumbuhan (Batang)",
+      "prompt": "Fungsi utama batang pada tumbuhan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyerap air dari dalam tanah",
+        "Tempat utama terjadinya penyerbukan",
+        "Menyalurkan air dan zat hara dari akar ke daun",
+        "Melindungi biji dari hujan"
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Gaya gravitasi bumi menarik semua benda yang memiliki massa menuju ke arah pusat bumi (bawah).",
+      "explanation": "Batang berperan sebagai penghubung dan penyalur air serta mineral dari akar ke daun, sekaligus menopang daun dan bunga.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_012",
+      "topic": "Jenis Akar Tumbuhan",
+      "prompt": "Tumbuhan yang memiliki akar tunggang biasanya memiliki ciri ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tumbuh melayang di permukaan air",
+        "Semua akarnya berukuran kecil dan seragam",
+        "Tidak memiliki batang utama",
+        "Memiliki satu akar utama besar yang tumbuh lurus ke bawah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Akar tunggang (misalnya pada mangga dan cabai) mempunyai satu akar pokok yang besar dan bercabang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_013",
+      "topic": "Fotosintesis",
+      "prompt": "Zat hijau daun yang berfungsi menyerap cahaya matahari saat proses fotosintesis disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Klorofil",
+        "Stomata",
+        "Serbuk sari",
+        "Xilem"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Klorofil adalah pigmen hijau pada daun yang menangkap energi cahaya matahari untuk fotosintesis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_014",
+      "topic": "Penyerbukan",
+      "prompt": "Lebah dan kupu-kupu yang hinggap di bunga untuk menghisap nektar sebenarnya sangat membantu tumbuhan dalam proses ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fotosintesis",
+        "Penyerbukan",
+        "Penguapan",
+        "Pelapukan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Serbuk sari yang menempel di tubuh serangga akan terbawa ke kepala putik bunga sehingga terjadi penyerbukan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_015",
+      "topic": "Penyebaran Biji",
+      "prompt": "Buah kelapa dapat mengapung dan terbawa jauh ke tepi pantai lain. Penyebaran biji kelapa dibantu oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Angin",
+        "Serangga",
+        "Air",
+        "Manusia"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sabut kelapa berongga sehingga ringan dan mengapung di air laut atau sungai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_016",
+      "topic": "Sifat Zat Gas",
+      "prompt": "Saat balon ditiup, udara masuk dan mengisi seluruh bagian dalam balon. Hal ini menunjukkan bahwa zat gas memiliki sifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bentuknya selalu tetap",
+        "Tidak menempati ruang",
+        "Hanya bisa dilihat dengan mata telanjang",
+        "Menempati ruang dan bentuknya mengikuti wadah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gas selalu memenuhi seluruh ruang wadah yang ditempatinya sehingga bentuk dan volumenya mengikuti wadah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_017",
+      "topic": "Perubahan Wujud (Menguap)",
+      "prompt": "Pakaian basah yang dijemur di bawah sinar matahari lama-kelamaan menjadi kering. Perubahan wujud air pada pakaian tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menguap (cair menjadi gas)",
+        "Mencair (padat menjadi cair)",
+        "Membeku (cair menjadi padat)",
+        "Mengembun (gas menjadi cair)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Panas matahari membuat air pada pakaian berubah wujud menjadi uap air (menguap).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_018",
+      "topic": "Perubahan Wujud (Membeku)",
+      "prompt": "Contoh perubahan wujud zat cair menjadi padat akibat pelepasan panas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mentega meleleh di wajan",
+        "Air yang dimasukkan ke dalam freezer berubah menjadi es",
+        "Air mendidih hingga mengeluarkan uap",
+        "Embun muncul di kaca jendela pagi hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Air di dalam freezer melepaskan panas dan mendingin hingga berubah menjadi es padat (membeku).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_019",
+      "topic": "Perubahan Wujud (Deposisi/Mengkristal)",
+      "prompt": "Proses pembuatan garam di pantai selatan menggunakan penguapan air laut oleh panas matahari sehingga terbentuk butiran garam padat. Perubahan wujud uap/larutan menjadi kristal padat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencair",
+        "Menyublim",
+        "Mengkristal",
+        "Mengembun"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengkristal (deposisi) menghasilkan padatan/kristal seperti butiran garam dan salju.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_020",
+      "topic": "Volume Zat",
+      "prompt": "Jika sebuah gelas berisi 200 mL air lalu dituangkan seluruhnya ke dalam mangkuk yang lebar, maka volume air di dalam mangkuk tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bertambah menjadi 400 mL",
+        "Berkurang menjadi 100 mL",
+        "Menjadi tidak terukur",
+        "Tetap 200 mL"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sifat zat cair adalah bentuknya berubah mengikuti wadah, tetapi volumenya tetap sama.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_021",
+      "topic": "Gaya Otot",
+      "prompt": "Kegiatan sehari-hari berikut yang memanfaatkan gaya otot adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendorong meja di dalam kelas",
+        "Paku besi menempel pada magnet",
+        "Kertas jatuh ke lantai",
+        "Lampu menyala saat sakelar ditekan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gaya otot berasal dari kekuatan otot tubuh manusia atau hewan, seperti mendorong, menarik, dan mengangkat meja.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_022",
+      "topic": "Memperkecil Gaya Gesek",
+      "prompt": "Pemberian pelumas (oli) pada rantai sepeda bertujuan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat rantai lebih berat",
+        "Memperkecil gaya gesek agar kayuhan lebih ringan",
+        "Menghentikan roda sepeda mendadak",
+        "Menghilangkan gaya pegas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pelumas melicinkan permukaan logam yang bersentuhan sehingga gaya gesek berkurang dan rantai tidak cepat aus.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_023",
+      "topic": "Gaya Magnet",
+      "prompt": "Di antara kelompok benda berikut, benda yang dapat ditarik kuat oleh magnet adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karet, kayu, dan plastik",
+        "Kaca, kertas, dan kain",
+        "Besi, baja, dan jarum pentul",
+        "Daun, batu, dan air"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Magnet menarik benda magnetis yang terbuat dari logam besi, baja, nikel, atau kobalt.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_024",
+      "topic": "Gaya Pegas",
+      "prompt": "Bola karet yang diremas dapat kembali ke bentuk semula setelah dilepaskan karena adanya sifat elastis yang menghasilkan gaya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Magnet",
+        "Gravitasi",
+        "Gesek",
+        "Pegas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gaya pegas timbul dari benda lentur/elastis seperti karet, per, atau ketapel yang ditarik atau ditekan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_ipas_s1_sts_025",
+      "topic": "Kutub Magnet",
+      "prompt": "Jika kutub utara sebuah magnet didekatkan dengan kutub utara magnet lain, peristiwa yang terjadi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling tolak-menolak",
+        "Saling tarik-menarik",
+        "Menempel sangat kuat",
+        "Berubah menjadi benda cair"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kutub magnet yang senama (utara dengan utara, atau selatan dengan selatan) akan saling tolak-menolak.",
       "source_note": "Adaptasi kisi-kisi IPAS Kelas 4 Semester 1 DIY"
     }
   ]

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ipas_s2_sas_001",
+      "topic": "Rumah Adat DIY",
+      "prompt": "Nama rumah adat tradisional dari Daerah Istimewa Yogyakarta dan Jawa Tengah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Joglo",
+        "Honai",
+        "Tongkonan",
+        "Gadang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rumah Joglo adalah rumah adat khas Jawa Tengah dan DIY yang memiliki atap berbentuk limas tinggi di tengah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_002",
+      "topic": "Alat Musik Tradisional DIY",
+      "prompt": "Seperangkat alat musik tradisional Jawa dan DIY yang dimainkan dengan cara dipukul secara bersama-sama disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Angklung",
+        "Gamelan",
+        "Sasando",
+        "Kolintang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gamelan terdiri dari gong, kenong, saron, dan bonang yang dimainkan serempak untuk mengiringi tari atau wayang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_003",
+      "topic": "Makanan Khas Bantul",
+      "prompt": "Makanan tradisional khas Kabupaten Bantul yang terbuat dari parutan kelapa dan gula pasir dengan rasa manis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pempek",
+        "Rendang",
+        "Geplak",
+        "Papeda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Geplak adalah jajanan manis warna-warni yang menjadi oleh-oleh khas Kabupaten Bantul, DIY.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_004",
+      "topic": "Kesenian Tradisional",
+      "prompt": "Pertunjukan tradisional Jawa menggunakan boneka kulit yang dimainkan oleh seorang dalang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tari Kecak",
+        "Reog",
+        "Lenong",
+        "Wayang kulit"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Wayang kulit dimainkan oleh dalang di balik layar putih (kelir) dengan iringan gamelan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_005",
+      "topic": "Tradisi Budaya DIY",
+      "prompt": "Tradisi tahunan warga desa di Yogyakarta dan Bantul sebagai ungkapan rasa syukur atas hasil panen dan keselamatan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merti desa / bersih desa",
+        "Lompat batu",
+        "Ngaben",
+        "Tabuik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Merti desa adalah tradisi gotong royong dan syukuran warga atas limpahan rezeki dan keselamatan desa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_006",
+      "topic": "Warisan Budaya Batik",
+      "prompt": "Alat tradisional yang digunakan perajin untuk melukis malam (lilin) di atas kain batik tulis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuas cat minyak",
+        "Canting",
+        "Pahat kayu",
+        "Gunting kertas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Canting adalah alat bercorong kecil untuk menuangkan cairan malam saat membuat motif batik tulis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_007",
+      "topic": "Pakaian Adat DIY",
+      "prompt": "Pakaian adat tradisional laki-laki Yogyakarta yang dilengkapi tutup kepala blangkon disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ulos",
+        "Baju Bodo",
+        "Surjan",
+        "Payas Agung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Surjan (biasanya bermotif lurik) dipadukan dengan jarik dan blangkon adalah pakaian khas Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_008",
+      "topic": "Semboyan Bangsa Indonesia",
+      "prompt": "Arti dari semboyan negara \"Bhinneka Tunggal Ika\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bersatu kita teguh, bercerai kita runtuh",
+        "Satu untuk semua dan semua untuk satu",
+        "Maju terus pantang menyerah",
+        "Berbeda-beda tetapi tetap satu jua"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika mengingatkan bahwa walaupun Indonesia beragam suku dan budaya, kita tetap satu bangsa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_009",
+      "topic": "Menghormati Keberagaman",
+      "prompt": "Sikap yang benar ketika memiliki teman sekolah yang berasal dari daerah dan suku berbeda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tetap berteman rukun dan saling menghormati",
+        "Mengejek bahasa daerahnya",
+        "Menjauhi teman tersebut saat istirahat",
+        "Hanya mau bermain dengan teman sesuku"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menghormati perbedaan suku dan budaya menjaga persatuan serta kerukunan di sekolah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_010",
+      "topic": "Melestarikan Budaya Daerah",
+      "prompt": "Salah satu cara siswa SD ikut melestarikan budaya daerah DIY adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merasa malu memakai baju batik",
+        "Bangga memakai batik dan belajar tarian daerah",
+        "Melupakan bahasa daerah sepenuhnya",
+        "Hanya menyukai budaya negara lain"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Memakai batik dan mempelajari kesenian tradisional membantu warisan budaya tetap hidup dan dikenal generasi muda.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_011",
+      "topic": "Tradisi DIY (Sekaten)",
+      "prompt": "Perayaan tradisi Sekaten di Kota Yogyakarta biasanya dipusatkan di kawasan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Parangtritis",
+        "Hutan Pinus Mangunan",
+        "Alun-Alun Utara Keraton Yogyakarta",
+        "Pasar Imogiri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sekaten diselenggarakan setiap tahun di Alun-Alun Utara Keraton Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_012",
+      "topic": "Bentang Alam dan Mata Pencaharian",
+      "prompt": "Penduduk yang tinggal di daerah pegunungan yang sejuk biasanya memanfaatkan lahan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat garam laut",
+        "Menangkap ikan tuna",
+        "Membangun pelabuhan kapal besar",
+        "Perkebunan sayur, buah, dan teh"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Udara sejuk dan tanah subur di pegunungan sangat cocok untuk tanaman sayur, buah, dan teh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_013",
+      "topic": "Arah Mata Angin",
+      "prompt": "Arah mata angin yang terletak di antara Selatan dan Barat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat daya",
+        "Tenggara",
+        "Timur laut",
+        "Barat laut"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Barat daya terletak di antara arah Selatan dan Barat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_014",
+      "topic": "Kenampakan Alam vs Buatan",
+      "prompt": "Manakah pasangan yang BENAR antara kenampakan alam dan kenampakan buatan?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alam: Jembatan, Buatan: Sungai",
+        "Alam: Sungai Opak, Buatan: Waduk",
+        "Alam: Jalan tol, Buatan: Gunung",
+        "Alam: Pasar, Buatan: Pantai"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sungai Opak adalah ciptaan alam, sedangkan waduk dibangun oleh manusia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_015",
+      "topic": "Tata Kelola Wilayah",
+      "prompt": "Gabungan dari beberapa RT (Rukun Tetangga) akan membentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kecamatan",
+        "Kabupaten",
+        "RW (Rukun Warga)",
+        "Provinsi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Beberapa RT di satu lingkungan bergabung membentuk satu RW.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_016",
+      "topic": "Perubahan Energi",
+      "prompt": "Penggunaan energi listrik yang tepat untuk menghemat biaya dan menjaga lingkungan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalakan semua lampu kamar sepanjang hari",
+        "Membiarkan keran air terus mengalir",
+        "Menyalakan AC dengan jendela terbuka lebar",
+        "Mencabut kabel alat listrik yang sudah tidak digunakan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mencabut peralatan listrik yang tidak dipakai mencegah pemborosan energi listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_017",
+      "topic": "Manfaat Gotong Royong",
+      "prompt": "Manfaat utama kegiatan gotong royong membersihkan selokan di kampung adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pekerjaan cepat selesai dan mempererat persaudaraan warga",
+        "Membuat warga saling bermusuhan",
+        "Menambah tumpukan sampah di jalan",
+        "Membuat selokan menjadi mampet"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong meringankan pekerjaan berat dan menjaga kebersihan sekaligus kerukunan warga.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_018",
+      "topic": "Makanan Khas Yogyakarta",
+      "prompt": "Makanan khas Yogyakarta yang berbahan dasar nangka muda dan dimasak dengan santan serta gula jawa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rawon",
+        "Gudeg",
+        "Soto Lamongan",
+        "Gado-gado"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gudeg adalah kuliner khas Yogyakarta yang terbuat dari nangka muda bercita rasa manis gurih.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_019",
+      "topic": "Keragaman Agama dan Tempat Ibadah",
+      "prompt": "Menghormati teman yang sedang menjalankan ibadah sesuai agamanya adalah contoh sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Egois",
+        "Sombong",
+        "Toleransi",
+        "Iri hati"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Toleransi adalah sikap saling menghargai dan menghormati perbedaan keyakinan maupun budaya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_020",
+      "topic": "Bahasa Daerah",
+      "prompt": "Bahasa daerah yang sehari-hari banyak digunakan masyarakat Bantul dan Yogyakarta adalah bahasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sunda",
+        "Bali",
+        "Batak",
+        "Jawa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Masyarakat Bantul dan DIY menggunakan bahasa Jawa sebagai bahasa daerah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_021",
+      "topic": "Tanggung Jawab Lingkungan",
+      "prompt": "Memilah sampah organik (sisa daun/makanan) dan anorganik (plastik) bermanfaat karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampah organik bisa diolah menjadi kompos dan plastik dapat didaur ulang",
+        "Semua sampah bisa langsung dibuang ke sungai",
+        "Membuat rumah menjadi penuh asap",
+        "Menambah jumlah nyamuk di halaman"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pemilahan sampah memudahkan pengolahan kompos dan daur ulang sehingga mengurangi pencemaran.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_022",
+      "topic": "Pengaruh Cuaca pada Aktivitas",
+      "prompt": "Saat musim hujan tiba, kegiatan yang sebaiknya kita lakukan agar tetap aman dan sehat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain di bawah pohon tinggi saat petir",
+        "Membawa payung atau jas hujan saat bepergian",
+        "Menjemur baju di luar tanpa atap saat gerimis",
+        "Berenang di selokan yang meluap"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membawa payung atau jas hujan melindungi tubuh dari air hujan agar tidak mudah sakit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_023",
+      "topic": "Aturan dan Norma",
+      "prompt": "Mengapa aturan di lingkungan masyarakat dan sekolah perlu dipatuhi?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar siswa merasa takut setiap hari",
+        "Supaya tidak ada kegiatan belajar",
+        "Agar kehidupan bersama berjalan tertib, aman, dan nyaman",
+        "Supaya orang bebas berbuat sesukanya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aturan dibuat untuk menciptakan ketertiban, keamanan, dan keadilan bagi semua warga.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_024",
+      "topic": "Energi Ramah Lingkungan",
+      "prompt": "Bersepeda ke sekolah bagi siswa yang rumahnya dekat memberikan manfaat ganda, yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat udara penuh asap kendaraan",
+        "Menghabiskan banyak bensin setiap hari",
+        "Membuat jalan semakin macet",
+        "Menyehatkan tubuh dan mengurangi polusi udara"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bersepeda melatih kebugaran tubuh sekaligus tidak menghasilkan asap polusi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sas_025",
+      "topic": "Analisis Budaya & Lingkungan (HOTS Ringan)",
+      "prompt": "Banyak perajin di Bantul memanfaatkan tanah liat menjadi gerabah dan bambu menjadi anyaman. Hal ini menunjukkan bahwa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masyarakat memanfaatkan kekayaan alam sekitar menjadi karya bernilai ekonomi",
+        "Bantul tidak memiliki sumber daya alam sama sekali",
+        "Gerabah hanya bisa dibuat dari plastik",
+        "Bambu tidak boleh digunakan oleh manusia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Potensi alam lokal seperti tanah liat dan bambu diolah secara kreatif menjadi kerajinan bernilai budaya dan ekonomi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    }
+  ]
+}

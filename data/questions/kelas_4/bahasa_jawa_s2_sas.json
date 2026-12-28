@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bjw_s2_sas_001",
+      "topic": "Tembang Macapat",
+      "prompt": "Cacahe larik utawa baris saben sapada (sabait) ing tembang macapat diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Guru gatra",
+        "Guru wilangan",
+        "Guru lagu",
+        "Titi laras"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Guru gatra yaiku cacahe baris (gatra) saben sapada (bait) ing tembang macapat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_002",
+      "topic": "Tembang Macapat",
+      "prompt": "Cacahe wanda (suku kata) saben sagatra diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Guru gatra",
+        "Guru wilangan",
+        "Guru lagu",
+        "Cakepan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Guru wilangan ngatur jumlah suku kata ing saben larik tembang macapat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_003",
+      "topic": "Tembang Macapat",
+      "prompt": "Tibane swara vokal (a, i, u, e, o) ing pungkasaning gatra tembang macapat diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Guru gatra",
+        "Guru wilangan",
+        "Guru lagu",
+        "Wirama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Guru lagu (dhong-dhing) nuduhake aksara swara ing pungkasan saben larik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_004",
+      "topic": "Tembang Pocung",
+      "prompt": "Tembang macapat Pocung nduweni guru gatra cacahe ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 gatra",
+        "6 gatra",
+        "7 gatra",
+        "4 gatra"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tembang Pocung dumadi saka 4 gatra kanthi paugeran 12u, 6a, 8i, 12a.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_005",
+      "topic": "Tembang Pocung",
+      "prompt": "Wateke tembang Pocung lumrahe yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kendho, sembrana, lan cocok kanggo cangkriman utawa pitutur santai",
+        "Nesu lan muntab",
+        "Sedhih banget lan nglangut",
+        "Sereng kanggo perang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pocung duweni watak kendho/santai, asring dinggo cangkriman (teka-teki) utawa pitutur entheng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_006",
+      "topic": "Wayang Punakawan",
+      "prompt": "Paraga wayang Punakawan iku cacahe ana papat, yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Yudhistira, Bima, Arjuna, Nakula",
+        "Semar, Gareng, Petruk, lan Bagong",
+        "Rama, Sinta, Laksmana, Anoman",
+        "Bima, Gatotkaca, Abimanyu, Antasena"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Punakawan ing pewayangan Jawa terdiri saka Semar (bapak) lan telung anake: Gareng, Petruk, Bagong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_007",
+      "topic": "Wayang Pandhawa",
+      "prompt": "Pandhawa Lima iku sedulur cacah lima. Sing paling mbarep (tuwa dhewe) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Werkudara",
+        "Arjuna",
+        "Puntadewa (Yudhistira)",
+        "Sadewa"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutane Pandhawa Lima: Puntadewa/Yudhistira, Werkudara/Bima, Arjuna, Nakula, lan Sadewa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_008",
+      "topic": "Wayang Pandhawa",
+      "prompt": "Satriya Pandhawa sing awake gedhe dhuwur, gagah prakosa, lan duwe gaman kuku Pancanaka yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Puntadewa",
+        "Arjuna",
+        "Nakula",
+        "Werkudara (Bima)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Werkudara utawa Bima minangka panenggak Pandhawa sing gagah, jujur, lan duwe kuku Pancanaka.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_009",
+      "topic": "Wayang",
+      "prompt": "Wong sing nduweni pagawean nglakokake lan nyritakake wayang kulit diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dhalang",
+        "Sindhen",
+        "Niyaga",
+        "Pemaen"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dhalang nglakokake wayang; Sindhen nembang; Niyaga nabuh gamelan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_010",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Sandhangan swara 'suku' ing aksara Jawa dienggo ngowahi swara vokal dadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "i",
+        "u",
+        "e pepet",
+        "o"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sandhangan suku manggon ing ngisor sambung karo sikil aksara kanggo ngowahi swara dadi 'u' (tuladha: ba dadi bu).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_011",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Sandhangan panyigeg wanda 'layar' ing aksara Jawa menehi tambahan swara mati ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "-ng",
+        "-h",
+        "-r",
+        "-n"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Layar (garis miring cilik ing ndhuwur aksara) kanggo nambah swara mati '-r' (tuladha: pasa dadi pasar).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_012",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Yen aksara Jawa 'pa' diwenehi sandhangan 'wulu' banjur disandhing 'sa' diwenehi 'layar', wacane yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pasar",
+        "pesar",
+        "pusar",
+        "pisar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'pa' + wulu ('i') = 'pi'; 'sa' + layar ('-r') = 'sar'. Dadi wacane 'pisar'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_013",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Sandhangan ing aksara Jawa sing dienggo mateni swara vokal aksara ing pungkasaning tembung diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pangkon",
+        "Wulu",
+        "Taling",
+        "Pepet"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pangkon dienggo mateni aksara vokal 'a' dadi konsonan mati ing pungkasaning ukara utawa tembung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_014",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Urutan larik kapapat (pungkasan) ing aksara Jawa carakan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ha na ca ra ka",
+        "ma ga ba tha nga",
+        "da ta sa wa la",
+        "pa dha ja ya nya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutane carakan: (1) ha na ca ra ka, (2) da ta sa wa la, (3) pa dha ja ya nya, (4) ma ga ba tha nga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_015",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Bapak lagi ... kopi ing teras. Tembung krama inggil sing trep kanggo ngisi ceceg-ceceg yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mangan",
+        "turu",
+        "ngunjuk",
+        "ngombe"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Ngunjuk' iku basa krama inggil saka tembung 'ngombe' (minum).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_016",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Ibu ... pasar nitih sepedha motor. Tembung krama inggil saka 'lunga' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dhahar",
+        "kondur",
+        "rawuh",
+        "tindak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Tindak' tegese pergi (krama inggil); 'rawuh' datang; 'kondur' pulang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_017",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Tembung 'mripat' ing basa krama inggile yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Soca / paningal",
+        "Asta",
+        "Suku",
+        "Grana"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Soca/paningal = mata; asta = tangan; suku = kaki; grana = hidung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_018",
+      "topic": "Paribasan",
+      "prompt": "Paribasan 'Rukun agawe santosa, crah agawe bubrah' nduweni teges ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sregep sinau supaya pinter",
+        "Kerukunan ndadekake kuwat, dene pasulayan ndadekake rusak",
+        "Wong jujur bakal nemu kabegjan",
+        "Aja seneng nyilih barang kancane"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Rukun agawe santosa (rukun membuat kuat/kukuh), crah agawe bubrah (bertengkar membuat hancur).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_019",
+      "topic": "Cangkriman",
+      "prompt": "Cangkriman: 'Pitik walik saba kebon.' Batangane (jawabane) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gedhang",
+        "Kates",
+        "Nanas",
+        "Salak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nanas nduweni sisik lan godhong ing pucuke sing katon kaya wulu pitik walik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_020",
+      "topic": "Mulok DIY",
+      "prompt": "Papan bersejarah ing Bantul sing dadi kompleks makam raja-raja Mataram Islam yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alun-alun Kidul",
+        "Tugu Jogja",
+        "Goa Pindul",
+        "Pasareyan Imogiri"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Makam Raja-Raja Imogiri dumunung ing perbukitan Imogiri, Kabupaten Bantul, DIY.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_021",
+      "topic": "Mulok DIY",
+      "prompt": "Tarian tradisional saka DIY sing nggambarake ketangkasan prajurit kanthi numpak jaran kepang yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jathilan",
+        "Tari Kecak",
+        "Tari Saman",
+        "Tari Piring"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jathilan yaiku kesenian rakyat khas DIY/Jawa Tengah sing nggunakake kuda lumping (jaran kepang).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_022",
+      "topic": "Tembung Dasanama",
+      "prompt": "Tembung 'banyu' nduweni dasanama (sinonim) ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Geni",
+        "Tirta",
+        "Surya",
+        "Bayu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tirta = banyu/air; geni = api; surya = matahari; bayu = angin.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_023",
+      "topic": "Tembung Dasanama",
+      "prompt": "Tembung 'srengenge' tegese padha karo ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rembulan",
+        "Lintang",
+        "Surya",
+        "Mendhung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Srengenge lan surya padha-padha tegese matahari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_024",
+      "topic": "Crita Wayang",
+      "prompt": "Amanat sing bisa dituladhani saka sipate Punakawan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Seneng adu domba",
+        "Sombong amarga sugih",
+        "Mung mentingake awake dhewe",
+        "Setya, andhap asor, lan tansah ngelingake marang kabecikan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Punakawan kondhang setya, jujur, andhap asor, lan tansah paring pitutur becik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s2_sas_025",
+      "topic": "Teks Deskripsi",
+      "prompt": "Karangan sing nggambarake sawijining papan utawa barang kanthi rinci supaya sing maca kaya-kaya weruh dhewe diarani karangan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Deskripsi",
+        "Dongeng",
+        "Cangkriman",
+        "Parikan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks deskripsi nggambarake objek kanthi cetha lan rinci.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

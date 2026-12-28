@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bjw_s2_sas_001",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Simbah lagi lara untu. Basa krama aluse ukara kasebut yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Simbah saweg gerah waja",
+        "Simbah saweg dhahar sekul",
+        "Simbah saweg sare wonten kamar",
+        "Simbah lagi adus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Krama inggil 'lara' = gerah, 'untu' = waja, 'lagi' = saweg.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_002",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Tembung krama alus saka 'mlaku' kanggo wong tuwa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mlayu",
+        "Tindak",
+        "Lungguh",
+        "Ngombe"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Krama inggile 'mlaku' utawa 'lunga' kanggo wong tuwa yaiku 'tindak'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_003",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen arep takon jenenge wong tuwa kanthi sopan, ukara sing trep yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sapa jenengmu?",
+        "Jenenge sampeyan sapa?",
+        "Asmanipun panjenengan sinten?",
+        "Kowe manggon ing ngendi?"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Asmanipun panjenengan sinten?' iku ukara krama alus kanggo takon asma kanthi sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_004",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Pakdhe ... kopi ing teras omah. Tembung sing bener yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ngombe",
+        "dhahar",
+        "maos",
+        "ngunjuk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kanggo wong tuwa, tembung 'ngombe' krama inggile 'ngunjuk'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_005",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Nalika tamu teka ing omah, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng rawuh, mangga pinarak",
+        "Sugeng tindak",
+        "Sugeng sare",
+        "Nyuwun pamit"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Sugeng rawuh, mangga pinarak' tegese selamat datang, silakan duduk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_006",
+      "topic": "Kosakata Jawa",
+      "prompt": "Basa krama inggile 'rambut' lan 'sirah' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Asta - suku",
+        "Rikma - mustaka",
+        "Paningal - grana",
+        "Talingan - lathi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Rambut krama inggile 'rikma', dene sirah krama inggile 'mustaka'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_007",
+      "topic": "Kosakata Jawa",
+      "prompt": "Arane kembang klapa yaiku ..., dene kembang gedhang yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Krosak - damen",
+        "Glagah - pucung",
+        "Manggar - ontong",
+        "Klari - janur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kembang klapa arane manggar, dene kembang gedhang arane ontong (tuntut).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_008",
+      "topic": "Kosakata Jawa",
+      "prompt": "Godhong klapa sing isih enom lan wernane kuning diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Blukang",
+        "Sawa",
+        "Klaras",
+        "Janur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Janur yaiku godhong klapa enom sing biasa digawe bungkus kupat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_009",
+      "topic": "Kosakata Jawa",
+      "prompt": "Kosok balene tembung 'resik' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Reged",
+        "Apik",
+        "Padhang",
+        "Wangi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Resik' (bersih) kosok balene 'reged' (kotor).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_010",
+      "topic": "Kosakata Jawa",
+      "prompt": "Tembung 'tuku' basa kramane yaiku 'tumbas', dene krama inggile yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nyuwun",
+        "Mundhut",
+        "Maringi",
+        "Ngaturi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Basa krama inggile 'tuku' kanggo wong tuwa yaiku 'mundhut'. Tuladha: Ibu mundhut gendhis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_011",
+      "topic": "Wayang lan Tokoh Jawa",
+      "prompt": "Tokoh Punakawan sing awake lemu, bapake Gareng, Petruk, lan Bagong yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bima",
+        "Arjuna",
+        "Semar",
+        "Duryudana"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Punakawan dumadi saka Semar (bapak) lan anak-anake: Gareng, Petruk, Bagong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_012",
+      "topic": "Wayang lan Tokoh Jawa",
+      "prompt": "Satriya Pandhawa sing nduweni irung mancung ora klebu, nanging tokoh Punakawan sing irunge dawa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semar",
+        "Gareng",
+        "Bagong",
+        "Petruk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Petruk duwe ciri khas awak dhuwur lan irunge dawa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_013",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Tari tradisional lan kerajinan batik tulis sing misuwur ing Kabupaten Bantul bisa ditemoni ing daerah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Imogiri",
+        "Solo",
+        "Semarang",
+        "Bandung"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Imogiri, Bantul kondhang kanthi batik tulis tradisional lan wisata budaya Makam Raja-raja Mataram.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_014",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Alat musik tradisional Jawa sing ditabuh nganggo tabuh lan dadi piranti iringan wayang kulit yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gitar",
+        "Gamelan",
+        "Piano",
+        "Suling barat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Wayang kulit ing DIY lan Jawa Tengah diiringi perangkat musik gamelan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_015",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang 'Mentok-mentok' iku nyritakake kewan mentok sing mlakune ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cepet banget",
+        "Mabur dhuwur",
+        "Megal-megol gawe guyu",
+        "Mlumpat-mlumpat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ing lirik 'Mentok-mentok tak kandhani... rupamu mung megal-megol gawe guyu'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_016",
+      "topic": "Tembang Dolanan",
+      "prompt": "Pitutur becik ing tembang 'Mentok-mentok' yaiku supaya kita ora dadi bocah sing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sregep sinau",
+        "Tangine gasik",
+        "Ngewangi ibu",
+        "Kesed lan seneng turu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lirik 'ono kandhang wae, enak-enak ngorok' ngelingake supaya aja kesed.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_017",
+      "topic": "Aksara Jawa",
+      "prompt": "Cacahe aksara Jawa nglegena (dentawyanjana) iku ana ... aksara.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20",
+        "15",
+        "25",
+        "26"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Aksara Jawa nglegena (Ha Na Ca Ra Ka ... Ma Ga Ba Tha Nga) cacahe ana 20.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_018",
+      "topic": "Aksara Jawa",
+      "prompt": "Urutan baris kapisan aksara Jawa sing bener yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Da ta sa wa la",
+        "Ha na ca ra ka",
+        "Pa dha ja ya nya",
+        "Ma ga ba tha nga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Baris kapisan aksara Jawa yaiku Ha, Na, Ca, Ra, Ka.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_019",
+      "topic": "Wacan lan Pawarta",
+      "prompt": "Wong sing tugasé nglakokake lan nyritakake wayang kulit diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sinden",
+        "Niyaga",
+        "Dhalang",
+        "Kusir"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dhalang yaiku seniman sing nglakokake wayang lan nyritakake lakone.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_020",
+      "topic": "Kosakata Jawa",
+      "prompt": "Wulan Jawa sing dadi mangsa udan biasane disebut mangsa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketiga",
+        "Panas",
+        "Garing",
+        "Rendheng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mangsa rendheng tegese musim hujan, dene mangsa ketiga tegese musim kemarau.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_021",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Basa sing digunakake nalika guneman karo kanca sebaya sing wis akrab yaiku basa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ngoko lugu",
+        "Krama inggil",
+        "Basa kuna",
+        "Basa asing"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Basa ngoko lugu lumrah digunakake kanggo kanca akrab utawa wong tuwa marang anak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_022",
+      "topic": "Kosakata Jawa",
+      "prompt": "Basa kramane 'pasar' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Griya",
+        "Peken",
+        "Segara",
+        "Wana"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kramane tembung 'pasar' yaiku 'peken'. Tuladha: Ibu tindak peken.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_023",
+      "topic": "Kearifan Lokal Bantul/DIY",
+      "prompt": "Panganan khas Yogyakarta sing digawe saka nangka enom lan dimasak nganti legi arane ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rawon",
+        "Rendang",
+        "Gudeg",
+        "Pempek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gudeg minangka kuliner ikonik Yogyakarta sing digawe saka nangka enom (gori).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_024",
+      "topic": "Wacan lan Pawarta",
+      "prompt": "Ukara ing ngisor iki sing nuduhake ukara pakon (kalimat perintah) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siti lagi maca buku.",
+        "Apa kowe wis mangan?",
+        "Pak Guru rawuh ing kelas.",
+        "Tulung jupukna buku ing meja!"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ukara pakon ngandhut prentah utawa panjaluk lan lumrahe diakhiri tanda seru (!).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bjw_s2_sas_025",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Nalika arep pamit budhal sekolah marang wong tuwa, kita ngucap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kula nyuwun pamit badhe budhal sekolah, Pak/Bu",
+        "Ayo lunga saiki!",
+        "Sugeng rawuh, Pak/Bu",
+        "Matur nuwun sampun sare"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pamit kanthi basa krama lan ngambung astane wong tuwa iku tuladha budi pekerti luhur.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

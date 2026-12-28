@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "sbdp",
+  "subject_label": "SBdP",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_sbdp_s2_sas_001",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Karya seni rupa yang memiliki panjang, lebar, dan tinggi sehingga dapat dilihat dari berbagai arah disebut karya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tiga dimensi",
+        "Dua dimensi",
+        "Satu dimensi",
+        "Seni suara"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Contoh karya tiga dimensi adalah patung, vas bunga, celengan gerabah, dan maket rumah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_002",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Campuran warna merah dan biru menghasilkan warna sekunder ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hijau",
+        "Ungu",
+        "Jingga",
+        "Kuning muda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Merah dicampur biru menghasilkan warna ungu.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_003",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Permukaan suatu benda saat diraba dapat terasa halus atau kasar. Sifat permukaan tersebut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Warna",
+        "Garis",
+        "Tekstur",
+        "Bidang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tekstur menunjukkan halus, kasar, licin, atau berporinya permukaan suatu benda.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_004",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Teknik mencetak dengan memanfaatkan potongan pelepah pisang atau buah belimbing disebut teknik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lipat",
+        "Anyam",
+        "Jahit",
+        "Cetak tinggi (stempel alam)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pelepah pisang dan buah belimbing memiliki penampang unik untuk membuat motif cetak.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_005",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Motif gambar dekoratif yang menggunakan bentuk segitiga, lingkaran, dan persegi disebut motif ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Geometris",
+        "Flora",
+        "Fauna",
+        "Realis"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Motif geometris disusun dari bentuk-bentuk bangun datar yang teratur.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_006",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Salah satu contoh karya seni rupa khas daerah Yogyakarta yang menggunakan lilin malam untuk membuat motif pada kain adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tenun ikat",
+        "Batik tulis",
+        "Anyaman rotan",
+        "Ukir kayu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Batik tulis dibuat menggunakan canting berisi lilin malam cair di atas kain.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_007",
+      "topic": "Seni Musik",
+      "prompt": "Alat musik angklung yang berasal dari Jawa Barat dimainkan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ditiup",
+        "Dipetik",
+        "Digoyangkan",
+        "Digesek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Angklung terbuat dari tabung bambu yang menghasilkan bunyi saat digoyangkan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_008",
+      "topic": "Seni Musik",
+      "prompt": "Kuat dan lembutnya suara saat menyanyikan sebuah lagu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tempo",
+        "Irama",
+        "Nada",
+        "Dinamika"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dinamika mengatur perubahan volume suara agar lagu terasa hidup dan ekspresif.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_009",
+      "topic": "Seni Musik",
+      "prompt": "Birama 3/4 artinya dalam setiap satu birama terdapat ... ketukan.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "6"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka di atas pada tanda birama (3/4) menunjukkan jumlah ketukan dalam setiap birama, yaitu 3 ketukan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_010",
+      "topic": "Seni Musik",
+      "prompt": "Alat musik yang berfungsi memainkan rangkaian nada atau melodi utama disebut alat musik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ritmis",
+        "Melodis",
+        "Perkusi",
+        "Tiup saja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Contoh alat musik melodis adalah pianika, suling (rekorder), gitar, dan biola.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_011",
+      "topic": "Seni Musik",
+      "prompt": "Lagu daerah 'Suwe Ora Jamu' memiliki suasana yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyeramkan",
+        "Sedih mendalam",
+        "Riang dan bersahabat",
+        "Marah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Suwe Ora Jamu' adalah lagu dolanan/daerah yang bernuansa akrab dan riang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_012",
+      "topic": "Seni Musik",
+      "prompt": "Berikut ini yang termasuk kelompok alat musik ritmis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Biola dan piano",
+        "Gitar dan suling",
+        "Pianika dan seruling",
+        "Tamborin, marakas, dan kendang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tamborin, marakas, dan kendang tidak memiliki tangga nada sehingga termasuk alat musik ritmis.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_013",
+      "topic": "Seni Tari",
+      "prompt": "Benda yang digunakan penari untuk mendukung cerita atau keindahan gerak tari disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Properti tari",
+        "Panggung",
+        "Penonton",
+        "Kostum saja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Contoh properti tari adalah selendang, kipas, piring, payung, dan kuda kepang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_014",
+      "topic": "Seni Tari",
+      "prompt": "Tari Saman dari Aceh terkenal dengan gerakan tangan yang cepat dan posisi penari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan mengelilingi panggung",
+        "Duduk berbaris rapat",
+        "Berdiri melompat-lompat",
+        "Berbaring di lantai"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tari Saman ditampilkan secara berkelompok dengan posisi duduk berjajar sangat kompak.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_015",
+      "topic": "Seni Tari",
+      "prompt": "Formasi garis yang dibentuk penari saat berpindah tempat di atas panggung disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tata rias",
+        "Iringan musik",
+        "Pola lantai",
+        "Properti"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pola lantai dapat berbentuk lurus (horizontal/vertikal), diagonal, maupun melengkung.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_016",
+      "topic": "Seni Tari",
+      "prompt": "Saat menirukan gerakan pohon tertiup angin sepoi-sepoi, gerak tubuh yang dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghentak kaki dengan keras",
+        "Berlari memutar panggung",
+        "Berdiri kaku tanpa bergerak",
+        "Mengayun badan ke kiri dan kanan dengan lembut"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Angin sepoi-sepoi bersifat lembut sehingga diperagakan dengan gerak ayunan yang halus.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_017",
+      "topic": "Prakarya dan Keterampilan",
+      "prompt": "Karya seni rupa yang dibuat dengan menyusun potongan kecil keramik, kaca, atau kertas warna di atas bidang datar disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mozaik",
+        "Patung",
+        "Wayang",
+        "Relief"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mozaik disusun dari kepingan bahan sejenis berukuran kecil yang ditempel membentuk gambar.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_018",
+      "topic": "Prakarya dan Keterampilan",
+      "prompt": "Kegiatan menyilangkan helaian pita, kertas, atau bambu secara teratur untuk membuat tikar atau ketupat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melukis",
+        "Menganyam",
+        "Memahat",
+        "Mencetak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menganyam menghasilkan kerajinan kuat seperti tikar, besek, dan bungkus ketupat.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_019",
+      "topic": "Prakarya dan Keterampilan",
+      "prompt": "Memanfaatkan botol plastik bekas menjadi pot tanaman hias adalah contoh karya dari barang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbahaya",
+        "Baru dibeli",
+        "Daur ulang (limbah anorganik)",
+        "Bahan alam basah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Daur ulang barang bekas mengurangi sampah sekaligus melatih kreativitas.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_020",
+      "topic": "Prakarya dan Keterampilan",
+      "prompt": "Teknik membuat boneka kecil atau mainan dengan cara menggabungkan potongan kertas memakai lem dan gunting disebut teknik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cor",
+        "Tenun",
+        "Ukir",
+        "Potong, lipat, dan sambung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Teknik potong, lipat, dan sambung banyak dipakai dalam prakarya kertas siswa SD.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_021",
+      "topic": "Seni Musik",
+      "prompt": "Saat bernyanyi bersama di dalam kelompok (paduan suara), kita harus menjaga agar suara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kompak, selaras, dan mengikuti tempo",
+        "Berteriak paling keras sendirian",
+        "Lebih cepat dari iringan musik",
+        "Tidak memperhatikan teman di samping"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bernyanyi kelompok membutuhkan kerja sama agar nada dan tempo terdengar merdu.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_022",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Plastisin dan tanah liat sangat mudah dibentuk menjadi patung hewan karena memiliki sifat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keras seperti batu",
+        "Lunak dan lentur",
+        "Cair seperti air",
+        "Mudah pecah seperti kaca"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bahan lunak memudahkan siswa membentuk detail patung dengan teknik tekan dan pijat.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_023",
+      "topic": "Seni Tari",
+      "prompt": "Tari tradisional yang berasal dari daerah Bali dan sering ditampilkan untuk menyambut tamu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tari Piring",
+        "Tari Tor-tor",
+        "Tari Pendet",
+        "Tari Jaipong"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tari Pendet adalah tari penyambutan tradisional yang berasal dari Bali.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_024",
+      "topic": "Prakarya dan Keterampilan",
+      "prompt": "Setelah selesai membuat prakarya menggunting kertas di kelas, sikap yang bertanggung jawab adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meninggalkan gunting terbuka di kursi",
+        "Membuang sisa kertas ke bawah meja teman",
+        "Langsung pulang tanpa membereskan alat",
+        "Merapikan alat dan membuang sisa kertas ke tempat sampah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membersihkan area kerja menjaga kelas tetap rapi dan aman bagi semua siswa.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_sbdp_s2_sas_025",
+      "topic": "Seni Rupa dan Karya 3D",
+      "prompt": "Agar warna pada gambar terlihat lebih terang, kita dapat mencampurnya dengan warna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Putih",
+        "Hitam",
+        "Cokelat tua",
+        "Abu-abu gelap"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menambahkan warna putih menghasilkan gradasi warna yang lebih muda atau terang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

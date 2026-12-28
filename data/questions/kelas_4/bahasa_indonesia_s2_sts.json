@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bind_s2_sts_001",
+      "topic": "Teks Prosedur",
+      "prompt": "Ciri utama sebuah teks prosedur (petunjuk) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berisi langkah-langkah berurutan untuk melakukan atau membuat sesuatu",
+        "Berisi khayalan tentang makhluk ajaib",
+        "Hanya menggunakan kalimat tanya",
+        "Tidak memiliki tujuan yang jelas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks prosedur menjelaskan urutan langkah yang jelas agar pembaca berhasil membuat atau melakukan sesuatu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_002",
+      "topic": "Mengurutkan Petunjuk",
+      "prompt": "Perhatikan langkah acak menabung di bank:\n1) Menyerahkan uang dan buku tabungan kepada petugas teller.\n2) Mengambil nomor antrean di pintu masuk.\n3) Menerima kembali buku tabungan yang sudah tercatat.\n4) Mengisi formulir setoran tunai.\n\nUrutan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 - 2 - 3 - 4",
+        "2 - 4 - 1 - 3",
+        "4 - 2 - 1 - 3",
+        "2 - 1 - 4 - 3"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutannya: ambil antrean (2), isi formulir setoran (4), serahkan ke teller (1), lalu terima buku tabungan kembali (3).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_003",
+      "topic": "Penulisan Nilai Uang",
+      "prompt": "Penulisan nilai uang \"lima puluh dua ribu lima ratus rupiah\" yang benar sesuai ejaan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp. 52.500,-",
+        "RP52,500",
+        "Rp52.500,00",
+        "52.500 Rp"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menurut EYD V, lambang Rp ditulis tanpa titik dan tanpa spasi sebelum angka, titik sebagai pemisah ribuan, serta ,00 di akhir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_004",
+      "topic": "Teks Fabel",
+      "prompt": "Cerita rakyat yang tokoh-tokohnya berupa hewan yang dapat berbicara dan bertingkah laku seperti manusia disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Legenda",
+        "Mitos",
+        "Sage",
+        "Fabel"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Fabel adalah cerita fiksi dengan tokoh binatang yang menggambarkan watak dan moral manusia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_005",
+      "topic": "Kalimat Perintah dalam Prosedur",
+      "prompt": "Kalimat yang tepat untuk digunakan dalam teks prosedur pembuatan wedang uwuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tuangkan air panas ke dalam gelas berisi rempah!",
+        "Siapa yang suka minum wedang uwuh?",
+        "Wedang uwuh berasal dari Imogiri, Bantul.",
+        "Kemarin nenek membuat wedang uwuh yang harum."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks prosedur umumnya menggunakan kalimat perintah atau instruksi yang jelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_006",
+      "topic": "Rambu-Rambu Lalu Lintas",
+      "prompt": "Jika kamu melihat rambu lalu lintas berbentuk lingkaran dengan dasar merah dan huruf \"P\" dicoret garis miring, artinya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Area khusus parkir",
+        "Dilarang parkir di tempat tersebut",
+        "Dilarang belok kanan",
+        "Hati-hati banyak pejalan kaki"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf P dicoret garis miring merah merupakan rambu larangan parkir.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_007",
+      "topic": "Majas Metafora",
+      "prompt": "Kalimat \"Rani dijuluki kutu buku karena sangat gemar membaca.\" mengandung makna kiasan \"kutu buku\" yang artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Serangga yang hidup di buku",
+        "Anak yang tidak suka sekolah",
+        "Orang yang sangat suka membaca buku",
+        "Penjual buku di pasar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kutu buku adalah ungkapan/metafora bagi orang yang sangat rajin dan gemar membaca buku.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_008",
+      "topic": "Laporan Perjalanan",
+      "prompt": "Kalimat yang tepat untuk mengawali laporan perjalanan ke Pantai Parangtritis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai itu sangat indah sekali, titik.",
+        "Kami tidak mau pulang.",
+        "Baju renangku berwarna biru.",
+        "Pada hari Minggu, 15 Juni 2025, kami melakukan kunjungan ke Pantai Parangtritis."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Laporan perjalanan diawali dengan informasi waktu, kegiatan, dan tempat tujuan secara jelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_009",
+      "topic": "Puisi dan Amanat",
+      "prompt": "Bacalah bait puisi berikut!\n\"Tanam pohon di tepi jalan,\nRawat daunnya setiap hari.\nUdara bersih jadi teman,\nBumi lestari berseri-seri.\"\n\nAmanat puisi tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kita harus menanam dan merawat pohon agar udara bersih",
+        "Jalan raya harus ditutup untuk kendaraan",
+        "Pohon hanya boleh ditanam di hutan",
+        "Daun yang gugur tidak perlu disapu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Puisi mengajak pembaca menanam dan merawat pohon supaya udara tetap bersih dan bumi lestari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_010",
+      "topic": "Rima Puisi",
+      "prompt": "Pada bait puisi \"Tanam pohon di tepi jalan (a), Rawat daunnya setiap hari (b), Udara bersih jadi teman (a), Bumi lestari berseri-seri (b)\", pola rima bait tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "a-a-a-a",
+        "a-b-a-b",
+        "a-a-b-b",
+        "a-b-b-a"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bunyi akhir baris 1 dan 3 sama (-an), sedangkan baris 2 dan 4 sama (-i). Pola rimanya adalah a-b-a-b.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_011",
+      "topic": "Kalimat Efektif",
+      "prompt": "Di antara kalimat berikut, yang paling efektif adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bagi semua pengunjung harap mengantre dengan tertib.",
+        "Semua pengunjung-pengunjung harus mengantre dengan tertib.",
+        "Semua pengunjung harap mengantre dengan tertib.",
+        "Kepada seluruh para pengunjung harap mengantre."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menghilangkan kata mubazir (\"bagi\", \"para\" bersamaan \"seluruh\", dan pengulangan \"pengunjung-pengunjung\") membuat kalimat efektif.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_012",
+      "topic": "Konjungsi Antarkalimat",
+      "prompt": "Raka lupa membawa kotak makan. ..., temannya dengan senang hati berbagi bekal dengannya. Konjungsi antarkalimat yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selain itu",
+        "Oleh karena itu",
+        "Selanjutnya",
+        "Untungnya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat kedua menyatakan hal baik yang menolong keadaan sulit pada kalimat pertama, sehingga kata \"Untungnya\" paling tepat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_013",
+      "topic": "Arti Kata dalam Teks Ekonomi",
+      "prompt": "Kegiatan menyisihkan sebagian uang saku untuk disimpan dan digunakan saat ada kebutuhan mendesak disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menabung",
+        "Barter",
+        "Berutang",
+        "Menawar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menabung adalah menyimpan sebagian uang agar terkumpul dan siap dipakai ketika diperlukan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_014",
+      "topic": "Tukar Menukar Barang",
+      "prompt": "Sebelum mengenal uang, masyarakat zaman dahulu memenuhi kebutuhannya dengan saling menukar barang secara langsung yang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Transfer",
+        "Barter",
+        "Lelang",
+        "Arisan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Barter adalah sistem perdagangan dengan tukar-menukar barang tanpa menggunakan uang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_015",
+      "topic": "Swasunting Ejaan",
+      "prompt": "Perhatikan kalimat: \"adik membeli jeruk di pasar imogiri pada hari selasa.\" Perbaikan huruf kapital yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik membeli jeruk di pasar imogiri pada hari Selasa.",
+        "Adik membeli Jeruk di Pasar Imogiri pada hari Selasa.",
+        "Adik membeli jeruk di Pasar Imogiri pada hari Selasa.",
+        "Adik membeli jeruk di Pasar imogiri pada Hari Selasa."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital dipakai di awal kalimat (Adik), nama tempat resmi (Pasar Imogiri), dan nama hari (Selasa). Nama buah (jeruk) huruf kecil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_016",
+      "topic": "Teks Informasi Infografik",
+      "prompt": "Pesan \"Tutup keran saat menggosok gigi!\" dalam selebaran hemat air bertujuan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat gigi menjadi lebih putih",
+        "Melarang anak menggosok gigi",
+        "Menghemat pasta gigi",
+        "Mencegah air terbuang sia-sia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membiarkan keran mengalir saat menggosok gigi membuang banyak air bersih secara percuma.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_017",
+      "topic": "Menentukan Makna Kata",
+      "prompt": "Dalam kalimat \"Penduduk pesisir Bantul bekerja sebagai nelayan dan pengolah ikan.\", arti kata \"pesisir\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daerah tepi pantai atau laut",
+        "Puncak gunung yang tinggi",
+        "Tengah hutan belantara",
+        "Kawasan perkantoran di kota"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pesisir adalah wilayah daratan yang berada di tepi laut atau pantai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_018",
+      "topic": "Kalimat Tanya",
+      "prompt": "Jawaban: \"Museum Wayang Kekayon terletak di Banguntapan, Bantul.\" Pertanyaan yang sesuai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapan Museum Wayang Kekayon dibuka?",
+        "Di mana letak Museum Wayang Kekayon?",
+        "Mengapa museum itu sangat ramai?",
+        "Siapa pendiri Museum Wayang Kekayon?"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jawaban menyebutkan lokasi/tempat, sehingga kata tanya yang sesuai adalah \"Di mana\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_019",
+      "topic": "Tanda Baca Koma",
+      "prompt": "Penulisan tempat dan tanggal surat yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bantul 12 Maret 2026",
+        "Bantul. 12 Maret 2026",
+        "Bantul, 12 Maret 2026",
+        "Bantul, 12, Maret 2026"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanda koma dipakai untuk memisahkan nama tempat/kota dengan tanggal penulisan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_020",
+      "topic": "Membaca Cerita Anak",
+      "prompt": "Bima menemukan dompet berisi uang di halaman sekolah. Tanpa ragu, ia menyerahkannya kepada guru piket agar dikembalikan kepada pemiliknya. Sifat Bima adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemalas",
+        "Kikir",
+        "Ceroboh",
+        "Jujur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengembalikan barang temuan yang bukan haknya merupakan ciri sifat jujur.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_021",
+      "topic": "Ungkapan/Idiom",
+      "prompt": "Ayah pulang dari Yogyakarta membawa \"buah tangan\" untuk kami. Arti ungkapan \"buah tangan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oleh-oleh",
+        "Buah-buahan segar",
+        "Mainan rusak",
+        "Alat berkebun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "\"Buah tangan\" adalah ungkapan yang berarti oleh-oleh atau cenderamata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_022",
+      "topic": "Teks Prosedur (Bahan dan Alat)",
+      "prompt": "Saat menulis teks prosedur membuat layang-layang dari bambu dan kertas, bagian yang memuat daftar kertas, lem, benang, dan bilah bambu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kesimpulan",
+        "Alat dan bahan",
+        "Tujuan akhir",
+        "Penutup"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Daftar benda yang diperlukan untuk membuat sesuatu ditulis pada bagian alat dan bahan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_023",
+      "topic": "Paragraf Narasi",
+      "prompt": "Paragraf yang menceritakan rangkaian peristiwa secara runtut menurut urutan waktu disebut paragraf ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Deskripsi",
+        "Persuasi",
+        "Narasi",
+        "Argumentasi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Paragraf narasi mengisahkan suatu kejadian dengan tokoh, latar, dan alur waktu yang jelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_024",
+      "topic": "Mencari Informasi Tersurat",
+      "prompt": "\"Pohon kelapa dijuluki pohon seribu manfaat karena hampir semua bagiannya dapat digunakan, mulai dari buah, daun, hingga batangnya.\" Mengapa pohon kelapa mendapat julukan tersebut?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena tingginya mencapai seribu meter",
+        "Karena hanya tumbuh di pantai selatan",
+        "Karena usianya seribu tahun",
+        "Karena hampir seluruh bagiannya bermanfaat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Alasan tersebut tertulis langsung dalam kalimat: \"karena hampir semua bagiannya dapat digunakan\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    },
+    {
+      "id": "k4_bind_s2_sts_025",
+      "topic": "Kalimat Majemuk",
+      "prompt": "Kalimat \"Nenek menjahit kebaya, ... kakek membaca koran di teras.\" paling tepat diisi konjungsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sedangkan",
+        "karena",
+        "sehingga",
+        "atau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Konjungsi \"sedangkan\" dipakai untuk menyatakan dua kegiatan berbeda yang berlangsung bersamaan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 2 DIY"
+    }
+  ]
+}

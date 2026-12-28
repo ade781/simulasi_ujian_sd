@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bjw_s1_sts_001",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen matur marang bapak utawa ibu guru becike migunakake basa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Krama alus",
+        "Ngoko lugu",
+        "Ngoko kasar",
+        "Basa pacelathon kanca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Marang wong sing luwih tuwa utawa guru, kudu ngurmati kanthi migunakake basa krama alus.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_002",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Basa krama inggile tembung 'mangan' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nedha",
+        "Dhahar",
+        "Turu",
+        "Ngombe"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Dhahar' iku krama inggil (kanggo wong sing diajeni), dene 'nedha' iku krama lugu (kanggo awake dhewe).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_003",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Simbah lagi ... ing kamar amarga gerah. Tembung krama inggil sing trep yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "turu",
+        "tilem",
+        "sare",
+        "lungguh"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Sare' minangka krama inggil saka 'turu' kanggo nyritakake simbah utawa wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_004",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen arep pamit budhal sekolah marang ibu, ukara sing sopan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bu, aku mangkat saiki ya!",
+        "Bu, kowe arep lunga ngendi?",
+        "Bu, cepet sangoni aku!",
+        "Bu, kula nyuwun pamit badhe bidhal sekolah."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ukara 'Bu, kula nyuwun pamit badhe bidhal sekolah' migunakake basa krama sing alus lan sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_005",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Tembung krama 'kula' tegese ing basa Indonesia yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saya",
+        "Kamu",
+        "Mereka",
+        "Beliau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Kula' iku basa krama saka 'aku' (saya).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_006",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang 'Gundhul-Gundhul Pacul' lan 'Cublak-Cublak Suweng' kalebu jinise tembang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Macapat",
+        "Dolanan",
+        "Tengahan",
+        "Gedhe"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tembang dolanan yaiku tembang sing lumrahe ditembangake bocah-bocah nalika dolanan kanthi rasa seneng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_007",
+      "topic": "Tembang Dolanan",
+      "prompt": "Pesen becik sing ana ing tembang 'Gundhul-Gundhul Pacul' yaiku wong sing nduweni amanah utawa kalungguhan ora kena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sregep nyambut gawe",
+        "Andhap asor",
+        "Sombong lan sembrana",
+        "Tresna marang rakyat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Gembelengan' tegese sombong/sembrana, kang bisa njalari tanggung jawabe wutah utawa gagal.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_008",
+      "topic": "Tembang Dolanan",
+      "prompt": "Ing tembang 'Sluku-Sluku Bathok', tembung 'bathok' iku arane cangkang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Endhog",
+        "Keong",
+        "Kacang",
+        "Klapa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bathok yaiku tempurung utawa cangkang klapa sing atos.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_009",
+      "topic": "Geguritan",
+      "prompt": "Puisi Jawa gagrag anyar sing ora kaiket aturan guru gatra, guru wilangan, lan guru lagu diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Geguritan",
+        "Parikan",
+        "Cangkriman",
+        "Wangsalan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Geguritan yaiku puisi basa Jawa modern sing bebas ora kaiket paugeran tembang macapat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_010",
+      "topic": "Geguritan",
+      "prompt": "Nalika maca geguritan ing ngarep kelas, bab sing kudu digatekake yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maca cepet-cepet tanpa mandheg",
+        "Wicara (pocapan), wirama, lan wirasa (ekspresi)",
+        "Ndhingkluk terus lan swarane alon banget",
+        "Ngguyu nalika maca geguritan sedhih"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Maca geguritan kudu cetha pocapane (wicara), trep iramane (wirama), lan cocok ekspresi/rasane (wirasa).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_011",
+      "topic": "Mulok Bantul/DIY",
+      "prompt": "Desa wisata ing Kabupaten Bantul sing misuwur kanthi kerajinan gerabah saka lempung yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malioboro",
+        "Candi Prambanan",
+        "Kasongan",
+        "Kaliurang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Desa Wisata Kasongan ing Kapanewon Kasihan, Bantul, kondhang minangka sentra kerajinan gerabah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_012",
+      "topic": "Mulok Bantul/DIY",
+      "prompt": "Pantai ing sisih kidul Kabupaten Bantul sing dadi papan wisata kondhang ing DIY yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Kuta",
+        "Pantai Anyer",
+        "Pantai Sanur",
+        "Pantai Parangtritis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis dumunung ing Kapanewon Kretek, Kabupaten Bantul, DIY.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_013",
+      "topic": "Mulok Bantul/DIY",
+      "prompt": "Panganan khas saka daerah Bantul sing digawe saka kedele ireng lan dibungkus godhong gedhang yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gudeg manggar",
+        "Pempek",
+        "Rendang",
+        "Papeda"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gudeg manggar (kembang klapa enom) minangka panganan khas kondhang saka Kabupaten Bantul.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_014",
+      "topic": "Crita Rakyat",
+      "prompt": "Crita rakyat sing asal-usule nyritakake kadadeyan panggonan kaya Rawa Pening utawa Tangkuban Perahu diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fabel",
+        "Legenda",
+        "Mite",
+        "Warta"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Legenda yaiku crita rakyat sing nyritakake asal-usule sawijining papan utawa panggonan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_015",
+      "topic": "Crita Rakyat",
+      "prompt": "Dongeng sing paragane kewan-kewan kang bisa guneman kaya manungsa diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Legenda",
+        "Babad",
+        "Fabel",
+        "Geguritan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Fabel yaiku dongeng sing paragane kewan, tuladhane crita Kancil lan Baya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_016",
+      "topic": "Unsur Crita",
+      "prompt": "Wektu lan papan kadadeyan ana ing sawijining crita diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paraga",
+        "Amanat",
+        "Alur",
+        "Latar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Latar (setting) nuduhake papan (panggonan), wektu, lan kahanan dumadine crita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_017",
+      "topic": "Jinising Tembung",
+      "prompt": "Tembung 'tulis', 'waca', lan 'mlaku' kalebu jinise tembung ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kriya (kata kerja)",
+        "Aran (kata benda)",
+        "Kahanan (kata sifat)",
+        "Wilangan (kata bilangan)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tembung kriya yaiku tembung sing nuduhake pakaryan utawa tindakan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_018",
+      "topic": "Jinising Tembung",
+      "prompt": "Tembung sing nerangake sipat utawa kahanane barang, kayata 'resik', 'dhuwur', lan 'apik', diarani tembung ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aran",
+        "Kahanan",
+        "Kriya",
+        "Panggandheng"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tembung kahanan yaiku kata sifat sing nggambarake kahanan sawijining barang utawa wong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_019",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Cacahe aksara Jawa nglegena (carakan) ana ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18 aksara",
+        "19 aksara",
+        "20 aksara",
+        "26 aksara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aksara Jawa nglegena utawa carakan cacahe ana 20, wiwit saka 'ha' nganti 'nga'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_020",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Urutan larik kapisan aksara Jawa carakan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "da ta sa wa la",
+        "pa dha ja ya nya",
+        "ma ga ba tha nga",
+        "ha na ca ra ka"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Larik kapisan aksara Jawa yaiku ha, na, ca, ra, ka.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_021",
+      "topic": "Aksara Jawa Deskriptif",
+      "prompt": "Sandhangan swara ing aksara Jawa kanggo ngowahi swara 'a' dadi 'i' (tuladhane 'sa' dadi 'si') diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Wulu",
+        "Suku",
+        "Pepet",
+        "Taling"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Wulu (bunderan cilik ing ndhuwur aksara) kanggo ngowahi swara dadi 'i'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_022",
+      "topic": "Arane Anak Kewan",
+      "prompt": "Anake pitik iku arane ..., dene anake wedhus arane cempe.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "pedhet",
+        "kuthuk",
+        "gudel",
+        "piyik"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Anak pitik arane kuthuk; anak sapi pedhet; anak kebo gudel; anak manuk dara piyik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_023",
+      "topic": "Tembung Kosok Balen",
+      "prompt": "Kosok balene (antonim) tembung 'resik' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "padhang",
+        "dawa",
+        "reged",
+        "cendhek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Resik' tegese bersih, kosok balene yaiku 'reged' (kotor).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_024",
+      "topic": "Tembung Panggandheng",
+      "prompt": "Siti ora mlebu sekolah ... awake lagi panas. Tembung panggandheng sing trep yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "supaya",
+        "utawa",
+        "lan",
+        "amarga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Amarga' tegese karena, kanggo nyambungake sebab-akibat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_bjw_s1_sts_025",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen kanca menehi bantuan, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Matur nuwun",
+        "Nyuwun sewu",
+        "Sugeng ndalu",
+        "Ndherek langkung"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Matur nuwun' tegese terima kasih, diucapake nalika nampa pitulungan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 4 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

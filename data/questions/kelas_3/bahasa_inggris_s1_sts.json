@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bing_s1_sts_001",
+      "topic": "Food and Drinks",
+      "prompt": "Nadia is hungry. She wants to eat a plate of 'nasi goreng'. In English, nasi goreng is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fried rice",
+        "Fried chicken",
+        "Noodle soup",
+        "Ice cream"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Nasi goreng' in English is 'fried rice'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_002",
+      "topic": "Food and Drinks",
+      "prompt": "Bima likes drinking a glass of 'milk' in the morning. 'Milk' means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Teh manis",
+        "Susu",
+        "Air putih",
+        "Jus jeruk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Milk' means susu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_003",
+      "topic": "Food and Drinks",
+      "prompt": "Do you like fried chicken? If your answer is yes, you say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "No, I do",
+        "Yes, I doesn't",
+        "Yes, I do",
+        "No, I don't"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pertanyaan 'Do you like ...?' dijawab 'Yes, I do' untuk jawaban setuju.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_004",
+      "topic": "Food and Drinks",
+      "prompt": "Rani does not like spicy food. She says: 'I ... like sambal.'",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "am",
+        "do",
+        "doesn't",
+        "don't"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Untuk subjek 'I', bentuk negatif 'tidak suka' menggunakan 'don't like'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_005",
+      "topic": "Food and Drinks",
+      "prompt": "He likes eating ... for breakfast.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bread",
+        "chair",
+        "pencil",
+        "ruler"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Bread' (roti) adalah makanan, sedangkan pilihan lain adalah benda di kelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_006",
+      "topic": "Food and Drinks",
+      "prompt": "What do you drink when you are thirsty? You drink ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "soup",
+        "water",
+        "rice",
+        "cake"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat haus (thirsty), kita minum air (water).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_007",
+      "topic": "Food and Drinks",
+      "prompt": "Cici ... noodles, but she doesn't like bakso.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "like",
+        "liking",
+        "likes",
+        "don't like"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Untuk subjek tunggal orang ketiga (Cici / she), kata kerja ditambah -s menjadi 'likes'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_008",
+      "topic": "Meals of the Day",
+      "prompt": "We eat meal in the morning before going to school. It is called ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "lunch",
+        "dinner",
+        "supper",
+        "breakfast"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Makan pagi (sarapan) dalam bahasa Inggris disebut 'breakfast'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_009",
+      "topic": "Meals of the Day",
+      "prompt": "At 12.30 p.m., Joshua has ... at school.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "lunch",
+        "breakfast",
+        "dinner",
+        "morning tea"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Makan siang pada pukul 12.30 disebut 'lunch'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_010",
+      "topic": "Meals of the Day",
+      "prompt": "Sinta and her family have ... together at 7.00 in the evening.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "breakfast",
+        "dinner",
+        "lunch",
+        "snack"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Makan malam pada pukul 7 malam disebut 'dinner'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_011",
+      "topic": "Hobbies",
+      "prompt": "Adi likes riding a bicycle in the afternoon. His hobby is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "swimming",
+        "singing",
+        "cycling",
+        "cooking"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bersepeda (riding a bicycle) adalah hobi 'cycling'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_012",
+      "topic": "Hobbies",
+      "prompt": "Dina loves stories and goes to the library every day. Her hobby is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "playing football",
+        "dancing",
+        "fishing",
+        "reading"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Anak yang suka pergi ke perpustakaan dan membaca cerita memiliki hobi 'reading'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_013",
+      "topic": "Hobbies",
+      "prompt": "What is your hobby? 'I like ... in the pool.'",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "swimming",
+        "reading",
+        "drawing",
+        "cycling"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kegiatan yang dilakukan di kolam renang (pool) adalah 'swimming'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_014",
+      "topic": "Hobbies",
+      "prompt": "Edo likes playing ... on the field with his friends.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "books",
+        "football",
+        "pencils",
+        "crayons"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Permainan olahraga yang dilakukan di lapangan (field) adalah 'football'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_015",
+      "topic": "Hobbies",
+      "prompt": "Rara needs paper and crayons for her hobby. Her hobby is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "running",
+        "singing",
+        "drawing",
+        "swimming"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kertas (paper) dan krayon (crayons) digunakan untuk menggambar ('drawing').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_016",
+      "topic": "Days of the Week",
+      "prompt": "Today is Monday. Tomorrow is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sunday",
+        "Wednesday",
+        "Friday",
+        "Tuesday"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setelah hari Senin (Monday) adalah hari Selasa (Tuesday).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_017",
+      "topic": "Days of the Week",
+      "prompt": "The day before Saturday is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Friday",
+        "Sunday",
+        "Monday",
+        "Thursday"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Hari sebelum Sabtu (Saturday) adalah Jumat (Friday).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_018",
+      "topic": "Days of the Week",
+      "prompt": "How many days are there in a week?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Five",
+        "Seven",
+        "Six",
+        "Eight"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dalam satu minggu (a week) terdapat tujuh hari (seven days).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_019",
+      "topic": "Days of the Week",
+      "prompt": "In Indonesia, students do not go to school on ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Sunday",
+        "Thursday"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Hari Minggu (Sunday) adalah hari libur sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_020",
+      "topic": "Daily Expressions",
+      "prompt": "You meet your teacher at 7.00 a.m. You say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Good night",
+        "Good evening",
+        "Good afternoon",
+        "Good morning"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sapaan untuk waktu pagi (7.00 a.m.) adalah 'Good morning'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_021",
+      "topic": "Daily Expressions",
+      "prompt": "When your friend helps you carry your bag, you say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Thank you",
+        "I am sorry",
+        "Goodbye",
+        "You are welcome"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ucapan terima kasih dalam bahasa Inggris adalah 'Thank you'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_022",
+      "topic": "Numbers",
+      "prompt": "Twenty plus fifteen equals ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Twenty-five",
+        "Thirty-five",
+        "Forty-five",
+        "Thirty"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "20 + 15 = 35, dalam bahasa Inggris ditulis 'thirty-five'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_023",
+      "topic": "Food and Drinks",
+      "prompt": "Arrange the letters: E - G - G. The word is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "gee",
+        "geg",
+        "egg",
+        "ege"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf E-G-G menyusun kata 'egg' yang artinya telur.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_024",
+      "topic": "Hobbies",
+      "prompt": "My mother likes cooking in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bedroom",
+        "bathroom",
+        "garage",
+        "kitchen"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memasak (cooking) dilakukan di dapur ('kitchen').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_bing_s1_sts_025",
+      "topic": "Daily Expressions",
+      "prompt": "'What day is it today?' — 'Today is Wednesday.' 'Wednesday' means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rabu",
+        "Selasa",
+        "Kamis",
+        "Jumat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Wednesday' dalam bahasa Indonesia adalah hari Rabu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_ppkn_s2_sas_001",
+      "topic": "Bhinneka Tunggal Ika",
+      "prompt": "Semboyan negara Indonesia 'Bhinneka Tunggal Ika' memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbeda-beda tetapi tetap satu jua",
+        "Bersatu kita teguh bercerai kita runtuh",
+        "Maju terus pantang mundur",
+        "Satu untuk semua dan semua untuk satu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika berasal dari bahasa Jawa Kuno yang artinya berbeda-beda tetapi tetap satu jua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_002",
+      "topic": "Bhinneka Tunggal Ika",
+      "prompt": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma yang dikarang oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mpu Prapanca",
+        "Mpu Tantular",
+        "R.A. Kartini",
+        "Ir. Soekarno"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kitab Sutasoma ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_003",
+      "topic": "Keberagaman Budaya",
+      "prompt": "Rumah adat tradisional masyarakat Daerah Istimewa Yogyakarta dan Jawa Tengah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Honai",
+        "Tongkonan",
+        "Joglo",
+        "Rumah Gadang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Joglo adalah rumah adat khas Jawa (DIY/Jateng); Honai dari Papua, Tongkonan dari Toraja, Rumah Gadang dari Sumatera Barat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_004",
+      "topic": "Keberagaman Budaya",
+      "prompt": "Alat musik tradisional sasando berasal dari provinsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aceh",
+        "Jawa Barat",
+        "Bali",
+        "Nusa Tenggara Timur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sasando adalah alat musik petik khas Pulau Rote, Nusa Tenggara Timur (NTT).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_005",
+      "topic": "Sikap terhadap Keberagaman",
+      "prompt": "Di kelas terdapat teman baru yang berasal dari suku berbeda dan memiliki logat bahasa unik. Sikap yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyambut dengan ramah dan mau berteman dengannya",
+        "Menertawakan cara bicaranya di depan kelas",
+        "Memintanya pulang ke daerah asalnya",
+        "Menghindarinya saat jam istirahat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Keberagaman suku dan bahasa daerah adalah kekayaan bangsa yang harus disikapi dengan rasa saling menghormati.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_006",
+      "topic": "Keberagaman Agama",
+      "prompt": "Tempat ibadah umat Hindu yang banyak dijumpai di Bali dan juga terdapat di Yogyakarta (Prambanan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Vihara",
+        "Pura",
+        "Klenteng",
+        "Gereja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pura adalah tempat ibadah umat Hindu; Vihara umat Buddha; Klenteng umat Konghucu; Gereja umat Kristen/Katolik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_007",
+      "topic": "Bahasa Persatuan",
+      "prompt": "Meskipun Indonesia memiliki ratusan bahasa daerah, bahasa pemersatu yang diikrarkan dalam Sumpah Pemuda 1928 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bahasa Jawa",
+        "Bahasa Melayu Kuno",
+        "Bahasa Indonesia",
+        "Bahasa Inggris"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bahasa Indonesia adalah bahasa resmi dan bahasa persatuan seluruh warga negara Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_008",
+      "topic": "NKRI",
+      "prompt": "Kepanjangan dari NKRI adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Negara Kumpulan Republik Indonesia",
+        "Negara Kerajaan Rakyat Indonesia",
+        "Nasional Kesatuan Rakyat Indonesia",
+        "Negara Kesatuan Republik Indonesia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "NKRI merupakan kepanjangan dari Negara Kesatuan Republik Indonesia sesuai UUD NRI Tahun 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_009",
+      "topic": "Wilayah NKRI",
+      "prompt": "Secara geografis, wilayah Indonesia terletak di antara dua samudra yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Samudra Hindia dan Samudra Pasifik",
+        "Samudra Atlantik dan Samudra Arktik",
+        "Samudra Hindia dan Samudra Atlantik",
+        "Samudra Pasifik dan Samudra Arktik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Indonesia berada di posisi silang antara Benua Asia–Australia serta Samudra Hindia–Samudra Pasifik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_010",
+      "topic": "Perangkat Daerah",
+      "prompt": "Pemerintah tingkat kabupaten seperti Kabupaten Bantul dipimpin oleh seorang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gubernur",
+        "Bupati",
+        "Wali Kota",
+        "Lurah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kabupaten dipimpin oleh Bupati, kota dipimpin Wali Kota, dan provinsi dipimpin Gubernur.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_011",
+      "topic": "Identitas Daerah DIY",
+      "prompt": "Dalam struktur pemerintahan khas DIY, wilayah setingkat kecamatan di Kabupaten Bantul disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kabupaten",
+        "Padukuhan",
+        "Kapanewon",
+        "Provinsi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Di Daerah Istimewa Yogyakarta, kecamatan pada kabupaten disebut Kapanewon yang dipimpin oleh Panewu.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_012",
+      "topic": "Gotong Royong",
+      "prompt": "Salah satu manfaat utama kegiatan gotong royong di lingkungan sekolah maupun desa adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuat pekerjaan terasa semakin berat",
+        "Menimbulkan permusuhan antarwarga",
+        "Menghabiskan waktu tanpa hasil",
+        "Pekerjaan berat menjadi ringan dan cepat selesai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gotong royong mempererat persaudaraan dan membuat tugas berat selesai lebih cepat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_013",
+      "topic": "Gotong Royong di Rumah",
+      "prompt": "Contoh sikap kompak dan gotong royong dalam keluarga di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan rumah bersama-sama setiap akhir pekan",
+        "Membiarkan ibu membersihkan semua ruangan sendirian",
+        "Berebut saluran televisi dengan adik",
+        "Menumpuk mainan di ruang tamu tanpa merapikannya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bekerja sama membersihkan rumah menumbuhkan rasa tanggung jawab dan keharmonisan keluarga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_014",
+      "topic": "Sikap Cinta Tanah Air",
+      "prompt": "Sikap seorang siswa yang mencerminkan kecintaan terhadap produk dalam negeri adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malu memakai batik buatan pengrajin lokal",
+        "Bangga mengenakan seragam batik daerah dan membeli barang buatan Indonesia",
+        "Hanya mau memakai barang impor mahal",
+        "Meremehkan hasil kerajinan warga desa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Memakai batik dan mendukung produk lokal membantu perekonomian bangsa serta melestarikan budaya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_015",
+      "topic": "Menjaga Keutuhan NKRI",
+      "prompt": "Perilaku berikut yang dapat merusak persatuan dan kesatuan di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Belajar kelompok bersama teman",
+        "Berbagi bekal dengan teman",
+        "Membuat kelompok yang mengejek teman berbeda suku",
+        "Saling menyapa di halaman sekolah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengejek teman berdasarkan suku atau asal daerah memicu perpecahan dan perundungan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_016",
+      "topic": "Tradisi Gotong Royong",
+      "prompt": "Tradisi tolong-menolong membangun rumah atau kerja bakti warga di daerah Yogyakarta dan Jawa dikenal dengan istilah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Subak",
+        "Ngaben",
+        "Rambu Solo",
+        "Gugur gunung / Sambatan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gugur gunung dan sambatan adalah istilah tradisi gotong royong masyarakat Jawa di DIY dan sekitarnya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_017",
+      "topic": "Bela Negara Sederhana",
+      "prompt": "Sebagai pelajar SD, bentuk nyata bela negara yang dapat dilakukan setiap hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rajin belajar, disiplin, dan menaati tata tertib sekolah",
+        "Ikut berperang di perbatasan negara",
+        "Melarang warga asing berkunjung",
+        "Membolos sekolah untuk bermain"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pelajar membela negara dengan menuntut ilmu sungguh-sungguh, berakhlak baik, dan menjaga persatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_018",
+      "topic": "Keberagaman Makanan",
+      "prompt": "Makanan tradisional khas Yogyakarta yang terbuat dari nangka muda dan dimasak dengan santan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rendang",
+        "Gudeg",
+        "Papeda",
+        "Pempek"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gudeg adalah kuliner khas Yogyakarta; Rendang dari Sumbar, Papeda dari Papua/Maluku, Pempek dari Palembang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_019",
+      "topic": "Toleransi Berbeda Pendapat",
+      "prompt": "Saat rapat kelas menentukan tujuan karya wisata, pendapat kita tidak terpilih. Sikap bijak yang harus diambil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menolak ikut kegiatan kelas",
+        "Marah kepada ketua kelas",
+        "Menerima keputusan bersama dengan ikhlas dan mendukung pelaksanaannya",
+        "Mengajak teman memboikot keputusan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dalam musyawarah, setiap peserta wajib menghormati dan melaksanakan keputusan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_020",
+      "topic": "Pelestarian Budaya",
+      "prompt": "Mengapa kebudayaan daerah di Indonesia perlu kita lestarikan?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar bangsa lain tidak mengenal Indonesia",
+        "Supaya tidak ada teknologi modern",
+        "Agar satu suku menguasai suku lain",
+        "Karena budaya daerah adalah identitas dan kekayaan bangsa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Melestarikan budaya daerah menjaga jati diri bangsa agar tidak punah ditelan zaman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_021",
+      "topic": "Simbol Negara",
+      "prompt": "Bendera kebangsaan Negara Kesatuan Republik Indonesia berwarna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merah dan Putih",
+        "Putih dan Merah",
+        "Merah dan Biru",
+        "Kuning dan Hijau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sang Saka Merah Putih adalah bendera negara Indonesia; merah berarti berani dan putih berarti suci.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_022",
+      "topic": "Lagu Kebangsaan",
+      "prompt": "Lagu kebangsaan Indonesia 'Indonesia Raya' diciptakan oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ismail Marzuki",
+        "Wage Rudolf Supratman",
+        "Ibu Sud",
+        "C. Simanjuntak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "W.R. Supratman menciptakan lagu 'Indonesia Raya' yang pertama kali dikumandangkan saat Kongres Pemuda II tahun 1928.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_023",
+      "topic": "Peta Wilayah",
+      "prompt": "Pulau yang berada di paling barat negara Indonesia dan menjadi tempat kota Sabang adalah Pulau ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kalimantan",
+        "Papua",
+        "Weh (Aceh / Sumatera)",
+        "Sulawesi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kota Sabang terletak di Pulau Weh, Provinsi Aceh, di ujung barat wilayah Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_024",
+      "topic": "Kerukunan Tetangga",
+      "prompt": "Ketika ada tetangga yang terkena musibah banjir atau tanah longsor, wujud solidaritas warga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya menonton dari jauh",
+        "Merekam untuk ditertawakan",
+        "Meninggalkan kampung agar tidak direpotkan",
+        "Membantu mengevakuasi barang dan menyumbang bantuan sesuai kemampuan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membantu tetangga yang tertimpa musibah adalah bukti kepedulian dan persatuan di masyarakat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_ppkn_s2_sas_025",
+      "topic": "Semangat Persatuan",
+      "prompt": "Peribahasa 'Bersatu kita teguh, bercerai kita runtuh' mengajarkan pentingnya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan dan kekompakan dalam kehidupan bermasyarakat",
+        "Mementingkan diri sendiri di atas orang lain",
+        "Memilih-milih teman berdasarkan kekayaan",
+        "Bekerja sendiri tanpa pernah berdiskusi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dengan bersatu kita menjadi kuat menghadapi tantangan, sedangkan perpecahan membuat bangsa lemah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

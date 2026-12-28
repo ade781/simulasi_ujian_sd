@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_bind_s1_sas_001",
+      "topic": "Majas Personifikasi",
+      "prompt": "Kalimat berikut yang mengandung majas personifikasi (benda mati seolah-olah hidup) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Angin pagi berbisik lembut di antara daun kelapa.",
+        "Adik membeli sepotong roti di warung.",
+        "Langit di Pantai Samas berwarna biru cerah.",
+        "Ibu menyapu halaman rumah dengan sapu lidi."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Majas personifikasi memberikan sifat manusia kepada benda mati. \"Berbisik lembut\" adalah tindakan manusia yang dilekatkan pada angin.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_002",
+      "topic": "Kalimat Efektif",
+      "prompt": "Kalimat \"Para siswa-siswa sedang berkumpul di lapangan upacara.\" tidak efektif. Perbaikan yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Para siswa-siswa berkumpul di lapangan.",
+        "Para siswa sedang berkumpul di lapangan upacara.",
+        "Banyak para siswa-siswa berkumpul di lapangan.",
+        "Siswa-siswa sekalian semua berkumpul di lapangan."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata \"para\" sudah menyatakan jamak, sehingga kata \"siswa\" tidak perlu diulang menjadi \"siswa-siswa\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_003",
+      "topic": "Wawancara Sederhana",
+      "prompt": "Orang yang bertugas mengajukan pertanyaan dalam sebuah kegiatan wawancara disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Narasumber",
+        "Penulis",
+        "Pewawancara",
+        "Pembaca"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pewawancara adalah pihak yang bertanya, sedangkan narasumber adalah pihak yang memberikan informasi atau jawaban.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_004",
+      "topic": "Pertanyaan Wawancara (ADIKSIMBA)",
+      "prompt": "Kata tanya yang tepat untuk menanyakan cara atau proses pembuatan gerabah di Kasongan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siapa",
+        "Kapan",
+        "Di mana",
+        "Bagaimana"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "\"Bagaimana\" digunakan untuk menanyakan keadaan, cara, atau proses terjadinya sesuatu.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_005",
+      "topic": "Arah Mata Angin",
+      "prompt": "Jika pada pagi hari kamu berdiri menghadap ke arah matahari terbit (timur), maka arah di sebelah kananmu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selatan",
+        "Utara",
+        "Barat",
+        "Timur laut"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat menghadap timur, belakangmu adalah barat, kirimu utara, dan kananmu selatan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_006",
+      "topic": "Teks Petunjuk Arah",
+      "prompt": "Dari rumah, Rani berjalan lurus ke utara melewati toko buku. Di pertigaan, ia belok ke kiri menuju sekolah. Jika arah utara ada di depan Rani, maka sekolah terletak di sebelah ... pertigaan.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Timur",
+        "Barat",
+        "Selatan",
+        "Tenggara"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghadap ke utara berarti sebelah kiri adalah arah barat.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_007",
+      "topic": "Awalan me-",
+      "prompt": "Bentuk yang benar dari penggabungan awalan \"me-\" dengan kata dasar \"kunci\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "mekunci",
+        "mengkunci",
+        "mengunci",
+        "menkunci"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf \"k\" yang diikuti vokal \"u\" luluh saat diberi awalan me-, sehingga menjadi \"mengunci\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_008",
+      "topic": "Kalimat Majemuk Sebab-Akibat",
+      "prompt": "Doni tidak masuk sekolah hari ini ... badannya sedang demam. Konjungsi yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "tetapi",
+        "atau",
+        "sedangkan",
+        "karena"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hubungan kedua klausa adalah akibat-sebab (tidak masuk disebabkan demam), sehingga konjungsi yang tepat adalah \"karena\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_009",
+      "topic": "Tanda Baca Tanya dan Seru",
+      "prompt": "Kalimat perintah yang menggunakan tanda baca dengan tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buanglah sampah pada tempatnya!",
+        "Buanglah sampah pada tempatnya?",
+        "Di mana letak tempat sampah!",
+        "Siapa yang membuang sampah ini!"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat perintah diakhiri tanda seru (!), sedangkan kalimat tanya diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_010",
+      "topic": "Menentukan Ide Pokok",
+      "prompt": "Bacalah teks berikut!\n\"Olahraga teratur membuat tubuh menjadi bugar dan tidak mudah sakit. Berjalan kaki, bersepeda, atau bermain bulu tangkis dapat melancarkan peredaran darah. Selain itu, olahraga juga membuat pikiran menjadi lebih segar.\"\n\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulu tangkis adalah olahraga termahal",
+        "Manfaat olahraga teratur bagi tubuh dan pikiran",
+        "Cara membeli sepeda yang bagus",
+        "Semua orang harus berjalan kaki ke pasar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Seluruh kalimat membahas berbagai manfaat olahraga teratur untuk kesehatan tubuh dan kesegaran pikiran.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_011",
+      "topic": "Teks Narasi",
+      "prompt": "Tokoh utama dalam cerita yang memiliki sifat baik hati dan sering menolong disebut tokoh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Antagonis",
+        "Figuran",
+        "Protagonis",
+        "Narator"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Protagonis adalah tokoh utama yang biasanya berwatak baik, sedangkan antagonis adalah penentangnya.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_012",
+      "topic": "Homonim",
+      "prompt": "Kalimat \"Paman menyimpan uangnya di bank.\" dan \"Raka duduk di bangku taman.\" tidak memakai homonim. Pasangan kata di bawah ini yang merupakan homonim adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rumah - gubuk",
+        "panas - dingin",
+        "buku - pena",
+        "bulan (satelit bumi) - bulan (penanggalan)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata \"bulan\" ditulis dan diucapkan sama persis, tetapi memiliki makna berbeda: benda langit dan nama satuan waktu.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_013",
+      "topic": "Kalimat Transitif",
+      "prompt": "Ubahlah kalimat aktif \"Ibu memasak sayur bayam.\" — kata \"memasak\" pada kalimat tersebut membutuhkan objek karena ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Termasuk kata kerja transitif",
+        "Termasuk kata sifat",
+        "Termasuk kata benda",
+        "Termasuk kata keterangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata kerja transitif (seperti memasak, membaca, menendang) memerlukan objek agar makna kalimat lengkap.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_014",
+      "topic": "Menuliskan Laporan Hasil Wawancara",
+      "prompt": "Bagian dalam laporan hasil wawancara yang berisi daftar pertanyaan beserta jawaban narasumber disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Latar belakang",
+        "Hasil wawancara",
+        "Waktu dan tempat",
+        "Identitas pewawancara"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Isi tanya jawab utama dituangkan pada bagian hasil wawancara.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_015",
+      "topic": "Kalimat Persuasif",
+      "prompt": "Kalimat yang bertujuan mengajak pembaca untuk melakukan sesuatu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampah plastik sulit terurai oleh tanah.",
+        "Di sekolahku terdapat tiga tempat sampah.",
+        "Ayo kurangi penggunaan kantong plastik sekali pakai!",
+        "Kemarin hujan turun deras sekali."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kalimat persuasif ditandai dengan kata ajakan seperti \"ayo\", \"mari\", atau \"marilah\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_016",
+      "topic": "Awalan ber- dan Peluluhan",
+      "prompt": "Penggabungan awalan \"ber-\" dengan kata dasar \"ajar\" yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "berajar",
+        "beajar",
+        "melajar",
+        "belajar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pada kata dasar \"ajar\", awalan \"ber-\" mengalami perubahan bentuk khusus menjadi \"bel-\" sehingga menjadi \"belajar\".",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_017",
+      "topic": "Penggunaan Huruf Kapital",
+      "prompt": "Penulisan gelar atau sapaan dalam kalimat berikut yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "\"Selamat pagi, Bu Sari!\" sapa Andi.",
+        "\"Selamat pagi, bu sari!\" sapa Andi.",
+        "\"Selamat Pagi, bu Sari!\" sapa Andi.",
+        "\"selamat pagi, Bu Sari!\" sapa Andi."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata sapaan yang diikuti nama diri (Bu Sari) dan awal kalimat langsung ditulis dengan huruf kapital.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_018",
+      "topic": "Makna Kosakata",
+      "prompt": "Kain tradisional khas Yogyakarta yang dibuat dengan cara menuliskan malam (lilin) menggunakan canting disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tenun ikat",
+        "Batik tulis",
+        "Sulam pita",
+        "Anyaman bambu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Batik tulis dibuat secara manual menggunakan canting yang berisi malam panas di atas kain.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_019",
+      "topic": "Kalimat Utama di Akhir",
+      "prompt": "Paragraf yang kalimat utamanya terletak di bagian akhir paragraf disebut paragraf ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Deduktif",
+        "Campuran",
+        "Induktif",
+        "Naratif"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Paragraf deduktif memiliki kalimat utama di awal, sedangkan induktif di akhir (berupa simpulan).",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_020",
+      "topic": "Tanda Hubung",
+      "prompt": "Penggunaan tanda hubung (-) yang tepat terdapat pada kata ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "se-Indonesia raya",
+        "ke rumah-nya",
+        "di-baca",
+        "anak-anak"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda hubung digunakan untuk merangkai kata ulang seperti \"anak-anak\". Awalan di- pada \"dibaca\" ditulis serangkai.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_021",
+      "topic": "Menyimpulkan Isi Poster",
+      "prompt": "Sebuah poster bertuliskan \"Hemat Air, Selamatkan Masa Depan\" disertai gambar keran air yang ditutup rapat. Tujuan utama poster tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengajak masyarakat menghemat penggunaan air",
+        "Mengiklankan merek keran air terbaru",
+        "Menjelaskan asal mula air hujan",
+        "Melarang warga minum air bersih"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teks dan gambar secara jelas mengajak pembaca agar tidak memboroskan air demi masa depan.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_022",
+      "topic": "Etika Wawancara",
+      "prompt": "Sikap yang baik ketika narasumber sedang menjawab pertanyaan wawancara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memotong pembicaraan sebelum selesai",
+        "Mendengarkan dengan tenang dan mencatat hal penting",
+        "Bermain gim di ponsel",
+        "Berbicara dengan teman di sampingnya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pewawancara yang sopan menghargai narasumber dengan menyimak penuh perhatian dan mencatat poin penting.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_023",
+      "topic": "Latar Cerita",
+      "prompt": "\"Pagi itu, embun masih menempel di ujung daun teh. Udara terasa sejuk sekali di lereng bukit.\" Kutipan cerita tersebut menggambarkan latar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malam hari di tepi pantai",
+        "Siang hari di pasar",
+        "Pagi hari di kebun teh/lereng bukit",
+        "Sore hari di dalam kelas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata \"pagi itu\" menunjukkan latar waktu pagi hari, dan \"daun teh/lereng bukit\" menunjukkan latar tempat.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_024",
+      "topic": "Preposisi di",
+      "prompt": "Penulisan kata depan \"di\" yang BENAR terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku itu disimpan dilemari.",
+        "Kami bermain disawah sore hari.",
+        "Kue itu di makan oleh adik.",
+        "Ayah bekerja di Bantul setiap hari."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata depan \"di\" yang menyatakan tempat ditulis terpisah (di Bantul, di lemari, di sawah), sedangkan awalan \"di-\" pada kata kerja (dimakan) ditulis serangkai.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_bind_s1_sas_025",
+      "topic": "Kalimat Rumpang",
+      "prompt": "Sebelum menyeberang jalan raya, sebaiknya kita menoleh ke kanan dan ke kiri untuk ... kendaraan yang melaju. Kata yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "memperhatikan",
+        "melupakan",
+        "menjauhi",
+        "mendorong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menoleh kanan-kiri bertujuan memperhatikan ada tidaknya kendaraan demi keselamatan menyeberang.",
+      "source_note": "Adaptasi kisi-kisi SAS Bahasa Indonesia Kelas 4 Semester 1 DIY"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "pjok",
+  "subject_label": "PJOK",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_pjok_s2_sas_001",
+      "topic": "Kebugaran Jasmani",
+      "prompt": "Kemampuan tubuh melakukan aktivitas sehari-hari tanpa merasakan kelelahan yang berlebihan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kebugaran jasmani",
+        "Kecepatan suara",
+        "Keseimbangan tidur",
+        "Keterampilan membaca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kebugaran jasmani membuat tubuh tetap bugar, bertenaga, dan tidak mudah lelah saat beraktivitas.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_002",
+      "topic": "Kebugaran Jasmani - Kekuatan",
+      "prompt": "Latihan 'push up' terutama bermanfaat untuk melatih kekuatan otot ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Betis dan paha",
+        "Lengan, bahu, dan dada",
+        "Leher dan telinga",
+        "Jari kaki"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerakan push up menumpu pada tangan sehingga menguatkan otot lengan, bahu, dan dada.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_003",
+      "topic": "Kebugaran Jasmani - Kekuatan",
+      "prompt": "Latihan 'sit up' bermanfaat untuk melatih kekuatan otot bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lengan bawah",
+        "Punggung tangan",
+        "Perut",
+        "Pergelangan kaki"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sit up melibatkan gerakan mengangkat tubuh bagian atas sehingga melatih otot perut.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_004",
+      "topic": "Kebugaran Jasmani - Kelincahan",
+      "prompt": "Latihan berlari berkelok-kelok (zig-zag) melewati rintangan kerucut melatih komponen kebugaran berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daya ingat",
+        "Kekuatan lengan",
+        "Kelenturan leher",
+        "Kelincahan (agility)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lari zig-zag melatih kemampuan mengubah arah gerak dengan cepat dan seimbang (kelincahan).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_005",
+      "topic": "Kebugaran Jasmani - Kelenturan",
+      "prompt": "Gerakan mencium lutut dalam posisi duduk meluruskan kedua kaki melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelenturan otot punggung dan paha belakang",
+        "Kekuatan telapak tangan",
+        "Kecepatan berlari",
+        "Daya ledak lompatan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Peregangan duduk mencium lutut meningkatkan kelenturan otot punggung dan hamstring (paha belakang).",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_006",
+      "topic": "Senam Lantai",
+      "prompt": "Alas empuk yang wajib digunakan saat melakukan latihan senam lantai seperti guling depan agar aman adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kertas koran",
+        "Matras",
+        "Karpet tipis licin",
+        "Lantai keramik langsung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matras meredam benturan dan melindungi kepala serta tulang punggung saat berlatih senam lantai.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_007",
+      "topic": "Senam Lantai - Guling Depan",
+      "prompt": "Pada gerakan guling depan (roll depan), bagian kepala yang menyentuh matras terlebih dahulu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dahi",
+        "Ubun-ubun",
+        "Tengkuk (bagian belakang kepala/leher atas)",
+        "Dagu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dagu ditempelkan ke dada sehingga yang menyentuh matras adalah tengkuk, bukan ubun-ubun, agar leher aman.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_008",
+      "topic": "Senam Lantai - Keseimbangan",
+      "prompt": "Sikap berdiri menggunakan satu kaki dengan kaki lain diangkat lurus ke belakang menyerupai kapal terbang melatih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kecepatan",
+        "Kelincahan",
+        "Daya tahan paru",
+        "Keseimbangan tubuh"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sikap kapal terbang melatih keseimbangan statis dan konsentrasi tubuh.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_009",
+      "topic": "Senam Lantai - Sikap Lilin",
+      "prompt": "Pada gerakan sikap lilin, posisi kedua kaki diangkat lurus ke atas dengan ditopang oleh kedua tangan pada bagian ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pinggang",
+        "Lutut",
+        "Leher",
+        "Pergelangan kaki"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kedua tangan menopang pinggang agar punggung dan kedua kaki dapat berdiri tegak lurus.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_010",
+      "topic": "Gerak Berirama",
+      "prompt": "Senam yang dilakukan mengikuti irama musik, ketukan, atau hitungan disebut senam ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lantai",
+        "Irama (ritmik)",
+        "Alat berat",
+        "Akrobat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Senam irama memadukan gerak langkah kaki dan ayunan lengan secara selaras dengan irama.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_011",
+      "topic": "Gerak Berirama",
+      "prompt": "Dua gerak dasar utama yang dipadukan dalam aktivitas senam irama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melempar dan menangkap bola",
+        "Guling depan dan sikap lilin",
+        "Langkah kaki dan ayunan lengan",
+        "Meluncur dan menyelam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Senam irama selalu mengombinasikan variasi langkah kaki dengan ayunan lengan.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_012",
+      "topic": "Gerak Berirama",
+      "prompt": "Pada gerakan senam irama berkelompok, agar tampak kompak maka setiap peserta harus memperhatikan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gerakan paling cepat sendiri",
+        "Arah pandangan ke lantai terus",
+        "Ukuran sepatu teman",
+        "Hitungan atau ketukan irama yang sama"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ketepatan hitungan menjaga keselarasan gerak antarpeserta.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_013",
+      "topic": "Aktivitas Air - Renang",
+      "prompt": "Teknik awal saat belajar berenang berupa menolakkan kaki ke dinding kolam hingga tubuh melaju di permukaan air disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meluncur",
+        "Menyelam dalam",
+        "Lompat tinggi",
+        "Tenggelam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Meluncur adalah posisi dasar tubuh rata di air untuk memulai gerakan renang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_014",
+      "topic": "Aktivitas Air - Renang Gaya Dada",
+      "prompt": "Renang gaya dada sering disebut juga gaya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Punggung",
+        "Katak",
+        "Kupu-kupu",
+        "Bebas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerakan tangan dan kaki renang gaya dada menyerupai katak yang sedang berenang.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_015",
+      "topic": "Aktivitas Air - Keselamatan",
+      "prompt": "Aturan keselamatan penting saat beraktivitas di kolam renang bagi pemula adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berlari-lari di tepi kolam yang licin",
+        "Berenang sendirian di kolam dalam tanpa pengawas",
+        "Memilih kolam dangkal dan selalu dalam pengawasan guru/orang tua",
+        "Bercanda dengan mendorong teman ke kolam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pemula wajib berada di kolam dangkal dan diawasi orang dewasa untuk mencegah risiko tenggelam.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_016",
+      "topic": "Pencegahan Cedera",
+      "prompt": "Pertolongan pertama yang tepat pada cedera luka gores ringan akibat terjatuh di lapangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengolesi luka dengan lumpur",
+        "Membiarkannya terkena debu",
+        "Menggaruk luka sampai berdarah",
+        "Membersihkan luka dengan air bersih lalu memberi antiseptik dan perban/plester"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membersihkan luka dan memberi antiseptik mencegah infeksi kuman.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_017",
+      "topic": "Pencegahan Cedera",
+      "prompt": "Jika mengalami memar ringan karena terbentur bola, kompres awal yang dianjurkan adalah menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air dingin / es yang dibungkus kain",
+        "Air mendidih",
+        "Minyak goreng panas",
+        "Bubuk cabai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kompres dingin membantu mengurangi pembengkakan dan rasa nyeri pada memar baru.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_018",
+      "topic": "Perilaku Hidup Sehat",
+      "prompt": "Salah satu cara menjaga kebersihan diri dan kesehatan tubuh setiap hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jarang mandi setelah berkeringat",
+        "Mandi teratur dua kali sehari dengan sabun dan mengganti pakaian bersih",
+        "Memakai baju olahraga basah seharian",
+        "Jarang mencuci tangan sebelum makan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mandi teratur dan mengganti pakaian bersih mencegah kuman serta penyakit kulit.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_019",
+      "topic": "Perilaku Hidup Sehat",
+      "prompt": "Waktu terbaik untuk mencuci tangan dengan sabun dan air mengalir adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya seminggu sekali",
+        "Setelah mandi saja",
+        "Sebelum makan dan sesudah dari kamar mandi",
+        "Hanya saat tangan terlihat hitam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan sebelum makan dan sesudah buang air memutus penularan kuman penyebab diare.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_020",
+      "topic": "Perilaku Hidup Sehat - Gizi",
+      "prompt": "Agar tubuh tumbuh kuat dan bertenaga saat berolahraga, kita perlu makan makanan bergizi seimbang yang mengandung ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hanya permen dan minuman bersoda",
+        "Keripik pedas setiap waktu makan",
+        "Lemak berlebih tanpa sayur",
+        "Karbohidrat, protein, vitamin, mineral, dan cukup air putih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Nutrisi seimbang menyediakan energi, zat pembangun tubuh, dan perlindungan dari penyakit.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_021",
+      "topic": "Kebersihan Alat Reproduksi",
+      "prompt": "Pakaian dalam yang nyaman dan baik untuk menjaga kesehatan kulit serta kebersihan diri sebaiknya berbahan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Katun yang mudah menyerap keringat",
+        "Plastik tebal kedap udara",
+        "Karet ketat",
+        "Bahan kasar yang panas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bahan katun menyerap keringat dengan baik sehingga area tubuh tetap kering dan terhindar dari jamur.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_022",
+      "topic": "Istirahat Cukup",
+      "prompt": "Kebutuhan tidur malam yang cukup bagi anak usia sekolah dasar (SD) umumnya sekitar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3–4 jam",
+        "8–10 jam",
+        "1–2 jam",
+        "15–18 jam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Anak usia SD membutuhkan tidur 8–10 jam per malam untuk membantu pertumbuhan dan pemulihan tenaga.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_023",
+      "topic": "Kebugaran Jasmani - Daya Tahan",
+      "prompt": "Olahraga lari santai (jogging) selama 10–15 menit secara rutin sangat baik untuk melatih daya tahan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Rambut",
+        "Jantung dan paru-paru",
+        "Kuku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Aktivitas aerobik seperti jogging memperkuat kinerja jantung dan paru-paru.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_024",
+      "topic": "Pernapasan Renang",
+      "prompt": "Saat berenang, pengambilan napas (menghirup udara) dilakukan ketika kepala berada di atas air menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telinga",
+        "Mata",
+        "Dada",
+        "Mulut"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat berenang, napas diambil lewat mulut di atas permukaan air lalu diembuskan perlahan di dalam air.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k4_pjok_s2_sas_025",
+      "topic": "Kebiasaan Olahraga",
+      "prompt": "Mengapa kita perlu minum air putih secukupnya saat dan setelah berolahraga?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Untuk mengganti cairan tubuh yang hilang melalui keringat dan mencegah dehidrasi",
+        "Supaya berat badan langsung turun drastis",
+        "Agar tidak perlu makan sayur",
+        "Agar tubuh menjadi kedinginan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat berolahraga tubuh kehilangan cairan lewat keringat, sehingga perlu minum air putih agar tidak dehidrasi.",
+      "source_note": "Adaptasi kisi-kisi PJOK Kelas 4 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -18,41 +18,41 @@
   },
   "questions": [
     {
-      "id": "k3_bin_s1_sts_001",
+      "id": "k3_bind_s1_sts_001",
       "topic": "Ide Pokok Paragraf",
       "prompt": "Bacalah paragraf berikut!\n\"Setiap hari Minggu pagi, warga kampung mengadakan kerja bakti membersihkan selokan. Ada yang menyapu daun kering, ada yang mengangkut sampah, dan ada juga yang memotong rumput liar. Karena dikerjakan bersama-sama, pekerjaan cepat selesai.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Rumput liar tumbuh subur di selokan",
         "Kerja bakti membersihkan selokan setiap Minggu pagi",
+        "Rumput liar tumbuh subur di selokan",
         "Warga kampung suka memotong daun kering",
         "Selokan dibersihkan oleh petugas kebersihan"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Ide pokok adalah gagasan utama yang dibahas paragraf, yaitu kegiatan kerja bakti membersihkan selokan pada hari Minggu pagi.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_002",
+      "id": "k3_bind_s1_sts_002",
       "topic": "Huruf Kapital",
       "prompt": "Penulisan huruf kapital yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
         "bima dan sari berlibur ke pantai parangtritis.",
-        "Bima dan sari berlibur ke Pantai Parangtritis.",
         "Bima dan Sari berlibur ke Pantai Parangtritis.",
+        "Bima dan sari berlibur ke Pantai Parangtritis.",
         "Bima dan Sari berlibur ke pantai parangtritis."
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Huruf kapital digunakan pada awal kalimat, nama orang (Bima, Sari), dan nama tempat/geografis (Pantai Parangtritis).",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_003",
+      "id": "k3_bind_s1_sts_003",
       "topic": "Tanda Baca",
       "prompt": "\"Kapan lomba melukis di sekolah akan dimulai ...\"\nTanda baca yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
@@ -60,50 +60,50 @@
       "options": [
         "Tanda titik (.)",
         "Tanda koma (,)",
-        "Tanda seru (!)",
-        "Tanda tanya (?)"
+        "Tanda tanya (?)",
+        "Tanda seru (!)"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kalimat tersebut dimulai dengan kata tanya \"Kapan\", sehingga harus diakhiri dengan tanda tanya (?).",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_004",
+      "id": "k3_bind_s1_sts_004",
       "topic": "Kalimat Perintah dan Tanda Seru",
       "prompt": "Kalimat berikut yang menggunakan tanda seru (!) dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
         "Siapa yang piket kelas hari ini!",
-        "Tolong rapikan bukumu sebelum pulang!",
         "Ibu membeli sayur di pasar pagi!",
-        "Rumah nenek berada di dekat sawah!"
+        "Rumah nenek berada di dekat sawah!",
+        "Tolong rapikan bukumu sebelum pulang!"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tanda seru (!) digunakan untuk mengakhiri kalimat perintah, ajakan, atau seruan seperti \"Tolong rapikan bukumu sebelum pulang!\".",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_005",
+      "id": "k3_bind_s1_sts_005",
       "topic": "Kata Depan dan Imbuhan di-",
       "prompt": "Penulisan kata \"di\" sebagai kata depan yang benar terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
+        "Pensil warna disimpan di dalam kotak.",
         "Adik bermain layang-layang dilapangan.",
         "Buku cerita itu di baca oleh Tono.",
-        "Pensil warna disimpan di dalam kotak.",
         "Kue klepon itu dibuat oleh nenek dikampung."
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Kata depan \"di\" yang menunjukkan tempat harus ditulis terpisah, seperti \"di dalam\". Sedangkan \"dibaca\" dan \"dibuat\" adalah kata kerja sehingga ditulis serangkai.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_006",
+      "id": "k3_bind_s1_sts_006",
       "topic": "Sinonim",
       "prompt": "Dina merasa sangat gembira karena mendapat sepeda baru. Persamaan kata (sinonim) dari \"gembira\" adalah ...",
       "image_ref": null,
@@ -120,7 +120,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_007",
+      "id": "k3_bind_s1_sts_007",
       "topic": "Antonim",
       "prompt": "Lawan kata (antonim) dari kata \"rajin\" adalah ...",
       "image_ref": null,
@@ -137,7 +137,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_008",
+      "id": "k3_bind_s1_sts_008",
       "topic": "Struktur Kalimat SPOK",
       "prompt": "Pada kalimat \"Siti menyiram bunga di halaman\", kata yang berkedudukan sebagai objek adalah ...",
       "image_ref": null,
@@ -145,33 +145,33 @@
       "options": [
         "Siti",
         "menyiram",
-        "bunga",
-        "di halaman"
+        "di halaman",
+        "bunga"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Susunan kalimatnya: Siti (Subjek) - menyiram (Predikat) - bunga (Objek) - di halaman (Keterangan tempat).",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_009",
+      "id": "k3_bind_s1_sts_009",
       "topic": "Makna Kosakata",
       "prompt": "\"Saat bermain gobak sodor, semua pemain harus bersikap sportif.\"\nMakna kata \"sportif\" pada kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Curang agar cepat menang",
         "Jujur dan mematuhi aturan permainan",
+        "Curang agar cepat menang",
         "Berlari paling cepat di lapangan",
         "Marah ketika kalah bermain"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Bersikap sportif berarti bermain dengan jujur, mematuhi aturan, dan mau menerima kemenangan maupun kekalahan dengan lapang dada.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     },
     {
-      "id": "k3_bin_s1_sts_010",
+      "id": "k3_bind_s1_sts_010",
       "topic": "Menyusun Kalimat",
       "prompt": "Susunan kata berikut agar menjadi kalimat yang padu adalah: \"mencuci - sebelum - tangan - makan - kita - harus\"",
       "image_ref": null,
@@ -185,6 +185,261 @@
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kalimat yang baik diawali subjek (Kita), diikuti predikat (harus mencuci), objek (tangan), dan keterangan waktu (sebelum makan).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_011",
+      "topic": "Kalimat Tunggal",
+      "prompt": "Kalimat berikut yang berpola Subjek-Predikat-Objek (S-P-O) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik tidur nyenyak.",
+        "Kakek berjalan di taman.",
+        "Ayah membaca koran.",
+        "Ibu memasak di dapur."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ayah (Subjek) - membaca (Predikat) - koran (Objek). Pilihan lain tidak memiliki objek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_012",
+      "topic": "Tanda Koma",
+      "prompt": "Penggunaan tanda koma (,) yang tepat dalam perincian terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli apel jeruk dan pisang.",
+        "Ibu membeli apel, jeruk dan pisang.",
+        "Ibu membeli, apel, jeruk, dan pisang.",
+        "Ibu membeli apel, jeruk, dan pisang."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda koma digunakan di antara unsur-unsur dalam perincian, termasuk sebelum kata hubung \"dan\" pada perincian lebih dari dua unsur.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_013",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan nama hari dan bulan yang benar sesuai kaidah bahasa Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Upacara peringatan kemerdekaan dilaksanakan pada hari Senin bulan Agustus.",
+        "Upacara peringatan kemerdekaan dilaksanakan pada hari senin bulan agustus.",
+        "Upacara Peringatan Kemerdekaan dilaksanakan pada Hari senin bulan Agustus.",
+        "upacara peringatan kemerdekaan dilaksanakan pada hari Senin bulan agustus."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital digunakan pada awal kalimat, nama hari (Senin), dan nama bulan (Agustus). Kata \"hari\" dan \"bulan\" sendiri ditulis huruf kecil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_014",
+      "topic": "Kalimat Tanya",
+      "prompt": "Kata tanya yang tepat untuk menanyakan tempat tujuan wisata di Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa",
+        "Di mana",
+        "Mengapa",
+        "Siapa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata tanya \"di mana\" digunakan untuk menanyakan tempat atau lokasi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_015",
+      "topic": "Imbuhan di-",
+      "prompt": "Penulisan imbuhan \"di-\" sebagai kata kerja pasif yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lagu daerah itu di nyanyikan bersama.",
+        "Surat itu di tulis dengan rapi.",
+        "Pintu kelas sudah ditutup oleh petugas piket.",
+        "Sampah plastik di buang ke tempatnya."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Imbuhan \"di-\" yang melekat pada kata kerja pasif harus ditulis serangkai, seperti \"ditutup\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_016",
+      "topic": "Gagasan Pendukung",
+      "prompt": "Bacalah paragraf berikut!\n\"Pasar Bantul selalu ramai setiap pagi. Banyak warga datang untuk membeli sayur segar, buah-buahan, dan jajanan pasar. Para pedagang melayani pembeli dengan ramah.\"\n\nKalimat yang berisi gagasan pendukung adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasar Bantul hanya buka pada malam hari.",
+        "Pasar Bantul adalah tempat bermain anak-anak.",
+        "Pasar Bantul selalu ramai setiap pagi.",
+        "Para pedagang melayani pembeli dengan ramah."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama adalah kalimat utama (gagasan pokok). Kalimat kedua dan ketiga adalah gagasan pendukung yang menjelaskan keramaian pasar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_017",
+      "topic": "Kosakata Permainan",
+      "prompt": "Rina dan teman-temannya bermain engklek di halaman sekolah. Agar tidak tersandung, mereka melompat dengan seimbang.\nMakna kata \"seimbang\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mantap dan tidak miring atau jatuh",
+        "Sangat cepat hingga tergesa-gesa",
+        "Berdiri sambil menutup mata",
+        "Berlari memutari lapangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Seimbang berarti sama berat, stabil, atau mantap sehingga tidak mudah jatuh.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_018",
+      "topic": "Sinonim",
+      "prompt": "Persamaan kata (sinonim) dari kata \"indah\" dalam kalimat \"Pemandangan bukit itu sangat indah\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotor",
+        "Elok",
+        "Sempit",
+        "Gelap"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sinonim kata \"indah\" adalah elok, cantik, atau permai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_019",
+      "topic": "Antonim",
+      "prompt": "Lawan kata (antonim) dari kata \"hemat\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Irit",
+        "Rajin",
+        "Boros",
+        "Cermat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Hemat berarti berhati-hati menggunakan sesuatu, sedangkan lawannya adalah boros.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_020",
+      "topic": "Struktur Kalimat SPOK",
+      "prompt": "Bagian yang bercetak tebal pada kalimat \"Kakak membeli batik *di Kasongan*\" berfungsi sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Subjek",
+        "Predikat",
+        "Objek",
+        "Keterangan tempat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Frasa \"di Kasongan\" menjelaskan lokasi terjadinya kegiatan membeli, sehingga merupakan keterangan tempat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_021",
+      "topic": "Kalimat Efektif",
+      "prompt": "Manakah kalimat berikut yang paling efektif?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Para siswa masuk ke ruang kelas.",
+        "Para siswa-siswa masuk ke dalam ruang kelas.",
+        "Semua para siswa masuk ke ruang kelas.",
+        "Siswa-siswa banyak sekalian masuk ke ruang kelas."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata \"para\" sudah menunjukkan jamak, sehingga tidak perlu diikuti kata ulang \"siswa-siswa\" atau kata \"semua\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_022",
+      "topic": "Teks Bacaan Ringan",
+      "prompt": "\"Beni membantu ayah mengecat pagar rumah. Cat yang dipakai berwarna hijau agar terlihat sejuk. Setelah selesai, Beni mencuci kuas dengan bersih.\"\n\nApa yang dilakukan Beni setelah selesai mengecat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjemur pagar di halaman",
+        "Mencuci kuas dengan bersih",
+        "Membeli cat berwarna biru",
+        "Pergi bermain sepeda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pada kalimat terakhir dijelaskan dengan jelas bahwa Beni mencuci kuas dengan bersih setelah selesai mengecat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_023",
+      "topic": "Kosa Kata Baku",
+      "prompt": "Penulisan kata baku yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli obat di apotik dekat rumah.",
+        "Siti melakukan praktek menanam kacang.",
+        "Dina sedang mengantre di depan loket perpustakaan.",
+        "Ayah memberi nasehat kepada adik."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bentuk baku yang benar adalah \"mengantre\" (bukan mengantri), \"apotek\", \"praktik\", dan \"nasihat\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_024",
+      "topic": "Memahami Petunjuk Singkat",
+      "prompt": "Perhatikan langkah menanam biji kacang hijau: (1) Siram dengan sedikit air. (2) Letakkan kapas basah di wadah. (3) Taburkan biji di atas kapas. Urutan langkah yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(1) - (2) - (3)",
+        "(3) - (2) - (1)",
+        "(1) - (3) - (2)",
+        "(2) - (3) - (1)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Siapkan alas kapas basah dulu (2), lalu taburkan biji di atasnya (3), kemudian siram sedikit air (1).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sts_025",
+      "topic": "Simpulan Bacaan",
+      "prompt": "\"Lani selalu membuang sampah pada tempatnya. Setiap pulang sekolah, ia juga merapikan sepatu di rak dan mencuci tangan sebelum makan.\"\n\nSifat Lani yang sesuai dengan bacaan tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Disiplin dan menjaga kebersihan",
+        "Pemalas dan ceroboh",
+        "Suka menunda pekerjaan",
+        "Tidak peduli lingkungan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kebiasaan membuang sampah pada tempatnya, merapikan sepatu, dan mencuci tangan menunjukkan sikap disiplin dan peduli kebersihan.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
     }
   ]

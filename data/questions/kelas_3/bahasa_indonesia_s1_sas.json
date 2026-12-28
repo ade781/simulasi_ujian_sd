@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_bind_s1_sas_001",
+      "topic": "Amanat Cerita",
+      "prompt": "Dalam sebuah dongeng, Semut bekerja keras mengumpulkan makanan saat kemarau, sedangkan Belalang hanya bernyanyi. Saat musim hujan tiba, Semut berbagi makanan dengan Belalang.\n\nAmanat yang dapat dipetik dari cerita tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kita harus bekerja keras dan mau berbagi dengan sesama",
+        "Bernyanyi lebih menyenangkan daripada bekerja",
+        "Tidak perlu menyiapkan makanan untuk esok hari",
+        "Jangan berteman dengan hewan yang suka bernyanyi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Amanat cerita adalah pesan moral yang baik. Dari Semut kita belajar rajin berusaha dan suka menolong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_002",
+      "topic": "Watak Tokoh",
+      "prompt": "\"Meskipun sudah lelah sepulang sekolah, Sari tetap membantu nenek menyapu halaman dan mengambilkan air minum dengan tersenyum.\"\n\nWatak tokoh Sari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pemarah",
+        "Berbakti dan ringan tangan",
+        "Sombong",
+        "Penakut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ringan tangan artinya suka menolong. Sari mau membantu nenek dengan ikhlas meski sedang lelah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_003",
+      "topic": "Latar Tempat",
+      "prompt": "\"Ombak kecil bergulung menyapu pasir pantai. Anak-anak sibuk membuat istana pasir sambil ditemani hembusan angin laut.\"\n\nLatar tempat pada penggalan cerita tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di pegunungan",
+        "Di pasar",
+        "Di pantai",
+        "Di perpustakaan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata kunci \"ombak\", \"pasir pantai\", dan \"angin laut\" menunjukkan latar tempat di pantai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_004",
+      "topic": "Tanda Petik (Kalimat Langsung)",
+      "prompt": "Penulisan kalimat langsung yang benar terdapat pada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu berkata: Jangan lupa membawa payung!",
+        "Ibu berkata, Jangan lupa membawa payung!",
+        "\"Ibu berkata\", jangan lupa membawa payung!",
+        "Ibu berkata, \"Jangan lupa membawa payung!\""
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat langsung diapit tanda petik ganda (\"...\") dan diawali huruf kapital serta dipisahkan tanda koma setelah pengiring.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_005",
+      "topic": "Puisi Anak",
+      "prompt": "Bacalah bait puisi berikut!\n\"Pagi datang menyapa bumi,\nBurung bernyanyi di dahan tinggi,\nMentari tersenyum hangat sekali,\nMengajak kita bangun dan berlari.\"\n\nTema puisi tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suasana pagi hari yang ceria",
+        "Hujan deras di malam hari",
+        "Perjalanan ke luar kota",
+        "Kesedihan kehilangan mainan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semua baris menggambarkan suasana pagi hari yang cerah dan penuh semangat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_006",
+      "topic": "Majas Personifikasi Sederhana",
+      "prompt": "Kalimat pada puisi \"Mentari tersenyum hangat sekali\" menggunakan ungkapan yang seolah-olah matahari dapat melakukan sifat manusia. Gaya bahasa ini disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hiperbola",
+        "Personifikasi",
+        "Sinonim",
+        "Antonim"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Personifikasi adalah gaya bahasa yang menggambarkan benda mati seolah-olah hidup atau bertingkah seperti manusia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_007",
+      "topic": "Makna Ungkapan",
+      "prompt": "\"Budi dikenal sebagai anak yang ringan tangan di kelasnya.\"\nArti ungkapan \"ringan tangan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suka mencuri",
+        "Sangat pelit",
+        "Suka menolong",
+        "Mudah marah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ungkapan \"ringan tangan\" memiliki makna suka membantu atau menolong orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_008",
+      "topic": "Kalimat Fakta",
+      "prompt": "Kalimat berikut yang merupakan fakta (kenyataan yang dapat dibuktikan) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Es krim cokelat adalah makanan paling enak di dunia.",
+        "Menurutku, matematika adalah pelajaran yang paling mudah.",
+        "Baju warna merah terlihat paling bagus untuk semua orang.",
+        "Kabupaten Bantul terletak di Daerah Istimewa Yogyakarta."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Letak geografis Kabupaten Bantul di DIY adalah kenyataan yang benar dan dapat dibuktikan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_009",
+      "topic": "Kalimat Opini",
+      "prompt": "Kalimat berikut yang merupakan opini (pendapat pribadi) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Parangtritis adalah tempat wisata paling menyenangkan.",
+        "Satu minggu terdiri atas tujuh hari.",
+        "Air mendidih pada suhu 100 derajat Celsius.",
+        "Bendera Indonesia berwarna merah dan putih."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata \"paling menyenangkan\" menunjukkan pendapat pribadi yang bisa berbeda-beda pada setiap orang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_010",
+      "topic": "Ide Pokok",
+      "prompt": "\"Gerabah Kasongan sudah dikenal hingga ke berbagai kota. Para perajin membuat guci, pot bunga, dan hiasan dinding dari tanah liat. Banyak wisatawan datang untuk melihat proses pembuatannya.\"\n\nIde pokok paragraf tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Wisatawan suka membeli hiasan dinding",
+        "Gerabah Kasongan terkenal dan diminati wisatawan",
+        "Tanah liat mudah ditemukan di sungai",
+        "Guci hanya digunakan untuk menyimpan air"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Paragraf tersebut membahas ketenaran gerabah Kasongan yang dibuat dari tanah liat dan menarik minat wisatawan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_011",
+      "topic": "Kata Depan ke",
+      "prompt": "Penulisan kata depan \"ke\" yang benar terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besok pagi kami pergi kepasar.",
+        "Rani melempar bola kearah teman.",
+        "Ayah mengajak kami berkunjung ke museum.",
+        "Adik berlari kehalaman belakang."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata depan \"ke\" yang menunjukkan arah atau tempat ditulis terpisah dari kata yang mengikutinya (\"ke museum\").",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_012",
+      "topic": "Tanda Baca",
+      "prompt": "Kalimat \"Wah, indah sekali batik buatanmu ...\" sebaiknya diakhiri dengan tanda baca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanda tanya (?)",
+        "Tanda koma (,)",
+        "Tanda titik dua (:)",
+        "Tanda seru (!)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat yang mengungkapkan rasa kagum atau terkejut diawali kata seru seperti \"Wah\" dan diakhiri tanda seru (!).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_013",
+      "topic": "Kata Hubung",
+      "prompt": "Kata hubung yang tepat untuk melengkapi kalimat \"Dina tetap berangkat sekolah ... hari ini turun hujan rintik-rintik\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "meskipun",
+        "karena",
+        "atau",
+        "lalu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kedua bagian kalimat menyatakan pertentangan, sehingga kata hubung yang tepat adalah \"meskipun\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_014",
+      "topic": "Menyusun Paragraf",
+      "prompt": "Susunlah kalimat acak berikut menjadi paragraf yang urut!\n(1) Setelah itu, kami makan bekal bersama di bawah pohon.\n(2) Hari Minggu kemarin, keluarga kami piknik ke taman kota.\n(3) Kami berangkat pagi-pagi naik sepeda.\n(4) Sore harinya kami pulang dengan hati gembira.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "(2) - (1) - (3) - (4)",
+        "(2) - (3) - (1) - (4)",
+        "(3) - (2) - (1) - (4)",
+        "(1) - (2) - (3) - (4)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan waktu yang logis: rencana/kejadian utama (2), berangkat pagi (3), makan siang/bekal (1), lalu pulang sore (4).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_015",
+      "topic": "Sinonim dan Antonim",
+      "prompt": "Pasangan kata berikut yang merupakan ANTONIM (lawan kata) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besar - agung",
+        "Cepat - kilat",
+        "Terang - gelap",
+        "Pandai - pintar"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Terang dan gelap memiliki makna berlawanan. Pilihan lainnya adalah sinonim (persamaan kata).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_016",
+      "topic": "Tanda Koma dalam Kalimat",
+      "prompt": "Kalimat berikut yang menggunakan tanda koma dengan tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayah pergi ke kantor tetapi Ibu tetap di rumah.",
+        "Siti membeli buku pensil, dan penggaris.",
+        "Kakak, belajar di ruang tamu.",
+        "Hari ini hujan deras, sehingga kami berteduh."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanda koma digunakan sebelum kata hubung akibat seperti \"sehingga\" untuk memperjelas jeda kalimat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_017",
+      "topic": "Kalimat Tanya",
+      "prompt": "Jawaban: \"Rapat kerja bakti diadakan pada hari Sabtu sore.\"\nKalimat tanya yang sesuai untuk jawaban tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapan rapat kerja bakti diadakan?",
+        "Di mana rapat kerja bakti diadakan?",
+        "Siapa yang memimpin rapat kerja bakti?",
+        "Mengapa rapat kerja bakti diadakan?"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jawaban menunjukkan waktu (hari Sabtu sore), sehingga kata tanya yang tepat adalah \"Kapan\".",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_018",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan nama geografi yang tepat terdapat pada kalimat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kami menyeberangi sungai opak dengan perahu.",
+        "Kami menyeberangi Sungai Opak dengan perahu.",
+        "Kami menyeberangi sungai Opak dengan perahu.",
+        "Kami menyeberangi Sungai opak dengan perahu."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nama diri geografi seperti Sungai Opak ditulis dengan huruf kapital di awal setiap unsurnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 Bantul, DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_019",
+      "topic": "Kosakata Teks Informatif",
+      "prompt": "\"Pohon bakau mencegah abrasi di tepi pantai.\"\nArti kata \"abrasi\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penanaman kembali hutan yang gundul",
+        "Hujan lebat yang disertai angin kencang",
+        "Pengikisan pantai oleh gelombang laut",
+        "Perpindahan burung saat musim hujan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Abrasi adalah pengikisan daratan di tepi pantai akibat tenaga gelombang atau arus laut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_020",
+      "topic": "Peribahasa Sederhana",
+      "prompt": "Makna peribahasa \"Rajin pangkal pandai\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Orang yang kaya pasti selalu bahagia",
+        "Bermain lebih baik daripada belajar",
+        "Hemat membuat kita cepat lelah",
+        "Orang yang tekun belajar akan menjadi pintar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rajin pangkal pandai mengajarkan bahwa ketekunan dalam belajar adalah kunci untuk menjadi pandai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_021",
+      "topic": "Kalimat Efektif",
+      "prompt": "Perbaikan kalimat tidak efektif \"Bagi seluruh siswa diharap berkumpul di lapangan\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Seluruh siswa diharap berkumpul di lapangan.",
+        "Bagi semua seluruh siswa berkumpul di lapangan.",
+        "Diharap bagi seluruh siswa untuk berkumpul di lapangan.",
+        "Seluruh para siswa diharap berkumpul di lapangan."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menghilangkan kata \"Bagi\" membuat subjek kalimat (Seluruh siswa) menjadi jelas dan efektif.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_022",
+      "topic": "Unsur Kalimat SPOK",
+      "prompt": "Pada kalimat \"Bu Guru menjelaskan materi pelajaran dengan jelas\", kata \"menjelaskan\" berkedudukan sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Subjek",
+        "Predikat",
+        "Objek",
+        "Keterangan cara"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata kerja \"menjelaskan\" menyatakan tindakan subjek, sehingga berkedudukan sebagai predikat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_023",
+      "topic": "Makna Kata Berimbuhan",
+      "prompt": "Pada kalimat \"Anak-anak bersepeda mengelilingi desa\", makna imbuhan ber- pada kata \"bersepeda\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjadi sepeda",
+        "Membuat sepeda",
+        "Menggunakan atau mengendarai sepeda",
+        "Saling bertukar sepeda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Imbuhan ber- pada \"bersepeda\" bermakna mengendarai atau menggunakan sepeda.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_024",
+      "topic": "Memahami Teks Dialog",
+      "prompt": "Dina: \"Boleh aku meminjam penghapusmu, Raka?\"\nRaka: \"Tentu saja, ini penghapusnya. Nanti kembalikan setelah selesai, ya.\"\nDina: \"Terima kasih, Raka!\"\n\nSikap Dina dan Raka dalam percakapan tersebut mencerminkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sikap saling bermusuhan",
+        "Sikap tidak peduli teman",
+        "Sikap suka memaksa",
+        "Sikap sopan dan saling membantu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dina meminta izin dengan sopan dan berterima kasih, sementara Raka dengan senang hati meminjamkan penghapusnya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    },
+    {
+      "id": "k3_bind_s1_sas_025",
+      "topic": "Teks Deskripsi",
+      "prompt": "Kalimat yang cocok untuk mendeskripsikan kelinci adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telinganya panjang, bulunya halus, dan suka melompat.",
+        "Tubuhnya bersisik dan bernapas dengan insang di air.",
+        "Memiliki belalai panjang dan gading berwarna putih.",
+        "Bisa terbang tinggi dengan dua sayap berbulu lebar."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ciri khas kelinci adalah telinga panjang, bulu halus, dan bergerak dengan cara melompat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 1 DIY"
+    }
+  ]
+}

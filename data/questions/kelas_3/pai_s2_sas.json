@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_pai_s2_sas_001",
+      "topic": "Al-Qur'an dan Hadis",
+      "prompt": "Dalam hadis riwayat Bukhari dan Muslim, salat berjamaah lebih utama daripada salat sendirian sebanyak ... derajat.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "27 derajat",
+        "7 derajat",
+        "10 derajat",
+        "17 derajat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Salat berjamaah memiliki keutamaan 27 derajat dibanding salat munfarid (sendirian).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_002",
+      "topic": "Al-Qur'an dan Hadis",
+      "prompt": "Orang yang memimpin jalannya salat berjamaah disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makmum",
+        "Imam",
+        "Muazin",
+        "Khatib"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Imam berada di paling depan untuk memimpin salat, sedangkan makmum mengikuti imam.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_003",
+      "topic": "Al-Qur'an dan Hadis",
+      "prompt": "Hadis tentang salat berjamaah mengajarkan umat Islam untuk selalu hidup ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sendiri-sendiri",
+        "Saling menjauh",
+        "Rukun dan bersatu",
+        "Bersaing dengan keras"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Salat berjamaah mempererat tali silaturahmi, kerukunan, dan persatuan antarsesama muslim.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_004",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Beriman kepada kitab-kitab Allah Swt. merupakan rukun iman yang ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satu",
+        "Dua",
+        "Empat",
+        "Tiga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan rukun iman: 1. Allah, 2. Malaikat, 3. Kitab-kitab Allah, 4. Rasul, 5. Hari Akhir, 6. Qada dan Qadar.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_005",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Kitab suci Al-Qur'an diturunkan Allah Swt. kepada Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Muhammad saw.",
+        "Musa a.s.",
+        "Daud a.s.",
+        "Isa a.s."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Qur'an adalah kitab suci penyempurna yang diturunkan kepada Nabi Muhammad saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_006",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Kitab Taurat diturunkan kepada Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daud a.s.",
+        "Musa a.s.",
+        "Isa a.s.",
+        "Ibrahim a.s."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Taurat = Nabi Musa a.s., Zabur = Nabi Daud a.s., Injil = Nabi Isa a.s., Al-Qur'an = Nabi Muhammad saw.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_007",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Kitab suci yang diturunkan kepada Nabi Daud a.s. adalah kitab ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Taurat",
+        "Injil",
+        "Zabur",
+        "Al-Qur'an"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kitab Zabur diturunkan kepada Nabi Daud a.s. sebagai pedoman hidup bagi Bani Israil.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_008",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Kitab Injil diturunkan Allah Swt. kepada Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nuh a.s.",
+        "Yusuf a.s.",
+        "Sulaiman a.s.",
+        "Isa a.s."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kitab Injil diturunkan kepada Nabi Isa a.s.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_009",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Kalimat tayyibah 'Subhanallah' dibaca ketika kita melihat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Keindahan dan kebesaran ciptaan Allah Swt.",
+        "Teman sedang makan",
+        "Makanan jatuh di lantai",
+        "Mainan baru rusak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tasbih 'Subhanallah' artinya Mahasuci Allah, diucapkan saat kagum akan ciptaan-Nya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_010",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Kalimat tayyibah 'Masya Allah' memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segala puji bagi Allah",
+        "Atas kehendak Allah semua ini terjadi",
+        "Aku mohon ampun kepada Allah",
+        "Allah Mahabesar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Masya Allah' diucapkan saat mengagumi sesuatu agar selalu ingat bahwa semua atas kehendak Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_011",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Setelah menerima nikmat atau berhasil meraih prestasi, kita sebaiknya mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Astagfirullah",
+        "Inna lillahi",
+        "Alhamdulillah",
+        "Bismillah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Alhamdulillah' (tahmid) adalah ucapan syukur kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_012",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Saat kita tidak sengaja berbuat salah atau lupa, kalimat tayyibah yang dibaca untuk memohon ampun adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allahu Akbar",
+        "Alhamdulillah",
+        "Subhanallah",
+        "Astagfirullah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Istigfar 'Astagfirullah' artinya aku memohon ampun kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_013",
+      "topic": "Zikir dan Doa",
+      "prompt": "Bacaan takbir yang diucapkan setelah salat fardu berbunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allahu Akbar",
+        "Subhanallah",
+        "Alhamdulillah",
+        "Astagfirullah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setelah salat fardu kita disunahkan berzikir Subhanallah (33x), Alhamdulillah (33x), dan Allahu Akbar (33x).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_014",
+      "topic": "Salat Sunah Rawatib",
+      "prompt": "Salat sunah yang dikerjakan mengiringi salat fardu (sebelum atau sesudahnya) disebut salat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tarawih",
+        "Rawatib",
+        "Duha",
+        "Witir"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Salat sunah rawatib terbagi menjadi qabliyah (sebelum salat fardu) dan ba'diyah (sesudah salat fardu).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_015",
+      "topic": "Salat Sunah Rawatib",
+      "prompt": "Salat sunah rawatib yang dikerjakan sebelum salat fardu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ba'diyah",
+        "Tahajud",
+        "Qabliyah",
+        "Istisqa"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Qabliyah artinya sebelum, sedangkan ba'diyah artinya sesudah salat fardu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_016",
+      "topic": "Kisah Nabi Muhammad saw.",
+      "prompt": "Nabi Muhammad saw. melakukan hijrah dari kota Mekah menuju kota ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mesir",
+        "Kufah",
+        "Damaskus",
+        "Madinah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hijrah Nabi Muhammad saw. ke Madinah menjadi awal perhitungan tahun Hijriah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_017",
+      "topic": "Kisah Nabi Muhammad saw.",
+      "prompt": "Sahabat yang setia menemani Nabi Muhammad saw. dalam perjalanan hijrah ke Madinah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abu Bakar As-Siddiq",
+        "Umar bin Khattab",
+        "Usman bin Affan",
+        "Ali bin Abi Thalib"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Abu Bakar As-Siddiq menemani Rasulullah saw. dan bersembunyi bersama di Gua Tsur.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_018",
+      "topic": "Kisah Nabi Muhammad saw.",
+      "prompt": "Bangunan pertama yang dibangun Nabi Muhammad saw. setibanya di Madinah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Istana kerajaan",
+        "Masjid (Masjid Nabawi)",
+        "Pasar modern",
+        "Benteng tinggi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Masjid Quba dibangun di pinggiran Madinah, lalu Masjid Nabawi dibangun sebagai pusat ibadah dan pembinaan umat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_019",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Menjenguk teman yang sedang sakit dan mendoakannya agar segera sembuh merupakan contoh sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Acuh tak acuh",
+        "Iri hati",
+        "Peduli dan menyayangi sesama",
+        "Sombong"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menjenguk orang sakit menghibur hatinya dan menguatkan persaudaraan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_020",
+      "topic": "Zikir dan Doa",
+      "prompt": "Setelah selesai berdoa, kita dianjurkan menutup doa dengan ucapan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Basmalah",
+        "Ta'awuz",
+        "Istigfar",
+        "Alhamdulillah dan Amin"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Doa yang baik diawali basmalah dan salawat, lalu ditutup dengan hamdalah dan amin.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_021",
+      "topic": "Beriman kepada Kitab Allah",
+      "prompt": "Cara mencintai Al-Qur'an dalam kehidupan sehari-hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rajin membaca, mempelajari, dan mengamalkan isinya",
+        "Membiarkannya berdebu di lemari",
+        "Meletakkannya di lantai dekat sepatu",
+        "Hanya membuka saat lomba saja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Qur'an adalah petunjuk hidup yang harus dibaca, dipelajari, dan diamalkan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_022",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Sikap mensyukuri nikmat kesehatan dapat dilakukan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malas mandi dan jarang olahraga",
+        "Menjaga kebersihan tubuh dan makan makanan halal bergizi",
+        "Tidur terlalu larut malam setiap hari",
+        "Jajan sembarangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menjaga kesehatan tubuh adalah wujud syukur nyata atas nikmat Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_023",
+      "topic": "Al-Qur'an dan Hadis",
+      "prompt": "Posisi saf (barisan) makmum dalam salat berjamaah sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjarak jauh dan berbelok",
+        "Berdiri di depan imam",
+        "Lurus dan rapat",
+        "Menghadap ke samping"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Meluruskan dan merapatkan saf merupakan bagian dari kesempurnaan salat berjamaah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_024",
+      "topic": "Kisah Nabi Muhammad saw.",
+      "prompt": "Teladan utama yang dapat diambil dari peristiwa persaudaraan kaum Muhajirin dan Ansar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling berebut tempat tinggal",
+        "Menolak kedatangan tamu",
+        "Hidup berkelompok tertutup",
+        "Saling membantu dan berbagi dengan ikhlas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kaum Ansar (penduduk Madinah) menyambut dan menolong kaum Muhajirin (pendatang dari Mekah) dengan tulus.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k3_pai_s2_sas_025",
+      "topic": "Zikir dan Doa",
+      "prompt": "Berzikir dan berdoa setelah salat membuat hati menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tenang dan dekat kepada Allah Swt.",
+        "Gelisah dan marah",
+        "Sombong dan iri",
+        "Malas belajar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dengan mengingat Allah Swt. melalui zikir, hati manusia menjadi tenteram.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

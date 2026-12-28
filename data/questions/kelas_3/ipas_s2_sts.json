@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 3,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k3_ipas_s2_sts_001",
+      "topic": "Arah Mata Angin",
+      "prompt": "Jika kamu menghadap ke arah matahari terbit (Timur), maka arah di sebelah belakangmu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat",
+        "Utara",
+        "Selatan",
+        "Tenggara"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Arah Barat selalu berlawanan dengan arah Timur.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_002",
+      "topic": "Arah Mata Angin",
+      "prompt": "Arah mata angin yang terletak di antara arah Utara dan Timur adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat laut",
+        "Timur laut",
+        "Tenggara",
+        "Barat daya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di antara Utara dan Timur terdapat arah Timur laut.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_003",
+      "topic": "Alat Penunjuk Arah",
+      "prompt": "Alat yang selalu memiliki jarum magnet penunjuk arah Utara dan Selatan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Termometer",
+        "Penggaris",
+        "Kompas",
+        "Jam tangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kompas digunakan untuk menentukan arah mata angin, terutama Utara dan Selatan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_004",
+      "topic": "Denah dan Peta",
+      "prompt": "Pada gambar peta atau denah pada umumnya, bagian ATAS menunjukkan arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selatan",
+        "Timur",
+        "Barat",
+        "Utara"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Standar peta menempatkan arah Utara di bagian atas, Selatan di bawah, Timur di kanan, dan Barat di kiri.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_005",
+      "topic": "Fungsi Denah",
+      "prompt": "Manfaat utama dari sebuah denah lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memudahkan orang menemukan letak ruangan atau tempat tertentu",
+        "Menghitung jumlah siswa di setiap kelas",
+        "Menentukan warna seragam olahraga",
+        "Mengetahui suhu udara di dalam ruangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Denah menggambarkan letak lokasi secara sederhana sehingga membantu menemukan jalan atau ruangan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_006",
+      "topic": "Kenampakan Alam DIY",
+      "prompt": "Contoh kenampakan ALAM yang berada di Kabupaten Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jembatan dan jalan tol",
+        "Pantai Parangtritis dan Sungai Opak",
+        "Pasar Bantul dan stasiun",
+        "Gedung sekolah dan lapangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis dan Sungai Opak terbentuk secara alami oleh alam, bukan buatan manusia.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_007",
+      "topic": "Kenampakan Buatan",
+      "prompt": "Berikut ini yang merupakan kenampakan BUATAN manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gunung Merapi",
+        "Laut Selatan",
+        "Waduk, jembatan, dan jalan raya",
+        "Hutan pinus alami"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Waduk, jembatan, dan jalan raya sengaja dibuat manusia untuk memenuhi kebutuhan hidup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_008",
+      "topic": "Kenampakan Alam di Bantul",
+      "prompt": "Gumuk Pasir Parangkusumo adalah kenampakan alam unik berupa gundukan pasir yang terletak di dekat wilayah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Puncak pegunungan tinggi",
+        "Tengah hutan lindung",
+        "Tepi danau air tawar",
+        "Pesisir pantai selatan Bantul"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gumuk Pasir Parangkusumo terletak di pesisir selatan Kabupaten Bantul dekat Pantai Parangtritis.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_009",
+      "topic": "Dataran Tinggi dan Rendah",
+      "prompt": "Kegiatan ekonomi masyarakat yang tinggal di daerah dataran rendah seperti wilayah tengah Bantul umumnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bertani padi, palawija, dan berdagang",
+        "Menangkap ikan paus di laut dalam",
+        "Menambang salju abadi",
+        "Membuat kapal pesiar besar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dataran rendah memiliki tanah subur dan akses jalan mudah sehingga cocok untuk pertanian dan perdagangan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_010",
+      "topic": "Mata Pencaharian Pesisir",
+      "prompt": "Sebagian besar warga yang tinggal di tepi pantai selatan Bantul bekerja sebagai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Petani teh",
+        "Nelayan dan pengelola wisata pantai",
+        "Penambang batu bara",
+        "Peternak domba pegunungan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kondisi geografis pesisir mendorong mata pencaharian seperti nelayan, penjual ikan, dan jasa wisata.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_011",
+      "topic": "Tata Kelola Masyarakat",
+      "prompt": "Lingkungan tempat tinggal terkecil yang terdiri dari beberapa keluarga dan dipimpin oleh seorang ketua disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Provinsi",
+        "Kabupaten",
+        "RT (Rukun Tetangga)",
+        "Kecamatan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "RT adalah organisasi masyarakat paling kecil yang membantu pelayanan dan kerukunan antar tetangga.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_012",
+      "topic": "Urutan Wilayah Administrasi",
+      "prompt": "Urutan wilayah pemerintahan dari yang terkecil ke terbesar yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kabupaten - Kecamatan - Desa - RT - RW",
+        "RT - Kecamatan - RW - Desa - Kabupaten",
+        "Desa - RT - RW - Kabupaten - Kecamatan",
+        "RT - RW - Desa/Kalurahan - Kapanewon/Kecamatan - Kabupaten"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Di DIY, urutannya dari terkecil: RT -> RW -> Kalurahan/Desa -> Kapanewon/Kecamatan -> Kabupaten.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_013",
+      "topic": "Pemimpin Daerah",
+      "prompt": "Pemimpin pemerintahan di tingkat Kabupaten seperti Kabupaten Bantul disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bupati",
+        "Gubernur",
+        "Wali Kota",
+        "Lurah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kabupaten dipimpin oleh Bupati, Kota oleh Wali Kota, Provinsi oleh Gubernur, dan Kalurahan/Desa oleh Lurah/Kepala Desa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_014",
+      "topic": "Pemimpin Provinsi DIY",
+      "prompt": "Wilayah Daerah Istimewa Yogyakarta (DIY) setingkat provinsi dipimpin oleh seorang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Camat",
+        "Gubernur",
+        "Ketua RW",
+        "Kepala Sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Provinsi dipimpin oleh seorang Gubernur.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_015",
+      "topic": "Pemimpin Desa / Kalurahan",
+      "prompt": "Di Kabupaten Bantul, pemimpin tingkat kalurahan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bupati",
+        "Gubernur",
+        "Lurah",
+        "Presiden"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sesuai keistimewaan DIY, desa disebut Kalurahan yang dipimpin oleh Lurah.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_016",
+      "topic": "Kerajinan Lokal Bantul",
+      "prompt": "Desa wisata di Kabupaten Bantul yang terkenal dengan kerajinan gerabah dari tanah liat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malioboro",
+        "Parangtritis",
+        "Imogiri",
+        "Kasongan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kasongan di Kapanewon Kasihan, Bantul sangat terkenal sebagai sentra kerajinan gerabah tanah liat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_017",
+      "topic": "Tugas Pemimpin Lingkungan",
+      "prompt": "Salah satu tugas Ketua RT di lingkungan tempat tinggal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjaga kerukunan warga dan mengatur kerja bakti lingkungan",
+        "Mengajar pelajaran Matematika di sekolah dasar",
+        "Membuat undang-undang untuk seluruh negara",
+        "Mengemudikan kereta api antar kota"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ketua RT membantu menjaga keamanan, kebersihan, dan kerukunan warga di lingkungannya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_018",
+      "topic": "Membaca Simbol Peta",
+      "prompt": "Simbol gambar garis berkelok berwarna biru pada sebuah peta biasanya melambangkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jalan raya",
+        "Sungai",
+        "Pegunungan",
+        "Hutan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Warna biru pada peta umumnya menggambarkan perairan; garis biru berkelok melambangkan sungai.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_019",
+      "topic": "Simbol Peta",
+      "prompt": "Keterangan mengenai arti simbol-simbol pada peta disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Judul peta",
+        "Skala",
+        "Legenda",
+        "Arah mata angin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Legenda menjelaskan arti setiap warna, garis, dan simbol yang terdapat di dalam peta.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_020",
+      "topic": "Ragam Profesi",
+      "prompt": "Pekerjaan berikut yang menghasilkan JASA (bukan barang) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perajin batik",
+        "Pembuat gerabah",
+        "Petani padi",
+        "Guru dan dokter"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Guru memberikan layanan pendidikan dan dokter memberikan layanan kesehatan, keduanya merupakan pekerjaan bidang jasa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_021",
+      "topic": "Manfaat Sawah",
+      "prompt": "Peran penting daerah persawahan bagi masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghasilkan bahan pangan pokok seperti padi",
+        "Menjadi tempat pembuangan sampah plastik",
+        "Menghasilkan air laut untuk membuat garam",
+        "Menjadi tempat parkir pesawat terbang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sawah menghasilkan padi yang diolah menjadi beras sebagai makanan pokok sebagian besar masyarakat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_022",
+      "topic": "Wisata Alam Bantul",
+      "prompt": "Kawasan perbukitan di bagian timur Bantul yang sejuk dan sering dikunjungi wisatawan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Samas",
+        "Bukit Mangunan / Dlingo",
+        "Stasiun Tugu",
+        "Bandara YIA"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mangunan di Kapanewon Dlingo, Bantul terkenal dengan wisata alam perbukitan dan hutan pinusnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 Bantul, DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_023",
+      "topic": "Sikap di Lingkungan Umum",
+      "prompt": "Saat berkunjung ke taman kota atau objek wisata, sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memetik bunga sembarangan",
+        "Mencoret-coret dinding bangunan",
+        "Menjaga kebersihan dan mematuhi aturan",
+        "Membuang sampah ke selokan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menjaga kebersihan dan aturan membuat tempat umum tetap indah dan nyaman untuk semua pengunjung.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_024",
+      "topic": "Arah Mata Angin (HOTS Ringan)",
+      "prompt": "Dina berjalan dari rumah ke arah Timur menuju sekolah. Saat pulang sekolah, Dina berjalan kembali menuju rumah ke arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Utara",
+        "Selatan",
+        "Timur",
+        "Barat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Arah kembali selalu berlawanan dengan arah berangkat. Kebalikan dari Timur adalah Barat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    },
+    {
+      "id": "k3_ipas_s2_sts_025",
+      "topic": "Menghargai Profesi",
+      "prompt": "Mengapa kita harus menghargai semua jenis pekerjaan yang halal di lingkungan sekitar?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena setiap pekerjaan saling melengkapi kebutuhan masyarakat",
+        "Karena hanya satu jenis pekerjaan yang penting",
+        "Agar tidak perlu belajar di sekolah",
+        "Karena semua pekerjaan sama besar gajinya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Petani, pedagang, guru, dokter, dan profesi lainnya sama-sama penting karena saling membutuhkan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 3 Semester 2 DIY"
+    }
+  ]
+}

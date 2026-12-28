@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 12
+  },
+  "questions": [
+    {
+      "id": "k4_mtk_s1_sas_001",
+      "topic": "Nilai Tempat sampai 10.000",
+      "prompt": "Jumlah nilai angka 4 dan angka 7 pada bilangan 4.572 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4.070",
+        "4.700",
+        "470",
+        "4.007"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 4 berada di tempat ribuan (4.000) dan angka 7 berada di tempat puluhan (70). Jumlahnya 4.000 + 70 = 4.070.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_002",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 3.450, 3.054, 3.504, dan 3.405 dari yang terkecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3.054, 3.450, 3.405, 3.504",
+        "3.054, 3.405, 3.450, 3.504",
+        "3.405, 3.054, 3.450, 3.504",
+        "3.504, 3.450, 3.405, 3.054"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bandingkan ratusan lalu puluhan: 3.054 (ratusan 0), 3.405 (405), 3.450 (450), lalu 3.504 (ratusan 5).",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_003",
+      "topic": "Penjumlahan Bilangan Cacah",
+      "prompt": "Hasil dari 5.468 + 2.759 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8.127",
+        "8.217",
+        "8.227",
+        "8.327"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "8+9=17 (tulis 7 simpan 1); 6+5+1=12 (tulis 2 simpan 1); 4+7+1=12 (tulis 2 simpan 1); 5+2+1=8. Hasilnya 8.227.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_004",
+      "topic": "Pengurangan Bilangan Cacah",
+      "prompt": "Hasil dari 7.000 - 2.345 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4.755",
+        "4.665",
+        "4.745",
+        "4.655"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "7.000 - 2.000 = 5.000; 5.000 - 300 = 4.700; 4.700 - 45 = 4.655.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_005",
+      "topic": "Perkalian Bilangan Cacah",
+      "prompt": "Hasil dari 48 × 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "336",
+        "326",
+        "346",
+        "316"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "48 × 7 = (40 × 7) + (8 × 7) = 280 + 56 = 336.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_006",
+      "topic": "Pembagian Bilangan Cacah",
+      "prompt": "Panitia pentas seni SD di Imogiri membagi 112 buah jeruk sama banyak kepada 8 regu. Setiap regu menerima ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12 jeruk",
+        "14 jeruk",
+        "15 jeruk",
+        "16 jeruk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "112 ÷ 8 = (80 ÷ 8) + (32 ÷ 8) = 10 + 4 = 14 jeruk.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_007",
+      "topic": "Operasi Hitung Campuran",
+      "prompt": "Hasil dari 120 + 15 × 4 - 30 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "510",
+        "140",
+        "150",
+        "160"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kerjakan perkalian lebih dulu: 15 × 4 = 60. Lalu 120 + 60 - 30 = 180 - 30 = 150.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_008",
+      "topic": "Faktor Persekutuan",
+      "prompt": "Faktor persekutuan dari 12 dan 18 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1, 2, 3, 4",
+        "1, 2, 3, 9",
+        "2, 3, 6, 9",
+        "1, 2, 3, 6"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Faktor 12: 1, 2, 3, 4, 6, 12. Faktor 18: 1, 2, 3, 6, 9, 18. Yang sama adalah 1, 2, 3, dan 6.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_009",
+      "topic": "Kelipatan Persekutuan",
+      "prompt": "Kelipatan persekutuan terkecil dari 4 dan 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12",
+        "8",
+        "18",
+        "24"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kelipatan 4: 4, 8, 12, 16, ... Kelipatan 6: 6, 12, 18, ... Kelipatan persekutuan terkecilnya adalah 12.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_010",
+      "topic": "Soal Cerita Kelipatan Persekutuan",
+      "prompt": "Dina berlatih tari setiap 3 hari sekali, sedangkan Sinta berlatih setiap 5 hari sekali. Jika hari ini mereka berlatih bersama, mereka akan berlatih bersama lagi setelah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8 hari",
+        "15 hari",
+        "12 hari",
+        "20 hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kelipatan 3: 3, 6, 9, 12, 15. Kelipatan 5: 5, 10, 15. Pertemuan berikutnya pada hari ke-15.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_011",
+      "topic": "Bilangan Prima",
+      "prompt": "Di antara bilangan berikut, yang merupakan bilangan prima adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "15",
+        "17",
+        "21"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bilangan prima hanya memiliki dua faktor, yaitu 1 dan dirinya sendiri. 17 hanya habis dibagi 1 dan 17.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_012",
+      "topic": "Pecahan Senilai",
+      "prompt": "Bilangan yang tepat untuk melengkapi persamaan 3/5 = .../20 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "9",
+        "15",
+        "12"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penyebut berubah dari 5 ke 20 (dikalikan 4). Pembilang juga dikali 4: 3 × 4 = 12.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_013",
+      "topic": "Menyederhanakan Pecahan",
+      "prompt": "Bentuk paling sederhana dari pecahan 8/12 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2/3",
+        "4/6",
+        "1/2",
+        "3/4"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bagi pembilang dan penyebut dengan faktor persekutuan terbesar yaitu 4: (8 ÷ 4)/(12 ÷ 4) = 2/3.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_014",
+      "topic": "Penjumlahan Pecahan Penyebut Sama",
+      "prompt": "Rani memakan 2/8 bagian kue bolu dan adiknya memakan 3/8 bagian kue yang sama. Jumlah bagian kue yang sudah dimakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5/16",
+        "5/8",
+        "6/8",
+        "1/8"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Untuk penyebut sama, jumlahkan pembilangnya saja: 2/8 + 3/8 = 5/8.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_015",
+      "topic": "Pengurangan Pecahan Penyebut Sama",
+      "prompt": "Ayah memiliki tali sepanjang 7/10 meter. Digunakan untuk mengikat kardus sepanjang 4/10 meter. Sisa panjang tali ayah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "11/10 meter",
+        "4/10 meter",
+        "3/10 meter",
+        "2/10 meter"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kurangkan pembilangnya: 7/10 - 4/10 = 3/10 meter.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_016",
+      "topic": "Desimal ke Pecahan Biasa",
+      "prompt": "Bentuk pecahan biasa yang paling sederhana dari 0,5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/5",
+        "5/100",
+        "2/5",
+        "1/2"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "0,5 = 5/10. Disederhanakan dengan membagi pembilang dan penyebut dengan 5 menjadi 1/2.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_017",
+      "topic": "Membandingkan Desimal",
+      "prompt": "Bilangan desimal berikut yang nilainya paling kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0,29",
+        "0,35",
+        "0,4",
+        "0,31"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Samakan menjadi dua angka di belakang koma: 0,29; 0,35; 0,40; 0,31. Yang terkecil adalah 0,29.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_018",
+      "topic": "Persen",
+      "prompt": "Di kelas 4 terdapat 20 siswa. Sebanyak 50% siswa suka bermain sepak bola. Banyak siswa yang suka sepak bola adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5 siswa",
+        "10 siswa",
+        "12 siswa",
+        "15 siswa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "50% sama dengan 50/100 atau 1/2. Setengah dari 20 siswa adalah 10 siswa.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_019",
+      "topic": "Persen ke Desimal",
+      "prompt": "Bentuk desimal dari 45% adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4,5",
+        "0,045",
+        "0,45",
+        "45,0"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "45% berarti 45/100, yang dalam bentuk desimal ditulis 0,45.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_020",
+      "topic": "Pola Bilangan Membesar",
+      "prompt": "Perhatikan pola bilangan: 12, 19, 26, 33, ..., 47. Bilangan untuk mengisi bagian kosong adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "38",
+        "39",
+        "41",
+        "40"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Aturan polanya adalah ditambah 7. Jadi 33 + 7 = 40.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_021",
+      "topic": "Pola Bilangan Mengecil",
+      "prompt": "Lampu hias di sepanjang alun-alun dipasang dengan aturan jumlah lampu per tiang: 30, 27, 24, 21, ... Jumlah lampu pada tiang ke-6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15",
+        "18",
+        "12",
+        "16"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola berkurang 3 setiap tiang. Tiang ke-5 = 21 - 3 = 18, tiang ke-6 = 18 - 3 = 15.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_022",
+      "topic": "Uang dan Operasi Hitung",
+      "prompt": "Bima membeli 3 buku tulis seharga Rp4.500 per buah. Ia membayar dengan selembar uang Rp20.000. Uang kembalian yang diterima Bima adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp5.500",
+        "Rp6.500",
+        "Rp7.500",
+        "Rp8.500"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Total belanja: 3 × 4.500 = Rp13.500. Kembalian: 20.000 - 13.500 = Rp6.500.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_023",
+      "topic": "Faktor Bilangan",
+      "prompt": "Pak Hasan mempunyai 16 bibit cabai yang akan ditanam dalam beberapa baris dengan jumlah sama banyak tanpa sisa. Banyak baris yang TIDAK mungkin dibuat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 baris",
+        "4 baris",
+        "6 baris",
+        "8 baris"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Faktor dari 16 adalah 1, 2, 4, 8, 16. Karena 6 bukan faktor dari 16, maka 6 baris tidak bisa membagi habis 16 bibit.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_024",
+      "topic": "Pecahan Campuran Sederhana",
+      "prompt": "Sebanyak 1/4 bagian dari 28 siswa kelas 4 mengikuti lomba menggambar di Bantul. Banyak siswa yang mengikuti lomba tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 siswa",
+        "6 siswa",
+        "8 siswa",
+        "7 siswa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "1/4 dari 28 sama dengan 28 ÷ 4 = 7 siswa.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sas_025",
+      "topic": "Pola Gambar Verbal",
+      "prompt": "Rangkaian manik-manik disusun berulang: Merah, Kuning, Biru, Merah, Kuning, Biru, ... Warna manik-manik ke-14 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuning",
+        "Merah",
+        "Biru",
+        "Hijau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pola berulang setiap 3 warna. 14 ÷ 3 = 4 sisa 2. Urutan ke-2 dalam pola adalah Kuning.",
+      "source_note": "Adaptasi kisi-kisi SAS Matematika Kelas 4 Semester 1 DIY"
+    }
+  ]
+}

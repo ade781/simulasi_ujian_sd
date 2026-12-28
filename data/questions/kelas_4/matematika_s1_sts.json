@@ -77,10 +77,10 @@
       "options": [
         "14",
         "15",
-        "16",
-        "18"
+        "18",
+        "16"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pecah 96 menjadi 60 + 36. Kemudian (60 ÷ 6) + (36 ÷ 6) = 10 + 6 = 16. Cek: 16 × 6 = 96.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
@@ -143,12 +143,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "2/9, 4/9, 5/9, 7/9",
         "7/9, 5/9, 4/9, 2/9",
         "2/9, 5/9, 4/9, 7/9",
-        "4/9, 2/9, 5/9, 7/9"
+        "4/9, 2/9, 5/9, 7/9",
+        "2/9, 4/9, 5/9, 7/9"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Karena semua penyebutnya sama (9), cukup urutkan pembilangnya dari kecil ke besar: 2, 4, 5, 7.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
@@ -160,12 +160,12 @@
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "0,03",
         "0,3",
+        "0,03",
         "3,0",
         "3,10"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pecahan persepuluhan memiliki satu angka di belakang koma, sehingga 3/10 ditulis sebagai 0,3.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
@@ -178,13 +178,268 @@
       "image_alt": null,
       "options": [
         "19",
-        "20",
         "21",
+        "20",
         "23"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setiap langkah bertambah 4 (5+4=9, 9+4=13, 13+4=17). Maka bilangan berikutnya adalah 17 + 4 = 21.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_011",
+      "topic": "Membaca Bilangan Cacah",
+      "prompt": "Lambang bilangan dari \"sembilan ribu empat ratus tujuh\" adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9.470",
+        "9.047",
+        "9.407",
+        "9.704"
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Setiap langkah bertambah 4 (5+4=9, 9+4=13, 13+4=17). Maka bilangan berikutnya adalah 17 + 4 = 21.",
+      "explanation": "Ribuan = 9.000, ratusan = 400, puluhan = 0, satuan = 7. Digabungkan menjadi 9.407.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_012",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Di antara bilangan 7.508, 7.085, 7.805, dan 7.580, bilangan yang nilainya paling besar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7.508",
+        "7.085",
+        "7.580",
+        "7.805"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Semua angka ribuannya 7. Bandingkan angka ratusannya: 5, 0, 8, 5. Angka ratusan terbesar adalah 8, sehingga 7.805 paling besar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_013",
+      "topic": "Komposisi Bilangan",
+      "prompt": "Bilangan yang tersusun dari 5 ribuan, 0 ratusan, 6 puluhan, dan 9 satuan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5.069",
+        "5.609",
+        "5.096",
+        "5.690"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "5.000 + 0 + 60 + 9 = 5.069.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_014",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Perpustakaan SD di Bantul memiliki 1.450 buku cerita dan 1.275 buku pelajaran. Pada awal semester, datang bantuan 350 buku baru. Jumlah seluruh buku sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2.975 buku",
+        "3.075 buku",
+        "3.125 buku",
+        "3.175 buku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "1.450 + 1.275 = 2.725. Lalu ditambah 350 menjadi 2.725 + 350 = 3.075 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_015",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Pak Tono memanen 3.600 kg gabah di sawahnya. Sebanyak 1.850 kg langsung dijual ke tengkulak, sisanya disimpan di lumbung. Banyak gabah yang disimpan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1.650 kg",
+        "1.850 kg",
+        "1.750 kg",
+        "2.250 kg"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "3.600 - 1.850 = 1.750 kg. Cek: 1.750 + 1.850 = 3.600.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_016",
+      "topic": "Perkalian Soal Cerita",
+      "prompt": "Sebuah toko oleh-oleh di Kasongan mengemas 24 kotak gerabah mini. Setiap kotak berisi 5 buah gerabah. Jumlah seluruh gerabah mini yang dikemas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "100 buah",
+        "110 buah",
+        "115 buah",
+        "120 buah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "24 × 5 = (20 × 5) + (4 × 5) = 100 + 20 = 120 buah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_017",
+      "topic": "Pembagian Bersisa",
+      "prompt": "Ibu memiliki 85 kue geplak yang akan dimasukkan ke dalam beberapa toples. Setiap toples berisi 8 kue. Banyak toples yang terisi penuh dan sisa kuenya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10 toples sisa 5 kue",
+        "10 toples sisa 3 kue",
+        "9 toples sisa 5 kue",
+        "11 toples sisa 3 kue"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "85 ÷ 8 = 10 dengan sisa 5, karena 10 × 8 = 80 dan 85 - 80 = 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_018",
+      "topic": "Faktor Bilangan",
+      "prompt": "Banyaknya faktor dari bilangan 24 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6 faktor",
+        "8 faktor",
+        "7 faktor",
+        "9 faktor"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Faktor dari 24 adalah 1, 2, 3, 4, 6, 8, 12, dan 24. Jumlah semuanya ada 8 faktor.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_019",
+      "topic": "Kelipatan Bilangan",
+      "prompt": "Empat kelipatan pertama dari bilangan 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7, 14, 20, 28",
+        "7, 15, 21, 28",
+        "7, 14, 21, 28",
+        "1, 7, 14, 21"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kelipatan pertama dari 7 adalah 7×1=7, 7×2=14, 7×3=21, dan 7×4=28.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_020",
+      "topic": "Membandingkan Pecahan Pembilang Sama",
+      "prompt": "Tanda perbandingan yang tepat untuk pecahan 1/5 ... 1/8 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "<",
+        "=",
+        "≤",
+        ">"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jika pembilang sama, pecahan dengan penyebut lebih kecil memiliki nilai lebih besar. Karena 5 < 8, maka 1/5 > 1/8.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_021",
+      "topic": "Pecahan Desimal Perseratusan",
+      "prompt": "Bentuk desimal dari pecahan 27/100 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0,27",
+        "2,7",
+        "0,027",
+        "2,07"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pecahan perseratusan memiliki dua angka di belakang koma, sehingga 27/100 ditulis 0,27.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_022",
+      "topic": "Persen",
+      "prompt": "Bentuk persen dari pecahan 3/4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "34%",
+        "75%",
+        "60%",
+        "80%"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ubah penyebut menjadi 100 dengan mengalikan pembilang dan penyebut dengan 25: (3 × 25)/(4 × 25) = 75/100 = 75%.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_023",
+      "topic": "Pola Bilangan Mengecil",
+      "prompt": "Perhatikan pola bilangan berikut: 80, 72, 64, 56, ..., 40. Bilangan yang hilang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "50",
+        "49",
+        "48",
+        "46"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap suku berkurang 8. Maka bilangan setelah 56 adalah 56 - 8 = 48.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_024",
+      "topic": "Pola Gambar Sederhana",
+      "prompt": "Budi menyusun kelereng membentuk pola. Tumpukan ke-1 ada 2 kelereng, ke-2 ada 5 kelereng, ke-3 ada 8 kelereng, dan ke-4 ada 11 kelereng. Banyak kelereng pada tumpukan ke-6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "14 kelereng",
+        "15 kelereng",
+        "16 kelereng",
+        "17 kelereng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pola bertambah 3 setiap tumpukan. Tumpukan ke-5 = 11 + 3 = 14, lalu tumpukan ke-6 = 14 + 3 = 17 kelereng.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
+    },
+    {
+      "id": "k4_mtk_s1_sts_025",
+      "topic": "Dekomposisi Bilangan",
+      "prompt": "Bentuk uraian nilai tempat yang benar untuk bilangan 8.342 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8.000 + 300 + 40 + 2",
+        "8.000 + 30 + 400 + 2",
+        "800 + 300 + 40 + 2",
+        "8.000 + 300 + 4 + 20"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "8 menempati ribuan (8.000), 3 menempati ratusan (300), 4 menempati puluhan (40), dan 2 menempati satuan (2).",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
     }
   ]
