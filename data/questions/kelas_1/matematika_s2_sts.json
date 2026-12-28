@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_mtk_s2_sts_001",
+      "topic": "Bilangan sampai 50",
+      "prompt": "Bilangan yang terletak tepat sesudah 29 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "28",
+        "30",
+        "31",
+        "20"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setelah 29 adalah 30.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_002",
+      "topic": "Nama Bilangan",
+      "prompt": "Nama bilangan untuk lambang 35 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tiga puluh lima",
+        "Lima puluh tiga",
+        "Tiga belas",
+        "Tiga puluh enam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 3 puluhan dan 5 satuan dibaca tiga puluh lima.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_003",
+      "topic": "Lambang Bilangan",
+      "prompt": "Lambang bilangan 'empat puluh dua' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24",
+        "40",
+        "42",
+        "44"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Empat puluh dua ditulis 42.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_004",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 47, angka 7 menempati nilai tempat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Puluhan",
+        "Ratusan",
+        "Ribuan",
+        "Satuan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "47 terdiri dari 4 puluhan dan 7 satuan. Jadi angka 7 menempati satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_005",
+      "topic": "Nilai Tempat",
+      "prompt": "Bilangan 30 terdiri dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 puluhan dan 0 satuan",
+        "0 puluhan dan 3 satuan",
+        "3 puluhan dan 3 satuan",
+        "2 puluhan dan 0 satuan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 3 berada di puluhan dan angka 0 di satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_006",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Bilangan 28 ... dari 32.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lebih besar",
+        "Lebih kecil",
+        "Sama besar",
+        "Lebih banyak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puluhan pada 28 adalah 2, sedangkan pada 32 adalah 3. Jadi 28 lebih kecil dari 32.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_007",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 34, 24, 44, 14 dari yang terkecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "44, 34, 24, 14",
+        "24, 14, 34, 44",
+        "14, 24, 34, 44",
+        "14, 34, 24, 44"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lihat puluhannya: 1, 2, 3, 4. Jadi urutannya 14, 24, 34, 44.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_008",
+      "topic": "Penjumlahan Puluhan",
+      "prompt": "Hasil dari 20 + 10 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "20",
+        "40",
+        "30"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "2 puluhan + 1 puluhan = 3 puluhan, yaitu 30.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_009",
+      "topic": "Penjumlahan Dua Angka",
+      "prompt": "Hasil dari 23 + 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "28",
+        "27",
+        "26",
+        "29"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tambahkan satuannya: 3 + 5 = 8. Gabungkan dengan 20 menjadi 28.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_010",
+      "topic": "Pengurangan Puluhan",
+      "prompt": "Hasil dari 40 - 10 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "20",
+        "30",
+        "50",
+        "10"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "4 puluhan dikurangi 1 puluhan sama dengan 3 puluhan, yaitu 30.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_011",
+      "topic": "Pengurangan Dua Angka",
+      "prompt": "Hasil dari 29 - 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "23",
+        "24",
+        "25",
+        "26"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kurangi satuannya: 9 - 4 = 5. Jadi, 29 - 4 = 25.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_012",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Siti mempunyai 12 stiker. Ibu memberinya 6 stiker lagi. Jumlah stiker Siti sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16",
+        "17",
+        "19",
+        "18"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Stiker Siti bertambah: 12 + 6 = 18.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_013",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Ada 26 buku di rak. Sebanyak 4 buku dipinjam siswa. Sisa buku di rak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "22",
+        "21",
+        "23",
+        "20"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Buku berkurang 4: 26 - 4 = 22 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_014",
+      "topic": "Bangun Ruang",
+      "prompt": "Benda di rumah yang berbentuk seperti bola adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku tulis",
+        "Kelereng",
+        "Kaleng susu",
+        "Dadu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kelereng berbentuk bulat seperti bola.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_015",
+      "topic": "Bangun Ruang",
+      "prompt": "Kaleng susu dan gelas berbentuk seperti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kubus",
+        "Bola",
+        "Tabung",
+        "Balok"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kaleng susu dan gelas memiliki alas dan tutup lingkaran sehingga berbentuk tabung.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_016",
+      "topic": "Bangun Ruang",
+      "prompt": "Dadu permainan memiliki semua sisi berbentuk persegi. Dadu berbentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tabung",
+        "Bola",
+        "Kerucut",
+        "Kubus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kubus adalah bangun ruang yang 6 sisinya sama besar berbentuk persegi.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_017",
+      "topic": "Pengukuran Panjang",
+      "prompt": "Jerapah bertubuh tinggi, sedangkan kelinci bertubuh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pendek",
+        "Lebih tinggi",
+        "Sama tinggi",
+        "Panjang sekali"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lawan dari tinggi adalah pendek. Kelinci lebih pendek daripada jerapah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_018",
+      "topic": "Pengukuran Panjang",
+      "prompt": "Panjang buku gambar diukur dengan penjepit kertas adalah 6 penjepit kertas. Panjang buku tulis adalah 4 penjepit kertas. Benda yang lebih panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku tulis",
+        "Buku gambar",
+        "Sama panjang",
+        "Penjepit kertas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "6 lebih banyak dari 4, jadi buku gambar lebih panjang daripada buku tulis.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_019",
+      "topic": "Pola Bilangan",
+      "prompt": "Perhatikan pola bilangan loncat 5: 5, 10, 15, ... Bilangan selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16",
+        "18",
+        "20",
+        "25"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap langkah bertambah 5. Jadi, 15 + 5 = 20.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_020",
+      "topic": "Bilangan sampai 50",
+      "prompt": "Bilangan yang terletak di antara 38 dan 40 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "37",
+        "38",
+        "41",
+        "39"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat menghitung maju: 38, 39, 40. Jadi di antara 38 dan 40 adalah 39.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_021",
+      "topic": "Penjumlahan Dua Angka",
+      "prompt": "Hasil dari 14 + 12 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "26",
+        "24",
+        "25",
+        "28"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Puluhan: 10 + 10 = 20. Satuan: 4 + 2 = 6. Jadi 20 + 6 = 26.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_022",
+      "topic": "Pengurangan Dua Angka",
+      "prompt": "Hasil dari 38 - 13 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "23",
+        "25",
+        "24",
+        "26"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puluhan: 30 - 10 = 20. Satuan: 8 - 3 = 5. Jadi 20 + 5 = 25.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_023",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Di antara 41, 39, 45, dan 37, bilangan yang paling kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "41",
+        "39",
+        "37",
+        "45"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bandingkan puluhannya dulu (3 lebih kecil dari 4). Antara 39 dan 37, yang lebih kecil adalah 37.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_024",
+      "topic": "Bangun Ruang",
+      "prompt": "Kotak sepatu dan kotak pensil berbentuk seperti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bola",
+        "Tabung",
+        "Kerucut",
+        "Balok"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kotak sepatu memiliki sisi panjang dan lebar yang berbeda sehingga berbentuk balok.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sts_025",
+      "topic": "Bilangan sampai 50",
+      "prompt": "5 puluhan sama nilainya dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "50",
+        "5",
+        "15",
+        "40"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "5 puluhan berarti 5 kelompok sepuluh, yaitu 50.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

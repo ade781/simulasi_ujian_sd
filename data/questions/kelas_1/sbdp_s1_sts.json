@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "sbdp",
+  "subject_label": "SBdP / Seni Budaya",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_sbdp_s1_sts_001",
+      "topic": "Seni Rupa - Garis",
+      "prompt": "Garis yang bentuknya naik turun seperti ombak di laut disebut garis ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gelombang (lengkung)",
+        "Lurus",
+        "Putus-putus",
+        "Tegak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Garis gelombang atau lengkung naik turun menyerupai bentuk ombak air.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_002",
+      "topic": "Seni Rupa - Garis",
+      "prompt": "Alat yang biasa dipakai di sekolah untuk membantu membuat garis lurus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penghapus",
+        "Penggaris",
+        "Rautan",
+        "Lem kertas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Penggaris membantu kita menggambar garis yang lurus dan rapi.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_003",
+      "topic": "Seni Rupa - Warna",
+      "prompt": "Warna merah, kuning, dan biru termasuk kelompok warna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gelap",
+        "Pudar",
+        "Dasar (primer)",
+        "Campuran"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Merah, kuning, dan biru adalah warna dasar yang tidak didapat dari campuran warna lain.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_004",
+      "topic": "Seni Rupa - Warna",
+      "prompt": "Jika warna merah dicampur dengan warna kuning, warna baru yang muncul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hijau",
+        "Ungu",
+        "Cokelat tua",
+        "Oranye (jingga)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Campuran merah dan kuning menghasilkan warna jingga atau oranye.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_005",
+      "topic": "Seni Rupa - Warna",
+      "prompt": "Campuran warna biru dan kuning menghasilkan warna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hijau",
+        "Oranye",
+        "Merah muda",
+        "Hitam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Biru dicampur kuning akan menjadi warna hijau, seperti warna daun.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_006",
+      "topic": "Alat Menggambar",
+      "prompt": "Alat untuk mewarnai gambar di kertas gambar contohnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gunting",
+        "Krayon atau pensil warna",
+        "Stapler",
+        "Sendok"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Krayon, pensil warna, dan spidol dipakai untuk memberi warna pada gambar.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_007",
+      "topic": "Bentuk Dasar",
+      "prompt": "Bentuk dasar uang koin dan jam dinding bundar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Persegi panjang",
+        "Lingkaran",
+        "Bintang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Uang koin dan jam dinding bundar memiliki bentuk dasar lingkaran.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_008",
+      "topic": "Seni Rupa - Menggunting & Menempel",
+      "prompt": "Saat menggunakan gunting untuk membuat karya seni kertas, kita harus berhati-hati agar tidak melukai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kertas lipat",
+        "Pensil",
+        "Tas",
+        "Tangan dan jari"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gunting itu tajam, jadi gunakan dengan hati-hati dan simpan kembali setelah selesai.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_009",
+      "topic": "Seni Rupa - Kolase",
+      "prompt": "Untuk menempelkan potongan kertas warna pada buku gambar, kita menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lem",
+        "Air minum",
+        "Penghapus",
+        "Rautan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lem berfungsi untuk merekatkan kertas, daun kering, atau biji-bijian saat membuat kolase.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_010",
+      "topic": "Bahan Alam",
+      "prompt": "Manakah di bawah ini yang termasuk bahan alam untuk membuat hiasan kolase?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Plastik sedotan",
+        "Daun kering dan biji-bijian",
+        "Tutup botol plastik",
+        "Kertas majalah bekas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Daun kering, ranting kecil, dan biji-bijian berasal dari alam sehingga disebut bahan alam.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_011",
+      "topic": "Seni Musik - Bunyi",
+      "prompt": "Suara kucing mengeong 'meong-meong' termasuk contoh bunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buatan",
+        "Alat musik",
+        "Alam (hewan)",
+        "Mesin"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bunyi alam adalah bunyi yang berasal dari alam seperti suara hewan, angin, dan hujan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_012",
+      "topic": "Seni Musik - Bunyi",
+      "prompt": "Suara tepuk tangan 'prok-prok' dan peluit 'prit-prit' termasuk bunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Petir",
+        "Ombak laut",
+        "Angin",
+        "Buatan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bunyi buatan dihasilkan oleh aktivitas manusia atau benda buatan manusia.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_013",
+      "topic": "Seni Musik - Lagu Anak",
+      "prompt": "Lagu 'Balonku Ada Lima' memiliki lirik 'meletus balon hijau ...'.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dor!",
+        "Prok!",
+        "Dung!",
+        "Kring!"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam lagu Balonku, bunyi balon meletus dinyanyikan dengan 'Dor!'.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_014",
+      "topic": "Seni Musik - Lagu Anak",
+      "prompt": "Saat menyanyikan lagu 'Pelangi-Pelangi', perasaan kita biasanya terasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sedih sekali",
+        "Senang dan gembira",
+        "Takut",
+        "Marah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lagu Pelangi-Pelangi bernada ceria dan menceritakan keindahan pelangi ciptaan Tuhan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_015",
+      "topic": "Seni Musik - Tempo",
+      "prompt": "Cepat atau lambatnya sebuah lagu saat dinyanyikan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Warna",
+        "Gambar",
+        "Tempo",
+        "Garis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tempo adalah ukuran cepat atau lambat dalam sebuah lagu.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_016",
+      "topic": "Seni Musik - Lagu Daerah",
+      "prompt": "Lagu 'Gundhul-Gundhul Pacul' adalah lagu daerah yang berasal dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Papua",
+        "Bali",
+        "Sumatra Barat",
+        "Jawa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gundhul-Gundhul Pacul adalah lagu dolanan yang berasal dari Jawa.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_017",
+      "topic": "Seni Musik - Alat Musik",
+      "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suling (seruling)",
+        "Gendang",
+        "Gitar",
+        "Rebana"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Suling dibunyikan dengan cara ditiup, sedangkan gendang dan rebana dipukul.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_018",
+      "topic": "Seni Tari - Gerak Tubuh",
+      "prompt": "Menari adalah kegiatan menggerakkan anggota tubuh secara indah mengikuti irama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hujan",
+        "Musik atau hitungan",
+        "Tulisan",
+        "Gambar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gerak tari dilakukan selaras dengan musik pengiring atau hitungan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_019",
+      "topic": "Seni Tari - Meniru Gerak Alam",
+      "prompt": "Gerakan tangan direntangkan lalu diayun naik turun menirukan gerak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikan berenang",
+        "Kucing tidur",
+        "Burung terbang",
+        "Batu diam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengepakkan kedua lengan meniru gerakan sayap burung saat terbang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_020",
+      "topic": "Seni Tari - Meniru Gerak Alam",
+      "prompt": "Gerak daun yang tertiup angin sepoi-sepoi dapat ditirukan dengan gerakan tubuh yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaku dan diam",
+        "Sangat keras",
+        "Berlari kencang",
+        "Lambat dan melambai lembut"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Daun tertiup angin bergerak pelan dan melambai dengan lembut.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_021",
+      "topic": "Seni Tari - Gerak Cepat/Lambat",
+      "prompt": "Contoh gerakan hewan yang bergerak cepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelinci melompat",
+        "Siput berjalan",
+        "Kura-kura merangkak",
+        "Ulat merayap"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kelinci dan kuda berlari atau melompat cepat, berbeda dengan siput yang lambat.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_022",
+      "topic": "Kerajinan Tangan",
+      "prompt": "Seni melipat kertas warna menjadi bentuk perahu atau burung disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melukis",
+        "Origami",
+        "Memahat",
+        "Menyanyi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Origami adalah seni melipat kertas menjadi berbagai bentuk lucu tanpa gunting dan lem.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_023",
+      "topic": "Seni Rupa - Tekstur",
+      "prompt": "Permukaan kaca dan keramik lantai yang rata terasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasar",
+        "Tajam",
+        "Halus dan licin",
+        "Berlubang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kaca dan keramik memiliki tekstur halus.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_024",
+      "topic": "Seni Rupa - Karya 2 Dimensi",
+      "prompt": "Hasil gambar yang dibuat pada selembar kertas gambar termasuk karya seni ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Patung",
+        "Tiga dimensi",
+        "Suara",
+        "Dua dimensi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gambar di kertas memiliki panjang dan lebar saja sehingga disebut karya dua dimensi.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_sbdp_s1_sts_025",
+      "topic": "Sikap Berkarya",
+      "prompt": "Setelah selesai menggambar dan mewarnai bersama teman, meja kelas sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dirapikan dan dibersihkan kembali",
+        "Dibiarkan kotor berantakan",
+        "Ditinggal pulang langsung",
+        "Dicoret-coret dengan krayon"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Merapikan alat gambar dan membuang sisa potongan kertas menjaga kelas tetap bersih.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

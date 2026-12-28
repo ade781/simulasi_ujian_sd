@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bing_s2_sas_001",
+      "topic": "Family",
+      "prompt": "Bahasa Inggris dari kata 'ibu' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mother",
+        "Father",
+        "Brother",
+        "Sister"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Mother' artinya ibu, sedangkan 'father' artinya ayah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_002",
+      "topic": "Family",
+      "prompt": "Arti kata 'father' dalam bahasa Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paman",
+        "Ayah",
+        "Kakek",
+        "Kakak laki-laki"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Father' artinya ayah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_003",
+      "topic": "Family",
+      "prompt": "Saudara perempuan dalam bahasa Inggris disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Brother",
+        "Grandfather",
+        "Sister",
+        "Uncle"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Sister' artinya saudara perempuan, sedangkan 'brother' saudara laki-laki.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_004",
+      "topic": "Family",
+      "prompt": "Ayah dari ayah atau ibu kita dalam bahasa Inggris disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Grandmother",
+        "Brother",
+        "Mother",
+        "Grandfather"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Grandfather' artinya kakek, sedangkan 'grandmother' artinya nenek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_005",
+      "topic": "Animals",
+      "prompt": "Bahasa Inggris dari hewan 'kucing' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cat",
+        "Dog",
+        "Bird",
+        "Fish"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Cat' artinya kucing.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_006",
+      "topic": "Animals",
+      "prompt": "Hewan yang hidup di air dan disebut 'fish' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Burung",
+        "Ikan",
+        "Kelinci",
+        "Kambing"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Fish' artinya ikan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_007",
+      "topic": "Animals",
+      "prompt": "Hewan yang bisa terbang dan disebut 'bird' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuda",
+        "Bebek",
+        "Burung",
+        "Kucing"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Bird' artinya burung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_008",
+      "topic": "Animals",
+      "prompt": "Bahasa Inggris dari hewan 'kelinci' yang bertelinga panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cow",
+        "Hen",
+        "Duck",
+        "Rabbit"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Rabbit' artinya kelinci.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_009",
+      "topic": "Animals",
+      "prompt": "Hewan 'duck' mengeluarkan suara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kwek-kwek",
+        "Meong",
+        "Moo",
+        "Guk-guk"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Duck' artinya bebek, suaranya kwek-kwek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_010",
+      "topic": "Fruits",
+      "prompt": "Bahasa Inggris dari buah 'pisang' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apple",
+        "Banana",
+        "Orange",
+        "Mango"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Banana' artinya pisang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_011",
+      "topic": "Fruits",
+      "prompt": "Buah 'apple' berwarna merah atau hijau. Arti 'apple' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jeruk",
+        "Anggur",
+        "Apel",
+        "Semangka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Apple' artinya apel.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_012",
+      "topic": "Fruits",
+      "prompt": "I like 'orange'. Buah yang disukai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pepaya",
+        "Mangga",
+        "Pisang",
+        "Jeruk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Orange' adalah nama buah jeruk (dan juga warna oranye).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_013",
+      "topic": "Fruits",
+      "prompt": "Bahasa Inggris dari buah 'mangga' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mango",
+        "Melon",
+        "Grape",
+        "Papaya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Mango' artinya mangga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_014",
+      "topic": "Parts of Body",
+      "prompt": "Bagian tubuh 'eye' digunakan untuk melihat. Arti 'eye' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hidung",
+        "Mata",
+        "Telinga",
+        "Mulut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Eye' artinya mata (dua mata = 'eyes').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_015",
+      "topic": "Parts of Body",
+      "prompt": "Bahasa Inggris dari 'hidung' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ear",
+        "Hand",
+        "Nose",
+        "Foot"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Nose' artinya hidung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_016",
+      "topic": "Parts of Body",
+      "prompt": "Kita mendengar suara dengan 'ears'. Arti 'ears' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Tangan",
+        "Bibir",
+        "Telinga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Ear' artinya telinga, dan 'ears' berarti kedua telinga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_017",
+      "topic": "Parts of Body",
+      "prompt": "Perintah 'Raise your hand!' artinya angkat ... kamu.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tangan",
+        "Kaki",
+        "Buku",
+        "Topi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Hand' artinya tangan, jadi 'raise your hand' adalah angkat tangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_018",
+      "topic": "Parts of Body",
+      "prompt": "Bahasa Inggris dari 'mulut' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hair",
+        "Mouth",
+        "Head",
+        "Neck"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Mouth' artinya mulut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_019",
+      "topic": "Likes and Dislikes",
+      "prompt": "Kalimat 'I like milk' artinya saya suka ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Air putih",
+        "Jus jeruk",
+        "Susu",
+        "Roti"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Milk' artinya susu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_020",
+      "topic": "Food and Drink",
+      "prompt": "Bahasa Inggris dari 'air' yang biasa kita minum adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rice",
+        "Bread",
+        "Egg",
+        "Water"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Water' artinya air.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_021",
+      "topic": "Simple Sentences",
+      "prompt": "She is my sister. Arti kata 'she' adalah dia untuk anak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perempuan",
+        "Laki-laki",
+        "Kecil",
+        "Besar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'She' digunakan untuk menyebut dia (perempuan), sedangkan 'he' untuk dia (laki-laki).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_022",
+      "topic": "Simple Sentences",
+      "prompt": "... is my father. Kata ganti yang tepat untuk ayah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "She",
+        "He",
+        "It",
+        "We"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ayah adalah laki-laki, sehingga kata ganti yang tepat adalah 'He'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_023",
+      "topic": "Numbers & Objects",
+      "prompt": "I have two eyes. Kalimat itu berarti saya punya ... mata.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satu",
+        "Tiga",
+        "Dua",
+        "Empat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Two' artinya dua, dan 'eyes' artinya mata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_024",
+      "topic": "Pronouns",
+      "prompt": "I have ... apple. Kata yang tepat untuk menyebut satu apel adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "One"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata 'apple' (tanpa s) berarti satu buah apel, jadi pakai 'one'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bing_s2_sas_025",
+      "topic": "Simple Vocabulary",
+      "prompt": "Lawan kata dari 'big' (besar) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Small",
+        "Tall",
+        "Long",
+        "Fast"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Small' artinya kecil, lawan kata dari 'big' (besar).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

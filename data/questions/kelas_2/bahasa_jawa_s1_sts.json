@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bjw_s1_sts_001",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen ketemu bapak utawa ibu guru ing wayah esuk, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng enjang",
+        "Sugeng ndalu",
+        "Sugeng siang",
+        "Sugeng sonten"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Sugeng enjang' tegese selamat pagi. Diucapake nalika ketemu ing wayah esuk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_002",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Tembung 'matur nuwun' iku tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minta maaf",
+        "Terima kasih",
+        "Selamat tidur",
+        "Selamat jalan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matur nuwun diucapake nalika kita ditulungi utawa diwenehi barang dening wong liya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_003",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Nalika liwat ing ngarepe wong tuwa sing lagi lungguh, becike kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayo lunga",
+        "Kowe sapa",
+        "Nyuwun sewu",
+        "Gek ndang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ngucapake 'nyuwun sewu' utawa 'ndherek langkung' nuduhake sikap sopan marang wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_004",
+      "topic": "Anggota Tubuh",
+      "prompt": "Basa kramane 'mripat' (mata) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Grana",
+        "Talingan",
+        "Asta",
+        "Soca"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ing basa Jawa krama: mripat = soca, irung = grana, kuping = talingan, tangan = asta.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_005",
+      "topic": "Anggota Tubuh",
+      "prompt": "Bapak nembe gerah waja. Tembung 'waja' iku tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Untu (gigi)",
+        "Sikil (kaki)",
+        "Rambut",
+        "Tangan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Waja iku basa krama inggil saka untu (gigi).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_006",
+      "topic": "Kosakata Kegiatan",
+      "prompt": "Tembung 'turu' yen diowahi dadi basa krama inggil kanggo wong tuwa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dhahar",
+        "Sare",
+        "Siram",
+        "Tindak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sare = tidur, dhahar = makan, siram = mandi, tindak = pergi (basa krama inggil).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_007",
+      "topic": "Kosakata Kegiatan",
+      "prompt": "Ibu lagi ... ing pawon. (memasak)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "turu",
+        "sinau",
+        "masak",
+        "dolanan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pawon iku tegese dapur. Dadi kegiatan ibu ing pawon yaiku masak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_008",
+      "topic": "Kosakata Rumah",
+      "prompt": "Panggonan kanggo turu ing omah diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pawon",
+        "Jedhing",
+        "Latar",
+        "Kamar utawa senthong"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kamar tidur ing basa Jawa diarani kamar utawa senthong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_009",
+      "topic": "Angka Jawa",
+      "prompt": "Basa kramane angka lima (5) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gangsal",
+        "Sekawan",
+        "Kalih",
+        "Tiga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Urutan angka krama: setunggal (1), kalih (2), tiga (3), sekawan (4), gangsal (5).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_010",
+      "topic": "Angka Jawa",
+      "prompt": "Rani tuku buku 'kalih'. Jumlah buku sing dituku Rani ana ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siji (1)",
+        "Loro (2)",
+        "Telu (3)",
+        "Papat (4)"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tembung 'kalih' tegese loro (2).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_011",
+      "topic": "Keluarga",
+      "prompt": "Wong tuwa sing nglairake awake dhewe yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pakdhe",
+        "Bulik",
+        "Ibu",
+        "Kakang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ibu yaiku wong tuwa wadon sing nglairake lan ngrumat kita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_012",
+      "topic": "Keluarga",
+      "prompt": "Sedulur lanang sing luwih tuwa saka awake dhewe diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adhik",
+        "Mbak",
+        "Simbah",
+        "Mas utawa kakang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ing budaya Jawa (DIY), kakak laki-laki biasa dipanggil 'mas' utawa 'kakang'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_013",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang dolanan 'Gundhul-gundhul Pacul' isine ngajak awake dhewe supaya ora dadi bocah sing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong utawa gumedhe",
+        "Sregep sinau",
+        "Rukun karo kanca",
+        "Nulungi wong tuwa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tembang Gundhul-gundhul Pacul ngelingake supaya ora sombong lan tansah ngati-ati.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_014",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang dolanan kang nyritakake kewan cilik sing melompat-lompat yaiku 'Kodhok ...'.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mabur",
+        "Ngorek",
+        "Mlayu",
+        "Turu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Judul tembang dolanan iku 'Kodhok Ngorek', nirokake swara kodhok ing pinggir kali.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_015",
+      "topic": "Kewan",
+      "prompt": "Anak pitik ing basa Jawa diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cempe",
+        "Pedhet",
+        "Kuthuk",
+        "Meri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kuthuk = anak ayam, cempe = anak kambing, pedhet = anak sapi, meri = anak bebek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_016",
+      "topic": "Kewan",
+      "prompt": "Swarane sapi ing basa Jawa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ngeong",
+        "Kluruk",
+        "Ngembek",
+        "Mbengah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sapi swarane mbengah (moo), pitik jago kluruk, kucing ngeong, wedhus ngembek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_017",
+      "topic": "Dongeng Fabel",
+      "prompt": "Ing dongeng Jawa, kewan sing misuwur pinter lan akeh akale yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kancil",
+        "Keong",
+        "Semut",
+        "Gajah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kancil iku tokoh dongeng fabel Jawa sing misuwur pinter lan cerdik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_018",
+      "topic": "Dongeng Fabel",
+      "prompt": "Pitutur luhur saka dongeng 'Kancil lan Baya' yaiku kita kudu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Seneng ngapusi kanca",
+        "Waspada lan ora gampang nesu",
+        "Sregep tukaran",
+        "Malas sinau"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dongeng menehi piwulang supaya kita pinter nanging tetep jujur lan ora gampang kepancing emosi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_019",
+      "topic": "Kegiatan ing Omah",
+      "prompt": "Yen omah katon reged, kita kudu gelem ngrewangi ibu ... jogan.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ngregedi",
+        "ndhelik",
+        "nyapu",
+        "mbuwang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nyapu jogan (menyapu lantai) iku wujud gotong royong njaga karesikan omah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_020",
+      "topic": "Piranti Resik-resik",
+      "prompt": "Piranti sing dienggo kanggo nyapu latar sing akeh godhong garing yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Piring",
+        "Sendhok",
+        "Cangkir",
+        "Sapu sada"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sapu sada (sapu lidi) dienggo kanggo nyapu latar utawa halaman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_021",
+      "topic": "Werna ing Basa Jawa",
+      "prompt": "Werna bendera Indonesia yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abang lan putih",
+        "Ijo lan kuning",
+        "Biru lan ireng",
+        "Abang lan ijo"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Abang tegese merah lan putih tegese putih.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_022",
+      "topic": "Werna ing Basa Jawa",
+      "prompt": "Werna godhong gedhang sing isih enom yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ireng",
+        "Ijo",
+        "Abang",
+        "Putih"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Godhong gedhang (daun pisang) wernane ijo (hijau).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_023",
+      "topic": "Unggah-ungguhing Basa",
+      "prompt": "Yen kanca nggawe salah nanging wis njaluk ngapura, kita kudu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nesu terus",
+        "Ngejek kanca",
+        "Ngapura kanthi ikhlas",
+        "Ngalih lunga"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saling memaafkan (ngapura) njaga paseduluran supaya tetep rukun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_024",
+      "topic": "Kosakata Sekolah",
+      "prompt": "Tembung 'sinau' ing basa Indonesia tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain",
+        "Tidur",
+        "Makan",
+        "Belajar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sinau tegese belajar. Bocah sekolah kudu sregep sinau.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bjw_s1_sts_025",
+      "topic": "Budaya Bantul/DIY",
+      "prompt": "Kesenian wayang kulit ing Yogyakarta lan Bantul biasane dimainake dening ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dhalang",
+        "Dokter",
+        "Masinis",
+        "Pilot"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dhalang yaiku seniman sing nglakokake wayang kulit lan nyritakake lakon wayang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

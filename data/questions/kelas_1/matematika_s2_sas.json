@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_mtk_s2_sas_001",
+      "topic": "Bilangan sampai 100",
+      "prompt": "Bilangan yang terletak tepat sesudah 69 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "68",
+        "70",
+        "71",
+        "60"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sesudah 69 adalah 70.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_002",
+      "topic": "Nama Bilangan",
+      "prompt": "Nama bilangan untuk 84 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Delapan puluh empat",
+        "Empat puluh delapan",
+        "Delapan belas",
+        "Delapan puluh dua"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 84 dibaca delapan puluh empat.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_003",
+      "topic": "Lambang Bilangan",
+      "prompt": "Lambang bilangan 'sembilan puluh enam' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "69",
+        "90",
+        "96",
+        "99"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sembilan puluh enam ditulis 96.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_004",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 75, angka 7 menempati nilai tempat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satuan",
+        "Ratusan",
+        "Ribuan",
+        "Puluhan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "75 terdiri dari 7 puluhan dan 5 satuan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_005",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Bilangan berikut yang lebih besar dari 58 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "62",
+        "49",
+        "55",
+        "58"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "62 memiliki puluhan 6, lebih besar dari 5 puluhan pada 58.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_006",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 65, 55, 75, 45 dari yang terbesar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "45, 55, 65, 75",
+        "75, 65, 55, 45",
+        "65, 75, 55, 45",
+        "75, 55, 65, 45"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dari yang paling besar ke paling kecil: 75, 65, 55, 45.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_007",
+      "topic": "Penjumlahan Puluhan",
+      "prompt": "Hasil dari 30 + 40 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "50",
+        "60",
+        "70",
+        "80"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "3 puluhan + 4 puluhan = 7 puluhan, yaitu 70.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_008",
+      "topic": "Pengurangan Puluhan",
+      "prompt": "Hasil dari 80 - 30 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "30",
+        "40",
+        "60",
+        "50"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "8 puluhan dikurangi 3 puluhan = 5 puluhan, yaitu 50.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_009",
+      "topic": "Penjumlahan Dua Angka",
+      "prompt": "Hasil dari 42 + 23 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "65",
+        "64",
+        "66",
+        "55"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Puluhan: 40 + 20 = 60. Satuan: 2 + 3 = 5. Jadi hasilnya 65.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_010",
+      "topic": "Pengurangan Dua Angka",
+      "prompt": "Hasil dari 57 - 24 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32",
+        "33",
+        "34",
+        "31"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Puluhan: 50 - 20 = 30. Satuan: 7 - 4 = 3. Jadi hasilnya 33.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_011",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Di taman ada 31 bunga merah dan 15 bunga kuning. Berapa jumlah seluruh bunga?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "44",
+        "45",
+        "46",
+        "47"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "31 + 15 = 46. Jadi, seluruh bunga berjumlah 46 kuntum.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_012",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Pak Tani memanen 48 buah salak. Sebanyak 12 buah diberikan kepada tetangga. Sisa salak Pak Tani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32",
+        "34",
+        "35",
+        "36"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "48 - 12 = 36 buah salak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_013",
+      "topic": "Pengukuran Berat",
+      "prompt": "Antara semangka dan sebutir telur, benda yang lebih berat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semangka",
+        "Sebutir telur",
+        "Sama berat",
+        "Selembar daun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semangka jauh lebih besar dan berat dibandingkan sebutir telur.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_014",
+      "topic": "Pengukuran Berat",
+      "prompt": "Berat 1 buku sama dengan 4 kelereng. Berat 1 tas sama dengan 10 kelereng. Benda yang lebih ringan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tas",
+        "Buku",
+        "Sama berat",
+        "Meja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "4 kelereng lebih sedikit dari 10 kelereng, jadi buku lebih ringan dari tas.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_015",
+      "topic": "Pengukuran Waktu",
+      "prompt": "Jarum pendek di angka 7 dan jarum panjang di angka 12 menunjukkan pukul ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12.00",
+        "06.00",
+        "07.00",
+        "08.00"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jika jarum panjang di 12, kita baca jam sesuai angka yang ditunjuk jarum pendek, yaitu pukul 07.00.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_016",
+      "topic": "Pengukuran Waktu",
+      "prompt": "Hari sesudah hari Rabu adalah hari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selasa",
+        "Senin",
+        "Jumat",
+        "Kamis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_017",
+      "topic": "Pengukuran Waktu",
+      "prompt": "Kegiatan yang biasanya dilakukan lebih lama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidur malam",
+        "Mengedipkan mata",
+        "Mencuci tangan",
+        "Minum segelas air"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tidur malam memakan waktu berjam-jam, lebih lama daripada kegiatan lain di pilihan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_018",
+      "topic": "Mengenal Data",
+      "prompt": "Siti mencatat buah kesukaan teman: apel 5 anak, jeruk 8 anak, pisang 3 anak. Buah yang paling disukai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apel",
+        "Jeruk",
+        "Pisang",
+        "Mangga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jeruk dipilih oleh 8 anak, paling banyak dibanding apel (5) dan pisang (3).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_019",
+      "topic": "Mengenal Data",
+      "prompt": "Data mainan Budi: 4 mobil, 6 kelereng, 2 robot. Mainan Budi yang paling sedikit adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mobil",
+        "Kelereng",
+        "Robot",
+        "Bola"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "2 lebih sedikit dari 4 dan 6, jadi robot adalah mainan yang paling sedikit.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_020",
+      "topic": "Mengenal Data",
+      "prompt": "Di kebun ada 3 ayam, 2 bebek, dan 4 kelinci. Jumlah seluruh hewan di kebun adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "8",
+        "10",
+        "9"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "3 + 2 + 4 = 9 ekor hewan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_021",
+      "topic": "Pola Bilangan",
+      "prompt": "Perhatikan pola: 10, 20, 30, ... Bilangan selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "40",
+        "35",
+        "50",
+        "31"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setiap langkah bertambah 10. Jadi, 30 + 10 = 40.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_022",
+      "topic": "Bilangan sampai 100",
+      "prompt": "Bilangan yang terletak tepat sebelum 100 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "98",
+        "99",
+        "90",
+        "91"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hitung maju menuju 100: 97, 98, 99, 100. Jadi sebelum 100 adalah 99.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_023",
+      "topic": "Bangun Datar",
+      "prompt": "Bangun datar yang tidak memiliki sudut sama sekali adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Segiempat",
+        "Lingkaran",
+        "Persegi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lingkaran memiliki sisi lengkung tanpa titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_024",
+      "topic": "Pengukuran Waktu",
+      "prompt": "Dalam satu minggu terdapat ... hari.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Satu minggu ada 7 hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s2_sas_025",
+      "topic": "Penjumlahan Dua Angka",
+      "prompt": "Hasil dari 35 + 14 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "49",
+        "48",
+        "47",
+        "50"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "30 + 10 = 40 dan 5 + 4 = 9. Jadi 40 + 9 = 49.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

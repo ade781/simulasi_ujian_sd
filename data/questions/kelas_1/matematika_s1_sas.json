@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_mtk_s1_sas_001",
+      "topic": "Membilang 1-20",
+      "prompt": "Bilangan yang terletak tepat sesudah 14 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "13",
+        "15",
+        "16",
+        "12"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jika menghitung maju dari 13: 13, 14, 15, 16. Jadi, sesudah 14 adalah 15.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_002",
+      "topic": "Nama Bilangan",
+      "prompt": "Nama bilangan untuk lambang 17 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tujuh belas",
+        "Enam belas",
+        "Delapan belas",
+        "Tujuh puluh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 17 dibaca tujuh belas.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_003",
+      "topic": "Lambang Bilangan",
+      "prompt": "Lambang bilangan untuk 'dua belas' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "11",
+        "13",
+        "12",
+        "20"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dua belas ditulis dengan angka 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_004",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 15, 12, 14, 13 dari yang paling kecil adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15, 14, 13, 12",
+        "12, 14, 13, 15",
+        "13, 12, 14, 15",
+        "12, 13, 14, 15"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dari yang paling kecil ke paling besar urutannya adalah 12, 13, 14, 15.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_005",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 16, angka 1 menempati nilai tempat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Puluhan",
+        "Satuan",
+        "Ratusan",
+        "Nol"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "16 terdiri dari 1 puluhan dan 6 satuan. Jadi, angka 1 menempati puluhan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_006",
+      "topic": "Nilai Tempat",
+      "prompt": "1 puluhan ditambah 8 satuan sama dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "18",
+        "19",
+        "8"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "1 puluhan = 10. Jika ditambah 8 satuan menjadi 10 + 8 = 18.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_007",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Bilangan yang paling besar di bawah ini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "11",
+        "14",
+        "19",
+        "16"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Di antara 11, 14, 16, dan 19, bilangan yang paling besar adalah 19.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_008",
+      "topic": "Penjumlahan sampai 20",
+      "prompt": "Hasil dari 7 + 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "11",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hitung maju 5 langkah dari 7: 8, 9, 10, 11, 12. Jadi, 7 + 5 = 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_009",
+      "topic": "Penjumlahan sampai 20",
+      "prompt": "Hasil dari 8 + 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "14",
+        "12",
+        "13",
+        "15"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "8 + 2 = 10, sisa 4 lagi menjadi 10 + 4 = 14.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_010",
+      "topic": "Pengurangan sampai 20",
+      "prompt": "Hasil dari 15 - 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dari 15 hitung mundur 6 langkah: 14, 13, 12, 11, 10, 9. Jadi, 15 - 6 = 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_011",
+      "topic": "Pengurangan sampai 20",
+      "prompt": "Hasil dari 13 - 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "13 - 3 = 10, lalu 10 - 1 = 9. Jadi, 13 - 4 = 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_012",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Ayah memetik 9 mangga dan 4 jambu di kebun. Berapa banyak buah yang dipetik Ayah seluruhnya?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "11",
+        "12",
+        "14",
+        "13"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "9 + 4 = 13. Jadi, seluruh buah yang dipetik Ayah ada 13 buah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_013",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Di keranjang ada 16 kue geplak khas Bantul. Sebanyak 5 kue dimakan keluarga. Sisa kue di keranjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "11",
+        "10",
+        "12",
+        "13"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kue berkurang 5: 16 - 5 = 11. Sisa kue ada 11 buah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_014",
+      "topic": "Bangun Datar",
+      "prompt": "Bentuk permukaan roda sepeda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Lingkaran",
+        "Segiempat",
+        "Persegi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Roda sepeda berbentuk bulat seperti lingkaran.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_015",
+      "topic": "Bangun Datar",
+      "prompt": "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Segiempat",
+        "Segitiga",
+        "Tabung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Segitiga memiliki 3 sisi lurus dan 3 titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_016",
+      "topic": "Bangun Datar",
+      "prompt": "Contoh benda di kelas yang berbentuk segiempat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jam dinding bulat",
+        "Uang koin",
+        "Roda kursi",
+        "Papan tulis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Papan tulis memiliki 4 sisi dan 4 sudut sehingga berbentuk segiempat.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_017",
+      "topic": "Pola Bentuk",
+      "prompt": "Perhatikan pola: bulat, kotak, bulat, kotak, ... Bentuk selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulat",
+        "Kotak",
+        "Segitiga",
+        "Bintang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Polanya bergantian bulat lalu kotak. Setelah kotak, berikutnya adalah bulat.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_018",
+      "topic": "Pola Bilangan",
+      "prompt": "Perhatikan pola: 2, 4, 6, 8, ... Bilangan selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Setiap langkah bertambah 2. Jadi, 8 + 2 = 10.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_019",
+      "topic": "Membandingkan Panjang",
+      "prompt": "Pensil Budi lebih panjang dari penghapus. Benda yang lebih pendek adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pensil",
+        "Penggaris",
+        "Penghapus",
+        "Meja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Karena pensil lebih panjang, maka penghapus lebih pendek dari pensil.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_020",
+      "topic": "Pengukuran Panjang",
+      "prompt": "Alat tubuh berikut yang sering dipakai untuk mengukur panjang meja dengan satuan tidak baku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Telinga",
+        "Hidung",
+        "Jengkal tangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jengkal tangan adalah contoh satuan tidak baku untuk mengukur panjang benda.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_021",
+      "topic": "Posisi Benda",
+      "prompt": "Lampu kelas biasanya berada di ... meja belajar.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atas",
+        "Bawah",
+        "Samping",
+        "Dalam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lampu dipasang di langit-langit sehingga berada di atas meja belajar.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_022",
+      "topic": "Membilang 1-20",
+      "prompt": "Bilangan yang berada tepat sebelum 20 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "18",
+        "19",
+        "21",
+        "17"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan bilangan menuju 20 adalah 17, 18, 19, 20. Jadi tepat sebelum 20 adalah 19.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_023",
+      "topic": "Penjumlahan sampai 20",
+      "prompt": "Hasil dari 10 + 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "10 ditambah 7 sama dengan 17.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_024",
+      "topic": "Pengurangan sampai 20",
+      "prompt": "Hasil dari 18 - 8 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8",
+        "9",
+        "11",
+        "10"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "18 terdiri dari 10 dan 8. Jika dikurangi 8, sisanya adalah 10.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sas_025",
+      "topic": "Bangun Datar",
+      "prompt": "Permukaan uang kertas memiliki 4 sisi dan berbentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segiempat",
+        "Segitiga",
+        "Lingkaran",
+        "Oval"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Uang kertas memiliki 4 sisi lurus sehingga berbentuk segiempat (persegi panjang).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_ipas_s1_sts_001",
+      "topic": "Pancaindra",
+      "prompt": "Bagian tubuh yang kita gunakan untuk mendengar suara bel sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telinga",
+        "Mata",
+        "Hidung",
+        "Lidah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Telinga adalah indra pendengaran yang membantu kita mendengar berbagai suara, seperti bel sekolah dan suara teman.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_002",
+      "topic": "Pancaindra",
+      "prompt": "Saat mencium wangi bunga melati di halaman, kita menggunakan indra ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kulit",
+        "Hidung",
+        "Mata",
+        "Telinga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hidung berfungsi sebagai indra penciuman untuk mengenali bau wangi maupun bau tidak sedap.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_003",
+      "topic": "Pancaindra",
+      "prompt": "Indra yang dapat merasakan rasa manis pada buah mangga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Tangan",
+        "Lidah",
+        "Hidung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lidah adalah indra pengecap yang dapat membedakan rasa manis, asin, asam, dan pahit.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_004",
+      "topic": "Merawat Tubuh",
+      "prompt": "Agar mata tetap sehat, saat membaca buku kita sebaiknya duduk di tempat yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gelap sekali",
+        "Bising",
+        "Sangat panas",
+        "Cukup terang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membaca di tempat yang cukup terang dan tidak sambil tiduran membantu menjaga kesehatan mata.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_005",
+      "topic": "Makhluk Hidup",
+      "prompt": "Hewan berikut yang berkembang biak dengan cara bertelur adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayam",
+        "Kucing",
+        "Kambing",
+        "Sapi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayam adalah hewan unggas yang berkembang biak dengan cara bertelur, lalu telurnya menetas menjadi anak ayam.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_006",
+      "topic": "Bagian Tumbuhan",
+      "prompt": "Bagian tumbuhan yang biasanya berada di dalam tanah dan menyerap air adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daun",
+        "Akar",
+        "Bunga",
+        "Buah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Akar tumbuh di dalam tanah untuk menopang tumbuhan serta menyerap air dan zat hara.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_007",
+      "topic": "Merawat Tumbuhan",
+      "prompt": "Supaya tanaman di halaman rumah tumbuh subur dan tidak layu, kita harus rajin ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memetik bunganya",
+        "Mematahkan batangnya",
+        "Menyiramnya secara teratur",
+        "Menutupnya dengan plastik"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanaman membutuhkan air dan sinar matahari. Menyiram tanaman secara teratur membuatnya tetap segar dan subur.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_008",
+      "topic": "Tempat Hidup Hewan",
+      "prompt": "Hewan yang biasa hidup di dalam air adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelinci",
+        "Kambing",
+        "Burung gereja",
+        "Ikan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ikan bernapas dengan insang dan hidup di dalam air, seperti di kolam, sungai, atau laut.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_009",
+      "topic": "Benda di Sekitar",
+      "prompt": "Benda berikut yang memiliki wujud padat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pensil",
+        "Air minum",
+        "Sirup",
+        "Minyak goreng"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pensil adalah benda padat karena bentuknya tetap dan tidak berubah meskipun dipindahkan ke tempat lain.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_010",
+      "topic": "Benda di Sekitar",
+      "prompt": "Jika air dituangkan ke dalam gelas, maka bentuk air akan menyerupai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Piring",
+        "Gelas",
+        "Kotak pensil",
+        "Bola"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Air adalah benda cair yang bentuknya selalu mengikuti wadah tempat air berada.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_011",
+      "topic": "Anggota Keluarga",
+      "prompt": "Adik perempuan dari ayah atau ibu kita biasa dipanggil ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kakek",
+        "Paman",
+        "Bibi",
+        "Nenek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bibi atau tante adalah panggilan untuk saudara perempuan dari ayah atau ibu kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_012",
+      "topic": "Lingkungan Rumah",
+      "prompt": "Ruangan di rumah yang biasa digunakan bersama keluarga untuk memasak makanan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kamar tidur",
+        "Kamar mandi",
+        "Garasi",
+        "Dapur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dapur adalah ruangan tempat menyiapkan dan memasak makanan untuk keluarga.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_013",
+      "topic": "Lingkungan Rumah",
+      "prompt": "Rumah yang bersih dan rapi membuat penghuninya merasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nyaman dan sehat",
+        "Takut dan sedih",
+        "Panas dan pengap",
+        "Gelisah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kebersihan rumah membantu mencegah datangnya kuman penyakit sehingga keluarga merasa nyaman dan sehat.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_014",
+      "topic": "Lingkungan Sekolah",
+      "prompt": "Tempat di sekolah untuk meminjam dan membaca buku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kantin",
+        "Perpustakaan",
+        "Lapangan",
+        "Parkiran"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Perpustakaan menyediakan banyak buku cerita dan buku pelajaran yang bisa dibaca dan dipinjam siswa.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_015",
+      "topic": "Kebersihan Lingkungan",
+      "prompt": "Sampah bekas bungkus jajan sebaiknya dibuang ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kolong meja",
+        "Halaman sekolah",
+        "Tempat sampah",
+        "Selokan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah di tempat sampah menjaga sekolah tetap bersih dan mencegah selokan tersumbat.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_016",
+      "topic": "Arah Mata Angin",
+      "prompt": "Matahari terbit di sebelah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat",
+        "Utara",
+        "Selatan",
+        "Timur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setiap pagi, matahari terbit dari arah timur dan sore hari terbenam di arah barat.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_017",
+      "topic": "Cuaca dan Perlengkapan",
+      "prompt": "Saat langit mendung dan mulai turun hujan, barang yang sebaiknya kita bawa ketika berjalan kaki adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Payung",
+        "Kacamata hitam",
+        "Topi pantai",
+        "Kipas angin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Payung atau jas hujan melindungi tubuh dan seragam kita supaya tidak basah kehujanan.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_018",
+      "topic": "Waktu dan Kegiatan",
+      "prompt": "Kegiatan yang biasa dilakukan pada pagi hari sebelum berangkat ke sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidur malam",
+        "Sarapan pagi",
+        "Menyalakan lampu tidur",
+        "Melihat bintang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sarapan pagi memberi kita tenaga agar semangat belajar di sekolah.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_019",
+      "topic": "Hewan Peliharaan",
+      "prompt": "Hewan berikut yang sering dipelihara di rumah dan bersuara 'meong' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Burung",
+        "Bebek",
+        "Kucing",
+        "Ikan mas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kucing adalah hewan peliharaan yang jinak dan bersuara 'meong'.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_020",
+      "topic": "Benda Berbahaya",
+      "prompt": "Saat ingin memotong kertas, benda tajam yang harus digunakan dengan hati-hati adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penghapus",
+        "Penggaris plastik",
+        "Krayon",
+        "Gunting"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gunting memiliki ujung tajam, sehingga harus dipakai dengan hati-hati atau didampingi orang dewasa.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_021",
+      "topic": "Sumber Air",
+      "prompt": "Contoh kegunaan air bersih di rumah adalah untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minum dan mandi",
+        "Menulis buku",
+        "Menyalakan televisi",
+        "Menggambar rumah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Air bersih sangat penting bagi kehidupan sehari-hari, misalnya untuk minum, mandi, dan mencuci.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_022",
+      "topic": "Cahaya dan Energi",
+      "prompt": "Pada siang hari, bumi menjadi terang karena mendapat cahaya dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan",
+        "Matahari",
+        "Lampu tidur",
+        "Senter"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matahari adalah sumber cahaya dan panas utama bagi bumi pada siang hari.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_023",
+      "topic": "Lingkungan Sekitar Bantul",
+      "prompt": "Di daerah pedesaan seperti di Bantul, hamparan sawah biasanya ditanami ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pohon kelapa sawit di dalam pot",
+        "Rumput laut",
+        "Padi",
+        "Batu bata"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Petani menanam padi di sawah yang nantinya menghasilkan beras sebagai makanan pokok kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_024",
+      "topic": "Manfaat Hewan",
+      "prompt": "Selain dagingnya, hewan ayam juga menghasilkan bahan makanan berupa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Susu sapi",
+        "Madu",
+        "Beras",
+        "Telur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ayam bertelur, dan telur ayam adalah makanan bergizi yang sering kita makan.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s1_sts_025",
+      "topic": "Hemat Energi",
+      "prompt": "Jika kita sudah selesai menonton televisi di rumah, sebaiknya televisi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dimatikan",
+        "Dibiarkan menyala terus",
+        "Dikeraskan suaranya",
+        "Ditutup kain basah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mematikan televisi yang tidak ditonton adalah cara menghemat energi listrik di rumah.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

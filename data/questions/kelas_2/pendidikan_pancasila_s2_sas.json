@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_ppkn_s2_sas_001",
+      "topic": "Bagian-bagian Rumah",
+      "prompt": "Ruangan di rumah yang berfungsi sebagai tempat menyambut tamu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ruang tamu",
+        "Kamar mandi",
+        "Dapur",
+        "Gudang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ruang tamu digunakan untuk menerima dan berbincang dengan tamu yang berkunjung.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_002",
+      "topic": "Bagian-bagian Rumah",
+      "prompt": "Tempat ibu memasak makanan untuk keluarga adalah di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kamar tidur",
+        "Dapur",
+        "Teras",
+        "Garasi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dapur adalah bagian rumah yang khusus untuk menyiapkan dan memasak makanan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_003",
+      "topic": "Lingkungan Tetangga",
+      "prompt": "Orang-orang yang tinggal di sekitar rumah kita disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kepala sekolah",
+        "Penumpang",
+        "Tetangga",
+        "Wisatawan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tetangga adalah keluarga yang tempat tinggalnya berdekatan dengan rumah kita.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_004",
+      "topic": "Hidup Bertetangga",
+      "prompt": "Sikap yang baik ketika bertemu tetangga di jalan depan rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berpura-pura tidak melihat",
+        "Berlari masuk rumah",
+        "Membuang muka",
+        "Tersenyum dan menyapa dengan ramah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menyapa tetangga dengan ramah mempererat kerukunan di lingkungan tempat tinggal.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_005",
+      "topic": "Gotong Royong",
+      "prompt": "Bekerja bersama-sama membersihkan lingkungan agar pekerjaan cepat selesai disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gotong royong",
+        "Bekerja sendiri",
+        "Bermain petak umpet",
+        "Beristirahat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong adalah ciri khas bangsa Indonesia berupa kerja sama untuk kepentingan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_006",
+      "topic": "Manfaat Gotong Royong",
+      "prompt": "Pekerjaan yang berat akan terasa ... jika dikerjakan secara gotong royong.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semakin lama",
+        "Lebih ringan dan cepat selesai",
+        "Lebih sulit",
+        "Sangat membosankan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berat sama dipikul, ringan sama dijinjing. Gotong royong membuat pekerjaan terasa lebih ringan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_007",
+      "topic": "Gotong Royong di Sekolah",
+      "prompt": "Contoh kegiatan gotong royong di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengerjakan ulangan bersama-sama",
+        "Menyontek tugas teman",
+        "Membersihkan ruang kelas dan taman sekolah bersama",
+        "Tidur bersama saat jam pelajaran"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membersihkan kelas bersama boleh digotongroyongkan, sedangkan ulangan harus dikerjakan sendiri.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_008",
+      "topic": "Menjaga Kebersihan",
+      "prompt": "Di sekolah dan lingkungan rumah, tempat yang benar untuk membuang sampah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di selokan air",
+        "Di sungai",
+        "Di laci meja kelas",
+        "Di tempat sampah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah di tempatnya menjaga kebersihan dan mencegah banjir.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_009",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Tindakan merusak fasilitas umum yang tidak boleh dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencoret-coret tembok sekolah atau taman",
+        "Menyiram tanaman di pot",
+        "Menyapu daun kering di halaman",
+        "Merapikan buku di rak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mencoret-coret tembok membuat lingkungan tampak kotor dan tidak indah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_010",
+      "topic": "Hemat Energi",
+      "prompt": "Setelah selesai menonton televisi di rumah, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membiarkannya menyala semalaman",
+        "Mematikannya agar hemat listrik",
+        "Mengeraskan suaranya",
+        "Menutup layarnya dengan kain"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mematikan alat elektronik yang tidak digunakan adalah tindakan menghemat energi listrik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_011",
+      "topic": "Hemat Air",
+      "prompt": "Salah satu cara menjaga ketersediaan air bersih di lingkungan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang sampah ke sungai",
+        "Membiarkan keran bocor terus mengalir",
+        "Menggunakan air secukupnya dan tidak mencemari sungai",
+        "Menyalakan keran saat tidak dipakai"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air bersih sangat penting bagi kehidupan, jadi harus dihemat dan dijaga kebersihannya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_012",
+      "topic": "Merawat Tanaman",
+      "prompt": "Agar tanaman di halaman rumah tumbuh subur dan tidak layu, kita perlu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memetik semua daunnya",
+        "Menginjak potnya",
+        "Menyiramnya dengan air sabun panas",
+        "Menyiramnya secara teratur dengan air bersih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanaman membutuhkan air bersih dan cahaya matahari agar tumbuh sehat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_013",
+      "topic": "Identitas Nasional",
+      "prompt": "Warna bendera kebangsaan negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merah Putih",
+        "Merah Biru",
+        "Putih Hijau",
+        "Kuning Merah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bendera Indonesia bernama Sang Saka Merah Putih: merah berarti berani, putih berarti suci.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_014",
+      "topic": "Lagu Kebangsaan",
+      "prompt": "Judul lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pelangi-Pelangi",
+        "Indonesia Raya",
+        "Balonku",
+        "Naik Delman"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lagu kebangsaan Indonesia adalah 'Indonesia Raya' ciptaan W.R. Supratman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_015",
+      "topic": "Arti Warna Bendera",
+      "prompt": "Pada bendera Merah Putih, warna merah memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suci",
+        "Takut",
+        "Berani",
+        "Sedih"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Warna merah melambangkan keberanian, sedangkan warna putih melambangkan kesucian.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_016",
+      "topic": "Cinta Tanah Air",
+      "prompt": "Contoh sikap cinta tanah air bagi seorang siswa kelas 2 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malas belajar di sekolah",
+        "Tidak mau ikut upacara bendera",
+        "Merusak tanaman di taman",
+        "Rajin belajar dan bangga menggunakan produk Indonesia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Belajar dengan rajin untuk masa depan bangsa adalah bentuk cinta tanah air seorang pelajar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_017",
+      "topic": "RT dan RW",
+      "prompt": "Kepanjangan dari RT di lingkungan masyarakat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rukun Tetangga",
+        "Rumah Taman",
+        "Ruang Tamu",
+        "Rencana Tugas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "RT adalah singkatan dari Rukun Tetangga, yang menghimpun beberapa keluarga berdekatan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_018",
+      "topic": "Peduli Tetangga",
+      "prompt": "Jika rumah tetangga sedang kebanjiran atau tertimpa musibah, sikap kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menonton sambil tertawa",
+        "Membantu sesuai kemampuan kita",
+        "Mengunci pintu rapat-rapat",
+        "Menyuruh mereka pindah jauh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saling menolong saat tetangga tertimpa musibah adalah wujud kepedulian dan persatuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_019",
+      "topic": "Lingkungan Sehat",
+      "prompt": "Ciri lingkungan tempat tinggal yang sehat dan nyaman adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Banyak tumpukan sampah di jalan",
+        "Air selokan mampet dan berbau",
+        "Udara bersih, rapi, dan banyak tanaman hijau",
+        "Banyak nyamuk di mana-mana"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lingkungan sehat ditandai oleh kebersihan, kerapian, udara segar, dan tumbuhan yang terawat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_020",
+      "topic": "Budaya Gotong Royong DIY",
+      "prompt": "Tradisi gotong royong membersihkan kampung secara bersama-sama di masyarakat dikenal juga dengan istilah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbelanja",
+        "Berkemah",
+        "Berlomba",
+        "Kerja bakti"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kerja bakti adalah kegiatan gotong royong membersihkan jalan, selokan, atau fasilitas warga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_021",
+      "topic": "Keberagaman Budaya",
+      "prompt": "Salah satu tempat wisata budaya dan alam yang terkenal di Kabupaten Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Parangtritis",
+        "Candi Borobudur",
+        "Taman Mini Indonesia Indah",
+        "Danau Toba"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis terletak di Kabupaten Bantul, Daerah Istimewa Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_022",
+      "topic": "Tanggung Jawab Lingkungan",
+      "prompt": "Menjaga kebersihan lingkungan sekitar adalah tanggung jawab ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Petugas kebersihan saja",
+        "Semua warga yang tinggal di situ",
+        "Ketua RT saja",
+        "Anak-anak saja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebersihan lingkungan akan terjaga jika seluruh warga ikut bertanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_023",
+      "topic": "Hari Kemerdekaan",
+      "prompt": "Bangsa Indonesia merayakan Hari Kemerdekaan setiap tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 Juni",
+        "28 Oktober",
+        "17 Agustus",
+        "10 November"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Indonesia memproklamasikan kemerdekaan pada tanggal 17 Agustus 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_024",
+      "topic": "Sikap Hormat",
+      "prompt": "Saat bendera Merah Putih dikibarkan dalam upacara, kita harus memberikan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tepuk tangan keras",
+        "Lambaian tangan santai",
+        "Suara sorakan",
+        "Hormat dengan sikap tegap"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memberi hormat dengan sikap tegap menunjukkan penghargaan kepada bendera dan para pahlawan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sas_025",
+      "topic": "Hidup Rukun",
+      "prompt": "Meskipun di lingkungan rumah ada banyak perbedaan pekerjaan dan asal daerah, kita harus tetap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hidup rukun dan saling menghormati",
+        "Saling menjauh",
+        "Memilih tetangga yang kaya saja",
+        "Saling berdebat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kerukunan membuat seluruh warga dapat hidup tenang, aman, dan saling membantu.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

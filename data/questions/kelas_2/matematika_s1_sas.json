@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_mtk_s1_sas_001",
+      "topic": "Membaca Bilangan",
+      "prompt": "Nama bilangan untuk 76 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Enam puluh tujuh",
+        "Tujuh puluh enam",
+        "Tujuh enam",
+        "Tujuh puluh lima"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Angka 7 menempati puluhan (tujuh puluh) dan 6 menempati satuan (enam), dibaca 'tujuh puluh enam'.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_002",
+      "topic": "Nilai Tempat",
+      "prompt": "Bilangan yang angka puluhannya 6 dan angka satuannya 0 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "16",
+        "60",
+        "61"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "6 puluhan nilainya 60 dan 0 satuan nilainya 0, sehingga bilangannya adalah 60.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_003",
+      "topic": "Penjumlahan Menyimpan",
+      "prompt": "Hasil dari 27 + 15 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "42",
+        "32",
+        "41",
+        "43"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Satuan: 7 + 5 = 12 (tulis 2, simpan 1 puluhan). Puluhan: 2 + 1 + 1 = 4. Hasilnya 42.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_004",
+      "topic": "Penjumlahan Menyimpan",
+      "prompt": "Hasil dari 38 + 26 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "54",
+        "62",
+        "63",
+        "64"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "8 + 6 = 14 (tulis 4, simpan 1). Lalu 3 + 2 + 1 = 6. Jadi 38 + 26 = 64.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_005",
+      "topic": "Pengurangan Meminjam",
+      "prompt": "Hasil dari 42 - 17 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "35",
+        "26",
+        "25",
+        "24"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pinjam 1 puluhan menjadi 12 - 7 = 5. Puluhan tersisa 3 - 1 = 2. Jadi 42 - 17 = 25.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_006",
+      "topic": "Pengurangan Meminjam",
+      "prompt": "Hasil dari 63 - 28 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "34",
+        "35",
+        "45",
+        "36"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "13 - 8 = 5, lalu puluhan tersisa 5 - 2 = 3. Jadi hasilnya adalah 35.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_007",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Raka memiliki 36 kelereng. Paman memberinya 18 kelereng lagi. Banyak kelereng Raka sekarang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "54",
+        "44",
+        "53",
+        "55"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jumlah kelereng bertambah: 36 + 18 = 54 kelereng.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_008",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Sebuah kotak berisi 50 pensil warna. Sebanyak 16 pensil warna sudah dipakai. Sisa pensil di kotak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "44",
+        "36",
+        "33",
+        "34"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "50 - 16 = 34. Jadi tersisa 34 pensil warna di dalam kotak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_009",
+      "topic": "Penjumlahan Tiga Bilangan",
+      "prompt": "Hasil dari 12 + 8 + 15 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "30",
+        "34",
+        "35",
+        "36"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Hitung dari depan: 12 + 8 = 20, lalu 20 + 15 = 35.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_010",
+      "topic": "Operasi Campuran Sederhana",
+      "prompt": "Hasil dari 30 - 12 + 9 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "27",
+        "26",
+        "18",
+        "28"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "30 - 12 = 18, kemudian 18 + 9 = 27.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_011",
+      "topic": "Pengukuran Panjang",
+      "prompt": "Alat yang paling tepat digunakan untuk mengukur panjang buku tulis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Timbangan",
+        "Penggaris",
+        "Jam dinding",
+        "Termometer"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Penggaris adalah alat ukur panjang untuk benda-benda pendek seperti buku dan pensil.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_012",
+      "topic": "Satuan Panjang",
+      "prompt": "Singkatan dari satuan panjang sentimeter adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kg",
+        "g",
+        "m",
+        "cm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sentimeter disingkat cm, sedangkan meter disingkat m.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_013",
+      "topic": "Satuan Panjang",
+      "prompt": "Panjang 1 meter sama dengan ... sentimeter.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "100",
+        "50",
+        "1.000"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dalam pengukuran panjang, 1 meter (m) = 100 sentimeter (cm).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_014",
+      "topic": "Membandingkan Panjang",
+      "prompt": "Pita merah panjangnya 35 cm. Pita biru panjangnya 48 cm. Selisih panjang kedua pita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "13 cm",
+        "12 cm",
+        "23 cm",
+        "83 cm"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Selisih artinya dikurangi: 48 cm - 35 cm = 13 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_015",
+      "topic": "Menjumlahkan Panjang",
+      "prompt": "Tongkat A panjangnya 24 cm dan tongkat B panjangnya 19 cm. Panjang kedua tongkat jika disambung adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "33 cm",
+        "42 cm",
+        "43 cm",
+        "44 cm"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "24 cm + 19 cm = 43 cm.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_016",
+      "topic": "Bangun Datar",
+      "prompt": "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persegi",
+        "Lingkaran",
+        "Segi lima",
+        "Segitiga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Segitiga mempunyai 3 buah sisi dan 3 buah titik sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_017",
+      "topic": "Bangun Datar",
+      "prompt": "Permukaan uang logam dan roda sepeda berbentuk bangun datar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Lingkaran",
+        "Persegi",
+        "Persegi panjang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Uang logam dan roda sepeda berbentuk bundar atau lingkaran.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_018",
+      "topic": "Sisi dan Sudut",
+      "prompt": "Banyak sisi pada bangun persegi panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Persegi panjang termasuk segi empat sehingga memiliki 4 sisi dan 4 sudut.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_019",
+      "topic": "Ciri Bangun Datar",
+      "prompt": "Bangun datar yang semua 4 sisinya sama panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Lingkaran",
+        "Persegi",
+        "Trapesium"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Persegi memiliki 4 sisi yang sama panjang dan 4 sudut siku-siku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_020",
+      "topic": "Ciri Bangun Datar",
+      "prompt": "Papan tulis di kelas biasanya berbentuk bangun datar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segitiga",
+        "Lingkaran",
+        "Segi lima",
+        "Persegi panjang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Papan tulis memiliki 2 sisi panjang dan 2 sisi pendek yang berhadapan, berbentuk persegi panjang.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_021",
+      "topic": "Pola Gambar",
+      "prompt": "Perhatikan pola bangun: Lingkaran, Segitiga, Lingkaran, Segitiga, Lingkaran, ... Bangun selanjutnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Segitiga",
+        "Persegi",
+        "Persegi panjang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Polanya bergantian antara Lingkaran dan Segitiga. Setelah Lingkaran adalah Segitiga.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_022",
+      "topic": "Segi Banyak",
+      "prompt": "Bangun datar yang mempunyai 5 sisi disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Segi lima",
+        "Segi empat",
+        "Segitiga",
+        "Segi enam"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Nama segi banyak sesuai jumlah sisinya: 5 sisi disebut segi lima.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_023",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Di antara bilangan berikut, manakah yang nilainya paling besar?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "69",
+        "78",
+        "91",
+        "89"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lihat puluhannya: 91 memiliki 9 puluhan, paling besar dibanding 69, 78, dan 89.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_024",
+      "topic": "Soal Cerita Campuran",
+      "prompt": "Di dalam keranjang ada 25 jeruk. Ibu menambah 15 jeruk lagi, lalu dimakan adik 7 jeruk. Sisa jeruk di keranjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32",
+        "34",
+        "35",
+        "33"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "25 + 15 = 40 jeruk. Lalu dimakan 7: 40 - 7 = 33 jeruk.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sas_025",
+      "topic": "Penjumlahan Puluhan",
+      "prompt": "Bilangan yang tepat untuk mengisi ... + 25 = 60 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "25",
+        "35",
+        "45",
+        "30"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "60 - 25 = 35. Jadi 35 + 25 = 60.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

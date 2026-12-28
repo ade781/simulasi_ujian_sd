@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_ppkn_s2_sas_001",
+      "topic": "Negara Kesatuan RI",
+      "prompt": "Nama negara tempat kita tinggal adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Indonesia",
+        "Jepang",
+        "Malaysia",
+        "Singapura"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kita tinggal di Negara Kesatuan Republik Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_002",
+      "topic": "Arah Mata Angin",
+      "prompt": "Jika kita menghadap ke arah matahari terbit (timur), maka arah di belakang kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Utara",
+        "Barat",
+        "Selatan",
+        "Timur"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Timur berlawanan arah dengan barat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_003",
+      "topic": "Lingkungan Sekitar",
+      "prompt": "Wilayah kita Kabupaten Bantul berada di Provinsi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jawa Barat",
+        "Jawa Timur",
+        "Daerah Istimewa Yogyakarta",
+        "Bali"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kabupaten Bantul merupakan salah satu kabupaten di Provinsi Daerah Istimewa Yogyakarta (DIY).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_004",
+      "topic": "Bahasa Persatuan",
+      "prompt": "Bahasa persatuan yang digunakan di seluruh Indonesia adalah bahasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jawa",
+        "Sunda",
+        "Inggris",
+        "Indonesia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bahasa Indonesia adalah bahasa persatuan yang memudahkan semua suku saling berkomunikasi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_005",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Menanam pohon dan merawat bunga membuat lingkungan menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sejuk dan asri",
+        "Panas dan gersang",
+        "Kotor dan bau",
+        "Berdebu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pohon dan tanaman menghasilkan oksigen serta membuat udara menjadi sejuk dan asri.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_006",
+      "topic": "Peduli Lingkungan",
+      "prompt": "Agar tidak terjadi banjir saat hujan, kita tidak boleh membuang sampah ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tempat sampah",
+        "Sungai atau selokan",
+        "Tong daur ulang",
+        "Karung sampah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sampah di sungai atau selokan menyumbat aliran air dan menyebabkan banjir.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_007",
+      "topic": "Gotong Royong",
+      "prompt": "Contoh gotong royong di lingkungan sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengerjakan ulangan bersama-sama",
+        "Bertengkar di halaman",
+        "Membersihkan kelas bersama saat piket",
+        "Menyontek tugas teman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Piket kelas bersama adalah contoh gotong royong yang baik. Ulangan harus dikerjakan sendiri dengan jujur.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_008",
+      "topic": "Gotong Royong",
+      "prompt": "Gotong royong merupakan ciri khas bangsa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Yang suka sendiri",
+        "Yang pemalas",
+        "Yang sombong",
+        "Indonesia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Budaya gotong royong sudah lama menjadi ciri khas masyarakat Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_009",
+      "topic": "Hemat Energi",
+      "prompt": "Jika di siang hari cahaya matahari sudah terang masuk ke kamar, sebaiknya lampu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dimatikan",
+        "Dinyalakan semua",
+        "Dibiarkan menyala",
+        "Ditambah lagi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mematikan lampu saat siang hari membantu menghemat energi listrik.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_010",
+      "topic": "Hari Besar Nasional",
+      "prompt": "Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 Juni",
+        "17 Agustus",
+        "28 Oktober",
+        "10 November"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Indonesia merdeka pada tanggal 17 Agustus 1945.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_011",
+      "topic": "Hari Besar Nasional",
+      "prompt": "Hari Lahir Pancasila diperingati setiap tanggal ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "17 Agustus",
+        "2 Mei",
+        "1 Juni",
+        "21 April"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_012",
+      "topic": "Mengenal Denah Rumah",
+      "prompt": "Gambar sederhana yang menunjukkan letak ruangan di rumah atau sekolah disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Foto",
+        "Poster",
+        "Lukisan",
+        "Denah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Denah adalah gambar sederhana yang membantu kita mengetahui letak suatu tempat atau ruangan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_013",
+      "topic": "Kerukunan",
+      "prompt": "Sila ketiga Pancasila mengajarkan kita untuk menjaga ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Persatuan dan kerukunan",
+        "Pertengkaran",
+        "Permusuhan",
+        "Rasa egois"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Persatuan Indonesia mengajak kita hidup rukun dan bersatu dengan semua orang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_014",
+      "topic": "Sikap Toleransi",
+      "prompt": "Teman kita merayakan hari raya agamanya. Sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengganggunya",
+        "Ikut senang dan menghormatinya",
+        "Mengejeknya",
+        "Tidak mau menyapanya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghormati hari raya teman yang berbeda agama menunjukkan sikap toleransi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_015",
+      "topic": "Perilaku Terpuji",
+      "prompt": "Saat berbicara kepada orang yang lebih tua, kita harus menggunakan bahasa yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasar",
+        "Keras dan membentak",
+        "Sopan dan santun",
+        "Mengejek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Berbicara sopan kepada orang yang lebih tua menunjukkan rasa hormat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_016",
+      "topic": "Aturan Lalu Lintas",
+      "prompt": "Saat dibonceng ayah naik sepeda motor, kita wajib memakai ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Topi pantai",
+        "Kacamata renang",
+        "Payung",
+        "Helm"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Helm melindungi kepala kita agar aman saat berkendara di jalan raya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_017",
+      "topic": "Menjaga Kebersihan",
+      "prompt": "Setelah bermain di taman umum, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan sampah bekas makanan kita",
+        "Meninggalkan sampah di bangku",
+        "Memetik semua bunga",
+        "Merusak ayunan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Fasilitas umum harus dijaga bersama agar tetap bersih dan nyaman digunakan semua orang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_018",
+      "topic": "Simbol Pancasila",
+      "prompt": "Pasangan simbol sila ke-4 Pancasila yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang",
+        "Kepala Banteng",
+        "Rantai",
+        "Padi dan Kapas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila ke-1 bintang, ke-2 rantai, ke-3 pohon beringin, ke-4 kepala banteng, ke-5 padi dan kapas.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_019",
+      "topic": "Penerapan Sila ke-4",
+      "prompt": "Saat teman sedang menyampaikan pendapat dalam diskusi kelas, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyelanya terus",
+        "Menertawakannya",
+        "Mendengarkan dengan baik",
+        "Bermain sendiri"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mendengarkan pendapat teman adalah wujud sikap menghargai saat bermusyawarah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_020",
+      "topic": "Menjaga Kesehatan",
+      "prompt": "Menjaga kebersihan diri dengan mandi dua kali sehari dan menggosok gigi adalah bentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rasa malas",
+        "Pemborosan air",
+        "Permainan",
+        "Merawat diri dan bersyukur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Merawat kesehatan tubuh sendiri adalah wujud syukur kepada Tuhan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_021",
+      "topic": "Keberagaman",
+      "prompt": "Walaupun berbeda suku bangsa, kita semua tetap bersatu sebagai bangsa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Indonesia",
+        "Asing",
+        "Sendiri-sendiri",
+        "Terpisah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semua suku bangsa di Indonesia adalah bagian dari satu bangsa, yaitu bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_022",
+      "topic": "Peduli Sesama",
+      "prompt": "Saat ada teman yang sedang sakit, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengajaknya berlari",
+        "Mendoakan agar cepat sembuh",
+        "Mengejeknya",
+        "Tidak peduli"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mendoakan dan menjenguk teman yang sakit menunjukkan kepedulian dan kasih sayang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_023",
+      "topic": "Aturan di Rumah",
+      "prompt": "Contoh sikap patuh kepada aturan di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain hingga lupa waktu",
+        "Tidak mau membereskan mainan",
+        "Belajar terlebih dahulu sebelum bermain",
+        "Berteriak di dalam rumah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mendahulukan belajar sebelum bermain menunjukkan disiplin dan tanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_024",
+      "topic": "Penerapan Sila ke-5",
+      "prompt": "Berbagi kue dengan adik secara sama banyak menunjukkan sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pelit",
+        "Egois",
+        "Marah",
+        "Adil"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membagi sama rata sesuai porsi adalah contoh bersikap adil.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sas_025",
+      "topic": "Cinta Tanah Air",
+      "prompt": "Sikap seorang siswa yang menunjukkan cinta tanah air di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengikuti upacara bendera dengan tertib",
+        "Mencoret dinding sekolah",
+        "Membuang sampah sembarangan",
+        "Datang terlambat setiap hari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengikuti upacara dengan khidmat dan rajin belajar adalah wujud cinta tanah air bagi pelajar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

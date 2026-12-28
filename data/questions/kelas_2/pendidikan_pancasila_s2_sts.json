@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_ppkn_s2_sts_001",
+      "topic": "Identitas Diri",
+      "prompt": "Hal yang termasuk identitas diri seseorang saat berkenalan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nama lengkap, umur, dan alamat rumah",
+        "Jumlah pohon di halaman sekolah",
+        "Harga tas milik teman",
+        "Warna meja di kantin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Identitas diri adalah keterangan mengenai diri kita sendiri, seperti nama, umur, dan tempat tinggal.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_002",
+      "topic": "Cara Berkenalan",
+      "prompt": "Saat berkenalan dengan teman baru di sekolah, sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang muka dan diam saja",
+        "Tersenyum ramah dan menyebutkan nama dengan jelas",
+        "Mengejek warna bajunya",
+        "Berbicara sambil membentak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berkenalan dengan ramah membuat teman baru merasa senang dan diterima.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_003",
+      "topic": "Perbedaan Hobi",
+      "prompt": "Andi suka bermain sepak bola, sedangkan Budi suka membaca buku. Sikap yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling mengejek hobi masing-masing",
+        "Memaksa Budi ikut bermain bola",
+        "Saling menghargai hobi masing-masing",
+        "Tidak mau berteman lagi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap orang punya hobi berbeda. Kita harus saling menghargai perbedaan tersebut.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_004",
+      "topic": "Ciri Fisik",
+      "prompt": "Setiap teman memiliki ciri fisik yang berbeda, seperti tinggi badan atau warna kulit. Sikap kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memilih teman yang wajahnya sama saja",
+        "Mengejek teman yang lebih pendek",
+        "Menjauhi teman yang berbeda",
+        "Berteman baik dengan siapa saja tanpa membedakan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Perbedaan ciri fisik adalah anugerah Tuhan, sehingga kita tidak boleh mengejek teman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_005",
+      "topic": "Keberagaman Agama",
+      "prompt": "Hari raya umat beragama Islam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Idulfitri",
+        "Natal",
+        "Nyepi",
+        "Waisak"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Idulfitri dan Iduladha adalah hari raya umat Islam.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_006",
+      "topic": "Keberagaman Agama",
+      "prompt": "Tempat ibadah umat beragama Kristen dan Katolik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masjid",
+        "Gereja",
+        "Pura",
+        "Vihara"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Umat Kristen dan Katolik beribadah di gereja.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_007",
+      "topic": "Keberagaman Agama",
+      "prompt": "Umat Hindu merayakan hari raya Nyepi dan biasanya beribadah di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masjid",
+        "Gereja",
+        "Pura",
+        "Klenteng"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tempat ibadah umat Hindu disebut pura.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_008",
+      "topic": "Keberagaman Agama",
+      "prompt": "Jumlah agama yang diakui secara resmi di Indonesia ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ada 6 agama resmi di Indonesia: Islam, Kristen, Katolik, Hindu, Buddha, dan Konghucu.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_009",
+      "topic": "Toleransi Beragama",
+      "prompt": "Ketika temanmu yang berbeda agama sedang merayakan hari rayanya, sikap yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghormati dan tidak mengganggu",
+        "Membuat keributan di depan rumahnya",
+        "Menertawakan cara ibadahnya",
+        "Melarangnya beribadah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sikap saling menghormati antarumat beragama disebut toleransi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_010",
+      "topic": "Bahasa Daerah",
+      "prompt": "Bahasa daerah yang banyak digunakan oleh masyarakat di Bantul dan Yogyakarta adalah bahasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batak",
+        "Jawa",
+        "Bali",
+        "Bugis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Masyarakat Yogyakarta dan Bantul menggunakan bahasa Jawa sebagai bahasa daerah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_011",
+      "topic": "Bahasa Persatuan",
+      "prompt": "Meskipun Indonesia memiliki banyak bahasa daerah, bahasa persatuan kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bahasa Inggris",
+        "Bahasa Jawa",
+        "Bahasa Indonesia",
+        "Bahasa Sunda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bahasa Indonesia digunakan agar seluruh rakyat dari berbagai daerah bisa saling memahami.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_012",
+      "topic": "Sopan Santun Daerah",
+      "prompt": "Dalam bahasa Jawa di Yogyakarta, ucapan sopan 'matur nuwun' memiliki arti ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selamat pagi",
+        "Maaf",
+        "Permisi",
+        "Terima kasih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Matur nuwun' dalam bahasa Jawa berarti terima kasih.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_013",
+      "topic": "Makanan Tradisional",
+      "prompt": "Makanan khas tradisional dari Yogyakarta yang terbuat dari nangka muda adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gudeg",
+        "Rendang",
+        "Pempek",
+        "Papeda"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gudeg adalah makanan khas Yogyakarta yang terkenal dengan rasa manis gurih dari nangka muda.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_014",
+      "topic": "Keberagaman di Rumah",
+      "prompt": "Di rumah, Ayah suka makan pedas sedangkan Adik suka makan manis. Sikap keluarga yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik harus dipaksa makan pedas",
+        "Saling menghargai selera makanan masing-masing",
+        "Ayah tidak boleh makan di rumah",
+        "Semua harus makan yang tidak disukai"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghargai perbedaan kesukaan di rumah membuat keluarga tetap rukun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_015",
+      "topic": "Keberagaman Suku",
+      "prompt": "Di kelas terdapat teman yang berasal dari suku Jawa, Sunda, dan Batak. Mereka semua adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Musuh yang harus dijauhi",
+        "Orang asing",
+        "Satu saudara sebangsa Indonesia",
+        "Tidak boleh bermain bersama"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sesuai semboyan Bhinneka Tunggal Ika, walau berbeda suku kita tetap satu bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_016",
+      "topic": "Tidak Mengejek Teman",
+      "prompt": "Memanggil teman dengan nama ejekan yang buruk adalah perbuatan yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sangat lucu dan baik",
+        "Harus ditiru setiap hari",
+        "Membuat teman bangga",
+        "Tidak boleh dilakukan karena menyakiti perasaan teman"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kita harus memanggil teman dengan nama baiknya agar tidak menyakiti perasaannya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_017",
+      "topic": "Manfaat Keberagaman",
+      "prompt": "Salah satu manfaat memiliki teman dari berbagai daerah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menambah wawasan tentang budaya dan bahasa daerah lain",
+        "Membuat kelas sering bertengkar",
+        "Sulit diajak kerja sama",
+        "Menjadi sombong sendiri"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berteman lintas daerah membuat kita belajar hal baru tentang adat, lagu, dan makanan Nusantara.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_018",
+      "topic": "Keberagaman Jenis Kelamin",
+      "prompt": "Saat bekerja kelompok, siswa laki-laki dan perempuan sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling menyuruh saja",
+        "Bekerja sama membagi tugas dengan adil",
+        "Tidak mau duduk satu meja",
+        "Hanya siswa perempuan yang bekerja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Siswa laki-laki dan perempuan setara dan harus bekerja sama dengan adil.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_019",
+      "topic": "Identitas Keluarga",
+      "prompt": "Orang yang melahirkan dan merawat kita sejak kecil di dalam keluarga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Paman",
+        "Tetangga",
+        "Ibu",
+        "Kakek"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ibu adalah orang tua yang melahirkan dan penuh kasih merawat kita.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_020",
+      "topic": "Menghormati Perbedaan",
+      "prompt": "Jika temanmu membawa bekal makanan khas daerahnya yang belum pernah kamu lihat, sikap yang sopan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyebut makanannya menjijikkan",
+        "Membuang bekal teman",
+        "Menertawakannya di depan kelas",
+        "Menghargai dan boleh bertanya dengan ramah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jangan pernah menghina makanan orang lain. Menghargai makanan khas teman menunjukkan sikap santun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_021",
+      "topic": "Kerukunan",
+      "prompt": "Hidup rukun di sekolah akan membuat kegiatan belajar menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aman, damai, dan menyenangkan",
+        "Menakutkan",
+        "Membosankan",
+        "Penuh pertengkaran"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kerukunan membuat suasana kelas nyaman sehingga belajar menjadi lebih fokus.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_022",
+      "topic": "Keberagaman Agama",
+      "prompt": "Hari raya Waisak dirayakan oleh umat beragama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hindu",
+        "Buddha",
+        "Islam",
+        "Kristen"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Waisak adalah hari raya umat Buddha yang biasanya dirayakan di vihara atau candi seperti Borobudur.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_023",
+      "topic": "Identitas Diri",
+      "prompt": "Memiliki cita-cita yang berbeda dengan teman adalah hal yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dilarang oleh sekolah",
+        "Memalukan",
+        "Wajar dan baik",
+        "Membuat permusuhan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap anak boleh memiliki cita-cita sendiri sesuai minat dan bakatnya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_024",
+      "topic": "Budaya Lokal",
+      "prompt": "Kerajinan gerabah yang terkenal dari Kabupaten Bantul dibuat di desa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malioboro",
+        "Ubud",
+        "Kuta",
+        "Kasongan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kasongan di Kabupaten Bantul terkenal sebagai desa wisata sentra kerajinan gerabah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s2_sts_025",
+      "topic": "Semboyan Negara",
+      "prompt": "Arti dari semboyan 'Bersatu kita teguh, bercerai kita runtuh' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jika kita bersatu kita menjadi kuat",
+        "Lebih baik bekerja sendiri-sendiri",
+        "Persatuan tidak terlalu penting",
+        "Bertengkar membuat kita hebat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Persatuan membuat kita kuat menghadapi tantangan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

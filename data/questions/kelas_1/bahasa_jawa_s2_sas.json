@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bjw_s2_sas_001",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Yen pamitan arep budhal sekolah marang ibu, kita ngomong 'Bu, kula nyuwun pamit badhe ...'.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kesah sekolah",
+        "Sare",
+        "Dhahar",
+        "Siram"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Kesah' (basa krama kanggo awake dhewe) tegese pergi/berangkat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_002",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Basa kramane 'adus' (mandi) kanggo simbah yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dhahar",
+        "Siram",
+        "Sare",
+        "Mirsani"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Siram' iku basa krama alus kanggo adus tumrap wong sing luwih tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_003",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Tembung 'ngombe' ing basa krama alus kanggo bapak yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tindak",
+        "Mireng",
+        "Ngunjuk",
+        "Maca"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Ngunjuk' tegese minum kanggo wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_004",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Basa kramane 'omah' (rumah) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sekolah",
+        "Peken",
+        "Segara",
+        "Griya / dalem"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Griya' utawa 'dalem' iku basa kramane omah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_005",
+      "topic": "Sapaan",
+      "prompt": "Nalika ketemu kanca ing wayah sore, sapaan sing pas yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng sonten",
+        "Sugeng enjang",
+        "Sugeng siyang",
+        "Sugeng ndalu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Sugeng sonten' tegese selamat sore.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_006",
+      "topic": "Sapaan",
+      "prompt": "'Sugeng ndalu' diucapake nalika wayah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Esuk",
+        "Bengi",
+        "Awan",
+        "Sore"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Sugeng ndalu' tegese selamat malam.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_007",
+      "topic": "Panganan Tradisional",
+      "prompt": "Panganan khas saka Bantul, DIY, sing digawe saka tela (ketela) lan enak dipangan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pizza",
+        "Burger",
+        "Geplak utawa thiwul",
+        "Sushi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Geplak (saka klapa lan gula) lan thiwul (saka tela) iku panganan khas Bantul.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_008",
+      "topic": "Tembang Dolanan",
+      "prompt": "Ing tembang 'Gundhul-Gundhul Pacul', tembung 'nyunggi' tegese nggawa barang ing dhuwur ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tangan",
+        "Sikil",
+        "Geger",
+        "Sirah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Nyunggi' tegese nggawa barang (kaya wakul) ing dhuwur sirah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_009",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang dolanan 'Cublak-Cublak Suweng' lumrahe ditembangake nalika bocah-bocah lagi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dolanan bareng kanca",
+        "Sinau matematika",
+        "Turu awan",
+        "Lunga menyang pasar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Cublak-Cublak Suweng' iku tembang dolanan tradisional Jawa sing nyenengake.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_010",
+      "topic": "Tembang Dolanan",
+      "prompt": "Ing tembang 'Menthog-Menthog', mlakune menthog digambarake kaya wong sing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cepet banget",
+        "Megal-megol",
+        "Mlumpat-mlumpat",
+        "Mabur"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lirik tembang Menthog-Menthog nyebutake mlakune 'megal-megol' gawe guyu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_011",
+      "topic": "Wewenang & Piranti Sekolah",
+      "prompt": "Piranti ing kelas sing gunane kanggo nulis ing buku yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sapu",
+        "Suling",
+        "Potelot (pensil)",
+        "Payung"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Potelot' yaiku sebutan basa Jawa kanggo pensil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_012",
+      "topic": "Wewenang & Piranti Sekolah",
+      "prompt": "Papan kanggo sinau bareng ibu utawa bapak guru diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Peken",
+        "Sawah",
+        "Kali",
+        "Sekolahan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sekolahan iku panggonan siswa sinau karo bapak/ibu guru.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_013",
+      "topic": "Kewan",
+      "prompt": "Kewan sing bisa mabur lan duwe swiwi ing basa Jawa yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Manuk",
+        "Iwak",
+        "Ula",
+        "Kucing"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Manuk' (basa krama: peksi) tegese burung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_014",
+      "topic": "Kewan",
+      "prompt": "Kewan 'iwak' uripe ana ing ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Watu",
+        "Banyu",
+        "Wit",
+        "Awan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Iwak' tegese ikan, uripe ing banyu (kali, blumbang, utawa segara).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_015",
+      "topic": "Kewan",
+      "prompt": "Anak pitik ing basa Jawa diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Belo",
+        "Cemeng",
+        "Kuthuk",
+        "Pedhet"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Anak pitik (anak ayam) diarani kuthuk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_016",
+      "topic": "Tuwuhan",
+      "prompt": "Bagian wit sing wernane ijo lan kanggo nangkep cahya srengenge yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Oyod",
+        "Woh",
+        "Kembang",
+        "Godhong"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Godhong' tegese daun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_017",
+      "topic": "Tuwuhan",
+      "prompt": "Woh 'gedhang' ing basa Indonesia tegese ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pisang",
+        "Jeruk",
+        "Apel",
+        "Semangka"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Gedhang' tegese buah pisang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_018",
+      "topic": "Dina",
+      "prompt": "Sawise dina Senin yaiku dina ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rebo",
+        "Selasa",
+        "Kemis",
+        "Minggu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutane dina: Senin, Selasa, Rebo, Kemis, Jumat, Setu, Minggu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_019",
+      "topic": "Dina",
+      "prompt": "Dina sing biasane libur sekolah yaiku dina ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Senin",
+        "Rebo",
+        "Minggu",
+        "Kemis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dina Minggu (basa Jawa: Ahad) biasane libur sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_020",
+      "topic": "Karesikan",
+      "prompt": "Supaya omah resik lan ora reged, jogan (lantai) kudu disapu nganggo ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sendhok",
+        "Bantal",
+        "Buku",
+        "Sapu duk"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sapu duk (sapu ijuk) digunakake kanggo nyapu jogan ing njero omah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_021",
+      "topic": "Kosok Balen",
+      "prompt": "Kosok balene (lawan kata) tembung 'gedhe' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cilik",
+        "Dhuwur",
+        "Dawa",
+        "Abot"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Gedhe' tegese besar, kosok balene 'cilik' (kecil).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_022",
+      "topic": "Kosok Balen",
+      "prompt": "Kosok balene tembung 'resik' (bersih) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apik",
+        "Reged",
+        "Rapi",
+        "Wangi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Reged' tegese kotor, kosok balene 'resik' (bersih).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_023",
+      "topic": "Rasa",
+      "prompt": "Gula pasir rasane legi. Dene uyah (garam) rasane ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pait",
+        "Kecut",
+        "Asin",
+        "Pedhes"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Uyah (garam) rasane asin, dene gula rasane legi (manis).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_024",
+      "topic": "Budi Pekerti",
+      "prompt": "Marang bapak, ibu, lan guru, bocah sing becik kudu tansah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mbantah",
+        "Ngeyel",
+        "Nesu",
+        "Bekti lan ngurmati"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bocah sing utama tansah bekti, sopan, lan ngurmati wong tuwa sarta guru.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s2_sas_025",
+      "topic": "Unggah-ungguh",
+      "prompt": "Nalika ibu guru dhawuh (ngendika), siswa kudu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ngrungokake kanthi tenang",
+        "Rame dhewe",
+        "Turu ing meja",
+        "Mlayu metu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ngrungokake guru kanthi tenang nuduhake rasa hormat lan supaya gampang mudheng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
+    }
+  ]
+}

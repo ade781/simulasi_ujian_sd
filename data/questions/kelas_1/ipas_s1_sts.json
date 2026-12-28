@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_ipas_s1_sts_001",
+      "topic": "Pancaindra",
+      "prompt": "Bagian tubuh yang kita gunakan untuk melihat buku cerita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Telinga",
+        "Hidung",
+        "Kulit"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mata adalah indra penglihatan yang membantu kita melihat benda dan membaca buku.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_002",
+      "topic": "Pancaindra",
+      "prompt": "Saat ibu memanggil nama kita, bagian tubuh yang menangkap suara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lidah",
+        "Telinga",
+        "Mata",
+        "Tangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Telinga berfungsi sebagai indra pendengaran untuk mendengar suara di sekitar kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_003",
+      "topic": "Pancaindra",
+      "prompt": "Wangi bunga melati di halaman rumah dapat kita cium menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Telinga",
+        "Hidung",
+        "Kaki"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Hidung adalah indra penciuman yang digunakan untuk mencium berbagai aroma.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_004",
+      "topic": "Pancaindra",
+      "prompt": "Rasa manis pada buah mangga dapat kita rasakan dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gigi",
+        "Bibir",
+        "Pipi",
+        "Lidah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lidah adalah indra pengecap yang membantu kita membedakan rasa manis, asam, asin, dan pahit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_005",
+      "topic": "Pancaindra",
+      "prompt": "Halus atau kasarnya permukaan batu dapat dirasakan oleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kulit",
+        "Hidung",
+        "Telinga",
+        "Mata"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kulit adalah indra peraba yang membuat kita bisa merasakan panas, dingin, halus, dan kasar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_006",
+      "topic": "Bagian Tubuh",
+      "prompt": "Jumlah jari pada kedua tangan kita jika digabung adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lima",
+        "Sepuluh",
+        "Delapan",
+        "Enam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tangan kanan memiliki 5 jari dan tangan kiri memiliki 5 jari, jadi semuanya ada 10 jari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_007",
+      "topic": "Merawat Tubuh",
+      "prompt": "Agar gigi tetap bersih dan tidak berlubang, kita sebaiknya menggosok gigi secara teratur menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sabun mandi",
+        "Sampo",
+        "Sikat dan pasta gigi",
+        "Handuk basah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sikat dan pasta gigi membantu membersihkan sisa makanan yang menempel di gigi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_008",
+      "topic": "Merawat Tubuh",
+      "prompt": "Sebelum makan, kita harus mencuci tangan dengan air mengalir dan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Minyak goreng",
+        "Bedak",
+        "Pasta gigi",
+        "Sabun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan pakai sabun membantu membunuh kuman agar perut tidak sakit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_009",
+      "topic": "Merawat Tubuh",
+      "prompt": "Untuk membersihkan rambut yang kotor dan berkeringat, kita menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampo",
+        "Pasta gigi",
+        "Sabun cuci piring",
+        "Pemotong kuku"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sampo khusus dibuat untuk membersihkan rambut dan kulit kepala kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_010",
+      "topic": "Merawat Tubuh",
+      "prompt": "Kebiasaan membaca sambil tiduran di tempat yang gelap dapat membuat ... cepat lelah dan sakit.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaki",
+        "Mata",
+        "Telinga",
+        "Hidung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kita harus membaca di tempat yang terang dan duduk tegak agar mata tetap sehat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_011",
+      "topic": "Identitas Diri",
+      "prompt": "Saat berkenalan dengan teman baru di sekolah, hal pertama yang sopan kita sebutkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Uang saku",
+        "Isi lemari baju",
+        "Nama lengkap atau panggilan",
+        "Harga sepatu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saat berkenalan, kita menyebutkan nama dengan ramah agar teman baru bisa memanggil kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_012",
+      "topic": "Keluarga",
+      "prompt": "Ayah, ibu, kakak, dan adik tinggal bersama di dalam satu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasar",
+        "Terminal",
+        "Hutan",
+        "Rumah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rumah adalah tempat tinggal dan berkumpulnya keluarga dengan aman dan nyaman.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_013",
+      "topic": "Keluarga",
+      "prompt": "Ibu dari ayah atau ibu kita biasa kita panggil ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nenek",
+        "Kakek",
+        "Paman",
+        "Adik"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Orang tua perempuan dari ayah atau ibu kita disebut nenek (atau simbah putri dalam bahasa Jawa).",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_014",
+      "topic": "Keluarga",
+      "prompt": "Jika ibu sedang kerepotan membereskan mainan di ruang tamu, sikap kita yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pergi tidur",
+        "Ikut membantu merapikan",
+        "Menonton televisi saja",
+        "Menambah mainan berserakan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membantu orang tua merapikan mainan membuat pekerjaan lebih ringan dan rumah jadi rapi.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_015",
+      "topic": "Lingkungan Rumah",
+      "prompt": "Bagian rumah yang digunakan untuk memasak makanan disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kamar mandi",
+        "Kamar tidur",
+        "Dapur",
+        "Garasi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dapur adalah ruangan di rumah tempat ayah atau ibu memasak dan menyiapkan makanan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_016",
+      "topic": "Lingkungan Rumah",
+      "prompt": "Rumah yang sehat memiliki ... agar udara segar dan cahaya matahari dapat masuk.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atap bocor",
+        "Tumpukan sampah",
+        "Dinding penuh debu",
+        "Jendela dan ventilasi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jendela dan ventilasi memungkinkan udara berganti dan sinar matahari masuk supaya rumah tidak lembap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_017",
+      "topic": "Lingkungan Sekolah",
+      "prompt": "Tempat kita meminjam dan membaca berbagai buku cerita di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Perpustakaan",
+        "Kantin",
+        "Lapangan",
+        "Toilet"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Perpustakaan adalah ruangan yang menyediakan banyak buku untuk dibaca dan dipinjam siswa.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_018",
+      "topic": "Lingkungan Sekolah",
+      "prompt": "Saat melihat sampah bungkus jajan tergeletak di lantai kelas, kita harus membuangnya ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Laci meja",
+        "Tempat sampah",
+        "Pot bunga",
+        "Bawah kursi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah di tempat sampah membuat kelas tetap bersih, rapi, dan nyaman dipakai belajar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_019",
+      "topic": "Benda Hidup dan Tak Hidup",
+      "prompt": "Manakah di bawah ini yang termasuk benda hidup (makhluk hidup)?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pensil",
+        "Kursi kayu",
+        "Kucing",
+        "Sepatu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kucing adalah makhluk hidup karena bisa bernapas, makan, bergerak sendiri, dan tumbuh besar.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_020",
+      "topic": "Benda Hidup dan Tak Hidup",
+      "prompt": "Benda berikut yang termasuk benda tak hidup adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pohon pisang",
+        "Burung pipit",
+        "Ikan mas",
+        "Penghapus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Penghapus tidak bernapas, tidak makan, dan tidak bisa tumbuh besar sehingga disebut benda tak hidup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_021",
+      "topic": "Hewan di Sekitar",
+      "prompt": "Hewan yang biasa dipelihara di rumah dan bersuara 'meong' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kucing",
+        "Ayam",
+        "Sapi",
+        "Kambing"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kucing adalah hewan peliharaan yang bersuara 'meong'.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_022",
+      "topic": "Tumbuhan di Sekitar",
+      "prompt": "Agar tanaman di pot depan rumah tidak layu, kita harus rutin ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencabut daunnya",
+        "Menyiramnya dengan air",
+        "Menyimpannya di dalam lemari",
+        "Menutupnya dengan plastik"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tanaman membutuhkan air dan cahaya matahari agar tumbuh subur dan tidak layu.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_023",
+      "topic": "Waktu Siang dan Malam",
+      "prompt": "Benda langit yang bersinar terang pada siang hari sehingga bumi terasa hangat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan",
+        "Bintang",
+        "Matahari",
+        "Pelangi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Matahari terbit di pagi hari dan menyinari bumi sepanjang siang.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_024",
+      "topic": "Waktu Siang dan Malam",
+      "prompt": "Kegiatan yang biasanya kita lakukan pada malam hari sebelum tidur adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berangkat ke sekolah",
+        "Menjemur baju",
+        "Bermain layang-layang",
+        "Menggosok gigi dan berdoa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sebelum tidur malam, sebaiknya kita menggosok gigi dan berdoa agar tidur nyenyak.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s1_sts_025",
+      "topic": "Cuaca",
+      "prompt": "Jika kita harus keluar rumah saat turun hujan, benda yang kita bawa agar tidak basah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Payung atau jas hujan",
+        "Kipas angin",
+        "Kacamata hitam",
+        "Topi pantai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Payung atau jas hujan melindungi tubuh kita supaya tidak basah terkena air hujan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

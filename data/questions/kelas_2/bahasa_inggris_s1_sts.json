@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bing_s1_sts_001",
+      "topic": "Greetings",
+      "prompt": "If you meet your teacher in the morning, you say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Good morning",
+        "Good night",
+        "Good bye",
+        "Good evening"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Good morning' artinya selamat pagi, diucapkan saat bertemu orang di pagi hari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_002",
+      "topic": "Greetings",
+      "prompt": "Rani: \"How are you today?\" Budi: \"I am ..., thank you.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ten",
+        "fine",
+        "blue",
+        "apple"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Untuk menjawab pertanyaan kabar 'How are you?', kita bisa mengatakan 'I am fine, thank you' (Saya baik-baik saja, terima kasih).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_003",
+      "topic": "Introduction",
+      "prompt": "Siti: \"What is your name?\" Edo: \"... name is Edo.\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "You",
+        "Her",
+        "My",
+        "It"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'My name is Edo' artinya nama saya Edo.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_004",
+      "topic": "Fruits",
+      "prompt": "The English word for 'pisang' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apple",
+        "Mango",
+        "Orange",
+        "Banana"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Banana artinya pisang, apple artinya apel, mango artinya mangga, dan orange artinya jeruk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_005",
+      "topic": "Fruits",
+      "prompt": "I like eating red ... . It is sweet and crunchy.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "apple",
+        "banana",
+        "guava",
+        "avocado"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Apple (apel) sering berwarna merah dan rasanya manis serta renyah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_006",
+      "topic": "Fruits",
+      "prompt": "Do you like watermelon? 'Watermelon' in Indonesian means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melon",
+        "Semangka",
+        "Pepaya",
+        "Nanas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Watermelon artinya semangka yang berair dan segar.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_007",
+      "topic": "Numbers",
+      "prompt": "Ten plus two equals ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Eleven",
+        "Thirteen",
+        "Twelve",
+        "Fourteen"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "10 + 2 = 12. Angka 12 dalam bahasa Inggris disebut 'twelve'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_008",
+      "topic": "Numbers",
+      "prompt": "The number after fourteen (14) is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Twelve",
+        "Thirteen",
+        "Sixteen",
+        "Fifteen"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan angka: thirteen (13), fourteen (14), fifteen (15), sixteen (16).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_009",
+      "topic": "Numbers",
+      "prompt": "'Twenty' in Indonesian is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dua puluh",
+        "Dua belas",
+        "Tiga puluh",
+        "Sepuluh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Twenty artinya dua puluh (20).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_010",
+      "topic": "Colors",
+      "prompt": "The color of the sky on a sunny day is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Red",
+        "Blue",
+        "Black",
+        "Brown"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Langit saat cerah berwarna biru, dalam bahasa Inggris disebut 'blue'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_011",
+      "topic": "Colors",
+      "prompt": "Leaves on the tree are usually ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Purple",
+        "Pink",
+        "Green",
+        "White"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Daun pada pohon biasanya berwarna hijau, yaitu 'green'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_012",
+      "topic": "Things in the Classroom",
+      "prompt": "We use a ... to write on a notebook.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bag",
+        "chair",
+        "ruler",
+        "pencil"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pencil artinya pensil, digunakan untuk menulis di buku tulis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_013",
+      "topic": "Things in the Classroom",
+      "prompt": "I put my books and pencil case inside my ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bag",
+        "eraser",
+        "board",
+        "table"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bag artinya tas, tempat kita menyimpan buku dan kotak pensil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_014",
+      "topic": "Things in the Classroom",
+      "prompt": "'Eraser' in Indonesian means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penggaris",
+        "Penghapus",
+        "Papan tulis",
+        "Meja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Eraser artinya penghapus.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_015",
+      "topic": "Things in the Classroom",
+      "prompt": "There is a ... on the wall. The teacher writes on it.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "chair",
+        "shoe",
+        "whiteboard",
+        "pencil"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Whiteboard adalah papan tulis putih tempat guru menulis pelajaran.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_016",
+      "topic": "Likes and Dislikes",
+      "prompt": "I ... mango. It is my favorite fruit.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "am",
+        "read",
+        "sleep",
+        "like"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'I like mango' artinya saya suka mangga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_017",
+      "topic": "Likes and Dislikes",
+      "prompt": "Teacher: \"Do you like oranges?\" Dita: \"Yes, I ...\"",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "do",
+        "am",
+        "is",
+        "are"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pertanyaan 'Do you like ...?' dijawab 'Yes, I do' (jika suka) atau 'No, I don't' (jika tidak suka).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_018",
+      "topic": "Parts of Body",
+      "prompt": "I have two ... to see.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ears",
+        "eyes",
+        "noses",
+        "mouths"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Eyes artinya mata, digunakan untuk melihat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_019",
+      "topic": "Parts of Body",
+      "prompt": "The English word for 'telinga' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hand",
+        "Foot",
+        "Ear",
+        "Hair"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ear artinya telinga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_020",
+      "topic": "Counting Objects",
+      "prompt": "If there are three pencils and you add four pencils, you have ... pencils.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "five",
+        "six",
+        "eight",
+        "seven"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Three (3) + four (4) = seven (7).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_021",
+      "topic": "Polite Expressions",
+      "prompt": "When your friend lends you a pencil, you say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Thank you",
+        "I am sorry",
+        "Good night",
+        "Sit down"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Thank you' artinya terima kasih, diucapkan saat menerima bantuan dari orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_022",
+      "topic": "Polite Expressions",
+      "prompt": "If you drop your friend's book by mistake, you say ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Good morning",
+        "I am sorry",
+        "Thank you",
+        "Hello"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'I am sorry' artinya saya minta maaf.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_023",
+      "topic": "Classroom Commands",
+      "prompt": "When the teacher says \"Open your book\", you should ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "close your book",
+        "stand up",
+        "open your book",
+        "go home"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Open your book' artinya bukalah bukumu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_024",
+      "topic": "Numbers",
+      "prompt": "How many fingers do you have on both hands?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Five",
+        "Seven",
+        "Eight",
+        "Ten"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kedua tangan kita memiliki sepuluh jari, yaitu 'ten'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s1_sts_025",
+      "topic": "Farewell",
+      "prompt": "When school finishes and you go home, you say \"...\" to your friends.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Goodbye",
+        "Good morning",
+        "Thank you",
+        "How are you"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Goodbye' artinya selamat tinggal atau sampai jumpa, diucapkan saat berpisah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

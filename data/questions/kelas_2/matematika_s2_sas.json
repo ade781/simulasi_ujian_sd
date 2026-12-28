@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_mtk_s2_sas_001",
+      "topic": "Pecahan Sederhana",
+      "prompt": "Sebuah kue dipotong menjadi 2 bagian sama besar. Setiap bagian nilainya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "2/2"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Satu benda dibagi menjadi 2 bagian sama besar, maka tiap bagian adalah setengah atau 1/2.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_002",
+      "topic": "Pecahan Sederhana",
+      "prompt": "Lambang pecahan seperempat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/2",
+        "1/4",
+        "1/3",
+        "4/1"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Seperempat berarti 1 bagian dari 4 bagian yang sama besar, ditulis 1/4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_003",
+      "topic": "Pecahan dari Kumpulan",
+      "prompt": "Setengah dari 8 buah apel adalah ... apel.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setengah (1/2) dari 8 artinya 8 dibagi 2 = 4 apel.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_004",
+      "topic": "Pecahan dari Kumpulan",
+      "prompt": "Seperempat (1/4) dari 12 butir kelereng adalah ... kelereng.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "4",
+        "6",
+        "3"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "1/4 dari 12 artinya 12 dibagi 4 = 3 butir kelereng.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_005",
+      "topic": "Pecahan Sederhana",
+      "prompt": "Ibu memotong semangka menjadi 4 bagian sama besar. Satu potong dimakan Budi. Bagian yang dimakan Budi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "3/4"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "1 bagian dari 4 potongan sama besar disebut seperempat (1/4).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_006",
+      "topic": "Membaca Jam",
+      "prompt": "Jika jarum pendek menunjuk angka 7 dan jarum panjang menunjuk angka 12, maka jam menunjukkan pukul ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12.07",
+        "07.00",
+        "07.12",
+        "07.30"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jarum panjang di angka 12 berarti tepat. Jarum pendek di angka 7 berarti pukul 07.00.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_007",
+      "topic": "Membaca Jam",
+      "prompt": "Jarum pendek di antara angka 8 dan 9, sedangkan jarum panjang menunjuk angka 6. Jam menunjukkan pukul ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "08.00",
+        "09.30",
+        "08.30",
+        "06.08"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jarum panjang di angka 6 berarti lewat 30 menit (setengah). Jadi pukul 08.30 atau setengah sembilan.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_008",
+      "topic": "Satuan Waktu",
+      "prompt": "Lama waktu dalam 1 jam adalah ... menit.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24",
+        "30",
+        "100",
+        "60"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Satu jam terdiri dari 60 menit.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_009",
+      "topic": "Lama Kegiatan",
+      "prompt": "Dina mulai belajar pukul 16.00 dan selesai pukul 17.00. Lama Dina belajar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 jam",
+        "2 jam",
+        "3 jam",
+        "30 menit"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dari pukul 16.00 sampai 17.00 selisihnya adalah 1 jam.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_010",
+      "topic": "Mengenal Hari",
+      "prompt": "Jumlah hari dalam 1 minggu adalah ... hari.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "7",
+        "10",
+        "12"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dalam 1 minggu ada 7 hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, dan Minggu.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_011",
+      "topic": "Nilai Uang",
+      "prompt": "Dua lembar uang seribuan (Rp1.000) sama nilainya dengan satu lembar uang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp500",
+        "Rp1.000",
+        "Rp2.000",
+        "Rp5.000"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rp1.000 + Rp1.000 = Rp2.000.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_012",
+      "topic": "Nilai Uang",
+      "prompt": "Siti memiliki uang Rp5.000. Ia membeli penghapus seharga Rp2.000. Uang kembalian Siti adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp1.000",
+        "Rp2.000",
+        "Rp4.000",
+        "Rp3.000"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Rp5.000 - Rp2.000 = Rp3.000.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_013",
+      "topic": "Nilai Uang",
+      "prompt": "Harga buku Rp3.000 dan harga pensil Rp1.000. Total harga keduanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp4.000",
+        "Rp2.000",
+        "Rp3.500",
+        "Rp5.000"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Rp3.000 + Rp1.000 = Rp4.000.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_014",
+      "topic": "Membandingkan Nilai Uang",
+      "prompt": "Manakah uang yang nilainya paling kecil?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp1.000",
+        "Rp500",
+        "Rp2.000",
+        "Rp5.000"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Di antara Rp500, Rp1.000, Rp2.000, dan Rp5.000, yang paling kecil nilainya adalah Rp500.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_015",
+      "topic": "Bangun Ruang",
+      "prompt": "Benda yang berbentuk kubus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bola sepak",
+        "Kaleng susu",
+        "Dadu",
+        "Topi ulang tahun"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dadu memiliki 6 sisi berbentuk persegi yang sama besar, sehingga berbentuk kubus.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_016",
+      "topic": "Bangun Ruang",
+      "prompt": "Kaleng susu dan gelas minum umumnya berbentuk bangun ruang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kubus",
+        "Balok",
+        "Kerucut",
+        "Tabung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tabung memiliki alas dan tutup berbentuk lingkaran, seperti kaleng susu.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_017",
+      "topic": "Bangun Ruang",
+      "prompt": "Topi ulang tahun yang lancip di atas berbentuk bangun ruang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kerucut",
+        "Kubus",
+        "Bola",
+        "Balok"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kerucut memiliki alas lingkaran dan ujung yang lancip seperti topi ulang tahun atau nasi tumpeng.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_018",
+      "topic": "Bangun Ruang",
+      "prompt": "Kotak sepatu dan kotak pasta gigi adalah contoh benda berbentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bola",
+        "Balok",
+        "Tabung",
+        "Kerucut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kotak sepatu memiliki sisi berbentuk persegi panjang sehingga merupakan bangun ruang balok.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_019",
+      "topic": "Membaca Data",
+      "prompt": "Data buah kesukaan siswa kelas 2: Mangga 8 anak, Apel 6 anak, Jeruk 10 anak, Pisang 5 anak. Buah yang paling disukai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mangga",
+        "Apel",
+        "Jeruk",
+        "Pisang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jeruk dipilih oleh 10 anak, angka paling banyak dibanding buah lainnya.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_020",
+      "topic": "Membaca Data",
+      "prompt": "Dari data: Mangga 8 anak, Apel 6 anak, Jeruk 10 anak, Pisang 5 anak. Berapa anak yang suka Apel dan Pisang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "10",
+        "12",
+        "11"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Apel (6) + Pisang (5) = 11 anak.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_021",
+      "topic": "Piktogram Sederhana",
+      "prompt": "Pada gambar piktogram, 1 gambar bintang mewakili 2 buku. Jika Andi memiliki 3 gambar bintang, banyak buku Andi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "3",
+        "5",
+        "8"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "3 gambar bintang × 2 buku = 6 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_022",
+      "topic": "Posisi dan Arah",
+      "prompt": "Saat matahari terbit di pagi hari, matahari muncul dari arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat",
+        "Timur",
+        "Utara",
+        "Selatan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matahari selalu terbit di sebelah timur dan terbenam di sebelah barat.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_023",
+      "topic": "Posisi Benda",
+      "prompt": "Di rak buku, buku Matematika diletakkan tepat di atas buku Cerita. Artinya buku Cerita berada di ... buku Matematika.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atas",
+        "Samping",
+        "Bawah",
+        "Belakang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jika Matematika di atas Cerita, maka Cerita ada di bawah Matematika.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_024",
+      "topic": "Perkalian dan Pembagian",
+      "prompt": "Hasil dari 3 × 7 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "18",
+        "24",
+        "21"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "3 × 7 = 7 + 7 + 7 = 21.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sas_025",
+      "topic": "Perkalian dan Pembagian",
+      "prompt": "Hasil dari 18 ÷ 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "5",
+        "7",
+        "9"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena 3 × 6 = 18, maka 18 ÷ 3 = 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

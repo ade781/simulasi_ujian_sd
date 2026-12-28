@@ -9,8 +9,8 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 20,
-    "duration_minutes": 45
+    "question_count": 25,
+    "duration_minutes": 60
   },
   "quick_mode": {
     "question_count": 10,
@@ -18,7 +18,7 @@
   },
   "questions": [
     {
-      "id": "k2_pp_s1_sts_001",
+      "id": "k2_ppkn_s1_sts_001",
       "topic": "Aturan di Rumah",
       "prompt": "Salah satu contoh aturan di rumah pada malam hari adalah ...",
       "image_ref": null,
@@ -35,7 +35,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_002",
+      "id": "k2_ppkn_s1_sts_002",
       "topic": "Aturan di Sekolah",
       "prompt": "Saat upacara bendera sedang berlangsung di halaman sekolah, sikap kita seharusnya ...",
       "image_ref": null,
@@ -52,7 +52,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_003",
+      "id": "k2_ppkn_s1_sts_003",
       "topic": "Piket Kelas",
       "prompt": "Tugas piket kelas sebaiknya dikerjakan oleh ...",
       "image_ref": null,
@@ -69,7 +69,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_004",
+      "id": "k2_ppkn_s1_sts_004",
       "topic": "Akibat Melanggar Aturan",
       "prompt": "Jika siswa sering membuang sampah sembarangan di ruang kelas, akibatnya adalah ...",
       "image_ref": null,
@@ -86,7 +86,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_005",
+      "id": "k2_ppkn_s1_sts_005",
       "topic": "Manfaat Aturan",
       "prompt": "Mengapa aturan dibuat di rumah maupun di sekolah?",
       "image_ref": null,
@@ -103,7 +103,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_006",
+      "id": "k2_ppkn_s1_sts_006",
       "topic": "Simbol Pancasila",
       "prompt": "Simbol sila keempat Pancasila (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan) adalah ...",
       "image_ref": null,
@@ -120,7 +120,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_007",
+      "id": "k2_ppkn_s1_sts_007",
       "topic": "Pengamalan Sila ke-1",
       "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
       "image_ref": null,
@@ -137,7 +137,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_008",
+      "id": "k2_ppkn_s1_sts_008",
       "topic": "Pengamalan Sila ke-2",
       "prompt": "Ketika melihat teman terjatuh saat berlari di halaman sekolah, sikap sesuai sila kedua Pancasila adalah ...",
       "image_ref": null,
@@ -154,7 +154,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_009",
+      "id": "k2_ppkn_s1_sts_009",
       "topic": "Pengamalan Sila ke-3",
       "prompt": "Kerja bakti membersihkan selokan dan halaman sekolah bersama-sama sesuai dengan nilai sila ketiga yaitu ...",
       "image_ref": null,
@@ -171,7 +171,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_010",
+      "id": "k2_ppkn_s1_sts_010",
       "topic": "Pengamalan Sila ke-4",
       "prompt": "Cara yang paling tepat untuk memilih ketua kelas bersama teman-teman adalah ...",
       "image_ref": null,
@@ -188,7 +188,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_011",
+      "id": "k2_ppkn_s1_sts_011",
       "topic": "Pengamalan Sila ke-5",
       "prompt": "Sikap adil kepada semua teman tanpa membeda-bedakan sesuai dengan Pancasila sila ke-...",
       "image_ref": null,
@@ -205,7 +205,7 @@
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_pp_s1_sts_012",
+      "id": "k2_ppkn_s1_sts_012",
       "topic": "Semboyan Negara",
       "prompt": "Semboyan 'Bhinneka Tunggal Ika' pada pita di kaki Garuda Pancasila mempunyai arti ...",
       "image_ref": null,
@@ -219,6 +219,227 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Bhinneka Tunggal Ika berarti walaupun kita berbeda suku, bahasa, atau agama, kita tetap satu bangsa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_013",
+      "topic": "Aturan di Rumah",
+      "prompt": "Setelah bangun tidur di pagi hari, aturan baik yang sebaiknya dilakukan anak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membiarkan selimut berantakan",
+        "Merapikan tempat tidur sendiri",
+        "Langsung bermain gim di ponsel",
+        "Marah jika dibangunkan ibu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Merapikan tempat tidur sendiri melatih kemandirian dan menjaga kerapian kamar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_014",
+      "topic": "Aturan di Rumah",
+      "prompt": "Sebelum berangkat ke sekolah, sikap sopan kepada orang tua yang seharusnya dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berpamitan dan mencium tangan",
+        "Keluar rumah diam-diam",
+        "Berteriak sambil membanting pintu",
+        "Mengambil uang tanpa izin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berpamitan sebelum keluar rumah menunjukkan rasa hormat dan sopan santun kepada orang tua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_015",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Ketika berada di perpustakaan sekolah, aturan yang harus dipatuhi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berlari-lari di antara rak buku",
+        "Berbicara sangat keras",
+        "Membaca dengan tenang dan merapikan buku kembali",
+        "Merobek halaman buku cerita"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Perpustakaan adalah tempat membaca, sehingga kita harus menjaga ketenangan dan merawat buku.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_016",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Saat membeli makanan di kantin sekolah, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendorong teman yang di depan",
+        "Menyerobot antrean",
+        "Makan tanpa membayar",
+        "Mengantre dengan tertib"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengantre dengan tertib membuat semua pembeli terlayani dengan adil dan aman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_017",
+      "topic": "Simbol Pancasila",
+      "prompt": "Simbol sila pertama Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rantai emas",
+        "Bintang",
+        "Pohon beringin",
+        "Kepala banteng"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila pertama 'Ketuhanan Yang Maha Esa' dilambangkan dengan bintang berwarna kuning emas.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_018",
+      "topic": "Simbol Pancasila",
+      "prompt": "Simbol sila kedua Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rantai",
+        "Bintang",
+        "Pohon beringin",
+        "Padi dan kapas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sila kedua 'Kemanusiaan yang adil dan beradab' dilambangkan oleh mata rantai yang saling berkaitan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_019",
+      "topic": "Simbol Pancasila",
+      "prompt": "Simbol sila ketiga Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang",
+        "Kepala banteng",
+        "Pohon beringin",
+        "Rantai"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sila ketiga 'Persatuan Indonesia' dilambangkan dengan pohon beringin yang rindang dan kokoh.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_020",
+      "topic": "Simbol Pancasila",
+      "prompt": "Simbol sila kelima Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bintang",
+        "Rantai",
+        "Kepala banteng",
+        "Padi dan kapas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Padi dan kapas melambangkan kebutuhan pangan dan sandang untuk keadilan dan kemakmuran bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_021",
+      "topic": "Bunyi Sila Pancasila",
+      "prompt": "Bunyi sila ketiga Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketuhanan Yang Maha Esa",
+        "Persatuan Indonesia",
+        "Kemanusiaan yang adil dan beradab",
+        "Keadilan sosial bagi seluruh rakyat Indonesia"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sila ketiga Pancasila berbunyi 'Persatuan Indonesia'.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_022",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Contoh kewajiban seorang anak di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantu orang tua merapikan mainan",
+        "Mendapat kasih sayang",
+        "Mendapat makan dan minum",
+        "Mendapat tempat tinggal nyaman"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kewajiban adalah sesuatu yang harus dilakukan, seperti membantu orang tua dan merapikan mainan sendiri.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_023",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Contoh hak seorang siswa di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membersihkan papan tulis",
+        "Datang tepat waktu",
+        "Mendapatkan pelajaran dari guru",
+        "Mematuhi tata tertib"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Hak adalah sesuatu yang seharusnya diterima siswa, misalnya mendapat pengajaran dari guru.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_024",
+      "topic": "Perilaku Patuh Aturan",
+      "prompt": "Jika bel masuk sekolah sudah berbunyi, siswa yang patuh aturan akan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tetap jajan di luar sekolah",
+        "Bersembunyi di kantin",
+        "Melanjutkan bermain bola",
+        "Segera masuk kelas dengan tertib"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Segera masuk ke kelas saat bel berbunyi menunjukkan sikap disiplin dan menghormati waktu belajar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ppkn_s1_sts_025",
+      "topic": "Aturan Bermain",
+      "prompt": "Saat bermain bersama teman di halaman rumah, aturan yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sengaja berbuat curang agar menang",
+        "Bermain jujur dan tidak menyakiti teman",
+        "Pulang membawa mainan teman tanpa izin",
+        "Menangis dan merusak permainan saat kalah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bermain dengan jujur dan sportif membuat permainan menyenangkan bagi semua teman.",
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     }
   ]

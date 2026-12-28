@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "sbdp",
+  "subject_label": "SBdP",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_sbdp_s2_sas_001",
+      "topic": "Teknik Cetak",
+      "prompt": "Mencetak gambar bunga dengan cara mencelupkan potongan pelepah pisang ke cat air disebut teknik ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cap / cetak",
+        "Lipat",
+        "Anyam",
+        "Ukir"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Teknik cap atau cetak bisa menggunakan bahan alam seperti pelepah pisang, belimbing, atau daun.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_002",
+      "topic": "Alat Musik Tiup",
+      "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gitar",
+        "Seruling / rekorder",
+        "Drum",
+        "Angklung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Seruling atau rekorder menghasilkan suara merdu saat ditiup.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_003",
+      "topic": "Alat Musik Tradisional",
+      "prompt": "Alat musik tradisional dari bambu yang dimainkan dengan cara digoyang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Piano",
+        "Biola",
+        "Angklung",
+        "Terompet"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Angklung berasal dari Jawa Barat, terbuat dari bambu, dan berbunyi ketika digoyangkan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_004",
+      "topic": "Tempo Lagu",
+      "prompt": "Lagu yang dinyanyikan dengan penuh semangat seperti 'Hari Merdeka' biasanya menggunakan tempo ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sangat lambat",
+        "Berhenti",
+        "Berbisik",
+        "Cepat dan gembira"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tempo adalah cepat atau lambatnya lagu dinyanyikan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_005",
+      "topic": "Lagu Anak",
+      "prompt": "Lagu 'Pelangi-Pelangi' menggambarkan keindahan warna pelangi di langit pada saat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siang hari setelah hujan",
+        "Tengah malam",
+        "Dalam rumah gelap",
+        "Subuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pelangi biasanya tampak indah di langit saat matahari bersinar setelah turun hujan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_006",
+      "topic": "Gerak Tari Keseharian",
+      "prompt": "Gerakan tangan mengayun ke depan dan ke belakang secara berulang bisa menirukan kegiatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidur pulas",
+        "Menyapu lantai",
+        "Membaca buku",
+        "Duduk diam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Banyak gerakan tari yang terinspirasi dari kegiatan sehari-hari, seperti menyapu atau mencangkul.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_007",
+      "topic": "Posisi Tari",
+      "prompt": "Saat menari berkelompok di depan kelas, agar terlihat rapi kita harus memperhatikan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan sendiri-sendiri",
+        "Membelakangi guru terus",
+        "Kekompakan gerak dan barisan",
+        "Berbicara saat musik berbunyi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tari berkelompok akan terlihat sangat indah jika semua penari kompak mengikuti irama.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_008",
+      "topic": "Properti Tari",
+      "prompt": "Benda yang sering dibawa penari di tangan untuk memperindah tarian daerah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku pelajaran",
+        "Bantal tidur",
+        "Tas sekolah",
+        "Selendang atau kipas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Selendang, kipas, dan payung kecil adalah properti tari yang mempercantik penampilan.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_009",
+      "topic": "Seni Teater / Ekspresi",
+      "prompt": "Saat memerankan tokoh anak yang sedang gembira, ekspresi wajah kita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tersenyum ceria",
+        "Cemberut",
+        "Menangis",
+        "Marah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ekspresi wajah membantu penonton memahami perasaan tokoh dalam cerita.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_010",
+      "topic": "Seni Anyam",
+      "prompt": "Membuat tikar atau keranjang sederhana dengan cara menyilangkan pita kertas disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menggambar",
+        "Menganyam",
+        "Mewarnai",
+        "Melukis"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menganyam dilakukan dengan menyusun pita kertas secara berselang-seling di atas dan di bawah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_011",
+      "topic": "Bahan Buatan",
+      "prompt": "Contoh bahan buatan yang dapat dimanfaatkan untuk membuat hiasan kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Daun mangga",
+        "Biji jagung",
+        "Kertas lipat warna dan sedotan",
+        "Ranting pohon"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kertas lipat, sedotan, dan pita plastik adalah bahan buatan pabrik.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_012",
+      "topic": "Warna Sekunder",
+      "prompt": "Jika warna merah dicampur dengan warna biru, akan menghasilkan warna ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuning",
+        "Hijau",
+        "Oranye",
+        "Ungu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Merah + biru menghasilkan warna ungu.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_013",
+      "topic": "Bentuk Geometri",
+      "prompt": "Untuk menggambar roda sepeda dan bola, bentuk dasar yang kita gunakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran",
+        "Segitiga",
+        "Persegi panjang",
+        "Trapesium"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bentuk lingkaran dipakai untuk menggambar benda bulat seperti roda, bola, dan jam dinding.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_014",
+      "topic": "Teknik Mewarnai",
+      "prompt": "Agar hasil mewarnai gambar terlihat rapi, warna krayon sebaiknya tidak ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengikuti bentuk gambar",
+        "Keluar dari garis tepi",
+        "Tersusun rapi",
+        "Cerah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mewarnai dengan pelan dan hati-hati di dalam garis membuat gambar terlihat bersih dan indah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_015",
+      "topic": "Kerajinan Daur Ulang",
+      "prompt": "Kertas koran bekas dan kardus susu dapat didaur ulang menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makanan manis",
+        "Air minum",
+        "Tempat pensil atau bingkai foto",
+        "Pakaian renang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Memanfaatkan barang bekas menjadi kerajinan membantu mengurangi jumlah sampah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_016",
+      "topic": "Panggung & Pementasan",
+      "prompt": "Jika teman sedang bernyanyi atau menari di depan kelas, sikap kita sebagai penonton yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengejeknya",
+        "Berlari di depannya",
+        "Berbicara keras-keras",
+        "Menyimak dan memberi tepuk tangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Memberi tepuk tangan setelah teman tampil menunjukkan kita menghargai karyanya.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_017",
+      "topic": "Seni Gerabah Bantul",
+      "prompt": "Di daerah Kasongan, Bantul, banyak perajin membuat vas bunga dan celengan dari bahan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanah liat",
+        "Es batu",
+        "Kertas tisu",
+        "Sabun mandi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kasongan di Bantul terkenal sebagai sentra kerajinan gerabah dari tanah liat.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_018",
+      "topic": "Karya Dua & Tiga Dimensi",
+      "prompt": "Contoh karya seni tiga dimensi yang bisa dilihat dari segala arah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Foto keluarga di dinding",
+        "Guci keramik / patung",
+        "Gambar pemandangan",
+        "Kalender meja"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Karya tiga dimensi memiliki panjang, lebar, dan tinggi sehingga tampak dari depan, samping, dan belakang.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_019",
+      "topic": "Unsur Gambar",
+      "prompt": "Untuk menggambar rumah, atap rumah sering digambar menggunakan bentuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lingkaran penuh",
+        "Garis zigzag bebas",
+        "Segitiga atau trapesium",
+        "Titik-titik kecil"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bentuk segitiga dan trapesium sangat sering digunakan untuk menggambar atap rumah.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_020",
+      "topic": "Lagu Daerah",
+      "prompt": "Lagu 'Gundhul-gundhul Pacul' adalah lagu daerah yang berasal dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Papua",
+        "Bali",
+        "Sumatra Barat",
+        "Jawa Tengah / DIY"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gundhul-gundhul Pacul adalah tembang dolanan berbahasa Jawa yang akrab di Jawa Tengah dan DIY.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_021",
+      "topic": "Alat Menggambar Cat Air",
+      "prompt": "Untuk mengoleskan cat air di atas kertas gambar, kita menggunakan alat bernama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuas",
+        "Penggaris",
+        "Penghapus",
+        "Gunting"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kuas digunakan untuk mencelup dan menyapukan cat air pada kertas gambar.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_022",
+      "topic": "Membuat Boneka Jari",
+      "prompt": "Boneka jari dapat dibuat dengan sederhana dari kain flanel atau ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaca",
+        "Kertas warna",
+        "Besi berat",
+        "Batu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kertas warna dan kain flanel mudah digunting dan ditempel untuk membuat boneka jari.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_023",
+      "topic": "Mozaik",
+      "prompt": "Jika kepingan kertas kecil warna-warni ditempel rapat membentuk gambar ikan, hasilnya disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Patung",
+        "Nyanyian",
+        "Mozaik",
+        "Tari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mozaik dibuat dari potongan-potongan kecil sejenis yang disusun rapat membentuk suatu gambar.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_024",
+      "topic": "Keselamatan Berkarya",
+      "prompt": "Saat menggunakan gunting untuk memotong pola kertas, kita harus bersikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berlari-lari",
+        "Mengarahkannya ke wajah teman",
+        "Bercanda",
+        "Hati-hati dan fokus"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gunting itu tajam, jadi kita harus fokus dan berhati-hati agar tangan tidak terluka.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_sbdp_s2_sas_025",
+      "topic": "Apresiasi Karya",
+      "prompt": "Jika melihat hasil gambar teman yang bagus, sikap kita yang terpuji adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memberikan pujian yang baik",
+        "Mencoret-coretnya",
+        "Merobeknya",
+        "Menyembunyikannya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Memuji karya teman membuat teman merasa senang dan semakin semangat belajar berkarya.",
+      "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

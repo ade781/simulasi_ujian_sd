@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_pai_s1_sts_001",
+      "topic": "Huruf Hijaiah",
+      "prompt": "Huruf pertama dalam susunan huruf hijaiah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alif",
+        "Ba",
+        "Ta",
+        "Sa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Urutan huruf hijaiah dimulai dari Alif, Ba, Ta, Sa, Jim, dan seterusnya.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_002",
+      "topic": "Huruf Hijaiah",
+      "prompt": "Huruf hijaiah yang memiliki satu titik di bawah adalah huruf ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ta",
+        "Ba",
+        "Nun",
+        "Sa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Huruf Ba memiliki satu titik di bawah, sedangkan Ta dua titik di atas.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_003",
+      "topic": "Harakat",
+      "prompt": "Tanda baca garis kecil di atas huruf hijaiah yang berbunyi 'a' disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasrah",
+        "Dammah",
+        "Fathah",
+        "Sukun"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Harakat fathah terletak di atas huruf dan dibaca dengan bunyi 'a'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_004",
+      "topic": "Harakat",
+      "prompt": "Tanda baca garis kecil di bawah huruf hijaiah yang berbunyi 'i' disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fathah",
+        "Dammah",
+        "Tasydid",
+        "Kasrah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Harakat kasrah terletak di bawah huruf dan dibaca dengan bunyi 'i'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_005",
+      "topic": "Harakat",
+      "prompt": "Tanda baca seperti huruf 'wau' kecil di atas huruf yang berbunyi 'u' disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dammah",
+        "Kasrah",
+        "Fathah",
+        "Tanwin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Harakat dammah berbentuk seperti wau kecil di atas huruf dan dibaca 'u'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_006",
+      "topic": "Surah Al-Fatihah",
+      "prompt": "Surah Al-Fatihah adalah surah pertama di dalam kitab suci ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hadis",
+        "Al-Qur'an",
+        "Kamus",
+        "Cerita"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Al-Qur'an dibuka dengan Surah Al-Fatihah yang selalu kita baca saat salat.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_007",
+      "topic": "Surah Al-Fatihah",
+      "prompt": "Arti nama Surah Al-Fatihah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penutup",
+        "Pertengahan",
+        "Pembukaan",
+        "Kemenangan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-Fatihah artinya pembukaan karena menjadi surah pembuka dalam Al-Qur'an.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_008",
+      "topic": "Surah Al-Fatihah",
+      "prompt": "Jumlah ayat dalam Surah Al-Fatihah ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lima",
+        "Enam",
+        "Delapan",
+        "Tujuh"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Surah Al-Fatihah terdiri atas 7 ayat yang dimulai dengan bacaan Basmalah.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_009",
+      "topic": "Kalimat Toyibah",
+      "prompt": "Sebelum memulai belajar atau makan, kita dianjurkan membaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Basmalah",
+        "Hamdalah",
+        "Istigfar",
+        "Tasbih"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kita membaca Bismillahirrahmanirrahim (Basmalah) saat hendak melakukan perbuatan baik.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_010",
+      "topic": "Kalimat Toyibah",
+      "prompt": "Setelah selesai belajar atau mendapat nikmat, kita mengucapkan syukur dengan membaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Basmalah",
+        "Hamdalah",
+        "Takbir",
+        "Taawuz"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Alhamdulillahirabbil 'alamin (Hamdalah) adalah ucapan syukur kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_011",
+      "topic": "Rukun Iman",
+      "prompt": "Jumlah rukun iman yang wajib diyakini umat Islam ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rukun iman berjumlah 6 perkara, diawali dengan iman kepada Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_012",
+      "topic": "Rukun Iman",
+      "prompt": "Rukun iman yang pertama adalah iman kepada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malaikat",
+        "Kitab",
+        "Rasul",
+        "Allah Swt."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kita meyakini bahwa Allah Swt. adalah satu-satunya Tuhan yang menciptakan alam semesta.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_013",
+      "topic": "Rukun Iman",
+      "prompt": "Yang menciptakan langit, bumi, tumbuhan, hewan, dan manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allah Swt.",
+        "Nabi",
+        "Manusia",
+        "Malaikat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Seluruh alam semesta beserta isinya adalah ciptaan Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_014",
+      "topic": "Rukun Iman",
+      "prompt": "Nabi dan rasul yang terakhir diutus Allah Swt. untuk seluruh umat adalah Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nabi Adam a.s.",
+        "Nabi Muhammad saw.",
+        "Nabi Nuh a.s.",
+        "Nabi Musa a.s."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. adalah nabi terakhir dan menjadi teladan bagi umat Islam.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_015",
+      "topic": "Rukun Islam",
+      "prompt": "Jumlah rukun Islam ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rukun Islam ada 5: syahadat, salat, zakat, puasa, dan haji bagi yang mampu.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_016",
+      "topic": "Rukun Islam",
+      "prompt": "Rukun Islam yang kedua adalah mendirikan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Puasa",
+        "Zakat",
+        "Haji",
+        "Salat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setelah syahadat, rukun Islam kedua adalah melaksanakan salat lima waktu.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_017",
+      "topic": "Rukun Islam",
+      "prompt": "Salat wajib sehari semalam yang dilakukan umat Islam berjumlah ... waktu.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lima",
+        "Tiga",
+        "Empat",
+        "Tujuh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Salat wajib ada lima waktu: Subuh, Zuhur, Asar, Magrib, dan Isya.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_018",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Anak yang saleh selalu berkata ... kepada orang tua dan guru.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kasar",
+        "Sopan dan jujur",
+        "Keras sambil marah",
+        "Berbohong"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berkata sopan dan jujur membuat orang tua, guru, dan teman menyayangi kita.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_019",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Saat diberi hadiah atau bantuan oleh teman, kita sebaiknya mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maaf",
+        "Selamat tidur",
+        "Terima kasih",
+        "Permisi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan terima kasih adalah tanda menghargai kebaikan orang lain.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_020",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Jika kita tidak sengaja menjatuhkan pensil teman, kita harus segera mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hore",
+        "Terima kasih",
+        "Tidak peduli",
+        "Maaf"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Meminta maaf dan mengambilkan pensil teman adalah perilaku terpuji.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_021",
+      "topic": "Kebersihan dan Wudu",
+      "prompt": "Sebelum melaksanakan salat, kita harus menyucikan diri dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berwudu",
+        "Tidur",
+        "Makan",
+        "Berlari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berwudu menggunakan air bersih adalah syarat sah sebelum kita melaksanakan salat.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_022",
+      "topic": "Kebersihan",
+      "prompt": "Dalam ajaran Islam, menjaga kebersihan adalah sebagian dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permainan",
+        "Iman",
+        "Kebiasaan buruk",
+        "Hukuman"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Allah menyukai hamba-Nya yang bersih dan rapi, baik badan, pakaian, maupun tempat tinggal.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_023",
+      "topic": "Syahadat",
+      "prompt": "Bunyi syahadatain adalah bersaksi bahwa tidak ada Tuhan selain ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malaikat",
+        "Bintang",
+        "Allah Swt.",
+        "Matahari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Syahadat tauhid berisi kesaksian bahwa tiada Tuhan selain Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_024",
+      "topic": "Salam",
+      "prompt": "Ketika bertemu dengan guru atau teman Muslim, ucapan salam yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sampai jumpa",
+        "Ayo pulang",
+        "Halo saja",
+        "Assalamu'alaikum"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan Assalamu'alaikum adalah doa keselamatan bagi sesama Muslim.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s1_sts_025",
+      "topic": "Teladan Nabi",
+      "prompt": "Nabi yang menjadi teladan kasih sayang dan kesabaran bagi umat Islam adalah Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Muhammad saw.",
+        "Adam a.s.",
+        "Ibrahim a.s.",
+        "Sulaiman a.s."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. diutus membawa akhlak mulia dan kasih sayang bagi seluruh alam.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

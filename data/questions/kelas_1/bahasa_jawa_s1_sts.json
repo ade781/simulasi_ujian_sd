@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_jawa",
+  "subject_label": "Bahasa Jawa",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bjw_s1_sts_001",
+      "topic": "Sapaan dan Unggah-ungguh",
+      "prompt": "Nalika ketemu ibu guru ing wayah esuk, kita ngucapake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng enjang",
+        "Sugeng siyang",
+        "Sugeng sonten",
+        "Sugeng ndalu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Sugeng enjang' tegese selamat pagi ing basa Jawa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_002",
+      "topic": "Sapaan dan Unggah-ungguh",
+      "prompt": "Yen arep nyuwun tulung marang kanca utawa wong tuwa, becike nganggo tembung ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayo",
+        "Tulung / nyuwun tulung",
+        "Gek ndang",
+        "Meneng"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nganggo tembung 'tulung' utawa 'nyuwun tulung' nuduhake sikap sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_003",
+      "topic": "Sapaan dan Unggah-ungguh",
+      "prompt": "Sawise diparingi jajan utawa bantuan dening simbah, kita ngaturake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ndherek langkung",
+        "Nyuwun pangapunten",
+        "Matur nuwun",
+        "Sugeng tindak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Matur nuwun' tegese terima kasih marang wong sing wis menehi utawa nulungi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_004",
+      "topic": "Sapaan dan Unggah-ungguh",
+      "prompt": "Nalika liwat ing ngarepe wong tuwa ing Jogja/Bantul, kita mlaku rada mbungkuk lan ngucap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sugeng enjang",
+        "Matur nuwun",
+        "Mangga dhahar",
+        "Ndherek langkung"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Ndherek langkung' utawa 'nuwun sewu' iku sapaan sopan nalika liwat ing ngarepe wong liya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_005",
+      "topic": "Sapaan dan Unggah-ungguh",
+      "prompt": "Yen ora sengaja nyenggol buku kanca nganti tiba, kita becike ngucap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nyuwun pangapunten",
+        "Matur nuwun",
+        "Sugeng sonten",
+        "Mangga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Nyuwun pangapunten' tegese minta maaf kanthi sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_006",
+      "topic": "Perangane Awak",
+      "prompt": "Basa kramane 'mripat' (mata) yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Grana",
+        "Paningal / mripat",
+        "Asta",
+        "Suku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Paningal' (utawa soca) iku basa kramane mata, dene 'grana' iku irung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_007",
+      "topic": "Perangane Awak",
+      "prompt": "Perangane awak sing gunane kanggo ngrungokake swara yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Irung",
+        "Lambe",
+        "Kuping",
+        "Driji"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Kuping' (basa krama: talingan) gunane kanggo ngrungokake.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_008",
+      "topic": "Perangane Awak",
+      "prompt": "Tembung 'tangan' ing basa krama alus yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mustaka",
+        "Suku",
+        "Grana",
+        "Asta"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Asta' iku basa kramane tangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_009",
+      "topic": "Perangane Awak",
+      "prompt": "Tembung 'sikil' (kaki) ing basa krama yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Suku",
+        "Talingan",
+        "Waja",
+        "Rekma"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Suku' tegese sikil ing basa krama.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_010",
+      "topic": "Perangane Awak",
+      "prompt": "Kanggo ngambu wangine kembang melathi, kita nggunakake ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sikil",
+        "Irung",
+        "Kuping",
+        "Rambut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Irung' (basa krama: grana) gunane kanggo ngambu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_011",
+      "topic": "Perangane Awak",
+      "prompt": "Tembung 'rambut' ing basa Jawa krama yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Asta",
+        "Grana",
+        "Rekma",
+        "Paningal"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Rekma' (utawa rikma) iku basa kramane rambut.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_012",
+      "topic": "Perangane Awak",
+      "prompt": "Bagian awak 'untung' ora ana, sing ana kanggo mamah panganan yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alis",
+        "Pipi",
+        "Dagu",
+        "Untu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Untu' (basa krama: waja) tegese gigi, gunane kanggo mamah panganan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_013",
+      "topic": "Kulawarga",
+      "prompt": "Welinge 'simbah putri' iku sebutan ing DIY kanggo ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nenek",
+        "Kakek",
+        "Paman",
+        "Bibi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ing Jawa/DIY, nenek disebut simbah putri, lan kakek disebut simbah kakung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_014",
+      "topic": "Kulawarga",
+      "prompt": "Basa kramane 'bapak' yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu",
+        "Rama",
+        "Kakang",
+        "Adhi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Rama' iku sebutan krama alus kanggo bapak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_015",
+      "topic": "Kulawarga",
+      "prompt": "Sedulur sing umure luwih enom saka awake dhewe disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Simbah",
+        "Mbak",
+        "Adhik",
+        "Mas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Adhik' (utawa rayi) yaiku sedulur sing umure luwih enom.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_016",
+      "topic": "Wilangan (Angka)",
+      "prompt": "Angka 1 ing basa Jawa ngoko yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Loro",
+        "Telu",
+        "Papat",
+        "Siji"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Siji = 1, loro = 2, telu = 3, papat = 4.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_017",
+      "topic": "Wilangan (Angka)",
+      "prompt": "Tembung 'lima' ing basa kramane yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gangsal",
+        "Setunggal",
+        "Kalih",
+        "Sekawan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ing basa krama: 1 = setunggal, 2 = kalih, 3 = tiga, 4 = sekawan, 5 = gangsal.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_018",
+      "topic": "Wilangan (Angka)",
+      "prompt": "Cacahe drijine tangan tengen lan kiwa yen digabung ana ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pitu",
+        "Sepuluh",
+        "Wolu",
+        "Sanga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Driji tangan tengen 5 ditambah kiwa 5 dadi 10 (sepuluh / sedasa).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_019",
+      "topic": "Werna",
+      "prompt": "Werna godhong ing wit biasane ijo. Werna gendera Indonesia yaiku abang lan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ireng",
+        "Kuning",
+        "Putih",
+        "Biru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gendera Indonesia wernane 'abang' (merah) lan 'putih'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_020",
+      "topic": "Werna",
+      "prompt": "Werna areng lan rambute wong Jawa umume yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Abang",
+        "Kuning",
+        "Ijo",
+        "Ireng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Ireng' tegese hitam ing basa Indonesia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_021",
+      "topic": "Kewan",
+      "prompt": "Kewan sing swarane 'kukuruyuk' ing wayah esuk yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pitik jago",
+        "Kucing",
+        "Wedhus",
+        "Sapi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pitik jago (ayam jantan) biasane kluruk ing wayah esuk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_022",
+      "topic": "Kewan",
+      "prompt": "Anak kucing ing basa Jawa diarani ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Piyik",
+        "Cemeng",
+        "Pedhet",
+        "Belo"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Anak kucing diarani cemeng, anak pitik kuthuk, lan anak sapi pedhet.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_023",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Ibu lagi 'turu'. Tembung alus kanggo ibu yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mangan",
+        "Tangi",
+        "Sare",
+        "Mlaku"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kanggo wong tuwa, tembung 'turu' diganti dadi 'sare' (tidur).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_024",
+      "topic": "Tembung Ngoko-Krama",
+      "prompt": "Bapak lagi 'mangan' sega. Tembung aluse 'mangan' kanggo bapak yaiku ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sare",
+        "Siram",
+        "Tindak",
+        "Dhahar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Dhahar' iku basa krama alus kanggo makan tumrap wong tuwa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    },
+    {
+      "id": "k1_bjw_s1_sts_025",
+      "topic": "Tembang Dolanan",
+      "prompt": "Tembang 'Padhang Bulan' ngajak bocah-bocah dolanan ing jaba nalika wayah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bengi padhang bulan",
+        "Esuk arep sekolah",
+        "Awan panas banget",
+        "Udan deres"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tembang dolanan 'Padhang Bulan' nyritakake swasana padhang rembulan ing wayah bengi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 1 (STS) DIY/Bantul"
+    }
+  ]
+}

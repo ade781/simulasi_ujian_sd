@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 1,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_pai_s1_sts_001",
+      "topic": "Surah An-Nas",
+      "prompt": "Surah An-Nas artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Manusia",
+        "Waktu Subuh",
+        "Pertolongan",
+        "Pembukaan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "An-Nas artinya manusia. Surah An-Nas mengajak kita memohon perlindungan kepada Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_002",
+      "topic": "Surah An-Nas",
+      "prompt": "Jumlah ayat dalam Surah An-Nas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 ayat",
+        "6 ayat",
+        "7 ayat",
+        "3 ayat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Surah An-Nas terdiri dari 6 ayat dan merupakan surah terakhir dalam Al-Qur'an.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_003",
+      "topic": "Huruf Hijaiyah",
+      "prompt": "Huruf hijaiyah setelah huruf ba (ب) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alif (ا)",
+        "Jim (ج)",
+        "Ta (ت)",
+        "Dal (د)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutan awal huruf hijaiyah adalah alif (ا), ba (ب), ta (ت), tsa (ث), jim (ج).",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_004",
+      "topic": "Huruf Hijaiyah",
+      "prompt": "Tanda baca yang dibaca 'i' (berada di bawah huruf hijaiyah) disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Fathah",
+        "Dammah",
+        "Sukun",
+        "Kasrah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Fathah berbunyi 'a', kasrah berbunyi 'i', dan dammah berbunyi 'u'.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_005",
+      "topic": "Asmaulhusna",
+      "prompt": "Al-Hafiz adalah nama Allah yang artinya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maha Memelihara",
+        "Maha Pencipta",
+        "Maha Mendengar",
+        "Maha Melihat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Al-Hafiz berarti Allah Maha Memelihara dan menjaga seluruh makhluk ciptaan-Nya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_006",
+      "topic": "Asmaulhusna",
+      "prompt": "Asmaulhusna Al-Wali artinya Allah Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menulis",
+        "Melindungi",
+        "Melukis",
+        "Menyanyi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Al-Wali artinya Allah Maha Melindungi hamba-Nya yang beriman.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_007",
+      "topic": "Asmaulhusna",
+      "prompt": "Allah Maha Mengetahui segala sesuatu yang kita lakukan, sifat ini disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Al-Hafiz",
+        "Al-Wali",
+        "Al-'Alim",
+        "Al-Khabir"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Al-'Alim artinya Allah Maha Mengetahui, baik yang tampak maupun yang tersembunyi.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_008",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Jika kita diberi hadiah oleh teman, ucapan yang sebaiknya kita katakan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Biar saja",
+        "Tidak suka",
+        "Cepat pulang",
+        "Terima kasih"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan terima kasih menunjukkan rasa syukur dan menghargai kebaikan orang lain.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_009",
+      "topic": "Akhlak Terpuji",
+      "prompt": "Berkata apa adanya dan tidak berbohong disebut sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jujur",
+        "Sombong",
+        "Pemalas",
+        "Iri hati"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sikap jujur adalah akhlak terpuji yang disukai Allah, orang tua, guru, dan teman-teman.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_010",
+      "topic": "Menyayangi Sesama",
+      "prompt": "Ketika melihat teman jatuh dari sepeda di halaman sekolah, sikap kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menertawakannya",
+        "Membantunya berdiri",
+        "Membiarkannya saja",
+        "Pergi berlari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menolong teman yang kesulitan adalah contoh sikap kasih sayang kepada sesama.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_011",
+      "topic": "Doa Sehari-hari",
+      "prompt": "Sebelum mulai belajar, kita sebaiknya membaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Doa tidur",
+        "Doa makan",
+        "Doa sebelum belajar",
+        "Doa naik kendaraan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membaca doa sebelum belajar membuat Allah memudahkan kita memahami pelajaran.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_012",
+      "topic": "Adab Makan",
+      "prompt": "Saat makan dan minum, kita dianjurkan menggunakan tangan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kiri saja",
+        "Belakang",
+        "Siku",
+        "Kanan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. mencontohkan agar makan dan minum menggunakan tangan kanan sambil duduk.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_013",
+      "topic": "Azan dan Ikamah",
+      "prompt": "Panggilan untuk mengajak umat Islam menunaikan salat fardu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Azan",
+        "Salam",
+        "Zikir",
+        "Puasa"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Azan dikumandangkan dari masjid atau musala sebagai tanda masuknya waktu salat.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_014",
+      "topic": "Salat Fardu",
+      "prompt": "Jumlah salat fardu yang wajib dikerjakan umat Islam dalam sehari semalam adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 waktu",
+        "5 waktu",
+        "7 waktu",
+        "2 waktu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Salat fardu ada 5 waktu: Subuh, Zuhur, Asar, Magrib, dan Isya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_015",
+      "topic": "Salat Fardu",
+      "prompt": "Salat fardu yang dikerjakan pada pagi hari sebelum matahari terbit adalah salat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Zuhur",
+        "Magrib",
+        "Subuh",
+        "Isya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Salat Subuh dikerjakan sebanyak 2 rakaat pada waktu fajar pagi hari.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_016",
+      "topic": "Salat Fardu",
+      "prompt": "Salat Magrib terdiri dari ... rakaat.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Jumlah rakaat salat fardu yaitu Subuh 2, Zuhur 4, Asar 4, Magrib 3, dan Isya 4.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_017",
+      "topic": "Kisah Nabi Nuh a.s.",
+      "prompt": "Nabi Nuh a.s. terkenal karena membuat ... yang besar atas perintah Allah.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapal atau perahu",
+        "Istana emas",
+        "Jembatan besi",
+        "Pesawat terbang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Nabi Nuh a.s. dan pengikutnya selamat dari banjir besar dengan menaiki kapal yang dibuat atas perintah Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_018",
+      "topic": "Kisah Nabi Nuh a.s.",
+      "prompt": "Sifat teladan yang dapat kita contoh dari Nabi Nuh a.s. adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cepat marah",
+        "Sabar dan pekerja keras",
+        "Suka berbohong",
+        "Malas belajar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nabi Nuh a.s. selalu sabar saat berdakwah dan rajin bekerja membuat kapal bersama pengikutnya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_019",
+      "topic": "Kebersihan",
+      "prompt": "Sebelum melaksanakan salat, umat Islam wajib berwudu menggunakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pasir basah",
+        "Air sirup",
+        "Air suci dan bersih",
+        "Daun hijau"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Wudu harus menggunakan air yang suci dan menyucikan, misalnya air keran atau air sumur yang bersih.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_020",
+      "topic": "Berbakti pada Orang Tua",
+      "prompt": "Contoh sikap patuh kepada orang tua di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantah nasihat ibu",
+        "Tidur saat disuruh mandi",
+        "Menonton TV sampai malam",
+        "Merapikan mainan sendiri"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Merapikan mainan dan mendengarkan nasihat orang tua adalah wujud bakti anak kepada ayah dan ibu.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_021",
+      "topic": "Hormat pada Guru",
+      "prompt": "Ketika bertemu guru di halaman sekolah pada pagi hari, kita sebaiknya mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salam dengan ramah",
+        "Diam saja",
+        "Berlari menjauh",
+        "Memalingkan wajah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan salam dengan sopan adalah tanda menghormati bapak dan ibu guru.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_022",
+      "topic": "Kalimat Toyibah",
+      "prompt": "Setelah selesai makan atau mendapat nikmat dari Allah, kita mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Astagfirullah",
+        "Alhamdulillah",
+        "Innalillahi",
+        "Subhanallah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Alhamdulillah artinya segala puji bagi Allah, diucapkan sebagai tanda bersyukur.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_023",
+      "topic": "Kalimat Toyibah",
+      "prompt": "Sebelum memulai pekerjaan yang baik, kita membaca basmalah yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alhamdulillah",
+        "Allahu Akbar",
+        "Bismillahirrahmanirrahim",
+        "Assalamualaikum"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membaca Bismillahirrahmanirrahim berarti kita memulai kegiatan dengan menyebut nama Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_024",
+      "topic": "Menjaga Kerukunan",
+      "prompt": "Saat bermain bersama teman di sekolah, kita tidak boleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbagi mainan",
+        "Bekerja sama",
+        "Saling memaafkan",
+        "Mengejek teman"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengejek teman bisa membuat teman sedih dan merusak kerukunan.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_pai_s1_sts_025",
+      "topic": "Ciptaan Allah",
+      "prompt": "Alam semesta seperti matahari, bulan, dan tumbuhan adalah ciptaan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Allah Swt.",
+        "Manusia",
+        "Malaikat",
+        "Hewan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Allah Swt. adalah Al-Khaliq yang menciptakan seluruh alam semesta dan isinya.",
+      "source_note": "Adaptasi kisi-kisi PAI & Budi Pekerti Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

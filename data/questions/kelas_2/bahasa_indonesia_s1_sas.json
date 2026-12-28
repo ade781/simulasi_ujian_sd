@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bind_s1_sas_001",
+      "topic": "Rambu Lalu Lintas",
+      "prompt": "Saat melihat lampu lalu lintas menyala merah, kendaraan yang melaju harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan lebih cepat",
+        "Berhenti",
+        "Membunyikan klakson terus",
+        "Berbelok sembarangan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lampu merah artinya berhenti, kuning artinya hati-hati, dan hijau artinya boleh berjalan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_002",
+      "topic": "Keselamatan di Jalan",
+      "prompt": "Tempat yang aman untuk menyeberang jalan raya adalah di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengah tikungan tajam",
+        "Belakang mobil besar",
+        "Zebra cross atau jembatan penyeberangan",
+        "Area parkir kendaraan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Zebra cross adalah garis putih di jalan yang khusus dibuat agar pejalan kaki menyeberang dengan aman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_003",
+      "topic": "Tanda Seru",
+      "prompt": "Kalimat perintah atau larangan seperti 'Jangan bermain api...' diakhiri dengan tanda baca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Seru (!)",
+        "Tanya (?)",
+        "Titik (.)",
+        "Koma (,)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat perintah, larangan, atau seruan selalu diakhiri dengan tanda seru (!).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_004",
+      "topic": "Kata Depan di vs Imbuhan di-",
+      "prompt": "Penulisan kata depan 'di' yang menunjukkan tempat dan benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "disapu",
+        "dibaca",
+        "dimakan",
+        "di sekolah"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata depan 'di' untuk tempat selalu ditulis terpisah dari kata berikutnya, seperti 'di sekolah'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_005",
+      "topic": "Kata Depan di vs Imbuhan di-",
+      "prompt": "Penulisan imbuhan 'di-' sebagai kata kerja yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "di tulis",
+        "ditulis",
+        "di siram",
+        "di rumah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jika 'di-' melekat pada kata kerja (bukan tempat), penulisannya harus disambung, seperti 'ditulis'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_006",
+      "topic": "Keselamatan di Rumah",
+      "prompt": "Tindakan yang aman saat menggunakan stopkontak listrik di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyentuhnya dengan tangan basah",
+        "Memasukkan pensil ke lubang listrik",
+        "Meminta bantuan orang dewasa saat mencolokkan kabel",
+        "Menarik kabel listrik dengan kuat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Listrik berbahaya bagi anak-anak, sehingga sebaiknya meminta bantuan orang dewasa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_007",
+      "topic": "Kalimat Aktif dan Pasif",
+      "prompt": "Kalimat pasif dari 'Ayah menyiram tanaman' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanaman disiram ayah.",
+        "Tanaman menyiram ayah.",
+        "Ayah disiram tanaman.",
+        "Menyiram ayah tanaman."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pada kalimat pasif, objek menjadi subjek di depan dan kata kerjanya berawalan di-: 'Tanaman disiram ayah.'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_008",
+      "topic": "Kalimat Aktif dan Pasif",
+      "prompt": "Manakah kalimat di bawah ini yang merupakan kalimat aktif?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kue dimakan adik.",
+        "Lantai disapu Ibu.",
+        "Buku dibaca Rani.",
+        "Budi menendang bola."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat aktif biasanya memakai kata kerja berawalan me- karena subjeknya melakukan kegiatan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_009",
+      "topic": "Fakta dan Opini",
+      "prompt": "Manakah kalimat di bawah ini yang merupakan FAKTA (kenyataan yang benar-benar terjadi)?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baju warna merah adalah baju paling bagus.",
+        "Semangka adalah buah yang paling enak di dunia.",
+        "Dalam satu minggu terdapat tujuh hari.",
+        "Menurutku pelajaran ini sangat mudah."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah hari dalam satu minggu ada tujuh adalah kenyataan pasti (fakta), bukan sekadar pendapat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_010",
+      "topic": "Fakta dan Opini",
+      "prompt": "Kalimat 'Menurutku, es krim cokelat rasanya lebih lezat dari vanila' termasuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Opini (pendapat)",
+        "Fakta",
+        "Kalimat perintah",
+        "Kalimat tanya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Selera rasa berbeda pada tiap orang dan diawali kata 'menurutku', sehingga termasuk opini.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_011",
+      "topic": "Teks Informasi Keluarga",
+      "prompt": "Bacalah: 'Setiap hari Minggu, keluarga Nina membersihkan rumah bersama. Ayah mengepel lantai, Ibu mengelap kaca, dan Nina menyapu halaman.' Apa tugas Nina?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengepel lantai",
+        "Menyapu halaman",
+        "Mengelap kaca",
+        "Memasak sayur"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dalam teks disebutkan jelas bahwa Nina bertugas menyapu halaman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_012",
+      "topic": "Teks Informasi Keluarga",
+      "prompt": "Kapan keluarga Nina membersihkan rumah bersama?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setiap hari Senin",
+        "Setiap malam",
+        "Setiap pulang sekolah",
+        "Setiap hari Minggu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat pertama menyebutkan kegiatan itu dilakukan setiap hari Minggu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_013",
+      "topic": "Kata Sifat",
+      "prompt": "Ibu selalu membantu tetangga yang kesulitan. Sifat Ibu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong",
+        "Penolong",
+        "Pemarah",
+        "Pemalas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Orang yang suka membantu disebut penolong.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_014",
+      "topic": "Kosakata Keluarga",
+      "prompt": "Ayah dari ibu atau ayah kita dipanggil ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kakek",
+        "Paman",
+        "Kakak",
+        "Sepupu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam keluarga, ayah dari orang tua kita disebut kakek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_015",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan kalimat berikut yang benar sesuai ejaan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "paman edo tinggal di yogyakarta.",
+        "Paman edo tinggal di Yogyakarta.",
+        "Paman Edo tinggal di Yogyakarta.",
+        "Paman Edo tinggal di yogyakarta."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital digunakan pada awal kalimat (Paman), nama orang (Edo), dan nama kota (Yogyakarta).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_016",
+      "topic": "Struktur Kalimat S-P-O",
+      "prompt": "Pada kalimat 'Kakek membaca koran', kata yang menjadi predikat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kakek",
+        "Koran",
+        "Kakek membaca",
+        "Membaca"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Predikat adalah kata yang menunjukkan kegiatan atau tindakan, yaitu 'membaca'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_017",
+      "topic": "Kosakata Perasaan",
+      "prompt": "Adik tertawa riang saat bermain gelembung sabun. Adik merasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Takut",
+        "Gembira",
+        "Cemas",
+        "Bosan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tertawa riang menunjukkan perasaan senang atau gembira.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_018",
+      "topic": "Memahami Tanda Larangan",
+      "prompt": "Di dekat kolam renang tertulis 'Dilarang Berlari!'. Maksud tulisan itu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar tidak terpeleset dan terjatuh",
+        "Agar semua anak segera berlari",
+        "Agar kolam cepat penuh air",
+        "Agar pengunjung tidak berenang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lantai dekat kolam licin, sehingga larangan berlari bertujuan menjaga keselamatan pengunjung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_019",
+      "topic": "Menjaga Kesehatan",
+      "prompt": "Saat batuk atau bersin di kelas, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menghadap tepat ke wajah teman",
+        "Tidak menutup mulut sama sekali",
+        "Menutup mulut dengan siku bagian dalam atau tisu",
+        "Berteriak sekeras-kerasnya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menutup mulut dengan tisu atau siku bagian dalam mencegah kuman menyebar ke teman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_020",
+      "topic": "Kata Tanya",
+      "prompt": "Untuk menanyakan siapa yang mengantar adik ke sekolah, kata tanya yang dipakai adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kapan",
+        "Di mana",
+        "Berapa",
+        "Siapa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata tanya 'siapa' digunakan untuk menanyakan orang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_021",
+      "topic": "Kalimat Perintah",
+      "prompt": "Manakah di bawah ini yang merupakan kalimat perintah yang sopan?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di mana pensilku?",
+        "Tolong ambilkan buku di meja itu!",
+        "Hari ini cuaca sangat cerah.",
+        "Siti sedang makan buah mangga."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat perintah meminta seseorang melakukan sesuatu, dan kata 'tolong' membuatnya lebih sopan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_022",
+      "topic": "Empati kepada Teman",
+      "prompt": "Jika temanmu sedang sedih karena pensilnya hilang, ucapan yang paling baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jangan sedih, mari kita cari bersama.",
+        "Makanya jangan ceroboh!",
+        "Itu bukan urusanku.",
+        "Bagus, biar kamu tidak menulis."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menghibur dan menawarkan bantuan menunjukkan sikap peduli dan empati kepada teman.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_023",
+      "topic": "Tanda Baca",
+      "prompt": "Kalimat 'Apakah kamu sudah sarapan pagi' seharusnya diakhiri tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Titik (.)",
+        "Seru (!)",
+        "Tanya (?)",
+        "Koma (,)"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata 'apakah' menandai kalimat tanya, sehingga diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_024",
+      "topic": "Memahami Teks",
+      "prompt": "Bacalah: 'Dodi selalu memakai helm saat dibonceng sepeda motor oleh ayahnya.' Tujuan Dodi memakai helm adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar terlihat lebih tinggi",
+        "Agar sepeda motor cepat sampai",
+        "Agar tidak kehausan di jalan",
+        "Untuk melindungi kepala"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Helm dipakai untuk melindungi kepala dari benturan saat berkendara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sas_025",
+      "topic": "Kata Depan di",
+      "prompt": "Kalimat yang penulisan kata 'di'-nya tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik bermain ditaman.",
+        "Adik bermain di taman.",
+        "Roti itu di makan kucing.",
+        "Baju baru di cuci ibu."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Taman' adalah nama tempat sehingga ditulis terpisah menjadi 'di taman'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

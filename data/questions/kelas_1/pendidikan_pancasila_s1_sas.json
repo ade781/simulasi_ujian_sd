@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_ppkn_s1_sas_001",
+      "topic": "Identitas Diri",
+      "prompt": "Saat memperkenalkan diri di depan kelas, kita menyebutkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nama lengkap dan nama panggilan",
+        "Uang tabungan di rumah",
+        "Jumlah mainan di kamar",
+        "Harga tas sekolah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Identitas dasar yang disebutkan saat berkenalan adalah nama lengkap, nama panggilan, dan alamat atau hobi.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_002",
+      "topic": "Menghargai Perbedaan",
+      "prompt": "Setiap teman di kelas memiliki ciri fisik dan hobi yang berbeda. Sikap kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memilih teman yang sama saja",
+        "Saling menghormati dan berteman",
+        "Mengejek yang berbeda",
+        "Bertengkar setiap hari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghormati perbedaan membuat kelas menjadi rukun dan menyenangkan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_003",
+      "topic": "Keberagaman Agama",
+      "prompt": "Ketika teman sedang beribadah sesuai agamanya, kita harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengganggunya",
+        "Berteriak di dekatnya",
+        "Menghormati dan tidak gaduh",
+        "Mengajaknya bermain saat itu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menghormati teman yang sedang beribadah sesuai dengan sila pertama Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_004",
+      "topic": "Aturan di Rumah",
+      "prompt": "Sebelum pergi bermain ke rumah teman, kita wajib ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langsung keluar rumah",
+        "Berangkat diam-diam",
+        "Membawa semua mainan",
+        "Meminta izin kepada orang tua"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Meminta izin kepada orang tua menjaga keselamatan kita dan membuat orang tua tidak khawatir.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_005",
+      "topic": "Aturan di Rumah",
+      "prompt": "Saat bangun tidur di pagi hari, hal baik yang dapat kita lakukan sendiri adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merapikan tempat tidur",
+        "Mengacak-acak bantal",
+        "Langsung bermain gim",
+        "Menangis meminta digendong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Merapikan tempat tidur sendiri melatih kemandirian dan membantu orang tua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_006",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Sebelum masuk ke dalam ruang kelas setelah istirahat, sebaiknya kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berebut masuk pintu",
+        "Berbaris dengan tertib",
+        "Mendorong teman di depan",
+        "Berlari sambil berteriak"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berbaris tertib sebelum masuk kelas membuat keadaan aman dan nyaman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_007",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Jika ingin bertanya atau menjawab pertanyaan guru di kelas, sebaiknya kita ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berteriak sekerasnya",
+        "Berdiri di atas kursi",
+        "Mengangkat tangan terlebih dahulu",
+        "Menyela teman yang bicara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mengangkat tangan sebelum berbicara menunjukkan sikap tertib dan sopan di kelas.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_008",
+      "topic": "Aturan Bermain",
+      "prompt": "Jika tidak mematuhi aturan saat bermain bersama, akibatnya bisa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permainan makin seru",
+        "Semua anak tertawa senang",
+        "Mendapat hadiah",
+        "Terjadi pertengkaran"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Melanggar aturan dapat membuat permainan kacau dan menimbulkan pertengkaran.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_009",
+      "topic": "Sila Pertama Pancasila",
+      "prompt": "Bunyi sila pertama Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ketuhanan Yang Maha Esa",
+        "Persatuan Indonesia",
+        "Kemanusiaan yang adil dan beradab",
+        "Keadilan sosial bagi seluruh rakyat Indonesia"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sila pertama berbunyi 'Ketuhanan Yang Maha Esa' dengan simbol bintang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_010",
+      "topic": "Sila Ketiga Pancasila",
+      "prompt": "Contoh sikap yang sesuai dengan sila ketiga Pancasila di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bertengkar dengan adik",
+        "Hidup rukun dengan semua anggota keluarga",
+        "Membuat rumah berantakan",
+        "Berebut mainan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hidup rukun di rumah mencerminkan nilai persatuan (sila ketiga).",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_011",
+      "topic": "Hak dan Kewajiban",
+      "prompt": "Tugas utama seorang siswa di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain sepanjang hari",
+        "Tidur di dalam kelas",
+        "Belajar dengan rajin",
+        "Mengganggu teman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Belajar dengan rajin adalah kewajiban utama seorang pelajar di sekolah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_012",
+      "topic": "Piket Kelas",
+      "prompt": "Manfaat melaksanakan piket kelas bersama-sama adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelas menjadi kotor",
+        "Pekerjaan jadi semakin lama",
+        "Teman menjadi lelah",
+        "Kelas menjadi bersih dan pekerjaan cepat selesai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bekerja sama membuat pekerjaan berat menjadi ringan dan cepat selesai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_013",
+      "topic": "Simbol Pancasila",
+      "prompt": "Perisai berisi lima simbol Pancasila terletak di bagian ... burung Garuda.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dada",
+        "Ekor",
+        "Sayap kanan",
+        "Kepala"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Lima simbol sila Pancasila terdapat di dalam perisai pada dada Garuda Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_014",
+      "topic": "Simbol Pancasila",
+      "prompt": "Warna dasar di belakang simbol bintang pada perisai Garuda Pancasila adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Putih",
+        "Hitam",
+        "Merah",
+        "Kuning"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Simbol bintang emas berada di tengah perisai dengan latar belakang warna hitam.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_015",
+      "topic": "Sopan Santun",
+      "prompt": "Ketika bertemu Bapak atau Ibu Guru di jalan, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pura-pura tidak melihat",
+        "Berlari menghindar",
+        "Menyapa dengan ramah dan tersenyum",
+        "Berteriak keras"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menyapa guru dengan ramah menunjukkan sikap hormat dan sopan santun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_016",
+      "topic": "Aturan Makan",
+      "prompt": "Saat sedang makan bersama keluarga, sikap yang sopan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbicara saat mulut penuh makanan",
+        "Mengambil lauk paling banyak sendiri",
+        "Berjalan-jalan membawa piring",
+        "Makan dengan tenang dan tidak berbunyi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Makan dengan tenang, duduk rapi, dan tidak bicara saat mengunyah adalah sopan santun di meja makan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_017",
+      "topic": "Kebersihan Lingkungan",
+      "prompt": "Sampah bungkus makanan ringan yang kita pegang harus dibuang ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tempat sampah",
+        "Selokan",
+        "Halaman sekolah",
+        "Kolong meja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah di tempat sampah menjaga lingkungan tetap bersih dan sehat.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_018",
+      "topic": "Sila Kelima Pancasila",
+      "prompt": "Sikap hidup hemat dengan menyisihkan sebagian uang saku dilakukan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jajan berlebihan",
+        "Menabung",
+        "Membuang uang",
+        "Membeli barang tidak perlu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menabung melatih hidup hemat sesuai dengan nilai sila kelima Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_019",
+      "topic": "Keberagaman Daerah",
+      "prompt": "Bahasa daerah yang biasa digunakan masyarakat di Kabupaten Bantul, DIY adalah bahasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sunda",
+        "Bali",
+        "Jawa",
+        "Batak"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Masyarakat di Bantul dan DIY umumnya menggunakan bahasa Jawa sebagai bahasa daerah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_020",
+      "topic": "Sikap Jujur",
+      "prompt": "Jika kita menemukan pensil teman yang jatuh di kelas, sikap jujur yang harus dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyembunyikannya di tas",
+        "Membuangnya",
+        "Mengakui sebagai milik sendiri",
+        "Mengembalikannya kepada pemiliknya"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengembalikan barang yang bukan milik kita adalah contoh sikap jujur.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_021",
+      "topic": "Penerapan Sila ke-2",
+      "prompt": "Teman kita lupa membawa penghapus. Sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Meminjamkannya dengan senang hati",
+        "Menertawakannya",
+        "Menyuruhnya pulang",
+        "Tidak peduli"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berbagi dan membantu teman yang membutuhkan menumbuhkan rasa persahabatan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_022",
+      "topic": "Lagu Kebangsaan",
+      "prompt": "Pencipta lagu kebangsaan 'Indonesia Raya' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu Sud",
+        "W.R. Supratman",
+        "Pak Kasur",
+        "A.T. Mahmud"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lagu kebangsaan Indonesia Raya diciptakan oleh Wage Rudolf Supratman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_023",
+      "topic": "Aturan di Rumah",
+      "prompt": "Setelah selesai menggunakan kamar mandi, keran air harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dibiarkan menyala",
+        "Dirusak",
+        "Dimatikan kembali",
+        "Ditutup dengan kertas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mematikan keran air setelah dipakai membantu menghemat air bersih.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_024",
+      "topic": "Keluarga",
+      "prompt": "Orang yang melahirkan dan merawat kita dengan penuh kasih sayang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tetangga",
+        "Sopir",
+        "Penjual",
+        "Ibu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ibu bersama ayah merawat dan menyayangi kita sejak kecil.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s1_sas_025",
+      "topic": "Aturan di Sekolah",
+      "prompt": "Saat bel masuk berbunyi, siswa sebaiknya segera ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Masuk ke kelas dengan tertib",
+        "Tetap bermain di lapangan",
+        "Pulang ke rumah",
+        "Pergi ke kantin"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Masuk kelas saat bel berbunyi menunjukkan kedisiplinan siswa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

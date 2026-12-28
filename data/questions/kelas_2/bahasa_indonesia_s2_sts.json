@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bind_s2_sts_001",
+      "topic": "Tanda Koma",
+      "prompt": "Penggunaan tanda koma (,) yang tepat untuk perincian adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ibu membeli apel, jeruk, dan pisang.",
+        "Ibu, membeli apel jeruk dan pisang.",
+        "Ibu membeli apel jeruk, dan pisang.",
+        "Ibu membeli, apel, jeruk dan pisang."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tanda koma dipakai untuk memisahkan kata-kata dalam perincian, termasuk sebelum kata 'dan'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_002",
+      "topic": "Kata Sapaan Sopan",
+      "prompt": "Saat tidak sengaja menjatuhkan buku teman, kata ajaib yang seharusnya kamu ucapkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terima kasih",
+        "Maaf",
+        "Silakan",
+        "Halo"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ketika melakukan kesalahan, walaupun tidak sengaja, kita harus mengucapkan kata 'maaf'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_003",
+      "topic": "Kata Sapaan Sopan",
+      "prompt": "Setelah diberi pensil pinjaman oleh teman, sebaiknya kita mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permisi",
+        "Maaf",
+        "Terima kasih",
+        "Tolong"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ucapan 'terima kasih' digunakan saat kita menerima bantuan atau kebaikan dari orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_004",
+      "topic": "Kata Sapaan Sopan",
+      "prompt": "Saat hendak lewat di depan guru yang sedang berbicara, kita sebaiknya mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selamat tidur",
+        "Cepat minggir",
+        "Tidak apa-apa",
+        "Permisi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan 'permisi' sambil menunduk sopan saat lewat di depan orang tua atau guru adalah perilaku terpuji.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_005",
+      "topic": "Antonim (Lawan Kata)",
+      "prompt": "Lawan kata dari 'rajin' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malas",
+        "Pintar",
+        "Cepat",
+        "Kuat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Antonim atau lawan kata dari rajin adalah malas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_006",
+      "topic": "Antonim (Lawan Kata)",
+      "prompt": "Lawan kata dari 'besar' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi",
+        "Kecil",
+        "Panjang",
+        "Luas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebalikan atau lawan kata dari besar adalah kecil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_007",
+      "topic": "Antonim (Lawan Kata)",
+      "prompt": "Lawan kata dari 'mahal' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baru",
+        "Bagus",
+        "Murah",
+        "Indah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari harga yang mahal adalah murah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_008",
+      "topic": "Kata Benda",
+      "prompt": "Manakah di bawah ini yang termasuk kata benda?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berlari",
+        "Cantik",
+        "Menulis",
+        "Pensil"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pensil adalah nama barang/benda, sedangkan berlari dan menulis adalah kata kerja, cantik adalah kata sifat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_009",
+      "topic": "Kata Sifat",
+      "prompt": "Manakah di bawah ini yang termasuk kata sifat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ramah",
+        "Meja",
+        "Menyapu",
+        "Kursi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Ramah' menggambarkan sifat seseorang, sedangkan meja dan kursi adalah kata benda.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_010",
+      "topic": "Berteman dalam Keragaman",
+      "prompt": "Meskipun Edo berambut keriting dan Budi berambut lurus, mereka tetap bermain bersama. Sikap mereka menunjukkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permusuhan",
+        "Kerukunan",
+        "Egois",
+        "Kesombongan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bermain bersama tanpa membedakan ciri fisik adalah contoh hidup rukun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_011",
+      "topic": "Pantun Sederhana",
+      "prompt": "Bacalah pantun:\nPergi ke pasar membeli mangga,\nJangan lupa membeli pepaya.\nMari menabung sejak muda,\nAgar masa depan menjadi jaya.\nPesan dari pantun tersebut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jangan pergi ke pasar",
+        "Makanlah mangga setiap hari",
+        "Rajin menabung sejak kecil",
+        "Jangan membeli buah pepaya"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Isi atau pesan pantun terletak pada baris ketiga dan keempat, yaitu ajakan untuk menabung sejak muda.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_012",
+      "topic": "Bijak Memakai Uang",
+      "prompt": "Arti peribahasa 'Hemat pangkal kaya' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sering jajan membuat cepat kaya",
+        "Jangan pernah membeli makanan",
+        "Uang harus segera dihabiskan",
+        "Kebiasaan berhemat membantu kita memiliki tabungan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dengan bersikap hemat dan tidak boros, uang tabungan kita akan terkumpul banyak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_013",
+      "topic": "Kebutuhan vs Keinginan",
+      "prompt": "Manakah di bawah ini yang termasuk KEBUTUHAN bagi seorang siswa?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku tulis dan pensil",
+        "Mainan robot mahal",
+        "Permen warna-warni",
+        "Stiker kartun edisi khusus"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Buku tulis dan pensil sangat diperlukan untuk belajar, sehingga termasuk kebutuhan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_014",
+      "topic": "Kebutuhan vs Keinginan",
+      "prompt": "Raka ingin membeli es krim, padahal ia sudah minum air dan baru saja makan. Membeli es krim termasuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kewajiban",
+        "Keinginan",
+        "Aturan",
+        "Tugas sekolah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Keinginan adalah barang yang ingin dibeli meskipun kita sebenarnya tidak membutuhkannya saat itu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_015",
+      "topic": "Kosakata Keuangan",
+      "prompt": "Tempat yang aman untuk menyimpan uang tabungan selain celengan di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di bawah bantal",
+        "Di saku baju yang robek",
+        "Bank",
+        "Di halaman rumah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bank adalah tempat yang aman untuk menabung uang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_016",
+      "topic": "Kosakata Keuangan",
+      "prompt": "Anak yang suka menghabiskan uang untuk membeli barang yang tidak perlu disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hemat",
+        "Dermawan",
+        "Jujur",
+        "Boros"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Boros adalah kebalikan dari hemat, yaitu menggunakan uang secara berlebihan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_017",
+      "topic": "Membaca Daftar Harga",
+      "prompt": "Daftar harga kantin: Roti Rp2.000, Susu Rp3.000, Jeruk Rp1.000. Benda yang harganya paling murah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jeruk",
+        "Roti",
+        "Susu",
+        "Roti dan Susu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Harga jeruk Rp1.000, paling kecil dibandingkan roti (Rp2.000) dan susu (Rp3.000).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_018",
+      "topic": "Cara Mendapat Uang",
+      "prompt": "Cara yang baik untuk mendapatkan uang saku tambahan bagi anak adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengambil tanpa izin dari dompet ayah",
+        "Menyisihkan sebagian uang jajan atau membantu usaha keluarga",
+        "Meminta paksa uang teman",
+        "Berbohong tentang harga buku"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kita harus memperoleh uang dengan cara yang jujur dan terpuji.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_019",
+      "topic": "Tanda Koma",
+      "prompt": "Pada kalimat 'Rani, tolong tutup pintu itu!', tanda koma digunakan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengakhiri kalimat",
+        "Menanyakan sesuatu",
+        "Memisahkan nama orang yang disapa",
+        "Menunjukkan tempat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tanda koma dipakai sesudah nama orang yang sedang diajak bicara atau disapa.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_020",
+      "topic": "Memahami Teks",
+      "prompt": "Bacalah: 'Siti dan Lani berteman baik. Meski berbeda kesukaan buah, mereka saling berbagi.' Apa sifat Siti dan Lani?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong",
+        "Suka bertengkar",
+        "Pelit",
+        "Rukun dan suka berbagi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saling berbagi meski berbeda kesukaan menunjukkan sikap rukun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_021",
+      "topic": "Antonim (Lawan Kata)",
+      "prompt": "Lawan kata dari 'jujur' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bohong",
+        "Rajin",
+        "Sopan",
+        "Berani"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jujur berarti berkata benar, lawannya adalah bohong atau curang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_022",
+      "topic": "Kata Sapaan Sopan",
+      "prompt": "Saat ingin meminta bantuan ibu mengambilkan gelas di rak tinggi, kata yang tepat diucapkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maaf",
+        "Tolong",
+        "Permisi",
+        "Selamat pagi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ucapkan 'tolong' setiap kali kita meminta bantuan kepada orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_023",
+      "topic": "Menabung",
+      "prompt": "Uang saku Andi Rp5.000. Ia jajan Rp3.000 dan sisanya ditabung. Berapa uang yang ditabung Andi?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rp1.000",
+        "Rp3.000",
+        "Rp2.000",
+        "Rp5.000"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sisa uang saku adalah Rp5.000 - Rp3.000 = Rp2.000.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_024",
+      "topic": "Kata Benda",
+      "prompt": "Benda berikut yang biasanya ada di dalam kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kompor gas",
+        "Kasur",
+        "Bantal guling",
+        "Papan tulis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Papan tulis adalah benda yang digunakan di dalam ruang kelas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sts_025",
+      "topic": "Rima Pantun",
+      "prompt": "Akhiran bunyi kata 'pepaya' sama dengan akhiran bunyi kata ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Jaya",
+        "Mangga",
+        "Buku",
+        "Rumah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pepaya dan jaya sama-sama berakhiran bunyi '-ya'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

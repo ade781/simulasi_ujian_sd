@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 1,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bind_s1_sas_001",
+      "topic": "Suku Kata la-li-lu-le-lo",
+      "prompt": "Nama benda yang diawali suku kata 'la-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lampu",
+        "Lima",
+        "Lupa",
+        "Lemari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata 'lampu' dibaca lam-pu, diawali suku kata la-.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_002",
+      "topic": "Suku Kata ka-ki-ku-ke-ko",
+      "prompt": "Hewan berkaki empat yang sering berlari cepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikan",
+        "Kuda",
+        "Burung",
+        "Ular"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kuda diawali suku kata ku-, memiliki empat kaki, dan dapat berlari cepat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_003",
+      "topic": "Suku Kata ma-mi-mu-me-mo",
+      "prompt": "Kata berikut yang diawali suku kata 'me-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mata",
+        "Muka",
+        "Meja",
+        "Madu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'Meja' dibaca me-ja, sehingga diawali suku kata me-.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_004",
+      "topic": "Gerakan Hewan",
+      "prompt": "Burung bergerak di udara dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berenang",
+        "Merayap",
+        "Melompat",
+        "Terbang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Burung memiliki sayap untuk terbang di udara.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_005",
+      "topic": "Gerakan Hewan",
+      "prompt": "Kelinci dan katak berpindah tempat dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Melompat",
+        "Terbang",
+        "Berenang",
+        "Melata"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kelinci dan katak memiliki kaki belakang kuat untuk melompat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_006",
+      "topic": "Gerakan Hewan",
+      "prompt": "Ikan bergerak di dalam air dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terbang",
+        "Berenang",
+        "Berlari",
+        "Melompat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ikan menggunakan sirip dan ekornya untuk berenang di air.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_007",
+      "topic": "Suku Kata ma-mi-mu-me-mo",
+      "prompt": "Saat haus, kita mengambil segelas air untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "makan",
+        "mandi",
+        "minum",
+        "main"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Air diminum untuk menghilangkan rasa haus.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_008",
+      "topic": "Kuman dan Kebersihan",
+      "prompt": "Mengapa kita harus mencuci tangan memakai sabun?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar tangan menjadi kotor",
+        "Agar kuman semakin banyak",
+        "Agar baju menjadi basah",
+        "Agar tangan bersih dari kuman"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sabun membantu membersihkan kotoran dan kuman yang menempel di tangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_009",
+      "topic": "Kuman dan Kebersihan",
+      "prompt": "Saat bersin di dekat teman, sebaiknya kita menutup mulut dan hidung dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tisu atau siku bagian dalam",
+        "Buku tulis",
+        "Topi sekolah",
+        "Kotak pensil"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menutup mulut dengan tisu atau siku bagian dalam mencegah kuman menyebar ke orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_010",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Dito pilek. Hidung Dito berair.' Apa yang dialami Dito?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sakit perut",
+        "Pilek",
+        "Sakit gigi",
+        "Mengantuk"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kalimat bacaan menyatakan bahwa Dito sedang pilek.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_011",
+      "topic": "Kata Benda",
+      "prompt": "Manakah di bawah ini yang termasuk makanan sehat?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permen terlalu banyak",
+        "Es krim setiap saat",
+        "Sayur dan buah segar",
+        "Keripik yang sangat pedas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Sayur dan buah mengandung vitamin yang membuat tubuh sehat dan kuat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_012",
+      "topic": "Huruf Kapital",
+      "prompt": "Kalimat yang menggunakan huruf kapital dengan benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "budi bermain di bantul.",
+        "Budi bermain di bantul.",
+        "budi bermain di Bantul.",
+        "Budi bermain di Bantul."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Awal kalimat, nama orang (Budi), dan nama tempat (Bantul) ditulis dengan huruf kapital.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_013",
+      "topic": "Tanda Baca",
+      "prompt": "Kalimat 'Di mana rumahmu' seharusnya diakhiri tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanya (?)",
+        "Titik (.)",
+        "Seru (!)",
+        "Koma (,)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata 'di mana' digunakan untuk bertanya, sehingga diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_014",
+      "topic": "Suku Kata Awal",
+      "prompt": "Kata 'kaki' jika dipisah menjadi suku kata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "k - aki",
+        "ka - ki",
+        "kak - i",
+        "ka - k - i"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata 'kaki' terdiri dari dua suku kata, yaitu ka dan ki.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_015",
+      "topic": "Suku Kata Awal",
+      "prompt": "Suku kata yang tepat untuk melengkapi '...-la' agar menjadi nama mainan bulat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ba",
+        "bu",
+        "bo",
+        "bi"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "bo-la menjadi kata 'bola', yaitu mainan berbentuk bulat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_016",
+      "topic": "Mengeja Kata",
+      "prompt": "Huruf m - a - n - g - g - a dibaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Manggis",
+        "Makan",
+        "Malam",
+        "Mangga"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ejaan m-a-n-g-g-a dibaca 'mangga'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_017",
+      "topic": "Kalimat Santun",
+      "prompt": "Saat teman memberikan hadiah ulang tahun, kita mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terima kasih",
+        "Maaf",
+        "Tolong",
+        "Permisi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kita mengucapkan 'terima kasih' ketika menerima bantuan atau pemberian dari orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_018",
+      "topic": "Kalimat Santun",
+      "prompt": "Jika ingin lewat di depan orang tua yang sedang duduk, sebaiknya kita mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cepat!",
+        "Permisi",
+        "Terima kasih",
+        "Awas!"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata 'permisi' digunakan agar kita tampak sopan saat lewat di depan orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_019",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Rani membawa payung karena langit mendung.' Mengapa Rani membawa payung?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Karena panas sekali",
+        "Karena ingin tidur",
+        "Karena langit mendung",
+        "Karena bermain bola"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Rani membawa payung sebagai persiapan hujan karena langit mendung.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_020",
+      "topic": "Suku Kata la-li-lu-le-lo",
+      "prompt": "Binatang kecil yang sering berjalan di tanah dan suka gula adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Laba",
+        "Lebah",
+        "Lalat",
+        "Semut"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Semut berjalan di tanah dan sangat suka makanan manis seperti gula.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_021",
+      "topic": "Huruf Vokal",
+      "prompt": "Banyak huruf vokal pada kata 'sekolah' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Huruf vokal pada 's-e-k-o-l-a-h' adalah e, o, dan a. Jumlahnya ada 3 huruf.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_022",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'besar' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi",
+        "Kecil",
+        "Panjang",
+        "Luas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebalikan atau lawan kata dari 'besar' adalah 'kecil'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_023",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'bersih' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rapi",
+        "Wangi",
+        "Kotor",
+        "Indah"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari 'bersih' adalah 'kotor'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_024",
+      "topic": "Mengenal Diri",
+      "prompt": "Saat berkenalan dengan teman baru, hal pertama yang kita sebutkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nilai ulangan",
+        "Uang saku",
+        "Mainan rusak",
+        "Nama kita"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat berkenalan, kita menyebutkan nama dengan ramah agar teman baru mengenal kita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s1_sas_025",
+      "topic": "Membaca Kata",
+      "prompt": "Benda yang digunakan untuk menulis di buku tulis adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pensil",
+        "Penghapus",
+        "Rautan",
+        "Penggaris"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pensil digunakan untuk menulis di atas kertas atau buku tulis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "matematika",
+  "subject_label": "Matematika",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_mtk_s2_sts_001",
+      "topic": "Arti Perkalian",
+      "prompt": "Bentuk perkalian dari 4 + 4 + 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3 × 4",
+        "4 × 4",
+        "3 + 4",
+        "4 × 2"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 4 dijumlahkan sebanyak 3 kali, sehingga bentuk perkaliannya adalah 3 × 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_002",
+      "topic": "Arti Perkalian",
+      "prompt": "Bentuk penjumlahan berulang dari 2 × 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 + 2 + 2",
+        "6 + 6",
+        "6 + 6 + 6",
+        "2 + 6"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "2 × 6 berarti 6 dijumlahkan sebanyak 2 kali, yaitu 6 + 6 = 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_003",
+      "topic": "Perkalian Dasar",
+      "prompt": "Hasil dari 3 × 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8",
+        "10",
+        "15",
+        "20"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "3 × 5 = 5 + 5 + 5 = 15.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_004",
+      "topic": "Perkalian Dasar",
+      "prompt": "Hasil dari 4 × 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "9",
+        "14",
+        "12"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "4 × 3 = 3 + 3 + 3 + 3 = 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_005",
+      "topic": "Perkalian dengan 0 dan 1",
+      "prompt": "Hasil dari 7 × 1 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "1",
+        "0",
+        "8"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semua bilangan yang dikalikan 1 hasilnya adalah bilangan itu sendiri, yaitu 7.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_006",
+      "topic": "Perkalian dengan 0 dan 1",
+      "prompt": "Hasil dari 5 × 0 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "0",
+        "1",
+        "50"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Semua bilangan yang dikalikan 0 hasilnya selalu 0.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_007",
+      "topic": "Sifat Pertukaran Perkalian",
+      "prompt": "Nilai 2 × 5 sama dengan nilai dari ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 + 5",
+        "5 - 2",
+        "5 × 2",
+        "5 × 5"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada perkalian berlaku sifat pertukaran: 2 × 5 = 10 dan 5 × 2 = 10.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_008",
+      "topic": "Perkalian Tabel 2-5",
+      "prompt": "Hasil dari 5 × 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16",
+        "18",
+        "25",
+        "20"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "5 × 4 = 4 + 4 + 4 + 4 + 4 = 20.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_009",
+      "topic": "Perkalian Tabel 2-5",
+      "prompt": "Hasil dari 2 × 8 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "16",
+        "10",
+        "14",
+        "18"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "2 × 8 = 8 + 8 = 16.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_010",
+      "topic": "Soal Cerita Perkalian",
+      "prompt": "Ibu membeli 3 kantong jeruk. Setiap kantong berisi 6 jeruk. Jumlah seluruh jeruk adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "18",
+        "12",
+        "15"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "3 × 6 = 6 + 6 + 6 = 18 jeruk.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_011",
+      "topic": "Soal Cerita Perkalian",
+      "prompt": "Ada 4 piring di atas meja. Masing-masing piring berisi 5 kue. Total kue di atas meja adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "15",
+        "20",
+        "25"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "4 × 5 = 20 kue.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_012",
+      "topic": "Arti Pembagian",
+      "prompt": "Pembagian 10 ÷ 2 dapat ditulis dengan pengurangan berulang sampai 0 yaitu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10 - 5 - 5",
+        "10 - 2 - 2",
+        "10 - 2 - 2 - 2",
+        "10 - 2 - 2 - 2 - 2 - 2"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "10 dikurangi 2 sebanyak 5 kali sampai habis menjadi 0, sehingga 10 ÷ 2 = 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_013",
+      "topic": "Pembagian Dasar",
+      "prompt": "Hasil dari 12 ÷ 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena 3 × 4 = 12, maka 12 ÷ 3 = 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_014",
+      "topic": "Pembagian Dasar",
+      "prompt": "Hasil dari 15 ÷ 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "15 - 5 - 5 - 5 = 0. Pengurangan terjadi 3 kali, jadi 15 ÷ 5 = 3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_015",
+      "topic": "Pembagian Dasar",
+      "prompt": "Hasil dari 16 ÷ 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Karena 4 × 4 = 16, maka 16 ÷ 4 = 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_016",
+      "topic": "Pembagian dengan 1",
+      "prompt": "Hasil dari 9 ÷ 1 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0",
+        "1",
+        "10",
+        "9"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bilangan berapa pun dibagi 1 hasilnya adalah bilangan itu sendiri, yaitu 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_017",
+      "topic": "Hubungan Perkalian dan Pembagian",
+      "prompt": "Jika 3 × 6 = 18, maka 18 ÷ 6 = ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "6",
+        "2",
+        "9"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pembagian adalah kebalikan dari perkalian. Karena 3 × 6 = 18, maka 18 ÷ 6 = 3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_018",
+      "topic": "Soal Cerita Pembagian",
+      "prompt": "Siti memiliki 14 permen. Ia membaginya sama banyak kepada 2 adiknya. Setiap adik mendapat ... permen.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "7",
+        "8",
+        "12"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "14 ÷ 2 = 7. Jadi setiap adik mendapat 7 permen.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_019",
+      "topic": "Soal Cerita Pembagian",
+      "prompt": "Sebanyak 20 buah apel dimasukkan ke dalam 5 keranjang sama banyak. Isi tiap keranjang adalah ... apel.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "20 ÷ 5 = 4 buah apel per keranjang.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_020",
+      "topic": "Pengukuran Berat",
+      "prompt": "Alat yang tepat untuk mengukur berat gula pasir atau buah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Penggaris",
+        "Meteran",
+        "Jam tangan",
+        "Timbangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Timbangan adalah alat untuk mengukur berat suatu benda.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_021",
+      "topic": "Satuan Berat",
+      "prompt": "Berat 1 kilogram (kg) sama dengan ... gram (g).",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1.000",
+        "100",
+        "10",
+        "500"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam satuan berat, 1 kg = 1.000 gram.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_022",
+      "topic": "Membandingkan Berat",
+      "prompt": "Benda yang paling berat di antara pilihan berikut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 pensil",
+        "1 karung beras 5 kg",
+        "1 penghapus",
+        "1 lembar kertas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "1 karung beras 5 kg jauh lebih berat dibandingkan pensil, penghapus, atau selembar kertas.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_023",
+      "topic": "Satuan Berat",
+      "prompt": "Ibu membeli 2 kg beras dan 1 kg gula. Jumlah berat belanjaan ibu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 kg",
+        "2 kg",
+        "3 kg",
+        "4 kg"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "2 kg + 1 kg = 3 kg.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_024",
+      "topic": "Perkalian dengan 5",
+      "prompt": "Hasil dari 5 × 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "5 × 5 = 5 + 5 + 5 + 5 + 5 = 25.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s2_sts_025",
+      "topic": "Pembagian Dasar",
+      "prompt": "Bilangan yang tepat untuk mengisi ... ÷ 2 = 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "12",
+        "8",
+        "10",
+        "14"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena 6 × 2 = 12, maka 12 ÷ 2 = 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

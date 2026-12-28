@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pai",
+  "subject_label": "PAI & Budi Pekerti",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_pai_s2_sas_001",
+      "topic": "Surah Al-Ikhlas",
+      "prompt": "Surah Al-Ikhlas berisi ajaran bahwa Allah Swt. itu ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maha Esa (Satu)",
+        "Banyak",
+        "Dua",
+        "Tiga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayat pertama Surah Al-Ikhlas berbunyi 'Qul huwallahu ahad' yang artinya Allah Maha Esa.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_002",
+      "topic": "Surah Al-Ikhlas",
+      "prompt": "Jumlah ayat dalam Surah Al-Ikhlas ada ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Surah Al-Ikhlas terdiri dari 4 ayat yang pendek dan mudah dihafal.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_003",
+      "topic": "Asmaulhusna",
+      "prompt": "Asmaulhusna 'Ar-Rahman' artinya Allah Swt. Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendengar",
+        "Melihat",
+        "Pengasih",
+        "Mengetahui"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ar-Rahman berarti Allah Maha Pengasih kepada seluruh makhluk ciptaan-Nya.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_004",
+      "topic": "Asmaulhusna",
+      "prompt": "Asmaulhusna 'Ar-Rahim' artinya Allah Swt. Maha ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kuat",
+        "Besar",
+        "Adil",
+        "Penyayang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ar-Rahim berarti Allah Maha Penyayang, terutama kepada orang yang beriman.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_005",
+      "topic": "Asmaulhusna",
+      "prompt": "Meneladani sifat Ar-Rahman dan Ar-Rahim dapat kita lakukan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyayangi teman dan hewan",
+        "Mengejek teman",
+        "Merusak tanaman",
+        "Berebut mainan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Anak yang meneladani kasih sayang Allah suka berbagi dan menyayangi sesama.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_006",
+      "topic": "Harakat Tanwin",
+      "prompt": "Tanda baca fathatain (dua garis di atas huruf) berbunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "in",
+        "an",
+        "un",
+        "en"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Fathatain berbunyi 'an', kasratain berbunyi 'in', dan dammatain berbunyi 'un'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_007",
+      "topic": "Harakat Tanwin",
+      "prompt": "Tanda baca kasratain (dua garis di bawah huruf) berbunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "an",
+        "un",
+        "in",
+        "on"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kasratain terletak di bawah huruf hijaiah dan dibaca dengan bunyi 'in'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_008",
+      "topic": "Harakat Tanwin",
+      "prompt": "Tanda baca dammatain dibaca dengan bunyi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "an",
+        "in",
+        "en",
+        "un"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dammatain adalah tanda tanwin yang dibaca dengan bunyi 'un'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_009",
+      "topic": "Doa Harian",
+      "prompt": "Sebelum tidur di malam hari, kita membaca doa yang dimulai dengan kalimat 'Bismika Allahumma ...'.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ahya wa amut",
+        "Barik lana",
+        "Rabbana atina",
+        "A'udzu bika"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Doa sebelum tidur berbunyi 'Bismika Allahumma ahya wa bismika amut'.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_010",
+      "topic": "Doa Harian",
+      "prompt": "Selesai makan, kita membaca doa sesudah makan sebagai tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sedih",
+        "Syukur kepada Allah Swt.",
+        "Marah",
+        "Takut"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Berdoa sesudah makan adalah wujud rasa syukur atas rezeki makanan dari Allah Swt.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_011",
+      "topic": "Berwudu",
+      "prompt": "Air yang boleh digunakan untuk berwudu adalah air yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotor dan berbau",
+        "Keruh berlumpur",
+        "Suci dan menyucikan",
+        "Bercampur teh manis"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Wudu harus memakai air yang bersih, suci, dan menyucikan seperti air keran yang jernih.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_012",
+      "topic": "Berwudu",
+      "prompt": "Saat berwudu, bagian tubuh yang dibasuh sampai siku adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaki",
+        "Kepala",
+        "Wajah",
+        "Kedua tangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dalam wudu, kedua tangan dibasuh dari ujung jari hingga siku secara bergantian.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_013",
+      "topic": "Berwudu",
+      "prompt": "Urutan terakhir dalam membasuh anggota wudu adalah membasuh kedua ... sampai mata kaki.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kaki",
+        "Telinga",
+        "Tangan",
+        "Lutut"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gerakan wudu diakhiri dengan membasuh kedua kaki hingga mata kaki.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_014",
+      "topic": "Kisah Nabi",
+      "prompt": "Manusia pertama yang diciptakan oleh Allah Swt. adalah Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nabi Ibrahim a.s.",
+        "Nabi Adam a.s.",
+        "Nabi Isa a.s.",
+        "Nabi Yunus a.s."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nabi Adam a.s. adalah manusia pertama sekaligus nabi pertama yang diciptakan Allah.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_015",
+      "topic": "Kisah Nabi",
+      "prompt": "Nabi Adam a.s. segera ... kepada Allah Swt. ketika menyadari kesalahannya.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalahkan orang lain",
+        "Bersembunyi",
+        "Memohon ampun (bertobat)",
+        "Berbohong"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nabi Adam a.s. mencontohkan kepada kita untuk segera mengakui kesalahan dan meminta maaf.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_016",
+      "topic": "Kisah Nabi",
+      "prompt": "Nabi yang terkenal pandai membaca, menulis, dan menjahit pakaian adalah Nabi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Nabi Nuh a.s.",
+        "Nabi Musa a.s.",
+        "Nabi Isa a.s.",
+        "Nabi Idris a.s."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Nabi Idris a.s. dikenal sangat rajin belajar, pandai menulis, dan tekun bekerja.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_017",
+      "topic": "Akhlak Mulia",
+      "prompt": "Menjawab salam dari teman atau guru yang mengucapkan 'Assalamu'alaikum' hukumnya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Wajib",
+        "Dilarang",
+        "Sia-sia",
+        "Makruh"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jika ada yang mengucapkan Assalamu'alaikum, kita wajib menjawab Wa'alaikumussalam.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_018",
+      "topic": "Akhlak Mulia",
+      "prompt": "Sikap kita kepada teman yang berbeda agama atau suku di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menjauhinya",
+        "Menghormati dan berteman baik",
+        "Mengejeknya",
+        "Tidak mau menyapa"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kita harus saling menghormati dan rukun dengan semua teman tanpa membeda-bedakan.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_019",
+      "topic": "Akhlak Mulia",
+      "prompt": "Jika kita menemukan uang jatuh di halaman kelas, sikap jujur yang harus dilakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dipakai jajan semua",
+        "Disembunyikan di tas",
+        "Diserahkan kepada guru",
+        "Diberikan ke orang asing"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Menyerahkan barang temuan kepada guru adalah contoh sikap jujur dan amanah.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_020",
+      "topic": "Rajin Belajar",
+      "prompt": "Sebelum mulai belajar di kelas, sebaiknya kita berdoa memohon ... yang bermanfaat.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mainan baru",
+        "Libur panjang",
+        "Hadiah besar",
+        "Ilmu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kita berdoa kepada Allah Swt. agar diberi kemudahan dan ilmu yang bermanfaat.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_021",
+      "topic": "Kasih Sayang Keluarga",
+      "prompt": "Mendoakan ayah dan ibu agar selalu sehat dan disayang Allah Swt. adalah contoh anak yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berbakti",
+        "Nakal",
+        "Pemalas",
+        "Sombong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berbakti kepada orang tua bisa dilakukan dengan patuh, sopan, dan rajin mendoakan mereka.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_022",
+      "topic": "Sifat Mulia",
+      "prompt": "Tidak merasa lebih hebat dari teman yang lain disebut sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sombong",
+        "Rendah hati",
+        "Pelit",
+        "Pemarah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Anak yang rendah hati tidak sombong dan tetap ramah kepada siapa saja.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_023",
+      "topic": "Makan dan Minum",
+      "prompt": "Saat makan dan minum, sebaiknya kita menggunakan tangan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kiri",
+        "Dua-duanya sekaligus",
+        "Kanan",
+        "Mana saja sambil berlari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nabi Muhammad saw. mencontohkan adab makan sambil duduk menggunakan tangan kanan.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_024",
+      "topic": "Kasih Sayang",
+      "prompt": "Berbagi bekal kepada teman yang lupa membawa bekal adalah perbuatan yang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Merugikan",
+        "Memalukan",
+        "Dilarang",
+        "Disukai Allah Swt."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Suka berbagi membuat hati senang dan mempererat persahabatan.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_pai_s2_sas_025",
+      "topic": "Kalimat Toyibah",
+      "prompt": "Ketika seseorang bersin, ucapan yang ia baca adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Alhamdulillah",
+        "Bismillah",
+        "Astagfirullah",
+        "Allahu Akbar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat bersin, umat Islam dianjurkan mengucapkan Alhamdulillah sebagai tanda syukur.",
+      "source_note": "Adaptasi kisi-kisi PAI Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

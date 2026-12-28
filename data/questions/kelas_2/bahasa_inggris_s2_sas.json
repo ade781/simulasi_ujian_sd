@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_inggris",
+  "subject_label": "Bahasa Inggris",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bing_s2_sas_001",
+      "topic": "Family",
+      "prompt": "The English word for 'ayah' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Father",
+        "Mother",
+        "Sister",
+        "Brother"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Father artinya ayah, dan mother artinya ibu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_002",
+      "topic": "Family",
+      "prompt": "My mother's mother is my ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "aunt",
+        "grandmother",
+        "sister",
+        "cousin"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ibu dari ibu kita adalah nenek, dalam bahasa Inggris disebut 'grandmother'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_003",
+      "topic": "Family",
+      "prompt": "He is my ..., his name is Doni. He is a boy.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "sister",
+        "mother",
+        "brother",
+        "grandmother"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Brother artinya saudara laki-laki (kakak atau adik laki-laki).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_004",
+      "topic": "Pronouns",
+      "prompt": "... is my mother. Her name is Mrs. Ani.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "He",
+        "It",
+        "We",
+        "She"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'She' digunakan untuk menyebut satu orang perempuan (dia perempuan).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_005",
+      "topic": "Pronouns",
+      "prompt": "... is my father. He is a doctor.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "He",
+        "She",
+        "They",
+        "You"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'He' digunakan untuk menyebut satu orang laki-laki (dia laki-laki).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_006",
+      "topic": "Animals",
+      "prompt": "A ... can fly in the sky.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "fish",
+        "bird",
+        "cat",
+        "cow"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bird artinya burung. Burung memiliki sayap sehingga bisa terbang di langit.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_007",
+      "topic": "Animals",
+      "prompt": "Which animal lives in the water and can swim?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rabbit",
+        "Chicken",
+        "Fish",
+        "Goat"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Fish (ikan) hidup di air dan pandai berenang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_008",
+      "topic": "Animals",
+      "prompt": "An elephant is a very ... animal.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "small",
+        "tiny",
+        "short",
+        "big"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Elephant (gajah) adalah hewan yang sangat besar ('big').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_009",
+      "topic": "Animals",
+      "prompt": "The English word for 'kucing' is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cat",
+        "Dog",
+        "Duck",
+        "Horse"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Cat artinya kucing.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_010",
+      "topic": "Prepositions",
+      "prompt": "The book is ... the table. (di atas meja)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "in",
+        "on",
+        "under",
+        "behind"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'On' artinya di atas (menempel di permukaan benda).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_011",
+      "topic": "Prepositions",
+      "prompt": "The pencil is ... the pencil case. (di dalam kotak pensil)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "on",
+        "under",
+        "in",
+        "beside"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "'In' artinya di dalam.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_012",
+      "topic": "Prepositions",
+      "prompt": "The cat is sleeping ... the chair. (di bawah kursi)",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "in",
+        "on",
+        "next to",
+        "under"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Under' artinya di bawah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_013",
+      "topic": "Adjectives",
+      "prompt": "A giraffe has a very ... neck.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "long",
+        "short",
+        "round",
+        "small"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Jerapah (giraffe) memiliki leher yang sangat panjang ('long').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_014",
+      "topic": "Food and Drink",
+      "prompt": "I am thirsty. I want to drink a glass of ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "rice",
+        "water",
+        "bread",
+        "chicken"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Saat haus ('thirsty'), kita ingin minum segelas air ('water').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_015",
+      "topic": "Food and Drink",
+      "prompt": "'Milk' in Indonesian means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Teh",
+        "Jus",
+        "Susu",
+        "Air putih"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Milk artinya susu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_016",
+      "topic": "Food and Drink",
+      "prompt": "My favorite breakfast is fried rice. 'Fried rice' means ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Roti bakar",
+        "Mie goreng",
+        "Sup ayam",
+        "Nasi goreng"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Fried artinya goreng dan rice artinya nasi, jadi 'fried rice' adalah nasi goreng.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_017",
+      "topic": "Feelings",
+      "prompt": "When I get a gift on my birthday, I feel ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "happy",
+        "sad",
+        "angry",
+        "sleepy"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mendapat hadiah ulang tahun membuat kita merasa senang ('happy').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_018",
+      "topic": "Feelings",
+      "prompt": "I am very ... . I want to go to bed.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hungry",
+        "sleepy",
+        "happy",
+        "thirsty"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Sleepy' artinya mengantuk.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_019",
+      "topic": "Daily Activities",
+      "prompt": "I ... a book in the library.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "eat",
+        "sleep",
+        "read",
+        "swim"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Read artinya membaca. Di perpustakaan kita membaca buku.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_020",
+      "topic": "Days of the Week",
+      "prompt": "After Monday is ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sunday",
+        "Friday",
+        "Thursday",
+        "Tuesday"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Monday adalah Senin, dan hari sesudah Senin adalah Tuesday (Selasa).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_021",
+      "topic": "Days of the Week",
+      "prompt": "We have a holiday on ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sunday",
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sunday artinya hari Minggu, yaitu hari libur sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_022",
+      "topic": "Rooms in a House",
+      "prompt": "I sleep at night in my ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "kitchen",
+        "bedroom",
+        "bathroom",
+        "garage"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Bedroom artinya kamar tidur.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_023",
+      "topic": "Rooms in a House",
+      "prompt": "Mother cooks delicious food in the ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "bedroom",
+        "living room",
+        "kitchen",
+        "garden"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kitchen artinya dapur, tempat ibu memasak makanan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_024",
+      "topic": "Shapes",
+      "prompt": "A football (bola sepak) has a ... shape.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "square",
+        "triangle",
+        "rectangle",
+        "circle"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bentuk bola tampak bulat seperti lingkaran ('circle').",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bing_s2_sas_025",
+      "topic": "There is / There are",
+      "prompt": "There ... two cats in the garden.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "are",
+        "is",
+        "am",
+        "do"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Karena jumlah kucing lebih dari satu (two cats), kita memakai 'There are'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

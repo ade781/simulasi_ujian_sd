@@ -9,8 +9,8 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 20,
-    "duration_minutes": 45
+    "question_count": 25,
+    "duration_minutes": 60
   },
   "quick_mode": {
     "question_count": 10,
@@ -219,6 +219,227 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kue yang dimakan membuat jumlah kue berkurang: 18 - 6 = 12. Sisa kue lapis ibu ada 12.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_013",
+      "topic": "Bilangan sampai 100",
+      "prompt": "Bilangan yang terletak tepat di antara 68 dan 70 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "67",
+        "69",
+        "71",
+        "66"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan bilangan adalah 68, 69, 70. Jadi bilangan di antara 68 dan 70 adalah 69.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_014",
+      "topic": "Nilai Tempat",
+      "prompt": "Pada bilangan 83, nilai angka 3 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "30",
+        "8",
+        "80"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Angka 3 terletak di paling belakang (satuan), sehingga nilainya adalah 3.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_015",
+      "topic": "Membilang Loncat",
+      "prompt": "Perhatikan pola bilangan loncat 5 berikut: 15, 20, 25, ..., 35. Bilangan yang kosong adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "28",
+        "29",
+        "30",
+        "32"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap langkah bertambah 5. Jadi setelah 25 adalah 25 + 5 = 30.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_016",
+      "topic": "Membilang Loncat",
+      "prompt": "Lanjutkan bilangan loncat 2 berikut: 42, 44, 46, ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "47",
+        "49",
+        "50",
+        "48"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Membilang loncat 2 artinya selalu ditambah 2. Jadi 46 + 2 = 48.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_017",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 56 ... 65 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        ">",
+        "<",
+        "=",
+        "+"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Lihat puluhannya: 5 puluhan lebih kecil dari 6 puluhan. Jadi 56 < 65.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_018",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 72, 54, 68, 49 dari yang paling kecil ke paling besar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "49, 54, 68, 72",
+        "72, 68, 54, 49",
+        "49, 68, 54, 72",
+        "54, 49, 68, 72"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Urutkan dari puluhan terkecil: 4 puluhan (49), 5 puluhan (54), 6 puluhan (68), lalu 7 puluhan (72).",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_019",
+      "topic": "Penjumlahan Bersusun",
+      "prompt": "Hasil dari 32 + 15 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "46",
+        "48",
+        "47",
+        "57"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlahkan puluhan: 30 + 10 = 40. Jumlahkan satuan: 2 + 5 = 7. Jadi 40 + 7 = 47.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_020",
+      "topic": "Pengurangan Bersusun",
+      "prompt": "Hasil dari 58 - 24 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "32",
+        "33",
+        "35",
+        "34"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kurangi puluhan: 50 - 20 = 30. Kurangi satuan: 8 - 4 = 4. Jadi 30 + 4 = 34.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_021",
+      "topic": "Penjumlahan Puluhan",
+      "prompt": "Hasil dari 40 + 36 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "66",
+        "76",
+        "70",
+        "86"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Tambahkan puluhannya: 40 + 30 = 70, lalu tambahkan 6 satuan menjadi 76.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_022",
+      "topic": "Pasangan Bilangan",
+      "prompt": "Angka yang tepat untuk melengkapi kalimat matematika 11 + ... = 20 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9",
+        "8",
+        "7",
+        "10"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Untuk mencapai 20 dari 11, kita butuh 20 - 11 = 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_023",
+      "topic": "Bentuk Panjang Bilangan",
+      "prompt": "Bentuk panjang dari bilangan 94 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "9 + 4",
+        "90 + 40",
+        "90 + 4",
+        "40 + 9"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bilangan 94 terdiri dari 9 puluhan (90) dan 4 satuan (4), sehingga bentuk panjangnya 90 + 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_024",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Di perpustakaan sekolah ada 21 buku cerita dan 16 buku bergambar. Jumlah kedua jenis buku itu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "35",
+        "36",
+        "38",
+        "37"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "21 + 16 = (20 + 10) + (1 + 6) = 30 + 7 = 37 buku.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_mtk_s1_sts_025",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Pak Tani memanen 48 buah mangga. Sebanyak 23 mangga diberikan kepada tetangga. Sisa mangga Pak Tani adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "24",
+        "25",
+        "26",
+        "35"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "48 - 23 = (40 - 20) + (8 - 3) = 20 + 5 = 25 buah mangga.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     }
   ]

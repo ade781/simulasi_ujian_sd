@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "pendidikan_pancasila",
+  "subject_label": "Pendidikan Pancasila",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_ppkn_s2_sts_001",
+      "topic": "Bhinneka Tunggal Ika",
+      "prompt": "Semboyan negara Indonesia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bhinneka Tunggal Ika",
+        "Maju Tak Gentar",
+        "Satu Nusa Satu Bangsa",
+        "Indonesia Merdeka"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bhinneka Tunggal Ika adalah semboyan bangsa Indonesia yang artinya berbeda-beda tetapi tetap satu jua.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_002",
+      "topic": "Keberagaman di Rumah",
+      "prompt": "Kakak suka makan buah pisang dan adik suka makan jeruk. Sikap mereka sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Saling mengejek makanan kesukaan",
+        "Saling menghargai kesukaan masing-masing",
+        "Berebut pisang bersama",
+        "Marah satu sama lain"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Walau kesukaan berbeda, kakak dan adik harus saling menghargai dan hidup rukun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_003",
+      "topic": "Peran Anggota Keluarga",
+      "prompt": "Jika melihat ibu sedang kelelahan menyapu rumah, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pergi bermain di luar",
+        "Membuat rumah makin kotor",
+        "Membantu ibu sesuai kemampuan",
+        "Menonton televisi saja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membantu orang tua membuat pekerjaan rumah menjadi ringan dan menyenangkan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_004",
+      "topic": "Menyayangi Saudara",
+      "prompt": "Sikap seorang kakak terhadap adiknya yang lebih kecil seharusnya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selalu menjahili adik",
+        "Mengambil mainan adik",
+        "Membiarkan adik menangis",
+        "Menyayangi dan menjaga adik"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kakak dan adik harus saling menyayangi agar keluarga selalu rukun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_005",
+      "topic": "Keberagaman Teman",
+      "prompt": "Di sekolah ada teman laki-laki dan perempuan. Kita harus berteman dengan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semua teman tanpa membeda-bedakan",
+        "Teman yang rumahnya dekat saja",
+        "Teman yang punya banyak mainan saja",
+        "Teman yang satu warna baju saja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berteman tanpa membeda-bedakan menciptakan persatuan dan banyak teman.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_006",
+      "topic": "Batas Lingkungan Rumah",
+      "prompt": "Bagian rumah yang digunakan untuk menerima tamu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dapur",
+        "Ruang tamu",
+        "Kamar mandi",
+        "Gudang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Ruang tamu adalah bagian rumah untuk menyambut tamu yang datang.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_007",
+      "topic": "Lingkungan Rumah",
+      "prompt": "Tempat yang digunakan ibu untuk memasak makanan di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Teras",
+        "Ruang tamu",
+        "Dapur",
+        "Halaman"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dapur adalah tempat menyiapkan dan memasak makanan keluarga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_008",
+      "topic": "Menjaga Kebersihan Rumah",
+      "prompt": "Alat yang digunakan untuk membersihkan lantai dari debu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bantal",
+        "Sendok",
+        "Piring",
+        "Sapu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Sapu digunakan untuk menyapu debu dan kotoran di lantai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_009",
+      "topic": "Hidup Rukun dengan Tetangga",
+      "prompt": "Orang yang rumahnya tinggal di dekat rumah kita disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tetangga",
+        "Guru",
+        "Turis",
+        "Penumpang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Tetangga adalah orang-orang yang tinggal di sekitar rumah kita.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_010",
+      "topic": "Hidup Rukun dengan Tetangga",
+      "prompt": "Contoh sikap rukun dengan tetangga adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang sampah ke halaman tetangga",
+        "Menyapa tetangga saat berpapasan",
+        "Menyalakan musik terlalu keras malam hari",
+        "Mencoret pagar tetangga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menyapa tetangga dengan ramah membuat hubungan bertetangga menjadi baik dan rukun.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_011",
+      "topic": "Bekerja Sama",
+      "prompt": "Jika kerja bakti membersihkan selokan dilakukan bersama-sama, pekerjaan akan terasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sangat berat",
+        "Sangat lama",
+        "Lebih ringan dan cepat selesai",
+        "Membosankan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Gotong royong membuat pekerjaan berat menjadi ringan dan cepat selesai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_012",
+      "topic": "Lingkungan Sekolah",
+      "prompt": "Ruangan di sekolah tempat siswa meminjam dan membaca buku cerita adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kantin",
+        "Kamar mandi",
+        "Lapangan",
+        "Perpustakaan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Perpustakaan menyediakan berbagai buku bacaan untuk siswa.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_013",
+      "topic": "Menjaga Fasilitas Sekolah",
+      "prompt": "Buku yang dipinjam dari perpustakaan sekolah harus dijaga agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidak sobek atau kotor",
+        "Bisa dibawa pulang selamanya",
+        "Boleh dicoret-coret",
+        "Dibuang setelah dibaca"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menjaga buku perpustakaan agar tetap bersih membuat teman lain bisa ikut membacanya.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_014",
+      "topic": "Aturan di Perpustakaan",
+      "prompt": "Saat membaca buku di perpustakaan, kita tidak boleh ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Duduk tenang",
+        "Berteriak atau ramai",
+        "Mengembalikan buku ke rak",
+        "Membuka halaman pelan-pelan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Suasana perpustakaan harus tenang agar tidak mengganggu orang lain yang sedang membaca.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_015",
+      "topic": "Keberagaman Budaya",
+      "prompt": "Pakaian tradisional khas Yogyakarta dan Bantul untuk acara adat disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ulos",
+        "Baju Bodo",
+        "Kebaya dan Surjan",
+        "Koteka"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kebaya dan surjan dengan jarik batik adalah pakaian adat khas Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_016",
+      "topic": "Cinta Tanah Air",
+      "prompt": "Kita harus bangga menggunakan produk buatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Negara lain saja",
+        "Tidak tahu asalnya",
+        "Orang asing",
+        "Indonesia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menggunakan produk buatan Indonesia adalah wujud cinta tanah air.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_017",
+      "topic": "Kerja Sama di Rumah",
+      "prompt": "Ayah sedang mencuci sepeda motor di halaman. Sikap baik yang bisa kita lakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membantu mengambilkan ember atau lap",
+        "Menyiram ayah dengan selang",
+        "Mengotori motor yang sudah bersih",
+        "Pergi tidur"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Membantu pekerjaan sederhana menunjukkan rasa sayang dan gotong royong dalam keluarga.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_018",
+      "topic": "Batas Lingkungan Rumah",
+      "prompt": "Alamat rumah kita perlu diketahui dan dihafalkan agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bisa lupa jalan pulang",
+        "Mudah pulang atau memberi tahu saat tersesat",
+        "Tidak perlu punya rumah",
+        "Bisa bermain lebih jauh sendirian"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menghafal alamat rumah membantu kita tetap aman jika suatu saat perlu bantuan.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_019",
+      "topic": "Lingkungan Sehat",
+      "prompt": "Agar rumah menjadi sejuk dan banyak udara segar, kita sebaiknya membuka ... di pagi hari.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lemari pakaian",
+        "Kulkas",
+        "Jendela rumah",
+        "Kotak mainan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Membuka jendela pagi hari membuat udara segar dan cahaya matahari masuk ke dalam rumah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_020",
+      "topic": "Lingkungan Sehat",
+      "prompt": "Ciri-ciri lingkungan sekolah yang sehat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Banyak sampah berserakan",
+        "Selokan tersumbat dan bau",
+        "Banyak coretan di dinding",
+        "Bersih, rapi, dan banyak tanaman"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lingkungan bersih, rapi, dan hijau membuat kita nyaman dan sehat saat belajar.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_021",
+      "topic": "Menghargai Perbedaan",
+      "prompt": "Teman kita berbicara dengan logat daerah yang berbeda. Kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendengarkan dan menghargainya",
+        "Menertawakan cara bicaranya",
+        "Menirukannya untuk mengejek",
+        "Menjauhinya"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Perbedaan bahasa dan logat adalah kekayaan budaya bangsa yang harus dihargai.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_022",
+      "topic": "Tanggung Jawab",
+      "prompt": "Jika kita tidak sengaja memecahkan gelas di dapur, kita harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyalahkan adik",
+        "Jujur mengaku dan meminta maaf kepada ibu",
+        "Menyembunyikan pecahannya",
+        "Berlari keluar rumah"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Jujur dan meminta maaf menunjukkan sikap berani dan bertanggung jawab.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_023",
+      "topic": "Penerapan Sila ke-1",
+      "prompt": "Bersyukur kepada Tuhan karena memiliki tubuh yang sehat sesuai dengan sila ke-...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "3",
+        "1",
+        "5"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Bersyukur dan berdoa kepada Tuhan merupakan pengamalan sila pertama Pancasila.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_024",
+      "topic": "Menjaga Tanaman",
+      "prompt": "Agar bunga di taman sekolah tidak layu, kita harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memetik semua bunganya",
+        "Menginjak tanaman",
+        "Membuang sampah di pot",
+        "Menyiramnya secara teratur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Tanaman membutuhkan air agar tetap tumbuh subur dan indah.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ppkn_s2_sts_025",
+      "topic": "Kerja Sama",
+      "prompt": "Saling membantu saat ada tetangga yang membutuhkan adalah contoh sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gotong royong",
+        "Egois",
+        "Sombong",
+        "Pemalas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gotong royong berarti bekerja sama dan saling menolong demi kebaikan bersama.",
+      "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_ipas_s2_sas_001",
+      "topic": "Cuaca dan Musim",
+      "prompt": "Ciri-ciri cuaca cerah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Langit terang dan matahari bersinar",
+        "Air hujan turun deras",
+        "Awan hitam tebal menutupi langit",
+        "Terdengar suara petir"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat cuaca cerah, langit terlihat terang biru dan sinar matahari terasa hangat.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_002",
+      "topic": "Cuaca dan Musim",
+      "prompt": "Di Indonesia, ada dua musim yaitu musim kemarau dan musim ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Salju",
+        "Hujan",
+        "Gugur",
+        "Semi"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Indonesia memiliki dua musim utama, yaitu musim hujan dan musim kemarau.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_003",
+      "topic": "Transportasi",
+      "prompt": "Alat transportasi berikut yang berjalan di atas rel adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bus",
+        "Kapal laut",
+        "Kereta api",
+        "Sepeda"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kereta api berjalan di atas jalur rel dan berhenti di stasiun.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_004",
+      "topic": "Transportasi",
+      "prompt": "Alat transportasi yang dapat terbang di udara adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Delman",
+        "Perahu",
+        "Becak",
+        "Pesawat terbang"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pesawat terbang adalah alat transportasi udara yang mendarat dan lepas landas di bandara.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_005",
+      "topic": "Kenampakan Alam",
+      "prompt": "Hamparan pasir yang bertemu langsung dengan air laut disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai",
+        "Gunung",
+        "Sungai",
+        "Hutan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pantai adalah bagian daratan yang berbatasan langsung dengan laut, seperti Pantai Parangtritis di Bantul.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_006",
+      "topic": "Sumber Energi",
+      "prompt": "Alat listrik di rumah yang dapat menghasilkan angin untuk menyejukkan ruangan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lampu",
+        "Kipas angin",
+        "Setrika",
+        "Radio"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kipas angin menggunakan listrik untuk memutar baling-baling dan menghasilkan angin sejuk.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_007",
+      "topic": "Sumber Energi",
+      "prompt": "Benda yang mengubah energi listrik menjadi panas untuk merapikan baju adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kulkas",
+        "Televisi",
+        "Setrika",
+        "Jam dinding"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setrika menghasilkan panas dari listrik sehingga baju yang kusut menjadi rapi.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_008",
+      "topic": "Hemat Air",
+      "prompt": "Sikap menghemat air bersih di rumah dapat dilakukan dengan cara ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bermain air sampai banjir",
+        "Membiarkan keran terbuka terus",
+        "Mencuci sepeda setiap jam",
+        "Menutup keran setelah dipakai"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Menutup keran setelah selesai mencuci tangan atau mandi mencegah air bersih terbuang sia-sia.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_009",
+      "topic": "Makanan Sehat",
+      "prompt": "Sebelum makan siang, kebiasaan sehat yang wajib kita lakukan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mencuci tangan pakai sabun",
+        "Bermain tanah",
+        "Berlari-lari di kelas",
+        "Tidur sebentar"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mencuci tangan memakai sabun dan air mengalir membunuh kuman agar perut kita tidak sakit.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_010",
+      "topic": "Hewan dan Makanannya",
+      "prompt": "Hewan kelinci dan kambing biasanya memakan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ikan asin",
+        "Rumput dan sayuran",
+        "Batu kecil",
+        "Kertas"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kelinci dan kambing adalah hewan pemakan tumbuhan seperti rumput, wortel, dan daun hijau.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_011",
+      "topic": "Pertumbuhan Hewan",
+      "prompt": "Anak ayam yang dirawat dan diberi makan dengan baik akan tumbuh menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bebek dewasa",
+        "Kucing dewasa",
+        "Ayam dewasa",
+        "Burung elang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap makhluk hidup mengalami pertumbuhan. Anak ayam akan tumbuh besar menjadi ayam dewasa.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_012",
+      "topic": "Manfaat Tumbuhan",
+      "prompt": "Bagian tanaman yang biasa digunakan manusia untuk membuat meja dan kursi adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kelopak bunga",
+        "Daun kering",
+        "Biji kecil",
+        "Batang kayu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Batang pohon yang keras dan kuat dapat diolah menjadi kayu untuk membuat meja, kursi, dan lemari.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_013",
+      "topic": "Kebersihan Lingkungan",
+      "prompt": "Menumpuk sampah di dalam selokan dapat menyebabkan bencana ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Banjir",
+        "Pelangi",
+        "Musim kemarau",
+        "Hujan salju"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sampah yang menyumbat selokan membuat air hujan tidak bisa mengalir lancar sehingga terjadilah banjir.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_014",
+      "topic": "Keamanan di Jalan",
+      "prompt": "Ketika menyeberang jalan raya, tempat yang paling aman adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengah tikungan",
+        "Zebra cross",
+        "Belakang bus",
+        "Jalur cepat"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Zebra cross adalah garis putih di jalan yang disediakan khusus bagi pejalan kaki untuk menyeberang.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_015",
+      "topic": "Keamanan di Jalan",
+      "prompt": "Pada lampu lalu lintas, warna merah artinya kendaraan harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan cepat",
+        "Belok kanan",
+        "Berhenti",
+        "Membunyikan klakson"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lampu merah berarti berhenti, kuning berarti bersiap-siap/hati-hati, dan hijau berarti jalan.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_016",
+      "topic": "Arah dan Denah",
+      "prompt": "Jika kita menghadap ke arah matahari terbit di timur, maka punggung kita menghadap ke arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Utara",
+        "Selatan",
+        "Timur laut",
+        "Barat"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Arah timur berlawanan dengan arah barat. Jadi jika menghadap timur, di belakang kita adalah barat.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_017",
+      "topic": "Pekerjaan Sekitar",
+      "prompt": "Orang yang bertugas memeriksa dan mengobati orang sakit di rumah sakit adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dokter",
+        "Pilot",
+        "Masinis",
+        "Nelayan"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dokter dibantu perawat bertugas merawat dan mengobati orang yang sedang sakit.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_018",
+      "topic": "Pekerjaan Sekitar",
+      "prompt": "Nelayan adalah orang yang pekerjaannya mencari ... di laut.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Padi",
+        "Ikan",
+        "Kayu bakar",
+        "Batu bata"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Nelayan pergi melaut menggunakan perahu atau kapal untuk menangkap ikan.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_019",
+      "topic": "Benda Langit",
+      "prompt": "Benda langit yang tampak berkelap-kelip pada malam hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Awan putih",
+        "Pelangi",
+        "Bintang",
+        "Matahari"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada malam hari yang cerah, kita dapat melihat bulan dan banyak bintang berkelap-kelip di langit.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_020",
+      "topic": "Perubahan Benda",
+      "prompt": "Jika es batu dibiarkan di luar kulkas pada siang hari, lama-kelamaan es batu akan berubah menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batu keras",
+        "Kayu kering",
+        "Pasir halus",
+        "Air"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Es batu yang terkena udara panas akan mencair dan berubah wujud menjadi air.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_021",
+      "topic": "Merawat Diri",
+      "prompt": "Sikat gigi dan pasta gigi digunakan untuk menjaga kesehatan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gigi dan mulut",
+        "Rambut",
+        "Kuku jari",
+        "Telinga"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menyikat gigi sesudah makan dan sebelum tidur menjaga gigi kita tetap bersih dan tidak berlubang.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_022",
+      "topic": "Alat Komunikasi",
+      "prompt": "Alat yang biasa digunakan untuk mendengar berita atau musik tanpa layar gambar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Setrika",
+        "Radio",
+        "Penggaris",
+        "Kompor"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Radio adalah alat komunikasi yang menyampaikan informasi dan musik lewat suara.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_023",
+      "topic": "Daur Ulang Sederhana",
+      "prompt": "Botol plastik bekas air minum yang masih bersih dapat dimanfaatkan kembali menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Lauk makan siang",
+        "Kertas ulangan",
+        "Pot tanaman kecil",
+        "Air minum baru"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Botol plastik bekas bisa dipakai lagi sebagai pot tanaman atau tempat pensil agar mengurangi sampah.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_024",
+      "topic": "Sifat Benda",
+      "prompt": "Benda di bawah ini yang permukaannya terasa lembut dan halus adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Batu kerikil",
+        "Kulit nanas",
+        "Pasir pantai",
+        "Kapas"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Saat diraba dengan kulit tangan, kapas terasa sangat lembut dan halus.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_ipas_s2_sas_025",
+      "topic": "Kesehatan Lingkungan",
+      "prompt": "Menanam pohon di sekitar sekolah membuat udara menjadi terasa lebih ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sejuk dan segar",
+        "Panas dan berdebu",
+        "Berbau asap",
+        "Gelap gulita"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pohon menghasilkan udara segar dan membuat halaman sekolah terasa teduh serta sejuk.",
+      "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

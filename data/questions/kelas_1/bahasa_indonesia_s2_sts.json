@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sts",
+  "exam_label": "UTS / STS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bind_s2_sts_001",
+      "topic": "Kata Ajaib",
+      "prompt": "Jika kita ingin meminta bantuan Ibu mengambilkan tas, kata ajaib yang kita ucapkan adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tolong",
+        "Maaf",
+        "Pergi",
+        "Cepat"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Saat meminta bantuan kepada siapa pun, ucapkan kata 'tolong'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_002",
+      "topic": "Kata Ajaib",
+      "prompt": "Saat menjatuhkan buku teman tanpa sengaja, kita harus berkata ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Terima kasih",
+        "Maaf",
+        "Halo",
+        "Silakan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Mengucapkan 'maaf' menunjukkan kita bertanggung jawab atas kesalahan kecil.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_003",
+      "topic": "Kata Ajaib",
+      "prompt": "Setelah ditolong oleh teman merapikan pensil, kita mengucapkan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Maaf",
+        "Permisi",
+        "Terima kasih",
+        "Selamat tidur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Ucapan 'terima kasih' diberikan kepada orang yang sudah menolong kita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_004",
+      "topic": "Suku Kata ga-gi-gu-ge-go",
+      "prompt": "Kata berikut yang diawali suku kata 'gi-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gajah",
+        "Guru",
+        "Gelas",
+        "Gigi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Gigi' dibaca gi-gi, sehingga diawali suku kata gi-.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_005",
+      "topic": "Suku Kata ga-gi-gu-ge-go",
+      "prompt": "Benda yang digunakan untuk minum dan diawali suku kata 'ge-' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gelas",
+        "Garam",
+        "Gula",
+        "Gunting"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gelas diawali suku kata ge- dan dipakai untuk minum.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_006",
+      "topic": "Suku Kata ga-gi-gu-ge-go",
+      "prompt": "Alat untuk memotong kertas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Garpu",
+        "Gunting",
+        "Gitar",
+        "Gasing"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Gunting digunakan untuk memotong kertas atau pita.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_007",
+      "topic": "Tanda Baca",
+      "prompt": "Tanda baca titik (.) diletakkan di bagian ... kalimat berita.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Awal",
+        "Tengah",
+        "Akhir",
+        "Atas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Setiap kalimat berita selalu diakhiri tanda titik (.).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_008",
+      "topic": "Menghargai Perbedaan",
+      "prompt": "Teman kita memiliki rambut keriting sedangkan rambut kita lurus. Sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mengejek teman",
+        "Tidak mau bermain dengannya",
+        "Menarik rambut teman",
+        "Tetap berteman dengan rukun"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setiap anak berbeda dan istimewa. Kita harus tetap berteman dengan rukun.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_009",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Beni suka menggambar. Dina suka membaca.' Apa kegemaran Dina?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membaca",
+        "Menggambar",
+        "Menyanyi",
+        "Berlari"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dalam bacaan tertulis bahwa Dina suka membaca.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_010",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Dini meminjam pensil Maya lalu mengembalikannya.' Mengapa kita harus mengembalikan barang pinjaman?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Agar teman marah",
+        "Karena barang itu milik teman",
+        "Agar barangnya rusak",
+        "Agar dimarahi guru"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Barang yang dipinjam harus dijaga dan dikembalikan karena milik orang lain.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_011",
+      "topic": "Kalimat Sederhana",
+      "prompt": "Susunan kata 'saya - makan - apel' menjadi kalimat yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Apel makan saya.",
+        "Makan saya apel.",
+        "Saya makan apel.",
+        "Saya apel makan."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Urutan kalimat yang benar adalah subjek-predikat-objek: 'Saya makan apel.'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_012",
+      "topic": "Kalimat Sederhana",
+      "prompt": "Susunan kata 'baju - Ibu - mencuci' yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Baju mencuci Ibu.",
+        "Mencuci Ibu baju.",
+        "Baju Ibu mencuci.",
+        "Ibu mencuci baju."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat yang tepat dan bermakna adalah 'Ibu mencuci baju.'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_013",
+      "topic": "Mengenal Kata",
+      "prompt": "Hewan yang memiliki belalai panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gajah",
+        "Kucing",
+        "Kambing",
+        "Bebek"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Gajah adalah hewan besar yang memiliki belalai panjang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_014",
+      "topic": "Mengenal Kata",
+      "prompt": "Benda di langit yang bersinar terang pada siang hari adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bulan",
+        "Matahari",
+        "Bintang",
+        "Lampu"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Matahari bersinar pada siang hari sehingga bumi menjadi terang dan hangat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_015",
+      "topic": "Suku Kata",
+      "prompt": "Jumlah suku kata pada kata 'sepatu' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata 'sepatu' dipenggal menjadi se - pa - tu, jadi ada 3 suku kata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_016",
+      "topic": "Suku Kata",
+      "prompt": "Kata yang memiliki 2 suku kata adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Celana",
+        "Kemeja",
+        "Pelangi",
+        "Topi"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "'Topi' terdiri dari 2 suku kata (to-pi), sedangkan lainnya 3 suku kata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_017",
+      "topic": "Sikap Santun",
+      "prompt": "Saat guru sedang menjelaskan pelajaran di depan kelas, kita sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mendengarkan dengan tenang",
+        "Berbicara keras dengan teman",
+        "Berlari-lari di kelas",
+        "Tidur di atas meja"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Mendengarkan dengan tenang membantu kita memahami pelajaran dengan baik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_018",
+      "topic": "Tanda Baca",
+      "prompt": "Manakah yang termasuk kalimat tanya?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Adik bermain bola.",
+        "Kapan kamu pulang?",
+        "Tutup pintu itu!",
+        "Ibu pergi ke pasar."
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "'Kapan kamu pulang?' menanyakan waktu dan diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_019",
+      "topic": "Kata Benda",
+      "prompt": "Benda yang biasanya disimpan di dalam tas sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kompor",
+        "Bantal",
+        "Buku dan pensil",
+        "Wajan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Buku dan pensil adalah perlengkapan belajar yang dibawa di dalam tas sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_020",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'tinggi' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Besar",
+        "Panjang",
+        "Jauh",
+        "Pendek"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari 'tinggi' adalah 'pendek'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_021",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'siang' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malam",
+        "Pagi",
+        "Sore",
+        "Terang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Siang terasa terang, sedangkan lawannya adalah malam yang gelap.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_022",
+      "topic": "Huruf Kapital",
+      "prompt": "Huruf kapital dari huruf 'g' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "C",
+        "G",
+        "Q",
+        "O"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pasangan kapital dari huruf kecil 'g' adalah 'G'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_023",
+      "topic": "Membaca Kata",
+      "prompt": "Huruf g - u - l - a dibaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Gala",
+        "Gila",
+        "Gula",
+        "Gali"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Suku kata gu dan la digabung menjadi 'gula'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_024",
+      "topic": "Kosakata Sehari-hari",
+      "prompt": "Rasa gula pasir dan madu adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Asin",
+        "Asam",
+        "Pahit",
+        "Manis"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Gula dan madu memiliki rasa manis.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sts_025",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Sore ini Ayah menyiram tanaman di depan rumah.' Di mana Ayah menyiram tanaman?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di depan rumah",
+        "Di kamar mandi",
+        "Di ruang tamu",
+        "Di dapur"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat menjelaskan Ayah menyiram tanaman di depan rumah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
+    }
+  ]
+}

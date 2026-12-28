@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_bind_s2_sas_001",
+      "topic": "Uang dan Kebutuhan",
+      "prompt": "Barang yang kita perlukan untuk belajar di sekolah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku tulis",
+        "Mainan robot",
+        "Permen karet",
+        "Stiker kartun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Buku tulis adalah kebutuhan penting untuk belajar, sedangkan mainan dan permen adalah keinginan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_002",
+      "topic": "Uang dan Kebutuhan",
+      "prompt": "Jika memiliki sisa uang saku, sikap yang baik adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuangnya di jalan",
+        "Menabungnya",
+        "Membeli semua mainan",
+        "Menghilangkannya"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menabung melatih kita hidup hemat dan bermanfaat untuk keperluan nanti.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_003",
+      "topic": "Arah dan Letak",
+      "prompt": "Lawan arah dari 'kanan' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atas",
+        "Bawah",
+        "Kiri",
+        "Depan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kanan berlawanan arah dengan kiri.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_004",
+      "topic": "Arah dan Letak",
+      "prompt": "Matahari terbit di sebelah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat",
+        "Utara",
+        "Selatan",
+        "Timur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Setiap pagi matahari terbit di sebelah timur dan terbenam di sebelah barat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_005",
+      "topic": "Pekerjaan di Sekitar",
+      "prompt": "Orang yang bekerja merawat orang sakit di rumah sakit adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dokter dan perawat",
+        "Petani",
+        "Nelayan",
+        "Supir"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dokter memeriksa pasien dan perawat membantu merawat orang sakit.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_006",
+      "topic": "Pekerjaan di Sekitar",
+      "prompt": "Orang yang bertugas mengajar siswa di sekolah disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Koki",
+        "Guru",
+        "Polisi",
+        "Nelayan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Guru bertugas mendidik dan mengajar siswa di sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_007",
+      "topic": "Pekerjaan di Sekitar",
+      "prompt": "Pak Tani bekerja menanam padi di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Laut",
+        "Kantor",
+        "Sawah",
+        "Bandara"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Petani menanam padi dan merawat tanaman di sawah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_008",
+      "topic": "Pekerjaan di Sekitar",
+      "prompt": "Polisi bertugas menjaga keamanan dan mengatur ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanaman di sawah",
+        "Ikan di laut",
+        "Masakan di restoran",
+        "Lalu lintas di jalan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Polisi membantu menjaga ketertiban dan mengatur lalu lintas di jalan raya.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_009",
+      "topic": "Suku Kata",
+      "prompt": "Jumlah suku kata pada kata 'celengan' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "ce - le - ngan terdiri dari 3 suku kata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_010",
+      "topic": "Arah dan Letak",
+      "prompt": "Sepatu biasanya diletakkan di ... rak sepatu.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Atas langit",
+        "Dalam atau atas",
+        "Belakang awan",
+        "Tengah jalan"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sepatu disimpan rapi di dalam atau di atas rak sepatu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_011",
+      "topic": "Keselamatan Jalan",
+      "prompt": "Tempat yang aman untuk menyeberang jalan raya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Di tikungan tajam",
+        "Di tengah mobil melaju",
+        "Di zebra cross",
+        "Di belakang bus"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Zebra cross adalah garis putih-hitam khusus tempat pejalan kaki menyeberang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_012",
+      "topic": "Keselamatan Jalan",
+      "prompt": "Saat lampu lalu lintas berwarna merah, kendaraan harus ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berjalan cepat",
+        "Belok kanan",
+        "Membunyikan klakson",
+        "Berhenti"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Lampu merah artinya berhenti, kuning hati-hati, dan hijau jalan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_013",
+      "topic": "Kosakata Uang",
+      "prompt": "Uang yang berbentuk bulat dan terbuat dari logam disebut uang ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Logam (koin)",
+        "Kertas",
+        "Plastik",
+        "Kain"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Uang logam atau koin berbentuk bulat dan keras.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_014",
+      "topic": "Kosakata Lingkungan",
+      "prompt": "Pantai yang terkenal di Kabupaten Bantul adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pantai Kuta",
+        "Pantai Parangtritis",
+        "Pantai Ancol",
+        "Pantai Losari"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pantai Parangtritis terletak di Kabupaten Bantul, Daerah Istimewa Yogyakarta.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_015",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Dina menabung uang di celengan ayam. Ia ingin membeli tas sekolah.' Apa tujuan Dina menabung?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membeli boneka",
+        "Membeli permen",
+        "Membeli tas sekolah",
+        "Membeli bola"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dalam kalimat kedua tertulis bahwa Dina ingin membeli tas sekolah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_016",
+      "topic": "Kalimat Sederhana",
+      "prompt": "Susunan kata 'ke - sekolah - Budi - berangkat' yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sekolah berangkat Budi ke.",
+        "Ke sekolah Budi berangkat.",
+        "Berangkat ke Budi sekolah.",
+        "Budi berangkat ke sekolah."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat yang benar adalah 'Budi berangkat ke sekolah.'",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_017",
+      "topic": "Tanda Baca",
+      "prompt": "Kalimat 'Berapa harga pensil ini' diakhiri dengan tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanya (?)",
+        "Titik (.)",
+        "Seru (!)",
+        "Koma (,)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata 'berapa' menanyakan jumlah atau harga, jadi memakai tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_018",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'mahal' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Banyak",
+        "Murah",
+        "Berat",
+        "Baru"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebalikan dari harga mahal adalah murah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_019",
+      "topic": "Lawan Kata",
+      "prompt": "Lawan kata dari 'jauh' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tinggi",
+        "Lebar",
+        "Dekat",
+        "Luas"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Lawan kata dari 'jauh' adalah 'dekat'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_020",
+      "topic": "Mengeja Kata",
+      "prompt": "Huruf d - o - k - t - e - r dibaca ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dapur",
+        "Domba",
+        "Daging",
+        "Dokter"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ejaan d-o-k-t-e-r dibaca 'dokter'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_021",
+      "topic": "Pekerjaan di Sekitar",
+      "prompt": "Alat yang sering digunakan oleh petani di sawah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Cangkul",
+        "Stetoskop",
+        "Papan tulis",
+        "Peluit"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Petani memakai cangkul untuk mengolah tanah di sawah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_022",
+      "topic": "Menjaga Lingkungan",
+      "prompt": "Agar halaman sekolah tetap bersih, sampah harus dibuang ke ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kolong meja",
+        "Tempat sampah",
+        "Selokan",
+        "Taman bunga"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Membuang sampah pada tempatnya menjaga lingkungan tetap bersih dan sehat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_023",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan nama kota yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "yogyakarta",
+        "yOgyakarta",
+        "Yogyakarta",
+        "YOGYAkarta"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf pertama nama kota ditulis menggunakan huruf kapital (Yogyakarta).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_024",
+      "topic": "Memahami Bacaan Pendek",
+      "prompt": "Bacalah: 'Siti dan Raka melihat banyak perahu di pantai.' Apa yang dilihat Siti dan Raka?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pesawat terbang",
+        "Kereta api",
+        "Sepeda motor",
+        "Banyak perahu"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dalam bacaan disebutkan mereka melihat banyak perahu di pantai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_bind_s2_sas_025",
+      "topic": "Kata Benda",
+      "prompt": "Benda yang melindungi kepala saat hujan atau panas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Payung",
+        "Sepatu",
+        "Sandal",
+        "Tas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Payung melindungi tubuh kita dari air hujan dan terik matahari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

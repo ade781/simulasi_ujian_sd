@@ -9,8 +9,8 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 20,
-    "duration_minutes": 45
+    "question_count": 25,
+    "duration_minutes": 60
   },
   "quick_mode": {
     "question_count": 10,
@@ -219,6 +219,227 @@
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tidak ada yang terbang berarti berkurang 0. Jadi, 5 - 0 = 5. Burung di dahan tetap 5 ekor.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_013",
+      "topic": "Membilang 1-10",
+      "prompt": "Bilangan yang terletak tepat sebelum angka 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Urutan bilangan dari 1 adalah 1, 2, 3, 4, 5, 6. Jadi, tepat sebelum 6 adalah 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_014",
+      "topic": "Membilang 1-10",
+      "prompt": "Bilangan yang berada di antara 4 dan 6 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Saat menghitung maju: 4, 5, 6. Jadi, bilangan di antara 4 dan 6 adalah 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_015",
+      "topic": "Mengurutkan Bilangan",
+      "prompt": "Urutan bilangan 6, 9, 7, 8 dari yang paling besar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6, 7, 8, 9",
+        "9, 7, 8, 6",
+        "8, 9, 7, 6",
+        "9, 8, 7, 6"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Hitung mundur dari yang paling besar: 9, 8, 7, 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_016",
+      "topic": "Membandingkan Bilangan",
+      "prompt": "Bilangan berikut yang lebih kecil dari 5 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "5",
+        "6",
+        "9"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bilangan 2 terletak sebelum 5, jadi 2 lebih kecil dari 5.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_017",
+      "topic": "Menyusun Bilangan",
+      "prompt": "Bilangan 4 dan 6 jika digabungkan menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "8",
+        "9",
+        "10",
+        "7"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "4 + 6 = 10. Jadi, 4 dan 6 digabungkan menjadi 10.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_018",
+      "topic": "Mengurai Bilangan",
+      "prompt": "Bilangan 7 dapat diurai menjadi 3 dan ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "3 + 4 = 7. Jadi, pasangan bilangan 3 untuk menjadi 7 adalah 4.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_019",
+      "topic": "Penjumlahan sampai 10",
+      "prompt": "Hasil dari 5 + 4 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Dari 5 hitung maju 4 langkah: 6, 7, 8, 9. Jadi, 5 + 4 = 9.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_020",
+      "topic": "Pengurangan sampai 10",
+      "prompt": "Hasil dari 8 - 2 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Dari 8 hitung mundur 2 langkah: 7, 6. Jadi, 8 - 2 = 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_021",
+      "topic": "Pengenalan Bilangan 0",
+      "prompt": "Hasil dari 6 + 0 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "0",
+        "1",
+        "5",
+        "6"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Bilangan apa pun jika ditambah 0 hasilnya tetap bilangan itu sendiri. Jadi, 6 + 0 = 6.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_022",
+      "topic": "Soal Cerita Penjumlahan",
+      "prompt": "Ibu membeli 3 apel dan 5 pisang di Pasar Bantul. Berapa jumlah seluruh buah yang dibeli Ibu?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Jumlah buah seluruhnya adalah 3 + 5 = 8 buah.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_023",
+      "topic": "Soal Cerita Pengurangan",
+      "prompt": "Beni memiliki 7 kelereng. Sebanyak 4 kelereng diberikan kepada Tono. Sisa kelereng Beni adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kelereng Beni berkurang 4: 7 - 4 = 3. Jadi, sisanya 3 kelereng.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_024",
+      "topic": "Membilang 1-10",
+      "prompt": "Banyak jari pada dua tangan kita seluruhnya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "5",
+        "8",
+        "10",
+        "9"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Satu tangan punya 5 jari. Dua tangan berarti 5 + 5 = 10 jari.",
+      "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_mtk_s1_sts_025",
+      "topic": "Penjumlahan sampai 10",
+      "prompt": "Kalimat penjumlahan yang hasilnya 9 adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "4 + 4",
+        "3 + 5",
+        "2 + 6",
+        "5 + 4"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "4 + 4 = 8, 3 + 5 = 8, 2 + 6 = 8, dan 5 + 4 = 9. Jadi yang benar adalah 5 + 4.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
     }
   ]

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 1,
+  "subject": "ipas",
+  "subject_label": "IPAS",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k1_ipas_s2_sas_001",
+      "topic": "Bagian Tumbuhan",
+      "prompt": "Bagian tumbuhan yang berada di dalam tanah dan menyerap air adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Akar",
+        "Bunga",
+        "Buah",
+        "Daun"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Akar tumbuh di dalam tanah dan bertugas menyerap air agar tanaman bisa hidup.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_002",
+      "topic": "Bagian Tumbuhan",
+      "prompt": "Bagian tumbuhan yang biasanya berwarna hijau adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Akar",
+        "Daun",
+        "Biji",
+        "Kulit batang"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kebanyakan daun tumbuhan berwarna hijau.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_003",
+      "topic": "Manfaat Tumbuhan",
+      "prompt": "Pohon mangga yang ditanam di halaman rumah menghasilkan ... yang enak dimakan.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Telur",
+        "Batu",
+        "Buah",
+        "Susu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tumbuhan seperti pohon mangga menghasilkan buah yang bisa kita makan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_004",
+      "topic": "Hewan di Sekitar",
+      "prompt": "Ikan bernapas dan berenang dengan bebas di dalam ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Udara",
+        "Pasir",
+        "Awan",
+        "Air"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Ikan adalah hewan air yang hidup di sungai, kolam, atau laut.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_005",
+      "topic": "Hewan di Sekitar",
+      "prompt": "Hewan ternak yang biasa diambil telurnya oleh manusia adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayam dan bebek",
+        "Kambing dan sapi",
+        "Kucing dan kelinci",
+        "Kupu-kupu dan lebah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Ayam dan bebek berkembang biak dengan bertelur, dan telurnya sering kita makan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_006",
+      "topic": "Hewan di Sekitar",
+      "prompt": "Kupu-kupu dapat terbang dari satu bunga ke bunga lain karena memiliki ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sirip",
+        "Sayap",
+        "Ekor panjang",
+        "Kuku tajam"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kupu-kupu dan burung bergerak di udara dengan mengepakkan sayapnya.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_007",
+      "topic": "Hewan di Sekitar",
+      "prompt": "Hewan yang bergerak dengan cara melompat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ular",
+        "Ikan",
+        "Katak",
+        "Siput"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Katak dan kelinci bergerak dengan cara melompat menggunakan kaki belakangnya yang kuat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_008",
+      "topic": "Ciri Benda",
+      "prompt": "Benda di kelas yang berbentuk bulat seperti bola adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Papan tulis",
+        "Buku gambar",
+        "Penggaris panjang",
+        "Globe atau bola dunia"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Globe adalah tiruan bola dunia yang bentuknya bulat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_009",
+      "topic": "Ciri Benda",
+      "prompt": "Benda berikut yang memiliki permukaan lembut adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bantal kapas",
+        "Batu bata",
+        "Kulit pohon",
+        "Pasir pantai"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Bantal berisi kapas terasa lembut dan empuk saat diraba dengan tangan.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_010",
+      "topic": "Ciri Benda",
+      "prompt": "Benda yang biasanya terbuat dari kayu di dalam ruang kelas adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Botol air minum",
+        "Meja dan kursi belajar",
+        "Kaca jendela",
+        "Penghapus karet"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Banyak meja dan kursi sekolah terbuat dari kayu karena kuat untuk menopang tubuh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_011",
+      "topic": "Wujud dan Kegunaan Air",
+      "prompt": "Air yang jernih dan sudah dimasak sangat baik digunakan untuk ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Menyiram jalan berdebu",
+        "Mencuci ban sepeda",
+        "Minum setiap hari",
+        "Bermain lumpur"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Tubuh kita membutuhkan air minum yang bersih dan matang agar tetap sehat.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_012",
+      "topic": "Hemat Energi",
+      "prompt": "Jika hari sudah pagi dan kamar sudah terang, lampu sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Dibiarkan menyala terus",
+        "Ditambah lagi lampunya",
+        "Ditutup kain",
+        "Dimatikan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mematikan lampu saat siang hari adalah cara mudah menghemat listrik.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_013",
+      "topic": "Hemat Energi",
+      "prompt": "Setelah selesai mencuci tangan, keran air harus segera ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ditutup rapat",
+        "Dibiarkan mengalir",
+        "Dibuka lebih besar",
+        "Ditutup dengan tisu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Menutup keran rapat-rapat mencegah air bersih terbuang percuma.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_014",
+      "topic": "Sumber Cahaya",
+      "prompt": "Saat lampu rumah padam pada malam hari, kita bisa memakai ... agar bisa melihat.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Selimut",
+        "Senter",
+        "Kipas tangan",
+        "Payung"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Senter menghasilkan cahaya sehingga membantu kita melihat di tempat gelap.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_015",
+      "topic": "Peristiwa Alam",
+      "prompt": "Cahaya warna-warni yang kadang muncul di langit setelah hujan reda disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Petir",
+        "Awan hitam",
+        "Pelangi",
+        "Kabut"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pelangi muncul saat sinar matahari mengenai titik-titik air hujan di langit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_016",
+      "topic": "Peristiwa Alam",
+      "prompt": "Di pagi hari, matahari selalu terbit dari arah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Barat",
+        "Utara",
+        "Selatan",
+        "Timur"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Matahari terbit di sebelah timur pada pagi hari dan terbenam di sebelah barat pada sore hari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_017",
+      "topic": "Arah dan Posisi",
+      "prompt": "Jika kita menghadap ke utara, maka arah selatan berada di ... kita.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Belakang",
+        "Kanan",
+        "Kiri",
+        "Atas"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Utara berlawanan dengan selatan. Jadi kalau menghadap utara, selatan ada di belakang kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_018",
+      "topic": "Lingkungan Bersih",
+      "prompt": "Selokan di depan rumah tidak boleh diisi sampah supaya tidak terjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pelangi",
+        "Banjir",
+        "Angin sepoi",
+        "Hujan deras"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Sampah di selokan bisa menyumbat aliran air hujan sehingga menyebabkan banjir.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_019",
+      "topic": "Lingkungan Sekitar",
+      "prompt": "Tempat umum tempat kita membeli sayur, buah, dan ikan segar disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sekolah",
+        "Bengkel",
+        "Pasar",
+        "Kantor pos"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pasar adalah tempat bertemunya penjual dan pembeli bahan makanan sehari-hari.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_020",
+      "topic": "Lingkungan Sekitar",
+      "prompt": "Saat kita sedang sakit demam, orang tua membawa kita berobat ke dokter di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Taman bermain",
+        "Toko buku",
+        "Terminal bus",
+        "Puskesmas atau rumah sakit"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Dokter dan perawat bekerja di puskesmas atau rumah sakit untuk membantu menyembuhkan orang sakit.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_021",
+      "topic": "Alat Transportasi",
+      "prompt": "Kendaraan yang berjalan di atas rel dan memiliki gerbong panjang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kereta api",
+        "Sepeda motor",
+        "Perahu layar",
+        "Pesawat terbang"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kereta api berjalan di atas rel besi dan berhenti di stasiun.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_022",
+      "topic": "Alat Transportasi",
+      "prompt": "Contoh alat transportasi yang digunakan di air adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mobil",
+        "Perahu",
+        "Becak",
+        "Sepeda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Perahu dan kapal adalah alat transportasi yang melaju di sungai atau laut.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_023",
+      "topic": "Makanan Sehat",
+      "prompt": "Makanan yang baik bagi tubuh agar tumbuh kuat dan sehat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Permen setiap saat",
+        "Makanan yang jatuh ke tanah",
+        "Sayur, buah, dan nasi",
+        "Minuman bersoda saja"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Nasi, lauk, sayur, buah, dan air putih memberi gizi yang dibutuhkan tubuh kita.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_024",
+      "topic": "Keselamatan Diri",
+      "prompt": "Saat akan menyeberang jalan raya, sebaiknya kita berjalan di ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tengah tikungan",
+        "Belakang mobil yang mundur",
+        "Tempat yang gelap",
+        "Zebra cross bersama orang dewasa"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Zebra cross adalah tempat khusus untuk menyeberang jalan agar lebih aman.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k1_ipas_s2_sas_025",
+      "topic": "Kerja Sama di Rumah",
+      "prompt": "Kegiatan merapikan kamar tidur sendiri setiap bangun pagi adalah contoh sikap ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Mandiri dan rajin",
+        "Malas",
+        "Ceroboh",
+        "Sombong"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Anak yang mandiri mau merapikan tempat tidurnya sendiri tanpa harus disuruh.",
+      "source_note": "Adaptasi kisi-kisi IPAS Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

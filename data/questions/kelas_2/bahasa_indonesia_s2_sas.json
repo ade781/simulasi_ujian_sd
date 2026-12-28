@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "grade": 2,
+  "subject": "bahasa_indonesia",
+  "subject_label": "Bahasa Indonesia",
+  "semester": 2,
+  "exam_type": "sas",
+  "exam_label": "UAS / SAS",
+  "region_ref": "Bantul, DIY",
+  "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
+  "real_mode": {
+    "question_count": 25,
+    "duration_minutes": 60
+  },
+  "quick_mode": {
+    "question_count": 10,
+    "duration_minutes": 10
+  },
+  "questions": [
+    {
+      "id": "k2_bind_s2_sas_001",
+      "topic": "Kata Ulang",
+      "prompt": "Manakah di bawah ini yang merupakan contoh kata ulang?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pohon",
+        "Pohon-pohon",
+        "Menanam",
+        "Hijau"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Kata ulang adalah kata yang ditulis dua kali dengan tanda hubung, seperti 'pohon-pohon' yang artinya banyak pohon.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_002",
+      "topic": "Arti Kata Ulang",
+      "prompt": "Arti kata ulang 'sampah-sampah' pada kalimat 'Kami memunguti sampah-sampah di taman' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Satu potong sampah",
+        "Tidak ada sampah",
+        "Banyak sampah",
+        "Sampah yang hilang"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pengulangan kata benda seperti 'sampah-sampah' berarti jumlahnya banyak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_003",
+      "topic": "Kalimat Imbauan",
+      "prompt": "Manakah kalimat imbauan yang tepat untuk menjaga kebersihan sekolah?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Ayo buang sampah pada tempatnya!",
+        "Mari kita biarkan halaman kotor.",
+        "Buanglah bungkus makanan di laci meja.",
+        "Jangan menyiram tanaman di kelas."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat imbauan mengajak berbuat baik, biasanya menggunakan kata 'ayo' atau 'mari'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_004",
+      "topic": "Daur Ulang",
+      "prompt": "Botol plastik bekas air mineral dapat dimanfaatkan kembali menjadi ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Makanan siang",
+        "Sapu lantai",
+        "Baju seragam",
+        "Pot tanaman atau tempat pensil"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Mendaur ulang botol plastik menjadi pot tanaman atau tempat pensil membantu mengurangi sampah.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_005",
+      "topic": "Sayang Lingkungan",
+      "prompt": "Cara sederhana menghemat air bersih di rumah adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membiarkan keran terus menyala",
+        "Menutup keran setelah selesai digunakan",
+        "Bermain air bersih seharian",
+        "Mencuci satu gelas dengan satu ember penuh"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Menutup keran air saat tidak dipakai mencegah air bersih terbuang sia-sia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_006",
+      "topic": "Memahami Fabel",
+      "prompt": "Bacalah fabel: 'Semut rajin mengumpulkan makanan saat musim panas. Belalang hanya bermain. Saat musim hujan tiba, Semut punya cukup makanan, sedangkan Belalang kelaparan.' Apa pesan cerita itu?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sebaiknya kita bermain sepanjang hari",
+        "Jangan mau berbagi dengan siapa pun",
+        "Kita harus rajin dan bersiap untuk masa depan",
+        "Musim hujan tidak baik untuk hewan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Cerita Semut dan Belalang mengajarkan pentingnya bekerja keras dan bersiap sebelum kesulitan datang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_007",
+      "topic": "Memahami Fabel",
+      "prompt": "Tokoh yang bersifat rajin dalam cerita Semut dan Belalang adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Semut",
+        "Belalang",
+        "Burung",
+        "Kucing"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Semut diceritakan rajin mengumpulkan makanan saat musim panas.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_008",
+      "topic": "Kata Hubung dan",
+      "prompt": "Kata hubung yang tepat untuk kalimat 'Dina suka membaca buku ... menggambar' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tetapi",
+        "Karena",
+        "Atau",
+        "Dan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata hubung 'dan' digunakan untuk menggabungkan dua hal yang setara atau sama-sama disukai.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_009",
+      "topic": "Kata Hubung tetapi",
+      "prompt": "Budi ingin bermain bola di lapangan, ... hari sedang hujan deras.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "dan",
+        "karena",
+        "tetapi",
+        "lalu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata hubung 'tetapi' dipakai untuk menghubungkan dua hal yang berlawanan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_010",
+      "topic": "Kata Hubung karena",
+      "prompt": "Rani tidak masuk sekolah ... ia sedang demam.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "karena",
+        "dan",
+        "tetapi",
+        "atau"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kata hubung 'karena' digunakan untuk menyatakan sebab atau alasan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_011",
+      "topic": "Teks Prosedur Sederhana",
+      "prompt": "Langkah pertama sebelum makan buah apel adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Membuang buahnya",
+        "Mencuci apel dengan air bersih",
+        "Menaruh apel di tanah",
+        "Memasak apel sampai gosong"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Buah harus dicuci bersih terlebih dahulu agar debu dan kuman hilang sebelum dimakan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_012",
+      "topic": "Teks Prosedur Sederhana",
+      "prompt": "Urutan yang benar saat mencuci tangan pakai sabun adalah:\n1. Bilas dengan air bersih\n2. Basahi tangan dengan air\n3. Gosok tangan dengan sabun\n4. Keringkan dengan handuk",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "1 - 2 - 3 - 4",
+        "2 - 1 - 3 - 4",
+        "3 - 2 - 1 - 4",
+        "2 - 3 - 1 - 4"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutannya: basahi tangan (2), gosok sabun (3), bilas air bersih (1), lalu keringkan (4).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_013",
+      "topic": "Kosakata Hobi",
+      "prompt": "Kegiatan yang sangat disukai dan sering dilakukan saat waktu luang disebut ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Aturan",
+        "Hobi",
+        "Hukuman",
+        "Denda"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Hobi adalah kegemaran atau kesenangan khusus pada waktu senggang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_014",
+      "topic": "Hobi dan Prestasi",
+      "prompt": "Lani hobi melukis. Agar hobinya bisa menjadi prestasi, Lani sebaiknya ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rajin berlatih dan mencoba ikut lomba",
+        "Menyimpan kuas dan tidak pernah melukis lagi",
+        "Menyerah jika gambarnya belum bagus",
+        "Mencoret-coret tembok sekolah"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Berlatih secara rutin dan berani mengikuti lomba dapat mengembangkan bakat menjadi prestasi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_015",
+      "topic": "Sinonim (Persamaan Kata)",
+      "prompt": "Persamaan kata (sinonim) dari 'senang' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sedih",
+        "Marah",
+        "Gembira",
+        "Takut"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Senang memiliki arti yang sama dengan gembira atau bahagia.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_016",
+      "topic": "Sinonim (Persamaan Kata)",
+      "prompt": "Persamaan kata dari 'pandai' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malas",
+        "Lelah",
+        "Kecil",
+        "Pintar"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kata 'pandai' sama artinya dengan 'pintar' atau 'cerdas'.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_017",
+      "topic": "Membaca Pengumuman",
+      "prompt": "Bacalah: 'Diumumkan kepada seluruh siswa kelas 2, besok hari Jumat akan diadakan kerja bakti membersihkan kebun sekolah. Harap membawa sapu lidi.' Apa yang harus dibawa siswa?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Buku gambar",
+        "Sapu lidi",
+        "Bola sepak",
+        "Payung besar"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Dalam pengumuman tertulis jelas bahwa siswa harap membawa sapu lidi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_018",
+      "topic": "Membaca Pengumuman",
+      "prompt": "Kapan kerja bakti membersihkan kebun sekolah dilaksanakan?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Hari Jumat",
+        "Hari Senin",
+        "Hari Rabu",
+        "Hari Minggu"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Pengumuman menyebutkan kerja bakti diadakan pada hari Jumat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_019",
+      "topic": "Kalimat Imbauan",
+      "prompt": "Saat meninggalkan kamar tidur pada siang hari, kita sebaiknya mematikan lampu agar ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kamar menjadi panas",
+        "Lampu cepat rusak",
+        "Menghemat listrik",
+        "Kamar jadi berantakan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Mematikan lampu saat tidak digunakan adalah kebiasaan baik untuk menghemat listrik.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_020",
+      "topic": "Tanda Baca",
+      "prompt": "Tanda baca yang tepat untuk mengakhiri kalimat 'Ayo kita menanam bunga di halaman...' adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanya (?)",
+        "Koma (,)",
+        "Titik dua (:)",
+        "Seru (!)"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Kalimat ajakan yang diawali kata 'ayo' diakhiri dengan tanda seru (!).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_021",
+      "topic": "Kata Ulang",
+      "prompt": "Kalimat yang menggunakan kata ulang dengan tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bunga-bunga di taman terlihat sangat indah.",
+        "Bunga di bunga terlihat indah.",
+        "Ibu menyiram tanaman indah.",
+        "Adik membeli satu buah buku."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "'Bunga-bunga' adalah kata ulang yang berarti banyak bunga.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_022",
+      "topic": "Memahami Teks",
+      "prompt": "Bacalah: 'Edo membuat origami berbentuk katak dari kertas warna. Ia mengikuti petunjuk dari buku kerajinan.' Apa yang dibuat Edo?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Pesawat kertas",
+        "Origami berbentuk katak",
+        "Layang-layang",
+        "Boneka kain"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Pada kalimat pertama disebutkan Edo membuat origami berbentuk katak.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_023",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan kalimat yang benar di bawah ini adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "ani dan budi berlibur ke pantai parangtritis.",
+        "Ani dan budi berlibur ke Pantai parangtritis.",
+        "Ani dan Budi berlibur ke Pantai Parangtritis.",
+        "ani dan Budi berlibur ke pantai Parangtritis."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Awal kalimat, nama orang (Ani, Budi), dan nama tempat wisata (Pantai Parangtritis) ditulis dengan huruf kapital.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_024",
+      "topic": "Kata Sifat",
+      "prompt": "Taman sekolah yang selalu disapu dan dirawat akan terlihat ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kotor",
+        "Kumuh",
+        "Bau",
+        "Asri"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Asri artinya indah, hijau, dan sedap dipandang mata.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s2_sas_025",
+      "topic": "Tanda Koma",
+      "prompt": "Penulisan daftar bahan yang benar dengan tanda koma adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Siapkan kertas, gunting, dan lem.",
+        "Siapkan, kertas gunting dan lem.",
+        "Siapkan kertas gunting, dan lem.",
+        "Siapkan kertas, gunting dan, lem."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Setiap barang dalam perincian dipisahkan dengan tanda koma: kertas, gunting, dan lem.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
+    }
+  ]
+}

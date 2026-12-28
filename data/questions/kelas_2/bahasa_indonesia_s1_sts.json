@@ -9,8 +9,8 @@
   "region_ref": "Bantul, DIY",
   "curriculum_ref": "Kurikulum Merdeka (2025/2026)",
   "real_mode": {
-    "question_count": 20,
-    "duration_minutes": 45
+    "question_count": 25,
+    "duration_minutes": 60
   },
   "quick_mode": {
     "question_count": 10,
@@ -18,7 +18,7 @@
   },
   "questions": [
     {
-      "id": "k2_bindo_s1_sts_001",
+      "id": "k2_bind_s1_sts_001",
       "topic": "Kosakata Perasaan",
       "prompt": "Edo mendapat hadiah buku cerita baru saat ulang tahun. Perasaan Edo kemungkinan besar adalah ...",
       "image_ref": null,
@@ -35,7 +35,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_002",
+      "id": "k2_bind_s1_sts_002",
       "topic": "Mengelola Perasaan",
       "prompt": "Saat merasa marah karena mainanmu tidak sengaja tersenggol teman, sikap yang paling baik adalah ...",
       "image_ref": null,
@@ -52,7 +52,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_003",
+      "id": "k2_bind_s1_sts_003",
       "topic": "Huruf Kapital",
       "prompt": "Penulisan huruf kapital yang tepat untuk nama orang dan awal kalimat adalah ...",
       "image_ref": null,
@@ -69,7 +69,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_004",
+      "id": "k2_bind_s1_sts_004",
       "topic": "Tanda Baca Titik",
       "prompt": "Kalimat berita seperti 'Ibu memasak sayur bayam di dapur' seharusnya diakhiri tanda ...",
       "image_ref": null,
@@ -86,7 +86,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_005",
+      "id": "k2_bind_s1_sts_005",
       "topic": "Memahami Teks Kesehatan",
       "prompt": "Bacalah: 'Agar mata tetap sehat, kita sebaiknya membaca di tempat yang terang dan tidak terlalu dekat.' Apa manfaat membaca di tempat terang?",
       "image_ref": null,
@@ -103,7 +103,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_006",
+      "id": "k2_bind_s1_sts_006",
       "topic": "Kata Tanya",
       "prompt": "'... kamu berangkat ke sekolah setiap pagi?' Kata tanya yang tepat untuk menanyakan waktu adalah ...",
       "image_ref": null,
@@ -120,7 +120,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_007",
+      "id": "k2_bind_s1_sts_007",
       "topic": "Kata Tanya",
       "prompt": "Untuk menanyakan tempat tinggal seorang teman, kata tanya yang tepat adalah ...",
       "image_ref": null,
@@ -137,7 +137,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_008",
+      "id": "k2_bind_s1_sts_008",
       "topic": "Struktur Kalimat S-P-O",
       "prompt": "Pada kalimat 'Budi membaca buku', kata yang berfungsi sebagai objek (benda yang dikenai tindakan) adalah ...",
       "image_ref": null,
@@ -154,7 +154,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_009",
+      "id": "k2_bind_s1_sts_009",
       "topic": "Struktur Kalimat S-P-O",
       "prompt": "Pada kalimat 'Kakak menyiram bunga', kata 'menyiram' berperan sebagai ...",
       "image_ref": null,
@@ -171,7 +171,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_010",
+      "id": "k2_bind_s1_sts_010",
       "topic": "Menjaga Kesehatan",
       "prompt": "Kebiasaan sehat yang sebaiknya dilakukan sebelum makan adalah ...",
       "image_ref": null,
@@ -188,7 +188,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_011",
+      "id": "k2_bind_s1_sts_011",
       "topic": "Kosakata Perasaan",
       "prompt": "Ketika harus tampil menyanyi di depan kelas untuk pertama kali, wajah Ardi memerah dan ia menunduk. Ardi mungkin merasa ...",
       "image_ref": null,
@@ -205,7 +205,7 @@
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
-      "id": "k2_bindo_s1_sts_012",
+      "id": "k2_bind_s1_sts_012",
       "topic": "Memahami Isi Kalimat",
       "prompt": "Bacalah: 'Tono rajin menggosok gigi pagi dan malam hari.' Pernyataan yang sesuai dengan kalimat tersebut adalah ...",
       "image_ref": null,
@@ -219,6 +219,227 @@
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Menggosok gigi pada pagi dan malam hari berarti Tono menggosok gigi dua kali sehari.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_013",
+      "topic": "Ekspresi Perasaan",
+      "prompt": "Saat mendengar suara petir yang sangat keras di malam hari, Rina merasa ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Bangga",
+        "Takut",
+        "Gembira",
+        "Lega"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Suara petir yang keras dan mengejutkan biasanya menimbulkan rasa takut atau kaget.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_014",
+      "topic": "Tanda Baca Tanya",
+      "prompt": "Kalimat 'Siapa nama guru kelas dua di sekolahmu...' seharusnya diakhiri tanda ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tanya (?)",
+        "Titik (.)",
+        "Seru (!)",
+        "Koma (,)"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat yang menggunakan kata tanya seperti 'siapa' harus diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_015",
+      "topic": "Huruf Kapital",
+      "prompt": "Penulisan nama kota dan hari yang benar adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "hari senin saya ke bantul.",
+        "Hari senin saya ke bantul.",
+        "Hari Senin saya ke Bantul.",
+        "hari Senin saya ke Bantul."
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Huruf kapital dipakai di awal kalimat (Hari), nama hari (Senin), dan nama tempat/kota (Bantul).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_016",
+      "topic": "Struktur Kalimat S-P-O",
+      "prompt": "Pada kalimat 'Dina memetik mangga', kata yang menjadi subjek (pelaku) adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Memetik",
+        "Mangga",
+        "Memetik mangga",
+        "Dina"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Subjek adalah orang atau pelaku yang melakukan kegiatan, yaitu Dina.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_017",
+      "topic": "Kosakata Perasaan",
+      "prompt": "Nila berhasil menjadi juara lomba menggambar. Ia merasa ... atas usahanya.",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Kecewa",
+        "Bangga",
+        "Sedih",
+        "Iri"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Meraih prestasi dari usaha sendiri biasanya membuat kita merasa bangga dan senang.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_018",
+      "topic": "Menjaga Kesehatan",
+      "prompt": "Contoh makanan sehat yang baik untuk pertumbuhan tubuh adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Sayur, buah, dan susu",
+        "Permen dan keripik pedas setiap hari",
+        "Minuman bersoda terlalu banyak",
+        "Es krim sebagai pengganti nasi"
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Sayur, buah, dan susu mengandung vitamin serta gizi yang membantu tubuh tumbuh sehat.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_019",
+      "topic": "Kata Tanya",
+      "prompt": "'... kamu menangis?' Pertanyaan itu cocok untuk menanyakan sebab atau alasan, sehingga kata tanyanya adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa",
+        "Di mana",
+        "Mengapa",
+        "Kapan"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Kata tanya 'mengapa' digunakan untuk menanyakan alasan atau sebab terjadinya sesuatu.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_020",
+      "topic": "Memahami Puisi Pendek",
+      "prompt": "Bacalah: 'Hatiku sedih saat hujan turun / Karena tak jadi main di lapangan.' Penyebab penulis bersedih adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Rumahnya kebanjiran",
+        "Bukunya hilang",
+        "Ia sakit perut",
+        "Tidak jadi bermain di lapangan"
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Pada baris kedua tertulis alasan sedihnya, yaitu karena tidak jadi main di lapangan.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_021",
+      "topic": "Menjaga Kesehatan",
+      "prompt": "Agar tubuh tidak mudah sakit, kita sebaiknya tidur malam selama ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "2 jam saja",
+        "8 sampai 10 jam",
+        "1 jam saja",
+        "Tidak perlu tidur"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Anak usia SD membutuhkan tidur malam yang cukup, sekitar 8–10 jam, agar tubuh segar kembali.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_022",
+      "topic": "Kalimat Tanya",
+      "prompt": "Manakah di bawah ini yang merupakan contoh kalimat tanya?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Berapa jumlah buku yang kamu bawa?",
+        "Ibu sedang membeli sayur di pasar.",
+        "Tutuplah pintu kamar itu!",
+        "Adik tidur dengan nyenyak."
+      ],
+      "correct_index": 0,
+      "shuffle_options": true,
+      "explanation": "Kalimat tanya diawali kata tanya seperti 'berapa' dan diakhiri tanda tanya (?).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_023",
+      "topic": "Memahami Teks",
+      "prompt": "Bacalah: 'Sari rajin berolahraga setiap pagi. Ia suka berlari kecil di halaman rumah.' Kapan Sari berolahraga?",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Malam hari",
+        "Siang hari",
+        "Setiap pagi",
+        "Hanya hari Minggu"
+      ],
+      "correct_index": 2,
+      "shuffle_options": true,
+      "explanation": "Pada kalimat pertama disebutkan bahwa Sari rajin berolahraga setiap pagi.",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_024",
+      "topic": "Struktur Kalimat S-P-O",
+      "prompt": "Susunan kata 'roti - makan - Adik' agar menjadi kalimat S-P-O yang tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Roti makan Adik.",
+        "Makan roti Adik.",
+        "Roti Adik makan.",
+        "Adik makan roti."
+      ],
+      "correct_index": 3,
+      "shuffle_options": true,
+      "explanation": "Urutan yang benar adalah Subjek (Adik) + Predikat (makan) + Objek (roti).",
+      "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
+    },
+    {
+      "id": "k2_bind_s1_sts_025",
+      "topic": "Kosakata Kesehatan",
+      "prompt": "Arti kata 'olahraga' yang paling tepat adalah ...",
+      "image_ref": null,
+      "image_alt": null,
+      "options": [
+        "Tidur sepanjang hari",
+        "Gerak badan untuk menguatkan tubuh",
+        "Makan makanan manis",
+        "Bermain gim di layar ponsel"
+      ],
+      "correct_index": 1,
+      "shuffle_options": true,
+      "explanation": "Olahraga adalah kegiatan menggerakkan badan agar tubuh tetap sehat dan kuat.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     }
   ]
