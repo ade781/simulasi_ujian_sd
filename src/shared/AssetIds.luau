@@ -63,6 +63,31 @@ local AssetIds = {
 		pohon_pisang = "",
 		motor_parkir = "",
 	}) :: { [string]: string },
+
+	Mading = table.freeze({
+		mading_kelas_1 = "",
+		mading_kelas_2 = "",
+		mading_kelas_3 = "",
+		mading_kelas_4 = "",
+		mading_kelas_5 = "",
+		mading_kelas_6 = "",
+		mading_perpus = "",
+	}) :: { [string]: string },
+
+	BookCovers = table.freeze({
+		cover_rawa_pening = "",
+		cover_kancil_opak = "",
+		cover_parangtritis = "",
+		cover_diponegoro = "",
+		cover_rara_cimpon = "",
+		cover_proses_hujan = "",
+		cover_tata_surya = "",
+		cover_kelas_3_bersih = "",
+		cover_biji_mangga = "",
+		cover_unggah_ungguh = "",
+		cover_gizi_seimbang = "",
+		cover_batik_parang = "",
+	}) :: { [string]: string },
 }
 
 return table.freeze(AssetIds)

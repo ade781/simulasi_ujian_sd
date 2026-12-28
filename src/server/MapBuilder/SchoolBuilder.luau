@@ -25,7 +25,7 @@ local TERRACE_DEPTH_M = Config.TERRACE_DEPTH_M
 local MUSHOLA_EAST_VERANDA_M = Config.MUSHOLA_EAST_VERANDA_M
 local MUSHOLA_SOUTH_VERANDA_M = Config.MUSHOLA_SOUTH_VERANDA_M
 local LIBRARY_PORCH_M = Config.LIBRARY_PORCH_M
-local TOILET_STALL_DEPTH_M = 3.80
+local TOILET_STALL_DEPTH_M = 2.00
 
 local ROOF_MATERIAL = Enum.Material.Slate
 
@@ -2044,9 +2044,42 @@ local function buildWestWingRooms(
 
 		-- East front wall (doorway with boven louvers + wide 3-leaf brown wood windows) & West back wall
 		local doorZ = zm.center_z_m
+		local isClassroom = z.category == "kelas"
 		local eastWindows = {}
 		local westWindows = {}
-		if zm.depth_m >= 5.5 then
+		if isClassroom then
+			-- Poin 5: ALL 6 classroom doors on SOUTH-EAST side near front wall
+			doorZ = zm.z_max - 1.35
+			-- 2 clean wide East windows arranged evenly north of the SE doorway
+			local winStart = zm.z_min + 1.0
+			local winEnd = doorZ - 1.25
+			local winSpan = winEnd - winStart
+			local winW = math.min(1.55, winSpan * 0.42)
+			table.insert(eastWindows, {
+				centerZ = winStart + winSpan * 0.24,
+				widthM = winW,
+				sillM = 0.92,
+				heightM = 1.42,
+			})
+			table.insert(eastWindows, {
+				centerZ = winStart + winSpan * 0.76,
+				widthM = winW,
+				sillM = 0.92,
+				heightM = 1.42,
+			})
+			table.insert(westWindows, {
+				centerZ = zm.z_min + zm.depth_m * 0.30,
+				widthM = 2.05,
+				sillM = 0.92,
+				heightM = 1.42,
+			})
+			table.insert(westWindows, {
+				centerZ = zm.z_min + zm.depth_m * 0.72,
+				widthM = 2.05,
+				sillM = 0.92,
+				heightM = 1.42,
+			})
+		elseif zm.depth_m >= 5.5 then
 			doorZ = zm.z_min + zm.depth_m * 0.30
 			table.insert(eastWindows, {
 				centerZ = zm.z_min + zm.depth_m * 0.72,
@@ -2196,13 +2229,16 @@ local function buildWestWingRooms(
 				"white_green_stripe"
 			)
 		end
-		-- Intermediate pillar on full classrooms (clear of stairs at 0.30*depth) for authentic colonnade rhythm
+		-- Intermediate pillar on full classrooms (aligned with pier between East windows, clear of SE doorway & stairs)
 		if zm.depth_m >= 6.0 then
+			local midPillarZ = if isClassroom
+				then ((zm.z_min + 1.0) + (doorZ - 1.25)) / 2
+				else zm.z_min + zm.depth_m * 0.56
 			makeTerracePillar(
 				model,
 				"Pillar_Mid",
 				pillarX,
-				zm.z_min + zm.depth_m * 0.56,
+				midPillarZ,
 				roomElev,
 				pillarH,
 				"white_green_stripe"
@@ -2623,20 +2659,38 @@ local function buildSayapBarat(parent: Folder, denah: any)
 	)
 end
 
--- Back service wing (v5: 6.50 m deep, floor_elevation_m = 0.45 m):
+-- Back service wing (v6: 6.50 m deep, floor_elevation_m = 0.45 m):
 -- - Dapur: solid closed West, North & East walls (NO West back door); entered strictly via North doorway from Kantin.
 -- - Kantin: NO East wall (open-front directly onto Selasar Tengah ramp), NO West back door,
---   North doorway into Dapur, South open passage into the East hallway of toilet_belakang.
--- - Toilet / WC: 4 stalls on West side (~3.80 m deep) with solid closed West exterior wall,
---   ALL doors & main entrance facing EAST into the open ~2.70 m North-South hallway.
+--   North doorway into Dapur, South open passage into the 2.30 m East hallway beside UKS.
+-- - UKS: directly South of Kantin, solid West exterior wall, East door + glass window + "UKS" red-cross signboard
+--   facing East into the open 2.30 m hallway leading South to Toilet / WC.
+-- - Toilet / WC: 8 compact stalls (4 Putra + 4 Putri) on West side (2.00 m deep) with solid closed West exterior wall,
+--   ALL doors & group header signs facing EAST into the open 4.50 m North-South hallway.
 local function buildBackArea(parent: Folder, denah: any)
 	local backFolder = MapUtils.ensureFolder(parent, "AreaBelakang")
 	local extColor = SchoolPalette.Exterior.VividLimeWall
 	local intColor = SchoolPalette.Interior.ClassroomWallPaleMint
+	local uksWallColor = Color3.fromRGB(236, 245, 240)
+	local redCrossColor = Color3.fromRGB(210, 38, 38)
+
+	local dapurZone = getZone(denah, "dapur")
+	local kantinZone = getZone(denah, "kantin")
+	local uksZone = getZone(denah, "uks")
+	local toiletZone = getZone(denah, "toilet_belakang")
+
+	local wingMinX = dapurZone.meters.x_min
+	local wingMaxX = kantinZone.meters.x_max
+	local wingCenterX = (wingMinX + wingMaxX) / 2
+	local wingWidth = wingMaxX - wingMinX
+	local wingMinZ = dapurZone.meters.z_min
+	local wingMaxZ = toiletZone.meters.z_max
+	local wingElev = dapurZone.floor_elevation_m or 0.45
+	local wingH = dapurZone.height_m
 
 	-- DAPUR
 	do
-		local z = getZone(denah, "dapur")
+		local z = dapurZone
 		local zm = z.meters
 		local elev = z.floor_elevation_m or 0.45
 		local h = z.height_m
@@ -2725,23 +2779,6 @@ local function buildBackArea(parent: Folder, denah: any)
 			elev + h - 0.08
 		)
 
-		local rise = 0.60
-		local run = zm.width_m + 0.50
-		local slopeLen = math.sqrt(run * run + rise * rise)
-		local angle = math.atan2(rise, run)
-		MapUtils.makePart(
-			model,
-			"Roof",
-			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
-			CFrame.new(
-				(zm.center_x_m - 0.12) * STUDS,
-				(elev + h + rise / 2) * STUDS,
-				zm.center_z_m * STUDS
-			) * CFrame.Angles(0, 0, angle),
-			SchoolPalette.Exterior.RoofTerracotta,
-			ROOF_MATERIAL,
-			true
-		)
 		-- Sign above the South interior doorway facing into Kantin
 		MapUtils.makeSign(
 			model,
@@ -2761,7 +2798,7 @@ local function buildBackArea(parent: Folder, denah: any)
 
 	-- KANTIN
 	do
-		local z = getZone(denah, "kantin")
+		local z = kantinZone
 		local zm = z.meters
 		local elev = z.floor_elevation_m or 0.45
 		local h = z.height_m
@@ -2860,14 +2897,12 @@ local function buildBackArea(parent: Folder, denah: any)
 			false
 		)
 
-		-- South open passage/archway into the East hallway of toilet_belakang:
-		-- (West side x_min .. stallEastX is closed by toilet_belakang's NorthWall;
-		--  East side stallEastX .. x_max stays completely open!)
-		local stallEastX = zm.x_min + TOILET_STALL_DEPTH_M
+		-- South open passage/archway into the 2.30 m East hallway beside UKS
+		-- (West side x_min .. uksZone.x_max is closed by uks.NorthWall)
 		MapUtils.makeBoxM(
 			model,
 			"SouthArchHeader",
-			stallEastX,
+			uksZone.meters.x_max,
 			zm.z_max - 0.16,
 			zm.x_max,
 			zm.z_max,
@@ -2888,24 +2923,6 @@ local function buildBackArea(parent: Folder, denah: any)
 			elev + h - 0.08
 		)
 
-		local rise = 0.60
-		local run = zm.width_m + 0.50
-		local slopeLen = math.sqrt(run * run + rise * rise)
-		local angle = math.atan2(rise, run)
-		MapUtils.makePart(
-			model,
-			"Roof",
-			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
-			CFrame.new(
-				(zm.center_x_m - 0.12) * STUDS,
-				(elev + h + rise / 2) * STUDS,
-				zm.center_z_m * STUDS
-			) * CFrame.Angles(0, 0, angle),
-			SchoolPalette.Exterior.RoofTerracotta,
-			ROOF_MATERIAL,
-			true
-		)
-
 		MapUtils.makeSign(
 			model,
 			"SignEast",
@@ -2918,9 +2935,219 @@ local function buildBackArea(parent: Folder, denah: any)
 		)
 	end
 
-	-- TOILET / WC (4 stalls on West side ~3.80 m deep, ALL doors facing EAST into open ~2.70 m hallway)
+	-- UKS (Unit Kesehatan Sekolah) — directly South of Kantin, open 2.30 m hallway on East side
 	do
-		local z = getZone(denah, "toilet_belakang")
+		local z = uksZone
+		local zm = z.meters
+		local elev = z.floor_elevation_m or 0.45
+		local h = z.height_m
+		local model = makeZoneModel(backFolder, z)
+		local frontWallX = zm.x_max - HALF_WALL_T
+
+		-- Seamless plinth & ceramic floor across UKS + the 2.30 m East hallway (x = zm.x_min .. wingMaxX)
+		MapUtils.makeBoxM(
+			model,
+			"Plinth",
+			zm.x_min,
+			zm.z_min,
+			wingMaxX,
+			zm.z_max,
+			0,
+			elev - SLAB_H,
+			SchoolPalette.Exterior.DarkCharcoalPlinth,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
+		makeCeramicFloorWithGrout(
+			model,
+			"Floor",
+			zm.x_min,
+			zm.z_min,
+			wingMaxX,
+			zm.z_max,
+			elev,
+			SchoolPalette.Interior.FloorCreamCeramic,
+			1.0
+		)
+
+		-- Solid closed West exterior wall (NO back exit!)
+		makeWallAlongZ(
+			model,
+			"WestWall",
+			zm.x_min + HALF_WALL_T,
+			zm.z_min,
+			zm.z_max,
+			elev,
+			h,
+			false,
+			extColor,
+			uksWallColor,
+			true
+		)
+		-- Shared North partition wall with Kantin (solid for patient privacy)
+		makeWallAlongX(
+			model,
+			"NorthWall",
+			zm.z_min,
+			zm.x_min,
+			zm.x_max,
+			elev,
+			h,
+			false,
+			intColor,
+			uksWallColor,
+			false
+		)
+		-- Shared South wall with Toilet / WC (covers stalls + side facing the 4.50 m toilet hallway)
+		makeWallAlongX(
+			model,
+			"SouthWall",
+			zm.z_max,
+			zm.x_min,
+			zm.x_max,
+			elev,
+			h,
+			true,
+			extColor,
+			uksWallColor,
+			true
+		)
+
+		-- East wall facing the open 2.30 m hallway: doorway + small glass window
+		local doorZ = zm.z_min + 2.05
+		local doorW = DOOR_W
+		makeWallAlongZWithOpenings(
+			model,
+			"EastWall",
+			frontWallX,
+			zm.z_min,
+			zm.z_max,
+			elev,
+			h,
+			true,
+			extColor,
+			uksWallColor,
+			doorZ,
+			doorW,
+			{
+				{
+					centerZ = zm.z_min + 4.55,
+					widthM = 1.25,
+					sillM = 1.05,
+					heightM = 1.05,
+				},
+			},
+			false
+		)
+		makeOpenDoorLeaf(
+			model,
+			"DoorLeaf",
+			Vector3.new(frontWallX - 0.12, elev, doorZ - doorW / 2 + 0.05),
+			doorW,
+			DOOR_H,
+			-78
+		)
+
+		-- Crisp "UKS" + red-cross signboard above East doorway
+		local signY = elev + DOOR_H + 0.28
+		local signX = frontWallX + 0.12
+		-- White square plate with bold 3D red cross emblem (North side of signboard)
+		MapUtils.makeBoxM(
+			model,
+			"UksCrossBadge",
+			signX - 0.03,
+			doorZ - 0.64,
+			signX + 0.03,
+			doorZ - 0.28,
+			signY - 0.18,
+			0.36,
+			SchoolPalette.Exterior.SignBackground,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"UksCrossVert",
+			signX + 0.03,
+			doorZ - 0.495,
+			signX + 0.044,
+			doorZ - 0.425,
+			signY - 0.12,
+			0.24,
+			redCrossColor,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+		MapUtils.makeBoxM(
+			model,
+			"UksCrossHoriz",
+			signX + 0.03,
+			doorZ - 0.58,
+			signX + 0.044,
+			doorZ - 0.34,
+			signY - 0.035,
+			0.07,
+			redCrossColor,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+		-- Crisp "UKS" text signboard next to the red-cross emblem
+		MapUtils.makeSign(
+			model,
+			"SignUks",
+			Vector3.new(0.06 * STUDS, 0.36 * STUDS, 0.88 * STUDS),
+			CFrame.new(signX * STUDS, signY * STUDS, (doorZ + 0.20) * STUDS),
+			SchoolPalette.Exterior.SignBackground,
+			redCrossColor,
+			"UKS",
+			Enum.NormalId.Right,
+			Enum.Font.GothamBlack
+		)
+
+		-- East colonnade support post & header beam along hallway edge
+		MapUtils.makeBoxM(
+			model,
+			"HallPost_Mid",
+			wingMaxX - 0.24,
+			zm.center_z_m - 0.08,
+			wingMaxX - 0.08,
+			zm.center_z_m + 0.08,
+			elev,
+			h - 0.08,
+			SchoolPalette.Exterior.VividLimeWall,
+			SchoolPalette.Materials.Wall,
+			true
+		)
+		MapUtils.makeBoxM(
+			model,
+			"EastHallHeader",
+			wingMaxX - 0.28,
+			zm.z_min,
+			wingMaxX,
+			zm.z_max,
+			elev + h - 0.26,
+			0.26,
+			SchoolPalette.Exterior.VividLimeShade,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+
+		-- Seamless eternit ceiling across UKS + 2.30 m East hallway
+		makeCeilingWithGrid(
+			model,
+			"Ceiling",
+			zm.x_min,
+			zm.z_min,
+			wingMaxX,
+			zm.z_max,
+			elev + h - 0.08
+		)
+	end
+
+	-- TOILET / WC (8 compact stalls 2.00 m deep on West side: 4 Putra + 4 Putri,
+	-- ALL doors facing EAST into the wide open 4.50 m hallway)
+	do
+		local z = toiletZone
 		local zm = z.meters
 		local elev = z.floor_elevation_m or 0.45
 		local h = z.height_m
@@ -2966,21 +3193,8 @@ local function buildBackArea(parent: Folder, denah: any)
 			intColor,
 			true
 		)
-		-- North wall encloses the stalls while leaving the ~2.70 m East hallway wide open from Kantin!
-		makeWallAlongX(
-			model,
-			"NorthWall",
-			zm.z_min + HALF_WALL_T,
-			zm.x_min,
-			frontWallX,
-			elev,
-			h,
-			false,
-			extColor,
-			intColor,
-			false
-		)
-		-- South wall encloses the stalls while leaving the East hallway open at the South end
+		-- North side of stalls is closed cleanly by uks.SouthWall (zero Z-fighting).
+		-- South wall encloses the stalls while leaving the 4.50 m East hallway open at the South end.
 		makeWallAlongX(
 			model,
 			"SouthWall",
@@ -2995,15 +3209,15 @@ local function buildBackArea(parent: Folder, denah: any)
 			true
 		)
 
-		local cubicleCount = 4
+		local cubicleCount = 8
 		local cubLen = zm.depth_m / cubicleCount
 		for c = 1, cubicleCount do
 			local cz1 = zm.z_min + (c - 1) * cubLen
 			local cz2 = cz1 + cubLen
 			local doorZ = (cz1 + cz2) / 2
-			local doorW = 0.95
+			local doorW = 0.85
 
-			-- Stall front wall faces EAST (+X) into the open North-South hallway
+			-- Stall front wall faces EAST (+X) into the wide open 4.50 m North-South hallway
 			makeWallAlongZWithOpenings(
 				model,
 				"CubicleFront_" .. tostring(c),
@@ -3044,20 +3258,22 @@ local function buildBackArea(parent: Folder, denah: any)
 					false
 				)
 			end
-			-- Vivid lime colonnade support posts along East edge of hallway (clear of Sayap Barat back windows)
-			MapUtils.makeBoxM(
-				model,
-				"WalkPost_" .. tostring(c),
-				zm.x_max - 0.24,
-				cz1 + 0.08,
-				zm.x_max - 0.08,
-				cz1 + 0.24,
-				elev,
-				h,
-				SchoolPalette.Exterior.VividLimeWall,
-				SchoolPalette.Materials.Wall,
-				true
-			)
+			-- Clean colonnade support posts along East edge of hallway every 2 stalls
+			if c % 2 == 1 then
+				MapUtils.makeBoxM(
+					model,
+					"WalkPost_" .. tostring(c),
+					zm.x_max - 0.24,
+					cz1 + 0.08,
+					zm.x_max - 0.08,
+					cz1 + 0.24,
+					elev,
+					h,
+					SchoolPalette.Exterior.VividLimeWall,
+					SchoolPalette.Materials.Wall,
+					true
+				)
+			end
 		end
 		MapUtils.makeBoxM(
 			model,
@@ -3073,7 +3289,23 @@ local function buildBackArea(parent: Folder, denah: any)
 			true
 		)
 
-		-- Clean eternit ceiling spanning stalls + open ~2.70 m East hallway
+		-- Visual divider fin between Putra (stalls 1-4) and Putri (stalls 5-8)
+		local groupMidZ = zm.center_z_m
+		MapUtils.makeBoxM(
+			model,
+			"GenderDividerFin",
+			frontWallX,
+			groupMidZ - 0.07,
+			frontWallX + 0.18,
+			groupMidZ + 0.07,
+			elev,
+			h - 0.08,
+			SchoolPalette.Exterior.VividLimeShade,
+			SchoolPalette.Materials.Wall,
+			false
+		)
+
+		-- Clean eternit ceiling spanning stalls + open 4.50 m East hallway
 		makeCeilingWithGrid(
 			model,
 			"Ceiling",
@@ -3084,46 +3316,42 @@ local function buildBackArea(parent: Folder, denah: any)
 			elev + h - 0.08
 		)
 
-		local rise = 0.60
-		local run = zm.width_m + 0.55
-		local slopeLen = math.sqrt(run * run + rise * rise)
-		local angle = math.atan2(rise, run)
-		MapUtils.makePart(
-			model,
-			"Roof",
-			Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (zm.depth_m + 0.40) * STUDS),
-			CFrame.new(
-				(zm.center_x_m - 0.12) * STUDS,
-				(elev + h + rise / 2) * STUDS,
-				zm.center_z_m * STUDS
-			) * CFrame.Angles(0, 0, angle),
-			SchoolPalette.Exterior.RoofTerracotta,
-			ROOF_MATERIAL,
-			true
-		)
-
-		-- Main toilet sign facing EAST into the hallway
+		-- Putra (North 4 stalls) & Putri (South 4 stalls) header signs facing EAST into the hallway
 		MapUtils.makeSign(
 			model,
-			"SignEast",
-			Vector3.new(0.06 * STUDS, 0.36 * STUDS, 1.95 * STUDS),
+			"SignPutra",
+			Vector3.new(0.06 * STUDS, 0.34 * STUDS, 2.35 * STUDS),
 			CFrame.new(
 				(frontWallX + 0.12) * STUDS,
 				(elev + DOOR_H + 0.30) * STUDS,
-				zm.center_z_m * STUDS
+				(zm.z_min + zm.depth_m * 0.25) * STUDS
 			),
 			SchoolPalette.Exterior.SignBackground,
-			SchoolPalette.Exterior.SignTextBlue,
-			"TOILET / WC",
+			Color3.fromRGB(28, 86, 168),
+			"TOILET PUTRA (L)",
 			Enum.NormalId.Right
 		)
-		-- Entrance header sign facing North into Kantin archway
+		MapUtils.makeSign(
+			model,
+			"SignPutri",
+			Vector3.new(0.06 * STUDS, 0.34 * STUDS, 2.35 * STUDS),
+			CFrame.new(
+				(frontWallX + 0.12) * STUDS,
+				(elev + DOOR_H + 0.30) * STUDS,
+				(zm.z_min + zm.depth_m * 0.75) * STUDS
+			),
+			SchoolPalette.Exterior.SignBackground,
+			Color3.fromRGB(184, 52, 108),
+			"TOILET PUTRI (P)",
+			Enum.NormalId.Right
+		)
+		-- Entrance header sign facing North along the 2.30 m hallway sightline from Kantin/UKS
 		MapUtils.makeSign(
 			model,
 			"SignNorthHallway",
 			Vector3.new(1.55 * STUDS, 0.34 * STUDS, 0.06 * STUDS),
 			CFrame.new(
-				((frontWallX + zm.x_max) / 2) * STUDS,
+				((uksZone.meters.x_max + zm.x_max) / 2) * STUDS,
 				(elev + h - 0.18) * STUDS,
 				(zm.z_min + 0.06) * STUDS
 			),
@@ -3133,6 +3361,42 @@ local function buildBackArea(parent: Folder, denah: any)
 			Enum.NormalId.Front
 		)
 	end
+
+	-- ONE continuous seamless sloped terracotta roof spanning Dapur, Kantin, UKS, and Toilet / WC
+	local rise = 0.60
+	local run = wingWidth + 0.55
+	local slopeLen = math.sqrt(run * run + rise * rise)
+	local angle = math.atan2(rise, run)
+	local wingSpanZ = wingMaxZ - wingMinZ
+	local wingMidZ = (wingMinZ + wingMaxZ) / 2
+	MapUtils.makePart(
+		backFolder,
+		"AreaBelakang_ContinuousRoof",
+		Vector3.new(slopeLen * STUDS, 0.14 * STUDS, (wingSpanZ + 0.40) * STUDS),
+		CFrame.new(
+			(wingCenterX - 0.12) * STUDS,
+			(wingElev + wingH + rise / 2) * STUDS,
+			wingMidZ * STUDS
+		) * CFrame.Angles(0, 0, angle),
+		SchoolPalette.Exterior.RoofTerracotta,
+		ROOF_MATERIAL,
+		true
+	)
+	-- Continuous wood fascia board along West exterior eave
+	local westFasciaX = wingCenterX - 0.12 - run / 2
+	MapUtils.makeBoxM(
+		backFolder,
+		"AreaBelakang_FasciaWest",
+		westFasciaX - 0.04,
+		wingMinZ - 0.20,
+		westFasciaX + 0.04,
+		wingMaxZ + 0.20,
+		wingElev + wingH - 0.18,
+		0.20,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		false
+	)
 end
 
 -- Mushola (June 2026 photos 000905 & 000914):

@@ -13,7 +13,9 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script:WaitForChild("AudioController"))
+local BookReaderUI = require(script:WaitForChild("BookReaderUI"))
 local ExamUI = require(script:WaitForChild("ExamUI"))
+local PosterViewerUI = require(script:WaitForChild("PosterViewerUI"))
 local ReportUI = require(script:WaitForChild("ReportUI"))
 
 local player = Players.LocalPlayer
@@ -71,6 +73,7 @@ local function openReportModal(initialTab: ("report" | "stickers" | "settings")?
 	if data.preferences then
 		AudioController.setVolume(data.preferences.audioVolume)
 		ExamUI.setTextScale(data.preferences.textScale)
+		BookReaderUI.setTextScale(data.preferences.textScale)
 	end
 	ReportUI.open(data, initialTab)
 end
@@ -181,7 +184,10 @@ local function showInfoToast(message: string)
 	end)
 end
 
--- Initialize ReportUI
+-- Initialize ReportUI, BookReaderUI & PosterViewerUI
+BookReaderUI.init()
+PosterViewerUI.init()
+
 ReportUI.init({
 	onOpenReport = function()
 		openReportModal(nil)
@@ -194,6 +200,7 @@ ReportUI.init({
 			local p = savedPrefs :: Types.PlayerPreferences
 			AudioController.setVolume(p.audioVolume)
 			ExamUI.setTextScale(p.textScale)
+			BookReaderUI.setTextScale(p.textScale)
 			ExamUI.showToast("Pengaturan tersimpan.", false)
 		else
 			ExamUI.showToast("Gagal menyimpan pengaturan.", true)
@@ -267,6 +274,7 @@ task.spawn(function()
 	if data and data.preferences then
 		AudioController.setVolume(data.preferences.audioVolume)
 		ExamUI.setTextScale(data.preferences.textScale)
+		BookReaderUI.setTextScale(data.preferences.textScale)
 	end
 end)
 
@@ -289,12 +297,38 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "ReportPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
+				BookReaderUI.close()
+				PosterViewerUI.close()
 				openReportModal("report")
 			end
 			return
 		end
 
+		if prompt.Name == "BookReaderPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				PosterViewerUI.close()
+				BookReaderUI.open()
+			end
+			return
+		end
+
 		local parent = prompt.Parent
+		local madingId = prompt:GetAttribute("MadingId")
+		if madingId == nil and parent ~= nil then
+			madingId = parent:GetAttribute("MadingId")
+		end
+		if prompt.Name == "MadingPrompt" or madingId ~= nil then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				BookReaderUI.close()
+				PosterViewerUI.open(if madingId ~= nil then tostring(madingId) else "mading_perpus")
+			end
+			return
+		end
+
 		if parent then
 			local info = parent:GetAttribute("LandmarkInfo")
 			if type(info) ~= "string" or info == "" then
@@ -331,6 +365,8 @@ ProximityPromptService.PromptTriggered:Connect(
 			AudioController.playSfx("ui_click")
 			AudioController.setFanActive(true)
 			ReportUI.close()
+			BookReaderUI.close()
+			PosterViewerUI.close()
 			ReportUI.setHudVisible(false)
 
 			local catalog = fetchCatalog(grade)

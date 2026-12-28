@@ -442,7 +442,9 @@ local function makeStudentWorkBoard(
 	heightM: number,
 	faceNormal: Vector3,
 	title: string,
-	cardSpecs: { string }
+	cardSpecs: { string },
+	madingId: string?,
+	promptObjectText: string?
 ): Model
 	local boardModel = Instance.new("Model")
 	boardModel.Name = name
@@ -459,7 +461,7 @@ local function makeStudentWorkBoard(
 		SchoolPalette.Materials.Wood,
 		false
 	)
-	MapUtils.makePart(
+	local corkBacking = MapUtils.makePart(
 		boardModel,
 		"CorkBacking",
 		Vector3.new(widthM * STUDS, heightM * STUDS, 0.03 * STUDS),
@@ -468,6 +470,17 @@ local function makeStudentWorkBoard(
 		SchoolPalette.Materials.Carpet,
 		false
 	)
+	if madingId ~= nil then
+		local madingPrompt = Instance.new("ProximityPrompt")
+		madingPrompt.Name = "MadingPrompt"
+		madingPrompt.ActionText = "Lihat Mading"
+		madingPrompt.ObjectText = promptObjectText or title
+		madingPrompt.RequiresLineOfSight = true
+		madingPrompt.MaxActivationDistance = 9
+		madingPrompt.HoldDuration = 0
+		madingPrompt:SetAttribute("MadingId", madingId)
+		madingPrompt.Parent = corkBacking
+	end
 	-- Header banner strip along top of the mading board
 	local headerH = 0.22
 	MapUtils.makeSign(
@@ -763,18 +776,18 @@ local function makeCornerFlag(parent: Instance, cxM: number, czM: number, floorY
 	)
 	finial.Shape = Enum.PartType.Ball
 
-	-- Draped Indonesian Red-White cloth panels angled slightly toward room center (-X, -Z)
+	-- Draped Indonesian Red-White cloth panels angled neatly into room center (+X, -Z from SW corner)
 	local flagTopY = floorY + 0.14 + poleH - 0.06
 	local drapeH = 0.86
 	local drapeCenterY = flagTopY - drapeH / 2
 	local drapeCF = CFrame.new(cxM * STUDS, drapeCenterY * STUDS, czM * STUDS)
-		* CFrame.Angles(0, math.rad(35), 0)
+		* CFrame.Angles(0, math.rad(-35), 0)
 
 	MapUtils.makePart(
 		flagModel,
 		"FlagRed",
 		Vector3.new(0.24 * STUDS, drapeH * STUDS, 0.03 * STUDS),
-		drapeCF * CFrame.new(-0.14 * STUDS, 0, -0.02 * STUDS) * CFrame.Angles(0, 0, math.rad(6)),
+		drapeCF * CFrame.new(0.14 * STUDS, 0, -0.02 * STUDS) * CFrame.Angles(0, 0, math.rad(-6)),
 		SchoolPalette.Courtyard.FlagRed,
 		SchoolPalette.Materials.Carpet,
 		false
@@ -784,8 +797,8 @@ local function makeCornerFlag(parent: Instance, cxM: number, czM: number, floorY
 		"FlagWhite",
 		Vector3.new(0.24 * STUDS, (drapeH - 0.04) * STUDS, 0.03 * STUDS),
 		drapeCF
-			* CFrame.new(-0.32 * STUDS, -0.03 * STUDS, -0.04 * STUDS)
-			* CFrame.Angles(0, 0, math.rad(10)),
+			* CFrame.new(0.32 * STUDS, -0.03 * STUDS, -0.04 * STUDS)
+			* CFrame.Angles(0, 0, math.rad(-10)),
 		SchoolPalette.Courtyard.FlagWhite,
 		SchoolPalette.Materials.Carpet,
 		false
@@ -1655,16 +1668,16 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	makeWallClockSouthWall(model, cx + 1.95, floorY + 2.38, wbZ)
 	makeWallCalendarSouthWall(model, cx - 2.05, floorY + 1.65, wbZ)
 
-	-- Standing Indonesian Red-White flag tucked neatly in South-East front corner (clear of doorway)
-	makeCornerFlag(model, xInnerMax - 0.36, zInnerMax - 0.36, floorY)
+	-- Standing Indonesian Red-White flag tucked cleanly in South-West front corner (completely clear of SE doorway)
+	makeCornerFlag(model, xInnerMin + 0.28, zInnerMax - 0.30, floorY)
 
-	-- Teacher desk & chair (MejaGuru) near South-West front corner facing North (-Z)
+	-- Teacher desk & chair (MejaGuru) near South-West front corner facing North (-Z), clear of flag & whiteboard
 	makeTeacherDesk(
 		model,
 		"MejaGuru",
-		xInnerMin + 0.28,
+		xInnerMin + 0.62,
 		zInnerMax - 1.10,
-		xInnerMin + 1.32,
+		xInnerMin + 1.66,
 		zInnerMax - 0.56,
 		floorY,
 		"North"
@@ -1734,7 +1747,9 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 		1.32,
 		Vector3.new(1, 0, 0),
 		decor.madingTitle,
-		decor.cards
+		decor.cards,
+		"mading_kelas_" .. tostring(grade),
+		"Mading Kelas " .. tostring(grade)
 	)
 
 	-- North (back) wall educational posters & optional big creator plaque in Kelas 3
@@ -1805,14 +1820,15 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	end
 
 	-- Full true-1:1 SD classroom desk grid facing SOUTH (+Z): 3 columns E-W cleanly inside TERRACE_INSET_M = 2.40
+	-- Front row sits at zInnerMax - 1.75 so the South-East doorway (z_max - 1.35) opens into a wide unobstructed front aisle
 	-- kelas_3, 4, 5 (depth_m = 7.43 m): 4 rows = 12 double desks = 24 ExamSeats
 	-- kelas_1, 2, 6 (depth_m = 6.57 m): 3 rows = 9 double desks = 18 ExamSeats
 	local colCentersX = { cx - 1.98, cx, cx + 1.98 }
 	local rowFrontZs: { number }
 	if mt.depth_m >= 7.0 then
-		rowFrontZs = { zInnerMax - 1.55, zInnerMax - 2.68, zInnerMax - 3.81, zInnerMax - 4.94 }
+		rowFrontZs = { zInnerMax - 1.75, zInnerMax - 2.86, zInnerMax - 3.97, zInnerMax - 5.08 }
 	else
-		rowFrontZs = { zInnerMax - 1.55, zInnerMax - 2.75, zInnerMax - 3.95 }
+		rowFrontZs = { zInnerMax - 1.75, zInnerMax - 2.90, zInnerMax - 4.05 }
 	end
 
 	-- Seat indices 1..4 are the 4 front-most easily accessible aisle seats (ForPlayer = true)
@@ -1847,14 +1863,14 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 		end
 	end
 
-	-- Proctor patrol waypoints along unobstructed front aisle (zInnerMax - 1.25) and East-center aisle (cx + 1.07)
+	-- Proctor patrol waypoints along unobstructed SE-doorway front aisle (zInnerMax - 1.15) and East-center aisle (cx + 1.07)
 	local wpFolder = Instance.new("Folder")
 	wpFolder.Name = "PatrolWaypoints"
 	wpFolder.Parent = model
 
 	local waypointPositions = {
-		Vector2.new(cx - 1.07, zInnerMax - 1.25),
-		Vector2.new(cx + 1.07, zInnerMax - 1.25),
+		Vector2.new(cx - 1.07, zInnerMax - 1.15),
+		Vector2.new(cx + 1.07, zInnerMax - 1.15),
 		Vector2.new(cx + 1.07, cz),
 		Vector2.new(cx + 1.07, zInnerMin + 0.65),
 	}
@@ -2246,6 +2262,17 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 	addCeilingLamp(model, "CeilingLamp_E", cx + 1.75, cz, ceilingY - 0.08, 0.45, 26)
 end
 
+local function addBookReaderPrompt(target: BasePart)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "BookReaderPrompt"
+	prompt.ActionText = "Baca Buku"
+	prompt.ObjectText = "Perpustakaan Tunas Ilmu"
+	prompt.RequiresLineOfSight = true
+	prompt.MaxActivationDistance = 9
+	prompt.HoldDuration = 0
+	prompt.Parent = target
+end
+
 local function buildBookshelf(
 	parent: Instance,
 	name: string,
@@ -2254,8 +2281,9 @@ local function buildBookshelf(
 	x2: number,
 	z2: number,
 	floorY: number,
-	facing: "East" | "West" | "North" | "South"
-)
+	facing: "East" | "West" | "North" | "South",
+	withBookPrompt: boolean?
+): Model
 	local model = Instance.new("Model")
 	model.Name = name
 	model.Parent = parent
@@ -2264,7 +2292,10 @@ local function buildBookshelf(
 	local mat = SchoolPalette.Materials.Wood
 	local h = 2.02
 
-	MapUtils.makeBoxM(model, "Frame", x1, z1, x2, z2, floorY, h, wood, mat, true)
+	local framePart = MapUtils.makeBoxM(model, "Frame", x1, z1, x2, z2, floorY, h, wood, mat, true)
+	if withBookPrompt then
+		addBookReaderPrompt(framePart)
+	end
 	-- Shelves & colorful book clusters protruding slightly toward the room interior
 	local shelfLevels = { 0.14, 0.58, 1.02, 1.46 }
 	local alongZ = facing == "East" or facing == "West"
@@ -2322,6 +2353,771 @@ local function buildBookshelf(
 			end
 		end
 	end
+	return model
+end
+
+local function makeMicroscopeProp(parent: Instance, name: string, posM: Vector3, yawDeg: number)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+	local cf = CFrame.new(posM.X * STUDS, posM.Y * STUDS, posM.Z * STUDS)
+		* CFrame.Angles(0, math.rad(yawDeg), 0)
+	local metalDark = Color3.fromRGB(48, 54, 62)
+	local silver = SchoolPalette.Mushola.MustakaSilver
+
+	-- Base plate
+	MapUtils.makePart(
+		model,
+		"Base",
+		Vector3.new(0.18 * STUDS, 0.03 * STUDS, 0.24 * STUDS),
+		cf * CFrame.new(0, 0.015 * STUDS, 0),
+		metalDark,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	-- Curved/angled vertical arm
+	MapUtils.makePart(
+		model,
+		"Arm",
+		Vector3.new(0.038 * STUDS, 0.28 * STUDS, 0.045 * STUDS),
+		cf * CFrame.new(0, 0.16 * STUDS, -0.07 * STUDS) * CFrame.Angles(math.rad(-14), 0, 0),
+		SchoolPalette.Exterior.TerracePillarWhite,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	-- Specimen stage
+	MapUtils.makePart(
+		model,
+		"Stage",
+		Vector3.new(0.13 * STUDS, 0.018 * STUDS, 0.13 * STUDS),
+		cf * CFrame.new(0, 0.12 * STUDS, 0.03 * STUDS),
+		metalDark,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	-- Angled body tube & eyepiece
+	local tube = MapUtils.makePart(
+		model,
+		"BodyTube",
+		Vector3.new(0.22 * STUDS, 0.048 * STUDS, 0.048 * STUDS),
+		cf * CFrame.new(0, 0.28 * STUDS, 0.02 * STUDS) * CFrame.Angles(0, 0, math.rad(72)),
+		silver,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	tube.Shape = Enum.PartType.Cylinder
+	local eyepiece = MapUtils.makePart(
+		model,
+		"Eyepiece",
+		Vector3.new(0.06 * STUDS, 0.038 * STUDS, 0.038 * STUDS),
+		cf * CFrame.new(0, 0.38 * STUDS, -0.015 * STUDS) * CFrame.Angles(0, 0, math.rad(72)),
+		metalDark,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	eyepiece.Shape = Enum.PartType.Cylinder
+end
+
+local function makeErlenmeyerFlask(
+	parent: Instance,
+	name: string,
+	posM: Vector3,
+	liquidColor: Color3,
+	scale: number?
+)
+	local s = scale or 1.0
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	-- Stacked tapered cylinders for crisp glass conical body + colored liquid inside
+	local tiers = {
+		{ y = 0.03, h = 0.06, d = 0.16, liq = true },
+		{ y = 0.085, h = 0.055, d = 0.13, liq = true },
+		{ y = 0.135, h = 0.05, d = 0.095, liq = false },
+		{ y = 0.195, h = 0.08, d = 0.048, liq = false },
+	}
+	for idx, tier in ipairs(tiers) do
+		makeCylinderM(
+			model,
+			"Glass_" .. tostring(idx),
+			Vector3.new(posM.X, posM.Y + tier.y * s, posM.Z),
+			tier.h * s,
+			tier.d * s,
+			CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(224, 244, 250),
+			SchoolPalette.Materials.Glass,
+			false,
+			0.55
+		)
+		if tier.liq then
+			makeCylinderM(
+				model,
+				"Liquid_" .. tostring(idx),
+				Vector3.new(posM.X, posM.Y + (tier.y - 0.004) * s, posM.Z),
+				(tier.h - 0.008) * s,
+				(tier.d - 0.022) * s,
+				CFrame.Angles(0, 0, math.rad(90)),
+				liquidColor,
+				SchoolPalette.Materials.Ceramic,
+				false,
+				0.15
+			)
+		end
+	end
+end
+
+local function makeTestTubeRack(parent: Instance, name: string, posM: Vector3)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+	local wood = SchoolPalette.Interior.DeskDarkWood
+	local mat = SchoolPalette.Materials.Wood
+
+	local rackW = 0.42
+	local rackD = 0.10
+	local rackH = 0.16
+	MapUtils.makeBoxM(
+		model,
+		"Base",
+		posM.X - rackW / 2,
+		posM.Z - rackD / 2,
+		posM.X + rackW / 2,
+		posM.Z + rackD / 2,
+		posM.Y,
+		0.022,
+		wood,
+		mat,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"TopBar",
+		posM.X - rackW / 2,
+		posM.Z - rackD / 2,
+		posM.X + rackW / 2,
+		posM.Z + rackD / 2,
+		posM.Y + rackH - 0.022,
+		0.022,
+		wood,
+		mat,
+		false
+	)
+	for _, sx in ipairs({ -rackW / 2 + 0.014, rackW / 2 - 0.014 }) do
+		MapUtils.makeBoxM(
+			model,
+			"Post",
+			posM.X + sx - 0.014,
+			posM.Z - rackD / 2 + 0.01,
+			posM.X + sx + 0.014,
+			posM.Z + rackD / 2 - 0.01,
+			posM.Y + 0.022,
+			rackH - 0.044,
+			wood,
+			mat,
+			false
+		)
+	end
+
+	local tubeColors = {
+		Color3.fromRGB(224, 66, 62),
+		Color3.fromRGB(52, 134, 212),
+		Color3.fromRGB(64, 178, 88),
+		Color3.fromRGB(238, 188, 52),
+		Color3.fromRGB(154, 86, 188),
+	}
+	for i, col in ipairs(tubeColors) do
+		local tx = posM.X - 0.14 + (i - 1) * 0.07
+		makeCylinderM(
+			model,
+			"Tube_" .. tostring(i),
+			Vector3.new(tx, posM.Y + 0.115, posM.Z),
+			0.19,
+			0.032,
+			CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(228, 246, 252),
+			SchoolPalette.Materials.Glass,
+			false,
+			0.55
+		)
+		makeCylinderM(
+			model,
+			"Liquid_" .. tostring(i),
+			Vector3.new(tx, posM.Y + 0.075, posM.Z),
+			0.095,
+			0.022,
+			CFrame.Angles(0, 0, math.rad(90)),
+			col,
+			SchoolPalette.Materials.Ceramic,
+			false,
+			0.10
+		)
+	end
+end
+
+local function makeLabGlobe(parent: Instance, name: string, posM: Vector3, floorY: number)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	-- Pedestal stand
+	MapUtils.makeBoxM(
+		model,
+		"Stand",
+		posM.X - 0.24,
+		posM.Z - 0.24,
+		posM.X + 0.24,
+		posM.Z + 0.24,
+		floorY,
+		0.82,
+		SchoolPalette.Interior.DeskDarkWood,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	local topY = floorY + 0.82
+	makeCylinderM(
+		model,
+		"BaseDisk",
+		Vector3.new(posM.X, topY + 0.025, posM.Z),
+		0.05,
+		0.28,
+		CFrame.Angles(0, 0, math.rad(90)),
+		GOLD_COLOR,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	makeCylinderM(
+		model,
+		"AxisRod",
+		Vector3.new(posM.X, topY + 0.26, posM.Z),
+		0.48,
+		0.026,
+		CFrame.Angles(0, 0, math.rad(76)),
+		GOLD_COLOR,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	local globeY = topY + 0.30
+	local globe = MapUtils.makePart(
+		model,
+		"GlobeBall",
+		Vector3.new(0.42 * STUDS, 0.42 * STUDS, 0.42 * STUDS),
+		CFrame.new(posM.X * STUDS, globeY * STUDS, posM.Z * STUDS),
+		Color3.fromRGB(48, 128, 206),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	globe.Shape = Enum.PartType.Ball
+	-- Stylized green land patches wrapping globe
+	local patches = {
+		{ offset = Vector3.new(0.14, 0.06, 0.12), size = Vector3.new(0.14, 0.14, 0.12) },
+		{ offset = Vector3.new(-0.15, -0.04, 0.10), size = Vector3.new(0.13, 0.16, 0.10) },
+		{ offset = Vector3.new(0.04, 0.10, -0.16), size = Vector3.new(0.16, 0.12, 0.10) },
+		{ offset = Vector3.new(-0.08, -0.08, -0.14), size = Vector3.new(0.12, 0.10, 0.12) },
+	}
+	for i, patch in ipairs(patches) do
+		local p = MapUtils.makePart(
+			model,
+			"Continent_" .. tostring(i),
+			patch.size * STUDS,
+			CFrame.new(
+				(posM.X + patch.offset.X) * STUDS,
+				(globeY + patch.offset.Y) * STUDS,
+				(posM.Z + patch.offset.Z) * STUDS
+			),
+			Color3.fromRGB(76, 168, 86),
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		p.Shape = Enum.PartType.Ball
+	end
+end
+
+local function buildRuangAlatLab(parent: Instance, mt: any, floorY: number, ceilingY: number)
+	local labModel = Instance.new("Model")
+	labModel.Name = "RuangAlatLab"
+	labModel.Parent = parent
+
+	-- Exact SW corner of sayap_selatan requested in Revision v6 (3.70 m wide x 4.08 m deep)
+	local x1 = mt.x_min + 0.22
+	local x2 = mt.x_min + 3.92
+	local z1 = mt.z_max - 4.30
+	local z2 = mt.z_max - 0.22
+	local cxLab = (x1 + x2) / 2
+	local czLab = (z1 + z2) / 2
+	local wallH = ceilingY - floorY - 0.08
+	local wallT = 0.14
+	local wallColor = Color3.fromRGB(224, 238, 232)
+	local doorW = 1.25
+	local doorH = 2.18
+	local doorZ = czLab
+
+	-- Subtle cool-grey ceramic lab floor pad slightly above room floor to visually distinguish the lab
+	MapUtils.makeBoxM(
+		labModel,
+		"LabFloorMat",
+		x1 + 0.02,
+		z1 + 0.02,
+		x2 - 0.02,
+		z2 - 0.02,
+		floorY,
+		0.015,
+		Color3.fromRGB(212, 222, 218),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- North partition wall with viewing window (1.40 m wide, sill 1.05 m) so players can peek inside
+	local winA = cxLab - 0.70
+	local winB = cxLab + 0.70
+	MapUtils.makeBoxM(
+		labModel,
+		"NorthWall_W",
+		x1,
+		z1,
+		winA,
+		z1 + wallT,
+		floorY,
+		wallH,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"NorthWall_E",
+		winB,
+		z1,
+		x2,
+		z1 + wallT,
+		floorY,
+		wallH,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"NorthWall_Sill",
+		winA,
+		z1,
+		winB,
+		z1 + wallT,
+		floorY,
+		1.05,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"NorthWall_Head",
+		winA,
+		z1,
+		winB,
+		z1 + wallT,
+		floorY + 2.20,
+		wallH - 2.20,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"NorthWindowGlass",
+		winA,
+		z1 + wallT * 0.4,
+		winB,
+		z1 + wallT * 0.6,
+		floorY + 1.05,
+		1.15,
+		SchoolPalette.Exterior.WindowGlass,
+		SchoolPalette.Materials.Glass,
+		false,
+		0.65
+	)
+	-- Wood window frame trim
+	for _, fx in ipairs({ winA, winB - 0.05 }) do
+		MapUtils.makeBoxM(
+			labModel,
+			"NorthWinTrim",
+			fx,
+			z1 - 0.01,
+			fx + 0.05,
+			z1 + wallT + 0.01,
+			floorY + 1.05,
+			1.15,
+			FRAME_DARK,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+	end
+
+	-- East partition wall with clean open doorway facing East into the reading area
+	local doorA = doorZ - doorW / 2
+	local doorB = doorZ + doorW / 2
+	MapUtils.makeBoxM(
+		labModel,
+		"EastWall_N",
+		x2 - wallT,
+		z1,
+		x2,
+		doorA,
+		floorY,
+		wallH,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"EastWall_S",
+		x2 - wallT,
+		doorB,
+		x2,
+		z2,
+		floorY,
+		wallH,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"EastWall_Header",
+		x2 - wallT,
+		doorA,
+		x2,
+		doorB,
+		floorY + doorH,
+		wallH - doorH,
+		wallColor,
+		SchoolPalette.Materials.Wall,
+		true
+	)
+	-- Wood door frame trim
+	MapUtils.makeBoxM(
+		labModel,
+		"DoorFrame_N",
+		x2 - wallT - 0.02,
+		doorA,
+		x2 + 0.02,
+		doorA + 0.06,
+		floorY,
+		doorH,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"DoorFrame_S",
+		x2 - wallT - 0.02,
+		doorB - 0.06,
+		x2 + 0.02,
+		doorB,
+		floorY,
+		doorH,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeBoxM(
+		labModel,
+		"DoorFrame_Top",
+		x2 - wallT - 0.02,
+		doorA,
+		x2 + 0.02,
+		doorB,
+		floorY + doorH - 0.06,
+		0.06,
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+
+	-- Overhead signboard facing East above the doorway
+	MapUtils.makeSign(
+		labModel,
+		"LabSignboard",
+		Vector3.new(0.05 * STUDS, 0.34 * STUDS, 1.56 * STUDS),
+		CFrame.new((x2 + 0.04) * STUDS, (floorY + doorH + 0.28) * STUDS, doorZ * STUDS),
+		Color3.fromRGB(24, 92, 108),
+		Color3.fromRGB(250, 252, 252),
+		"RUANG ALAT LAB",
+		Enum.NormalId.Right,
+		Enum.Font.GothamBold
+	)
+
+	-- 1. Metal/wood storage rack along North inner wall
+	local rx1 = x1 + 0.22
+	local rx2 = x1 + 2.35
+	local rz1 = z1 + 0.18
+	local rz2 = z1 + 0.58
+	for _, px in ipairs({ rx1, (rx1 + rx2) / 2 - 0.025, rx2 - 0.05 }) do
+		for _, pz in ipairs({ rz1, rz2 - 0.05 }) do
+			MapUtils.makeBoxM(
+				labModel,
+				"LabRackPost",
+				px,
+				pz,
+				px + 0.05,
+				pz + 0.05,
+				floorY + 0.015,
+				1.86,
+				METAL_RACK,
+				SchoolPalette.Materials.Iron,
+				true
+			)
+		end
+	end
+	for _, shY in ipairs({ floorY + 0.28, floorY + 0.86, floorY + 1.44 }) do
+		MapUtils.makeBoxM(
+			labModel,
+			"LabRackShelf",
+			rx1,
+			rz1,
+			rx2,
+			rz2,
+			shY,
+			0.035,
+			SchoolPalette.Interior.DeskDarkWood,
+			SchoolPalette.Materials.Wood,
+			true
+		)
+	end
+	-- Reagent bottles & boxed science kits on storage shelves
+	local kitColors = {
+		Color3.fromRGB(52, 134, 198),
+		Color3.fromRGB(72, 168, 92),
+		Color3.fromRGB(224, 152, 48),
+		Color3.fromRGB(198, 68, 64),
+	}
+	for i, kCol in ipairs(kitColors) do
+		local kx = rx1 + 0.16 + (i - 1) * 0.46
+		MapUtils.makeBoxM(
+			labModel,
+			"ScienceKit_" .. tostring(i),
+			kx,
+			rz1 + 0.08,
+			kx + 0.34,
+			rz2 - 0.08,
+			floorY + 0.315,
+			0.24,
+			kCol,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+	end
+	makeErlenmeyerFlask(
+		labModel,
+		"ShelfFlask_1",
+		Vector3.new(rx1 + 0.40, floorY + 0.895, (rz1 + rz2) / 2),
+		Color3.fromRGB(56, 178, 224),
+		0.95
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"ShelfFlask_2",
+		Vector3.new(rx1 + 0.82, floorY + 0.895, (rz1 + rz2) / 2),
+		Color3.fromRGB(238, 174, 48),
+		0.90
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"ShelfFlask_3",
+		Vector3.new(rx1 + 1.24, floorY + 0.895, (rz1 + rz2) / 2),
+		Color3.fromRGB(92, 196, 98),
+		1.00
+	)
+
+	-- 2. Low wooden supply counter along South-West corner (clear of South window)
+	local sx1 = x1 + 0.22
+	local sx2 = x1 + 1.92
+	local sz1 = z2 - 0.56
+	local sz2 = z2 - 0.16
+	MapUtils.makeBoxM(
+		labModel,
+		"SupplyCabinet",
+		sx1,
+		sz1,
+		sx2,
+		sz2,
+		floorY + 0.015,
+		0.84,
+		SchoolPalette.Interior.DeskDarkWood,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"CounterFlask_1",
+		Vector3.new(sx1 + 0.38, floorY + 0.855, (sz1 + sz2) / 2),
+		Color3.fromRGB(218, 86, 152),
+		0.95
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"CounterFlask_2",
+		Vector3.new(sx1 + 0.72, floorY + 0.855, (sz1 + sz2) / 2),
+		Color3.fromRGB(72, 134, 224),
+		0.90
+	)
+
+	-- 3. Main Lab Prep Table with microscopes, flasks, test tube rack, magnifying glass & bar magnets
+	local tx1 = x1 + 0.38
+	local tx2 = x1 + 2.18
+	local tz1 = z1 + 1.56
+	local tz2 = z1 + 2.40
+	local tableH = 0.78
+	local topY = floorY + tableH
+	MapUtils.makeBoxM(
+		labModel,
+		"LabPrepTop",
+		tx1,
+		tz1,
+		tx2,
+		tz2,
+		topY - 0.045,
+		0.045,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+	for _, lx in ipairs({ tx1 + 0.05, tx2 - 0.10 }) do
+		for _, lz in ipairs({ tz1 + 0.05, tz2 - 0.10 }) do
+			MapUtils.makeBoxM(
+				labModel,
+				"LabPrepLeg",
+				lx,
+				lz,
+				lx + 0.05,
+				lz + 0.05,
+				floorY + 0.015,
+				tableH - 0.06,
+				METAL_RACK,
+				SchoolPalette.Materials.Iron,
+				true
+			)
+		end
+	end
+
+	-- Two microscopes
+	makeMicroscopeProp(labModel, "Microscope_1", Vector3.new(tx1 + 0.36, topY, tz1 + 0.42), 20)
+	makeMicroscopeProp(labModel, "Microscope_2", Vector3.new(tx1 + 0.82, topY, tz1 + 0.40), -18)
+
+	-- Test tube rack with 5 colored tubes
+	makeTestTubeRack(labModel, "TestTubeRack", Vector3.new(tx1 + 1.44, topY, tz1 + 0.24))
+
+	-- Erlenmeyer flasks with colorful liquids
+	makeErlenmeyerFlask(
+		labModel,
+		"PrepFlask_Cyan",
+		Vector3.new(tx1 + 1.24, topY, tz2 - 0.24),
+		Color3.fromRGB(58, 198, 224),
+		1.0
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"PrepFlask_Green",
+		Vector3.new(tx1 + 1.48, topY, tz2 - 0.22),
+		Color3.fromRGB(78, 196, 98),
+		0.88
+	)
+	makeErlenmeyerFlask(
+		labModel,
+		"PrepFlask_Amber",
+		Vector3.new(tx1 + 1.66, topY, tz2 - 0.36),
+		Color3.fromRGB(238, 168, 48),
+		0.95
+	)
+
+	-- Magnifying glass resting flat on prep table
+	local mgPos = Vector3.new(tx1 + 0.56, topY + 0.016, tz2 - 0.22)
+	makeCylinderM(
+		labModel,
+		"MagnifierRim",
+		mgPos,
+		0.02,
+		0.14,
+		CFrame.Angles(0, 0, math.rad(90)),
+		METAL_RACK,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	makeCylinderM(
+		labModel,
+		"MagnifierLens",
+		mgPos,
+		0.016,
+		0.115,
+		CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(214, 242, 250),
+		SchoolPalette.Materials.Glass,
+		false,
+		0.55
+	)
+	MapUtils.makePart(
+		labModel,
+		"MagnifierHandle",
+		Vector3.new(0.16 * STUDS, 0.022 * STUDS, 0.028 * STUDS),
+		CFrame.new((mgPos.X + 0.13) * STUDS, mgPos.Y * STUDS, (mgPos.Z + 0.04) * STUDS)
+			* CFrame.Angles(0, math.rad(-18), 0),
+		FRAME_DARK,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+
+	-- Classic red/blue bar magnets pair
+	for idx, offZ in ipairs({ 0, 0.085 }) do
+		local mx = tx1 + 0.96
+		local mz = tz2 - 0.28 + offZ
+		MapUtils.makeBoxM(
+			labModel,
+			"MagnetRed_" .. tostring(idx),
+			mx,
+			mz,
+			mx + 0.09,
+			mz + 0.042,
+			topY,
+			0.026,
+			Color3.fromRGB(204, 46, 42),
+			SchoolPalette.Materials.Iron,
+			false
+		)
+		MapUtils.makeBoxM(
+			labModel,
+			"MagnetBlue_" .. tostring(idx),
+			mx + 0.09,
+			mz,
+			mx + 0.18,
+			mz + 0.042,
+			topY,
+			0.026,
+			Color3.fromRGB(42, 92, 186),
+			SchoolPalette.Materials.Iron,
+			false
+		)
+	end
+
+	-- 4. Spinning globe on wooden corner stand in North-East corner
+	makeLabGlobe(labModel, "GlobeIPA", Vector3.new(x2 - 0.56, floorY, z1 + 0.62), floorY)
+
+	-- 5. Poster Keselamatan Laboratorium on East inner wall facing West into the lab
+	makeDecorativePoster(
+		labModel,
+		"PosterKeselamatanLab",
+		Vector3.new(x2 - wallT - 0.04, floorY + 1.66, z1 + 0.72),
+		0.92,
+		0.88,
+		Vector3.new(-1, 0, 0),
+		Color3.fromRGB(254, 248, 224),
+		Color3.fromRGB(154, 48, 36),
+		"KESELAMATAN LAB",
+		"• Hati-hati Benda Kaca\n• Gunakan Alat dengan Rapi\n• Laporkan Tumpahan\n• Cuci Tangan Setelah Praktik"
+	)
+
+	addCeilingLamp(labModel, "CeilingLamp_Lab", cxLab, czLab, ceilingY - 0.08, 0.50, 22)
 end
 
 local function buildPerpustakaan(parent: Folder, z: ZoneDef)
@@ -2374,8 +3170,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		libWain
 	)
 
-	-- Bookshelves arranged symmetrically WITHOUT blocking any South or West window!
-	-- West wall window spans center ± 1.10 m, so place 2 bookshelves North & South of that window
+	-- Bookshelves arranged symmetrically WITHOUT blocking any South/West window or SW RuangAlatLab!
+	-- West wall window spans center ± 1.10 m, so keep Bookshelf_W1 North of that window
 	local westWinCenterZ = (mt.z_min + LIBRARY_PORCH_M + mt.z_max) / 2
 	buildBookshelf(
 		model,
@@ -2385,20 +3181,23 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		xInnerMin + 0.48,
 		westWinCenterZ - 1.35,
 		floorY,
-		"East"
+		"East",
+		false
 	)
+	-- Relocated Bookshelf_W2 placed cleanly along the North exterior wall of RuangAlatLab facing North
 	buildBookshelf(
 		model,
-		"Bookshelf_W2",
-		xInnerMin + 0.06,
-		westWinCenterZ + 1.35,
-		xInnerMin + 0.48,
-		zInnerMax - 0.35,
+		"Bookshelf_N_Lab",
+		mt.x_min + 1.05,
+		mt.z_max - 4.74,
+		mt.x_min + 3.45,
+		mt.z_max - 4.32,
 		floorY,
-		"East"
+		"North",
+		false
 	)
 
-	-- 1 centered bookshelf on the South wall BETWEEN the two South windows (window edges are ~cx ± 1.72)
+	-- 1 centered bookshelf on the South wall BETWEEN RuangAlatLab East wall and the East South window
 	buildBookshelf(
 		model,
 		"Bookshelf_S_Center",
@@ -2407,7 +3206,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		cx + 1.32,
 		zInnerMax - 0.06,
 		floorY,
-		"North"
+		"North",
+		false
 	)
 
 	-- 3 tall wooden bookshelves along the SOLID East wall (facing West, away from glass)
@@ -2419,7 +3219,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		xInnerMax - 0.06,
 		zInnerMin + 3.95,
 		floorY,
-		"West"
+		"West",
+		true
 	)
 	buildBookshelf(
 		model,
@@ -2429,7 +3230,8 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		xInnerMax - 0.06,
 		zInnerMin + 6.35,
 		floorY,
-		"West"
+		"West",
+		true
 	)
 	buildBookshelf(
 		model,
@@ -2439,10 +3241,14 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		xInnerMax - 0.06,
 		zInnerMin + 8.75,
 		floorY,
-		"West"
+		"West",
+		false
 	)
 
-	-- Rich literacy displays on clear wall sections
+	-- Enclosed Ruang Alat Lab in SW corner of Perpustakaan Tunas Ilmu
+	buildRuangAlatLab(model, mt, floorY, ceilingY)
+
+	-- Rich literacy displays on clear wall sections (with interactive MadingPrompt on MadingLiterasi)
 	makeStudentWorkBoard(
 		model,
 		"MadingLiterasi",
@@ -2451,7 +3257,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		0.92,
 		Vector3.new(0, 0, -1),
 		"MADING LITERASI & RESENSI SISWA",
-		{ "Cerita Rakyat", "Dongeng", "Puisi", "Resensi Buku", "Fabel", "Komik Edu" }
+		{ "Cerita Rakyat", "Dongeng", "Puisi", "Resensi Buku", "Fabel", "Komik Edu" },
+		"mading_perpus",
+		"Mading Perpustakaan"
 	)
 	makeDecorativePoster(
 		model,
@@ -2502,18 +3310,18 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		"• Tenang & Rapi\n• Kembalikan Buku ke Rak"
 	)
 
-	-- 4 low wooden reading tables arranged in a spacious 2x2 grid with central entrance aisle
+	-- 4 low wooden reading tables arranged cleanly around RuangAlatLab with wide East doorway aisle
 	local tableSpecs = {
-		{ x = cx - 1.90, z = zInnerMin + 3.25 },
-		{ x = cx + 1.90, z = zInnerMin + 3.25 },
-		{ x = cx - 1.90, z = zInnerMin + 5.95 },
-		{ x = cx + 1.90, z = zInnerMin + 5.95 },
+		{ x = mt.x_min + 3.45, z = zInnerMin + 2.74, hasPrompt = true },
+		{ x = cx + 1.58, z = zInnerMin + 2.84, hasPrompt = true },
+		{ x = cx + 1.58, z = zInnerMin + 5.19, hasPrompt = false },
+		{ x = cx + 1.58, z = zInnerMin + 7.49, hasPrompt = false },
 	}
 	for tIdx, spec in ipairs(tableSpecs) do
 		local tableCX = spec.x
 		local tz = spec.z
 		local tName = "ReadingTable_" .. tostring(tIdx)
-		MapUtils.makeBoxM(
+		local tablePart = MapUtils.makeBoxM(
 			model,
 			tName,
 			tableCX - 0.82,
@@ -2526,6 +3334,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			SchoolPalette.Materials.Wood,
 			true
 		)
+		if spec.hasPrompt then
+			addBookReaderPrompt(tablePart)
+		end
 		for _, lx in ipairs({ tableCX - 0.74, tableCX + 0.70 }) do
 			for _, lz in ipairs({ tz - 0.38, tz + 0.34 }) do
 				MapUtils.makeBoxM(
@@ -2601,7 +3412,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	local deskX2 = xInnerMax - 1.05
 	local deskZ1 = zInnerMin + 0.65
 	local deskZ2 = zInnerMin + 1.25
-	MapUtils.makeBoxM(
+	local circDesk = MapUtils.makeBoxM(
 		model,
 		"CirculationDesk",
 		deskX1,
@@ -2614,6 +3425,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Wood,
 		true
 	)
+	addBookReaderPrompt(circDesk)
 	MapUtils.makeSign(
 		model,
 		"LibrarySign",
@@ -3560,35 +4372,428 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 	addCeilingLamp(model, "CeilingLamp", cx, cz, ceilingY - 0.08, 0.45, 22)
 end
 
+local function makeMedicalBed(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number,
+	floorY: number
+)
+	local bed = Instance.new("Model")
+	bed.Name = name
+	bed.Parent = parent
+
+	local whiteMetal = Color3.fromRGB(240, 244, 246)
+	local metalMat = SchoolPalette.Materials.Aluminum
+	local mattressBlue = Color3.fromRGB(224, 238, 248)
+	local blanketBlue = Color3.fromRGB(72, 146, 206)
+	local midZ = (z1 + z2) / 2
+	local frameY = floorY + 0.44
+
+	-- 4 white metal legs
+	for _, lx in ipairs({ x1 + 0.04, x2 - 0.08 }) do
+		for _, lz in ipairs({ z1 + 0.04, z2 - 0.08 }) do
+			MapUtils.makeBoxM(
+				bed,
+				"Leg",
+				lx,
+				lz,
+				lx + 0.04,
+				lz + 0.04,
+				floorY,
+				0.44,
+				whiteMetal,
+				metalMat,
+				true
+			)
+		end
+	end
+	-- Metal bed frame platform
+	MapUtils.makeBoxM(bed, "Frame", x1, z1, x2, z2, frameY, 0.06, whiteMetal, metalMat, true)
+	-- Headboard (West wall) & lower footboard (East)
+	MapUtils.makeBoxM(
+		bed,
+		"Headboard",
+		x1,
+		z1,
+		x1 + 0.05,
+		z2,
+		floorY + 0.44,
+		0.56,
+		whiteMetal,
+		metalMat,
+		true
+	)
+	MapUtils.makeBoxM(
+		bed,
+		"Footboard",
+		x2 - 0.05,
+		z1,
+		x2,
+		z2,
+		floorY + 0.44,
+		0.34,
+		whiteMetal,
+		metalMat,
+		true
+	)
+	-- Light blue-white mattress
+	MapUtils.makeBoxM(
+		bed,
+		"Mattress",
+		x1 + 0.06,
+		z1 + 0.04,
+		x2 - 0.06,
+		z2 - 0.04,
+		frameY + 0.06,
+		0.14,
+		mattressBlue,
+		SchoolPalette.Materials.Carpet,
+		true
+	)
+	-- White pillow at West head end
+	MapUtils.makeBoxM(
+		bed,
+		"Pillow",
+		x1 + 0.12,
+		midZ - 0.28,
+		x1 + 0.44,
+		midZ + 0.28,
+		frameY + 0.20,
+		0.09,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	-- Folded blue blanket neatly across East foot end
+	MapUtils.makeBoxM(
+		bed,
+		"Blanket",
+		x2 - 0.72,
+		z1 + 0.05,
+		x2 - 0.07,
+		z2 - 0.05,
+		frameY + 0.20,
+		0.05,
+		blanketBlue,
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+end
+
+local function buildUks(parent: Folder, z: ZoneDef)
+	local model = makeRoomModel(parent, z.id)
+	local mt = z.meters
+	local floorY = getFloorY(z)
+	local ceilingY = getCeilingY(z)
+
+	local xInnerMin = mt.x_min + WALL_MARGIN_M
+	local xInnerMax = mt.x_max - WALL_MARGIN_M
+	local zInnerMin = mt.z_min + WALL_MARGIN_M
+	local zInnerMax = mt.z_max - WALL_MARGIN_M
+	local cx = (xInnerMin + xInnerMax) / 2
+	local cz = (zInnerMin + zInnerMax) / 2
+
+	-- Soft light-mint wainscot trim around UKS interior walls (West, North, South)
+	local uksWain = Color3.fromRGB(162, 214, 198)
+	makeWainscoting(
+		model,
+		"WainscotWest",
+		xInnerMin,
+		zInnerMin,
+		xInnerMin + 0.035,
+		zInnerMax,
+		floorY,
+		0.92,
+		uksWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotNorth",
+		xInnerMin,
+		zInnerMin,
+		xInnerMax,
+		zInnerMin + 0.035,
+		floorY,
+		0.92,
+		uksWain
+	)
+	makeWainscoting(
+		model,
+		"WainscotSouth",
+		xInnerMin,
+		zInnerMax - 0.035,
+		xInnerMax,
+		zInnerMax,
+		floorY,
+		0.92,
+		uksWain
+	)
+
+	-- 2 Medical beds aligned neatly along the West wall facing East
+	makeMedicalBed(
+		model,
+		"PatientBed_1",
+		xInnerMin + 0.08,
+		zInnerMin + 0.85,
+		xInnerMin + 1.98,
+		zInnerMin + 1.80,
+		floorY
+	)
+	makeMedicalBed(
+		model,
+		"PatientBed_2",
+		xInnerMin + 0.08,
+		zInnerMax - 1.80,
+		xInnerMin + 1.98,
+		zInnerMax - 0.85,
+		floorY
+	)
+
+	-- Small white bedside stools beside each bed
+	MapUtils.makeBoxM(
+		model,
+		"BedsideStool_1",
+		xInnerMin + 0.14,
+		zInnerMin + 0.36,
+		xInnerMin + 0.56,
+		zInnerMin + 0.74,
+		floorY,
+		0.52,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"BedsideStool_2",
+		xInnerMin + 0.14,
+		zInnerMax - 0.74,
+		xInnerMin + 0.56,
+		zInnerMax - 0.36,
+		floorY,
+		0.52,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+
+	-- Hanging privacy curtain divider between the two beds
+	makeCylinderM(
+		model,
+		"CurtainRail",
+		Vector3.new(xInnerMin + 1.12, floorY + 2.15, cz),
+		2.16,
+		0.032,
+		CFrame.new(),
+		SchoolPalette.Mushola.MustakaSilver,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"PrivacyCurtain",
+		xInnerMin + 0.12,
+		cz - 0.02,
+		xInnerMin + 2.10,
+		cz + 0.02,
+		floorY + 0.58,
+		1.55,
+		Color3.fromRGB(236, 248, 244),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+
+	-- Kotak / Lemari Obat P3K on North wall with bold red cross emblem
+	local cabX1 = cx - 0.12
+	local cabX2 = cx + 0.68
+	local cabZ1 = zInnerMin + 0.04
+	local cabZ2 = zInnerMin + 0.34
+	MapUtils.makeBoxM(
+		model,
+		"LemariObatP3K",
+		cabX1,
+		cabZ1,
+		cabX2,
+		cabZ2,
+		floorY + 1.18,
+		0.82,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Ceramic,
+		true
+	)
+	local crossX = (cabX1 + cabX2) / 2
+	local crossY = floorY + 1.59
+	local redCross = Color3.fromRGB(206, 38, 38)
+	MapUtils.makeBoxM(
+		model,
+		"P3KCrossH",
+		crossX - 0.16,
+		cabZ2,
+		crossX + 0.16,
+		cabZ2 + 0.02,
+		crossY - 0.055,
+		0.11,
+		redCross,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"P3KCrossV",
+		crossX - 0.055,
+		cabZ2,
+		crossX + 0.055,
+		cabZ2 + 0.02,
+		crossY - 0.16,
+		0.32,
+		redCross,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- Height / Weight Scale (Timbangan Badan) near South-East corner (clear of doorway)
+	local scaleX = xInnerMax - 0.62
+	local scaleZ = zInnerMax - 0.42
+	MapUtils.makeBoxM(
+		model,
+		"TimbanganBase",
+		scaleX - 0.22,
+		scaleZ - 0.24,
+		scaleX + 0.22,
+		scaleZ + 0.24,
+		floorY,
+		0.08,
+		PORCELAIN_WHITE,
+		SchoolPalette.Materials.Aluminum,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"TimbanganPad",
+		scaleX - 0.16,
+		scaleZ - 0.18,
+		scaleX + 0.16,
+		scaleZ + 0.18,
+		floorY + 0.08,
+		0.015,
+		Color3.fromRGB(58, 66, 72),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"TimbanganRod",
+		scaleX - 0.025,
+		scaleZ + 0.18,
+		scaleX + 0.025,
+		scaleZ + 0.23,
+		floorY + 0.08,
+		1.86,
+		SchoolPalette.Mushola.MustakaSilver,
+		SchoolPalette.Materials.Aluminum,
+		false
+	)
+	MapUtils.makeBoxM(
+		model,
+		"TimbanganSlider",
+		scaleX - 0.10,
+		scaleZ - 0.04,
+		scaleX + 0.10,
+		scaleZ + 0.24,
+		floorY + 1.62,
+		0.035,
+		redCross,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- Small health officer desk & chair along South wall (facing North, East doorway clear)
+	makeTeacherDesk(
+		model,
+		"MejaPetugasUKS",
+		cx - 0.56,
+		zInnerMax - 0.68,
+		cx + 0.54,
+		zInnerMax - 0.14,
+		floorY,
+		"North"
+	)
+
+	-- 3 Health Posters: P3K, PHBS SEKOLAH, GIZI SEIMBANG
+	makeDecorativePoster(
+		model,
+		"PosterP3K",
+		Vector3.new(xInnerMin + 0.06, floorY + 1.72, zInnerMin + 1.32),
+		1.12,
+		0.86,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(254, 242, 242),
+		Color3.fromRGB(168, 34, 34),
+		"P3K — PERTOLONGAN PERTAMA",
+		"• Tenang & Aman\n• Bersihkan Luka\n• Kompres / Balut Rapi\n• Hubungi Guru UKS"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterPHBS",
+		Vector3.new(xInnerMin + 0.06, floorY + 1.72, zInnerMax - 1.32),
+		1.12,
+		0.86,
+		Vector3.new(1, 0, 0),
+		Color3.fromRGB(232, 248, 242),
+		Color3.fromRGB(24, 96, 68),
+		"PHBS SEKOLAH",
+		"• Cuci Tangan Sabun\n• Jajan Sehat & Bersih\n• Buang Sampah Rapi\n• Olahraga Teratur"
+	)
+	makeDecorativePoster(
+		model,
+		"PosterGiziSeimbang",
+		Vector3.new(xInnerMin + 0.96, floorY + 1.66, zInnerMin + 0.06),
+		1.06,
+		0.86,
+		Vector3.new(0, 0, 1),
+		Color3.fromRGB(254, 248, 224),
+		Color3.fromRGB(36, 98, 48),
+		"GIZI SEIMBANG",
+		"Makanan Pokok • Lauk Pauk\nSayuran • Buah-buahan\nMinum Air Putih Cukup"
+	)
+
+	addCeilingLamp(model, "CeilingLamp_N", cx, cz - 1.55, ceilingY - 0.08, 0.45, 22)
+	addCeilingLamp(model, "CeilingLamp_S", cx, cz + 1.55, ceilingY - 0.08, 0.45, 22)
+end
+
 local function buildToilet(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
 	local floorY = getFloorY(z)
 	local ceilingY = getCeilingY(z)
 
-	-- Match Revision v5 layout: 4 clean WC stalls on the WEST side (x_min .. x_min + 3.80)
-	-- facing EAST into the open hallway (x_min + 3.80 .. x_max)
+	-- Match Revision v6 layout: 8 compact stalls (z_min = 7.57..23.43, depth 2.00 m from x_min to x_min + 2.00)
+	-- ALL facing EAST into the open hallway; 4 Putra (L) & 4 Putri (P)
 	local stallMinX = mt.x_min + 0.22
-	local stallMaxX = mt.x_min + 3.80
+	local stallMaxX = mt.x_min + 2.00
 	local hallwayMidX = (stallMaxX + mt.x_max) * 0.5
-	local cubicleCount = 4
+	local cubicleCount = 8
 	local stallDepth = mt.depth_m / cubicleCount
 
 	for i = 1, cubicleCount do
 		local sz1 = mt.z_min + (i - 1) * stallDepth
 		local sz2 = sz1 + stallDepth
 		local midZ = (sz1 + sz2) / 2
+		local isPutra = i <= 4
 
-		-- Clean porcelain squat toilet base block (west side of stall, facing East hallway)
+		-- Compact porcelain squat toilet base block (South-West side of stall, facing East hallway)
 		MapUtils.makeBoxM(
 			model,
 			"SquatBase_" .. tostring(i),
-			stallMinX + 0.35,
-			midZ - 0.30,
-			stallMinX + 1.25,
-			midZ + 0.30,
+			stallMinX + 0.20,
+			sz2 - 0.86,
+			stallMinX + 1.00,
+			sz2 - 0.30,
 			floorY,
-			0.12,
+			0.11,
 			PORCELAIN_WHITE,
 			SchoolPalette.Materials.Ceramic,
 			true
@@ -3596,22 +4801,22 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		MapUtils.makeBoxM(
 			model,
 			"SquatSlot_" .. tostring(i),
-			stallMinX + 0.50,
-			midZ - 0.08,
-			stallMinX + 1.10,
-			midZ + 0.08,
-			floorY + 0.115,
+			stallMinX + 0.34,
+			sz2 - 0.65,
+			stallMinX + 0.86,
+			sz2 - 0.51,
+			floorY + 0.105,
 			0.02,
 			Color3.fromRGB(54, 58, 62),
 			SchoolPalette.Materials.Ceramic,
 			false
 		)
 
-		-- Water bak (bak mandi) tucked neatly in North-West corner of stall
-		local bx1 = stallMinX + 0.24
-		local bx2 = stallMinX + 1.10
-		local bz1 = sz1 + 0.26
-		local bz2 = sz1 + 1.06
+		-- Compact tiled water bak (bak mandi) tucked neatly in North-West corner of stall
+		local bx1 = stallMinX + 0.14
+		local bx2 = stallMinX + 0.78
+		local bz1 = sz1 + 0.18
+		local bz2 = sz1 + 0.78
 		MapUtils.makeBoxM(
 			model,
 			"BakMandi_" .. tostring(i),
@@ -3620,7 +4825,7 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 			bx2,
 			bz2,
 			floorY,
-			0.64,
+			0.58,
 			BAK_TILE,
 			SchoolPalette.Materials.Ceramic,
 			true
@@ -3628,37 +4833,81 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 		MapUtils.makeBoxM(
 			model,
 			"BakWater_" .. tostring(i),
-			bx1 + 0.06,
-			bz1 + 0.06,
-			bx2 - 0.06,
-			bz2 - 0.06,
-			floorY + 0.58,
+			bx1 + 0.05,
+			bz1 + 0.05,
+			bx2 - 0.05,
+			bz2 - 0.05,
+			floorY + 0.52,
 			0.04,
 			WATER_COLOR,
 			SchoolPalette.Materials.Glass,
 			false,
 			0.35
 		)
-
-		-- One hallway ceiling lamp centered in front of each cubicle
-		addCeilingLamp(
+		-- Small plastic gayung bucket sitting neatly on the rim of the water bak
+		local gayungColor = if isPutra
+			then Color3.fromRGB(52, 124, 206)
+			else Color3.fromRGB(218, 92, 146)
+		makeCylinderM(
 			model,
-			"CeilingLamp_" .. tostring(i),
-			hallwayMidX,
-			midZ,
-			ceilingY - 0.08,
-			0.45,
-			22
+			"Gayung_" .. tostring(i),
+			Vector3.new(bx2 - 0.12, floorY + 0.635, bz2 - 0.12),
+			0.11,
+			0.14,
+			CFrame.Angles(0, 0, math.rad(90)),
+			gayungColor,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		MapUtils.makePart(
+			model,
+			"GayungHandle_" .. tostring(i),
+			Vector3.new(0.12 * STUDS, 0.025 * STUDS, 0.03 * STUDS),
+			CFrame.new((bx2 - 0.01) * STUDS, (floorY + 0.66) * STUDS, (bz2 - 0.12) * STUDS),
+			gayungColor,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+
+		-- Overhead L / P label above each stall door facing East into the hallway
+		local labelText = if isPutra then "L" else "P"
+		local badgeBg = if isPutra
+			then Color3.fromRGB(36, 98, 178)
+			else Color3.fromRGB(196, 68, 118)
+		MapUtils.makeSign(
+			model,
+			"StallLabel_" .. tostring(i),
+			Vector3.new(0.04 * STUDS, 0.30 * STUDS, 0.42 * STUDS),
+			CFrame.new((stallMaxX + 0.11) * STUDS, (floorY + 2.28) * STUDS, midZ * STUDS),
+			badgeBg,
+			Color3.fromRGB(250, 252, 255),
+			labelText,
+			Enum.NormalId.Right,
+			Enum.Font.GothamBlack
 		)
 	end
 
-	-- Hygiene posters facing East into the open toilet hallway
+	-- 4 evenly spaced hallway ceiling lamps along the long East hallway
+	for k = 1, 4 do
+		local lampZ = mt.z_min + (k - 0.5) * (mt.depth_m / 4)
+		addCeilingLamp(
+			model,
+			"CeilingLamp_" .. tostring(k),
+			hallwayMidX,
+			lampZ,
+			ceilingY - 0.08,
+			0.45,
+			24
+		)
+	end
+
+	-- Hygiene posters mounted clearly along the East hallway wall above stall dividers (zero door/label overlap)
 	makeDecorativePoster(
 		model,
 		"PosterCuciTangan",
-		Vector3.new(stallMaxX + 0.08, floorY + 1.85, mt.z_min + stallDepth * 0.85),
-		1.35,
-		0.78,
+		Vector3.new(stallMaxX + 0.10, floorY + 2.30, mt.z_min + stallDepth * 2.0),
+		1.28,
+		0.56,
 		Vector3.new(1, 0, 0),
 		Color3.fromRGB(228, 244, 254),
 		Color3.fromRGB(24, 72, 128),
@@ -3668,9 +4917,9 @@ local function buildToilet(parent: Folder, z: ZoneDef)
 	makeDecorativePoster(
 		model,
 		"PosterJagaKebersihan",
-		Vector3.new(stallMaxX + 0.08, floorY + 1.85, mt.z_min + stallDepth * 2.55),
-		1.35,
-		0.78,
+		Vector3.new(stallMaxX + 0.10, floorY + 2.30, mt.z_min + stallDepth * 6.0),
+		1.28,
+		0.56,
 		Vector3.new(1, 0, 0),
 		Color3.fromRGB(234, 248, 236),
 		Color3.fromRGB(28, 92, 48),
@@ -3696,6 +4945,8 @@ function InteriorBuilder.build(parent: Folder, denah: any)
 			buildKantin(parent, z)
 		elseif z.id == "dapur" then
 			buildDapur(parent, z)
+		elseif z.id == "uks" then
+			buildUks(parent, z)
 		elseif z.id == "toilet_belakang" then
 			buildToilet(parent, z)
 		end

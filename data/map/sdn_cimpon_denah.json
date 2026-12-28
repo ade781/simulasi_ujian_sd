@@ -58,7 +58,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 3,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur; sekat bukaan kayu dengan Kelas 4",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         324.0,
@@ -86,7 +86,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 4,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur; sekat bukaan kayu dengan Kelas 3 & 5",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         376.0,
@@ -114,7 +114,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 5,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur; bersebelahan utara Selasar Tengah",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         428.0,
@@ -196,7 +196,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 6,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur; tersedia Try Out / ASPD / TKA Daerah",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         550.0,
@@ -224,7 +224,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 2,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         596.0,
@@ -252,7 +252,7 @@
       "access": "stairs",
       "build_mode": "interior",
       "grade": 1,
-      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk dari teras Timur; kelas paling selatan di sayap barat",
+      "note": "Semua kelas menghadap SELATAN (+Z): papan tulis, Garuda & meja guru di dinding Selatan; pintu masuk di sisi SELATAN-TIMUR",
       "px_rect": [
         740.0,
         642.0,
@@ -323,6 +323,32 @@
       }
     },
     {
+      "id": "uks",
+      "label": "UKS (Unit Kesehatan Sekolah)",
+      "category": "uks",
+      "color": "#ef4444",
+      "height_m": 2.8,
+      "floor_elevation_m": 0.45,
+      "build_mode": "interior",
+      "note": "UKS di selatan Kantin; pintu menghadap Timur ke lorong belakang menuju Toilet; berisi 2 ranjang pasien, lemari P3K, timbangan & meja petugas",
+      "px_rect": [
+        710.0,
+        519.0,
+        730.0,
+        561.0
+      ],
+      "meters": {
+        "x_min": -28.21,
+        "z_min": 1.57,
+        "x_max": -24.01,
+        "z_max": 7.57,
+        "width_m": 4.2,
+        "depth_m": 6.0,
+        "center_x_m": -26.11,
+        "center_z_m": 4.57
+      }
+    },
+    {
       "id": "toilet_belakang",
       "label": "Toilet / WC Siswa & Guru",
       "category": "toilet",
@@ -330,7 +356,7 @@
       "height_m": 2.8,
       "floor_elevation_m": 0.45,
       "build_mode": "interior",
-      "note": "Toilet/WC 4 bilik di sisi Barat dengan lorong akses terbuka di sisi Timur (masuk dari Timur, bukan Barat)",
+      "note": "Toilet/WC 8 bilik ramping (2.00 m dalam, 4 Putra + 4 Putri) di sisi Barat menghadap lorong Timur",
       "px_rect": [
         710.0,
         519.0,
@@ -339,13 +365,13 @@
       ],
       "meters": {
         "x_min": -28.21,
-        "z_min": 1.57,
+        "z_min": 7.57,
         "x_max": -21.71,
         "z_max": 23.43,
         "width_m": 6.5,
-        "depth_m": 21.86,
+        "depth_m": 15.86,
         "center_x_m": -24.96,
-        "center_z_m": 12.5
+        "center_z_m": 15.5
       }
     },
     {
@@ -410,7 +436,7 @@
       "floor_elevation_m": 0.65,
       "access": "stairs",
       "build_mode": "interior",
-      "note": "Perpustakaan Tunas Ilmu — mural bawah laut lumba-lumba & karang + teks SD CIMPON di dinding timur",
+      "note": "Perpustakaan Tunas Ilmu — mural bawah laut + teks SD CIMPON di dinding timur; sudut barat daya terdapat Ruang Alat Lab",
       "px_rect": [
         808.0,
         580.0,

@@ -12,6 +12,7 @@ local ExteriorBuilder = require(script.ExteriorBuilder)
 local NeighborhoodBuilder = require(script.NeighborhoodBuilder)
 local InteriorBuilder = require(script.InteriorBuilder)
 local PropBuilder = require(script.PropBuilder)
+local VehicleBuilder = require(script.VehicleBuilder)
 local ExpansionBuilder = require(script.ExpansionBuilder)
 
 local MapBuilder = {}
@@ -44,6 +45,7 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	local neighborhoodFolder = MapUtils.ensureFolder(root, "Neighborhood")
 	local interiorFolder = MapUtils.ensureFolder(root, "Interiors")
 	local propsFolder = MapUtils.ensureFolder(root, "Props")
+	local vehiclesFolder = MapUtils.ensureFolder(root, "Vehicles")
 
 	-- Build chunks safely outside Workspace then parent root
 	NeighborhoodBuilder.build(neighborhoodFolder, denah)
@@ -51,6 +53,7 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	SchoolBuilder.build(schoolFolder, denah)
 	InteriorBuilder.build(interiorFolder, denah)
 	PropBuilder.build(propsFolder, denah)
+	VehicleBuilder.build(vehiclesFolder, denah)
 
 	if Config.EXPANSION_ENABLED then
 		local expandedModule = mapDataFolder:FindFirstChild("dusun_cimpon_expanded")

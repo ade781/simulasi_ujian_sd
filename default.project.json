@@ -15,6 +15,9 @@
       },
       "MapData": {
         "$path": "data/map"
+      },
+      "BooksData": {
+        "$path": "data/books"
       }
     },
     "ServerStorage": {
