@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetIds = require(Shared:WaitForChild("AssetIds"))
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
@@ -176,6 +177,7 @@ local sessionTopicBadgeLabel: TextLabel? = nil
 local sessionPromptLabel: TextLabel? = nil
 local sessionImageFrame: Frame? = nil
 local sessionImageLabel: ImageLabel? = nil
+local sessionImageCaptionLabel: TextLabel? = nil
 local sessionOptionsContainer: Frame? = nil
 local sessionNavScroll: ScrollingFrame? = nil
 local sessionNavButtons: { { button: TextButton, stroke: UIStroke } } = {}
@@ -730,12 +732,44 @@ local function renderCurrentQuestion(): ()
 	end
 
 	if sessionImageFrame ~= nil and sessionImageLabel ~= nil then
-		if q.imageUrl ~= nil and string.match(q.imageUrl, "%S") ~= nil then
+		local resolvedImageId: string? = nil
+		if q.imageRef ~= nil and string.match(q.imageRef, "%S") ~= nil then
+			local assetId = AssetIds.Images[q.imageRef]
+			if
+				assetId ~= nil
+				and string.sub(assetId, 1, 13) == "rbxassetid://"
+				and #assetId > 13
+			then
+				resolvedImageId = assetId
+			end
+		elseif
+			q.imageUrl ~= nil
+			and string.sub(q.imageUrl, 1, 13) == "rbxassetid://"
+			and #q.imageUrl > 13
+		then
+			resolvedImageId = q.imageUrl
+		end
+
+		if resolvedImageId ~= nil then
 			sessionImageFrame.Visible = true
-			sessionImageLabel.Image = q.imageUrl
+			sessionImageLabel.Image = resolvedImageId
+			if sessionImageCaptionLabel ~= nil then
+				sessionImageCaptionLabel.Visible = false
+				sessionImageCaptionLabel.Text = ""
+			end
 		else
 			sessionImageFrame.Visible = false
 			sessionImageLabel.Image = ""
+			if sessionImageCaptionLabel ~= nil then
+				if q.imageAlt ~= nil and string.match(q.imageAlt, "%S") ~= nil then
+					sessionImageCaptionLabel.Visible = true
+					sessionImageCaptionLabel.Text = string.format("[Ilustrasi: %s]", q.imageAlt)
+					sessionImageCaptionLabel.TextSize = scaledFontSize(12)
+				else
+					sessionImageCaptionLabel.Visible = false
+					sessionImageCaptionLabel.Text = ""
+				end
+			end
 		end
 	end
 
@@ -1666,9 +1700,25 @@ local function buildSessionPanel(parent: Instance): Frame
 	img.Parent = imageFrame
 	sessionImageLabel = img
 
+	local imgCaption = Instance.new("TextLabel")
+	imgCaption.Name = "ImageCaption"
+	imgCaption.LayoutOrder = 4
+	imgCaption.Size = UDim2.fromScale(1, 0)
+	imgCaption.AutomaticSize = Enum.AutomaticSize.Y
+	imgCaption.BackgroundTransparency = 1
+	imgCaption.Font = Enum.Font.Gotham
+	imgCaption.TextSize = scaledFontSize(12)
+	imgCaption.TextColor3 = Colors.InkMuted
+	imgCaption.TextXAlignment = Enum.TextXAlignment.Left
+	imgCaption.TextWrapped = true
+	imgCaption.Visible = false
+	imgCaption.Text = ""
+	imgCaption.Parent = card
+	sessionImageCaptionLabel = imgCaption
+
 	local optionsContainer = Instance.new("Frame")
 	optionsContainer.Name = "OptionsContainer"
-	optionsContainer.LayoutOrder = 4
+	optionsContainer.LayoutOrder = 5
 	optionsContainer.Size = UDim2.fromScale(1, 0)
 	optionsContainer.AutomaticSize = Enum.AutomaticSize.Y
 	optionsContainer.BackgroundTransparency = 1
@@ -2741,6 +2791,9 @@ function ExamUI.setTextScale(scale: number): ()
 	textScale = clampTextScale(scale)
 	if sessionPromptLabel ~= nil then
 		sessionPromptLabel.TextSize = scaledFontSize(18)
+	end
+	if sessionImageCaptionLabel ~= nil then
+		sessionImageCaptionLabel.TextSize = scaledFontSize(12)
 	end
 	for _, optLbl in ipairs(sessionOptionTextLabels) do
 		if optLbl.Parent ~= nil then

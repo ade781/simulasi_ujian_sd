@@ -229,10 +229,18 @@ local function parseQuestion(rawQ: any, moduleName: string, index: number): Load
 		difficulty = rawQ.difficulty :: string
 	end
 
-	local imageUrl: string? = nil
+	local imageRef: string? = nil
 	if isNonEmptyString(rawQ.image_ref) then
-		imageUrl = rawQ.image_ref :: string
-	elseif isNonEmptyString(rawQ.imageUrl) then
+		imageRef = rawQ.image_ref :: string
+	end
+
+	local imageAlt: string? = nil
+	if isNonEmptyString(rawQ.image_alt) then
+		imageAlt = rawQ.image_alt :: string
+	end
+
+	local imageUrl: string? = nil
+	if isNonEmptyString(rawQ.imageUrl) then
 		imageUrl = rawQ.imageUrl :: string
 	end
 
@@ -248,6 +256,8 @@ local function parseQuestion(rawQ: any, moduleName: string, index: number): Load
 			topic = topic,
 			difficulty = difficulty,
 			imageUrl = imageUrl,
+			imageRef = imageRef,
+			imageAlt = imageAlt,
 		},
 		shuffleOptions = shuffleOptions,
 	}
@@ -633,6 +643,8 @@ function ExamService.startExam(
 			topic = q.topic,
 			difficulty = q.difficulty,
 			imageUrl = q.imageUrl,
+			imageRef = q.imageRef,
+			imageAlt = q.imageAlt,
 		})
 	end
 

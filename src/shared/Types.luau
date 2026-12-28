@@ -18,6 +18,8 @@ export type ClientQuestion = {
 	topic: string?,
 	difficulty: string?,
 	imageUrl: string?,
+	imageRef: string?,
+	imageAlt: string?,
 }
 
 export type ServerQuestion = {
@@ -29,6 +31,8 @@ export type ServerQuestion = {
 	topic: string?,
 	difficulty: string?,
 	imageUrl: string?,
+	imageRef: string?,
+	imageAlt: string?,
 }
 
 export type QuestionPack = {
