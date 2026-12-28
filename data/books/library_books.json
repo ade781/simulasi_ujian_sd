@@ -4,16 +4,44 @@
     "title": "Legenda Rawa Pening",
     "author": "Bu Larasati",
     "category": "Cerita Rakyat",
+    "shelf_category": "cerita_rakyat",
     "grade_range": "Kelas 3–6",
     "cover_key": "cover_rawa_pening",
     "accent_color": "#0F766E",
     "summary": "Kisah rakyat Jawa Tengah tentang Baru Klinting dan lahirnya danau luas yang mengajarkan pentingnya kerendahan hati serta saling menghormati.",
     "pages": [
-      "Dahulu kala, di kaki pegunungan Jawa Tengah, berdiri sebuah desa yang subur bernama Desa Pathok. Warga desa hidup makmur karena tanahnya gembur dan air sungainya jernih. Namun, sebagian warga mulai lupa bersyukur dan sering memandang rendah orang lain yang terlihat miskin atau berbeda.",
-      "Suatu hari, seorang anak kecil bertubuh kurus dan berpakaian lusuh datang ke desa itu. Ia adalah penjelmaan Baru Klinting yang ingin menguji kebaikan hati penduduk. Dengan sopan ia meminta sedikit makanan dari satu rumah ke rumah lain, tetapi hampir semua pintu ditutup dengan kasar.",
-      "Hanya seorang nenek tua yang hidup sederhana mau menolongnya. Nenek itu menghidangkan sepiring nasi hangat dan segelas air minum sambil tersenyum ramah. Sebelum pergi, anak itu berpesan dengan lembut, \"Nek, jika terdengar suara gemuruh besar, segeralah naik ke atas lesung.\"",
-      "Di alun-alun desa, anak itu menancapkan sebatang lidi ke tanah dan menantang warga untuk mencabutnya. Tidak ada satu pun orang kuat yang berhasil menggerakkan lidi kecil tersebut. Ketika anak itu sendiri mencabutnya, muncullah mata air deras yang perlahan menggenangi seluruh desa hingga menjadi rawa yang luas.",
-      "Nenek tua itu selamat berkat lesung yang mengapung di atas air, lalu rawa bening tersebut dikenal sebagai Rawa Pening. Dari legenda ini kita belajar agar tidak menilai seseorang dari penampilannya. Sikap ramah, mau berbagi, dan rendah hati selalu membawa kebaikan bagi hidup kita."
+      {
+        "title": "Bab 1: Desa Pathok yang Lupa Bersyukur",
+        "content": "Dahulu kala, di kaki pegunungan Jawa Tengah yang berhawa sejuk, berdiri sebuah desa makmur bernama Desa Pathok. Tanahnya hitam dan gembur, sawahnya menguning dua kali setahun, serta mata air sungainya jernih berkilau seperti kaca.\n\nSetiap musim panen, warga menggelar pesta besar dengan gamelan dan hidangan melimpah. Sayangnya, kemakmuran itu membuat sebagian warga berubah sombong. Mereka sering membanggakan kekayaan sendiri dan memandang rendah orang lain yang berpakaian sederhana."
+      },
+      {
+        "title": "Bab 2: Tamu Kecil Berpakaian Lusuh",
+        "content": "Suatu sore yang berawan, datanglah seorang anak kecil bertubuh kurus ke Desa Pathok. Bajunya lusuh penuh debu perjalanan, dan perutnya sudah lama keroncongan. Tidak ada yang tahu bahwa anak itu adalah penjelmaan Baru Klinting yang ingin menguji ketulusan hati warga desa.\n\nIa mengetuk pintu rumah besar di tepi jalan. \"Permisi, Pak, bolehkah saya meminta sedikit nasi? Saya sangat lapar,\" katanya sopan.\n\nPemilik rumah hanya melirik sinis lalu menutup pintu rapat-rapat. \"Pergi sana! Di sini bukan tempat meminta-minta,\" bentaknya kasar. Jawaban serupa terus diterima anak itu dari rumah ke rumah."
+      },
+      {
+        "title": "Bab 3: Sepiring Nasi dari Nenek Tua",
+        "content": "Menjelang senja, anak kecil itu tiba di sebuah gubuk bambu di pinggir desa. Di sana tinggal seorang nenek tua yang hidup sederhana. Melihat tamu kecil yang tampak kelelahan, sang nenek langsung mempersilakannya duduk di bangku kayu.\n\n\"Masuklah, Nak. Kebetulan Nenek baru menanak nasi,\" ucapnya lembut. Ia menyuguhkan sepiring nasi hangat, tempe goreng, dan segelas air putih.\n\nSetelah makan dengan lahap, anak itu membisikkan pesan penting sebelum berpamitan. \"Terima kasih banyak, Nek. Nanti, jika terdengar suara gemuruh besar dan warga berlarian, segeralah naik ke atas lesung.\""
+      },
+      {
+        "title": "Bab 4: Lidi di Tengah Alun-Alun",
+        "content": "Keesokan paginya, anak kecil itu berjalan menuju alun-alun tempat warga sedang bersiap berpesta. Dengan tenang ia menancapkan sebatang lidi kecil ke tanah yang keras. \"Siapa pun yang berhasil mencabut lidi ini, dialah orang terhebat di desa!\" serunya lantang.\n\nWarga pun tertawa terbahak-bahak. Seorang pemuda berotot maju paling depan sambil membusungkan dada. Namun, sekuat apa pun ia menarik hingga wajahnya memerah, lidi kecil itu sedikit pun tidak bergeser.\n\nSatu per satu warga mencoba, bahkan beberapa orang menariknya bersama-sama. Hasilnya tetap sama: lidi itu seolah menancap hingga ke perut bumi."
+      },
+      {
+        "title": "Bab 5: Lahirnya Rawa Pening",
+        "content": "Melihat semua orang menyerah, anak kecil itu melangkah maju. Dengan satu tangan dan penuh ketenangan, ia mencabut lidi tersebut. Seketika terdengar bunyi gemuruh dari dalam tanah! Mata air deras menyembur ke atas dan berubah menjadi arus besar.\n\n\"Lari! Air datang!\" teriak warga panik. Sementara itu, nenek tua teringat pesan tamu kecilnya. Ia cepat-cepat naik ke atas lesung kayu dan mendayung dengan centong nasi. Lesung itu mengapung tenang di permukaan air.\n\nTak lama kemudian, Desa Pathok tertutup genangan air yang sangat luas dan bening. Danau itulah yang hingga kini dikenal masyarakat sebagai Rawa Pening."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Legenda Rawa Pening mengingatkan kita agar tidak pernah menilai seseorang hanya dari pakaian atau penampilannya. Orang yang tampak sederhana bisa saja memiliki hati yang mulia dan kebijaksanaan yang besar.\n\nSikap sombong dan menutup pintu bagi sesama yang kesulitan akan merugikan diri sendiri. Sebaliknya, kerendahan hati, ramah tamah, dan kebiasaan saling menolong seperti nenek tua akan selalu membawa keselamatan dan kebaikan dalam hidup kita."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Lesung — Alat tradisional dari kayu berlubang panjang yang biasanya digunakan untuk menumbuk padi.\n\n2. Penjelmaan — Perubahan wujud suatu tokoh atau makhluk menjadi bentuk lain dalam cerita rakyat.\n\n3. Gemuruh — Suara bergemung yang sangat keras dan dalam, seperti bunyi guntur atau air bah.\n\n4. Rendah hati — Sikap tidak sombong, mau menghargai siapa saja, dan tidak merendahkan orang lain."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Mengapa hanya nenek tua yang selamat ketika air bah menggenangi seluruh Desa Pathok? Sikap apa yang membedakannya dari warga lain?\n\n2. Jika suatu hari ada teman baru di sekolah yang tampil sederhana dan tampak malu-malu, hal baik apa yang sebaiknya kamu lakukan?\n\nCeritakan jawabanmu kepada guru, orang tua, atau teman sebangkumu!"
+      }
     ]
   },
   {
@@ -21,16 +49,44 @@
     "title": "Kancil & Buaya Sungai Opak",
     "author": "Pak Danu",
     "category": "Fabel",
+    "shelf_category": "cerita_rakyat",
     "grade_range": "Kelas 1–4",
     "cover_key": "cover_kancil_opak",
     "accent_color": "#B45309",
     "summary": "Kancil ingin menyeberangi Sungai Opak dengan selamat, tetapi kali ini ia memilih cara cerdas sekaligus jujur untuk berbagi dengan para buaya.",
     "pages": [
-      "Pagi itu angin bertiup sejuk di tepi Sungai Opak. Kancil berdiri di antara rimbunnya rumput hijau sambil menatap pohon jambu air yang berbuah lebat di seberang sungai. Sayangnya, arus sungai sedang agak deras sehingga Kancil tidak berani berenang sendirian.",
-      "Tiba-tiba beberapa buaya muncul ke permukaan air sambil menguap lebar. Mereka tampak bosan dan sedikit lapar karena sejak pagi belum ada ikan yang melintas. Kancil sempat terkejut, tetapi ia segera menarik napas dalam-dalam agar tetap tenang dan bisa berpikir jernih.",
-      "\"Selamat pagi, teman-teman buaya!\" sapa Kancil dengan suara riang. \"Di seberang sana ada kebun jambu air yang matang. Bagaimana kalau kalian berjajar menjadi jembatan sebentar? Sebagai gantinya, aku akan menjatuhkan buah yang manis agar kita bisa menikmatinya bersama.\"",
-      "Para buaya berdiskusi sebentar lalu menyetujui tawaran yang terdengar adil itu. Mereka berbaris rapi dari tepi barat ke tepi timur, sementara Kancil melompat hati-hati melewati punggung mereka sambil berhitung: satu, dua, tiga, sampai delapan! Sesampainya di seberang, Kancil menepati janjinya.",
-      "Ia memilih buah jambu yang paling matang lalu melemparkannya ke tepi dangkal untuk teman-teman buaya. Setelah itu semua tertawa senang di bawah rindang pohon tepi Sungai Opak. Kecerdasan memang penting, tetapi kecerdasan yang disertai kejujuran membuat semua pihak hidup rukun."
+      {
+        "title": "Bab 1: Kebun Jambu di Seberang Sungai",
+        "content": "Pagi itu embun masih menempel di ujung rerumputan tepi Sungai Opak. Angin berembus sejuk membawa aroma harum buah matang dari seberang sana. Kancil berdiri jinjit di antara semak hijau sambil matanya berbinar menatap pohon jambu air yang berbuah lebat.\n\n\"Wah, jambunya merah merona! Pasti manis dan segar sekali,\" gumam Kancil sambil menelan ludah.\n\nSayangnya, arus Sungai Opak pagi itu sedang agak deras. Kancil tahu kakinya yang kecil tidak akan kuat berenang sendirian melawan arus sungai."
+      },
+      {
+        "title": "Bab 2: Sapaan Ramah untuk Buaya",
+        "content": "Tiba-tiba permukaan air beriak pelan. Sepasang mata kuning muncul di antara dahan hanyut, disusul beberapa ekor buaya yang menguap lebar. Mereka tampak bosan dan sedikit lapar karena sejak subuh belum ada ikan yang melintas.\n\nKancil sempat terkejut hingga telinganya berdiri tegak. Namun, ia menarik napas dalam-dalam agar tetap tenang. \"Aku tidak boleh menipu mereka,\" pikir Kancil dalam hati. \"Kalau aku jujur, mungkin kami semua bisa sama-sama senang.\""
+      },
+      {
+        "title": "Bab 3: Tawaran yang Adil",
+        "content": "Dengan senyum ramah, Kancil melangkah ke pinggir batu sungai. \"Selamat pagi, teman-teman Buaya!\" sapanya riang.\n\nSeekor buaya terbesar mendekat sambil mengibaskan ekor. \"Pagi, Kancil. Berani sekali kamu berdiri sedekat ini. Mau mencari makan di sini?\"\n\n\"Benar, tapi makananku ada di seberang sana,\" jawab Kancil sambil menunjuk pohon jambu. \"Buahnya sangat banyak, tidak mungkin kuhabiskan sendiri. Bagaimana kalau kalian berjajar sebentar menjadi jembatan? Sebagai gantinya, aku akan menjatuhkan buah manis yang paling matang agar kita bisa menikmatinya bersama.\""
+      },
+      {
+        "title": "Bab 4: Jembatan Punggung Buaya",
+        "content": "Para buaya saling berpandangan lalu berbisik pelan. Tawaran itu terdengar jauh lebih jujur dibandingkan sekadar janji kosong. \"Baiklah, Kancil! Tapi jangan lupa janjimu, ya!\" ujar buaya terbesar.\n\nSatu per satu mereka berbaris rapi dari tepi barat ke tepi timur, sehingga punggung mereka membentuk jembatan panjang. Kancil pun melompat hati-hati sambil berhitung dengan suara lantang: \"Satu, dua, tiga, empat, lima, enam, tujuh, delapan! Hore, sampai!\"\n\nSetibanya di seberang, Kancil menoleh sambil melambaikan kaki depannya dengan lega."
+      },
+      {
+        "title": "Bab 5: Janji yang Ditepati",
+        "content": "Tanpa menunggu lama, Kancil memanjat dahan rendah pohon jambu air. Ia memilih buah yang paling merah dan segar, lalu menggoyangkan rantingnya. Pluk! Pluk! Pluk! Buah-buah manis itu jatuh bergulir ke tepi sungai yang dangkal.\n\n\"Silakan dinikmati, teman-teman! Terima kasih sudah membantuku menyeberang!\" seru Kancil gembira.\n\nPara buaya pun mencicipi jambu air yang renyah dan berair itu sambil tertawa senang. Sejak pagi itu, Kancil dan para buaya di Sungai Opak sepakat saling menolong dan selalu menjaga kejujuran."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Kecerdasan adalah anugerah yang sangat baik, apalagi bila digunakan untuk mencari jalan keluar yang menguntungkan semua pihak. Kancil membuktikan bahwa kita tidak perlu menipu atau merugikan teman untuk mencapai tujuan.\n\nMenepati janji membuat orang lain percaya dan mau berteman baik dengan kita. Kerja sama yang jujur selalu menciptakan suasana yang hangat, aman, dan rukun."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Deras — Aliran air yang bergerak sangat cepat dan kuat.\n\n2. Embun — Titik-titik air halus yang menempel pada daun atau rumput saat pagi hari.\n\n3. Adil — Tidak berat sebelah; memberikan bagian atau hak yang seimbang kepada semua pihak.\n\n4. Rukun — Hidup bersama dengan damai, kompak, dan tidak bertengkar."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Mengapa para buaya mau membantu Kancil menyeberangi Sungai Opak?\n\n2. Pernahkah kamu berjanji kepada teman atau orang tua? Bagaimana rasanya saat kamu berhasil menepati janji itu?\n\nCoba diskusikan bersama teman sekelasmu tentang cara bekerja sama secara adil!"
+      }
     ]
   },
   {
@@ -38,16 +94,44 @@
     "title": "Rahasia Pantai Parangtritis",
     "author": "Mbak Nindya",
     "category": "Petualangan",
+    "shelf_category": "cerita_rakyat",
     "grade_range": "Kelas 3–6",
     "cover_key": "cover_parangtritis",
     "accent_color": "#0369A1",
     "summary": "Dua bersaudara, Sekar dan Bima, belajar rahasia ombak, angin laut, serta menjaga kebersihan pasir saat berkunjung ke Pantai Parangtritis.",
     "pages": [
-      "Hari Minggu pagi, Sekar dan adiknya Bima berangkat bersama ayah dan ibu menuju Pantai Parangtritis di selatan Yogyakarta. Sepanjang jalan mereka melihat hamparan sawah, sungai yang mengalir tenang, lalu perbukitan kapur yang mulai mendekati laut. Aroma angin asin segera menyambut mereka.",
-      "Setibanya di pantai, Bima takjub melihat gumuk pasir yang bergelombang seperti bukit mini. Ayah menjelaskan bahwa bukit pasir itu terbentuk oleh angin laut yang bertiup kencang dari samudra selama bertahun-tahun. \"Unik sekali, ya! Seperti padang pasir di pinggir laut,\" kata Sekar kagum.",
-      "Ketika mereka mendekati bibir pantai, ibu mengingatkan agar tidak berenang terlalu jauh karena arus balik laut selatan bisa sangat kuat. Mereka pun memilih bermain layang-layang di hamparan pasir yang aman sambil mengamati burung laut meluncur rendah di atas buih ombak.",
-      "Menjelang siang, Sekar menemukan beberapa bungkus makanan ringan tertinggal di dekat tempat duduk mereka. Bersama Bima, ia mengambil kantong kertas dari tas dan memungut sampah plastik yang berserakan. Penjaga pantai tersenyum dan mengucapkan terima kasih karena mereka ikut menjaga pantai tetap asri.",
-      "Saat matahari condong ke barat, langit berubah warna menjadi jingga keemasan. Bima berbisik bahwa rahasia terbesar Pantai Parangtritis ternyata bukan harta karun tersembunyi, melainkan kerja sama alam yang menakjubkan dan manusia yang mau merawatnya dengan penuh kasih."
+      {
+        "title": "Bab 1: Menuju Selatan Yogyakarta",
+        "content": "Hari Minggu pagi yang cerah, Sekar dan adiknya Bima berangkat bersama ayah dan ibu menuju Pantai Parangtritis di selatan Yogyakarta. Dari jendela mobil, mereka menyaksikan hamparan sawah hijau, sungai yang mengalir tenang, dan deretan perbukitan kapur di kejauhan.\n\n\"Ayah, apakah pantai kita punya harta karun rahasia?\" tanya Bima penasaran sambil memeluk botol minumnya.\n\nAyah tersenyum lewat spion. \"Rahasia itu memang ada, Bima. Tapi kamu harus mencarinya dengan mata dan hati yang teliti.\""
+      },
+      {
+        "title": "Bab 2: Keajaiban Gumuk Pasir",
+        "content": "Begitu keluar dari mobil, aroma angin laut yang asin langsung menyapa mereka. Sebelum menuju bibir pantai, Bima berhenti dan menunjuk deretan bukit pasir yang bergelombang rapi. \"Lihat, Kak! Ada gurun pasir mini!\" serunya takjub.\n\nAyah menjelaskan bahwa bukit-bukit itu disebut gumuk pasir. \"Selama bertahun-tahun, angin laut yang kuat menerbangkan butiran pasir halus dari pantai lalu menumpuknya di sini,\" kata Ayah.\n\n\"Unik sekali, ya! Seperti padang pasir di pinggir laut,\" sahut Sekar sambil memotret bayangan awan di atas pasir kecokelatan."
+      },
+      {
+        "title": "Bab 3: Pesan Ibu tentang Arus Laut",
+        "content": "Saat mereka berjalan mendekati deburan ombak putih, suara laut terdengar gagah sekaligus menenangkan. Bima hampir berlari masuk ke air, tetapi Ibu segera memegang tangannya dengan lembut.\n\n\"Kita bermain di pasir yang aman saja, ya, Nak,\" pesan Ibu. \"Pantai selatan punya arus balik yang sangat kuat. Walau permukaannya terlihat tenang, tarikan air ke tengah laut bisa membahayakan perenang.\"\n\nBima mengangguk patuh. Mereka pun memilih menerbangkan layang-layang warna biru di dekat bentangan pasir yang kering sambil mengamati burung laut meluncur rendah."
+      },
+      {
+        "title": "Bab 4: Misi Kecil di Tepi Pasir",
+        "content": "Menjelang siang, saat mereka duduk beristirahat di bawah payung teduh, Sekar melihat beberapa bungkus camilan dan botol plastik tertinggal di dekat bongkahan kayu. \"Wah, kalau angin makin kencang, sampah ini bisa terbawa masuk ke laut,\" ujarnya prihatin.\n\nTanpa disuruh, Sekar mengambil kantong kertas dari tasnya. \"Ayo, Bima, kita jadi detektif pantai bersih!\" ajaknya. Mereka berdua memungut sampah plastik yang terlihat lalu memasukkannya ke tempat sampah di dekat pos jaga.\n\nSeorang penjaga pantai tersenyum lebar melihat aksi mereka. \"Terima kasih, Adik-adik! Pantai jadi tetap asri berkat kepedulian kalian.\""
+      },
+      {
+        "title": "Bab 5: Senja Jingga di Parangtritis",
+        "content": "Ketika matahari perlahan condong ke barat, langit di atas Samudra Hindia berubah menjadi jingga keemasan. Buih ombak tampak berkilau seperti pita perak yang menyentuh pasir halus.\n\nBima duduk di samping kakaknya sambil menepuk pelan sepatu penuh pasir. \"Kak, aku sudah menemukan rahasia terbesar Pantai Parangtritis!\"\n\n\"Oh ya? Apa itu?\" tanya Sekar penasaran.\n\n\"Ternyata bukan peti emas, melainkan kerja sama alam yang menakjubkan dan manusia yang mau merawatnya bersama-sama,\" jawab Bima bangga. Ayah dan ibu pun tersenyum mendengar jawaban bijak itu."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Wisata alam bukan hanya tentang bersenang-senang dan berfoto, tetapi juga belajar menghormati kekuatan alam serta mematuhi aturan keselamatan. Mendengarkan nasihat orang tua dan penjaga pantai membantu kita pulang dengan selamat.\n\nSelain itu, menjaga kebersihan adalah tanggung jawab setiap pengunjung. Tindakan kecil seperti membuang sampah pada tempatnya dapat melindungi laut, ikan, dan keindahan pantai bagi generasi berikutnya."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Gumuk pasir — Timbunan atau bukit pasir alami yang terbentuk oleh hembusan angin dalam waktu lama.\n\n2. Samudra — Lautan yang sangat luas dan dalam yang memisahkan benua-benua di bumi.\n\n3. Arus balik — Aliran air laut yang menarik kuat dari bibir pantai kembali menuju tengah laut.\n\n4. Asri — Terlihat indah, bersih, rapi, dan sedap dipandang mata."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Mengapa ibu melarang Sekar dan Bima berenang terlalu jauh di Pantai Parangtritis?\n\n2. Sebutkan dua kebiasaan baik yang bisa kamu lakukan setiap kali berkunjung ke tempat wisata alam agar lingkungan tetap bersih!\n\nAjak keluargamu untuk selalu membawa kantong sampah sendiri saat berlibur!"
+      }
     ]
   },
   {
@@ -55,16 +139,44 @@
     "title": "Pangeran Diponegoro: Pahlawan dari Yogyakarta",
     "author": "Pak Hartono",
     "category": "Sejarah",
+    "shelf_category": "sejarah_budaya",
     "grade_range": "Kelas 4–6",
     "cover_key": "cover_diponegoro",
     "accent_color": "#991B1B",
     "summary": "Mengenal sosok Pangeran Diponegoro yang berani, sederhana, dan cinta tanah air dari Yogyakarta untuk meneladani semangat perjuangannya.",
     "pages": [
-      "Di Yogyakarta, nama Pangeran Diponegoro sangat dihormati dan diabadikan sebagai nama jalan, kampus, serta museum bersejarah. Sejak muda ia dikenal dengan nama Bendara Raden Mas Mustahar. Walau tumbuh di lingkungan keraton, ia lebih senang bergaul dengan rakyat kecil di daerah Tegalrejo.",
-      "Di Tegalrejo, Pangeran Diponegoro hidup sederhana sambil belajar agama, sejarah, dan bercocok tanam bersama petani. Ia sering mendengarkan keluh kesah warga yang terbebani pajak tinggi dan aturan pemerintah kolonial yang tidak adil. Dari situlah tumbuh kepedulian besar di dalam hatinya.",
-      "Pada tahun 1825, ketegangan memuncak ketika patok pembangunan jalan dipasang melewati tanah milik leluhurnya tanpa izin. Dengan penuh keberanian, Pangeran Diponegoro memimpin perlawanan untuk membela martabat rakyat. Peristiwa besar itu dikenal dalam sejarah sebagai Perang Jawa atau Perang Diponegoro.",
-      "Selama lima tahun, perjuangan berlangsung sangat gigih dengan taktik gerilya dan dukungan luas dari masyarakat desa. Meskipun menghadapi persenjataan yang lebih lengkap, semangat persatuan membuat para pejuang tidak mudah menyerah. Pangeran Diponegoro selalu menasihati pasukannya agar menjaga sopan santun.",
-      "Walau perjuangannya berakhir saat ia ditangkap secara licik pada tahun 1830, namanya tetap abadi sebagai Pahlawan Nasional. Hari ini, sebagai pelajar SD, kita dapat meneruskan semangatnya dengan cara belajar tekun, berlaku adil, menjaga persatuan, dan berani membela kebenaran."
+      {
+        "title": "Bab 1: Pangeran yang Dekat dengan Rakyat",
+        "content": "Di Kota Yogyakarta, nama Pangeran Diponegoro diabadikan sebagai nama jalan besar, universitas, hingga museum bersejarah. Sejak kecil ia dikenal dengan nama Bendara Raden Mas Mustahar, putra Sultan Hamengkubuwono III.\n\nMeski lahir dan tumbuh di lingkungan keraton yang megah, hatinya tidak suka kemewahan. Ia justru merasa paling nyaman saat duduk bercengkerama dengan para petani, santri, dan warga biasa di luar tembok istana.\n\n\"Seorang pemimpin harus mengenal langsung kehidupan rakyatnya,\" begitu prinsip yang selalu dipegang teguh oleh beliau sejak usia muda."
+      },
+      {
+        "title": "Bab 2: Hidup Sederhana di Tegalrejo",
+        "content": "Setelah beranjak dewasa, Pangeran Diponegoro memilih tinggal bersama nenek buyutnya di daerah Tegalrejo. Di sana, ia menjalani hidup sederhana sambil memperdalam ilmu agama, sejarah Jawa, serta ikut membantu warga mengolah lahan sawah.\n\nSuatu malam, seorang petani datang dengan wajah murung. \"Pangeran, pajak tanah kembali naik. Hasil panen kami hampir tak tersisa untuk anak-anak,\" keluhnya lirih.\n\nMendengar berbagai keluh kesah tentang aturan pemerintah kolonial yang tidak adil, tumbuhlah kepedulian dan tekad kuat di dalam hati Pangeran Diponegoro untuk membela rakyat kecil."
+      },
+      {
+        "title": "Bab 3: Patok di Tanah Leluhur",
+        "content": "Ketegangan memuncak pada tahun 1825. Tanpa izin dan tanpa menghormati adat setempat, pemerintah kolonial memasang patok-patok pembangunan jalan yang melewati tanah leluhur Pangeran Diponegoro di Tegalrejo.\n\nBagi beliau, tindakan itu bukan sekadar soal sebidang tanah, melainkan penghinaan terhadap martabat bangsa. Dengan penuh keberanian, patok-patok itu dicabut dan diganti dengan tombak sebagai tanda dimulainya perlawanan.\n\nPeristiwa besar yang mengguncang Nusantara itu kelak dikenal dalam buku sejarah sebagai Perang Jawa atau Perang Diponegoro."
+      },
+      {
+        "title": "Bab 4: Semangat Perang Jawa",
+        "content": "Selama lima tahun penuh, dari tahun 1825 hingga 1830, Pangeran Diponegoro memimpin perjuangan dengan taktik gerilya. Pasukannya bergerak lincah melewati perbukitan, hutan, dan gua dengan dukungan luar biasa dari masyarakat desa.\n\n\"Kita tidak berjuang karena benci, tetapi karena cinta pada kebenaran dan tanah air,\" pesan beliau kepada para pengikutnya. Meski menghadapi senjata lawan yang lebih lengkap, persatuan rakyat membuat semangat para pejuang tak mudah padam.\n\nBeliau juga selalu menasihati pasukannya agar bersikap jujur, menjaga ibadah, serta tidak menyakiti rakyat tak bersalah."
+      },
+      {
+        "title": "Bab 5: Api Teladan yang Tak Padam",
+        "content": "Karena tidak mampu menaklukkan Pangeran Diponegoro di medan perang, pihak kolonial mengajak berunding secara damai di Magelang pada tahun 1830. Sayangnya, perundingan itu ternyata sebuah jebakan. Beliau ditangkap secara licik dan kemudian diasingkan jauh ke Sulawesi.\n\nWalaupun raganya jauh dari Yogyakarta, semangat Pangeran Diponegoro tidak pernah padam. Ia tetap teguh hingga akhir hayatnya dan dianugerahi gelar Pahlawan Nasional Indonesia.\n\nHari ini, pelajar SD dapat meneruskan perjuangannya bukan dengan senjata, melainkan dengan tekun belajar, berkata jujur, menghargai sesama, dan berani membela yang benar."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Keberanian sejati tidak diukur dari suara yang keras atau harta yang melimpah, melainkan dari keteguhan membela keadilan dan kepedulian kepada orang lain. Pangeran Diponegoro menunjukkan bahwa seorang tokoh besar tetap dapat hidup sederhana dan rendah hati.\n\nPersatuan dan kejujuran adalah kekuatan paling besar bagi sebuah bangsa. Sebagai pelajar, menjaga kerukunan di kelas dan rajin belajar adalah wujud nyata cinta tanah air masa kini."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Keraton — Istana tempat tinggal raja atau sultan beserta keluarganya.\n\n2. Kolonial — Berkaitan dengan penjajahan suatu bangsa atas bangsa lain.\n\n3. Gerilya — Strategi perang dengan bergerak cepat, sembunyi-sembunyi, dan berpindah tempat.\n\n4. Martabat — Harga diri atau kehormatan seseorang maupun suatu bangsa yang patut dijaga."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Mengapa Pangeran Diponegoro sangat dicintai oleh masyarakat desa di sekitar Tegalrejo?\n\n2. Sebagai siswa sekolah dasar hari ini, sebutkan tiga cara sederhana yang dapat kamu lakukan untuk meneladani semangat Pangeran Diponegoro!\n\nCoba ceritakan salah satu tokoh pahlawan lain yang juga berasal dari daerahmu!"
+      }
     ]
   },
   {
@@ -72,16 +184,44 @@
     "title": "Petualangan Rara di Sawah Cimpon",
     "author": "Bu Wulan",
     "category": "Petualangan",
+    "shelf_category": "fiksi",
     "grade_range": "Kelas 2–5",
     "cover_key": "cover_rara_cimpon",
     "accent_color": "#15803D",
     "summary": "Sore hari selepas sekolah di SDN Cimpon, Rara diajak kakeknya menjelajahi pematang sawah dan menemukan keajaiban ekosistem kecil di sana.",
     "pages": [
-      "Bel pulang sekolah di SDN Cimpon berbunyi nyaring pukul dua belas lebih tiga puluh menit. Setelah berganti baju dan makan siang, Rara mengajak kakeknya berjalan-jalan ke hamparan sawah di sebelah barat sekolah. Topi anyaman bambu tersampir rapi di kepala mereka.",
-      "Sambil meniti pematang yang agak sempit, Rara menjaga keseimbangan seperti pesenam cilik. Ia mendengar suara gemericik air dari saluran irigasi dan melihat capung biru menempel di ujung daun padi. Kakek berkata, \"Jika banyak capung dan katak, tandanya air sawah kita masih sehat.\"",
-      "Di sudut sawah, Rara menemukan seekor keong emas menempel pada batang padi muda dan serombongan semut berbaris rapi. Ia lalu mengeluarkan buku catatan kecilnya untuk menggambar makhluk hidup yang ditemuinya. Kakek juga menceritakan bagaimana padi tumbuh dari benih sampai menguning.",
-      "Tiba-tiba angin berembus pelan menggoyangkan rumpun padi sehingga terlihat seperti ombak hijau. Rara menyadari betapa panjang kerja keras para petani sebelum nasi tersaji hangat di meja makan. Mulai hari itu ia berjanji tidak akan lagi menyisakan nasi di piringnya.",
-      "Matahari mulai merendah ketika mereka berjalan kembali ke jalan desa. Langit memantulkan cahaya keemasan di petak sawah yang berair. Petualangan sederhana sore itu membuat Rara semakin bangga tinggal di desa yang hijau, tenang, dan penuh pelajaran alam."
+      {
+        "title": "Bab 1: Bel Pulang di SDN Cimpon",
+        "content": "Kring! Kring! Bel pulang sekolah di SDN Cimpon berbunyi nyaring tepat pukul dua belas lebih tiga puluh menit. Rara membereskan buku tulisnya dengan rapi, menyalami Bu Guru, lalu berjalan pulang menyusuri jalan desa yang teduh.\n\nSesampainya di rumah, kakek sudah menunggu di beranda sambil menganyam tali bambu. \"Bagaimana pelajaran hari ini, Ra?\" tanya Kakek ramah.\n\n\"Seru, Kek! Tadi kami belajar tentang makhluk hidup di sekitar sekolah,\" jawab Rara antusias. Kakek pun tersenyum. \"Kalau begitu, habis makan siang kita langsung melihat laboratorium alam yang paling luas di sebelah barat sekolah!\""
+      },
+      {
+        "title": "Bab 2: Meniti Pematang Sawah",
+        "content": "Pukul tiga sore, Rara dan Kakek berangkat mengenakan topi caping dari anyaman bambu. Dari kejauhan, petak-petak sawah Cimpon tampak seperti permadani hijau yang berkilau diterpa sinar matahari.\n\nRara berjalan hati-hati meniti pematang tanah yang sempit, merentangkan kedua tangannya persis seperti pesenam cilik. Gemericik air dari saluran irigasi terdengar seirama dengan kicau burung pipit.\n\nTiba-tiba seekor capung biru hinggap di ujung daun padi. \"Kakek, lihat! Warnanya cantik sekali!\" bisik Rara agar capung itu tidak terbang. Kakek mengangguk pelan. \"Jika banyak capung dan katak di sini, tandanya air sawah kita masih bersih dan sehat.\""
+      },
+      {
+        "title": "Bab 3: Catatan Kecil di Tepi Irigasi",
+        "content": "Rara mengeluarkan buku catatan kecil dan pensil dari tas selempangnya. Ia senang sekali menggambar apa saja yang baru ia temui. Di sudut petak sawah, ia melihat seekor keong emas menempel pada batang padi muda serta serombongan semut berbaris rapi membawa remah daun.\n\n\"Semut itu sedang bekerja sama seperti regu piket di kelasku, Kek!\" celetuk Rara sambil tersenyum.\n\nSambil duduk di bawah pohon waru, Kakek menceritakan perjalanan panjang sebutir padi: mulai dari benih direndam, disemai, ditanam membungkuk di lumpur, dirawat dari hama, hingga akhirnya menguning dan siap dipanen."
+      },
+      {
+        "title": "Bab 4: Ombak Hijau dan Kerja Keras Petani",
+        "content": "Tak lama kemudian, angin sore berembus lembut melintasi hamparan sawah. Seluruh rumpun padi bergoyang serentak, terlihat seperti ombak hijau yang menari pelan. Di petak sebelah timur, seorang petani tampak menyeka keringat di dahinya sambil tersenyum menyapa Kakek.\n\nRara terdiam sejenak. Baru hari itu ia benar-benar membayangkan betapa panjang perjalanan sebutir nasi sebelum tersaji hangat di piring makannya setiap pagi.\n\n\"Ternyata tidak mudah ya, Kek, menghasilkan sepiring nasi,\" gumam Rara penuh hormat."
+      },
+      {
+        "title": "Bab 5: Janji Sebelum Pulang",
+        "content": "Ketika matahari mulai merendah, warna langit berubah menjadi kuning keemasan. Permukaan air di petak sawah memantulkan cahaya senja bagaikan cermin raksasa. Kakek dan Rara berjalan pelan kembali menuju jalan desa.\n\nDi tengah jalan, Rara menatap Kakek dengan mantap. \"Kek, mulai hari ini aku berjanji akan selalu menghabiskan nasi di piringku. Aku tidak mau kerja keras para petani terbuang sia-sia.\"\n\nKakek menepuk lembut pundak cucunya. \"Itulah pelajaran paling berharga dari petualangan kita sore ini, Ra.\""
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Alam sekitar kita adalah buku pelajaran yang luar biasa jika kita mau mengamatinya dengan rasa ingin tahu. Dari petualangan sederhana di sawah, Rara belajar bahwa setiap makhluk hidup—mulai dari capung, semut, hingga tanaman padi—memiliki peran penting.\n\nMenghabiskan makanan tanpa menyisakannya adalah cara sederhana untuk bersyukur sekaligus menghargai jerih payah para petani yang bekerja keras setiap hari."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Pematang — Jalan kecil dari tanah yang ditinggikan sebagai batas antar petak sawah.\n\n2. Irigasi — Saluran atau sistem pengairan buatan untuk mengalirkan air ke lahan pertanian.\n\n3. Ekosistem — Kesatuan hubungan saling bergantung antara makhluk hidup dan lingkungan sekitarnya.\n\n4. Benih — Biji tanaman pilihan yang disiapkan untuk ditanam agar tumbuh menjadi tanaman baru."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Menurut penjelasan Kakek, mengapa keberadaan capung dan katak menjadi tanda bahwa sawah masih sehat?\n\n2. Mengapa kita sebaiknya tidak menyisakan nasi di piring saat makan? Ceritakan kebiasaan baikmu di rumah!"
+      }
     ]
   },
   {
@@ -89,16 +229,44 @@
     "title": "Bagaimana Hujan Terjadi?",
     "author": "Kak Arman",
     "category": "Sains",
+    "shelf_category": "sains",
     "grade_range": "Kelas 3–6",
     "cover_key": "cover_proses_hujan",
     "accent_color": "#1D4ED8",
     "summary": "Panduan seru memahami siklus air dari penguapan di sungai dan laut hingga butiran hujan yang menyegarkan halaman sekolah kita.",
     "pages": [
-      "Pernahkah kamu bertanya-tanya mengapa air dari langit tidak pernah habis saat musim hujan? Jawabannya ada pada siklus air yang terus berputar setiap hari di bumi kita. Air selalu berpindah tempat dan berubah wujud, dari cair menjadi uap, lalu kembali menjadi cair.",
-      "Tahap pertama disebut penguapan atau evaporasi. Ketika matahari bersinar hangat, air di laut, sungai, danau, dan genangan halaman sekolah menyerap panas. Lama-kelamaan air berubah menjadi uap yang sangat ringan lalu naik perlahan ke udara tanpa bisa kita lihat dengan mata.",
-      "Semakin tinggi naik ke langit, suhu udara terasa semakin dingin. Di sanalah terjadi tahap kedua, yaitu kondensasi atau pengembunan. Uap air berubah kembali menjadi titik-titik air sangat kecil yang berkumpul bersama debu halus hingga membentuk awan putih yang lembut.",
-      "Ketika titik-titik air terus bergabung, awan menjadi semakin tebal, berat, dan warnanya berubah kelabu. Saat udara tidak lagi mampu menahannya, titik-titik air itu jatuh ke bumi sebagai hujan. Proses turunnya air hujan ini disebut presipitasi.",
-      "Sesampainya di bumi, sebagian air meresap ke dalam tanah menjadi cadangan air sumur dan akar pohon. Sebagian lagi mengalir melalui parit dan sungai menuju laut untuk kembali menguap. Karena itulah kita perlu menanam pohon agar air hujan bisa terserap dengan baik."
+      {
+        "title": "Bab 1: Mengapa Air Hujan Tidak Pernah Habis?",
+        "content": "Suatu siang saat hujan turun rintik-rintik di luar kelas, Dira menatap tetesan air yang menari di kaca jendela. \"Kak Arman, air hujan turun banyak sekali setiap minggu. Mengapa air di langit tidak pernah habis?\" tanyanya heran.\n\nKak Arman tersenyum lalu menggambar sebuah lingkaran besar di papan tulis. \"Pertanyaan cerdas, Dira! Air di bumi sebenarnya tidak pernah hilang atau baru. Jumlahnya tetap sama karena ia terus berputar dalam perjalanan ajaib yang disebut siklus air.\"\n\nDi dalam siklus ini, air terus berpindah tempat dan berubah wujud: dari cair menjadi uap gas, lalu kembali lagi menjadi tetesan cair."
+      },
+      {
+        "title": "Bab 2: Uap yang Mengembara ke Langit",
+        "content": "Perjalanan siklus air dimulai dari tahap pertama, yaitu penguapan atau evaporasi. Ketika matahari bersinar hangat, energi panasnya mengenai permukaan laut, sungai, danau, bahkan genangan kecil di halaman sekolah.\n\nAir yang terkena panas perlahan berubah menjadi uap air yang sangat ringan dan tidak tampak oleh mata. Uap itu melayang naik ke udara seperti penumpang pesawat yang tak terlihat.\n\n\"Coba ingat saat baju basah dijemur di bawah matahari,\" kata Kak Arman. \"Siangnya baju menjadi kering karena air di dalamnya menguap naik ke langit!\""
+      },
+      {
+        "title": "Bab 3: Berkumpul Menjadi Awan",
+        "content": "Semakin tinggi uap air naik menuju langit, suhu udara di sekitarnya menjadi jauh lebih dingin. Nah, udara dingin ini membuat uap air berubah kembali menjadi titik-titik air yang amat kecil. Tahap kedua ini disebut kondensasi atau pengembunan.\n\nJutaan titik air kecil itu berkumpul bersama butiran debu halus yang melayang di angkasa. Mereka saling berdekatan hingga membentuk gumpalan lembut yang setiap hari kita lihat sebagai awan putih.\n\nSemakin banyak uap air yang naik, semakin besar dan padat pula awan yang terbentuk di atas kita."
+      },
+      {
+        "title": "Bab 4: Saat Awan Turun ke Bumi",
+        "content": "Di dalam awan, titik-titik air terus bertabrakan dan bergabung menjadi tetesan yang lebih besar. Lama-kelamaan, awan tampak semakin tebal, berat, dan warnanya berubah menjadi kelabu gelap.\n\nKetika udara tidak lagi kuat menahan berat tetesan air tersebut, gaya gravitasi menariknya jatuh ke permukaan bumi sebagai hujan. Proses turunnya air dari awan ke bumi inilah yang disebut presipitasi.\n\n\"Wah, berarti suara rintik hujan yang mengetuk genteng itu adalah jutaan tetesan air yang pulang kembali ke bumi!\" seru Dira kegirangan."
+      },
+      {
+        "title": "Bab 5: Kembali ke Tanah dan Laut",
+        "content": "Sesampainya di bumi, petualangan air belum selesai. Sebagian air hujan meresap ke dalam tanah melalui sela-sela akar pohon, lalu tersimpan menjadi cadangan air sumur yang jernih. Proses penyerapan ini disebut infiltrasi.\n\nSebagian air lainnya mengalir melalui selokan, parit, dan sungai hingga bermuara kembali ke laut luas. Ketika esok pagi matahari bersinar hangat, air itu akan kembali menguap dan memulai siklus yang sama.\n\nKarena itulah, menanam pohon dan tidak membuang sampah ke selokan sangat penting agar air hujan dapat meresap dengan baik dan mencegah banjir."
+      },
+      {
+        "title": "Intisari",
+        "content": "Siklus air adalah perputaran alami air di bumi yang berlangsung terus-menerus tanpa henti. Tiga tahap utamanya adalah evaporasi (penguapan akibat panas matahari), kondensasi (pengembunan membentuk awan), dan presipitasi (turunnya air sebagai hujan).\n\nDengan menjaga kebersihan sungai dan memperbanyak pohon hijau di sekitar sekolah maupun rumah, kita membantu air hujan terserap ke dalam tanah sehingga persediaan air bersih tetap terjaga sepanjang tahun."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Siklus air — Perjalanan perputaran air secara terus-menerus dari bumi ke langit lalu kembali ke bumi.\n\n2. Evaporasi — Proses berubahnya air cair menjadi uap air karena pengaruh panas matahari.\n\n3. Kondensasi — Proses berubahnya uap air yang dingin menjadi titik-titik air pembentuk awan.\n\n4. Presipitasi — Proses jatuhnya titik-titik air dari awan ke permukaan bumi dalam bentuk hujan."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Apa yang akan terjadi pada siklus air seandainya tidak ada panas matahari yang menyinari bumi?\n\n2. Mengapa menanam pohon di halaman sekolah dapat membantu mengurangi risiko banjir saat musim hujan tiba?\n\nCoba gambar diagram siklus air sederhana di buku gambarmu lengkap dengan panah alurnya!"
+      }
     ]
   },
   {
@@ -106,16 +274,44 @@
     "title": "Mengenal Tata Surya Kita",
     "author": "Pak Surya",
     "category": "Sains",
+    "shelf_category": "sains",
     "grade_range": "Kelas 4–6",
     "cover_key": "cover_tata_surya",
     "accent_color": "#3730A3",
     "summary": "Perjalanan imajinasi dari Matahari hingga Neptunus untuk mengenal delapan planet tetangga Bumi di ruang angkasa yang luas.",
     "pages": [
-      "Saat malam cerah, langit bertabur bintang seperti lampu kecil yang tak terhitung jumlahnya. Bumi tempat kita tinggal adalah bagian dari keluarga besar bernama tata surya. Di pusat keluarga itu bersinar Matahari, sebuah bintang panas yang memberi cahaya dan kehangatan bagi kita.",
-      "Ada delapan planet yang terus mengelilingi Matahari pada lintasan elips yang disebut orbit. Empat planet terdekat adalah Merkurius yang kecil dan cepat, Venus yang sangat panas dan terang, Bumi rumah kita yang penuh air serta kehidupan, dan Mars yang tampak kemerahan.",
-      "Di luar lintasan Mars terhampar sabuk asteroid, lalu berdirilah empat planet raksasa. Jupiter adalah planet terbesar di tata surya kita, diikuti Saturnus yang terkenal dengan cincin indah dari potongan es dan batu. Keduanya sangat megah walau tersusun sebagian besar dari gas.",
-      "Lebih jauh lagi ada Uranus yang berputar miring dengan warna biru pucat, serta Neptunus si planet terjauh yang sering ditiup angin sangat kencang. Karena jaraknya begitu jauh dari Matahari, suhu di kedua planet tersebut terasa amat dingin sepanjang tahun.",
-      "Betapa istimewanya planet Bumi karena berada pada jarak yang pas: tidak terlalu panas dan tidak terlalu dingin. Air bisa tetap cair, tumbuhan bisa tumbuh hijau, dan kita dapat belajar di kelas dengan nyaman. Yuk, jaga Bumi kita agar selalu bersih dan sehat!"
+      {
+        "title": "Bab 1: Keluarga Besar di Langit Malam",
+        "content": "Saat malam cerah tanpa awan, langit tampak bertabur bintang seperti ribuan lampu kecil yang berkelap-kelip. Di tengah luasnya ruang angkasa, Bumi tempat kita belajar dan bermain adalah anggota dari sebuah keluarga besar bernama tata surya.\n\n\"Siapa ketua dari keluarga tata surya ini, Pak?\" tanya Galih ketika menengok poster antariksa di dinding kelas.\n\nPak Surya menunjuk bola api raksasa di tengah gambar. \"Matahari! Ia sebenarnya adalah bintang yang sangat panas. Cahaya dan gravitasinya mengikat semua planet agar tetap bergerak rapi di jalurnya masing-masing.\""
+      },
+      {
+        "title": "Bab 2: Empat Planet Berbatu",
+        "content": "Terdapat delapan planet yang terus mengelilingi Matahari pada lintasan berbentuk elips yang disebut orbit. Empat planet terdekat dari Matahari memiliki permukaan berbatu padat.\n\nPertama adalah Merkurius, planet terkecil yang bergerak paling cepat mengelilingi Matahari. Kedua adalah Venus, planet terpanas yang cahayanya tampak sangat terang saat fajar atau senja.\n\nDi urutan ketiga berdirilah Bumi, satu-satunya planet yang diketahui memiliki air cair melimpah dan kehidupan. Di dekatnya ada Mars yang permukaannya tampak kemerahan karena kandungan debu besi."
+      },
+      {
+        "title": "Bab 3: Sabuk Asteroid dan Raksasa Gas",
+        "content": "Setelah melewati orbit Mars, kita menjumpai sabuk asteroid yang berisi ribuan bongkahan batu antariksa. Di baliknya, ukuran planet-planet berubah menjadi jauh lebih besar!\n\nJupiter adalah raja ukuran di tata surya kita—planet terbesar yang memiliki badai raksasa berputar ratusan tahun. Tepat setelahnya ada Saturnus yang terkenal memukau dengan cincin lebar dari potongan es, batu, dan debu.\n\n\"Apakah kita bisa berjalan di atas Jupiter atau Saturnus?\" tanya Naya penasaran. \"Tidak bisa, Naya,\" jawab Pak Surya sambil tersenyum, \"karena sebagian besar tubuh keduanya tersusun dari gas tebal.\""
+      },
+      {
+        "title": "Bab 4: Planet Dingin di Ujung Tata Surya",
+        "content": "Perjalanan imajinasi kita berlanjut semakin jauh meninggalkan kehangatan Matahari. Di sana terdapat dua raksasa es berwarna biru yang amat dingin sepanjang tahun.\n\nUranus tampak biru pucat dan memiliki keunikan tersendiri: ia berputar dengan posisi sangat miring, seolah-olah sedang menggelinding di jalurnya.\n\nPaling jauh di urutan kedelapan adalah Neptunus. Planet biru tua ini dikenal karena anginnya yang bertiup sangat kencang, bahkan jauh lebih cepat dibandingkan badai terkuat di Bumi."
+      },
+      {
+        "title": "Bab 5: Bumi, Rumah yang Pas untuk Kita",
+        "content": "Setelah mengenal tujuh tetangga kita, Galih menghela napas kagum. \"Ternyata tidak ada planet lain yang senyaman Bumi, ya, Pak!\"\n\n\"Benar sekali,\" jawab Pak Surya. \"Bumi berada pada jarak yang tepat dari Matahari: tidak terlalu panas seperti Venus dan tidak membeku seperti Neptunus. Di sini udara bisa dihirup, tumbuhan bisa hijau, dan hujan turun menyuburkan tanah.\"\n\nMenjelajahi tata surya membuat kita semakin bersyukur dan sadar pentingnya menjaga Bumi agar tetap bersih, rindang, serta nyaman dihuni selamanya."
+      },
+      {
+        "title": "Intisari",
+        "content": "Tata surya terdiri atas Matahari sebagai pusatnya dan delapan planet yang mengelilinginya secara teratur: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus. Empat planet dalam bersifat berbatu, sedangkan empat planet luar berukuran raksasa dan tersusun dari gas atau es.\n\nBumi adalah satu-satunya rumah yang kita miliki dengan kondisi ideal bagi kehidupan, sehingga kita wajib merawat lingkungan dan menghemat energi setiap hari."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Tata surya — Susunan benda langit yang terdiri dari Matahari dan semua benda angkasa yang mengelilinginya.\n\n2. Orbit — Jalur atau lintasan tetap yang dilalui planet saat mengelilingi Matahari.\n\n3. Elips — Bentuk lengkung menyerupai lingkaran yang sedikit memanjang atau lonjong.\n\n4. Asteroid — Bongkahan batu ruang angkasa berukuran kecil hingga besar yang sebagian besar mengorbit di antara Mars dan Jupiter."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Apa keistimewaan posisi planet Bumi dibandingkan Merkurius dan Neptunus?\n\n2. Jika kamu mendapat kesempatan mengirim satu pesan singkat untuk menjaga Bumi agar tetap sehat, pesan apa yang ingin kamu tulis?\n\nCoba urutkan kembali kedelapan planet dari yang paling dekat hingga paling jauh dari Matahari!"
+      }
     ]
   },
   {
@@ -123,16 +319,44 @@
     "title": "Lomba Kebersihan Kelas 3",
     "author": "Bu Dewi",
     "category": "Kehidupan Sekolah",
+    "shelf_category": "fiksi",
     "grade_range": "Kelas 1–4",
     "cover_key": "cover_kelas_3_bersih",
     "accent_color": "#047857",
     "summary": "Siswa Kelas 3 kompak membagi tugas piket menjelang lomba kebersihan sekolah dan menemukan bahwa bekerja sama membuat tugas terasa ringan.",
     "pages": [
-      "Pada hari Senin saat upacara, ibu kepala sekolah mengumumkan bahwa hari Jumat akan diadakan lomba kebersihan antar kelas. Anak-anak Kelas 3 langsung bersemangat, tetapi sempat bingung karena kelas mereka terasa agak berantakan dan poster dindingnya mulai miring.",
-      "Dina sang ketua kelas mengajak teman-temannya berdiskusi dengan tenang. Mereka sepakat membagi tugas secara adil supaya tidak ada yang kelelahan. Kelompok pertama menyapu dan mengepel lantai, kelompok kedua merapikan rak buku, sedangkan kelompok ketiga menata mading dan jendela.",
-      "Awalnya ada seorang teman bernama Aldi yang malas ikut mengepel karena takut bajunya basah. Namun, setelah melihat teman-temannya saling membantu sambil bercanda ringan, Aldi akhirnya tergerak mengambil lap kering untuk membersihkan kaca jendela agar berkilau.",
-      "Bukan hanya menyapu lantai, mereka juga menyingkirkan kertas bekas dari laci meja dan memberi label warna pada tempat sampah organik serta anorganik. Di sudut jendela, mereka meletakkan dua pot tanaman lidah mertua kecil agar udara kelas terasa makin segar.",
-      "Ketika dewan juri datang pada hari Jumat pagi, mereka tersenyum kagum melihat suasana Kelas 3 yang rapi, wangi, dan nyaman untuk belajar. Walau juara bukan tujuan utama, seluruh siswa merasa menang karena telah membuktikan hebatnya semangat gotong royong."
+      {
+        "title": "Bab 1: Pengumuman Hari Senin",
+        "content": "Sinar matahari pagi menyinari lapangan upacara. Di depan barisan siswa, Ibu Kepala Sekolah mengumumkan kabar penting: \"Hari Jumat minggu ini akan diadakan lomba kebersihan dan kerapian antar kelas!\"\n\nBegitu kembali ke ruangan, anak-anak Kelas 3 langsung ribut bersemangat. Namun, begitu melihat sekeliling kelas, mereka menggaruk kepala bersama. Poster piket mulai miring, sudut rak buku agak berdebu, dan beberapa lipatan kertas bekas masih bersembunyi di laci meja.\n\n\"Wah, banyak sekali yang harus dibereskan!\" seru Rani sedikit cemas."
+      },
+      {
+        "title": "Bab 2: Musyawarah Dina dan Kawan-Kawan",
+        "content": "Dina sang ketua kelas segera mengetuk pelan papan tulis. \"Teman-teman, jangan panik dulu. Ayo kita bermusyawarah membagi tugas supaya pekerjaan selesai cepat dan tidak ada yang kelelahan,\" ajaknya tenang.\n\nSetelah berdiskusi singkat, mereka sepakat membentuk tiga kelompok kerja. Kelompok pertama bertugas menyapu dan mengepel lantai. Kelompok kedua merapikan rak buku serta lemari alat tulis. Kelompok ketiga menata majalah dinding dan membersihkan kaca jendela.\n\n\"Semua punya bagian masing-masing. Kalau dikerjakan bersama, pasti selesai sebelum bel pulang!\" tambah Dina penuh semangat."
+      },
+      {
+        "title": "Bab 3: Aldi dan Lap Kaca Ajaib",
+        "content": "Saat teman-temannya mulai sibuk bergerak, Aldi justru duduk diam di bangkunya sambil memeluk tas. \"Aku takut seragamku basah kena air pel,\" gerutunya pelan.\n\nMelihat itu, Bagas menghampirinya tanpa marah. \"Tenang, Di, kamu tidak harus mengepel kok. Coba bantu kami mengelap kaca jendela pakai kain kering ini. Nanti cahaya matahari jadi makin terang!\"\n\nAwalnya Aldi ragu, tetapi setelah melihat teman-temannya saling membantu sambil bersenandung kecil, hatinya pun tergerak. Ia mengambil lap itu dan mulai membersihkan kaca dengan teliti hingga berkilau."
+      },
+      {
+        "title": "Bab 4: Sudut Hijau dan Tempat Sampah Warna",
+        "content": "Bukan hanya lantai dan kaca yang dirapikan. Anak-anak Kelas 3 juga mengeluarkan semua kertas bekas dari laci meja. Mereka menempelkan label warna yang jelas pada dua tempat sampah: warna hijau untuk sampah organik seperti sisa daun dan kulit buah, serta warna kuning untuk sampah anorganik seperti plastik dan bungkus makanan.\n\nSebagai sentuhan terakhir, Bu Dewi membantu mereka meletakkan dua pot kecil tanaman lidah mertua di tepi jendela. \"Tanaman ini membuat udara kelas kita terasa lebih segar dan sejuk,\" kata Bu Dewi bangga."
+      },
+      {
+        "title": "Bab 5: Hari Penilaian yang Membanggakan",
+        "content": "Pada hari Jumat pagi, dewan juri berjalan perlahan memasuki ruangan Kelas 3. Mereka sempat terdiam sejenak lalu tersenyum lebar. Lantai kelas tampak bersih tanpa debu, jendela berkilau, rak buku tersusun menurut ukuran, dan aroma wangi daun segar menyambut di sudut ruangan.\n\n\"Kelas kalian nyaman sekali untuk belajar,\" puji salah satu juri sambil mencatat di papan nilainya.\n\nKetika bel istirahat berbunyi, Aldi berbisik senang kepada Dina, \"Ternyata membersihkan kelas bareng-bareng itu seru juga, ya!\" Seluruh siswa Kelas 3 tertawa riang karena sudah membuktikan hebatnya gotong royong."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Pekerjaan yang tampak berat dan melelahkan akan terasa ringan bila dikerjakan bersama dengan pembagian tugas yang adil. Sikap saling mengajak tanpa memarahi, seperti yang dilakukan Bagas kepada Aldi, membuat teman yang ragu menjadi mau ikut berpartisipasi.\n\nMenjaga kebersihan kelas bukanlah tugas untuk menghadapi lomba semata, melainkan kebiasaan baik setiap hari agar belajar menjadi lebih sehat, nyaman, dan menyenangkan."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Musyawarah — Berdiskusi bersama untuk mencari kesepakatan terbaik bagi semua orang.\n\n2. Organik — Jenis sampah yang berasal dari sisa makhluk hidup dan mudah terurai secara alami, seperti daun atau sisa makanan.\n\n3. Anorganik — Jenis sampah buatan yang sulit terurai oleh tanah, seperti kantong plastik dan botol minuman.\n\n4. Gotong royong — Bekerja sama dan saling membantu secara sukarela untuk mencapai tujuan bersama."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Bagaimana cara Dina dan Bagas mengajak Aldi agar mau ikut membantu membersihkan kelas?\n\n2. Jika di kelasmu ada aturan piket harian, apa yang bisa kamu lakukan supaya semua anggota regu tetap kompak dan bersemangat?\n\nYuk, rapikan laci meja dan alat tulismu sendiri sebelum pulang sekolah!"
+      }
     ]
   },
   {
@@ -140,16 +364,44 @@
     "title": "Kisah Biji Mangga yang Sabar",
     "author": "Mbak Ratna",
     "category": "Dongeng Inspiratif",
+    "shelf_category": "fiksi",
     "grade_range": "Kelas 1–4",
     "cover_key": "cover_biji_mangga",
     "accent_color": "#EA580C",
     "summary": "Sebuah biji mangga yang sempat merasa kecil dan terpendam belajar bahwa kesabaran, air, serta waktu akan menumbuhkan pohon yang rindang.",
     "pages": [
-      "Setelah selesai makan buah mangga manis, seorang anak menanam bijinya di pojok kebun belakang rumah. Di dalam tanah yang gelap dan lembap, biji mangga itu merasa sedikit takut. Ia mendengar bunga mawar dan rumput di dekatnya sudah sibuk menikmati sinar matahari pagi.",
-      "\"Mengapa aku belum juga tumbuh menjadi pohon tinggi?\" gumam biji mangga dengan sedih. Seekor cacing tanah yang lewat tersenyum ramah. \"Bersabarlah, kawan. Akar yang kuat selalu tumbuh lebih dulu di dalam diam sebelum tunas bisa menjulang ke atas.\"",
-      "Hari berganti minggu. Biji mangga mulai berani membuka kulit kerasnya dan menumbuhkan akar putih halus ke dalam tanah. Setiap kali hujan turun atau disiram air, ia menyerap nutrisi sedikit demi sedikit. Lama-kelamaan dua helai daun mungil hijau muncul menembus permukaan tanah.",
-      "Setahun berlalu, tunas kecil itu berubah menjadi pohon muda yang batangnya kian kokoh. Daun-daunnya lebar, menangkap cahaya matahari, lalu memberi keteduhan bagi kupu-kupu dan semut yang berlalu lalang. Biji mangga akhirnya memahami arti pesan cacing tanah dahulu.",
-      "Kini ia menjadi pohon mangga rindang yang buahnya manis dan disukai tetangga sekitar. Sama seperti biji mangga, ketika kita sedang belajar membaca, berhitung, atau menulis rapi, jangan terburu-buru menyerah. Kesabaran dan latihan setiap hari akan menghasilkan buah yang membanggakan."
+      {
+        "title": "Bab 1: Di Dalam Tanah yang Gelap",
+        "content": "Sore itu, selesai menyantap buah mangga manis bersama keluarganya, seorang anak bernama Tito menanam bijinya di pojok kebun belakang rumah. Ia menutup biji itu dengan tanah gembur lalu menyiramnya pelan.\n\nDi dalam tanah yang gelap dan lembap, biji mangga merasa kecil dan sedikit takut. Dari atas permukaan, ia samar-samar mendengar suara bunga mawar dan rerumputan yang sedang riang menyambut sinar matahari pagi.\n\n\"Wah, betapa indahnya dunia di atas sana,\" gumam biji mangga dengan sedih. \"Kenapa aku hanya bisa diam di sini sendirian?\""
+      },
+      {
+        "title": "Bab 2: Nasihat Cacing Tanah",
+        "content": "Keesokan harinya, tanah di sebelah biji mangga bergerak pelan. Seekor cacing tanah yang ramah muncul sambil menganggukkan kepala. \"Selamat pagi, teman baru! Mengapa wajahmu murung sekali?\"\n\n\"Aku ingin cepat tumbuh tinggi seperti mawar di atas sana,\" keluh biji mangga. \"Sudah berhari-hari berlalu, tapi aku masih saja terpendam.\"\n\nCacing tanah tersenyum lembut. \"Bersabarlah, kawan. Pohon yang besar selalu memulai kisahnya dalam diam. Akar yang kuat harus tumbuh lebih dulu di bawah tanah agar nanti batangmu tidak roboh tertiup angin.\""
+      },
+      {
+        "title": "Bab 3: Akar Kecil dan Tunas Pertama",
+        "content": "Kata-kata cacing tanah membuat hati biji mangga menjadi lebih tenang. Ia berhenti mengeluh dan mulai fokus pada tugas kecilnya setiap hari. Saat hujan turun atau Tito menyiram kebun, biji mangga menyerap air serta nutrisi sedikit demi sedikit.\n\nPelan-pelan, kulit luarnya yang keras mulai terbuka. Sehelai akar putih halus menjulur masuk ke dalam tanah. Beberapa minggu kemudian, dorongan hangat dari dalam mendorong dua helai daun mungil berwarna hijau kemerahan menembus permukaan kebun.\n\n\"Hore! Aku akhirnya bisa melihat matahari!\" seru si tunas kecil penuh rasa syukur."
+      },
+      {
+        "title": "Bab 4: Pohon Muda yang Kokoh",
+        "content": "Musim kemarau dan musim hujan silih berganti. Karena sejak awal akarnya tumbuh kuat dan dalam, pohon mangga muda itu tetap berdiri tegar meski sesekali ditiup angin kencang. Batangnya perlahan menebal, cabang-cabangnya melebar, dan daunnya semakin lebat.\n\nDi bawah keteduhan daunnya, kupu-kupu sering beristirahat dan semut kecil berlalu lalang tanpa kepanasan. Seekor burung kecil bahkan mulai membangun sarang di cabang atasnya.\n\nMelihat itu semua, pohon mangga tersenyum terharu. \"Sekarang aku mengerti pesan cacing tanah dulu,\" bisiknya."
+      },
+      {
+        "title": "Bab 5: Buah Manis dari Kesabaran",
+        "content": "Beberapa tahun kemudian, Tito yang kini sudah semakin besar berdiri di bawah pohon mangga rindang itu. Di antara daun hijaunya bergelantungan buah mangga kuning harum yang siap dipetik.\n\n\"Terima kasih sudah sabar tumbuh besar, Pohon Mangga!\" ucap Tito gembira sambil membagikan buah segar kepada tetangga sekitar.\n\nKisah biji mangga juga mengingatkan kita saat belajar membaca, berhitung, atau berlatih menulis rapi. Jangan terburu-buru menyerah bila belum langsung bisa. Kesabaran dan latihan sedikit demi sedikit pasti membuahkan hasil yang membanggakan."
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Setiap hal hebat membutuhkan waktu, usaha yang tekun, dan dasar yang kuat. Kita tidak perlu iri melihat teman yang tampak berkembang lebih cepat, karena setiap orang punya waktu terbaiknya masing-masing.\n\nSabar menghadapi proses—seperti rajin mengulang pelajaran yang terasa sulit—akan membangun kekuatan dalam diri kita sehingga kelak menghasilkan buah keberhasilan yang manis dan bermanfaat bagi orang lain."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Lembap — Keadaan tanah atau udara yang mengandung sedikit air sehingga terasa basah sejuk.\n\n2. Tunas — Bagian tumbuhan muda yang baru tumbuh dari biji atau batang.\n\n3. Nutrisi — Zat makanan penting yang diserap akar untuk membantu tumbuhan tumbuh sehat.\n\n4. Rindang — Memiliki banyak cabang dan daun lebat sehingga terasa sejuk serta teduh di bawahnya."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Mengapa akar yang kuat harus tumbuh lebih dahulu sebelum tunas menjulang ke atas?\n\n2. Pelajaran atau keterampilan apa yang sekarang sedang kamu latih dengan sabar? Langkah kecil apa yang akan kamu lakukan setiap hari?\n\nIngatlah selalu: latihan hari ini adalah akar untuk keberhasilanmu esok hari!"
+      }
     ]
   },
   {
@@ -157,16 +409,44 @@
     "title": "Kamus Mini Unggah-Ungguh Jawa",
     "author": "Pak Slamet",
     "category": "Bahasa Jawa",
+    "shelf_category": "bahasa_jawa",
     "grade_range": "Kelas 3–6",
     "cover_key": "cover_unggah_ungguh",
     "accent_color": "#78350F",
     "summary": "Buku saku menyenangkan untuk mengenal sapaan, kata terima kasih, dan contoh kalimat Ngoko serta Krama dalam kehidupan sehari-hari.",
     "pages": [
-      "Unggah-ungguh adalah tata krama atau sopan santun dalam berbahasa dan bersikap di budaya Jawa. Saat berbicara dengan teman sebaya yang sudah akrab, kita biasanya memakai ragam Ngoko. Namun, saat berbicara kepada orang tua, guru, atau yang lebih tua, kita memakai ragam Krama.",
-      "Mari kita hafalkan beberapa pasangan kata sederhana! \"Mangan\" (makan) menjadi \"dhahar\" untuk orang tua, \"turu\" (tidur) menjadi \"sare\", dan \"lunga\" (pergi) menjadi \"tindak\". Sedangkan kata \"omah\" (rumah) berubah menjadi \"griya\" atau \"dalem\" yang terdengar lebih halus.",
-      "Saat bertemu guru di halaman sekolah, sapalah dengan senyum ramah: \"Sugeng enjang, Pak Guru\" di pagi hari atau \"Sugeng siyang, Bu Guru\" di siang hari. Jangan lupa mengucapkan \"Matur nuwun\" saat ditolong, serta \"Nyuwun pangapunten\" ketika tidak sengaja melakukan kesalahan.",
-      "Ketika hendak lewat di depan orang yang sedang duduk atau berbincang, biasakan menundukkan badan sedikit sambil berkata pelan, \"Ndherek langkung, Pak/Bu.\" Sikap kecil seperti itu tidak sulit dilakukan, tetapi langsung membuat suasana sekolah terasa hangat dan penuh rasa hormat.",
-      "Belajar unggah-ungguh bukan untuk membuat kita kaku, melainkan agar hati kita lebih peka menghargai orang lain. Cobalah mempraktikkan satu kalimat Krama setiap hari di rumah maupun di kelas. Bahasa yang santun adalah cerminan budi pekerti anak Indonesia yang luhur."
+      {
+        "title": "Bab 1: Apa Itu Unggah-Ungguh?",
+        "content": "Suatu pagi di teras ruang guru, Tika bertanya dengan penuh rasa ingin tahu, \"Pak Slamet, mengapa saat berbicara dengan nenek, nada suara dan kata-kata Ibu terdengar berbeda dari saat berbicara dengan adikku?\"\n\nPak Slamet tersenyum hangat. \"Itu namanya unggah-ungguh, Tika! Dalam budaya Jawa, unggah-ungguh adalah tata krama atau sopan santun dalam berbahasa maupun bersikap.\"\n\nDengan mengetahui kapan memilih kata yang tepat, kita sedang menunjukkan rasa hormat dan kasih sayang kepada lawan bicara kita."
+      },
+      {
+        "title": "Bab 2: Ngoko untuk Teman, Krama untuk Orang Tua",
+        "content": "Bahasa Jawa memiliki tingkatan yang ramah dan teratur. Saat berbincang santai dengan teman sebaya yang sudah akrab, kita biasanya menggunakan ragam Ngoko. Sementara itu, ketika berbicara kepada orang tua, guru, atau orang yang lebih tua, kita menggunakan ragam Krama agar terdengar lebih halus dan santun.\n\nYuk, kita hafalkan beberapa pasangan kata penting sehari-hari!\n\n• \"Mangan\" (makan) → \"Dhahar\" untuk orang tua/guru, \"Nedha\" untuk diri sendiri.\n• \"Turu\" (tidur) → \"Sare\" untuk orang tua/guru, \"Tilem\" untuk diri sendiri.\n• \"Lunga\" (pergi) → \"Tindak\" untuk orang tua/guru, \"Kesah\" untuk diri sendiri.\n• \"Omah\" (rumah) → \"Griya\" atau \"Dalem\"."
+      },
+      {
+        "title": "Bab 3: Sapaan Hangat di Halaman Sekolah",
+        "content": "Pagi hari saat memasuki gerbang sekolah, cobalah menyapa guru dengan senyum tulus. \"Sugeng enjang, Pak Guru!\" di pagi hari, atau \"Sugeng siyang, Bu Guru!\" saat matahari sudah tinggi. Jika bertemu di sore hari, kita mengucapkan \"Sugeng sonten!\"\n\nJangan lupakan dua kata ajaib yang membuat siapa saja merasa dihargai:\n\n• \"Matur nuwun\" — terima kasih ketika ditolong atau diberi sesuatu.\n• \"Nyuwun pangapunten\" — mohon maaf saat tidak sengaja melakukan kesalahan.\n\nPak Slamet tertawa kecil. \"Kata-kata ini ringan diucapkan, tapi berat manfaatnya bagi kerukunan kita!\""
+      },
+      {
+        "title": "Bab 4: Sopan Lewat dan Berbicara Halus",
+        "content": "Unggah-ungguh juga tampak dari gerak tubuh kita. Saat hendak berjalan melewati orang tua atau guru yang sedang duduk berbincang, biasakan menundukkan badan sedikit dengan tangan lurus ke bawah sambil berkata pelan, \"Ndherek langkung, Pak/Bu.\"\n\nContoh kalimat pendek yang bisa langsung dipakai:\n\n• Ngoko: \"Aku arep mulih.\"\n• Krama: \"Kula badhe wangsul.\" (Saya hendak pulang.)\n\n• Ngoko: \"Bapak wis teka?\"\n• Krama: \"Bapak sampun rawuh?\" (Apakah Bapak sudah datang?)"
+      },
+      {
+        "title": "Bab 5: Latihan Kecil di Rumah dan Kelas",
+        "content": "Belajar unggah-ungguh tidak perlu menunggu hafal semua kamus dalam satu malam. Kuncinya adalah membiasakan diri dari hal kecil yang paling sering kita ucapkan setiap hari.\n\n\"Pak, boleh saya mulai dari mengucapkan sugeng enjang dan matur nuwun setiap hari?\" tanya Tika semangat.\n\n\"Bagus sekali!\" jawab Pak Slamet. \"Kalau besok kamu mencoba satu kalimat Krama baru di rumah, lama-lama lidahmu akan terbiasa. Ingat, bahasa yang santun adalah cerminan budi pekerti anak Indonesia yang luhur.\""
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Unggah-ungguh bukan aturan yang membuat kita kaku atau takut berbicara, melainkan panduan untuk menjadikan hati kita lebih peka menghargai orang lain. Cara kita berbicara menunjukkan bagaimana kita menghormati orang tua, guru, dan teman.\n\nMerawat bahasa daerah seperti Bahasa Jawa juga berarti ikut melestarikan kekayaan budaya warisan leluhur kita."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Unggah-ungguh — Tata krama atau aturan sopan santun dalam bertutur kata dan bertingkah laku di budaya Jawa.\n\n2. Ngoko — Ragam bahasa Jawa akrab yang biasa digunakan kepada teman sebaya atau yang lebih muda.\n\n3. Krama — Ragam bahasa Jawa halus yang digunakan sebagai tanda hormat kepada orang tua atau guru.\n\n4. Ndherek langkung — Ungkapan sopan yang berarti 'numpang lewat' ketika melintas di depan orang lain."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Kapan sebaiknya kita menggunakan ragam bahasa Ngoko, dan kapan sebaiknya menggunakan ragam Krama?\n\n2. Pilih satu ungkapan Krama dari buku ini yang akan kamu praktikkan hari ini saat pulang sekolah kepada orang tua atau guru!\n\nLatih bersama teman sebangkumu: ucapkan 'sugeng enjang', 'matur nuwun', dan 'nyuwun pangapunten' sambil tersenyum ramah!"
+      }
     ]
   },
   {
@@ -174,16 +454,44 @@
     "title": "Sehat Itu Hebat: Gizi Seimbang",
     "author": "dr. Nadia Putri",
     "category": "Kesehatan",
+    "shelf_category": "sains",
     "grade_range": "Kelas 2–6",
     "cover_key": "cover_gizi_seimbang",
     "accent_color": "#BE123C",
     "summary": "Mengenal isi piring bergizi, manfaat air putih, dan kebiasaan makan sehat supaya tubuh kuat, bugar, serta mudah berkonsentrasi saat belajar.",
     "pages": [
-      "Tubuh kita bekerja keras setiap hari untuk bermain, berlari, membaca, dan memikirkan soal matematika. Supaya tidak cepat lemas, tubuh memerlukan bahan bakar terbaik dari makanan bergizi seimbang. Jangan lupa sarapan sebelum berangkat sekolah agar otak siap fokus di kelas!",
-      "Di dalam satu piring makan sehat atau panduan Isi Piringku, setengah bagian diisi sayur dan buah warna-warni. Sayur bayam, wortel, brokoli, pisang, dan pepaya kaya vitamin serta serat yang membantu pencernaan lancar dan menjaga daya tahan tubuh dari penyakit.",
-      "Setengah bagian piring lainnya berisi makanan pokok sebagai sumber tenaga—seperti nasi, jagung, kentang, atau ubi—ditambah lauk pauk berprotein. Telur, ikan, ayam, tahu, dan tempe sangat berguna untuk membantu pertumbuhan otot, tulang, serta kecerdasan otak.",
-      "Jangan lupa minum air putih secara teratur, sekitar enam sampai delapan gelas sehari, terutama setelah berolahraga di lapangan. Kurangi minuman yang terlalu manis dan jajanan kemasan berpewarna mencolok agar gigi tetap sehat dan energi tubuh tidak cepat turun.",
-      "Selain makan teratur, cuci tangan dengan sabun sebelum makan dan sesudah bermain. Lengkapi pula dengan tidur cukup setiap malam supaya badan segar keesokan harinya. Ingat, tubuh yang sehat adalah modal utama untuk meraih cita-cita tinggi!"
+      {
+        "title": "Bab 1: Sarapan Pagi Sebelum ke Sekolah",
+        "content": "Bel istirahat baru saja berbunyi, tetapi Rafi sudah duduk lemas di kursinya sambil memegangi perut. \"Aduh, dr. Nadia, kepalaku agak pusing saat mengerjakan soal pecahan tadi,\" katanya pelan.\n\nDokter Nadia yang sedang berkunjung untuk penyuluhan kesehatan di sekolah pun bertanya lembut, \"Apakah tadi pagi Rafi sempat sarapan sebelum berangkat?\"\n\nRafi nyengir malu lalu menggeleng. \"Tubuh kita seperti kendaraan, Nak,\" jelas dr. Nadia. \"Untuk berlari, bermain, dan berpikir tajam di kelas, kita butuh bahan bakar terbaik dari makanan bergizi seimbang sejak pagi hari!\""
+      },
+      {
+        "title": "Bab 2: Setengah Piring untuk Sayur dan Buah",
+        "content": "Di depan kelas, dr. Nadia menunjukkan gambar piring besar yang disebut panduan Isi Piringku. \"Coba lihat, separuh bagian piring kita sebaiknya diisi oleh sayur dan buah warna-warni!\" ujarnya ceria.\n\nSayuran hijau seperti bayam dan brokoli, wortel berwarna oranye, serta buah pisang, pepaya, dan jeruk menyimpan banyak vitamin, mineral, dan serat. Semua zat ini membantu pencernaan tetap lancar dan memperkuat daya tahan tubuh agar kita tidak mudah terserang flu atau batuk."
+      },
+      {
+        "title": "Bab 3: Sumber Tenaga dan Lauk Berprotein",
+        "content": "Lalu, apa isi setengah bagian piring lainnya? dr. Nadia menunjuk bagian makanan pokok dan lauk pauk. \"Makanan pokok seperti nasi, jagung, kentang, atau ubi adalah sumber tenaga utama supaya kamu tidak cepat mengantuk saat belajar.\"\n\nDi sebelahnya ada lauk pauk berprotein, misalnya telur, ikan, daging ayam, tahu, dan tempe. Protein berperan seperti tukang bangunan bagi tubuh: membantu pertumbuhan otot, menguatkan tulang, serta menjaga kesehatan otak selama masa pertumbuhan siswa SD."
+      },
+      {
+        "title": "Bab 4: Air Putih dan Kebiasaan Cerdas Memilih Jajanan",
+        "content": "Selain makanan, tubuh kita juga terdiri dari banyak air. Minumlah air putih secara teratur, sekitar enam sampai delapan gelas sehari, terutama setelah berolahraga di lapangan sekolah atau saat cuaca terasa panas.\n\n\"Bolehkah kami jajan minuman warna-warni di luar gerbang?\" tanya Sinta.\n\n\"Sesekali tentu perlu hati-hati,\" jawab dr. Nadia ramah. \"Usahakan kurangi minuman yang terlalu manis dan jajanan kemasan berpewarna mencolok agar gigi tidak mudah berlubang serta energi tubuh tidak cepat turun. Membawa bekal dari rumah jauh lebih sehat dan hemat!\""
+      },
+      {
+        "title": "Bab 5: Tangan Bersih dan Tidur yang Cukup",
+        "content": "Menjaga tubuh tetap hebat tidak berhenti di meja makan saja. Biasakan mencuci tangan menggunakan sabun dan air mengalir sebelum makan, sesudah bermain, dan setelah dari kamar mandi agar kuman tidak ikut masuk ke perut.\n\nLengkapi pula dengan tidur cukup sekitar sembilan sampai sepuluh jam setiap malam supaya badan segar dan siap menerima pelajaran esok pagi. Rafi pun bertepuk tangan senang. \"Besok aku pasti sarapan dulu dan bawa botol air putih sendiri!\""
+      },
+      {
+        "title": "Intisari",
+        "content": "Makanan bergizi seimbang membantu tubuh tumbuh kuat, bugar, dan mudah berkonsentrasi di kelas. Pedoman Isi Piringku mengajak kita mengisi setengah piring dengan sayur dan buah, serta setengahnya lagi dengan makanan pokok dan lauk berprotein.\n\nKebiasaan minum cukup air putih, membatasi jajanan terlalu manis, mencuci tangan dengan sabun, dan tidur teratur adalah kunci utama menjaga kesehatan pelajar setiap hari."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Gizi seimbang — Susunan makanan harian yang mengandung semua zat yang dibutuhkan tubuh dalam jumlah yang tepat.\n\n2. Serat — Bagian penting dari sayur dan buah yang membantu pencernaan tetap sehat dan lancar.\n\n3. Protein — Zat pembangun tubuh yang membantu pertumbuhan otot, tulang, serta kecerdasan otak.\n\n4. Daya tahan tubuh — Kemampuan alami tubuh untuk melindungi diri dari serangan kuman dan penyakit."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Coba ingat menu makan siangmu kemarin. Apakah sudah memenuhi panduan Isi Piringku (makanan pokok, lauk berprotein, sayur, dan buah)?\n\n2. Mengapa kita sebaiknya membawa botol air putih sendiri ke sekolah dan mengurangi minuman terlalu manis?\n\nBuatlah janji sehat bersama keluargamu untuk selalu sarapan bergizi sebelum berangkat sekolah!"
+      }
     ]
   },
   {
@@ -191,16 +499,44 @@
     "title": "Mengenal Batik Parang & Kawung",
     "author": "Bu Kartika",
     "category": "Budaya",
+    "shelf_category": "sejarah_budaya",
     "grade_range": "Kelas 3–6",
     "cover_key": "cover_batik_parang",
     "accent_color": "#4338CA",
     "summary": "Menyelami keindahan makna dua motif batik klasik Yogyakarta, Parang dan Kawung, yang mengajarkan kegigihan serta hati yang bersih.",
     "pages": [
-      "Setiap hari tertentu, siswa dan guru di Indonesia bangga mengenakan seragam batik yang indah. Batik bukan sekadar hiasan kain, melainkan warisan budaya bangsa yang telah diakui dunia oleh UNESCO. Di Yogyakarta, dua motif klasik yang sangat terkenal adalah Parang dan Kawung.",
-      "Motif Parang memiliki garis miring berulang menyerupai ombak laut yang tak pernah berhenti menghantam karang. Filosofinya sangat bagus bagi pelajar: semangat pantang menyerah, terus belajar memperbaiki diri, dan menjaga hubungan baik agar selalu mengalir harmonis.",
-      "Motif Kawung tampak seperti empat bulatan lonjong yang tersusun rapi menyerupai irisan buah aren atau kolang-kaling. Bentuknya yang seimbang melambangkan hati yang bersih, pengendalian diri, dan kesiapan menjadi orang yang bermanfaat di mana pun kita berada.",
-      "Pada batik tulis tradisional, perajin menggunakan canting berisi malam atau lilin panas untuk menggambar pola dengan penuh ketelitian. Setelah diwarnai dan direbus untuk melepaskan lilinnya, muncullah pola warna cokelat sogan, putih gading, dan biru tua yang memukau.",
-      "Dengan mengenal cerita di balik setiap motif, kita jadi semakin menghargai karya para perajin batik. Suatu saat nanti, kamu pun bisa mencoba menggambar pola Kawung atau Parang sederhana di buku gambar menggunakan pensil dan penggaris. Cinta budaya dimulai dari hal kecil!"
+      {
+        "title": "Bab 1: Hari Batik di Sekolah",
+        "content": "Setiap hari Kamis, halaman sekolah terlihat berwarna-warni karena para siswa dan guru bangga mengenakan seragam batik. Suatu pagi, Bu Kartika mengangkat dua helai kain batik tradisional dari Yogyakarta di depan kelas.\n\n\"Tahukah kalian bahwa batik bukan sekadar hiasan pada kain?\" tanya Bu Kartika. \"Batik adalah warisan budaya luhur bangsa Indonesia yang telah diakui dunia oleh UNESCO.\"\n\nHari ini anak-anak diajak menyelami cerita tersembunyi di balik dua motif klasik paling terkenal dari Yogyakarta, yaitu motif Parang dan motif Kawung."
+      },
+      {
+        "title": "Bab 2: Ombak Pantang Menyerah pada Motif Parang",
+        "content": "Bu Kartika membuka lebar kain pertama yang menampilkan deretan garis miring berulang dan saling menyambung rapi. \"Ini namanya motif Parang,\" jelasnya. \"Bentuknya terinspirasi dari ombak laut selatan yang tidak pernah berhenti menghantam batu karang.\"\n\nLaras mengangguk kagum. \"Berarti garisnya tidak terputus ya, Bu?\"\n\n\"Benar sekali!\" sahut Bu Kartika. \"Filosofinya sangat bagus untuk pelajar: semangat pantang menyerah, terus belajar memperbaiki diri setiap hari, dan menjaga hubungan baik agar selalu mengalir harmonis.\""
+      },
+      {
+        "title": "Bab 3: Hati Bersih pada Motif Kawung",
+        "content": "Selanjutnya, Bu Kartika menunjukkan kain kedua dengan pola simetris yang unik. Tampak empat bulatan lonjong tersusun teratur seperti kelopak bunga di sekeliling satu titik tengah.\n\n\"Mirip irisan kolang-kaling di es campur!\" celetuk Edo yang langsung membuat satu kelas tertawa kecil.\n\n\"Tebakanmu tepat, Edo!\" ujar Bu Kartika gembira. \"Motif Kawung memang menyerupai irisan buah aren atau kolang-kaling. Bentuknya yang seimbang melambangkan hati yang bersih, pengendalian diri, dan keinginan menjadi orang yang bermanfaat di mana pun kita berada.\""
+      },
+      {
+        "title": "Bab 4: Canting, Malam, dan Kesabaran Perajin",
+        "content": "Bagaimana cara kain polos putih berubah menjadi batik yang memukau? Bu Kartika menceritakan proses pembuatan batik tulis tradisional yang penuh ketelatenan.\n\nPara perajin menggunakan alat kecil bernama canting yang diisi malam—yaitu cairan lilin panas—untuk menggambar pola di atas kain dengan tangan yang mantap. Setelah dicelup ke dalam pewarna alami, kain direbus agar lapisan lilinnya terlepas.\n\n\"Barulah muncul perpaduan warna cokelat sogan, putih gading, dan biru tua yang lembut dan sangat berharga,\" tutup Bu Kartika."
+      },
+      {
+        "title": "Bab 5: Menggambar Pola Pertama Kita",
+        "content": "Di akhir pelajaran, setiap siswa mengeluarkan buku gambar, pensil, dan penggaris. Mereka mencoba meniru empat bulatan lonjong motif Kawung serta garis miring berulang motif Parang.\n\n\"Ternyata harus rapi dan sabar agar polanya sejajar,\" gumam Laras sambil tersenyum puas melihat hasil gambarnya.\n\nDengan memahami cerita di balik setiap motif, kita tidak hanya bangga memakai batik, tetapi juga menghargai ketekunan para perajin Indonesia. Cinta budaya selalu dimulai dari langkah sederhana!"
+      },
+      {
+        "title": "Pesan Moral",
+        "content": "Warisan budaya seperti batik menyimpan nasihat kehidupan yang sangat indah. Motif Parang mengajarkan kita agar tidak mudah menyerah saat menghadapi kesulitan, sedangkan motif Kawung mengingatkan pentingnya menjaga kejujuran dan kebersihan hati.\n\nMenghargai karya perajin lokal serta berani mencoba mempelajari seni tradisional adalah cara kita menjaga kebanggaan bangsa Indonesia agar tetap lestari sepanjang masa."
+      },
+      {
+        "title": "Kosakata Baru",
+        "content": "1. Filosofi — Makna mendalam atau ajaran kebijaksanaan yang terkandung di balik suatu simbol atau karya.\n\n2. Canting — Alat kecil dari tembaga dan bambu untuk menorehkan lilin panas saat membuat batik tulis.\n\n3. Malam — Lilin khusus membatik yang digunakan untuk menutup bagian kain agar tidak terkena warna.\n\n4. Sogan — Warna cokelat keemasan khas batik klasik Yogyakarta dan Surakarta yang tampak hangat."
+      },
+      {
+        "title": "Ayo Renungkan!",
+        "content": "1. Apa perbedaan bentuk dan filosofi utama antara motif batik Parang dan motif batik Kawung?\n\n2. Di rumahmu, apakah ada baju atau kain batik? Coba perhatikan motifnya dan ceritakan maknanya atau keindahannya di depan kelas!\n\nAyo bangga mengenakan batik dan menghargai ketekunan para perajin daerah!"
+      }
     ]
   }
 ]

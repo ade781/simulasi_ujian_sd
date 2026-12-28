@@ -309,7 +309,21 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				PosterViewerUI.close()
-				BookReaderUI.open()
+				local shelfAttr = prompt:GetAttribute("ShelfCategory")
+				local category = if type(shelfAttr) == "string" and shelfAttr ~= ""
+					then shelfAttr
+					else nil
+				BookReaderUI.open(category)
+			end
+			return
+		end
+
+		if prompt.Name == "GuestbookPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				PosterViewerUI.close()
+				BookReaderUI.openGuestbook()
 			end
 			return
 		end

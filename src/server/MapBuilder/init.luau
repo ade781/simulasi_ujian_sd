@@ -14,6 +14,7 @@ local InteriorBuilder = require(script.InteriorBuilder)
 local PropBuilder = require(script.PropBuilder)
 local VehicleBuilder = require(script.VehicleBuilder)
 local ExpansionBuilder = require(script.ExpansionBuilder)
+local HorizonBuilder = require(script.HorizonBuilder)
 
 local MapBuilder = {}
 
@@ -63,6 +64,9 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 			ExpansionBuilder.build(expansionFolder, expandedDenah)
 		end
 	end
+
+	local horizonFolder = MapUtils.ensureFolder(root, "Horizon")
+	HorizonBuilder.build(horizonFolder, denah)
 
 	root.Parent = Workspace
 	return root

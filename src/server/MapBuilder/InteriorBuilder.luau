@@ -268,13 +268,18 @@ local SHAF_GOLD = Color3.fromRGB(202, 176, 112)
 local METAL_RACK = Color3.fromRGB(96, 102, 108)
 local SOFA_FABRIC = Color3.fromRGB(76, 106, 92)
 local BOOK_COLORS = {
-	Color3.fromRGB(186, 58, 52),
-	Color3.fromRGB(48, 108, 168),
-	Color3.fromRGB(56, 146, 84),
-	Color3.fromRGB(218, 168, 52),
-	Color3.fromRGB(122, 86, 152),
-	Color3.fromRGB(212, 108, 48),
-	Color3.fromRGB(42, 138, 138),
+	Color3.fromRGB(132, 46, 44), -- Muted burgundy cloth
+	Color3.fromRGB(38, 72, 114), -- Deep navy cloth
+	Color3.fromRGB(48, 98, 66), -- Forest linen
+	Color3.fromRGB(178, 134, 52), -- Warm ochre
+	Color3.fromRGB(92, 68, 108), -- Dusty plum
+	Color3.fromRGB(164, 86, 54), -- Terracotta buckram
+	Color3.fromRGB(44, 102, 106), -- Muted teal
+	Color3.fromRGB(108, 86, 62), -- Cocoa brown
+	Color3.fromRGB(78, 102, 124), -- Slate blue
+	Color3.fromRGB(118, 126, 74), -- Olive cloth
+	Color3.fromRGB(156, 112, 82), -- Warm tan
+	Color3.fromRGB(64, 68, 76), -- Charcoal cloth
 }
 
 local function getFloorY(z: ZoneDef): number
@@ -2262,15 +2267,265 @@ local function buildRuangGuru(parent: Folder, z: ZoneDef)
 	addCeilingLamp(model, "CeilingLamp_E", cx + 1.75, cz, ceilingY - 0.08, 0.45, 26)
 end
 
-local function addBookReaderPrompt(target: BasePart)
+local function addBookReaderPrompt(
+	target: BasePart,
+	actionText: string?,
+	objectText: string?,
+	shelfCategory: string?
+)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "BookReaderPrompt"
-	prompt.ActionText = "Baca Buku"
-	prompt.ObjectText = "Perpustakaan Tunas Ilmu"
-	prompt.RequiresLineOfSight = true
+	prompt.ActionText = actionText or "Baca Buku"
+	prompt.ObjectText = objectText or "Perpustakaan Tunas Ilmu"
+	prompt.RequiresLineOfSight = false
 	prompt.MaxActivationDistance = 9
 	prompt.HoldDuration = 0
+	if shelfCategory and shelfCategory ~= "" then
+		prompt:SetAttribute("ShelfCategory", shelfCategory)
+		target:SetAttribute("ShelfCategory", shelfCategory)
+	end
 	prompt.Parent = target
+end
+
+local BOOK_PAGE_CREAM = Color3.fromRGB(240, 232, 210)
+local BOOK_SPINE_BAND = Color3.fromRGB(236, 224, 188)
+
+local function makeDetailedBookRow(
+	parent: Instance,
+	rowName: string,
+	alongZ: boolean,
+	facing: "East" | "West" | "North" | "South",
+	fixedCoord: number,
+	spanStart: number,
+	spanEnd: number,
+	baseY: number,
+	depthM: number,
+	seed: number
+)
+	local cursor = spanStart
+	local bookIdx = 0
+	local usableLen = spanEnd - spanStart
+	local leanSlotA = 3 + (seed % 3)
+	local leanSlotB = math.max(leanSlotA + 4, 9 + (seed % 2))
+
+	local dirSign = if facing == "East" or facing == "South" then 1 else -1
+
+	while cursor < spanEnd - 0.085 do
+		bookIdx += 1
+		local hHash = (bookIdx * 17 + seed * 31) % 97
+		local wHash = (bookIdx * 23 + seed * 13) % 53
+
+		local thickness = 0.044 + (wHash % 5) * 0.011
+		if cursor + thickness > spanEnd then
+			break
+		end
+		local heightM = 0.23 + (hHash % 6) * 0.022
+		local bookDepth = depthM - 0.035 - ((hHash % 3) * 0.014)
+		local col = BOOK_COLORS[((bookIdx * 3 + seed * 5) % #BOOK_COLORS) + 1]
+		local isLeaning = (bookIdx == leanSlotA or bookIdx == leanSlotB)
+			and usableLen > 1.2
+			and (cursor + thickness + 0.09 < spanEnd)
+		local tiltDeg = if isLeaning then (if bookIdx == leanSlotA then 14 else -13) else 0
+		local tiltRad = math.rad(tiltDeg)
+
+		local posAlong = cursor + thickness / 2
+		if isLeaning then
+			posAlong += 0.022
+		end
+		local protrude = (dirSign * (depthM / 2 - bookDepth / 2))
+			- (dirSign * ((hHash % 3) * 0.008))
+		local centerY = baseY + heightM / 2
+		if isLeaning then
+			centerY = baseY + (heightM / 2) * math.cos(tiltRad)
+		end
+
+		local bookCF: CFrame
+		local bookSize: Vector3
+		local pageCF: CFrame
+		local pageSize: Vector3
+		if alongZ then
+			bookCF = CFrame.new((fixedCoord + protrude) * STUDS, centerY * STUDS, posAlong * STUDS)
+				* CFrame.Angles(tiltRad, 0, 0)
+			bookSize = Vector3.new(bookDepth * STUDS, heightM * STUDS, thickness * STUDS)
+			pageSize = Vector3.new(
+				(bookDepth - 0.022) * STUDS,
+				0.018 * STUDS,
+				math.max(0.03, (thickness - 0.014) * STUDS)
+			)
+			pageCF = bookCF * CFrame.new(0, (heightM / 2 - 0.004) * STUDS, 0)
+		else
+			bookCF = CFrame.new(posAlong * STUDS, centerY * STUDS, (fixedCoord + protrude) * STUDS)
+				* CFrame.Angles(0, 0, tiltRad)
+			bookSize = Vector3.new(thickness * STUDS, heightM * STUDS, bookDepth * STUDS)
+			pageSize = Vector3.new(
+				math.max(0.03, (thickness - 0.014) * STUDS),
+				0.018 * STUDS,
+				(bookDepth - 0.022) * STUDS
+			)
+			pageCF = bookCF * CFrame.new(0, (heightM / 2 - 0.004) * STUDS, 0)
+		end
+
+		local bookPart = MapUtils.makePart(
+			parent,
+			rowName .. "_B" .. tostring(bookIdx),
+			bookSize,
+			bookCF,
+			col,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		bookPart.CastShadow = false
+
+		-- Cream page-block edge peeking cleanly at top of book
+		local pageTop = MapUtils.makePart(
+			parent,
+			rowName .. "_P" .. tostring(bookIdx),
+			pageSize,
+			pageCF,
+			BOOK_PAGE_CREAM,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		pageTop.CastShadow = false
+
+		-- Crisp library spine label strip on alternating books
+		if bookIdx % 2 == 0 then
+			local bandOffsetY = (heightM * 0.16) * STUDS
+			local bandSize: Vector3
+			local bandCF: CFrame
+			if alongZ then
+				bandSize = Vector3.new(
+					0.010 * STUDS,
+					0.032 * STUDS,
+					math.max(0.03, (thickness - 0.012) * STUDS)
+				)
+				bandCF = bookCF
+					* CFrame.new((dirSign * (bookDepth / 2 + 0.002)) * STUDS, bandOffsetY, 0)
+			else
+				bandSize = Vector3.new(
+					math.max(0.03, (thickness - 0.012) * STUDS),
+					0.032 * STUDS,
+					0.010 * STUDS
+				)
+				bandCF = bookCF
+					* CFrame.new(0, bandOffsetY, (dirSign * (bookDepth / 2 + 0.002)) * STUDS)
+			end
+			local bandPart = MapUtils.makePart(
+				parent,
+				rowName .. "_L" .. tostring(bookIdx),
+				bandSize,
+				bandCF,
+				BOOK_SPINE_BAND,
+				SchoolPalette.Materials.Ceramic,
+				false
+			)
+			bandPart.CastShadow = false
+		end
+
+		local gap = if isLeaning then 0.058 elseif bookIdx % 7 == 0 then 0.048 else 0.014
+		cursor += thickness + gap
+	end
+end
+
+local function makeShelfCategorySign(
+	parent: Instance,
+	name: string,
+	centerX: number,
+	centerZ: number,
+	shelfTopY: number,
+	facing: "East" | "West" | "North" | "South",
+	title: string,
+	accentColor: Color3
+)
+	local signW = 1.48
+	local signH = 0.28
+	local signThick = 0.045
+	local signY = shelfTopY + 0.24
+	local alongZ = facing == "East" or facing == "West"
+	local signSize = if alongZ
+		then Vector3.new(signThick * STUDS, signH * STUDS, signW * STUDS)
+		else Vector3.new(signW * STUDS, signH * STUDS, signThick * STUDS)
+
+	local forwardShift = 0.06
+	local sx = centerX
+	local sz = centerZ
+	local normalFace = Enum.NormalId.Front
+	if facing == "East" then
+		sx += forwardShift
+		normalFace = Enum.NormalId.Right
+	elseif facing == "West" then
+		sx -= forwardShift
+		normalFace = Enum.NormalId.Left
+	elseif facing == "North" then
+		sz -= forwardShift
+		normalFace = Enum.NormalId.Front
+	elseif facing == "South" then
+		sz += forwardShift
+		normalFace = Enum.NormalId.Back
+	end
+
+	local board = MapUtils.makePart(
+		parent,
+		name,
+		signSize,
+		CFrame.new(sx * STUDS, signY * STUDS, sz * STUDS),
+		SchoolPalette.Interior.DeskDarkWood,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+
+	-- Accent top trim strip
+	local trimSize = if alongZ
+		then Vector3.new((signThick + 0.015) * STUDS, 0.04 * STUDS, (signW + 0.04) * STUDS)
+		else Vector3.new((signW + 0.04) * STUDS, 0.04 * STUDS, (signThick + 0.015) * STUDS)
+	MapUtils.makePart(
+		parent,
+		name .. "_Trim",
+		trimSize,
+		CFrame.new(sx * STUDS, (signY + signH / 2 + 0.015) * STUDS, sz * STUDS),
+		accentColor,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- Two neat brass mounting rods anchoring signboard onto the top of the bookshelf
+	for _, off in ipairs({ -signW * 0.34, signW * 0.34 }) do
+		local rx = if alongZ then sx else sx + off
+		local rz = if alongZ then sz + off else sz
+		MapUtils.makePart(
+			parent,
+			name .. "_Rod",
+			Vector3.new(0.025 * STUDS, 0.14 * STUDS, 0.025 * STUDS),
+			CFrame.new(rx * STUDS, (shelfTopY + 0.07) * STUDS, rz * STUDS),
+			Color3.fromRGB(72, 74, 78),
+			SchoolPalette.Materials.Iron,
+			false
+		)
+	end
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "CategoryGui"
+	gui.Face = normalFace
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 96
+	gui.LightInfluence = 0.25
+	gui.Parent = board
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.fromScale(1, 1)
+	bg.BackgroundColor3 = accentColor
+	bg.BorderSizePixel = 0
+	bg.Parent = gui
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(0.94, 0.84)
+	label.Position = UDim2.fromScale(0.03, 0.08)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBlack
+	label.Text = title
+	label.TextColor3 = Color3.fromRGB(252, 250, 244)
+	label.TextScaled = true
+	label.Parent = bg
 end
 
 local function buildBookshelf(
@@ -2282,77 +2537,140 @@ local function buildBookshelf(
 	z2: number,
 	floorY: number,
 	facing: "East" | "West" | "North" | "South",
-	withBookPrompt: boolean?
+	categoryLabel: string?,
+	categoryKey: string?,
+	accentColor: Color3?
 ): Model
 	local model = Instance.new("Model")
 	model.Name = name
 	model.Parent = parent
+	if categoryKey and categoryKey ~= "" then
+		model:SetAttribute("ShelfCategory", categoryKey)
+	end
 
 	local wood = SchoolPalette.Interior.DeskDarkWood
+	local darkBack = Color3.fromRGB(72, 48, 28)
 	local mat = SchoolPalette.Materials.Wood
 	local h = 2.02
-
-	local framePart = MapUtils.makeBoxM(model, "Frame", x1, z1, x2, z2, floorY, h, wood, mat, true)
-	if withBookPrompt then
-		addBookReaderPrompt(framePart)
-	end
-	-- Shelves & colorful book clusters protruding slightly toward the room interior
-	local shelfLevels = { 0.14, 0.58, 1.02, 1.46 }
+	local plankT = 0.045
+	local sideT = 0.05
 	local alongZ = facing == "East" or facing == "West"
-	for sIdx, level in ipairs(shelfLevels) do
-		local bookBaseY = floorY + level
-		if alongZ then
-			local len = z2 - z1 - 0.16
-			local segs = 6
-			local segLen = len / segs
-			local bx1 = if facing == "East" then x1 + 0.06 else x1 - 0.02
-			local bx2 = if facing == "East" then x2 + 0.02 else x2 - 0.06
-			for i = 1, segs do
-				local bz1 = z1 + 0.08 + (i - 1) * segLen + 0.015
-				local bz2 = bz1 + segLen - 0.03
-				local bh = 0.24 + ((i + sIdx) % 3) * 0.04
-				local col = BOOK_COLORS[((i * 2 + sIdx) % #BOOK_COLORS) + 1]
-				MapUtils.makeBoxM(
-					model,
-					"Books_" .. tostring(sIdx) .. "_" .. tostring(i),
-					bx1,
-					bz1,
-					bx2,
-					bz2,
-					bookBaseY,
-					bh,
-					col,
-					SchoolPalette.Materials.Ceramic,
-					false
-				)
-			end
-		else
-			local len = x2 - x1 - 0.16
-			local segs = 6
-			local segLen = len / segs
-			local bz1 = if facing == "North" then z1 - 0.02 else z1 + 0.06
-			local bz2 = if facing == "North" then z2 - 0.06 else z2 + 0.02
-			for i = 1, segs do
-				local bx1 = x1 + 0.08 + (i - 1) * segLen + 0.015
-				local bx2 = bx1 + segLen - 0.03
-				local bh = 0.24 + ((i + sIdx) % 3) * 0.04
-				local col = BOOK_COLORS[((i * 3 + sIdx) % #BOOK_COLORS) + 1]
-				MapUtils.makeBoxM(
-					model,
-					"Books_" .. tostring(sIdx) .. "_" .. tostring(i),
-					bx1,
-					bz1,
-					bx2,
-					bz2,
-					bookBaseY,
-					bh,
-					col,
-					SchoolPalette.Materials.Ceramic,
-					false
-				)
-			end
-		end
+
+	-- Outer recessed back panel acts as main solid collision & prompt anchor
+	local backThick = 0.045
+	local backX1, backX2, backZ1, backZ2 = x1, x2, z1, z2
+	if facing == "East" then
+		backX2 = x1 + backThick
+	elseif facing == "West" then
+		backX1 = x2 - backThick
+	elseif facing == "North" then
+		backZ1 = z2 - backThick
+	else
+		backZ2 = z1 + backThick
 	end
+	local framePart = MapUtils.makeBoxM(
+		model,
+		"BackPanel",
+		backX1,
+		backZ1,
+		backX2,
+		backZ2,
+		floorY,
+		h,
+		darkBack,
+		mat,
+		true
+	)
+
+	-- Invisible snug collider across full bookshelf footprint for accurate walking collision
+	local collider =
+		MapUtils.makeBoxM(model, "Frame", x1, z1, x2, z2, floorY, h, wood, mat, true, 1)
+	collider.CastShadow = false
+
+	-- Left/Right end cheeks + plinth base + crown top
+	if alongZ then
+		MapUtils.makeBoxM(model, "SideA", x1, z1, x2, z1 + sideT, floorY, h, wood, mat, false)
+		MapUtils.makeBoxM(model, "SideB", x1, z2 - sideT, x2, z2, floorY, h, wood, mat, false)
+	else
+		MapUtils.makeBoxM(model, "SideA", x1, z1, x1 + sideT, z2, floorY, h, wood, mat, false)
+		MapUtils.makeBoxM(model, "SideB", x2 - sideT, z1, x2, z2, floorY, h, wood, mat, false)
+	end
+	MapUtils.makeBoxM(model, "BasePlinth", x1, z1, x2, z2, floorY, 0.11, wood, mat, false)
+	MapUtils.makeBoxM(
+		model,
+		"TopCrown",
+		x1 - (if alongZ then 0.02 else 0),
+		z1 - (if alongZ then 0 else 0.02),
+		x2 + (if alongZ then 0.02 else 0),
+		z2 + (if alongZ then 0 else 0.02),
+		floorY + h - 0.06,
+		0.06,
+		wood,
+		mat,
+		false
+	)
+
+	-- Shelf divider planks and varied standing books
+	local shelfLevels = { 0.12, 0.56, 1.00, 1.44 }
+	local seedBase = 0
+	for idx = 1, #name do
+		seedBase += string.byte(name, idx) * idx
+	end
+
+	local shelfDepth = (if alongZ then (x2 - x1) else (z2 - z1)) - backThick - 0.03
+	local fixedCoord = if facing == "East"
+		then x1 + backThick + shelfDepth / 2 + 0.01
+		elseif facing == "West" then x2 - backThick - shelfDepth / 2 - 0.01
+		elseif facing == "North" then z2 - backThick - shelfDepth / 2 - 0.01
+		else z1 + backThick + shelfDepth / 2 + 0.01
+	local spanStart = (if alongZ then z1 else x1) + sideT + 0.04
+	local spanEnd = (if alongZ then z2 else x2) - sideT - 0.04
+
+	for sIdx, level in ipairs(shelfLevels) do
+		if sIdx > 1 then
+			MapUtils.makeBoxM(
+				model,
+				"ShelfPlank_" .. tostring(sIdx),
+				x1,
+				z1,
+				x2,
+				z2,
+				floorY + level - plankT,
+				plankT,
+				wood,
+				mat,
+				false
+			)
+		end
+		makeDetailedBookRow(
+			model,
+			"Row" .. tostring(sIdx),
+			alongZ,
+			facing,
+			fixedCoord,
+			spanStart,
+			spanEnd,
+			floorY + level,
+			shelfDepth,
+			seedBase + sIdx * 7
+		)
+	end
+
+	-- Hanging category signboard above shelf + interactive BookReaderPrompt
+	if categoryLabel and categoryLabel ~= "" then
+		makeShelfCategorySign(
+			model,
+			"CategorySign",
+			(x1 + x2) / 2,
+			(z1 + z2) / 2,
+			floorY + h,
+			facing,
+			categoryLabel,
+			accentColor or Color3.fromRGB(36, 98, 62)
+		)
+		addBookReaderPrompt(framePart, "Pilih Buku: " .. categoryLabel, categoryLabel, categoryKey)
+	end
+
 	return model
 end
 
@@ -3120,6 +3438,464 @@ local function buildRuangAlatLab(parent: Instance, mt: any, floorY: number, ceil
 	addCeilingLamp(labModel, "CeilingLamp_Lab", cxLab, czLab, ceilingY - 0.08, 0.50, 22)
 end
 
+local function makeLibraryReadingChair(
+	parent: Instance,
+	name: string,
+	cxM: number,
+	czM: number,
+	floorY: number,
+	faceDir: Vector3,
+	seatHeightM: number
+)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local wood = SchoolPalette.Interior.ChairDarkWood
+	local mat = SchoolPalette.Materials.Wood
+	local w = 0.42
+	local d = 0.40
+	local flat = Vector3.new(faceDir.X, 0, faceDir.Z).Unit
+	local right = Vector3.new(-flat.Z, 0, flat.X)
+	local baseCF = CFrame.fromMatrix(
+		Vector3.new(cxM * STUDS, floorY * STUDS, czM * STUDS),
+		right,
+		Vector3.new(0, 1, 0),
+		-flat
+	)
+
+	-- Real Seat instance so players can comfortably sit and read
+	local seat = Instance.new("Seat")
+	seat.Name = "SeatPlank"
+	seat.Size = Vector3.new(w * STUDS, 0.04 * STUDS, d * STUDS)
+	seat.CFrame = baseCF * CFrame.new(0, (seatHeightM - 0.02) * STUDS, 0)
+	seat.Anchored = true
+	seat.CanCollide = true
+	seat.Color = wood
+	seat.Material = mat
+	seat.TopSurface = Enum.SurfaceType.Smooth
+	seat.BottomSurface = Enum.SurfaceType.Smooth
+	seat.Parent = model
+
+	local sitPrompt = Instance.new("ProximityPrompt")
+	sitPrompt.Name = "SitReadPrompt"
+	sitPrompt.ActionText = "Duduk & Baca"
+	sitPrompt.ObjectText = "Kursi Baca"
+	sitPrompt.MaxActivationDistance = 7
+	sitPrompt.RequiresLineOfSight = false
+	sitPrompt.HoldDuration = 0
+	sitPrompt.Parent = seat
+
+	-- Soft muted sage fabric seat pad
+	MapUtils.makePart(
+		model,
+		"SeatPad",
+		Vector3.new((w - 0.05) * STUDS, 0.026 * STUDS, (d - 0.05) * STUDS),
+		baseCF * CFrame.new(0, (seatHeightM + 0.012) * STUDS, 0),
+		Color3.fromRGB(112, 148, 114),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+
+	local lx = (w / 2 - 0.035) * STUDS
+	local lz = (d / 2 - 0.035) * STUDS
+	for _, sx in ipairs({ -lx, lx }) do
+		for _, sz in ipairs({ -lz, lz }) do
+			MapUtils.makePart(
+				model,
+				"Leg",
+				Vector3.new(0.04 * STUDS, (seatHeightM - 0.02) * STUDS, 0.04 * STUDS),
+				baseCF * CFrame.new(sx, ((seatHeightM - 0.02) / 2) * STUDS, sz),
+				wood,
+				mat,
+				true
+			)
+		end
+	end
+
+	local backH = 0.36
+	for _, sx in ipairs({ -lx, lx }) do
+		MapUtils.makePart(
+			model,
+			"BackPost",
+			Vector3.new(0.04 * STUDS, backH * STUDS, 0.04 * STUDS),
+			baseCF * CFrame.new(sx, (seatHeightM + backH / 2) * STUDS, lz),
+			wood,
+			mat,
+			false
+		)
+	end
+	MapUtils.makePart(
+		model,
+		"BackSlat",
+		Vector3.new((w - 0.04) * STUDS, 0.14 * STUDS, 0.03 * STUDS),
+		baseCF * CFrame.new(0, (seatHeightM + backH - 0.09) * STUDS, lz),
+		wood,
+		mat,
+		false
+	)
+end
+
+local function buildPojokBaca(parent: Instance, floorY: number)
+	local corner = Instance.new("Model")
+	corner.Name = "PojokBaca"
+	corner.Parent = parent
+
+	-- Placed cleanly in the open SE corner (clear of Table 4, Bookshelf_E3, and RuangAlatLab!)
+	local mx1, mx2 = -3.95, -1.95
+	local mz1, mz2 = 19.60, 21.55
+	local matCX = (mx1 + mx2) / 2
+	local matCZ = (mz1 + mz2) / 2
+
+	-- Woven cream-green floor mat
+	MapUtils.makeBoxM(
+		corner,
+		"MatBorder",
+		mx1,
+		mz1,
+		mx2,
+		mz2,
+		floorY,
+		0.018,
+		Color3.fromRGB(84, 134, 88),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	MapUtils.makeBoxM(
+		corner,
+		"MatCenter",
+		mx1 + 0.12,
+		mz1 + 0.12,
+		mx2 - 0.12,
+		mz2 - 0.12,
+		floorY + 0.004,
+		0.018,
+		Color3.fromRGB(234, 224, 198),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	for sIdx = 1, 5 do
+		local sz = mz1 + 0.28 + (sIdx - 1) * 0.34
+		MapUtils.makeBoxM(
+			corner,
+			"MatStripe_" .. tostring(sIdx),
+			mx1 + 0.14,
+			sz,
+			mx2 - 0.14,
+			sz + 0.07,
+			floorY + 0.007,
+			0.017,
+			if sIdx % 2 == 0 then Color3.fromRGB(168, 196, 154) else Color3.fromRGB(214, 200, 168),
+			SchoolPalette.Materials.Carpet,
+			false
+		)
+	end
+
+	-- 4 soft rounded reading cushions (real Seat instances!)
+	local cushionSpecs = {
+		{ x = mx1 + 0.48, z = mz1 + 0.48, col = Color3.fromRGB(108, 152, 108) },
+		{ x = mx2 - 0.48, z = mz1 + 0.48, col = Color3.fromRGB(196, 154, 78) },
+		{ x = mx1 + 0.48, z = mz2 - 0.48, col = Color3.fromRGB(86, 138, 146) },
+		{ x = mx2 - 0.48, z = mz2 - 0.48, col = Color3.fromRGB(186, 108, 86) },
+	}
+	for cIdx, cSpec in ipairs(cushionSpecs) do
+		local toCenter = Vector3.new(matCX - cSpec.x, 0, matCZ - cSpec.z).Unit
+		local right = Vector3.new(-toCenter.Z, 0, toCenter.X)
+		local seatCF = CFrame.fromMatrix(
+			Vector3.new(cSpec.x * STUDS, (floorY + 0.085) * STUDS, cSpec.z * STUDS),
+			right,
+			Vector3.new(0, 1, 0),
+			-toCenter
+		)
+
+		local cushionSeat = Instance.new("Seat")
+		cushionSeat.Name = "CushionSeat_" .. tostring(cIdx)
+		cushionSeat.Size = Vector3.new(0.58 * STUDS, 0.14 * STUDS, 0.58 * STUDS)
+		cushionSeat.CFrame = seatCF
+		cushionSeat.Anchored = true
+		cushionSeat.CanCollide = true
+		cushionSeat.Transparency = 1
+		cushionSeat.TopSurface = Enum.SurfaceType.Smooth
+		cushionSeat.BottomSurface = Enum.SurfaceType.Smooth
+		cushionSeat.Parent = corner
+
+		local sitPrompt = Instance.new("ProximityPrompt")
+		sitPrompt.Name = "SitReadPrompt"
+		sitPrompt.ActionText = "Duduk & Baca"
+		sitPrompt.ObjectText = "Bantal Pojok Baca"
+		sitPrompt.MaxActivationDistance = 7
+		sitPrompt.RequiresLineOfSight = false
+		sitPrompt.HoldDuration = 0
+		sitPrompt.Parent = cushionSeat
+
+		-- Puffy rounded cylinder body + piped center button
+		local puff = makeCylinderM(
+			corner,
+			"CushionPuff_" .. tostring(cIdx),
+			Vector3.new(cSpec.x, floorY + 0.08, cSpec.z),
+			0.14,
+			0.62,
+			CFrame.Angles(0, 0, math.rad(90)),
+			cSpec.col,
+			SchoolPalette.Materials.Carpet,
+			false
+		)
+		puff.CastShadow = true
+		local button = makeCylinderM(
+			corner,
+			"CushionButton_" .. tostring(cIdx),
+			Vector3.new(cSpec.x, floorY + 0.155, cSpec.z),
+			0.025,
+			0.12,
+			CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(246, 238, 214),
+			SchoolPalette.Materials.Carpet,
+			false
+		)
+		button.CastShadow = false
+	end
+
+	-- Tiny wooden tray + 2 picture books in the center of the mat
+	MapUtils.makePart(
+		corner,
+		"CenterTray",
+		Vector3.new(0.50 * STUDS, 0.06 * STUDS, 0.42 * STUDS),
+		CFrame.new(matCX * STUDS, (floorY + 0.05) * STUDS, matCZ * STUDS),
+		SchoolPalette.Interior.DeskDarkWood,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makePart(
+		corner,
+		"CenterBook_1",
+		Vector3.new(0.28 * STUDS, 0.032 * STUDS, 0.22 * STUDS),
+		CFrame.new((matCX - 0.04) * STUDS, (floorY + 0.095) * STUDS, (matCZ - 0.02) * STUDS)
+			* CFrame.Angles(0, math.rad(14), 0),
+		Color3.fromRGB(164, 86, 54),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	MapUtils.makePart(
+		corner,
+		"CenterBook_2",
+		Vector3.new(0.25 * STUDS, 0.028 * STUDS, 0.20 * STUDS),
+		CFrame.new((matCX + 0.03) * STUDS, (floorY + 0.126) * STUDS, (matCZ + 0.03) * STUDS)
+			* CFrame.Angles(0, math.rad(-18), 0),
+		Color3.fromRGB(48, 98, 66),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+
+	-- Low miniature forward-facing children's picture-book rack below South window sill (0.95 m)
+	local rackX1, rackX2 = -3.75, -2.15
+	local rackZ1, rackZ2 = 21.72, 22.14
+	local rackCX = (rackX1 + rackX2) / 2
+	local rackWood = Color3.fromRGB(178, 134, 82)
+	local rackPart = MapUtils.makeBoxM(
+		corner,
+		"MiniPictureBookRack",
+		rackX1,
+		rackZ1,
+		rackX2,
+		rackZ2,
+		floorY,
+		0.76,
+		rackWood,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	addBookReaderPrompt(rackPart, "Pilih Buku: Pojok Baca", "Rak Buku Anak")
+
+	-- Sloped front face trim & 2 forward-facing picture book ledges
+	for tIdx, tierY in ipairs({ 0.22, 0.48 }) do
+		MapUtils.makeBoxM(
+			corner,
+			"RackLedge_" .. tostring(tIdx),
+			rackX1 + 0.05,
+			rackZ1 - 0.06,
+			rackX2 - 0.05,
+			rackZ1 + 0.02,
+			floorY + tierY,
+			0.035,
+			SchoolPalette.Interior.DeskDarkWood,
+			SchoolPalette.Materials.Wood,
+			false
+		)
+		for bIdx = 1, 5 do
+			local bx = rackX1 + 0.18 + (bIdx - 1) * 0.30
+			local bColor = BOOK_COLORS[((bIdx * 2 + tIdx * 3) % #BOOK_COLORS) + 1]
+			MapUtils.makePart(
+				corner,
+				"PicBook_" .. tostring(tIdx) .. "_" .. tostring(bIdx),
+				Vector3.new(0.22 * STUDS, 0.24 * STUDS, 0.028 * STUDS),
+				CFrame.new(bx * STUDS, (floorY + tierY + 0.14) * STUDS, (rackZ1 - 0.03) * STUDS)
+					* CFrame.Angles(math.rad(-12), 0, 0),
+				bColor,
+				SchoolPalette.Materials.Ceramic,
+				false
+			)
+		end
+	end
+
+	-- Cheerful header plaque on the miniature rack
+	MapUtils.makeSign(
+		corner,
+		"PojokBacaSign",
+		Vector3.new(1.24 * STUDS, 0.18 * STUDS, 0.035 * STUDS),
+		CFrame.new(rackCX * STUDS, (floorY + 0.85) * STUDS, (rackZ1 + 0.18) * STUDS),
+		Color3.fromRGB(54, 118, 72),
+		Color3.fromRGB(252, 248, 232),
+		"POJOK BACA",
+		Enum.NormalId.Front,
+		Enum.Font.GothamBlack
+	)
+end
+
+local function buildGuestbookProps(
+	parent: Instance,
+	deskCX: number,
+	deskCZ: number,
+	deskTopY: number
+)
+	local ledgerModel = Instance.new("Model")
+	ledgerModel.Name = "BukuTamuLedger"
+	ledgerModel.Parent = parent
+
+	-- Open hardcover ledger base facing South toward librarian / tilted slightly for visitors
+	local cover = MapUtils.makePart(
+		ledgerModel,
+		"LedgerCover",
+		Vector3.new(0.62 * STUDS, 0.026 * STUDS, 0.42 * STUDS),
+		CFrame.new((deskCX - 0.18) * STUDS, (deskTopY + 0.013) * STUDS, (deskCZ - 0.02) * STUDS)
+			* CFrame.Angles(0, math.rad(-8), 0),
+		Color3.fromRGB(118, 36, 36),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	local guestPrompt = Instance.new("ProximityPrompt")
+	guestPrompt.Name = "GuestbookPrompt"
+	guestPrompt.ActionText = "Buku Tamu & Sirkulasi"
+	guestPrompt.ObjectText = "Meja Pustakawan"
+	guestPrompt.MaxActivationDistance = 9
+	guestPrompt.RequiresLineOfSight = false
+	guestPrompt.HoldDuration = 0
+	guestPrompt.Parent = cover
+
+	-- Left & right cream open pages
+	for _, side in ipairs({ -1, 1 }) do
+		local page = MapUtils.makePart(
+			ledgerModel,
+			if side < 0 then "LeftPage" else "RightPage",
+			Vector3.new(0.285 * STUDS, 0.022 * STUDS, 0.375 * STUDS),
+			cover.CFrame
+				* CFrame.new((side * 0.145) * STUDS, 0.020 * STUDS, 0)
+				* CFrame.Angles(0, 0, math.rad(-side * 4)),
+			BOOK_PAGE_CREAM,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		local pGui = Instance.new("SurfaceGui")
+		pGui.Face = Enum.NormalId.Top
+		pGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		pGui.PixelsPerStud = 120
+		pGui.LightInfluence = 0.35
+		pGui.Parent = page
+
+		local header = Instance.new("TextLabel")
+		header.Size = UDim2.fromScale(0.9, 0.22)
+		header.Position = UDim2.fromScale(0.05, 0.05)
+		header.BackgroundTransparency = 1
+		header.Font = Enum.Font.GothamBold
+		header.Text = if side < 0 then "BUKU TAMU" else "SIRKULASI"
+		header.TextColor3 = Color3.fromRGB(78, 52, 34)
+		header.TextScaled = true
+		header.Parent = pGui
+
+		for lineIdx = 1, 5 do
+			local rule = Instance.new("Frame")
+			rule.Size = UDim2.fromScale(0.84, 0.02)
+			rule.Position = UDim2.fromScale(0.08, 0.28 + lineIdx * 0.115)
+			rule.BackgroundColor3 = Color3.fromRGB(186, 174, 152)
+			rule.BorderSizePixel = 0
+			rule.Parent = pGui
+		end
+	end
+
+	-- Red ribbon bookmark down the center gutter
+	MapUtils.makePart(
+		ledgerModel,
+		"BookmarkRibbon",
+		Vector3.new(0.022 * STUDS, 0.014 * STUDS, 0.44 * STUDS),
+		cover.CFrame * CFrame.new(0, 0.028 * STUDS, 0.02 * STUDS),
+		Color3.fromRGB(172, 42, 42),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+
+	-- Ink stamp pad & wooden handle stamp beside the ledger
+	local padX = deskCX + 0.34
+	local padZ = deskCZ - 0.04
+	MapUtils.makePart(
+		ledgerModel,
+		"StampPadCase",
+		Vector3.new(0.18 * STUDS, 0.03 * STUDS, 0.13 * STUDS),
+		CFrame.new(padX * STUDS, (deskTopY + 0.015) * STUDS, padZ * STUDS),
+		Color3.fromRGB(54, 58, 66),
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	MapUtils.makePart(
+		ledgerModel,
+		"StampPadInk",
+		Vector3.new(0.15 * STUDS, 0.012 * STUDS, 0.10 * STUDS),
+		CFrame.new(padX * STUDS, (deskTopY + 0.032) * STUDS, padZ * STUDS),
+		Color3.fromRGB(32, 46, 108),
+		SchoolPalette.Materials.Carpet,
+		false
+	)
+	MapUtils.makePart(
+		ledgerModel,
+		"StampBase",
+		Vector3.new(0.09 * STUDS, 0.035 * STUDS, 0.06 * STUDS),
+		CFrame.new((padX + 0.18) * STUDS, (deskTopY + 0.018) * STUDS, padZ * STUDS),
+		Color3.fromRGB(68, 72, 78),
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	makeCylinderM(
+		ledgerModel,
+		"StampHandle",
+		Vector3.new(padX + 0.18, deskTopY + 0.075, padZ),
+		0.09,
+		0.038,
+		CFrame.Angles(0, 0, math.rad(90)),
+		SchoolPalette.Interior.DeskDarkWood,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+
+	-- Neat stack of returned library books on East corner of desk
+	for bIdx, bSpec in ipairs({
+		{ w = 0.28, d = 0.21, col = Color3.fromRGB(38, 72, 114), yaw = 6 },
+		{ w = 0.26, d = 0.19, col = Color3.fromRGB(48, 98, 66), yaw = -8 },
+		{ w = 0.24, d = 0.18, col = Color3.fromRGB(178, 134, 52), yaw = 4 },
+	}) do
+		MapUtils.makePart(
+			ledgerModel,
+			"ReturnBook_" .. tostring(bIdx),
+			Vector3.new(bSpec.w * STUDS, 0.036 * STUDS, bSpec.d * STUDS),
+			CFrame.new(
+				(deskCX + 0.68) * STUDS,
+				(deskTopY + 0.018 + (bIdx - 1) * 0.036) * STUDS,
+				(deskCZ + 0.06) * STUDS
+			) * CFrame.Angles(0, math.rad(bSpec.yaw), 0),
+			bSpec.col,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+	end
+end
+
 local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	local model = makeRoomModel(parent, z.id)
 	local mt = z.meters
@@ -3182,9 +3958,11 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		westWinCenterZ - 1.35,
 		floorY,
 		"East",
-		false
+		"CERITA RAKYAT",
+		"cerita_rakyat",
+		Color3.fromRGB(15, 118, 110)
 	)
-	-- Relocated Bookshelf_W2 placed cleanly along the North exterior wall of RuangAlatLab facing North
+	-- Relocated shelf cleanly along the North exterior wall of RuangAlatLab facing North
 	buildBookshelf(
 		model,
 		"Bookshelf_N_Lab",
@@ -3194,20 +3972,24 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		mt.z_max - 4.32,
 		floorY,
 		"North",
-		false
+		"FIKSI & CERPEN",
+		"fiksi",
+		Color3.fromRGB(180, 83, 9)
 	)
 
-	-- 1 centered bookshelf on the South wall BETWEEN RuangAlatLab East wall and the East South window
+	-- South shelf BETWEEN RuangAlatLab East wall and the East South window
 	buildBookshelf(
 		model,
-		"Bookshelf_S_Center",
+		"Bookshelf_S1",
 		cx - 1.32,
 		zInnerMax - 0.48,
 		cx + 1.32,
 		zInnerMax - 0.06,
 		floorY,
 		"North",
-		false
+		"SAINS & IPAS",
+		"sains",
+		Color3.fromRGB(29, 78, 216)
 	)
 
 	-- 3 tall wooden bookshelves along the SOLID East wall (facing West, away from glass)
@@ -3220,7 +4002,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		zInnerMin + 3.95,
 		floorY,
 		"West",
-		true
+		"SEJARAH & BUDAYA",
+		"sejarah_budaya",
+		Color3.fromRGB(153, 27, 27)
 	)
 	buildBookshelf(
 		model,
@@ -3231,7 +4015,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		zInnerMin + 6.35,
 		floorY,
 		"West",
-		true
+		"BAHASA JAWA",
+		"bahasa_jawa",
+		Color3.fromRGB(120, 53, 15)
 	)
 	buildBookshelf(
 		model,
@@ -3242,19 +4028,21 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		zInnerMin + 8.75,
 		floorY,
 		"West",
-		false
+		"KOLEKSI UMUM",
+		nil,
+		Color3.fromRGB(48, 98, 66)
 	)
 
 	-- Enclosed Ruang Alat Lab in SW corner of Perpustakaan Tunas Ilmu
 	buildRuangAlatLab(model, mt, floorY, ceilingY)
 
-	-- Rich literacy displays on clear wall sections (with interactive MadingPrompt on MadingLiterasi)
+	-- Rich literacy displays raised cleanly above hanging shelf category signboards
 	makeStudentWorkBoard(
 		model,
 		"MadingLiterasi",
-		Vector3.new(cx, floorY + 2.52, zInnerMax - 0.08),
+		Vector3.new(cx, floorY + 2.80, zInnerMax - 0.08),
 		2.50,
-		0.92,
+		0.72,
 		Vector3.new(0, 0, -1),
 		"MADING LITERASI & RESENSI SISWA",
 		{ "Cerita Rakyat", "Dongeng", "Puisi", "Resensi Buku", "Fabel", "Komik Edu" },
@@ -3264,9 +4052,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	makeDecorativePoster(
 		model,
 		"PosterJendelaDunia",
-		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 2.95),
+		Vector3.new(xInnerMax - 0.07, floorY + 2.84, zInnerMin + 2.95),
 		1.45,
-		0.68,
+		0.56,
 		Vector3.new(-1, 0, 0),
 		Color3.fromRGB(254, 246, 212),
 		Color3.fromRGB(36, 92, 48),
@@ -3276,9 +4064,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	makeDecorativePoster(
 		model,
 		"PosterPohonLiterasi",
-		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 5.35),
+		Vector3.new(xInnerMax - 0.07, floorY + 2.84, zInnerMin + 5.35),
 		1.45,
-		0.68,
+		0.56,
 		Vector3.new(-1, 0, 0),
 		Color3.fromRGB(232, 248, 232),
 		Color3.fromRGB(32, 102, 48),
@@ -3288,9 +4076,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	makeDecorativePoster(
 		model,
 		"PosterBukuFavorit",
-		Vector3.new(xInnerMax - 0.07, floorY + 2.58, zInnerMin + 7.75),
+		Vector3.new(xInnerMax - 0.07, floorY + 2.84, zInnerMin + 7.75),
 		1.45,
-		0.68,
+		0.56,
 		Vector3.new(-1, 0, 0),
 		Color3.fromRGB(228, 244, 254),
 		Color3.fromRGB(26, 72, 128),
@@ -3300,9 +4088,9 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	makeDecorativePoster(
 		model,
 		"PosterAturanPerpus",
-		Vector3.new(xInnerMin + 0.07, floorY + 2.56, zInnerMin + 1.55),
+		Vector3.new(xInnerMin + 0.07, floorY + 2.82, zInnerMin + 1.55),
 		1.12,
-		0.72,
+		0.58,
 		Vector3.new(1, 0, 0),
 		Color3.fromRGB(252, 238, 232),
 		Color3.fromRGB(122, 48, 42),
@@ -3310,12 +4098,12 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		"• Tenang & Rapi\n• Kembalikan Buku ke Rak"
 	)
 
-	-- 4 low wooden reading tables arranged cleanly around RuangAlatLab with wide East doorway aisle
+	-- 4 low wooden reading tables positioned cleanly to open space for the SE Pojok Baca corner
 	local tableSpecs = {
-		{ x = mt.x_min + 3.45, z = zInnerMin + 2.74, hasPrompt = true },
-		{ x = cx + 1.58, z = zInnerMin + 2.84, hasPrompt = true },
-		{ x = cx + 1.58, z = zInnerMin + 5.19, hasPrompt = false },
-		{ x = cx + 1.58, z = zInnerMin + 7.49, hasPrompt = false },
+		{ x = mt.x_min + 3.40, z = zInnerMin + 2.74, hasPrompt = true },
+		{ x = cx + 0.935, z = zInnerMin + 2.84, hasPrompt = true },
+		{ x = cx + 0.935, z = zInnerMin + 5.14, hasPrompt = true },
+		{ x = cx + 0.935, z = zInnerMin + 7.39, hasPrompt = true },
 	}
 	for tIdx, spec in ipairs(tableSpecs) do
 		local tableCX = spec.x
@@ -3335,7 +4123,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			true
 		)
 		if spec.hasPrompt then
-			addBookReaderPrompt(tablePart)
+			addBookReaderPrompt(tablePart, "Pilih Buku", "Meja Baca")
 		end
 		for _, lx in ipairs({ tableCX - 0.74, tableCX + 0.70 }) do
 			for _, lz in ipairs({ tz - 0.38, tz + 0.34 }) do
@@ -3354,7 +4142,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 				)
 			end
 		end
-		-- Small open book prop on table
+		-- Small hardcover book prop with cream pages on table
 		MapUtils.makeBoxM(
 			model,
 			tName .. "_Book",
@@ -3368,8 +4156,21 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			SchoolPalette.Materials.Ceramic,
 			false
 		)
-		-- 4 low reading chairs around each table
-		makeChair(
+		MapUtils.makeBoxM(
+			model,
+			tName .. "_BookPages",
+			tableCX - 0.14,
+			tz - 0.10,
+			tableCX + 0.14,
+			tz + 0.10,
+			floorY + 0.60,
+			0.015,
+			BOOK_PAGE_CREAM,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		-- 4 interactive reading chairs (Seat + SitReadPrompt) around each table
+		makeLibraryReadingChair(
 			model,
 			tName .. "_ChairN1",
 			tableCX - 0.42,
@@ -3378,7 +4179,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			Vector3.new(0, 0, 1),
 			0.34
 		)
-		makeChair(
+		makeLibraryReadingChair(
 			model,
 			tName .. "_ChairN2",
 			tableCX + 0.42,
@@ -3387,7 +4188,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			Vector3.new(0, 0, 1),
 			0.34
 		)
-		makeChair(
+		makeLibraryReadingChair(
 			model,
 			tName .. "_ChairS1",
 			tableCX - 0.42,
@@ -3396,7 +4197,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 			Vector3.new(0, 0, -1),
 			0.34
 		)
-		makeChair(
+		makeLibraryReadingChair(
 			model,
 			tName .. "_ChairS2",
 			tableCX + 0.42,
@@ -3407,12 +4208,17 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		)
 	end
 
+	-- Cozy Pojok Baca lesehan reading corner in sunlit SE area
+	buildPojokBaca(model, floorY)
+
 	-- Circulation desk cleanly inside North-East area (clear of North doorway)
 	local deskX1 = xInnerMax - 2.95
 	local deskX2 = xInnerMax - 1.05
 	local deskZ1 = zInnerMin + 0.65
 	local deskZ2 = zInnerMin + 1.25
-	local circDesk = MapUtils.makeBoxM(
+	local deskCX = (deskX1 + deskX2) / 2
+	local deskCZ = (deskZ1 + deskZ2) / 2
+	MapUtils.makeBoxM(
 		model,
 		"CirculationDesk",
 		deskX1,
@@ -3425,26 +4231,22 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Wood,
 		true
 	)
-	addBookReaderPrompt(circDesk)
+	buildGuestbookProps(model, deskCX, deskCZ, floorY + 0.90)
 	MapUtils.makeSign(
 		model,
 		"LibrarySign",
 		Vector3.new(1.50 * STUDS, 0.36 * STUDS, 0.04 * STUDS),
-		CFrame.new(
-			((deskX1 + deskX2) / 2) * STUDS,
-			(floorY + 0.56) * STUDS,
-			(deskZ1 - 0.02) * STUDS
-		),
+		CFrame.new(deskCX * STUDS, (floorY + 0.56) * STUDS, (deskZ1 - 0.02) * STUDS),
 		SchoolPalette.Interior.LibraryWallLimeGreen,
 		Color3.fromRGB(248, 250, 246),
 		"PERPUSTAKAAN\nTUNAS ILMU",
 		Enum.NormalId.Front,
 		Enum.Font.GothamBold
 	)
-	makeChair(
+	makeLibraryReadingChair(
 		model,
 		"LibrarianChair",
-		(deskX1 + deskX2) / 2,
+		deskCX,
 		deskZ2 + 0.38,
 		floorY,
 		Vector3.new(0, 0, -1),

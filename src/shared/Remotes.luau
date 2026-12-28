@@ -13,6 +13,11 @@ local NAMES = table.freeze({
 	GetReport = "GetReport",
 	SavePreferences = "SavePreferences",
 	ExamNotice = "ExamNotice",
+	PickupBook = "PickupBook",
+	MarkBookRead = "MarkBookRead",
+	ToggleBookmark = "ToggleBookmark",
+	GetLibraryState = "GetLibraryState",
+	SignGuestbook = "SignGuestbook",
 })
 
 export type RemoteSet = {
@@ -23,6 +28,11 @@ export type RemoteSet = {
 	GetReport: RemoteFunction,
 	SavePreferences: RemoteFunction,
 	ExamNotice: RemoteEvent,
+	PickupBook: RemoteEvent,
+	MarkBookRead: RemoteEvent,
+	ToggleBookmark: RemoteEvent,
+	GetLibraryState: RemoteFunction,
+	SignGuestbook: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -90,6 +100,11 @@ local function ensureAll(): RemoteSet
 		GetReport = ensureRemoteFunction(folder, NAMES.GetReport),
 		SavePreferences = ensureRemoteFunction(folder, NAMES.SavePreferences),
 		ExamNotice = ensureRemoteEvent(folder, NAMES.ExamNotice),
+		PickupBook = ensureRemoteEvent(folder, NAMES.PickupBook),
+		MarkBookRead = ensureRemoteEvent(folder, NAMES.MarkBookRead),
+		ToggleBookmark = ensureRemoteEvent(folder, NAMES.ToggleBookmark),
+		GetLibraryState = ensureRemoteFunction(folder, NAMES.GetLibraryState),
+		SignGuestbook = ensureRemoteFunction(folder, NAMES.SignGuestbook),
 	}
 end
 
@@ -109,6 +124,11 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		GetReport = waitForRemoteFunction(folderInst, NAMES.GetReport, timeout),
 		SavePreferences = waitForRemoteFunction(folderInst, NAMES.SavePreferences, timeout),
 		ExamNotice = waitForRemoteEvent(folderInst, NAMES.ExamNotice, timeout),
+		PickupBook = waitForRemoteEvent(folderInst, NAMES.PickupBook, timeout),
+		MarkBookRead = waitForRemoteEvent(folderInst, NAMES.MarkBookRead, timeout),
+		ToggleBookmark = waitForRemoteEvent(folderInst, NAMES.ToggleBookmark, timeout),
+		GetLibraryState = waitForRemoteFunction(folderInst, NAMES.GetLibraryState, timeout),
+		SignGuestbook = waitForRemoteFunction(folderInst, NAMES.SignGuestbook, timeout),
 	}
 end
 

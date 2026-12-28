@@ -5226,12 +5226,12 @@ local function configureLightingAndStreaming(): ()
 	pcall(function()
 		local atm = Instance.new("Atmosphere")
 		atm.Name = "NeighborhoodMorningAtmosphere"
-		atm.Density = 0.26
-		atm.Offset = 0.15
-		atm.Color = Color3.fromRGB(205, 224, 242)
-		atm.Decay = Color3.fromRGB(190, 206, 220)
+		atm.Density = 0.32
+		atm.Offset = 0.13
+		atm.Color = Color3.fromRGB(202, 222, 240)
+		atm.Decay = Color3.fromRGB(188, 206, 224)
 		atm.Glare = 0.15
-		atm.Haze = 1.1
+		atm.Haze = 1.72
 		atm.Parent = Lighting
 	end)
 

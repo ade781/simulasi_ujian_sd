@@ -12,6 +12,7 @@ local ReportService = require(Services:WaitForChild("ReportService"))
 local ExamService = require(Services:WaitForChild("ExamService"))
 local NpcService = require(Services:WaitForChild("NpcService"))
 local VehicleService = require(Services:WaitForChild("VehicleService"))
+local LibraryService = require(Services:WaitForChild("LibraryService"))
 
 -- 1. Ensure RemoteFunctions / RemoteEvents exist
 local remotes = Remotes.ensureAll()
@@ -24,6 +25,7 @@ ReportService.init(remotes)
 ExamService.init(ReportService, remotes)
 NpcService.init(mapRoot)
 VehicleService.init(mapRoot)
+LibraryService.init(remotes, mapRoot)
 
 -- 4. Safely load and start Phase 8 ambient/environment services if present
 local function startOptionalService(moduleName: string, ...: any)

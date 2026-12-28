@@ -24,27 +24,27 @@ local KEY_EARLY: LightingKeyframe = {
 	brightness = 1.75,
 	ambient = Color3.fromRGB(108, 118, 126),
 	outdoorAmbient = Color3.fromRGB(134, 148, 162),
-	density = 0.28,
-	offset = 0.16,
-	haze = 1.25,
+	density = 0.34,
+	offset = 0.14,
+	haze = 1.85,
 }
 
 local KEY_MID: LightingKeyframe = {
 	brightness = 1.95,
 	ambient = Color3.fromRGB(116, 126, 134),
 	outdoorAmbient = Color3.fromRGB(146, 160, 172),
-	density = 0.23,
+	density = 0.31,
 	offset = 0.12,
-	haze = 0.95,
+	haze = 1.65,
 }
 
 local KEY_LATE: LightingKeyframe = {
 	brightness = 2.15,
 	ambient = Color3.fromRGB(122, 132, 140),
 	outdoorAmbient = Color3.fromRGB(156, 168, 180),
-	density = 0.2,
-	offset = 0.09,
-	haze = 0.8,
+	density = 0.29,
+	offset = 0.1,
+	haze = 1.45,
 }
 
 local AtmosphereService = {}
@@ -77,8 +77,8 @@ local function getOrCreateAtmosphere(): Atmosphere
 	end
 	local atm = Instance.new("Atmosphere")
 	atm.Name = ATMOSPHERE_NAME
-	atm.Color = Color3.fromRGB(205, 224, 242)
-	atm.Decay = Color3.fromRGB(190, 206, 220)
+	atm.Color = Color3.fromRGB(202, 222, 240)
+	atm.Decay = Color3.fromRGB(188, 206, 224)
 	atm.Glare = 0.15
 	atm.Parent = Lighting
 	return atm
