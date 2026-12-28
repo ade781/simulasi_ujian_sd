@@ -29,6 +29,7 @@ Seluruh **183 aset 2D** (32 sampul buku, 7 mading, 27 karya siswa, 36 poster, 11
 - **Icon (`512×512`):** `assets/store_listing/icon_512x512.png`
 - **Thumbnail 1 (`1920×1080`):** `assets/store_listing/thumb_1_courtyard_1920x1080.png`
 - **Thumbnail 2 (`1920×1080`):** `assets/store_listing/thumb_2_classroom_library_1920x1080.png`
+- **Thumbnail 3 (`1920×1080`):** `assets/store_listing/thumb_3_perpustakaan_1920x1080.png`
 
 ## 4 Klik Terakhir yang Wajib Dilakukan Manual
 
