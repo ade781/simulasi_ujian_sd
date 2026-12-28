@@ -27,10 +27,12 @@ type VehicleState = {
 	rayParams: RaycastParams,
 }
 
-local STEP_INTERVAL = 1 / 30
-local RAY_ORIGIN_UP = 3.2
-local RAY_LENGTH = 9.5
+local RAY_ORIGIN_UP = 4.0
+local RAY_LENGTH = 12.0
 local FALL_RESET_Y = -30
+local GROUND_DEADBAND = 0.03
+local GROUND_DAMPING = 7.0
+local MAX_VERTICAL_SPEED = 7.5
 
 local HEADLIGHT_ON = Color3.fromRGB(255, 248, 222)
 local HEADLIGHT_OFF = Color3.fromRGB(214, 206, 178)
@@ -38,7 +40,6 @@ local HEADLIGHT_OFF = Color3.fromRGB(214, 206, 178)
 local registeredModels: { [Model]: boolean } = {}
 local activeVehicles: { [Model]: VehicleState } = {}
 local heartbeatConn: RBXScriptConnection? = nil
-local accumulator = 0
 
 local function setLightsActive(state: VehicleState, active: boolean)
 	if state.headlightBeam then
@@ -96,15 +97,18 @@ local function stepVehicle(state: VehicleState, dt: number)
 	-- Forward direction in Roblox (-Z local forward)
 	local forward = Vector3.new(-math.sin(state.yaw), 0, -math.cos(state.yaw))
 
-	-- Ground-hugging raycast (follows 0.40 m gate ramp cleanly without bouncing/sinking!)
+	-- Ground-hugging raycast (critically damped every frame to follow 0.40 m gate ramp smoothly without bouncing!)
 	local origin = chassis.Position + Vector3.new(0, RAY_ORIGIN_UP, 0)
 	local result = Workspace:Raycast(origin, Vector3.new(0, -RAY_LENGTH, 0), state.rayParams)
 	local vy = 0
 	if result then
 		local targetY = result.Position.Y + state.wheelOffsetY
-		vy = math.clamp((targetY - chassis.Position.Y) * 16, -24, 20)
+		local dy = targetY - chassis.Position.Y
+		if math.abs(dy) > GROUND_DEADBAND then
+			vy = math.clamp(dy * GROUND_DAMPING, -MAX_VERTICAL_SPEED, MAX_VERTICAL_SPEED)
+		end
 	else
-		vy = -18
+		vy = -MAX_VERTICAL_SPEED
 	end
 
 	state.driveVelocity.VectorVelocity = forward * state.currentSpeed + Vector3.new(0, vy, 0)
@@ -116,17 +120,21 @@ local function stepVehicle(state: VehicleState, dt: number)
 	state.upright.CFrame = CFrame.Angles(0, state.yaw, 0) * CFrame.Angles(0, 0, roll)
 end
 
+local function snapToGround(state: VehicleState)
+	local chassis = state.chassis
+	local origin = chassis.Position + Vector3.new(0, RAY_ORIGIN_UP, 0)
+	local result = Workspace:Raycast(origin, Vector3.new(0, -RAY_LENGTH, 0), state.rayParams)
+	local targetY = if result then (result.Position.Y + state.wheelOffsetY) else chassis.Position.Y
+	chassis.CFrame = CFrame.new(chassis.Position.X, targetY, chassis.Position.Z)
+		* CFrame.Angles(0, state.yaw, 0)
+end
+
 local function ensureHeartbeat()
 	if heartbeatConn ~= nil then
 		return
 	end
 	heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
-		accumulator += dt
-		if accumulator < STEP_INTERVAL then
-			return
-		end
-		local stepDt = math.min(accumulator, 0.1)
-		accumulator = 0
+		local stepDt = math.min(dt, 0.05)
 
 		if next(activeVehicles) == nil then
 			if heartbeatConn then
@@ -271,12 +279,10 @@ local function registerVehicle(model: Model)
 			chassisInst.AssemblyLinearVelocity = Vector3.zero
 			chassisInst.AssemblyAngularVelocity = Vector3.zero
 
-			-- Snap upright cleanly at current parked spot
-			local pos = chassisInst.Position
-			chassisInst.CFrame = CFrame.new(pos) * CFrame.Angles(0, state.yaw, 0)
-			chassisInst.Anchored = true
-
+			-- Snap upright cleanly onto ground at current parked spot
 			rayParams.FilterDescendantsInstances = { model }
+			snapToGround(state)
+			chassisInst.Anchored = true
 			setLightsActive(state, false)
 			if prompt then
 				prompt.Enabled = true
@@ -284,7 +290,9 @@ local function registerVehicle(model: Model)
 		end
 	end)
 
-	-- Keep parked vehicle safely anchored & lights dimmed on initial boot
+	-- Keep parked vehicle safely grounded, anchored & lights dimmed on initial boot
+	chassisInst.CanCollide = false
+	snapToGround(state)
 	setLightsActive(state, false)
 	chassisInst.Anchored = true
 end

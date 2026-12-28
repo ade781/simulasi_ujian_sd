@@ -4547,43 +4547,43 @@ end
 local function buildSouthNeighborhood(parent: Folder, bounds: LayoutBounds): ()
 	local folder = MapUtils.ensureFolder(parent, "NeighborhoodSouth")
 
-	-- South-West lush rural kebun plot between irrigation ditch and southern neighbor houses
+	-- South-West side directly south of SD: NO buildings! Pure green kebun & rural open land matching user report
 	local kebunZ1 = bounds.ditchZ2 + 0.25
-	local kebunZ2 = kebunZ1 + 6.4
+	local kebunZ2 = 63.0
 	MapUtils.makeBoxM(
 		folder,
 		"KebunSelatanBarat",
-		bounds.schoolXMin + 0.5,
+		bounds.schoolXMin - 1.5,
 		kebunZ1,
-		bounds.roadX1 - 0.85,
+		bounds.roadX1 - 0.75,
 		kebunZ2,
 		GROUND_Y - 0.02,
 		0.08,
-		SchoolPalette.Surroundings.SawahGreenDeep,
+		SchoolPalette.Surroundings.SawahGreenYoung,
 		SchoolPalette.Materials.Grass,
 		true
 	)
+	-- Subtle agricultural plot strips south of SD
+	for i = 0, 2 do
+		local pz1 = kebunZ1 + 1.5 + i * 9.5
+		MapUtils.makeBoxM(
+			folder,
+			"PetakKebunSelatan_" .. tostring(i + 1),
+			bounds.schoolXMin + 0.8,
+			pz1,
+			bounds.roadX1 - 2.2,
+			pz1 + 7.2,
+			GROUND_Y + 0.06,
+			0.03,
+			if i % 2 == 0
+				then SchoolPalette.Surroundings.SawahGreenDeep
+				else SchoolPalette.Surroundings.SawahGreenYoung,
+			SchoolPalette.Materials.Grass,
+			false
+		)
+	end
 
-	-- 2 South-West neighbor houses (West of road, z = 38 .. 63 m)
-	buildKampungHouse(folder, "SouthWestHouse_1", -19.5, 38.2, -6.4, 48.4, GROUND_Y, {
-		roofType = "limasan",
-		ridgeAlongZ = true,
-		facing = "E",
-		wallColor = PALETTE_EXTRA.HouseWallWhite,
-		withYardWall = true,
-		withMotorbike = true,
-	})
-	buildKampungHouse(folder, "SouthWestHouse_2", -20.2, 51.2, -6.8, 61.8, GROUND_Y, {
-		roofType = "gable",
-		ridgeAlongZ = true,
-		facing = "E",
-		wallColor = SchoolPalette.Surroundings.HouseWallCream,
-		roofColor = PALETTE_EXTRA.HouseRoofAged,
-		withYardWall = true,
-		withClothesline = true,
-	})
-
-	-- 2 South-East kampung homes replacing deleted Masjid Darussalam (East of road, z = 35.5 .. 61.5 m)
+	-- 2 South-East kampung homes (East of road, z = 35.5 .. 61.5 m)
 	buildKampungHouse(folder, "SouthEastKampung_1", 7.5, 35.6, 18.6, 46.6, GROUND_Y, {
 		roofType = "limasan",
 		ridgeAlongZ = true,

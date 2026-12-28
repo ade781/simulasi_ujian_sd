@@ -207,7 +207,7 @@ local function createVehicleCore(
 	chassis.Size = chassisSizeM * STUDS
 	chassis.CFrame = chassisCF
 	chassis.Transparency = 1
-	chassis.CanCollide = true
+	chassis.CanCollide = false
 	chassis.Anchored = true
 	chassis.Massless = false
 	chassis.TopSurface = Enum.SurfaceType.Smooth
@@ -1045,6 +1045,8 @@ local function buildBicycle(parent: Instance, spec: BikeSpec): Model
 	local rearZ = if isBmx then 0.45 elseif isMtb then 0.54 else 0.50
 	local chassisOffsetY = wheelR + 0.04
 
+	local saddleY = if isBmx then 0.70 elseif isMtb then 0.84 else 0.76
+	-- Align seat so avatar pelvis rests directly on top of the saddle (account for half VehicleSeat height + slightly back)
 	local model, chassis = createVehicleCore(
 		parent,
 		spec.name,
@@ -1054,7 +1056,7 @@ local function buildBicycle(parent: Instance, spec: BikeSpec): Model
 		origin,
 		chassisOffsetY,
 		Vector3.new(0.42, 0.36, 1.06),
-		Vector3.new(0, if isBmx then 0.72 elseif isMtb then 0.84 else 0.76, 0.18),
+		Vector3.new(0, saddleY - 0.14, 0.24),
 		18,
 		2.5,
 		"Naik Sepeda"
@@ -1409,7 +1411,6 @@ local function buildBicycle(parent: Instance, spec: BikeSpec): Model
 	end
 
 	-- Seat post & saddle + rear red reflector
-	local saddleY = if isBmx then 0.70 elseif isMtb then 0.84 else 0.76
 	makeRigPart(
 		model,
 		chassis,
@@ -1538,9 +1539,10 @@ function VehicleBuilder.build(vehiclesFolder: Folder, denah: any)
 	end
 
 	-- 2. Five extra drivable village motorbikes along road shoulders (clear of poles, trees & fences!)
+	-- Park neatly on the asphalt road edges (NOT on top of neighbor fences!)
 	local roadShoulderY = (jalan.floor_elevation_m or Config.ROAD_ELEVATION_M) + 0.02
-	local eastShoulderX = jalan.meters.x_max + 0.56
-	local westShoulderX = jalan.meters.x_min - 0.65
+	local eastShoulderX = jalan.meters.x_max - 0.58
+	local westShoulderX = jalan.meters.x_min + 0.58
 
 	local villageMotorSpecs: { MotorSpec } = {
 		{
