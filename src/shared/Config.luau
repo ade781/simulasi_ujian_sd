@@ -74,6 +74,11 @@ local Config = {
 		aspdQuestionCount = 35,
 	}),
 
+	PRACTICE_MODE = table.freeze({
+		questionCount = 10,
+		unlimitedTime = true,
+	}),
+
 	ROOM_GRADE_MAP = table.freeze({
 		kelas_1 = 1,
 		kelas_2 = 2,

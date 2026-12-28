@@ -2,6 +2,8 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetIds = require(Shared:WaitForChild("AssetIds"))
@@ -167,6 +169,7 @@ local sessionPanel: Frame? = nil
 local sessionTitleLabel: TextLabel? = nil
 local sessionSubtitleLabel: TextLabel? = nil
 local sessionProgressLabel: TextLabel? = nil
+local sessionProgressBarFill: Frame? = nil
 local sessionTimerFrame: Frame? = nil
 local sessionTimerStroke: UIStroke? = nil
 local sessionTimerLabel: TextLabel? = nil
@@ -203,6 +206,8 @@ local proctorLabel: TextLabel? = nil
 
 local cameraViewportConn: RBXScriptConnection? = nil
 local currentCameraConn: RBXScriptConnection? = nil
+local inputBeganConn: RBXScriptConnection? = nil
+local guiDestroyingConn: RBXScriptConnection? = nil
 
 -- Dynamic text labels updated when textScale changes
 local sessionOptionTextLabels: { TextLabel } = {}
@@ -631,9 +636,18 @@ local function updateSessionProgress(): ()
 	if session == nil then
 		return
 	end
+	local total = #session.questions
 	local answered = countAnswered()
 	if sessionProgressLabel ~= nil then
-		sessionProgressLabel.Text = string.format("Terjawab %d/%d", answered, #session.questions)
+		sessionProgressLabel.Text = string.format("Terjawab %d/%d", answered, total)
+	end
+	if sessionProgressBarFill ~= nil then
+		local ratio = if total > 0 then math.clamp(answered / total, 0, 1) else 0
+		TweenService:Create(
+			sessionProgressBarFill,
+			TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromScale(ratio, 1) }
+		):Play()
 	end
 end
 
@@ -1492,6 +1506,25 @@ local function buildSessionPanel(parent: Instance): Frame
 	headerLine.BackgroundColor3 = Colors.CardBorder
 	headerLine.BorderSizePixel = 0
 	headerLine.Parent = header
+
+	local progressTrack = Instance.new("Frame")
+	progressTrack.Name = "ProgressBarTrack"
+	progressTrack.AnchorPoint = Vector2.new(0, 1)
+	progressTrack.Position = UDim2.new(0, 0, 1, -1)
+	progressTrack.Size = UDim2.new(1, 0, 0, 4)
+	progressTrack.BackgroundColor3 = Colors.SoftBg
+	progressTrack.BorderSizePixel = 0
+	progressTrack.ZIndex = 2
+	progressTrack.Parent = header
+
+	local progressFill = Instance.new("Frame")
+	progressFill.Name = "ProgressBarFill"
+	progressFill.Size = UDim2.fromScale(0, 1)
+	progressFill.BackgroundColor3 = Colors.Green
+	progressFill.BorderSizePixel = 0
+	progressFill.ZIndex = 3
+	progressFill.Parent = progressTrack
+	sessionProgressBarFill = progressFill
 
 	local title = Instance.new("TextLabel")
 	title.Name = "SubjectTitle"
@@ -2748,6 +2781,87 @@ local function ensureGui(): ScreenGui
 	end)
 	bindCameraViewport()
 
+	if inputBeganConn ~= nil then
+		inputBeganConn:Disconnect()
+		inputBeganConn = nil
+	end
+	if guiDestroyingConn ~= nil then
+		guiDestroyingConn:Disconnect()
+		guiDestroyingConn = nil
+	end
+
+	guiDestroyingConn = gui.Destroying:Connect(function()
+		if inputBeganConn ~= nil then
+			inputBeganConn:Disconnect()
+			inputBeganConn = nil
+		end
+		guiDestroyingConn = nil
+	end)
+
+	inputBeganConn = UserInputService.InputBegan:Connect(
+		function(input: InputObject, gameProcessed: boolean)
+			if gameProcessed or UserInputService:GetFocusedTextBox() ~= nil then
+				return
+			end
+			if currentView ~= "session" or sessionPanel == nil or not sessionPanel.Visible then
+				return
+			end
+			local session = currentSession
+			if session == nil or sessionSubmitted then
+				return
+			end
+			if input.UserInputType ~= Enum.UserInputType.Keyboard then
+				return
+			end
+
+			local key = input.KeyCode
+			local optIdx: number? = nil
+			if key == Enum.KeyCode.One or key == Enum.KeyCode.A then
+				optIdx = 1
+			elseif key == Enum.KeyCode.Two or key == Enum.KeyCode.B then
+				optIdx = 2
+			elseif key == Enum.KeyCode.Three or key == Enum.KeyCode.C then
+				optIdx = 3
+			elseif key == Enum.KeyCode.Four or key == Enum.KeyCode.D then
+				optIdx = 4
+			end
+
+			if optIdx ~= nil then
+				local q = session.questions[currentQuestionIndex]
+				if q ~= nil and optIdx <= #q.options then
+					playClick()
+					answers[q.id] = optIdx
+					updateSessionProgress()
+					updateSessionNavStrip()
+					renderCurrentQuestion()
+				end
+			elseif key == Enum.KeyCode.Left then
+				if currentQuestionIndex > 1 then
+					playFlip()
+					currentQuestionIndex -= 1
+					renderCurrentQuestion()
+				end
+			elseif key == Enum.KeyCode.Right then
+				if currentQuestionIndex < #session.questions then
+					playFlip()
+					currentQuestionIndex += 1
+					renderCurrentQuestion()
+				end
+			elseif key == Enum.KeyCode.R then
+				local q = session.questions[currentQuestionIndex]
+				if q ~= nil then
+					playClick()
+					if flagged[q.id] then
+						flagged[q.id] = nil
+					else
+						flagged[q.id] = true
+					end
+					renderCurrentQuestion()
+				end
+			end
+		end
+	)
+
 	return gui
 end
 
@@ -2857,6 +2971,9 @@ function ExamUI.openSession(session: Types.ExamSessionPayload): ()
 	end
 
 	setConfirmingSubmit(false)
+	if sessionProgressBarFill ~= nil then
+		sessionProgressBarFill.Size = UDim2.fromScale(0, 1)
+	end
 	buildSessionNavStrip(#session.questions)
 	renderCurrentQuestion()
 	renderSessionTimer(session.durationSeconds)

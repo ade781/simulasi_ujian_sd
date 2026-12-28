@@ -11,7 +11,7 @@ local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
 
-export type ReportTab = "report" | "stickers" | "settings"
+export type ReportTab = "report" | "stats" | "stickers" | "settings"
 
 export type ReportCallbacks = {
 	onOpenReport: () -> (),
@@ -113,6 +113,12 @@ local statStickersLabel: TextLabel? = nil
 local statAvgLabel: TextLabel? = nil
 local gradeFilterButtons: { [number]: TextButton } = {}
 local scoresScroll: ScrollingFrame? = nil
+
+-- Tab Statistik references
+local statsTotalLabel: TextLabel? = nil
+local statsAvgLabel: TextLabel? = nil
+local statsHighestLabel: TextLabel? = nil
+local statsBarsScroll: ScrollingFrame? = nil
 
 -- Tab Stiker references
 local stickerProgressLabel: TextLabel? = nil
@@ -799,6 +805,201 @@ local function renderStickersTab(): ()
 	updateStickerGridCellSize()
 end
 
+local function renderStatsTab(): ()
+	local data = currentData
+	local scroll = statsBarsScroll
+	if data == nil or scroll == nil then
+		return
+	end
+
+	local allScores = collectSortedScores(data)
+	local totalExams = data.totalExams or 0
+
+	if statsTotalLabel ~= nil then
+		statsTotalLabel.Text = tostring(totalExams)
+	end
+
+	clearDynamicChildren(scroll)
+
+	if #allScores == 0 then
+		if statsAvgLabel ~= nil then
+			statsAvgLabel.Text = "—"
+		end
+		if statsHighestLabel ~= nil then
+			statsHighestLabel.Text = "—"
+		end
+		renderEmptyState(
+			scroll,
+			"Statistik Belum Tersedia",
+			"Belum ada riwayat ujian. Duduk di bangku kelas untuk mulai!"
+		)
+		return
+	end
+
+	local totalSum = 0
+	local highest = 0
+	local bySubject: { [string]: { sum: number, count: number, best: number } } = {}
+
+	for _, entry in ipairs(allScores) do
+		local score = math.clamp(entry.score, 0, 100)
+		totalSum += score
+		if score > highest then
+			highest = score
+		end
+		local bucket = bySubject[entry.subject]
+		if bucket == nil then
+			bucket = { sum = 0, count = 0, best = 0 }
+			bySubject[entry.subject] = bucket
+		end
+		bucket.sum += score
+		bucket.count += 1
+		if score > bucket.best then
+			bucket.best = score
+		end
+	end
+
+	if statsAvgLabel ~= nil then
+		statsAvgLabel.Text = tostring(math.floor(totalSum / #allScores + 0.5))
+	end
+	if statsHighestLabel ~= nil then
+		statsHighestLabel.Text = tostring(math.floor(highest + 0.5))
+	end
+
+	local subjectCodes: { string } = {}
+	for code in pairs(bySubject) do
+		table.insert(subjectCodes, code)
+	end
+	table.sort(subjectCodes, function(a: string, b: string): boolean
+		return getSubjectLabel(a) < getSubjectLabel(b)
+	end)
+
+	local legendCard = Instance.new("Frame")
+	legendCard.Name = "ChartLegend"
+	legendCard.LayoutOrder = 0
+	legendCard.Size = UDim2.new(1, -6, 0, 32)
+	legendCard.BackgroundColor3 = Colors.SurfaceWhite
+	legendCard.BorderSizePixel = 0
+	addCorner(legendCard, 10)
+	addStroke(legendCard, Colors.Border, 1)
+	addPadding(legendCard, 0, 12, 0, 12)
+	legendCard.Parent = scroll
+
+	local legendLayout = Instance.new("UIListLayout")
+	legendLayout.FillDirection = Enum.FillDirection.Horizontal
+	legendLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	legendLayout.Padding = UDim.new(0, 14)
+	legendLayout.Parent = legendCard
+
+	local legendTitle = makeLabel(
+		legendCard,
+		"Skor per Mata Pelajaran (0–100)",
+		12,
+		Colors.TextPrimary,
+		Enum.Font.GothamBold,
+		Enum.TextXAlignment.Left
+	)
+	legendTitle.AutomaticSize = Enum.AutomaticSize.X
+	legendTitle.Size = UDim2.fromScale(0, 1)
+
+	local legendAvg = makeLabel(
+		legendCard,
+		"■ Rata-rata",
+		11,
+		Colors.Primary,
+		Enum.Font.GothamBold,
+		Enum.TextXAlignment.Left
+	)
+	legendAvg.AutomaticSize = Enum.AutomaticSize.X
+	legendAvg.Size = UDim2.fromScale(0, 1)
+
+	local legendBest = makeLabel(
+		legendCard,
+		"▢ Terbaik",
+		11,
+		Colors.TextSecondary,
+		Enum.Font.GothamMedium,
+		Enum.TextXAlignment.Left
+	)
+	legendBest.AutomaticSize = Enum.AutomaticSize.X
+	legendBest.Size = UDim2.fromScale(0, 1)
+
+	for index, code in ipairs(subjectCodes) do
+		local bucket = bySubject[code]
+		local avgScore = math.floor(bucket.sum / bucket.count + 0.5)
+		local bestScore = math.floor(bucket.best + 0.5)
+		local barColor, softBg = getScoreColors(avgScore)
+
+		local row = Instance.new("Frame")
+		row.Name = "SubjectBar_" .. code
+		row.LayoutOrder = index
+		row.Size = UDim2.new(1, -6, 0, 62)
+		row.BackgroundColor3 = Colors.SurfaceWhite
+		row.BorderSizePixel = 0
+		addCorner(row, 12)
+		addStroke(row, Colors.Border, 1)
+		addPadding(row, 10, 14, 10, 14)
+		row.Parent = scroll
+
+		local headerRow = Instance.new("Frame")
+		headerRow.Name = "RowHeader"
+		headerRow.BackgroundTransparency = 1
+		headerRow.Size = UDim2.new(1, 0, 0, 20)
+		headerRow.Parent = row
+
+		local subjLbl = makeLabel(
+			headerRow,
+			getSubjectLabel(code),
+			14,
+			Colors.TextPrimary,
+			Enum.Font.GothamBold,
+			Enum.TextXAlignment.Left
+		)
+		subjLbl.Size = UDim2.new(0.55, 0, 1, 0)
+		subjLbl.TextTruncate = Enum.TextTruncate.AtEnd
+
+		local valueLbl = makeLabel(
+			headerRow,
+			string.format("Rata %d  •  Terbaik %d", avgScore, bestScore),
+			12,
+			barColor,
+			Enum.Font.GothamBold,
+			Enum.TextXAlignment.Right
+		)
+		valueLbl.Position = UDim2.fromScale(0.55, 0)
+		valueLbl.Size = UDim2.new(0.45, 0, 1, 0)
+
+		local track = Instance.new("Frame")
+		track.Name = "BarTrack"
+		track.Position = UDim2.fromOffset(0, 26)
+		track.Size = UDim2.new(1, 0, 0, 14)
+		track.BackgroundColor3 = Colors.SurfaceMuted
+		track.BorderSizePixel = 0
+		track.ClipsDescendants = true
+		addCorner(track, 7)
+		track.Parent = row
+
+		-- Layered bar: best score backdrop behind average score fill
+		local bestBar = Instance.new("Frame")
+		bestBar.Name = "BestBar"
+		bestBar.Size = UDim2.fromScale(math.clamp(bestScore / 100, 0, 1), 1)
+		bestBar.BackgroundColor3 = softBg
+		bestBar.BorderSizePixel = 0
+		bestBar.ZIndex = track.ZIndex + 1
+		addCorner(bestBar, 7)
+		addStroke(bestBar, barColor, 1)
+		bestBar.Parent = track
+
+		local avgBar = Instance.new("Frame")
+		avgBar.Name = "AvgBar"
+		avgBar.Size = UDim2.fromScale(math.clamp(avgScore / 100, 0, 1), 1)
+		avgBar.BackgroundColor3 = barColor
+		avgBar.BorderSizePixel = 0
+		avgBar.ZIndex = track.ZIndex + 2
+		addCorner(avgBar, 7)
+		avgBar.Parent = track
+	end
+end
+
 local function clearSaveStatus(): ()
 	saveNoticeToken += 1
 	if saveStatusLabel ~= nil then
@@ -893,6 +1094,8 @@ local function setActiveTab(tab: ReportTab): ()
 
 	if tab == "report" then
 		renderReportTab()
+	elseif tab == "stats" then
+		renderStatsTab()
 	elseif tab == "stickers" then
 		renderStickersTab()
 		task.defer(updateStickerGridCellSize)
@@ -1165,6 +1368,102 @@ local function buildReportPanel(parent: Frame): Frame
 
 	addPadding(listScroll, 2, 2, 10, 2)
 	scoresScroll = listScroll
+
+	return panel
+end
+
+local function buildStatsPanel(parent: Frame): Frame
+	local panel = Instance.new("Frame")
+	panel.Name = "PanelStats"
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundTransparency = 1
+	panel.Visible = false
+	panel.Parent = parent
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Vertical
+	layout.Padding = UDim.new(0, 10)
+	layout.Parent = panel
+
+	-- Summary metrics row
+	local statsRow = Instance.new("Frame")
+	statsRow.Name = "StatsSummaryRow"
+	statsRow.LayoutOrder = 1
+	statsRow.Size = UDim2.new(1, 0, 0, 68)
+	statsRow.BackgroundTransparency = 1
+	statsRow.Parent = panel
+
+	local statsLayout = Instance.new("UIListLayout")
+	statsLayout.FillDirection = Enum.FillDirection.Horizontal
+	statsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	statsLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	statsLayout.Padding = UDim.new(0, 8)
+	statsLayout.Parent = statsRow
+
+	local function createMetricCard(
+		name: string,
+		order: number,
+		caption: string,
+		valueColor: Color3
+	): TextLabel
+		local card = Instance.new("Frame")
+		card.Name = name
+		card.LayoutOrder = order
+		card.Size = UDim2.new(1 / 3, -6, 1, 0)
+		card.BackgroundColor3 = Colors.SurfaceWhite
+		card.BorderSizePixel = 0
+		addCorner(card, 12)
+		addStroke(card, Colors.Border, 1)
+		addPadding(card, 8, 8, 8, 8)
+		card.Parent = statsRow
+
+		local val =
+			makeLabel(card, "0", 22, valueColor, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+		val.Size = UDim2.new(1, 0, 0, 30)
+		val.Position = UDim2.fromOffset(0, 2)
+
+		local cap = makeLabel(
+			card,
+			caption,
+			11,
+			Colors.TextSecondary,
+			Enum.Font.GothamMedium,
+			Enum.TextXAlignment.Center
+		)
+		cap.Size = UDim2.new(1, 0, 0, 18)
+		cap.Position = UDim2.fromOffset(0, 34)
+		cap.TextTruncate = Enum.TextTruncate.AtEnd
+
+		return val
+	end
+
+	statsTotalLabel = createMetricCard("TotalExams", 1, "Total Ujian", Colors.Primary)
+	statsAvgLabel =
+		createMetricCard("AvgScore", 2, "Rata-rata", SchoolPalette.Exterior.SignTextBlue)
+	statsHighestLabel = createMetricCard("HighestScore", 3, "Skor Tertinggi", Colors.Gold)
+
+	-- Scrollable subject horizontal bar chart
+	local barsScroll = Instance.new("ScrollingFrame")
+	barsScroll.Name = "StatsBarsScroll"
+	barsScroll.LayoutOrder = 2
+	barsScroll.Size = UDim2.new(1, 0, 1, -78)
+	barsScroll.BackgroundTransparency = 1
+	barsScroll.BorderSizePixel = 0
+	barsScroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	barsScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	barsScroll.CanvasSize = UDim2.fromOffset(0, 0)
+	barsScroll.ScrollBarThickness = 5
+	barsScroll.ScrollBarImageColor3 = Colors.BorderStrong
+	barsScroll.Parent = panel
+
+	local barsLayout = Instance.new("UIListLayout")
+	barsLayout.FillDirection = Enum.FillDirection.Vertical
+	barsLayout.Padding = UDim.new(0, 8)
+	barsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	barsLayout.Parent = barsScroll
+
+	addPadding(barsScroll, 2, 2, 10, 2)
+	statsBarsScroll = barsScroll
 
 	return panel
 end
@@ -1741,6 +2040,7 @@ local function buildModal(gui: ScreenGui): ()
 
 	local tabDefs: { { key: ReportTab, label: string } } = {
 		{ key = "report", label = "Rapor" },
+		{ key = "stats", label = "Statistik" },
 		{ key = "stickers", label = "Stiker" },
 		{ key = "settings", label = "Pengaturan" },
 	}
@@ -1757,7 +2057,7 @@ local function buildModal(gui: ScreenGui): ()
 		btn.Name = "Tab_" .. def.key
 		btn.LayoutOrder = index
 		btn.AutoButtonColor = false
-		btn.Size = UDim2.fromScale(1 / 3, 1)
+		btn.Size = UDim2.fromScale(1 / #tabDefs, 1)
 		tabButtons[def.key] = btn
 
 		local indicator = Instance.new("Frame")
@@ -1788,6 +2088,7 @@ local function buildModal(gui: ScreenGui): ()
 	addPadding(contentArea, 12, 14, 12, 14)
 
 	tabPanels.report = buildReportPanel(contentArea)
+	tabPanels.stats = buildStatsPanel(contentArea)
 	tabPanels.stickers = buildStickersPanel(contentArea)
 	tabPanels.settings = buildSettingsPanel(contentArea)
 end
@@ -1871,6 +2172,7 @@ function ReportUI.open(reportData: Types.PlayerSaveData, initialTab: ReportTab?)
 	modalRoot.Visible = true
 
 	renderReportTab()
+	renderStatsTab()
 	renderStickersTab()
 	updateSettingsVisuals()
 	setActiveTab(targetTab)

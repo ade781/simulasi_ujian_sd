@@ -21,6 +21,23 @@ export type ExamResultInput = {
 	submittedAt: number,
 }
 
+export type TopicResultInput = {
+	topic: string,
+	isCorrect: boolean,
+}
+
+export type TopicStat = {
+	correct: number,
+	total: number,
+}
+
+export type WeakTopicEntry = {
+	topic: string,
+	correct: number,
+	total: number,
+	accuracy: number,
+}
+
 local SAVE_VERSION = 1
 local MAX_RETRIES = 3
 local RETRY_BASE_DELAY = 0.4
@@ -34,6 +51,7 @@ local MAX_TEXT_SCALE = 1.35
 
 local MASTER_SCORE_THRESHOLD = 80
 local PERFECT_SCORE_THRESHOLD = 100
+local DEFAULT_WEAK_TOPICS_LIMIT = 5
 
 local dataStore: DataStore? = nil
 local useMemoryFallback = false
@@ -41,6 +59,7 @@ local warnedFallback = false
 local initialized = false
 
 local cache: { [number]: Types.PlayerSaveData } = {}
+local topicStatsCache: { [number]: { [string]: TopicStat } } = {}
 local dirty: { [number]: boolean } = {}
 local lastSaveAt: { [number]: number } = {}
 local flushScheduled: { [number]: boolean } = {}
@@ -246,6 +265,88 @@ local function sanitizeBestScore(raw: any): Types.BestScoreEntry?
 	}
 end
 
+local function sanitizeTopicStats(raw: any): { [string]: TopicStat }
+	local stats: { [string]: TopicStat } = {}
+	if type(raw) ~= "table" then
+		return stats
+	end
+
+	for topic, entry in pairs(raw) do
+		if
+			type(topic) == "string"
+			and #topic > 0
+			and type(entry) == "table"
+			and isFiniteNumber(entry.total)
+			and entry.total > 0
+			and isFiniteNumber(entry.correct)
+			and entry.correct >= 0
+		then
+			local total = math.floor(entry.total)
+			local correct = math.clamp(math.floor(entry.correct), 0, total)
+			stats[topic] = {
+				correct = correct,
+				total = total,
+			}
+		end
+	end
+
+	return stats
+end
+
+local function copyTopicStats(stats: { [string]: TopicStat }?): { [string]: TopicStat }
+	local copy: { [string]: TopicStat } = {}
+	if stats == nil then
+		return copy
+	end
+
+	for topic, entry in pairs(stats) do
+		copy[topic] = {
+			correct = entry.correct,
+			total = entry.total,
+		}
+	end
+
+	return copy
+end
+
+local function mergeTopicStats(
+	existingRaw: any,
+	snapshotStats: { [string]: TopicStat }
+): { [string]: TopicStat }
+	local existing = sanitizeTopicStats(existingRaw)
+	local merged = copyTopicStats(snapshotStats)
+
+	for topic, entry in pairs(existing) do
+		local current = merged[topic]
+		if current == nil then
+			merged[topic] = {
+				correct = entry.correct,
+				total = entry.total,
+			}
+		else
+			local total = math.max(current.total, entry.total)
+			local correct = math.clamp(math.max(current.correct, entry.correct), 0, total)
+			merged[topic] = {
+				correct = correct,
+				total = total,
+			}
+		end
+	end
+
+	return merged
+end
+
+local function ensureTopicStats(userId: number): { [string]: TopicStat }
+	local existing = topicStatsCache[userId]
+	if existing ~= nil then
+		return existing
+	end
+
+	local fresh: { [string]: TopicStat } = {}
+	topicStatsCache[userId] = fresh
+	return fresh
+end
+
 local function sanitizeSaveData(raw: any): Types.PlayerSaveData
 	local data = createDefaultSaveData()
 	if type(raw) ~= "table" then
@@ -373,6 +474,7 @@ persistUser = function(userId: number, force: boolean): boolean
 	end
 
 	local snapshot = deepCopySaveData(data)
+	local topicSnapshot = copyTopicStats(topicStatsCache[userId])
 	local key = getUserKey(userId)
 
 	saving[userId] = true
@@ -381,7 +483,15 @@ persistUser = function(userId: number, force: boolean): boolean
 
 	local ok = retryAsync("UpdateAsync(" .. key .. ")", function()
 		return store:UpdateAsync(key, function(oldData: any)
-			return mergeSaveData(oldData, snapshot)
+			local merged = mergeSaveData(oldData, snapshot)
+			local mergedTopics = mergeTopicStats(
+				if type(oldData) == "table" then oldData.topicStats else nil,
+				topicSnapshot
+			)
+			if next(mergedTopics) ~= nil then
+				(merged :: any).topicStats = mergedTopics
+			end
+			return merged
 		end)
 	end)
 
@@ -421,8 +531,18 @@ local function loadPlayer(player: Player): Types.PlayerSaveData
 	loading[userId] = nil
 
 	local loaded = if ok then sanitizeSaveData(rawData) else createDefaultSaveData()
+	local loadedTopics = if ok and type(rawData) == "table"
+		then sanitizeTopicStats(rawData.topicStats)
+		else {}
 	if Players:GetPlayerByUserId(userId) == nil then
 		return loaded
+	end
+
+	local existingTopics = topicStatsCache[userId]
+	if existingTopics ~= nil then
+		topicStatsCache[userId] = mergeTopicStats(loadedTopics, existingTopics)
+	else
+		topicStatsCache[userId] = loadedTopics
 	end
 
 	local existing = cache[userId]
@@ -512,6 +632,86 @@ function ReportService.recordExamResult(
 	return isNewBest, newlyUnlocked
 end
 
+function ReportService.recordTopicResults(userId: number, results: { TopicResultInput }): ()
+	if not isFiniteNumber(userId) or type(results) ~= "table" then
+		return
+	end
+
+	local stats = ensureTopicStats(userId)
+	local changed = false
+
+	for _, entry in ipairs(results) do
+		if type(entry) == "table" and type(entry.topic) == "string" and #entry.topic > 0 then
+			local topic = entry.topic
+			local stat = stats[topic]
+			if stat == nil then
+				stat = {
+					correct = 0,
+					total = 0,
+				}
+				stats[topic] = stat
+			end
+
+			stat.total += 1
+			if entry.isCorrect == true then
+				stat.correct += 1
+			end
+			changed = true
+		end
+	end
+
+	if changed and cache[userId] ~= nil then
+		dirty[userId] = true
+		task.spawn(persistUser, userId, false)
+	end
+end
+
+function ReportService.getWeakestTopics(userId: number, limit: number?): { WeakTopicEntry }
+	local stats = topicStatsCache[userId]
+	if stats == nil then
+		return {}
+	end
+
+	local maxResults = if limit ~= nil and isFiniteNumber(limit) and limit >= 0
+		then math.floor(limit)
+		else DEFAULT_WEAK_TOPICS_LIMIT
+	if maxResults == 0 then
+		return {}
+	end
+
+	local entries: { WeakTopicEntry } = {}
+	for topic, stat in pairs(stats) do
+		if stat.total > 0 then
+			table.insert(entries, {
+				topic = topic,
+				correct = stat.correct,
+				total = stat.total,
+				accuracy = stat.correct / stat.total,
+			})
+		end
+	end
+
+	table.sort(entries, function(a: WeakTopicEntry, b: WeakTopicEntry): boolean
+		if a.accuracy ~= b.accuracy then
+			return a.accuracy < b.accuracy
+		end
+		if a.total ~= b.total then
+			return a.total > b.total
+		end
+		return a.topic < b.topic
+	end)
+
+	if #entries > maxResults then
+		local trimmed: { WeakTopicEntry } = {}
+		for i = 1, maxResults do
+			table.insert(trimmed, entries[i])
+		end
+		return trimmed
+	end
+
+	return entries
+end
+
 function ReportService.savePreferences(
 	player: Player,
 	prefs: Types.PlayerPreferences
@@ -545,6 +745,7 @@ local function onPlayerRemoving(player: Player): ()
 		end
 	end
 	cache[userId] = nil
+	topicStatsCache[userId] = nil
 	dirty[userId] = nil
 	lastSaveAt[userId] = nil
 	flushScheduled[userId] = nil

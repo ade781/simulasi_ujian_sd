@@ -1,6 +1,6 @@
 --!strict
 
-export type ExamMode = "quick" | "real"
+export type ExamMode = "quick" | "real" | "practice"
 export type ExamType = "sts" | "sas" | "aspd_tka"
 
 export type ExamRequest = {
@@ -137,6 +137,21 @@ export type AchievementDef = {
 	id: string,
 	title: string,
 	description: string,
+}
+
+export type TopicStat = {
+	topic: string,
+	correct: number,
+	total: number,
+	accuracy: number,
+}
+
+export type LeaderboardEntry = {
+	userId: number,
+	displayName: string,
+	grade: number,
+	bestScore: number,
+	updatedAt: number,
 }
 
 export type DenahZone = {
