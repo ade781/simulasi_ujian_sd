@@ -1,0 +1,188 @@
+{
+  "books": [
+    {
+      "id": "buku_perkalian_pembagian",
+      "title": "Buku Pintar Perkalian & Pembagian",
+      "author": "Pak Ardiansyah",
+      "category": "Matematika",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 2–4",
+      "cover_key": "cover_perkalian",
+      "accent_color": "#2563EB",
+      "illustration": "math",
+      "summary": "Petualangan seru menguasai perkalian sebagai penjumlahan berulang, trik jari perkalian 9, perkalian bersusun, hingga pembagian sama rata dengan mudah!",
+      "pages": [
+        {
+          "title": "Bab 1: Perkalian Itu Penjumlahan Berulang!",
+          "content": "Pernahkah kamu membeli jeruk bersama ibu di pasar? Bayangkan ibu membeli 4 kantong jeruk. Di dalam setiap kantong ada 5 buah jeruk segar. Berapa jumlah semua jeruk ibu?\n\nKalau dihitung satu per satu dengan penjumlahan:\n5 + 5 + 5 + 5 = 20 jeruk.\n\nSupaya lebih cepat dan rapi, matematika punya jalan pintas bernama perkalian! Karena angka 5 muncul sebanyak 4 kali (ada 4 kantong berisi 5 jeruk), kita menulisnya:\n4 × 5 = 20.\n\nIngat urutannya: angka depan (4) adalah banyak wadah atau kelompoknya, sedangkan angka belakang (5) adalah isi di setiap kelompok.\n\nFakta Seru: Sifat Pertukaran!\nCoba bayangkan loyang kue brownies. Dari depan tampak 3 baris × 4 kolom = 12 potong. Kalau loyangnya diputar sedikit, tampak 4 baris × 3 kolom = 12 potong juga! Jadi 3 × 4 selalu sama hasilnya dengan 4 × 3."
+        },
+        {
+          "title": "Bab 2: Rahasia Perkalian 0, 1, 2, dan 5",
+          "content": "Ternyata tidak semua perkalian perlu dihafal dengan pusing. Beberapa angka punya pola ajaib yang gampang sekali diingat!\n\n1. Perkalian 0 (Si Kotak Kosong)\nJika ada 6 piring, tetapi semua piring itu kosong (berisi 0 kue), berapa total kuenya? Tentu 0! Jadi bilangan apa pun jika dikali 0 hasilnya selalu 0.\nContoh: 6 × 0 = 0 dan 0 × 15 = 0.\n\n2. Perkalian 1 (Si Cermin Angka)\nJika hanya ada 1 kotak berisi 8 kelereng, jumlahnya tetap 8. Bilangan apa pun jika dikali 1 hasilnya selalu bilangan itu sendiri.\nContoh: 1 × 8 = 8 dan 12 × 1 = 12.\n\n3. Perkalian 2 (Si Kembar Ganda)\nMengalikan dengan 2 sama artinya dengan menggandakan angkanya!\nContoh: 2 × 7 = 7 + 7 = 14.\n\n4. Perkalian 5 (Lompatan Jari Tangan)\nHitunglah dengan melompat lima-lima seperti jumlah jari satu tangan: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. Coba perhatikan angka belakangnya: selalu berakhir dengan 5 atau 0!"
+        },
+        {
+          "title": "Bab 3: Trik Ajaib Perkalian 9 dengan Jari!",
+          "content": "Banyak siswa merasa perkalian 9 itu sulit. Padahal, kalkulator terbaiknya sudah menempel di tanganmu sendiri!\n\nLangkah-langkah Trik Jari Perkalian 9:\n1. Rentangkan kesepuluh jarimu menghadap ke wajahmu.\n2. Beri nomor jari dari kiri ke kanan: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.\n3. Contoh pertama: hitung 9 × 4. Tekuk jari ke-4 dari kiri!\n4. Lihat jari di sebelah kiri jari yang ditekuk: ada 3 jari. Itu angka puluhan (30).\n5. Lihat jari di sebelah kanan jari yang ditekuk: ada 6 jari. Itu angka satuan (6).\n6. Gabungkan: 3 dan 6 menjadi 36! Jadi 9 × 4 = 36.\n\nAyo coba contoh kedua: 9 × 7.\nTekuk jari ke-7 dari kiri. Di sebelah kiri tersisa 6 jari (60), dan di sebelah kanan tersisa 3 jari (3). Hasilnya 63!\n\nFakta Unik:\nLihat hasil perkalian 9 mulai dari 9 × 1 sampai 9 × 10: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90. Kalau dua angkanya kamu jumlahkan, hasilnya selalu 9! Contoh: 1 + 8 = 9, 4 + 5 = 9, dan 7 + 2 = 9. Keren, kan?"
+        },
+        {
+          "title": "Bab 4: Langkah Mudah Perkalian Bersusun",
+          "content": "Bagaimana jika kita harus menghitung bilangan yang lebih besar, misalnya 23 × 4? Tenang, kita bisa menyelesaikannya selangkah demi selangkah dengan cara bersusun pendek.\n\nContoh Soal: 23 × 4 = ...\n\nLangkah 1 — Kalikan satuan dulu:\n3 × 4 = 12.\nTulis angka 2 di tempat satuan (paling kanan). Simpan angka 1 (nilai puluhan) di atas angka 2.\n\nLangkah 2 — Kalikan puluhan, lalu tambah simpanan:\n2 × 4 = 8.\nTambahkan simpanan 1: 8 + 1 = 9.\nTulis angka 9 di depan angka 2.\n\nJadi, hasil dari 23 × 4 = 92!\n\nCara Cek Cepat (Pecah Nilai Tempat):\nPecah 23 menjadi 20 + 3.\n• 20 × 4 = 80\n• 3 × 4 = 12\n• Jumlahkan: 80 + 12 = 92.\n\nWah, hasilnya sama persis! Kamu bisa memilih cara mana yang paling nyaman untukmu."
+        },
+        {
+          "title": "Bab 5: Pembagian Adalah Berbagi Sama Rata",
+          "content": "Raka membawa 12 potong bolu pandan dan ingin membagikannya sama rata kepada 3 temannya. Berapa potong bolu yang didapat setiap teman?\n\nMari kita bagikan satu putaran demi satu putaran (pengurangan berulang):\n• Putaran 1: 12 − 3 = 9 (tiap teman dapat 1 potong)\n• Putaran 2: 9 − 3 = 6 (tiap teman dapat 2 potong)\n• Putaran 3: 6 − 3 = 3 (tiap teman dapat 3 potong)\n• Putaran 4: 3 − 3 = 0 (tiap teman dapat 4 potong!)\n\nKarena dikurangi 3 sebanyak 4 kali hingga habis (0), maka 12 ÷ 3 = 4.\n\nPembagian itu Sahabat Perkalian!\nJika kamu tahu 3 × 4 = 12, maka otomatis:\n12 ÷ 3 = 4  dan  12 ÷ 4 = 3.\nTiga angka (3, 4, dan 12) ini disebut Keluarga Angka.\n\nTrik Pembagian Bersusun Sederhana (48 ÷ 4):\n• Bagi puluhan: 4 ÷ 4 = 1 (tulis 1)\n• Bagi satuan: 8 ÷ 4 = 2 (tulis 2)\nJadi 48 ÷ 4 = 12!\n\nFakta Unik: 0 ÷ 5 = 0 (kue nol dibagi 5 anak tetap nol). Tetapi bilangan tidak boleh dibagi 0, karena kita tidak bisa membagi kue ke nol kelompok!"
+        },
+        {
+          "title": "Intisari / Rumus Penting",
+          "content": "Simpan catatan emas ini agar kamu makin jago berhitung!\n\n• Konsep Perkalian:\na × b = b + b + ... + b (ditambahkan sebanyak a kali).\n\n• Sifat Pertukaran (Komutatif):\na × b = b × a. (Contoh: 4 × 6 = 6 × 4 = 24).\n\n• Bilangan Spesial:\na × 0 = 0  |  a × 1 = a  |  a ÷ 1 = a  |  a ÷ a = 1 (selama a bukan 0).\n\n• Hubungan Perkalian & Pembagian:\nJika a × b = c, maka c ÷ a = b dan c ÷ b = a.\n\n• Kata Kunci Soal Cerita:\n- Perkalian: \"masing-masing berisi\", \"setiap kotak ada\", \"berapa seluruhnya?\".\n- Pembagian: \"dibagikan sama rata\", \"dimasukkan ke dalam kantong sama banyak\"."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Perkalian — Cara singkat untuk menghitung penjumlahan berulang dengan bilangan yang sama.\n\n2. Pembagian — Proses membagi sejumlah benda menjadi beberapa bagian sama banyak, atau pengurangan berulang sampai habis.\n\n3. Sifat Komutatif — Aturan bahwa urutan angka pada perkalian boleh ditukar tanpa mengubah hasil akhirnya.\n\n4. Hasil Bagi — Jawaban yang diperoleh setelah suatu bilangan dibagi oleh bilangan lain.\n\n5. Keluarga Angka — Tiga bilangan yang saling terhubung melalui operasi perkalian dan pembagian (contoh: 4, 5, dan 20)."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "Yuk uji kemampuanmu dengan 4 soal mini di bawah ini! Coba jawab dulu di kepalamu sebelum membaca pembahasannya, ya.\n\n1. Bu Guru menata 6 kotak pensil. Setiap kotak berisi 4 pensil warna. Berapa jumlah seluruh pensil?\n2. Gunakan trik jari perkalian 9: berapakah hasil 9 × 8?\n3. Dinda memiliki 36 stiker lucu. Ia ingin membagikannya sama rata kepada 4 sahabatnya. Berapa stiker yang diterima tiap anak?\n4. Hitunglah 15 × 3 dengan cara bersusun atau pecah nilai tempat!\n\n— Pembahasan Ramah —\n1. Jawaban: 24 pensil. Karena ada 6 kotak × 4 pensil = 24.\n2. Jawaban: 72. Tekuk jari ke-8: di kiri ada 7 jari (70) dan di kanan ada 2 jari (2). Cek: 7 + 2 = 9, tepat!\n3. Jawaban: 9 stiker. Cari pasangan keluarga angka: 4 × berapa = 36? Betul, 4 × 9 = 36. Jadi 36 ÷ 4 = 9.\n4. Jawaban: 45. Dengan pecah nilai tempat: (10 × 3) + (5 × 3) = 30 + 15 = 45. Hebat sekali!"
+        }
+      ]
+    },
+    {
+      "id": "buku_pecahan_bangun",
+      "title": "Jago Pecahan & Bangun Datar",
+      "author": "Bu Ratna Dewi",
+      "category": "Matematika",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 3–6",
+      "cover_key": "cover_pecahan",
+      "accent_color": "#0284C7",
+      "illustration": "geometry",
+      "summary": "Belajar pecahan jadi semudah memotong martabak manis! Dilengkapi rahasia pecahan senilai, keluarga bangun datar, serta cara anti-tertukar membedakan keliling dan luas.",
+      "pages": [
+        {
+          "title": "Bab 1: Membagi Martabak dengan Pecahan",
+          "content": "Malam minggu, Ayah membawa 1 loyang martabak manis yang harum. Martabak itu dipotong menjadi 8 bagian yang sama besar. Kamu mengambil 3 potong untuk dimakan bersama adik. Nah, bagian yang kalian ambil dalam matematika ditulis:\n3/8 (dibaca: tiga per delapan).\n\nKenalan dengan Dua Bagian Pecahan:\n• Pembilang (angka atas = 3): menunjukkan banyak bagian yang diambil atau diwarnai.\n• Penyebut (angka bawah = 8): menunjukkan jumlah seluruh potongan yang SAMA BESAR.\n\nSyarat Penting!\nPotongan dalam pecahan harus sama besar. Jika satu kue dibagi menjadi potongan besar dan kecil secara asal, itu belum bisa disebut pecahan yang adil!\n\nPecahan di Sekitar Kita:\n• Setengah gelas susu ditulis 1/2.\n• Seperempat jam di jam dinding adalah 15 menit (1/4 jam)."
+        },
+        {
+          "title": "Bab 2: Pecahan Senilai & Cara Membandingkan",
+          "content": "Bayangkan dua batang cokelat yang panjangnya persis sama.\nCokelat A dipotong menjadi 2 bagian, kamu makan 1 bagian (1/2).\nCokelat B dipotong menjadi 4 bagian, adik makan 2 bagian (2/4).\nKalau dijejerkan, ternyata besar cokelat yang kalian makan sama persis!\n\nInilah yang disebut pecahan senilai:\n1/2 = 2/4 = 3/6 = 4/8.\n\nCara Membuat Pecahan Senilai:\nKalikan (atau bagi) pembilang dan penyebut dengan angka yang sama (bukan nol).\nContoh: 1/3 dikali 2 di atas dan bawah menjadi (1 × 2) / (3 × 2) = 2/6.\n\nTrik Membandingkan Pecahan:\n• Jika penyebut sama, lihat pembilangnya. Angka atas lebih besar = pecahan lebih besar! Contoh: 5/8 > 3/8.\n• Jika pembilang sama (seperti 1/2 dan 1/4), hati-hati! Makin kecil penyebutnya, makin BESAR potongannya. Kue dibagi 2 jelas lebih besar daripada kue dibagi 4. Jadi 1/2 > 1/4!"
+        },
+        {
+          "title": "Bab 3: Menjumlahkan & Mengurangkan Pecahan",
+          "content": "Setelah paham bentuk pecahan, ayo belajar menjumlahkan dan mengurangkannya!\n\n1. Jika Penyebut Sudah Sama\nMudah sekali: cukup jumlahkan atau kurangkan angka atasnya (pembilang). Angka bawah (penyebut) TIDAK ikut dijumlahkan!\n• 2/7 + 3/7 = (2 + 3)/7 = 5/7.\n• 6/8 − 2/8 = (6 − 2)/8 = 4/8 (bisa disederhanakan menjadi 1/2).\n\n2. Jika Penyebut Berbeda\nContoh: 1/2 + 1/4 = ...\nSamakan penyebutnya dulu! Ubah 1/2 menjadi pecahan senilai berpenyebut 4, yaitu 2/4.\nSekarang hitung seperti biasa: 2/4 + 1/4 = 3/4!\n\nJembatan Menuju Desimal & Persen:\nTahukah kamu bahwa pecahan punya \"teman dekat\" bernama desimal dan persen?\n• 1/2 = 0,5 = 50%\n• 1/4 = 0,25 = 25%\n• 3/4 = 0,75 = 75%"
+        },
+        {
+          "title": "Bab 4: Mengenal Keluarga Bangun Datar",
+          "content": "Sekarang mari kita kenalan dengan 4 bangun datar yang paling sering kita temui!\n\n1. Persegi\nMemiliki 4 sisi sama panjang dan 4 sudut siku-siku (90°). Contoh: ubin keramik lantai, papan catur.\n\n2. Persegi Panjang\nMemiliki 2 pasang sisi berhadapan yang sama panjang (panjang dan lebar) serta 4 sudut siku-siku. Contoh: buku tulis, papan tulis, pintu kelas.\n\n3. Segitiga\nMemiliki 3 sisi dan 3 sudut. Berdasarkan panjang sisinya ada segitiga sama sisi, sama kaki, dan sembarang. Ada pula segitiga siku-siku yang salah satu sudutnya 90°! Contoh: rambu lalu lintas, layar perahu.\n\n4. Lingkaran\nHanya memiliki 1 sisi lengkung penuh tanpa sudut lancip maupun siku-siku. Jarak dari titik tengah (pusat) ke tepi disebut jari-jari. Contoh: jam dinding bulat, roda sepeda.\n\nFakta Unik:\nLebah membangun sarangnya berbentuk segienam (heksagon) karena bentuk itu paling hemat lilin, tidak menyisakan celah, dan sangat kuat!"
+        },
+        {
+          "title": "Bab 5: Bedanya Keliling & Luas (Jangan Tertukar!)",
+          "content": "Banyak siswa sering tertukar antara keliling dan luas. Pakai bayangan taman sekolah supaya tidak pernah lupa!\n\n• KELILING = memasang pagar di PINGGIR taman. Kita menjumlahkan panjang seluruh sisi luarnya. Satuannya: cm atau m.\n• LUAS = menanam rumput yang menutupi seluruh PERMUKAAN DALAM taman. Satuannya: cm² atau m² (persegi).\n\nMari Hitung Contohnya!\n1. Persegi bersisi 5 cm:\n• Keliling = 4 × 5 = 20 cm\n• Luas = 5 × 5 = 25 cm²\n\n2. Persegi panjang (p = 8 cm, l = 4 cm):\n• Keliling = 2 × (8 + 4) = 2 × 12 = 24 cm\n• Luas = 8 × 4 = 32 cm²\n\n3. Segitiga (alas = 6 cm, tinggi = 4 cm):\nBayangkan dua segitiga sama besar digabung menjadi satu persegi panjang! Karena itulah luas satu segitiga dibagi dua:\n• Luas = (alas × tinggi) ÷ 2 = (6 × 4) ÷ 2 = 24 ÷ 2 = 12 cm²."
+        },
+        {
+          "title": "Intisari / Rumus Penting",
+          "content": "Rangkuman cepat untuk teman belajar pecahan dan bangun datar:\n\n• Pecahan:\n- Bentuk: pembilang / penyebut.\n- Penyebut sama: a/c + b/c = (a + b)/c.\n- Nilai populer: 1/2 = 0,5 = 50% | 1/4 = 0,25 = 25% | 3/4 = 0,75 = 75%.\n\n• Rumus Bangun Datar:\n- Persegi (sisi s):\n  Keliling = 4 × s  |  Luas = s × s\n- Persegi Panjang (panjang p, lebar l):\n  Keliling = 2 × (p + l)  |  Luas = p × l\n- Segitiga (alas a, tinggi t):\n  Keliling = jumlah ketiga sisinya  |  Luas = 1/2 × a × t\n- Lingkaran (untuk kelas 6; jari-jari r, diameter d = 2 × r):\n  Keliling = 2 × π × r  |  Luas = π × r × r (π ≈ 22/7 atau 3,14)."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Pembilang — Angka di bagian atas pecahan yang menunjukkan jumlah bagian yang diambil atau dihitung.\n\n2. Penyebut — Angka di bagian bawah pecahan yang menunjukkan jumlah seluruh potongan sama besar.\n\n3. Pecahan Senilai — Dua atau lebih pecahan dengan angka berbeda tetapi mewakili ukuran bagian yang sama besar (contoh: 1/2 dan 2/4).\n\n4. Keliling — Jumlah panjang seluruh sisi tepi yang mengelilingi sebuah bangun datar.\n\n5. Luas — Ukuran besarnya permukaan yang tertutup di bagian dalam sebuah bangun datar."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "Saatnya pemanasan otak dengan 4 soal seru ini!\n\n1. Manakah yang lebih besar: 1/3 atau 1/5 dari sepotong kue yang sama ukuran?\n2. Hitunglah: (a) 2/5 + 1/5   dan   (b) 1/2 + 1/4.\n3. Sebuah taman berbentuk persegi panjang memiliki panjang 10 m dan lebar 6 m. Berapa meter pagar untuk kelilingnya, dan berapa m² luas rumput di dalamnya?\n4. Sebuah bendera segitiga memiliki alas 8 cm dan tinggi 5 cm. Berapa luas bendera itu?\n\n— Pembahasan Ramah —\n1. Jawaban: 1/3 lebih besar (1/3 > 1/5). Karena pembilangnya sama, kue yang dibagi 3 potongannya pasti lebih besar dari kue yang dibagi 5.\n2. Jawaban: (a) 3/5 (penyebut sudah sama, cukup jumlahkan 2 + 1). (b) 3/4 (ubah 1/2 menjadi 2/4, lalu 2/4 + 1/4 = 3/4).\n3. Jawaban: Keliling pagar = 2 × (10 + 6) = 32 m. Luas rumput = 10 × 6 = 60 m².\n4. Jawaban: Luas = (8 × 5) ÷ 2 = 40 ÷ 2 = 20 cm². Mantap, kamu sudah makin jago!"
+        }
+      ]
+    },
+    {
+      "id": "buku_energi_magnet",
+      "title": "Rahasia Energi, Magnet & Listrik",
+      "author": "Pak Dimas & Tim Sains",
+      "category": "IPAS",
+      "shelf_category": "sains",
+      "grade_range": "Kelas 3–6",
+      "cover_key": "cover_energi_magnet",
+      "accent_color": "#D97706",
+      "illustration": "science",
+      "summary": "Yuk membongkar rahasia di balik kipas yang berputar, magnet yang bisa tarik-menarik tanpa menyentuh, dan lampu rumah yang menyala terang!",
+      "pages": [
+        {
+          "title": "Bab 1: Energi Ada di Mana-Mana!",
+          "content": "Coba lihat sekeliling kelasmu sekarang. Kipas angin berputar, lampu menyala terang, suara bel berdering, dan temanmu berlari di lapangan. Semua itu bisa terjadi karena satu hal ajaib bernama ENERGI!\n\nEnergi adalah kemampuan untuk melakukan kerja atau membuat benda bergerak, menyala, bersuara, maupun berubah suhu.\n\nKenalan dengan Jenis-Jenis Energi:\n• Energi Panas (Kalor): membuat pakaian basah cepat kering di bawah matahari.\n• Energi Cahaya: menerangi ruangan agar kita bisa membaca buku.\n• Energi Bunyi: dihasilkan gitar yang dipetik atau bel sekolah.\n• Energi Gerak (Kinetik): membuat kincir angin dan roda sepeda berputar.\n• Energi Listrik: menghidupkan lampu, TV, dan komputer.\n• Energi Kimia: tersimpan rapi di dalam makanan yang kita makan serta baterai mainan!\n\nFakta Unik:\nEnergi tidak bisa hilang begitu saja atau diciptakan dari kosong. Energi hanya BERUBAH BENTUK dari satu wujud ke wujud lainnya!"
+        },
+        {
+          "title": "Bab 2: Sulap Perubahan Bentuk Energi",
+          "content": "Tahukah kamu kalau peralatan di rumah kita sebenarnya seperti pesulap energi? Mereka mengubah energi listrik atau cahaya menjadi energi lain yang kita butuhkan:\n\n• Lampu belajar: Listrik → Cahaya (dan sedikit panas)\n• Kipas angin & blender: Listrik → Gerak\n• Setrika & penanak nasi: Listrik → Panas\n• Radio & bel sekolah: Listrik → Bunyi\n• Tubuh kita setelah sarapan: Kimia (makanan) → Gerak dan Panas\n• Panel surya di atap rumah: Cahaya Matahari → Listrik\n\nDari Mana Sumber Energi Berasal?\n• Sumber Terbarukan (ramah lingkungan & tidak cepat habis): matahari, angin, aliran air, dan panas bumi.\n• Sumber Tak Terbarukan (jumlahnya terbatas di alam): batu bara, minyak bumi, dan gas alam.\n\nOleh karena itu, mematikan lampu di siang hari adalah langkah pahlawan kecil untuk menghemat energi bumi!"
+        },
+        {
+          "title": "Bab 3: Rahasia Magnet dan Kutub Kembarnya",
+          "content": "Magnet tampak seperti benda biasa, tetapi ia punya kekuatan tak terlihat bernama gaya magnet! Setiap magnet selalu memiliki dua kutub yang berlawanan: Kutub Utara (U) dan Kutub Selatan (S).\n\nAturan Emas Kutub Magnet:\n• Kutub SENAMA (U bertemu U, atau S bertemu S) akan TOLAK-MENOLAK.\n• Kutub TIDAK SENAMA (U bertemu S) akan TARIK-MENARIK.\n\nApa Saja yang Bisa Ditarik Magnet?\n• Benda Magnetis: besi, baja, nikel, dan kobalt (contoh: paku, penjepit kertas, sendok baja).\n• Benda Nonmagnetis: kayu, plastik, kertas, karet, kaca, dan kain.\n\nFakta Unik:\nPlanet Bumi kita sebenarnya adalah magnet raksasa! Itulah sebabnya jarum kompas yang ringan selalu menunjuk ke arah utara dan selatan.\n\nTiga Cara Membuat Magnet Sederhana:\n1. Menggosok besi secara searah dengan magnet tetap.\n2. Induksi (mendekatkan besi ke magnet kuat).\n3. Elektromagnet (melilitkan kawat berarus listrik ke sebatang paku besi)."
+        },
+        {
+          "title": "Bab 4: Mengintip Aliran Listrik & Rangkaiannya",
+          "content": "Listrik mengalir dari kutub positif (+) menuju kutub negatif (−) melalui kabel penghantar. Agar lampu bisa menyala, kabel harus membentuk RANGKAIAN TERTUTUP tanpa terputus. Saat kita menekan sakelar \"OFF\", jalur listrik terputus (rangkaian terbuka) sehingga lampu langsung padam!\n\nKonduktor vs Isolator:\n• Konduktor adalah benda yang mudah menghantarkan listrik, seperti tembaga di dalam kabel, besi, aluminium, dan air.\n• Isolator adalah benda yang menghambat aliran listrik, seperti plastik, karet, kayu kering, dan kain. Itulah sebabnya kabel listrik selalu dibungkus plastik agar tangan kita aman saat memegangnya!\n\nDua Jenis Rangkaian Lampu:\n• Rangkaian Seri (1 jalur berurutan): hemat kabel, tetapi nyala lampu agak redup. Jika satu lampu putus, lampu lainnya ikut padam!\n• Rangkaian Paralel (bercabang): tiap lampu punya jalurnya sendiri. Jika satu lampu putus atau dimatikan, lampu lain tetap menyala terang. Inilah rangkaian yang dipakai di rumah kita!"
+        },
+        {
+          "title": "Bab 5: Aman & Bijak Menggunakan Listrik",
+          "content": "Listrik sangat membantu kehidupan kita, tetapi kita harus memperlakukannya dengan sopan dan hati-hati agar tetap aman!\n\nAturan Emas Keselamatan Listrik:\n1. Jangan pernah menyentuh sakelar atau stopkontak dengan tangan yang masih basah, karena air dapat menghantarkan listrik!\n2. Jangan memasukkan benda logam (seperti gunting atau paku) ke lubang stopkontak.\n3. Saat mencabut colokan, pegang kepalanya dengan mantap — jangan menarik kabelnya agar kawat di dalam tidak rusak.\n4. Minta bantuan orang dewasa jika melihat kabel terkelupas.\n5. Matikan kipas angin, lampu, dan televisi bila sudah tidak digunakan.\n\nFakta Unik:\nBel listrik di sekolah dan pengeras suara (speaker) sebenarnya bekerja karena kerja sama hebat antara arus listrik dan magnet (elektromagnet)! Ketika arus listrik mengalir, lilitan kawat berubah menjadi magnet sementara dan menggerakkan pemukul bel."
+        },
+        {
+          "title": "Intisari / Rumus Penting",
+          "content": "Ringkasan cepat sains energi, magnet, dan listrik:\n\n• Energi tidak hilang, hanya berubah bentuk:\n  Lampu (Listrik → Cahaya) | Kipas (Listrik → Gerak) | Setrika (Listrik → Panas) | Makanan (Kimia → Gerak).\n\n• Sifat Utama Magnet:\n  - Punya dua kutub (Utara & Selatan) di mana gaya tariknya paling kuat.\n  - Senama tolak-menolak, tidak senama tarik-menarik.\n  - Hanya menarik benda magnetis (besi, baja, nikel, kobalt).\n\n• Rangkaian Listrik:\n  - Arus mengalir hanya pada rangkaian tertutup.\n  - Seri = 1 jalur (satu putus, semua padam).\n  - Paralel = bercabang (satu putus, lainnya tetap menyala).\n\n• Konduktor menghantarkan listrik (logam), sedangkan Isolator menahan listrik (plastik, karet, kayu kering)."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Energi Terbarukan — Sumber energi dari alam yang dapat diperbarui terus-menerus dan tidak cepat habis, seperti matahari, angin, dan air.\n\n2. Kutub Magnet — Dua ujung magnet (Utara dan Selatan) yang memiliki kekuatan tarik-menolak paling besar.\n\n3. Elektromagnet — Magnet sementara yang dibuat dengan cara mengalirkan arus listrik melalui lilitan kawat pada inti besi.\n\n4. Konduktor — Bahan yang mudah menghantarkan arus listrik atau panas, misalnya tembaga dan besi.\n\n5. Isolator — Bahan yang tidak mudah menghantarkan arus listrik sehingga aman dipakai sebagai pelindung kabel, misalnya karet dan plastik."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "Coba jawab 4 pertanyaan detektif sains ini!\n\n1. Sebutkan perubahan bentuk energi yang terjadi pada kipas angin dan setrika listrik!\n2. Apa yang terjadi jika kutub Utara (U) magnet A didekatkan dengan kutub Utara (U) magnet B?\n3. Mengapa bagian luar kabel listrik dibungkus dengan plastik atau karet?\n4. Di rumah, saat lampu kamar tidur dimatikan, lampu ruang tamu tetap menyala terang. Jenis rangkaian apa yang digunakan di rumah tersebut?\n\n— Pembahasan Ramah —\n1. Jawaban: Kipas angin mengubah energi listrik → gerak; setrika mengubah energi listrik → panas.\n2. Jawaban: Keduanya akan tolak-menolak, karena kedua kutub yang bertemu adalah kutub senama (sama-sama Utara).\n3. Jawaban: Karena plastik dan karet adalah isolator yang tidak menghantarkan listrik, sehingga melindungi kita dari sengatan listrik.\n4. Jawaban: Rangkaian paralel, karena setiap lampu memiliki jalur bercabang sendiri. Keren, calon ilmuwan cilik!"
+        }
+      ]
+    },
+    {
+      "id": "buku_tubuh_kita",
+      "title": "Mengenal Tubuh Kita: Pencernaan & Pernapasan",
+      "author": "dr. Nadia & Bu Sinta",
+      "category": "IPAS",
+      "shelf_category": "sains",
+      "grade_range": "Kelas 4–6",
+      "cover_key": "cover_tubuh_kita",
+      "accent_color": "#059669",
+      "illustration": "biology",
+      "summary": "Ikuti perjalanan seru sebungkus nasi dan embusan udara segar di dalam tubuh kita! Belajar sistem pencernaan, pernapasan, dan cara merawat organ tubuh dengan menyenangkan.",
+      "pages": [
+        {
+          "title": "Bab 1: Petualangan Nasi di Mulut & Kerongkongan",
+          "content": "Tahukah kamu bahwa tubuh kita bekerja seperti pabrik canggih selama 24 jam penuh? Yuk kita ikuti perjalanan satu suap nasi hangat!\n\nStasiun 1 — Mulut\nDi sinilah dua jenis pencernaan langsung bekerja sama:\n• Pencernaan mekanis: gigi memotong, merobek, dan mengunyah nasi agar menjadi lembut.\n• Pencernaan kimiawi: air liur mengandung enzim amilase yang membantu mulai mengubah zat pati di dalam nasi menjadi gula sederhana. Coba kunyah nasi putih agak lama — lama-lama terasa agak manis, kan?\n\nStasiun 2 — Kerongkongan (Esofagus)\nLidah mendorong bola makanan lembut masuk ke kerongkongan. Otot dinding kerongkongan langsung melakukan gerakan meremas dan mendorong perlahan menuju lambung. Gerakan ajaib ini disebut GERAK PERISTALTIK!\n\nTips Sehat: Kunyah makanan pelan-pelan dan jangan berbicara sambil makan supaya tidak tersedak!"
+        },
+        {
+          "title": "Bab 2: Lambung, Usus Halus, dan Usus Besar",
+          "content": "Makanan terus melanjutkan petualangannya melewati organ-organ hebat berikut:\n\nStasiun 3 — Lambung\nOtot lambung mengaduk makanan seperti blender lembut! Di sini ada asam lambung (HCl) yang bertugas membunuh kuman yang mungkin terbawa makanan, serta enzim (seperti pepsin) yang mulai memecah protein dari telur, ikan, atau tempe.\n\nStasiun 4 — Usus Halus\nInilah bintang utamanya! Di usus halus terjadi PENYERAPAN SARI-SARI MAKANAN ke dalam aliran darah. Dindingnya memiliki jutaan lipatan halus mirip jari kecil bernama vili agar penyerapan maksimal. Proses pemecahan makanan di sini juga dibantu cairan empedu dari hati (untuk memecah lemak) dan enzim dari pankreas.\n\nStasiun 5 — Usus Besar, Rektum & Anus\nSisa makanan yang tidak tercerna masuk ke usus besar untuk diserap kembali air dan mineralnya. Sisa padat (feses) disimpan sebentar di rektum sebelum dikeluarkan melalui anus.\n\nFakta Unik:\nJika direntangkan lurus, panjang usus halus orang dewasa bisa mencapai sekitar 6 meter — jauh lebih panjang dari tinggi badan manusia!"
+        },
+        {
+          "title": "Bab 3: Jalur Udara Segar Menuju Paru-Paru",
+          "content": "Setiap menit saat beristirahat, kita bernapas sekitar 16 sampai 20 kali! Tujuannya adalah mengambil oksigen (O2) dari udara untuk membakar sari makanan menjadi energi, lalu membuang sisa gas karbon dioksida (CO2) dan uap air.\n\nYuk hafalkan rute udara masuk ke tubuh kita:\nHidung → Faring (tekak) → Laring (pangkal tenggorokan) → Trakea (batang tenggorokan) → Bronkus → Bronkiolus → Alveolus (di paru-paru).\n\nMengapa Lebih Sehat Bernapas Lewat Hidung?\nDi dalam hidung terdapat rambut hidung dan selaput lendir yang bekerja seperti saringan alami: menyaring debu, menghangatkan, sekaligus melembapkan udara sebelum masuk ke paru-paru!\n\nMengenal Alveolus:\nDi ujung cabang terkecil paru-paru terdapat jutaan kantung udara super kecil mirip gerombolan buah anggur bernama alveolus. Di sinilah terjadi pertukaran penting: oksigen masuk ke pembuluh darah, dan karbon dioksida keluar untuk diembuskan!"
+        },
+        {
+          "title": "Bab 4: Cara Kerja Diafragma & Paru-Paru",
+          "content": "Paru-paru kita tidak memiliki otot sendiri untuk mengembang dan mengempis. Ia dibantu oleh otot antar tulang rusuk serta otot besar berbentuk kubah di bawah dada bernama DIAFRAGMA!\n\nCoba letakkan satu tangan di perutmu, lalu tarik napas dalam-dalam:\n1. Saat Menarik Napas (Inspirasi):\n   Otot diafragma berkontraksi dan mendatar ke bawah. Rongga dada membesar sehingga udara segar masuk ke dalam paru-paru!\n2. Saat Mengembuskan Napas (Ekspirasi):\n   Otot diafragma berelaksasi (kembali melengkung naik). Rongga dada mengecil sehingga udara yang membawa karbon dioksida terdorong keluar!\n\nPernapasan Dada vs Perut:\nPernapasan dada lebih banyak memakai otot antar tulang rusuk, sedangkan pernapasan perut memakai gerakan diafragma (cocok untuk melatih suara nyanyi dan menenangkan diri!).\n\nFakta Unik:\nParu-paru kanan kita punya 3 gelambir (lobus), sedangkan paru-paru kiri hanya punya 2 gelambir karena berbagi tempat dengan jantung di sebelah kiri dada!"
+        },
+        {
+          "title": "Bab 5: Menjaga Pencernaan & Paru-Paru Tetap Hebat!",
+          "content": "Hebatnya, sistem pencernaan dan pernapasan selalu bekerja sama! Sari makanan dari usus halus dan oksigen dari paru-paru sama-sama diangkut darah ke seluruh tubuh untuk menghasilkan tenaga bermain, berpikir, dan tumbuh tinggi.\n\nTips Merawat Sistem Pencernaan:\n• Cuci tangan memakai sabun sebelum makan dan sesudah bermain.\n• Makan teratur dengan gizi seimbang serta cukup serat dari sayur dan buah.\n• Minum air putih cukup agar pencernaan tetap lancar.\n• Kurangi jajan yang tidak tertutup atau terlalu pedas agar terhindar dari diare dan sakit perut.\n\nTips Merawat Sistem Pernapasan:\n• Hindari asap rokok, asap sampah, dan debu tebal (gunakan masker bila perlu).\n• Rajin berolahraga agar kapasitas paru-paru makin kuat.\n• Buka jendela kamar pagi hari agar udara bersih bertukar lancar.\n• Tutup mulut dan hidung dengan lipatan siku saat bersin atau batuk."
+        },
+        {
+          "title": "Intisari / Rumus Penting",
+          "content": "Ringkasan penting untuk diingat saat belajar IPAS atau menghadapi ujian:\n\n• Urutan Sistem Pencernaan:\n  Mulut → Kerongkongan → Lambung → Usus Halus → Usus Besar → Rektum → Anus.\n  - Pencernaan mekanis: dibantu gigi & otot.\n  - Pencernaan kimiawi: dibantu enzim & asam lambung.\n\n• Urutan Sistem Pernapasan:\n  Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus.\n  - Pertukaran gas O2 dan CO2 terjadi di alveolus.\n\n• Mekanisme Bernapas:\n  - Inspirasi (masuk): diafragma mendatar, rongga dada membesar, udara masuk.\n  - Ekspirasi (keluar): diafragma melengkung naik, rongga dada mengecil, udara keluar."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Gerak Peristaltik — Gerakan otot meremas dan mendorong makanan secara bergelombang di kerongkongan hingga saluran pencernaan.\n\n2. Enzim — Zat khusus di dalam tubuh yang membantu mempercepat pemecahan makanan menjadi sari makanan yang mudah diserap.\n\n3. Vili — Lipatan atau tonjolan halus pada dinding dalam usus halus yang memperluas bidang penyerapan sari makanan.\n\n4. Alveolus — Kantung udara sangat kecil di ujung paru-paru tempat berlangsungnya pertukaran oksigen dan karbon dioksida.\n\n5. Diafragma — Otot besar berbentuk kubah di antara rongga dada dan rongga perut yang sangat berperan dalam proses pernapasan."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "Ayo cek seberapa kenal kamu dengan tubuh hebatmu sendiri!\n\n1. Di organ pencernaan manakah sebagian besar sari-sari makanan diserap ke dalam darah?\n2. Jelaskan secara singkat perbedaan tugas lambung dan usus besar!\n3. Di bagian paru-paru manakah gas oksigen (O2) bertukar dengan karbon dioksida (CO2)?\n4. Mengapa kita dianjurkan bernapas lewat hidung daripada lewat mulut?\n\n— Pembahasan Ramah —\n1. Jawaban: Di usus halus, dibantu oleh lipatan halus bernama vili yang memudahkan penyerapan.\n2. Jawaban: Lambung mengaduk serta memecah makanan dengan bantuan asam lambung dan enzim. Sedangkan usus besar menyerap kembali sisa air dan mineral dari ampas makanan.\n3. Jawaban: Di alveolus (kantung udara kecil di dalam paru-paru).\n4. Jawaban: Karena di hidung terdapat rambut hidung dan selaput lendir yang menyaring debu, menghangatkan, dan melembapkan udara sebelum masuk ke paru-paru. Luar biasa!"
+        }
+      ]
+    }
+  ]
+}

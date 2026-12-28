@@ -1,0 +1,188 @@
+{
+  "books": [
+    {
+      "id": "buku_aksara_jawa",
+      "title": "Belajar Aksara Jawa: Ha–Na–Ca–Ra–Ka",
+      "author": "Bu Ratna Sari",
+      "category": "B. Jawa",
+      "shelf_category": "bahasa_jawa",
+      "grade_range": "Kelas 3–6",
+      "cover_key": "cover_aksara_jawa",
+      "accent_color": "#92400E",
+      "illustration": "batik",
+      "summary": "Panduan seru mengenal 20 aksara Jawa nglegena, sandhangan vokal, dan panyigeg wanda dengan lafal Latin yang mudah diikuti dari papan nama jalan Yogyakarta.",
+      "pages": [
+        {
+          "title": "Bab 1: Petualangan Plang Jalan di Yogyakarta",
+          "content": "Pernahkah kamu berjalan-jalan di sepanjang Jalan Malioboro atau Jalan Mangkubumi di Yogyakarta? Jika kamu melihat ke atas, hampir setiap papan nama jalan di Kota Gudeg ditulis dengan dua jenis huruf: huruf Latin di bagian atas dan aksara Jawa yang meliuk indah di bagian bawah!\n\nAksara Jawa sering disebut Hanacaraka atau Carakan. Konon dalam legenda Jawa, kedua puluh huruf dasarnya lahir dari kisah kesetiaan Aji Saka bersama dua abdinya yang pemberani, Dora dan Sembada.\n\nTenang saja, kita tidak perlu terburu-buru menghafal semuanya dalam sehari. Di buku ini, setiap huruf kita kenali melalui suku kata Latin dan bunyi ucapannya yang jernih supaya lidah dan ingatanmu langsung akrab!"
+        },
+        {
+          "title": "Bab 2: Dua Puluh Sahabat Ha–Na–Ca–Ra–Ka",
+          "content": "Dua puluh aksara dasar (aksara nglegena) selalu berbunyi akhir 'a' (dibaca miring seperti bunyi 'o' ringan pada kata 'soto' dalam logat Yogyakarta). Yuk, kita ucapkan empat barisnya seperti menyanyi!\n\n• Baris 1: Ha – Na – Ca – Ra – Ka (bermakna: ada utusan).\n• Baris 2: Da – Ta – Sa – Wa – La (bermakna: saling berbeda pendapat).\n• Baris 3: Pa – Dha – Ja – Ya – Nya (bermakna: sama-sama sakti dan kuat).\n• Baris 4: Ma – Ga – Ba – Tha – Nga (bermakna: sama-sama menjadi gugur).\n\nTips jitu pelafalan: huruf 'Da' dan 'Ta' diucapkan ringan dengan ujung lidah di belakang gigi atas (seperti kata 'dadu' dan 'tali'). Sedangkan 'Dha' dan 'Tha' diucapkan tebal dengan ujung lidah sedikit melengkung ke langit-langit mulut!"
+        },
+        {
+          "title": "Bab 3: Membaca Kata Dasar Tanpa Tanda Tambahan",
+          "content": "Karena setiap aksara nglegena sudah membawa bunyi vokal, kamu bisa langsung merangkai kata hanya dengan menggabungkan dua atau tiga suku kata! Setiap bentuk huruf memiliki ciri lengkungan dan tiang tegak yang rapi seperti barisan prajurit Keraton.\n\nCoba bacalah contoh kata sederhana berikut dengan nyaring:\n\n• Ha + na = hana (ada)\n• Ca + ra = cara (cara atau jalan)\n• Ka + ya = kaya (seperti)\n• Ra + ja = raja (pemimpin kerajaan)\n• Ma + ta = mata (indera penglihatan)\n• Ba + ca = baca (membaca)\n• Sa + pa = sapa (siapa)\n• La + ra = lara (sakit)\n• Da + wa = dawa (panjang)\n\nSeru, kan? Kamu juga bisa melatih urutan ini dengan menuliskan suku kata Latinnya di buku kotak-kotak lalu memberi tanda jeda di antara setiap huruf."
+        },
+        {
+          "title": "Bab 4: Sandhangan Swara, Pengubah Bunyi Vokal",
+          "content": "Bagaimana jika kita ingin menulis bunyi 'i', 'u', 'e', atau 'o' seperti pada kata 'siti', 'buku', 'sate', atau 'soto'? Di sinilah pahlawan kecil bernama sandhangan swara beraksi! Tanda ini mengubah bunyi dasar setiap aksara:\n\n• Wulu (titik bulat kecil di atas huruf) → mengubah bunyi jadi 'i'. Contoh: sa + wulu, ta + wulu = siti (tanah atau nama).\n• Suku (ekor melengkung ke bawah kanan) → mengubah bunyi jadi 'u'. Contoh: ba + suku, ka + suku = buku.\n• Taling (lengkungan di depan huruf) → mengubah bunyi jadi 'e' terang (seperti kata 'sate'). Contoh: sa, ta + taling = sate.\n• Pepet (lingkaran lebih besar di atas huruf) → mengubah bunyi jadi 'e' lemah (seperti kata 'sega' / nasi). Contoh: sa + pepet, ga = sega.\n• Taling Tarung (mengapit kiri dan kanan huruf) → mengubah bunyi jadi 'o'. Contoh: sa + taling tarung, ta + taling tarung = soto."
+        },
+        {
+          "title": "Bab 5: Sandhangan Panyigeg & Pangkon",
+          "content": "Selain pengubah vokal, ada pula tanda penutup suku kata (sandhangan panyigeg wanda) yang sering muncul di akhir kata khas Yogyakarta:\n\n• Wignyan (di kanan huruf) → menambah bunyi '-h'. Contoh: o + ma + wignyan = omah (rumah).\n• Layar (garis miring di atas huruf) → menambah bunyi '-r'. Contoh: pa + sa + layar = pasar.\n• Cecak (lingkaran kecil bertitik di atas huruf) → menambah bunyi '-ng'. Contoh: la + ya + cecak = layang (surat atau layangan).\n• Pangkon (di akhir kata/kalimat) → mematikan bunyi vokal huruf terakhir. Contoh: ba + pa + ka(dipangkon) = bapak; ga + suku + da + pepet + ga(dipangkon) = gudeg!\n\nDengan mengenal wignyan, layar, cecak, dan pangkon, kamu sudah siap menebak nama jalan dan makanan favorit seperti 'bakpia' atau 'wedang' saat jalan-jalan bersama keluarga!"
+        },
+        {
+          "title": "Intisari",
+          "content": "Aksara Jawa terdiri atas 20 aksara dasar (nglegena) yang tersusun dalam 4 baris: Ha–Na–Ca–Ra–Ka, Da–Ta–Sa–Wa–La, Pa–Dha–Ja–Ya–Nya, dan Ma–Ga–Ba–Tha–Nga.\n\nAgar dapat membentuk berbagai kata bahasa Jawa dan Indonesia, kita memakai sandhangan swara untuk mengubah bunyi vokal (wulu untuk i, suku untuk u, taling untuk e terang, pepet untuk e lemah, dan taling tarung untuk o) serta sandhangan panyigeg (wignyan -h, layar -r, cecak -ng) dan pangkon untuk mematikan vokal terakhir."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Aksara Nglegena — Dua puluh huruf dasar Jawa yang masih polos tanpa sandhangan atau pasangan.\n\n2. Sandhangan Swara — Tanda tambahan pada aksara Jawa untuk mengubah bunyi vokal menjadi i, u, e, atau o.\n\n3. Sandhangan Panyigeg — Tanda penutup suku kata untuk menghasilkan bunyi akhir -h, -r, atau -ng.\n\n4. Pangkon — Tanda yang diletakkan di akhir kata atau kalimat untuk menghilangkan bunyi vokal pada huruf terakhir."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Coba lafalkan keempat baris aksara nglegena dari Ha sampai Nga secara berurutan tanpa melihat buku!\n\n2. Tentukan sandhangan swara yang dibutuhkan untuk kata-kata berikut:\n   • soto → memakai sandhangan apa?\n   • buku → memakai sandhangan apa?\n   • sate → memakai sandhangan apa?\n   • siti → memakai sandhangan apa?\n\n3. Sebutkan tanda panyigeg yang cocok untuk akhiran kata: omah, pasar, dan layang!\n\nTantangan Jogja: Saat pergi bersama orang tua, coba cari satu papan nama jalan di Yogyakarta dan tebak huruf awalnya!"
+        }
+      ]
+    },
+    {
+      "id": "buku_wudhu_sholat",
+      "title": "Tuntunan Wudhu, Sholat & Doa Harian",
+      "author": "Ustadz Ahmad Fauzi",
+      "category": "PAI",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–6",
+      "cover_key": "cover_wudhu_sholat",
+      "accent_color": "#15803D",
+      "illustration": "crescent",
+      "summary": "Buku tuntunan bersuci, wudhu tertib, sholat lima waktu, serta doa harian berbahasa Latin lengkap dengan artinya agar ibadah anak SD terasa ringan dan menyenangkan.",
+      "pages": [
+        {
+          "title": "Bab 1: Bersiap Menyambut Panggilan Adzan",
+          "content": "Saat sore tiba di Kota Yogyakarta, gema adzan dari Masjid Gedhe Kauman dan mushola kampung terdengar sejuk dan menenangkan. Suara adzan mengajak kita berhenti sejenak dari permainan, membersihkan diri, lalu menghadap Allah SWT dengan hati yang gembira.\n\nDalam ajaran Islam, menjaga kebersihan disebut thaharah. Sebelum menunaikan sholat, kita wajib memastikan badan, pakaian, dan tempat sholat kita bersih dari najis maupun kotoran.\n\nSatu kebiasaan baik yang juga dicontohkan Nabi Muhammad SAW adalah berhemat air. Ketika berwudhu di keran masjid atau rumah, buka aliran air secukupnya saja supaya tidak terbuang sia-sia."
+        },
+        {
+          "title": "Bab 2: Langkah Wudhu yang Tertib",
+          "content": "Wudhu harus dikerjakan secara berurutan (tertib) dengan niat yang tulus di dalam hati. Yuk, ikuti 8 langkah mudah berikut:\n\n1. Membaca 'Bismillahirrahmanirrahim' lalu niat wudhu: \"Nawaitul wudhu-a liraf'il hadatsil ashghari fardhan lillahi ta'ala.\"\n2. Membasuh kedua telapak tangan hingga sela-sela jari (3 kali).\n3. Berkumur-kumur dan membersihkan lubang hidung dengan lembut (3 kali).\n4. Membasuh seluruh wajah dari batas tumbuhnya rambut hingga dagu (3 kali).\n5. Membasuh kedua tangan dari ujung jari sampai siku, dahulukan kanan lalu kiri (3 kali).\n6. Mengusap sebagian kepala atau rambut dengan tangan yang basah (1–3 kali).\n7. Membersihkan daun telinga bagian luar dan dalam secara lembut (3 kali).\n8. Membasuh kedua kaki sampai mata kaki, kanan dahulu lalu kiri (3 kali).\n\nSetelah selesai, menghadaplah kiblat lalu ucapkan syahadat: \"Asyhadu an laa ilaha illallah, wa asyhadu anna Muhammadan abduhu wa rasuluh.\""
+        },
+        {
+          "title": "Bab 3: Lima Waktu Sholat & Kode Rahasia 2–4–4–3–4",
+          "content": "Sholat wajib (fardhu) dilaksanakan lima kali dalam sehari semalam. Agar kamu tidak pernah lupa jumlah rakaatnya, ingat saja kode angka ceria: 2 – 4 – 4 – 3 – 4!\n\n• Subuh (2 rakaat) → saat fajar menyingsing sebelum matahari terbit.\n• Dzuhur (4 rakaat) → saat tengah hari ketika matahari mulai condong ke barat.\n• Ashar (4 rakaat) → pada sore hari saat bayangan benda memanjang.\n• Maghrib (3 rakaat) → sesaat setelah matahari terbenam di ufuk barat.\n• Isya (4 rakaat) → pada malam hari setelah cahaya merah di langit hilang.\n\nCoba jumlahkan semuanya: 2 + 4 + 4 + 3 + 4 = 17 rakaat setiap hari! Sebelum mulai, pastikan menghadap arah kiblat (di Yogyakarta menghadap agak ke barat serong sedikit ke utara)."
+        },
+        {
+          "title": "Bab 4: Gerakan & Bacaan Sholat dari Takbir sampai Salam",
+          "content": "Lakukan gerakan sholat dengan tenang dan tidak terburu-buru (tuma'ninah). Berikut urutan gerakan pokok beserta bacaannya dalam huruf Latin:\n\n1. Berdiri & Takbiratul Ihram → mengangkat kedua tangan sambil mengucap \"Allahu Akbar\" (Allah Mahabesar).\n2. Bersedekap & Membaca Al-Fatihah → tangan kanan di atas tangan kiri di dada, membaca doa iftitah lalu Surah Al-Fatihah dan surat pendek.\n3. Rukuk → membungkukkan badan hingga punggung rata, lalu membaca: \"Subhana rabbiyal 'adzimi wa bihamdih\" (3 kali).\n4. I'tidal → berdiri tegak kembali sambil mengucap: \"Sami'allahu liman hamidah. Rabbana lakal hamdu.\"\n5. Sujud → menempelkan dahi, hidung, kedua telapak tangan, lutut, dan ujung jari kaki ke sajadah, membaca: \"Subhana rabbiyal a'la wa bihamdih\" (3 kali).\n6. Duduk di Antara Dua Sujud → mengucap: \"Rabbighfirli warhamni wajburni warfa'ni warzuqni wahdini wa 'afini wa'fu 'anni.\"\n7. Tasyahud Akhir & Salam → setelah duduk tasyahud dan membaca shalawat, menoleh ke kanan lalu ke kiri sambil mengucap: \"Assalamu'alaikum warahmatullah.\""
+        },
+        {
+          "title": "Bab 5: Doa Harian Pelajar Ceria",
+          "content": "Doa membuat setiap aktivitas belajar dan bermain menjadi penuh keberkahan. Hafalkan empat doa harian pilihan ini beserta artinya!\n\n• Doa Sebelum Belajar:\n  \"Rabbi zidni 'ilman, warzuqni fahman.\"\n  (Artinya: Ya Allah, tambahkanlah ilmu kepadaku dan berilah aku pemahaman yang baik.)\n\n• Doa Sebelum Makan:\n  \"Allahumma barik lana fima razaqtana waqina 'adzaban nar.\"\n  (Artinya: Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka.)\n\n• Doa untuk Kedua Orang Tua:\n  \"Rabbighfirli waliwalidayya warhamhuma kama rabbayani shaghira.\"\n  (Artinya: Ya Allah, ampunilah dosaku dan dosa kedua orang tuaku, serta sayangilah mereka sebagaimana mereka menyayangiku waktu kecil.)\n\n• Doa Sebelum Tidur:\n  \"Bismika Allahumma ahya wa bismika amut.\"\n  (Artinya: Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati.)"
+        },
+        {
+          "title": "Intisari",
+          "content": "Ibadah yang baik dimulai dari kebersihan diri (thaharah) dan wudhu yang tertib dengan menghemat air. Sholat fardhu dilakukan lima waktu sehari semalam dengan jumlah 17 rakaat: Subuh (2), Dzuhur (4), Ashar (4), Maghrib (3), dan Isya (4).\n\nSetiap gerakan sholat dilakukan dengan tenang (tuma'ninah), sedangkan doa harian sebelum belajar, sebelum makan, untuk orang tua, serta sebelum tidur membiasakan kita selalu bersyukur kepada Allah SWT."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Thaharah — Bersuci; membersihkan diri, pakaian, dan tempat ibadah dari kotoran maupun najis.\n\n2. Tertib — Melaksanakan urutan gerakan wudhu atau sholat secara beraturan tanpa ada yang dibalik.\n\n3. Tuma'ninah — Sikap berhenti sejenak dengan tenang di setiap gerakan sholat, tidak tergesa-gesa.\n\n4. Kiblat — Arah tujuan umat Islam menghadap saat menunaikan sholat, yaitu Ka'bah di Kota Makkah."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Sebutkan 3 anggota tubuh yang wajib dibasuh saat berwudhu beserta urutannya yang benar!\n\n2. Hitunglah total rakaat sholat yang kamu kerjakan dari pagi sampai malam dengan kode 2–4–4–3–4!\n\n3. Saat sedang rukuk, bacaan apa yang kita ucapkan? Bagaimana jika sedang sujud?\n\n4. Praktikkan doa sebelum belajar bersama teman sebangkumu atau keluargamu setiap pagi sebelum membuka buku pelajaran!"
+        }
+      ]
+    },
+    {
+      "id": "buku_seni_gamelan",
+      "title": "Seni Tari, Musik & Gamelan Yogyakarta",
+      "author": "Pak Widodo Kusuma",
+      "category": "SBdP",
+      "shelf_category": "sejarah_budaya",
+      "grade_range": "Kelas 2–6",
+      "cover_key": "cover_seni_gamelan",
+      "accent_color": "#B45309",
+      "illustration": "music",
+      "summary": "Mengenal alat musik gamelan Jawa, tangga nada slendro–pelog, tari klasik Keraton Yogyakarta, serta tembang dolanan yang memadukan seni dan kebersamaan.",
+      "pages": [
+        {
+          "title": "Bab 1: Gema Hangat dari Pendopo Keraton",
+          "content": "Setiap kali terdengar dentingan lembut bernada 'ting... tong... deng... gong!', hati kita terasa tenteram seperti duduk bersila di pendopo Keraton Yogyakarta atau sanggar tari di Kotagede.\n\nItulah suara gamelan Jawa, seperangkat alat musik tradisional Indonesia yang telah mendunia dan diakui UNESCO sebagai warisan budaya takbenda. Yang istimewa, gamelan tidak dimainkan untuk saling menonjolkan diri, melainkan bekerja sama menciptakan irama yang serasi.\n\nDalam pelajaran Seni Budaya dan Prakarya (SBdP), kita akan berkenalan dengan alat musik gamelan, tangga nada Jawa, tari tradisional Yogyakarta, dan tembang dolanan yang ceria!"
+        },
+        {
+          "title": "Bab 2: Keluarga Alat Musik Gamelan",
+          "content": "Seperangkat gamelan terdiri atas beberapa jenis alat musik yang terbuat dari perunggu, kuningan, kayu, bambu, dan kulit. Yuk, kenali tokoh-tokoh utamanya!\n\n• Kendang → alat musik pukul berkulit dua sisi yang berperan sebagai 'pemimpin irama' (menentukan cepat, lambat, atau berhenti lagu).\n• Saron & Demung → bilah logam di atas wadah kayu; suaranya nyaring dan menjadi pembawa melodi pokok.\n• Bonang → deretan periuk logam kecil (pencon) di atas tali; bertugas membuka lagu dan menghias melodi.\n• Gender & Slenthem → bilah logam tipis yang digantung di atas tabung bambu sehingga menghasilkan suara panjang yang merdu.\n• Kenong, Kempul & Gong Ageng → penanda akhir kalimat lagu! Saat gong ageng berbunyi 'guuung...', artinya satu bagian irama telah selesai dengan megah.\n• Suling, Rebab & Gambang → pelengkap melodi lembut dari tiupan bambu, gesekan senar, dan bilah kayu."
+        },
+        {
+          "title": "Bab 3: Tangga Nada Slendro & Pelog",
+          "content": "Musik barat mengenal nada do–re–mi–fa–sol–la–si, sedangkan musik gamelan Jawa memakai notasi angka kepatihan dengan dua laras (tangga nada) yang unik:\n\n• Laras Slendro → memiliki 5 nada dalam satu oktaf: 1 – 2 – 3 – 5 – 6, dibaca 'ji – ro – lu – ma – nem' (siji, loro, telu, lima, enem). Suasananya terasa riang, akrab, dan gagah.\n• Laras Pelog → memiliki 7 nada dalam satu oktaf: 1 – 2 – 3 – 4 – 5 – 6 – 7, dibaca 'ji – ro – lu – pat – ma – nem – pi'. Suasananya terasa khidmat, tenang, dan lembut.\n\nDengan lima sampai tujuh nada sederhana saja, para empu karawitan dapat menciptakan ratusan gending (lagu gamelan) yang indah untuk mengiringi tari, wayang kulit, hingga upacara adat!"
+        },
+        {
+          "title": "Bab 4: Keindahan Tari Tradisional Yogyakarta",
+          "content": "Gaya tari klasik Yogyakarta terkenal dengan sikap tubuh yang gagah, tegas, tetapi tetap halus. Para seniman Keraton merangkum semangat menari dalam empat prinsip luhur: Sawiji (fokus penuh), Greget (semangat dari dalam), Sengguh (percaya diri tanpa sombong), dan Ora Mingkuh (pantang menyerah menghadapi rintangan).\n\nBeberapa contoh tari daerah Yogyakarta dan sekitarnya yang seru untuk dipelajari:\n\n• Tari Golek → menceritakan keceriaan remaja yang merias diri dengan penuh kelembutan sambil memainkan selendang (sampur).\n• Tari Dolanan → tarian riang bertema permainan anak-anak desa dengan gerak melompat dan tepuk tangan.\n• Tari Jathilan → tarian rakyat bersemangat menggunakan properti kuda kepang dari anyaman bambu.\n• Tari Srimpi → tarian halus berempat yang mencerminkan keseimbangan dan ketenangan batin."
+        },
+        {
+          "title": "Bab 5: Tembang Dolanan & Gerak Irama Bersama",
+          "content": "Menyanyikan tembang dolanan sambil bergerak mengikuti ketukan kendang adalah cara paling asyik melatih kepekaan seni! Coba praktikkan lagu-lagu klasik berikut bersama teman sekelasmu:\n\n• Gundhul-Gundhul Pacul → lagu jenaka yang mengajarkan agar seorang pemimpin selalu rendah hati dan tidak lalai menjalankan amanah.\n• Cublak-Cublak Suweng → lagu permainan tebak-tebakan seru yang mengajak kita mencari kebahagiaan sejati dari hati yang tenang, bukan semata harta.\n• Padhang Bulan → lagu bertema keindahan malam purnama yang mengajak anak-anak bersyukur dan bermain rukun.\n\nCobalah bertepuk tangan membentuk pola: prok (ketukan 1) – prok (ketukan 2) – diam (ketukan 3) – tepuk paha (ketukan 4). Rasakan bagaimana irama lahir dari kerja sama!"
+        },
+        {
+          "title": "Intisari",
+          "content": "Gamelan Jawa adalah ensembel musik tradisional kebanggaan Indonesia yang mengutamakan kekompakan. Alat musik utamanya meliputi kendang (pengatur irama), saron dan demung (melodi), bonang, gender, kenong, kempul, serta gong ageng (penanda akhir kalimat lagu).\n\nMusik Jawa menggunakan tangga nada Slendro (5 nada: ji-ro-lu-ma-nem) dan Pelog (7 nada: ji-ro-lu-pat-ma-nem-pi). Sementara itu, tari klasik Yogyakarta menanamkan semangat fokus, percaya diri, dan pantang menyerah."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Gending — Judul atau komposisi lagu yang dimainkan dengan perangkat musik gamelan Jawa.\n\n2. Laras — Tangga nada atau susunan bunyi dalam seni karawitan Jawa, yaitu laras Slendro dan Pelog.\n\n3. Sampur — Selendang panjang yang menjadi properti utama dalam tarian tradisional Jawa.\n\n4. Tembang Dolanan — Lagu tradisional anak-anak Jawa yang dinyanyikan sambil bermain dengan pesan moral yang hangat."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Alat musik gamelan manakah yang berperan sebagai pengatur cepat–lambat irama, dan alat manakah yang menjadi penanda berakhirnya kalimat lagu?\n\n2. Berapa jumlah nada dalam laras Slendro dan laras Pelog? Sebutkan urutan angka notasi laras Slendro!\n\n3. Sebutkan satu lagu tembang dolanan yang kamu sukai lalu ceritakan pesan baik di dalam syairnya!\n\nAktivitas Seru: Bentuk kelompok kecil, lalu praktikkan lagu 'Cublak-Cublak Suweng' diiringi tepuk tangan berirama yang kompak!"
+        }
+      ]
+    },
+    {
+      "id": "buku_olahraga_pjok",
+      "title": "Buku Olahraga Ceria & Pemanasan PJOK",
+      "author": "Pak Bagus Santoso",
+      "category": "PJOK",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–6",
+      "cover_key": "cover_olahraga_pjok",
+      "accent_color": "#EA580C",
+      "illustration": "sport",
+      "summary": "Panduan Pendidikan Jasmani, Olahraga, dan Kesehatan yang seru: pemanasan anti-cedera, 3 gerak dasar tubuh, permainan tradisional Yogyakarta, dan semangat sportivitas.",
+      "pages": [
+        {
+          "title": "Bab 1: Pagi Cerah dan Semangat Bugar",
+          "content": "Setiap pagi olahraga tiba, lapangan sekolah yang menghadap ke gagahnya Gunung Merapi selalu dipenuhi tawa riang siswa-siswi. Jam pelajaran PJOK (Pendidikan Jasmani, Olahraga, dan Kesehatan) bukan hanya soal berlari cepat, melainkan cara menjaga tubuh tetap kuat, lincah, dan bersemangat belajar di kelas!\n\nSebelum keluar kelas menuju lapangan, pastikan kamu sudah menyiapkan tiga hal penting:\n\n• Memakai seragam olahraga dan sepatu bertali kuat agar kaki tidak mudah terpeleset.\n• Sudah sarapan ringan supaya tubuh punya bahan bakar energi yang cukup.\n• Membawa botol air putih sendiri untuk mengganti cairan tubuh yang keluar lewat keringat."
+        },
+        {
+          "title": "Bab 2: Pemanasan Seru Sebelum Bergerak",
+          "content": "Mengapa guru selalu mengajak pemanasan sebelum berlari atau bermain bola? Bayangkan otot kita seperti karet gelang di udara dingin: kalau langsung ditarik kencang, karet bisa putus! Pemanasan menghangatkan otot dan melenturkan sendi sehingga tubuh siap bergerak tanpa cedera.\n\nYuk, lakukan pemanasan berurutan dari kepala sampai kaki dengan hitungan 1 sampai 8:\n\n1. Kepala → tundukkan ke bawah, tengok kanan–kiri secara perlahan.\n2. Bahu & Lengan → putar bahu ke depan dan ke belakang, lalu rentangkan tangan seperti sayap burung.\n3. Pinggang → tekuk badan ringan ke kanan dan ke kiri seperti pohon tertiup angin pagi.\n4. Lutut & Pergelangan Kaki → angkat satu lutut ke dada untuk melatih keseimbangan, lalu putar pergelangan kaki pelan-pelan.\n5. Gerak Dinamis → lari-lari kecil di tempat selama 20 detik hingga badan terasa hangat!"
+        },
+        {
+          "title": "Bab 3: Tiga Gerak Dasar Tubuh Juara",
+          "content": "Setiap cabang olahraga dan permainan yang seru dibangun dari tiga gerak dasar utama. Ayo kenali perbedaannya agar kamu makin jago!\n\n• Gerak Lokomotor (berpindah tempat) → tubuh bergerak dari satu titik ke titik lain. Contoh: berjalan santai, berlari mengejar bola, melompat ke depan, dan berjingkat.\n• Gerak Non-Lokomotor (tanpa berpindah tempat) → tubuh bergerak tetap di satu posisi pijakan. Contoh: membungkuk, memutar pinggang, mengayun lengan, dan menekuk lutut.\n• Gerak Manipulatif (menggerakkan benda) → tubuh bekerja sama dengan alat atau benda lain. Contoh: melempar dan menangkap bola kasti, menendang bola sepak, atau memukul kok bulu tangkis.\n\nSaat bermain sepak bola atau kasti, kamu sebenarnya sedang menggabungkan ketiga gerak dasar itu sekaligus!"
+        },
+        {
+          "title": "Bab 4: Permainan Tradisional Yogyakarta yang Menyehatkan",
+          "content": "Berolahraga di Yogyakarta semakin asyik dengan permainan tradisional yang ramah anak dan tidak membutuhkan alat mahal. Selain menyehatkan otot, permainan ini melatih kerja sama dan strategi!\n\n• Gobak Sodor → permainan dua tim penjaga dan penerobos garis kotak. Melatih kelincahan, kecepatan berlari, dan kekompakan tim.\n• Engklek (Sudamanda) → melompat dengan satu kaki melewati kotak gambar kapur di halaman. Sangat bagus untuk melatih keseimbangan dan kekuatan otot kaki.\n• Lompat Tali Karet → melompati ayunan tali bersama teman. Melatih daya tahan tubuh, ketepatan waktu, dan semangat berbagi giliran.\n• Bentengan → berlari menyentuh benteng lawan sambil menjaga benteng sendiri. Melatih kecerdikan, kerja sama, dan kejujuran saat tersentuh lawan."
+        },
+        {
+          "title": "Bab 5: Pendinginan, Minum Air & Sportivitas Juara",
+          "content": "Setelah puas bergerak dan berkeringat, jangan langsung duduk tergeletak atau masuk kelas! Lakukan pendinginan selama 3–5 menit dengan berjalan santai, menggoyangkan lengan dan kaki secara lembut, lalu tarik napas dalam lewat hidung dan embuskan perlahan lewat mulut hingga detak jantung kembali tenang.\n\nJangan lupa minum air putih secukupnya dan mencuci tangan serta wajah dengan air bersih dan sabun sebelum kembali belajar.\n\nTerakhir, milikilah sikap sportivitas sejati seperti juara dunia: patuhi aturan permainan, bermain jujur tanpa curang, tetap rendah hati saat menang, dan tersenyum lapang sambil berjabat tangan saat kalah!"
+        },
+        {
+          "title": "Intisari",
+          "content": "Olahraga yang aman selalu dimulai dengan pemanasan (dari kepala sampai kaki) untuk mencegah cedera, dan ditutup dengan pendinginan agar detak jantung kembali normal.\n\nAda tiga gerak dasar tubuh: lokomotor (berpindah tempat), non-lokomotor (di tempat), dan manipulatif (menggunakan benda). Permainan tradisional seperti gobak sodor, engklek, lompat tali, dan bentengan melatih kebugaran sekaligus sportivitas."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Pemanasan — Gerakan ringan sebelum olahraga inti untuk menyiapkan otot, sendi, dan aliran darah agar tidak cedera.\n\n2. Lokomotor — Gerak dasar yang memindahkan tubuh dari satu tempat ke tempat lain, misalnya berlari dan melompat.\n\n3. Manipulatif — Gerak dasar yang melibatkan pengendalian suatu benda seperti melempar, menangkap, atau menendang bola.\n\n4. Sportivitas — Sikap jujur, adil, menghargai aturan, dan menerima kemenangan maupun kekalahan dengan lapang dada."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Apa tujuan melakukan pemanasan sebelum olahraga dan pendinginan sesudah olahraga?\n\n2. Kelompokkan gerakan berikut ke dalam lokomotor, non-lokomotor, atau manipulatif:\n   • Berlari memutari lapangan\n   • Mengayunkan lengan di tempat\n   • Menangkap bola yang dilempar teman\n\n3. Dari permainan tradisional gobak sodor, engklek, lompat tali, dan bentengan, mana yang paling ingin kamu mainkan minggu ini? Sebutkan satu sikap sportif yang harus dijaga saat bermain!"
+        }
+      ]
+    }
+  ]
+}

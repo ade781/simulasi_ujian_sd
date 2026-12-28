@@ -1,0 +1,188 @@
+{
+  "books": [
+    {
+      "id": "buku_membaca_menulis",
+      "title": "Pintar Membaca & Menulis Cerita",
+      "author": "Bu Diah Lestari",
+      "category": "B. Indonesia",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–4",
+      "cover_key": "cover_membaca_menulis",
+      "accent_color": "#DB2777",
+      "illustration": "reading",
+      "summary": "Belajar membaca dengan lancar, menemukan ide pokok, memakai huruf kapital dan tanda baca, hingga merangkai cerita pendek seru ala penulis cilik!",
+      "pages": [
+        {
+          "title": "Bab 1: Membaca Nyaring Tanpa Terbata-bata",
+          "content": "Halo, sahabat pembaca cilik! Membaca itu seperti membuka pintu ajaib menuju dunia baru. Agar bacaan terasa hidup dan mudah dipahami, yuk latih membaca dengan tiga jurus seru: eja suku kata, atur napas, dan kenali tanda baca.\n\nSaat bertemu kata yang agak panjang, potonglah menjadi suku kata kecil. Misalnya, kata \"per-pus-ta-ka-an\" atau \"pe-tu-a-lang-an\". Jauh lebih mudah, kan? Setelah lancar, ucapkan satu kalimat utuh dengan suara jelas dan tidak terlalu cepat.\n\nDi kelas, Bu Diah mencontohkan beda nada baca:\n\"Ayo berangkat sekarang!\" (terdengar bersemangat).\n\"Di mana pensil biruku, ya?\" (nada sedikit naik karena bertanya).\n\"Kucing itu tertidur pulas di bawah meja.\" (suara tenang dan berhenti sejenak di tanda titik)."
+        },
+        {
+          "title": "Bab 2: Berburu Ide Pokok dalam Paragraf",
+          "content": "Setiap paragraf punya satu \"raja\" yang disebut ide pokok atau gagasan utama. Kalimat-kalimat lain bertugas sebagai pengawal yang menjelaskan sang raja agar cerita makin jelas.\n\nCoba baca paragraf pendek ini:\n\"Halaman sekolah kami tampak sangat asri. Di sepanjang pagar ditanami bunga sepatu merah dan melati putih. Setiap pagi, siswa bergantian menyiram tanaman agar tidak layu.\"\n\nBeni pun berseru, \"Bu, aku ketemu rajanya! Ide pokoknya ada di kalimat pertama: halaman sekolah yang sangat asri!\"\n\n\"Tepat sekali, Beni!\" puji Bu Diah. \"Kalimat tentang bunga dan kegiatan menyiram adalah kalimat penjelas. Trik mudahnya, tanyakan pada dirimu sendiri: paragraf ini sebenarnya paling banyak bercerita tentang apa?\""
+        },
+        {
+          "title": "Bab 3: Harta Karun Huruf Kapital & Tanda Baca",
+          "content": "Tahukah kamu mengapa tulisan perlu huruf kapital dan tanda baca? Tanpa mereka, pembaca bisa kehabisan napas atau salah paham! Yuk kenali empat aturan wajib yang sering dipakai:\n\n1. Huruf kapital dipakai di awal kalimat, nama orang, nama hari, nama bulan, dan nama kota atau tempat.\nContoh: Pada hari Senin, Lani pergi ke Kota Bandung bersama Kak Raka.\n\n2. Tanda titik (.) untuk mengakhiri kalimat berita yang biasa.\n3. Tanda tanya (?) untuk kalimat yang meminta jawaban.\n4. Tanda seru (!) untuk kalimat ajakan, perintah ramah, atau ungkapan kaget dan senang.\n\nCoba bandingkan: \"Sinta mau makan ikan\" terasa hambar, sedangkan \"Sinta, ayo makan ikan goreng hangat ini!\" terasa ramah dan hidup!"
+        },
+        {
+          "title": "Bab 4: Merangkai Kalimat dengan Pola S-P-O-K",
+          "content": "Kalimat yang rapi membuat pembaca langsung mengerti apa yang kamu maksud. Rumus rahasianya adalah S-P-O-K:\n\n- S (Subjek): siapa pelaku kegiatannya.\n- P (Predikat): sedang melakukan apa.\n- O (Objek): benda atau hal yang dikenai kegiatan.\n- K (Keterangan): di mana, kapan, atau bagaimana terjadinya.\n\nLihat contoh seru berikut:\n\"Raka (S) membaca (P) komik dinosaurus (O) di teras rumah saat sore hari (K).\"\n\nCitra mencoba membuat kalimatnya sendiri: \"Kucing belang itu (S) mengejar (P) bola benang (O) dengan lincah (K).\" Keren sekali! Semakin sering berlatih S-P-O-K, tulisanmu bakal makin jago dan gampang dibaca siapa saja."
+        },
+        {
+          "title": "Bab 5: Resep Ajaib Menulis Cerita Pendek",
+          "content": "Siapa bilang hanya orang dewasa yang bisa jadi penulis? Kamu juga bisa membuat cerita seru sendiri! Cukup siapkan tiga bagian sederhana seperti roti lapis:\n\n1. Awal (Pembuka): Perkenalkan tokoh utama, tempat, dan suasana. Contoh: \"Suatu pagi yang cerah, Dito menemukan kotak kayu mungil di bawah pohon mangga.\"\n\n2. Tengah (Masalah Seru): Munculkan kejadian yang bikin penasaran. Contoh: \"Ternyata kotak itu terkunci, dan ada selembar peta kecil terselip di sampingnya!\"\n\n3. Akhir (Penyelesaian): Ceritakan bagaimana tokoh menyelesaikan masalah dengan cara baik. Contoh: \"Setelah berdiskusi dengan kakaknya, Dito mengembalikan kotak itu kepada pemilik aslinya, Pak RT, dan mendapat ucapan terima kasih.\"\n\nTip penulis cilik: tambahkan kata sifat warna, suara, atau perasaan agar ceritamu terasa seperti film di kepala pembaca!"
+        },
+        {
+          "title": "Intisari",
+          "content": "Membaca menjadi lancar dan menyenangkan jika kita memotong kata panjang menjadi suku kata, memperhatikan napas, serta mengikuti intonasi tanda baca.\n\nUntuk memahami bacaan, carilah ide pokok di setiap paragraf sebagai inti pesan utama. Saat menulis, gunakan huruf kapital yang tepat, akhiri kalimat dengan tanda titik (.), tanya (?), atau seru (!), lalu susun kalimat rapi berpola S-P-O-K.\n\nSebuah cerita pendek yang menarik selalu memiliki tiga bagian utuh: awal yang mengenalkan tokoh, tengah yang menghadirkan kejadian seru, dan akhir yang menyelesaikan masalah dengan jelas."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Suku kata — Penggalan bunyi penyusun sebuah kata, seperti \"bu-ku\" atau \"se-ko-lah\".\n\n2. Intonasi — Tinggi rendah dan keras lembutnya nada suara ketika berbicara atau membaca kalimat.\n\n3. Ide pokok — Gagasan paling penting atau inti pembicaraan dalam sebuah paragraf.\n\n4. Huruf kapital — Huruf besar yang ditulis pada awal kalimat, nama orang, hari, bulan, atau tempat.\n\n5. Subjek — Pelaku atau tokoh yang dibicarakan dalam sebuah kalimat."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Perbaiki penulisan kalimat ini agar memakai huruf kapital dan tanda baca yang benar:\n\"kapan edo dan nisa berangkat ke pulau bali\"\n\n2. Tentukan mana Subjek (S), Predikat (P), Objek (O), dan Keterangan (K) pada kalimat:\n\"Ibu menanam bunga mawar di taman depan.\"\n\n3. Tentukan ide pokok dari paragraf singkat berikut:\n\"Sepeda baru Tiara sangat nyaman dikendarai. Warnanya merah muda berkilau. Belnya berbunyi nyaring dan remnya sangat pakem.\"\n\n4. Tantangan Penulis Cilik: Tulislah satu paragraf cerita pendek (3–4 kalimat) tentang benda kesayanganmu di rumah dengan bagian awal, kejadian lucu, dan akhir cerita. Bacakan nyaring kepada orang tua atau temanmu!"
+        }
+      ]
+    },
+    {
+      "id": "buku_kamus_inggris",
+      "title": "Kamus Cilik Bahasa Inggris SD",
+      "author": "Miss Nadia & Pak Bagus",
+      "category": "B. Inggris",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–6",
+      "cover_key": "cover_kamus_inggris",
+      "accent_color": "#4F46E5",
+      "illustration": "english",
+      "summary": "Belajar kosakata bahasa Inggris sehari-hari lengkap dengan cara baca yang mudah, contoh percakapan ceria di sekolah, warna, angka, hewan, dan keluarga!",
+      "pages": [
+        {
+          "title": "Bab 1: Greetings & Magic Words (Sapaan Sopan)",
+          "content": "Welcome, teman-teman hebat! Belajar bahasa Inggris itu seru kalau kita langsung memakainya untuk menyapa. Coba ucapkan keras-keras dengan cara baca di dalam kurung:\n\n- Good morning (gud mor-ning) = Selamat pagi\n- Good afternoon (gud af-ter-nun) = Selamat siang/sore\n- Good evening (gud iv-ning) = Selamat malam\n- How are you? (hau ar yu?) = Apa kabarmu?\n- I am fine, thank you! (ai em fain, tengk yu!) = Aku baik, terima kasih!\n\nJangan lupa tiga \"magic words\" (kata ajaib) yang membuat siapa saja tersenyum: Please (plis = tolong), Thank you (tengk yu = terima kasih), dan Sorry (so-ri = maaf).\n\nDialog mini di gerbang sekolah:\nAyu: \"Good morning, Made! How are you?\"\nMade: \"Good morning, Ayu! I am great, thank you!\""
+        },
+        {
+          "title": "Bab 2: Numbers & Colors (Angka & Warna)",
+          "content": "Yuk berhitung bersama dari satu sampai sepuluh sambil menepuk tangan!\n1 = One (wan) | 2 = Two (tu) | 3 = Three (tri) | 4 = Four (for) | 5 = Five (faiv)\n6 = Six (siks) | 7 = Seven (se-ven) | 8 = Eight (eit) | 9 = Nine (nain) | 10 = Ten (ten)\n\nUntuk puluhan, tinggal kenali: Twenty (twen-ti = 20), Thirty (ter-ti = 30), dan One hundred (wan han-dred = 100).\n\nSekarang mari warnai dunia dengan kosakata Colors:\n- Red (red) = Merah | Blue (blu) = Biru | Yellow (ye-lou) = Kuning\n- Green (grin) = Hijau | Orange (o-renj) = Jingga | Pink (pingk) = Merah muda\n- Purple (per-pel) = Ungu | Black (blek) = Hitam | White (wait) = Putih\n\nContoh kalimat: \"I have three blue pencils.\" (Aku punya tiga pensil biru.)"
+        },
+        {
+          "title": "Bab 3: My Family & Friends (Keluarga & Teman)",
+          "content": "Kalau ingin memperkenalkan keluarga dalam bahasa Inggris, kosakata ini wajib masuk ke kantong memorimu:\n\n- Father / Dad (fa-der / ded) = Ayah\n- Mother / Mom (ma-der / mam) = Ibu\n- Brother (bra-der) = Saudara laki-laki (kakak/adik laki-laki)\n- Sister (sis-ter) = Saudara perempuan (kakak/adik perempuan)\n- Grandfather (grend-fa-der) = Kakek\n- Grandmother (grend-ma-der) = Nenek\n- Friend (frend) = Teman\n\nMari latihan dialog perkenalan singkat!\nNisa: \"Hi! My name is Nisa. Who is that?\"\nFajar: \"Hello, Nisa! That is my little sister. Her name is Tara.\"\nNisa: \"Nice to meet you, Tara!\" (Senang bertemu denganmu, Tara!)\nTara: \"Nice to meet you too!\" (Senang bertemu denganmu juga!)"
+        },
+        {
+          "title": "Bab 4: School Objects & Daily Verbs (Di Sekolah)",
+          "content": "Coba lihat isi tas dan ruang kelasmu sekarang. Bisa sebutkan namanya dalam bahasa Inggris?\n\n- Book (buk) = Buku | Notebook (nout-buk) = Buku tulis\n- Pencil (pen-sil) = Pensil | Eraser (i-rei-ser) = Penghapus\n- Ruler (ru-ler) = Penggaris | Bag (beg) = Tas\n- Desk (desk) = Meja belajar | Chair (cer) = Kursi\n- Teacher (ti-cer) = Guru | Classroom (klas-rum) = Ruang kelas\n\nGabungkan dengan kata kerja harian (daily verbs):\n- Read a book (rid e buk) = Membaca buku\n- Write a story (rait e sto-ri) = Menulis cerita\n- Listen (li-sen) = Mendengarkan | Speak (spik) = Berbicara\n\nContoh: \"Open your book, please!\" (Tolong buka bukumu!) dan \"May I borrow your ruler?\" (Bolehkah aku meminjam penggarismu?)"
+        },
+        {
+          "title": "Bab 5: Animals, Food & Drinks (Hewan & Makanan)",
+          "content": "Bagian ini paling sering bikin perut keroncongan sekaligus senyum lebar!\n\nKosakata Animals (Hewan):\n- Cat (ket) = Kucing | Dog (dog) = Anjing | Bird (berd) = Burung\n- Fish (fis) = Ikan | Rabbit (re-bit) = Kelinci | Cow (kau) = Sapi\n- Elephant (e-le-fent) = Gajah | Tiger (tai-ger) = Harimau\n\nKosakata Food & Drinks (Makanan & Minuman):\n- Rice (rais) = Nasi | Bread (bred) = Roti | Egg (eg) = Telur\n- Chicken (ci-ken) = Ayam | Milk (milk) = Susu | Water (wo-ter) = Air putih\n- Banana (ba-na-na) = Pisang | Apple (e-pel) = Apel\n\nDialog di kantin sekolah:\nUcok: \"What is your favorite food?\"\nLani: \"I like fried rice and banana! What about you?\"\nUcok: \"I love chicken noodle and fresh water!\""
+        },
+        {
+          "title": "Intisari",
+          "content": "Bahasa Inggris menjadi mudah dipelajari jika kamu menghafal kosakata berdasarkan kelompok tema: sapaan sopan, angka dan warna, keluarga, benda sekolah, hewan, serta makanan dan minuman.\n\nBiasakan memakai kata sapaan sederhana setiap hari seperti \"Good morning\", \"Please\", \"Thank you\", dan \"Sorry\". Jangan takut salah saat melafalkan, karena semakin sering kamu berani berbicara dan bermain tebak kata dengan teman, telinga dan lidahmu akan semakin terbiasa!"
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Greeting (gri-ting) — Kata sapaan untuk menyapa orang lain dengan ramah.\n\n2. Pronunciation (pro-nan-si-ei-syen) — Cara melafalkan atau mengucapkan sebuah kata dengan benar.\n\n3. Borrow (bo-rou) — Meminjam suatu benda untuk sementara waktu.\n\n4. Favorite (fei-ve-rit) — Sesuatu yang paling disukai dibandingkan yang lain.\n\n5. Daily verb (dei-li verb) — Kata kerja yang menggambarkan aktivitas rutin sehari-hari."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Terjemahkan kalimat ramah ini ke bahasa Indonesia:\n\"Good morning, Teacher! May I borrow a blue pencil, please?\"\n\n2. Lengkapi kalimat dengan bahasa Inggris yang tepat:\n- Aku punya lima buku = I have _____ _____.\n- Kucing itu berwarna putih = The _____ is _____.\n- Ini adalah ibuku = This is my _____.\n\n3. Tebak kata dari cara bacanya:\nApa arti dari \"i-rei-ser\", \"re-bit\", dan \"wo-ter\"?\n\n4. Tantangan Seru: Ajak satu teman atau anggota keluargamu melakukan dialog 4 kalimat memakai sapaan \"How are you?\", menyebutkan warna baju yang sedang dipakai, lalu ditutup dengan \"Thank you!\""
+        }
+      ]
+    },
+    {
+      "id": "buku_pancasila_bhinneka",
+      "title": "Asyiknya Pancasila & Bhinneka Tunggal Ika",
+      "author": "Pak Ardiansyah",
+      "category": "Pancasila",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–6",
+      "cover_key": "cover_pancasila",
+      "accent_color": "#DC2626",
+      "illustration": "flag",
+      "summary": "Mengenal Garuda Pancasila, lima sila lengkap dengan lambang dan contoh nyatanya, serta serunya hidup rukun dalam semboyan Bhinneka Tunggal Ika!",
+      "pages": [
+        {
+          "title": "Bab 1: Kenalan dengan Garuda Pancasila",
+          "content": "Coba tengok lambang gagah yang biasanya terpajang di bagian atas papan tulis kelasmu. Ya, itulah burung Garuda Pancasila! Warna emas pada bulunya melambangkan keagungan dan kejayaan bangsa Indonesia.\n\nUniknya, jumlah bulu pada tubuh Garuda bukan kebetulan, melainkan tanggal kemerdekaan Indonesia (17 Agustus 1945):\n- 17 helai bulu pada masing-masing sayap.\n- 8 helai bulu pada ekor.\n- 19 helai bulu di pangkal ekor.\n- 45 helai bulu pada leher.\n\nDi dada Garuda ada perisai berisi lima simbol Pancasila. Sementara itu, kedua kakinya mencengkeram pita putih bertuliskan semboyan bangsa kita: Bhinneka Tunggal Ika."
+        },
+        {
+          "title": "Bab 2: Sila 1 & Sila 2 — Beriman dan Saling Menyayangi",
+          "content": "Yuk kita pelajari dua sila pertama beserta cara mudah mempraktikkannya di sekolah!\n\nSila 1: Ketuhanan Yang Maha Esa (Lambang: Bintang emas)\nKita percaya kepada Tuhan Yang Maha Esa dan menghormati teman yang beribadah sesuai agama atau kepercayaannya masing-masing.\nContoh nyata: Berdoa sebelum belajar, tidak mengganggu teman yang sedang beribadah, dan tetap kompak bermain bersama semua teman.\n\nSila 2: Kemanusiaan yang Adil dan Beradab (Lambang: Rantai emas)\nKita memperlakukan semua orang dengan sopan, ramah, dan setara tanpa membeda-bedakan.\nContoh nyata: Meminjamkan pensil saat teman lupa membawa, menolong teman yang terjatuh di lapangan, dan tidak mengejek kekurangan orang lain."
+        },
+        {
+          "title": "Bab 3: Sila 3, 4 & 5 — Kompak, Bijak, dan Adil",
+          "content": "Tiga sila berikutnya membuat Indonesia menjadi rumah besar yang damai dan kuat:\n\nSila 3: Persatuan Indonesia (Lambang: Pohon beringin)\nKita mencintai tanah air dan mengutamakan kerukunan bersama.\nContoh nyata: Mengikuti upacara bendera dengan tertib, bangga memakai batik, dan mau berteman dengan siapa saja dari daerah mana pun.\n\nSila 4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan (Lambang: Kepala banteng)\nJika ada keputusan untuk kepentingan bersama, kita selesaikan lewat musyawarah atau diskusi tenang.\nContoh nyata: Berdiskusi memilih ketua kelas atau jadwal piket tanpa marah-marah, serta menghormati pendapat teman.\n\nSila 5: Keadilan Sosial bagi Seluruh Rakyat Indonesia (Lambang: Padi dan kapas)\nKita bersikap adil, rajin bekerja, dan gemar berbagi.\nContoh nyata: Membagi tugas piket sama rata, rajin menabung, dan menghargai hasil karya teman."
+        },
+        {
+          "title": "Bab 4: Bhinneka Tunggal Ika — Beda Itu Indah!",
+          "content": "Apa arti semboyan \"Bhinneka Tunggal Ika\"? Artinya adalah \"Berbeda-beda tetapi tetap satu jua.\" Bayangkan Indonesia seperti taman bunga atau seporsi gado-gado yang lezat. Kalau isinya cuma satu jenis bahan saja, pasti membosankan!\n\nDi kelas 4B, Made berasal dari Bali dan suka tari pendet, Ucok berasal dari Sumatra Utara dengan suara nyanyiannya yang merdu, Raka dari Jawa Tengah suka wayang, dan Nisa dari Makassar bangga dengan perahu phinisi.\n\n\"Meski bahasa daerah dan makanan kesukaan kita beda-beda, kita tetap satu tim saat membersihkan kelas dan menyanyikan Indonesia Raya!\" seru Made sambil merangkul teman-temannya. Itulah arti persatuan sejati!"
+        },
+        {
+          "title": "Bab 5: Menjadi Anak Pancasila di Era Modern",
+          "content": "Mengamalkan Pancasila tidak harus menunggu besar atau menjadi pahlawan perang. Kamu bisa memulainya dari hal-hal kecil setiap hari:\n\n- Di rumah: Pamit dan bersalaman kepada orang tua, merapikan mainan sendiri, dan rukun dengan kakak atau adik.\n- Di sekolah: Mendengarkan penjelasan guru, mengantre dengan tertib di kantin, dan bekerja sama dalam tugas kelompok.\n- Di dunia digital: Berbicara sopan saat menulis pesan, tidak menyebarkan kabar bohong, dan tidak mengejek teman lewat ponsel.\n\nIngat, satu kebaikan kecil yang dilakukan bersama-sama akan menjadi kekuatan raksasa untuk memajukan Indonesia!"
+        },
+        {
+          "title": "Intisari",
+          "content": "Pancasila adalah dasar negara Indonesia yang dilambangkan oleh burung Garuda Pancasila. Kelima silanya saling terhubung seperti rantai kebaikan:\n1. Bintang (Ketuhanan Yang Maha Esa)\n2. Rantai (Kemanusiaan yang Adil dan Beradab)\n3. Pohon beringin (Persatuan Indonesia)\n4. Kepala banteng (Kerakyatan lewat musyawarah)\n5. Padi dan kapas (Keadilan sosial bagi semua)\n\nSemboyan Bhinneka Tunggal Ika mengingatkan kita bahwa perbedaan suku, budaya, bahasa, dan agama bukanlah penghalang untuk berteman, melainkan kekayaan bangsa yang harus dirawat dengan toleransi dan gotong royong."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Sila — Pokok ajaran atau nilai utama yang terdapat di dalam Pancasila.\n\n2. Toleransi — Sikap menghormati dan menghargai perbedaan agama, suku, bahasa, atau kebiasaan orang lain.\n\n3. Musyawarah — Diskusi bersama dengan kepala dingin untuk mencapai kesepakatan terbaik.\n\n4. Gotong royong — Bekerja bersama-sama secara sukarela agar pekerjaan berat terasa ringan dan cepat selesai.\n\n5. Semboyan — Kalimat singkat yang mengandung makna luhur atau pedoman semangat persatuan."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Cocokkan lambang di perisai Garuda dengan nomor silanya:\n- Kepala banteng -> Sila ke-...\n- Pohon beringin -> Sila ke-...\n- Padi dan kapas -> Sila ke-...\n\n2. Kelasmu bingung memilih permainan saat jam olahraga: sepak bola atau gobak sodor. Sikap sesuai sila ke berapakah yang harus dipakai untuk menentukan pilihan? Bagaimana caranya?\n\n3. Tuliskan arti dari semboyan \"Bhinneka Tunggal Ika\" menggunakan bahasamu sendiri!\n\n4. Ceritakan satu contoh nyata pengamalan Sila ke-1 atau Sila ke-2 yang pernah kamu lakukan di sekolah minggu ini!"
+        }
+      ]
+    },
+    {
+      "id": "buku_hak_kewajiban",
+      "title": "Tata Tertib, Hak & Kewajiban Anak",
+      "author": "Bu Ratna Sari",
+      "category": "Pancasila",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 2–6",
+      "cover_key": "cover_hak_kewajiban",
+      "accent_color": "#0D9488",
+      "illustration": "school",
+      "summary": "Memahami perbedaan hak, kewajiban, dan tanggung jawab agar kehidupan di rumah, sekolah, serta lingkungan sekitar selalu tertib, aman, dan menyenangkan.",
+      "pages": [
+        {
+          "title": "Bab 1: Apa Itu Hak dan Kewajiban?",
+          "content": "Pernahkah kamu bertanya, mengapa sebelum bermain gim kita sering diminta menyelesaikan PR dulu? Nah, di situlah rahasia antara kewajiban dan hak!\n\n- Kewajiban adalah sesuatu yang harus kita lakukan dengan penuh tanggung jawab.\n- Hak adalah sesuatu yang pantas kita terima atau dapatkan setelah menjalankan kewajiban.\n\nBu Ratna memberikan perumpamaan lucu: \"Bayangkan kewajiban itu seperti menanam dan menyiram bibit mangga. Sementara hak adalah memetik buah mangga yang manis saat sudah panen!\"\n\nKalau semua orang hanya mau menuntut hak tanpa mengerjakan kewajiban, suasana pasti jadi kacau. Jadi, hak dan kewajiban harus selalu berjalan seimbang seperti dua roda sepeda."
+        },
+        {
+          "title": "Bab 2: Kewajiban dan Hak di Rumah",
+          "content": "Rumah adalah sekolah pertama tempat kita belajar hidup teratur dan saling menyayangi.\n\nContoh Kewajiban Anak di Rumah:\n- Menghormati dan mendengarkan nasihat orang tua.\n- Merapikan tempat tidur dan mainan setelah dipakai.\n- Belajar dengan tekun serta membantu pekerjaan rumah ringan, seperti menyapu atau mencuci piring sendiri.\n\nContoh Hak Anak di Rumah:\n- Mendapatkan kasih sayang, perlindungan, dan perhatian dari keluarga.\n- Mendapatkan makanan bergizi, tempat tinggal yang nyaman, serta waktu istirahat.\n- Berhak menyampaikan pendapat dan diberi waktu bermain yang seimbang."
+        },
+        {
+          "title": "Bab 3: Tata Tertib, Hak & Kewajiban di Sekolah",
+          "content": "Tata tertib dibuat bukan untuk mengekang kebebasanmu, melainkan supaya belajar di kelas terasa aman, adil, dan fokus!\n\nKewajiban Siswa di Sekolah:\n- Datang tepat waktu dan mengenakan seragam rapi.\n- Menghormati guru, penjaga sekolah, serta menyayangi sesama teman.\n- Menjaga kebersihan kelas, melaksanakan piket, dan memelihara buku perpustakaan.\n\nHak Siswa di Sekolah:\n- Mendapatkan ilmu dan bimbingan dari guru dengan adil.\n- Belajar di ruang kelas yang bersih, tenang, dan aman.\n- Menggunakan fasilitas sekolah seperti perpustakaan, lapangan, dan UKS.\n\nDialog seru di kelas:\nEdo: \"Bu, boleh tidak kami membaca di pojok baca yang rapi?\"\nBu Ratna: \"Tentu boleh! Itu hak kalian. Jangan lupa kembalikan buku ke raknya lagi setelah selesai, ya!\""
+        },
+        {
+          "title": "Bab 4: Tertib di Tempat Umum & Lingkungan",
+          "content": "Saat keluar rumah—misalnya ke taman bermain, perpustakaan daerah, jalan raya, atau minimarket—tata tertib tetap menemani kita.\n\nCoba cek kebiasaan hebat berikut ini:\n- Menyeberang jalan di zebra cross sambil menggandeng orang dewasa dan menengok kanan-kiri.\n- Mengantre dengan sabar saat membeli makanan atau menaiki bus kota.\n- Membuang sampah sesuai jenisnya (organik dan anorganik) agar selokan tidak tersumbat.\n- Berbicara pelan di perpustakaan atau rumah sakit supaya orang lain tidak terganggu.\n\nSaat kita tertib di tempat umum, kita sedang melindungi hak orang lain untuk merasa nyaman dan selamat!"
+        },
+        {
+          "title": "Bab 5: Menjadi Anak Bertanggung Jawab",
+          "content": "Tanggung jawab adalah sikap berani menjalankan tugas sampai selesai dan mengakui kesalahan jika berbuat keliru.\n\nSuatu siang, Raka tidak sengaja menyenggol gelas air minum Lani hingga tumpah di meja. Awalnya ia takut dimarahi. Namun, ia menarik napas lalu berkata jujur, \"Maaf ya, Lani, aku tidak sengaja. Ayo aku bantu lap mejamu sampai kering!\"\n\nLani langsung tersenyum lega. \"Tidak apa-apa, Raka. Terima kasih sudah jujur dan mau membantu membersihkan!\"\n\nBegitulah hebatnya tanggung jawab: masalah selesai lebih cepat, hati terasa tenang, dan kepercayaan teman serta orang tua semakin kuat."
+        },
+        {
+          "title": "Intisari",
+          "content": "Tata tertib adalah aturan bersama yang menjaga agar hidup di rumah, sekolah, dan tempat umum berjalan aman, nyaman, dan adil bagi semua orang.\n\nKewajiban adalah tugas yang wajib dilaksanakan, sedangkan hak adalah hal yang pantas kita terima. Keduanya harus seimbang dan diutamakan pelaksanaannya secara berurutan: jalankan kewajiban dengan penuh tanggung jawab, maka hak akan hadir dengan sendirinya.\n\nBerani berkata jujur, mengantre dengan sabar, menjaga kebersihan, dan mengakui kesalahan adalah ciri anak Indonesia yang tertib dan dapat dipercaya."
+        },
+        {
+          "title": "Kosakata Baru",
+          "content": "1. Hak — Sesuatu yang mutlak atau pantas dimiliki dan diterima oleh setiap orang.\n\n2. Kewajiban — Sesuatu yang harus dikerjakan atau dipatuhi dengan penuh rasa tanggung jawab.\n\n3. Tata tertib — Kumpulan peraturan yang harus ditaati bersama agar suasana tetap teratur.\n\n4. Tanggung jawab — Sikap melaksanakan tugas dengan sungguh-sungguh serta berani menanggung akibat dari perbuatan sendiri.\n\n5. Fasilitas — Sarana atau alat bantu yang disediakan untuk dipakai bersama, seperti perpustakaan atau taman."
+        },
+        {
+          "title": "Ayo Berlatih!",
+          "content": "1. Tentukan apakah pernyataan berikut termasuk HAK atau KEWAJIBAN:\n- Memperoleh nilai ulangan yang adil dari guru = ...\n- Melaksanakan jadwal piket kelas setiap hari Selasa = ...\n- Mendapat kasih sayang dari ayah dan ibu = ...\n- Mengantre tertib saat membeli jajan di kantin = ...\n\n2. Mengapa hak dan kewajiban harus dilaksanakan secara seimbang?\n\n3. Apa yang sebaiknya kamu lakukan jika tidak sengaja merusak buku yang kamu pinjam dari perpustakaan sekolah?\n\n4. Tantangan Mingguan: Buatlah satu daftar kecil berisi 3 kewajiban yang akan kamu kerjakan dengan senang hati di rumah sebelum bermain bersama teman!"
+        }
+      ]
+    }
+  ]
+}

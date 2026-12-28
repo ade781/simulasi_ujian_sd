@@ -114,6 +114,16 @@ local function darkenColor(color: Color3, factor: number): Color3
 	)
 end
 
+local function extractBookList(rawData: any): { any }?
+	if type(rawData) == "table" and type(rawData.books) == "table" then
+		return rawData.books
+	end
+	if type(rawData) == "table" then
+		return rawData
+	end
+	return nil
+end
+
 local function loadBooksMetadata()
 	if booksLoaded and next(booksById) ~= nil then
 		return
@@ -126,74 +136,99 @@ local function loadBooksMetadata()
 		return
 	end
 
-	local dataNode = booksFolder:FindFirstChild("library_books")
-		or booksFolder:WaitForChild("library_books", 5)
-	if not dataNode then
-		warn("[LibraryService] BooksData.library_books not found")
-		return
-	end
-
-	local rawData: any = nil
-	if dataNode:IsA("ModuleScript") then
-		local ok, result = pcall(require, dataNode)
-		if ok then
-			rawData = result
-		else
-			warn("[LibraryService] Failed to require library_books: " .. tostring(result))
-		end
-	elseif dataNode:IsA("StringValue") then
-		rawData = dataNode.Value
-	end
-
-	if type(rawData) == "string" then
-		local ok, decoded = pcall(function()
-			return HttpService:JSONDecode(rawData)
-		end)
-		if ok then
-			rawData = decoded
-		else
-			warn("[LibraryService] Failed to JSONDecode library_books: " .. tostring(decoded))
-			rawData = nil
+	local dataNodes: { Instance } = {}
+	for _, child in ipairs(booksFolder:GetChildren()) do
+		if child:IsA("ModuleScript") or child:IsA("StringValue") then
+			table.insert(dataNodes, child)
 		end
 	end
 
-	local listSource: any = rawData
-	if type(rawData) == "table" and type(rawData.books) == "table" then
-		listSource = rawData.books
-	end
-	if type(listSource) ~= "table" then
+	table.sort(dataNodes, function(a: Instance, b: Instance)
+		return a.Name < b.Name
+	end)
+
+	if #dataNodes == 0 then
+		warn("[LibraryService] No book modules found inside ReplicatedStorage.BooksData")
 		return
 	end
 
+	local seenIds: { [string]: boolean } = {}
 	local loadedCount = 0
-	for index, item in ipairs(listSource) do
-		if type(item) == "table" then
-			local rawId = item.id
-			if type(rawId) == "string" and rawId ~= "" then
-				local title = if type(item.title) == "string" and item.title ~= ""
-					then item.title
-					else "Buku " .. tostring(index)
-				local author = if type(item.author) == "string" and item.author ~= ""
-					then item.author
-					else "Tim Perpustakaan"
-				local category = if type(item.category) == "string" and item.category ~= ""
-					then item.category
-					else "Bacaan"
-				local rawPages = item.pages or item.halaman or item.chapters
-				local pageCount = if type(rawPages) == "table" then math.max(1, #rawPages) else 1
 
-				booksById[rawId] = {
-					id = rawId,
-					title = title,
-					author = author,
-					category = category,
-					accentColor = parseColor(
-						item.accent_color or item.cover_color or item.coverColor,
-						index
-					),
-					pageCount = pageCount,
-				}
-				loadedCount += 1
+	for _, dataNode in ipairs(dataNodes) do
+		local rawData: any = nil
+		if dataNode:IsA("ModuleScript") then
+			local ok, result = pcall(require, dataNode)
+			if ok then
+				rawData = result
+			else
+				warn(
+					string.format(
+						"[LibraryService] Failed to require %s: %s",
+						dataNode.Name,
+						tostring(result)
+					)
+				)
+			end
+		elseif dataNode:IsA("StringValue") then
+			rawData = dataNode.Value
+		end
+
+		if type(rawData) == "string" then
+			local ok, decoded = pcall(function()
+				return HttpService:JSONDecode(rawData)
+			end)
+			if ok then
+				rawData = decoded
+			else
+				warn(
+					string.format(
+						"[LibraryService] Failed to JSONDecode %s: %s",
+						dataNode.Name,
+						tostring(decoded)
+					)
+				)
+				rawData = nil
+			end
+		end
+
+		local listSource = extractBookList(rawData)
+		if listSource then
+			for index, item in ipairs(listSource) do
+				if type(item) == "table" then
+					local rawId = item.id
+					if type(rawId) == "string" and rawId ~= "" and not seenIds[rawId] then
+						seenIds[rawId] = true
+						local title = if type(item.title) == "string" and item.title ~= ""
+							then item.title
+							else "Buku " .. tostring(loadedCount + index)
+						local author = if type(item.author) == "string"
+								and item.author ~= ""
+							then item.author
+							else "Tim Perpustakaan"
+						local category = if type(item.category) == "string"
+								and item.category ~= ""
+							then item.category
+							else "Bacaan"
+						local rawPages = item.pages or item.halaman or item.chapters
+						local pageCount = if type(rawPages) == "table"
+							then math.max(1, #rawPages)
+							else 1
+
+						booksById[rawId] = {
+							id = rawId,
+							title = title,
+							author = author,
+							category = category,
+							accentColor = parseColor(
+								item.accent_color or item.cover_color or item.coverColor,
+								loadedCount + 1
+							),
+							pageCount = pageCount,
+						}
+						loadedCount += 1
+					end
+				end
 			end
 		end
 	end
