@@ -9,7 +9,7 @@ Pemain dapat berjalan masuk ke kelas 1 sampai 6 secara bebas, **duduk di bangku*
 ## Jawaban Penting: Rojo, VPS, dan GitHub
 
 ### 1. Apa itu Rojo?
-**Rojo** adalah alat jembatan (plugin Roblox Studio + CLI lokal) yang menyinkronkan file kode di folder komputer (`.luau`, `.json`) langsung ke dalam proyek Roblox Studio (`ServerScriptService`, `StarterPlayerScripts`, `ReplicatedStorage`, dll.).
+**Rojo** merupakan alat jembatan (plugin Roblox Studio + CLI lokal) yang menyinkronkan file kode di folder komputer (`.luau`, `.json`) langsung ke dalam proyek Roblox Studio (`ServerScriptService`, `StarterPlayerScripts`, `ReplicatedStorage`, dll.).
 - Tanpa Rojo: kode hanya hidup di dalam file `.rbxl` tertutup, susah dilacak di Git, susah dikerjakan AI di VPS.
 - Dengan Rojo: kode adalah file teks biasa di folder proyek ini, bisa di-versioning di **GitHub**, diedit pakai VS Code/AI di PC maupun VPS, lalu otomatis masuk ke Roblox Studio saat menekan tombol **Connect** di plugin Rojo.
 
