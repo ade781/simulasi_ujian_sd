@@ -909,6 +909,8 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 	local dailyUnlocked = false
 	local rajinIbadahUnlocked = false
 	local kutuBukuUnlocked = false
+	local bugarOlahragaUnlocked = false
+	local pramukaSiagaUnlocked = false
 
 	if state ~= nil then
 		for landmarkId, visited in pairs(state.visitedLandmarks) do
@@ -924,6 +926,8 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 		dailyUnlocked = state.dailyCompleted
 		rajinIbadahUnlocked = state.activityBadges.rajin_ibadah == true
 		kutuBukuUnlocked = state.activityBadges.kutu_buku == true
+		bugarOlahragaUnlocked = state.activityBadges.bugar_olahraga == true
+		pramukaSiagaUnlocked = state.activityBadges.pramuka_siaga == true
 	end
 
 	if not dailyUnlocked then
@@ -977,6 +981,22 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = if kutuBukuUnlocked then 1 else 0,
 			target = 1,
 			unlocked = kutuBukuUnlocked,
+		},
+		{
+			id = "bugar_olahraga",
+			title = "Juara Olahraga",
+			description = "Mengikuti senam dan latihan olahraga di halaman sekolah.",
+			progress = if bugarOlahragaUnlocked then 1 else 0,
+			target = 1,
+			unlocked = bugarOlahragaUnlocked,
+		},
+		{
+			id = "pramuka_siaga",
+			title = "Pramuka Siaga",
+			description = "Mengikuti latihan Pramuka dan sandi Morse/Semaphore di SDN Cimpon.",
+			progress = if pramukaSiagaUnlocked then 1 else 0,
+			target = 1,
+			unlocked = pramukaSiagaUnlocked,
 		},
 	}
 end

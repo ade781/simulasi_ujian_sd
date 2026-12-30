@@ -156,6 +156,14 @@ local Construction = table.freeze({
 	SandPileTan = Color3.fromRGB(196, 174, 132),
 })
 
+local Activities = table.freeze({
+	ScoutKhaki = Color3.fromRGB(186, 162, 114),
+	ScoutBrown = Color3.fromRGB(110, 74, 44),
+	SportConeOrange = Color3.fromRGB(238, 112, 32),
+	SportMatBlue = Color3.fromRGB(48, 122, 204),
+	CampfireWarm = Color3.fromRGB(255, 148, 42),
+})
+
 export type SurfaceStyle = {
 	color: Color3,
 	material: Enum.Material,
@@ -206,6 +214,7 @@ local SchoolPalette = {
 	SportEquipment = SportEquipment,
 	Mosque = Mosque,
 	Construction = Construction,
+	Activities = Activities,
 	Materials = Materials,
 	applyStyle = applyStyle,
 	makeStyle = makeStyle,
