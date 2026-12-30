@@ -238,8 +238,7 @@ function NpcWaypointGraph.getFormationTarget(
 		local radiusM = 3.6 + (ringIndex - 1) * 1.8
 		local angle = if ringCount == 1
 			then 0
-			else -PRAMUKA_HALF_ARC_RAD
-				+ (remaining / (ringCount - 1)) * (2 * PRAMUKA_HALF_ARC_RAD)
+			else -PRAMUKA_HALF_ARC_RAD + (remaining / (ringCount - 1)) * (2 * PRAMUKA_HALF_ARC_RAD)
 		local xM = leaderX + math.cos(angle) * radiusM
 		local zM = leaderZ + math.sin(angle) * radiusM
 		return "lapangan_tengah",

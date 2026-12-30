@@ -527,12 +527,7 @@ local function buildWudhuAndWC(
 end
 
 -- Slim white loudspeaker tower (MN1: 0.48 x 0.48 x 9.35 m) with 2 horn cones (7 parts)
-local function buildMinaretTower(
-	parent: Instance,
-	S: number,
-	pos: Vector2,
-	groundY: number
-): ()
+local function buildMinaretTower(parent: Instance, S: number, pos: Vector2, groundY: number): ()
 	local half = 0.24
 	local h = 9.35
 	-- Pedestal base
@@ -664,9 +659,7 @@ local function buildCoconutTree(
 	t1.Shape = Enum.PartType.Cylinder
 
 	local crown = Vector3.new(pos.X + dx * 0.85, groundY + heightM, pos.Y + dz * 0.85)
-	local p2 = (
-		Vector3.new(pos.X + dx * 0.48, groundY + lowerH, pos.Y + dz * 0.48) + crown
-	) * 0.5
+	local p2 = (Vector3.new(pos.X + dx * 0.48, groundY + lowerH, pos.Y + dz * 0.48) + crown) * 0.5
 	local t2 = makePart(
 		parent,
 		name .. "_Trunk2",

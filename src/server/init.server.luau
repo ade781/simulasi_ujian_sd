@@ -175,21 +175,13 @@ remotes.EquipUniform.OnServerInvoke = function(player: Player, uniformId: any)
 		return { ok = false, message = "Layanan seragam belum tersedia." }
 	end
 	local ok, message, profile = economyService.unlockOrEquipUniform(player.UserId, uniformId)
-	if
-		ok == true
-		and uniformService ~= nil
-		and type(uniformService.applyUniform) == "function"
-	then
+	if ok == true and uniformService ~= nil and type(uniformService.applyUniform) == "function" then
 		pcall(uniformService.applyUniform, player, uniformId)
 	end
 	return { ok = ok == true, message = message, profile = profile }
 end
 
-remotes.TriggerSchoolActivity.OnServerInvoke = function(
-	player: Player,
-	activityId: any,
-	extra: any
-)
+remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activityId: any, extra: any)
 	if type(activityId) ~= "string" or #activityId == 0 or #activityId > 64 then
 		return { ok = false, message = "Aktivitas tidak valid." }
 	end

@@ -319,9 +319,7 @@ local function stepMotion(t: number)
 			local yaw = wave * tape.amplitude
 			local pitch = flutter * (tape.amplitude * 0.35)
 			local shiftZ = wave * tape.swayShift
-			tape.part.CFrame = tape.baseCF
-				* CFrame.new(0, 0, shiftZ)
-				* CFrame.Angles(pitch, yaw, 0)
+			tape.part.CFrame = tape.baseCF * CFrame.new(0, 0, shiftZ) * CFrame.Angles(pitch, yaw, 0)
 		end
 	end
 

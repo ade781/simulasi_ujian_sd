@@ -312,7 +312,9 @@ local function handleEquipUniform(uniform: Config.UniformDef): ()
 
 	local msg = if type(res.message) == "string" and res.message ~= ""
 		then res.message
-		else (if res.ok == true then "Seragam berhasil diperbarui." else "Gagal memakai seragam.")
+		else (if res.ok == true
+			then "Seragam berhasil diperbarui."
+			else "Gagal memakai seragam.")
 	setStatus(msg, if res.ok == true then "ok" else "err")
 end
 
@@ -376,7 +378,7 @@ local function renderCanteenItems(scroll: ScrollingFrame): ()
 		local buyBtn = Instance.new("TextButton")
 		buyBtn.Name = "BuyButton"
 		buyBtn.AnchorPoint = Vector2.new(1, 0.5)
-		buyBtn.Position = UDim2.new(1, 0, 0.5, 0)
+		buyBtn.Position = UDim2.fromScale(1, 0.5)
 		buyBtn.Size = UDim2.fromOffset(96, BUTTON_HEIGHT)
 		buyBtn.BackgroundColor3 = Colors.Primary
 		buyBtn.Font = Enum.Font.GothamBold
@@ -397,7 +399,7 @@ local function createSwatch(parent: Instance, uniform: Config.UniformDef): Frame
 	local swatch = Instance.new("Frame")
 	swatch.Name = "ColorSwatch"
 	swatch.AnchorPoint = Vector2.new(0, 0.5)
-	swatch.Position = UDim2.new(0, 0, 0.5, 0)
+	swatch.Position = UDim2.fromScale(0, 0.5)
 	swatch.Size = UDim2.fromOffset(48, 56)
 	swatch.BackgroundColor3 = Colors.SurfaceMuted
 	swatch.BorderSizePixel = 0
@@ -408,15 +410,15 @@ local function createSwatch(parent: Instance, uniform: Config.UniformDef): Frame
 
 	local topPart = Instance.new("Frame")
 	topPart.Name = "Top"
-	topPart.Size = UDim2.new(1, 0, 0.5, 0)
+	topPart.Size = UDim2.fromScale(1, 0.5)
 	topPart.BackgroundColor3 = rgbToColor3(uniform.top)
 	topPart.BorderSizePixel = 0
 	topPart.Parent = swatch
 
 	local bottomPart = Instance.new("Frame")
 	bottomPart.Name = "Bottom"
-	bottomPart.Position = UDim2.new(0, 0, 0.5, 0)
-	bottomPart.Size = UDim2.new(1, 0, 0.5, 0)
+	bottomPart.Position = UDim2.fromScale(0, 0.5)
+	bottomPart.Size = UDim2.fromScale(1, 0.5)
 	bottomPart.BackgroundColor3 = rgbToColor3(uniform.bottom)
 	bottomPart.BorderSizePixel = 0
 	bottomPart.Parent = swatch
@@ -498,7 +500,7 @@ local function renderUniformItems(scroll: ScrollingFrame): ()
 		local actionBtn = Instance.new("TextButton")
 		actionBtn.Name = "ActionButton"
 		actionBtn.AnchorPoint = Vector2.new(1, 0.5)
-		actionBtn.Position = UDim2.new(1, 0, 0.5, 0)
+		actionBtn.Position = UDim2.fromScale(1, 0.5)
 		actionBtn.Size = UDim2.fromOffset(140, BUTTON_HEIGHT)
 		actionBtn.Font = Enum.Font.GothamBold
 		actionBtn.TextSize = 13
@@ -687,7 +689,7 @@ local function buildGui(): ScreenGui
 	local closeBtn = Instance.new("TextButton")
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0)
-	closeBtn.Position = UDim2.new(1, 0, 0, 0)
+	closeBtn.Position = UDim2.fromScale(1, 0)
 	closeBtn.Size = UDim2.fromOffset(BUTTON_HEIGHT, BUTTON_HEIGHT)
 	closeBtn.BackgroundColor3 = Colors.CloseBg
 	closeBtn.Font = Enum.Font.GothamBold

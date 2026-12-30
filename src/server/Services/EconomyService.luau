@@ -241,13 +241,7 @@ local function persistProfile(userId: number): boolean
 		enableMemoryFallback(errText)
 		dirtyUsers[userId] = nil
 	else
-		warn(
-			string.format(
-				"[EconomyService] Gagal menyimpan data userId=%d: %s",
-				userId,
-				errText
-			)
-		)
+		warn(string.format("[EconomyService] Gagal menyimpan data userId=%d: %s", userId, errText))
 	end
 	return false
 end
@@ -356,11 +350,7 @@ function EconomyService.awardActivity(
 	end
 
 	local now = os.clock()
-	if
-		cooldownSeconds ~= nil
-		and isFiniteNumber(cooldownSeconds)
-		and cooldownSeconds > 0
-	then
+	if cooldownSeconds ~= nil and isFiniteNumber(cooldownSeconds) and cooldownSeconds > 0 then
 		local userCooldowns = activityCooldowns[safeUserId]
 		if userCooldowns == nil then
 			userCooldowns = {}
@@ -441,10 +431,7 @@ function EconomyService.purchaseCanteenItem(
 	profile.snacksBought += 1
 	markDirtyAndPersist(safeUserId)
 
-	return true,
-		string.format("Berhasil membeli %s!", item.label),
-		cloneProfile(profile),
-		item
+	return true, string.format("Berhasil membeli %s!", item.label), cloneProfile(profile), item
 end
 
 function EconomyService.unlockOrEquipUniform(
@@ -469,9 +456,7 @@ function EconomyService.unlockOrEquipUniform(
 	if profile.ownedUniforms[uniform.id] == true then
 		profile.equippedUniform = uniform.id :: Types.UniformId
 		markDirtyAndPersist(safeUserId)
-		return true,
-			string.format("%s berhasil dipakai.", uniform.label),
-			cloneProfile(profile)
+		return true, string.format("%s berhasil dipakai.", uniform.label), cloneProfile(profile)
 	end
 
 	if profile.coins < uniform.price then

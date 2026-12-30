@@ -294,7 +294,12 @@ local function buildMangoTree(
 	local s = crownScale * STUDS
 	local crownCf = baseCf * CFrame.new(0, trunkH + 0.9 * s, 0)
 	local puffs = {
-		{ name = "CanopyMain", offset = Vector3.new(0, 0, 0), size = 3.6, color = COLORS.MangoCanopy },
+		{
+			name = "CanopyMain",
+			offset = Vector3.new(0, 0, 0),
+			size = 3.6,
+			color = COLORS.MangoCanopy,
+		},
 		{
 			name = "CanopyTop",
 			offset = Vector3.new(0.25, 0.85, -0.15),

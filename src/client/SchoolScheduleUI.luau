@@ -141,7 +141,7 @@ function SchoolScheduleUI.init(remotes: any): ()
 	local clock = Instance.new("TextLabel")
 	clock.Name = "ClockLabel"
 	clock.Position = UDim2.fromOffset(0, 0)
-	clock.Size = UDim2.new(0.45, 0, 1, 0)
+	clock.Size = UDim2.fromScale(0.45, 1)
 	clock.BackgroundTransparency = 1
 	clock.Text = "07:00 WIB"
 	clock.TextColor3 = Colors.ClockText
@@ -154,7 +154,7 @@ function SchoolScheduleUI.init(remotes: any): ()
 	local badge = Instance.new("Frame")
 	badge.Name = "CourtyardPill"
 	badge.AnchorPoint = Vector2.new(1, 0.5)
-	badge.Position = UDim2.new(1, 0, 0.5, 0)
+	badge.Position = UDim2.fromScale(1, 0.5)
 	badge.Size = UDim2.fromOffset(0, 18)
 	badge.AutomaticSize = Enum.AutomaticSize.X
 	badge.BackgroundColor3 = COURTYARD_COLORS.none

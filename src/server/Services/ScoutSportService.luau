@@ -125,9 +125,7 @@ local function safeRequireModule(moduleInst: Instance?, label: string): any
 
 	local ok, loaded = pcall(require, moduleInst)
 	if not ok or type(loaded) ~= "table" then
-		warn(
-			string.format("[ScoutSportService] Failed to require %s: %s", label, tostring(loaded))
-		)
+		warn(string.format("[ScoutSportService] Failed to require %s: %s", label, tostring(loaded)))
 		return nil
 	end
 

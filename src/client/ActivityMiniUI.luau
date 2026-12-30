@@ -308,7 +308,7 @@ function ActivityMiniUI.init(remotes: any)
 	modal.Name = "ActivityModalCard"
 	modal.AnchorPoint = Vector2.new(0.5, 0.5)
 	modal.Position = UDim2.fromScale(0.5, 0.5)
-	modal.Size = UDim2.new(0.92, 0, 0.86, 0)
+	modal.Size = UDim2.fromScale(0.92, 0.86)
 	modal.BackgroundColor3 = Colors.CardBg
 	modal.BorderSizePixel = 0
 	modal.ClipsDescendants = true
@@ -378,7 +378,7 @@ function ActivityMiniUI.init(remotes: any)
 	local banner = Instance.new("Frame")
 	banner.Name = "FeedbackBanner"
 	banner.LayoutOrder = 1
-	banner.Size = UDim2.new(1, 0, 0, 0)
+	banner.Size = UDim2.fromScale(1, 0)
 	banner.AutomaticSize = Enum.AutomaticSize.Y
 	banner.BackgroundColor3 = Colors.BannerNeutralBg
 	banner.BorderSizePixel = 0
@@ -396,7 +396,7 @@ function ActivityMiniUI.init(remotes: any)
 	msgLabel.Name = "Message"
 	msgLabel.LayoutOrder = 1
 	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1, 0, 0, 0)
+	msgLabel.Size = UDim2.fromScale(1, 0)
 	msgLabel.AutomaticSize = Enum.AutomaticSize.Y
 	msgLabel.Text = "Pilih kegiatan sekolah untuk mendapatkan Koin & Bintang Disiplin."
 	msgLabel.TextColor3 = Colors.BannerNeutralText
@@ -411,7 +411,7 @@ function ActivityMiniUI.init(remotes: any)
 	rewLabel.Name = "Reward"
 	rewLabel.LayoutOrder = 2
 	rewLabel.BackgroundTransparency = 1
-	rewLabel.Size = UDim2.new(1, 0, 0, 0)
+	rewLabel.Size = UDim2.fromScale(1, 0)
 	rewLabel.AutomaticSize = Enum.AutomaticSize.Y
 	rewLabel.Text = ""
 	rewLabel.TextColor3 = Colors.BannerOkText
@@ -447,7 +447,7 @@ function ActivityMiniUI.init(remotes: any)
 		local row = Instance.new("Frame")
 		row.Name = "Row_" .. item.id
 		row.LayoutOrder = index
-		row.Size = UDim2.new(1, 0, 0, 0)
+		row.Size = UDim2.fromScale(1, 0)
 		row.AutomaticSize = Enum.AutomaticSize.Y
 		row.BackgroundTransparency = 1
 		row.Parent = listScroll

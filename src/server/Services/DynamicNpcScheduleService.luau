@@ -455,8 +455,7 @@ local function writeNpcPose(npc: DynamicNpcState, t: number, startIdx: number): 
 		armSwing = math.sin(t * 1.4 + npc.spec.phaseOffset) * math.rad(3)
 	end
 
-	local rootCF = CFrame.new(npc.pos.X, npc.pos.Y + bobY, npc.pos.Z)
-		* CFrame.Angles(0, npc.yaw, 0)
+	local rootCF = CFrame.new(npc.pos.X, npc.pos.Y + bobY, npc.pos.Z) * CFrame.Angles(0, npc.yaw, 0)
 
 	local hipY = 1.80 * s
 	local halfLeg = 0.90 * s

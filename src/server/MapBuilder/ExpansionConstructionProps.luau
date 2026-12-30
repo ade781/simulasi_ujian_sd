@@ -634,7 +634,14 @@ local function buildConcreteMixer(parent: Instance, S: number, baseY: number): (
 end
 
 -- Orange traffic cone (CanCollide=false, CastShadow=false)
-local function buildCone(parent: Instance, name: string, S: number, x: number, z: number, baseY: number): ()
+local function buildCone(
+	parent: Instance,
+	name: string,
+	S: number,
+	x: number,
+	z: number,
+	baseY: number
+): ()
 	makeBoxM(
 		parent,
 		name .. "_Base",

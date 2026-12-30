@@ -164,11 +164,8 @@ local function makeSportsBall(
 	local band = Instance.new("Part")
 	band.Name = name .. "_Stripe"
 	band.Shape = Enum.PartType.Cylinder
-	band.Size = Vector3.new(
-		diameterM * 0.26 * STUDS,
-		diameterM * 1.02 * STUDS,
-		diameterM * 1.02 * STUDS
-	)
+	band.Size =
+		Vector3.new(diameterM * 0.26 * STUDS, diameterM * 1.02 * STUDS, diameterM * 1.02 * STUDS)
 	band.CFrame = CFrame.new(cxM * STUDS, centerY, czM * STUDS)
 		* CFrame.Angles(math.rad(25), math.rad(15), math.rad(90))
 	band.Anchored = true
@@ -697,8 +694,7 @@ local function buildCampfire(parent: Instance, cx: number, cz: number, baseY: nu
 			fire,
 			"RingStone_" .. tostring(i),
 			Vector3.new(0.24 * STUDS, 0.16 * STUDS, 0.20 * STUDS),
-			CFrame.new(sx * STUDS, (baseY + 0.08) * STUDS, sz * STUDS)
-				* CFrame.Angles(0, -angle, 0),
+			CFrame.new(sx * STUDS, (baseY + 0.08) * STUDS, sz * STUDS) * CFrame.Angles(0, -angle, 0),
 			stoneCol,
 			Enum.Material.Slate,
 			true
@@ -711,16 +707,10 @@ local function buildCampfire(parent: Instance, cx: number, cz: number, baseY: nu
 	local logCount = 6
 	for i = 1, logCount do
 		local angle = (i / logCount) * math.pi * 2 + 0.2
-		local p1 = Vector3.new(
-			cx + math.cos(angle) * 0.42,
-			baseY + 0.05,
-			cz + math.sin(angle) * 0.42
-		)
-		local p2 = Vector3.new(
-			cx - math.cos(angle) * 0.08,
-			baseY + 0.56,
-			cz - math.sin(angle) * 0.08
-		)
+		local p1 =
+			Vector3.new(cx + math.cos(angle) * 0.42, baseY + 0.05, cz + math.sin(angle) * 0.42)
+		local p2 =
+			Vector3.new(cx - math.cos(angle) * 0.08, baseY + 0.56, cz - math.sin(angle) * 0.08)
 		makeBeamBetweenM(
 			fire,
 			"CampfireLog_" .. tostring(i),
@@ -856,10 +846,7 @@ local function buildPramukaProps(parent: Instance, baseY: number): Model
 	return model
 end
 
-function ActivityPropsBuilder.setActiveOwner(
-	activityRoot: Folder,
-	owner: Types.CourtyardOwner
-)
+function ActivityPropsBuilder.setActiveOwner(activityRoot: Folder, owner: Types.CourtyardOwner)
 	local stash = ensureStash()
 	local olahraga = activityRoot:FindFirstChild(OLAHRAGA_MODEL_NAME)
 		or stash:FindFirstChild(OLAHRAGA_MODEL_NAME)

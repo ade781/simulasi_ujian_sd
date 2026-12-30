@@ -2865,11 +2865,7 @@ local function buildSayapBarat(parent: Folder, denah: any)
 			MapUtils.makePart(
 				gutterFolder,
 				"DownspoutElbowIn_" .. endSpec.tag,
-				Vector3.new(
-					(pipeD + 0.02) * STUDS,
-					(pipeD + 0.02) * STUDS,
-					(pipeD + 0.02) * STUDS
-				),
+				Vector3.new((pipeD + 0.02) * STUDS, (pipeD + 0.02) * STUDS, (pipeD + 0.02) * STUDS),
 				CFrame.new(pipeX * STUDS, armY * STUDS, dz * STUDS),
 				pvcCol,
 				pvcMat,
@@ -2914,11 +2910,7 @@ local function buildSayapBarat(parent: Folder, denah: any)
 			MapUtils.makePart(
 				gutterFolder,
 				"DownspoutElbowBot_" .. endSpec.tag,
-				Vector3.new(
-					(pipeD + 0.02) * STUDS,
-					(pipeD + 0.02) * STUDS,
-					(pipeD + 0.02) * STUDS
-				),
+				Vector3.new((pipeD + 0.02) * STUDS, (pipeD + 0.02) * STUDS, (pipeD + 0.02) * STUDS),
 				CFrame.new(pipeX * STUDS, downBaseY * STUDS, dz * STUDS),
 				pvcCol,
 				pvcMat,

@@ -249,7 +249,9 @@ local function refreshToggleVisual()
 	end
 	if toggleBtn then
 		toggleBtn.Text = if isExpanded then "Tutup" else "Peta"
-		toggleBtn.BackgroundColor3 = if isExpanded then Colors.ButtonCloseBg else Colors.ButtonOpenBg
+		toggleBtn.BackgroundColor3 = if isExpanded
+			then Colors.ButtonCloseBg
+			else Colors.ButtonOpenBg
 	end
 end
 

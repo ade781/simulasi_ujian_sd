@@ -127,11 +127,7 @@ local function safeRequireSibling(moduleName: string): any
 	local ok, loaded = pcall(require, moduleInst)
 	if not ok or type(loaded) ~= "table" then
 		warn(
-			string.format(
-				"[LibraryService] Failed to require %s: %s",
-				moduleName,
-				tostring(loaded)
-			)
+			string.format("[LibraryService] Failed to require %s: %s", moduleName, tostring(loaded))
 		)
 		return nil
 	end

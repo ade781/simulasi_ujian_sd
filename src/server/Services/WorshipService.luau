@@ -73,11 +73,7 @@ local function safeRequireSibling(moduleName: string): any
 	local ok, loaded = pcall(require, moduleInst)
 	if not ok or type(loaded) ~= "table" then
 		warn(
-			string.format(
-				"[WorshipService] Failed to require %s: %s",
-				moduleName,
-				tostring(loaded)
-			)
+			string.format("[WorshipService] Failed to require %s: %s", moduleName, tostring(loaded))
 		)
 		return nil
 	end
@@ -294,10 +290,7 @@ function WorshipService.perform(player: Player, actionId: string): Types.Activit
 	)
 	if not ok or type(rawResult) ~= "table" then
 		warn(
-			string.format(
-				"[WorshipService] awardActivity(shalat) failed: %s",
-				tostring(rawResult)
-			)
+			string.format("[WorshipService] awardActivity(shalat) failed: %s", tostring(rawResult))
 		)
 		return makeErrorResult("Gagal memberikan hadiah shalat.")
 	end

@@ -247,9 +247,39 @@ local function buildDomeDrum(parent: Instance, S: number)
 	dr1.Name = "DR1_DomeDrum"
 	dr1.Parent = parent
 
-	makeOctagonPrism(dr1, S, "DrumBase", 6.28, 0.14, 4.52, PALETTE.CeramicEmeraldDark, Enum.Material.SmoothPlastic, false)
-	makeOctagonPrism(dr1, S, "DrumWall", 6.42, 1.02, 4.30, PALETTE.ConcreteWhite, Enum.Material.Concrete, true)
-	makeOctagonPrism(dr1, S, "DrumCornice", 7.44, 0.14, 4.50, PALETTE.CeramicWhite, Enum.Material.SmoothPlastic, false)
+	makeOctagonPrism(
+		dr1,
+		S,
+		"DrumBase",
+		6.28,
+		0.14,
+		4.52,
+		PALETTE.CeramicEmeraldDark,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	makeOctagonPrism(
+		dr1,
+		S,
+		"DrumWall",
+		6.42,
+		1.02,
+		4.30,
+		PALETTE.ConcreteWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeOctagonPrism(
+		dr1,
+		S,
+		"DrumCornice",
+		7.44,
+		0.14,
+		4.50,
+		PALETTE.CeramicWhite,
+		Enum.Material.SmoothPlastic,
+		false
+	)
 
 	local apothem = 2.15 + 0.03
 	for i = 0, 7 do
@@ -367,8 +397,34 @@ local function buildOnionDome(parent: Instance, S: number)
 	end
 
 	-- Golden finial & crescent (peaking at Y = 11.50 m)
-	makeCylinder(kb1, S, "FinialBase", 0, 10.22, 0, 0.46, 0.16, PALETTE.Gold, Enum.Material.Metal, false, false)
-	makeCylinder(kb1, S, "FinialShaft", 0, 10.38, 0, 0.10, 0.72, PALETTE.Gold, Enum.Material.Metal, false, false)
+	makeCylinder(
+		kb1,
+		S,
+		"FinialBase",
+		0,
+		10.22,
+		0,
+		0.46,
+		0.16,
+		PALETTE.Gold,
+		Enum.Material.Metal,
+		false,
+		false
+	)
+	makeCylinder(
+		kb1,
+		S,
+		"FinialShaft",
+		0,
+		10.38,
+		0,
+		0.10,
+		0.72,
+		PALETTE.Gold,
+		Enum.Material.Metal,
+		false,
+		false
+	)
 
 	local lowerOrb = makePart(
 		kb1,
@@ -590,8 +646,11 @@ local function buildPendopoRoof(parent: Instance, S: number)
 			pd1,
 			if side == -1 then "BargeboardWest" else "BargeboardEast",
 			Vector3.new(slopeLen * S, 0.18 * S, 0.08 * S),
-			CFrame.new((cx + side * halfSpan * 0.5) * S, (midY - 0.03) * S, (cz + depth * 0.5 - 0.02) * S)
-				* CFrame.Angles(0, 0, -side * angle),
+			CFrame.new(
+				(cx + side * halfSpan * 0.5) * S,
+				(midY - 0.03) * S,
+				(cz + depth * 0.5 - 0.02) * S
+			) * CFrame.Angles(0, 0, -side * angle),
 			PALETTE.GreenGreyRail,
 			Enum.Material.SmoothPlastic,
 			false,

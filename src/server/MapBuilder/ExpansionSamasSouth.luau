@@ -94,19 +94,8 @@ local function makeBox(
 	canCollide: boolean,
 	castShadow: boolean?
 ): Part
-	local p = MapUtils.makeBoxM(
-		parent,
-		name,
-		x1,
-		z1,
-		x2,
-		z2,
-		baseY,
-		heightM,
-		color,
-		material,
-		canCollide
-	)
+	local p =
+		MapUtils.makeBoxM(parent, name, x1, z1, x2, z2, baseY, heightM, color, material, canCollide)
 	p.CastShadow = if castShadow == nil then canCollide else castShadow
 	return p
 end
@@ -820,17 +809,7 @@ local function buildBangunanAntaraSatiNana(parent: Folder, denah: any): ()
 		)
 	end
 
-	addDoor(
-		model,
-		"Door",
-		bx1 + 1.45,
-		floorY,
-		bz2,
-		1.15,
-		2.2,
-		PALETTE.FrameDark,
-		PALETTE.DoorWood
-	)
+	addDoor(model, "Door", bx1 + 1.45, floorY, bz2, 1.15, 2.2, PALETTE.FrameDark, PALETTE.DoorWood)
 	addWindow(model, "FrontWindow", bx2 - 1.75, floorY + 1.0, bz2, 1.9, 1.25, PALETTE.FrameDark)
 end
 
@@ -1047,8 +1026,26 @@ local function buildTokoPutraCell(parent: Folder, denah: any): ()
 
 	-- Shopfront door, display windows & counter ledge
 	addDoor(model, "ShopDoor", cx, floorY, bz2, 1.6, 2.3, PALETTE.CellBlueDeep, PALETTE.WindowGlass)
-	addWindow(model, "DisplayWinWest", b.x1 + 3.8, floorY + 0.92, bz2, 3.3, 1.4, PALETTE.CellBlueDeep)
-	addWindow(model, "DisplayWinEast", b.x2 - 3.8, floorY + 0.92, bz2, 3.3, 1.4, PALETTE.CellBlueDeep)
+	addWindow(
+		model,
+		"DisplayWinWest",
+		b.x1 + 3.8,
+		floorY + 0.92,
+		bz2,
+		3.3,
+		1.4,
+		PALETTE.CellBlueDeep
+	)
+	addWindow(
+		model,
+		"DisplayWinEast",
+		b.x2 - 3.8,
+		floorY + 0.92,
+		bz2,
+		3.3,
+		1.4,
+		PALETTE.CellBlueDeep
+	)
 	makeBox(
 		model,
 		"CounterLedge",

@@ -181,9 +181,11 @@ local function buildProjectFence(parent: Instance)
 	local zinc = SchoolPalette.Construction.ConstructionZinc
 	local frame = SchoolPalette.Exterior.FenceBlackTrim
 	local leafW = (GATE_X2 - GATE_X1) / 2
-	local leftCf = CFrame.new(GATE_X1 * STUDS, (GROUND_BASE_Y + FENCE_H / 2) * STUDS, LOT_Z2 * STUDS)
-		* CFrame.Angles(0, math.rad(118), 0)
-		* CFrame.new((leafW / 2) * STUDS, 0, 0)
+	local leftCf = CFrame.new(
+		GATE_X1 * STUDS,
+		(GROUND_BASE_Y + FENCE_H / 2) * STUDS,
+		LOT_Z2 * STUDS
+	) * CFrame.Angles(0, math.rad(118), 0) * CFrame.new((leafW / 2) * STUDS, 0, 0)
 	MapUtils.makePart(
 		fence,
 		"GateLeafWest",

@@ -153,10 +153,50 @@ local function makeWindow(
 	end
 
 	-- Tall teak outer frame (left/right jambs + sill + lintel + transom separating 3 vertical vents)
-	spanBox("FrameL", -halfW, -halfW + frameT, yBot, yTop, halfD, COLORS.TeakWood, Enum.Material.Wood, false)
-	spanBox("FrameR", halfW - frameT, halfW, yBot, yTop, halfD, COLORS.TeakWood, Enum.Material.Wood, false)
-	spanBox("FrameBot", -halfW, halfW, yBot, yBot + frameT, halfD, COLORS.TeakWood, Enum.Material.Wood, false)
-	spanBox("FrameTop", -halfW, halfW, yTop - frameT, yTop, halfD, COLORS.TeakWood, Enum.Material.Wood, false)
+	spanBox(
+		"FrameL",
+		-halfW,
+		-halfW + frameT,
+		yBot,
+		yTop,
+		halfD,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		false
+	)
+	spanBox(
+		"FrameR",
+		halfW - frameT,
+		halfW,
+		yBot,
+		yTop,
+		halfD,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		false
+	)
+	spanBox(
+		"FrameBot",
+		-halfW,
+		halfW,
+		yBot,
+		yBot + frameT,
+		halfD,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		false
+	)
+	spanBox(
+		"FrameTop",
+		-halfW,
+		halfW,
+		yTop - frameT,
+		yTop,
+		halfD,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		false
+	)
 	spanBox(
 		"Transom",
 		-halfW,
@@ -279,9 +319,39 @@ local function makeDoubleDoor(
 	end
 
 	-- Jambs & lintel
-	spanBox("JambL", -halfW, -halfW + frameT, yBot, yTop, halfD, COLORS.TeakDark, Enum.Material.Wood, true)
-	spanBox("JambR", halfW - frameT, halfW, yBot, yTop, halfD, COLORS.TeakDark, Enum.Material.Wood, true)
-	spanBox("Head", -halfW, halfW, yTop - frameT, yTop, halfD, COLORS.TeakDark, Enum.Material.Wood, false)
+	spanBox(
+		"JambL",
+		-halfW,
+		-halfW + frameT,
+		yBot,
+		yTop,
+		halfD,
+		COLORS.TeakDark,
+		Enum.Material.Wood,
+		true
+	)
+	spanBox(
+		"JambR",
+		halfW - frameT,
+		halfW,
+		yBot,
+		yTop,
+		halfD,
+		COLORS.TeakDark,
+		Enum.Material.Wood,
+		true
+	)
+	spanBox(
+		"Head",
+		-halfW,
+		halfW,
+		yTop - frameT,
+		yTop,
+		halfD,
+		COLORS.TeakDark,
+		Enum.Material.Wood,
+		false
+	)
 	-- Green-gold decorative header panel (ornamen kaligrafi/rooster)
 	spanBox(
 		"OrnamenPanel",
@@ -465,10 +535,58 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 	yard.CastShadow = false
 
 	-- Subtle perimeter concrete apron curb
-	makeBox(model, "YardCurbN", yardX1, yardZ1, yardX2, yardZ1 + 0.25, -0.05, 0.06, COLORS.CourtyardCurb, Enum.Material.Concrete, true)
-	makeBox(model, "YardCurbS", yardX1, yardZ2 - 0.25, yardX2, yardZ2, -0.05, 0.06, COLORS.CourtyardCurb, Enum.Material.Concrete, true)
-	makeBox(model, "YardCurbW", yardX1, yardZ1, yardX1 + 0.25, yardZ2, -0.05, 0.06, COLORS.CourtyardCurb, Enum.Material.Concrete, true)
-	makeBox(model, "YardCurbE", yardX2 - 0.25, yardZ1, yardX2, yardZ2, -0.05, 0.06, COLORS.CourtyardCurb, Enum.Material.Concrete, true)
+	makeBox(
+		model,
+		"YardCurbN",
+		yardX1,
+		yardZ1,
+		yardX2,
+		yardZ1 + 0.25,
+		-0.05,
+		0.06,
+		COLORS.CourtyardCurb,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		model,
+		"YardCurbS",
+		yardX1,
+		yardZ2 - 0.25,
+		yardX2,
+		yardZ2,
+		-0.05,
+		0.06,
+		COLORS.CourtyardCurb,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		model,
+		"YardCurbW",
+		yardX1,
+		yardZ1,
+		yardX1 + 0.25,
+		yardZ2,
+		-0.05,
+		0.06,
+		COLORS.CourtyardCurb,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		model,
+		"YardCurbE",
+		yardX2 - 0.25,
+		yardZ1,
+		yardX2,
+		yardZ2,
+		-0.05,
+		0.06,
+		COLORS.CourtyardCurb,
+		Enum.Material.Concrete,
+		true
+	)
 
 	-- 2. Main prayer hall M1 (10.4 x 10.0 x 3.65 m, floorY = +0.60)
 	local hallFolder = Instance.new("Folder")
@@ -586,53 +704,389 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 	-- Hollow walls:
 	-- West wall (Kiblat, open for Mihrab MH1 z = -1.8..1.8)
 	local mhHalfW = MIHRAB_W_M / 2
-	makeBox(hallFolder, "WallW_N", -hw, -hd, -hw + WALL_T_M, -mhHalfW, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallW_S", -hw, mhHalfW, -hw + WALL_T_M, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallW_Head", -hw, -mhHalfW, -hw + WALL_T_M, mhHalfW, FLOOR_Y_M + MIHRAB_H_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+	makeBox(
+		hallFolder,
+		"WallW_N",
+		-hw,
+		-hd,
+		-hw + WALL_T_M,
+		-mhHalfW,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallW_S",
+		-hw,
+		mhHalfW,
+		-hw + WALL_T_M,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallW_Head",
+		-hw,
+		-mhHalfW,
+		-hw + WALL_T_M,
+		mhHalfW,
+		FLOOR_Y_M + MIHRAB_H_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
 
 	-- East wall (front entrance from SR1: double door z=-1.1..1.1, windows z=-3.7..-2.1 and 2.1..3.7)
-	makeBox(hallFolder, "WallE_P1", hw - WALL_T_M, -hd, hw, -3.7, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_P2", hw - WALL_T_M, -2.1, hw, -1.1, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_P3", hw - WALL_T_M, 1.1, hw, 2.1, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_P4", hw - WALL_T_M, 3.7, hw, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_SillN", hw - WALL_T_M, -3.7, hw, -2.1, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_SillS", hw - WALL_T_M, 2.1, hw, 3.7, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_Head", hw - WALL_T_M, -hd, hw, hd, yWinTop, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallE_DoorHead", hw - WALL_T_M, -1.1, hw, 1.1, yDoorTop, yWinTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+	makeBox(
+		hallFolder,
+		"WallE_P1",
+		hw - WALL_T_M,
+		-hd,
+		hw,
+		-3.7,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_P2",
+		hw - WALL_T_M,
+		-2.1,
+		hw,
+		-1.1,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_P3",
+		hw - WALL_T_M,
+		1.1,
+		hw,
+		2.1,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_P4",
+		hw - WALL_T_M,
+		3.7,
+		hw,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_SillN",
+		hw - WALL_T_M,
+		-3.7,
+		hw,
+		-2.1,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_SillS",
+		hw - WALL_T_M,
+		2.1,
+		hw,
+		3.7,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_Head",
+		hw - WALL_T_M,
+		-hd,
+		hw,
+		hd,
+		yWinTop,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallE_DoorHead",
+		hw - WALL_T_M,
+		-1.1,
+		hw,
+		1.1,
+		yDoorTop,
+		yWinTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
 
 	makeDoubleDoor(hallFolder, "DoorEast", hw - WALL_T_M / 2, 0, FLOOR_Y_M, yDoorTop, 2.2, true)
 	makeWindow(hallFolder, "WinE_N", hw - WALL_T_M / 2, -2.9, yWinBot, yWinTop, 1.6, true)
 	makeWindow(hallFolder, "WinE_S", hw - WALL_T_M / 2, 2.9, yWinBot, yWinTop, 1.6, true)
 
 	-- North wall (2 tall windows at x=-3.3..-1.7 and 1.7..3.3)
-	makeBox(hallFolder, "WallN_P1", -hw, -hd, -3.3, -hd + WALL_T_M, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallN_P2", -1.7, -hd, 1.7, -hd + WALL_T_M, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallN_P3", 3.3, -hd, hw, -hd + WALL_T_M, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallN_SillW", -3.3, -hd, -1.7, -hd + WALL_T_M, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallN_SillE", 1.7, -hd, 3.3, -hd + WALL_T_M, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallN_Head", -hw, -hd, hw, -hd + WALL_T_M, yWinTop, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+	makeBox(
+		hallFolder,
+		"WallN_P1",
+		-hw,
+		-hd,
+		-3.3,
+		-hd + WALL_T_M,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallN_P2",
+		-1.7,
+		-hd,
+		1.7,
+		-hd + WALL_T_M,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallN_P3",
+		3.3,
+		-hd,
+		hw,
+		-hd + WALL_T_M,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallN_SillW",
+		-3.3,
+		-hd,
+		-1.7,
+		-hd + WALL_T_M,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallN_SillE",
+		1.7,
+		-hd,
+		3.3,
+		-hd + WALL_T_M,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallN_Head",
+		-hw,
+		-hd,
+		hw,
+		-hd + WALL_T_M,
+		yWinTop,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
 
 	makeWindow(hallFolder, "WinN_W", -2.5, -hd + WALL_T_M / 2, yWinBot, yWinTop, 1.6, false)
 	makeWindow(hallFolder, "WinN_E", 2.5, -hd + WALL_T_M / 2, yWinBot, yWinTop, 1.6, false)
 
 	-- South wall (front entrance from SR2: double door x=-1.0..1.0, windows x=-3.6..-2.0 and 2.0..3.6)
-	makeBox(hallFolder, "WallS_P1", -hw, hd - WALL_T_M, -3.6, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_P2", -2.0, hd - WALL_T_M, -1.0, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_P3", 1.0, hd - WALL_T_M, 2.0, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_P4", 3.6, hd - WALL_T_M, hw, hd, FLOOR_Y_M, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_SillW", -3.6, hd - WALL_T_M, -2.0, hd, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_SillE", 2.0, hd - WALL_T_M, 3.6, hd, FLOOR_Y_M, yWinBot, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_Head", -hw, hd - WALL_T_M, hw, hd, yWinTop, wallTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(hallFolder, "WallS_DoorHead", -1.0, hd - WALL_T_M, 1.0, hd, yDoorTop, yWinTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+	makeBox(
+		hallFolder,
+		"WallS_P1",
+		-hw,
+		hd - WALL_T_M,
+		-3.6,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_P2",
+		-2.0,
+		hd - WALL_T_M,
+		-1.0,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_P3",
+		1.0,
+		hd - WALL_T_M,
+		2.0,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_P4",
+		3.6,
+		hd - WALL_T_M,
+		hw,
+		hd,
+		FLOOR_Y_M,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_SillW",
+		-3.6,
+		hd - WALL_T_M,
+		-2.0,
+		hd,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_SillE",
+		2.0,
+		hd - WALL_T_M,
+		3.6,
+		hd,
+		FLOOR_Y_M,
+		yWinBot,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_Head",
+		-hw,
+		hd - WALL_T_M,
+		hw,
+		hd,
+		yWinTop,
+		wallTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		hallFolder,
+		"WallS_DoorHead",
+		-1.0,
+		hd - WALL_T_M,
+		1.0,
+		hd,
+		yDoorTop,
+		yWinTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
 
 	makeDoubleDoor(hallFolder, "DoorSouth", 0, hd - WALL_T_M / 2, FLOOR_Y_M, yDoorTop, 2.0, false)
 	makeWindow(hallFolder, "WinS_W", -2.8, hd - WALL_T_M / 2, yWinBot, yWinTop, 1.6, false)
 	makeWindow(hallFolder, "WinS_E", 2.8, hd - WALL_T_M / 2, yWinBot, yWinTop, 1.6, false)
 
 	-- Exterior low dado accent strip around base of main hall
-	makeBox(hallFolder, "DadoN", -hw - 0.02, -hd - 0.02, hw + 0.02, -hd + 0.02, FLOOR_Y_M, FLOOR_Y_M + 0.72, COLORS.WallDadoGreenGrey, Enum.Material.Concrete, false)
-	makeBox(hallFolder, "DadoW_N", -hw - 0.02, -hd, -hw + 0.02, -mhHalfW, FLOOR_Y_M, FLOOR_Y_M + 0.72, COLORS.WallDadoGreenGrey, Enum.Material.Concrete, false)
-	makeBox(hallFolder, "DadoW_S", -hw - 0.02, mhHalfW, -hw + 0.02, hd, FLOOR_Y_M, FLOOR_Y_M + 0.72, COLORS.WallDadoGreenGrey, Enum.Material.Concrete, false)
+	makeBox(
+		hallFolder,
+		"DadoN",
+		-hw - 0.02,
+		-hd - 0.02,
+		hw + 0.02,
+		-hd + 0.02,
+		FLOOR_Y_M,
+		FLOOR_Y_M + 0.72,
+		COLORS.WallDadoGreenGrey,
+		Enum.Material.Concrete,
+		false
+	)
+	makeBox(
+		hallFolder,
+		"DadoW_N",
+		-hw - 0.02,
+		-hd,
+		-hw + 0.02,
+		-mhHalfW,
+		FLOOR_Y_M,
+		FLOOR_Y_M + 0.72,
+		COLORS.WallDadoGreenGrey,
+		Enum.Material.Concrete,
+		false
+	)
+	makeBox(
+		hallFolder,
+		"DadoW_S",
+		-hw - 0.02,
+		mhHalfW,
+		-hw + 0.02,
+		hd,
+		FLOOR_Y_M,
+		FLOOR_Y_M + 0.72,
+		COLORS.WallDadoGreenGrey,
+		Enum.Material.Concrete,
+		false
+	)
 
 	-- 3. Mihrab & teak mimbar MH1 (1.4 x 3.6 x 3.05 m protruding West)
 	local mhFolder = Instance.new("Folder")
@@ -641,19 +1095,151 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 
 	local mhX1 = -hw - MIHRAB_D_M -- -6.6
 	local mhTop = FLOOR_Y_M + MIHRAB_H_M -- 3.65
-	makeBox(mhFolder, "Plinth", mhX1, -mhHalfW, -hw, mhHalfW, 0.00, FLOOR_Y_M, COLORS.PlinthConcrete, Enum.Material.Concrete, true)
-	makeBox(mhFolder, "WallWest", mhX1, -mhHalfW, mhX1 + WALL_T_M, mhHalfW, FLOOR_Y_M, mhTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(mhFolder, "WallNorth", mhX1, -mhHalfW, -hw, -mhHalfW + WALL_T_M, FLOOR_Y_M, mhTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(mhFolder, "WallSouth", mhX1, mhHalfW - WALL_T_M, -hw, mhHalfW, FLOOR_Y_M, mhTop, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(mhFolder, "Roof", mhX1 - 0.14, -mhHalfW - 0.14, -hw, mhHalfW + 0.14, mhTop, mhTop + 0.20, COLORS.WallWhite, Enum.Material.Concrete, true)
-	makeBox(mhFolder, "ArchTrim", -hw - 0.04, -mhHalfW + 0.22, -hw + 0.18, mhHalfW - 0.22, mhTop - 0.22, mhTop + 0.02, COLORS.OrnamenGreen, Enum.Material.SmoothPlastic, false)
-	makeBox(mhFolder, "GoldLine", -hw - 0.02, -mhHalfW + 0.22, -hw + 0.20, mhHalfW - 0.22, mhTop - 0.26, mhTop - 0.20, COLORS.GoldAccent, Enum.Material.Metal, false)
+	makeBox(
+		mhFolder,
+		"Plinth",
+		mhX1,
+		-mhHalfW,
+		-hw,
+		mhHalfW,
+		0.00,
+		FLOOR_Y_M,
+		COLORS.PlinthConcrete,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"WallWest",
+		mhX1,
+		-mhHalfW,
+		mhX1 + WALL_T_M,
+		mhHalfW,
+		FLOOR_Y_M,
+		mhTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"WallNorth",
+		mhX1,
+		-mhHalfW,
+		-hw,
+		-mhHalfW + WALL_T_M,
+		FLOOR_Y_M,
+		mhTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"WallSouth",
+		mhX1,
+		mhHalfW - WALL_T_M,
+		-hw,
+		mhHalfW,
+		FLOOR_Y_M,
+		mhTop,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"Roof",
+		mhX1 - 0.14,
+		-mhHalfW - 0.14,
+		-hw,
+		mhHalfW + 0.14,
+		mhTop,
+		mhTop + 0.20,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"ArchTrim",
+		-hw - 0.04,
+		-mhHalfW + 0.22,
+		-hw + 0.18,
+		mhHalfW - 0.22,
+		mhTop - 0.22,
+		mhTop + 0.02,
+		COLORS.OrnamenGreen,
+		Enum.Material.SmoothPlastic,
+		false
+	)
+	makeBox(
+		mhFolder,
+		"GoldLine",
+		-hw - 0.02,
+		-mhHalfW + 0.22,
+		-hw + 0.20,
+		mhHalfW - 0.22,
+		mhTop - 0.26,
+		mhTop - 0.20,
+		COLORS.GoldAccent,
+		Enum.Material.Metal,
+		false
+	)
 
 	-- Teak mimbar (inside mihrab, slightly to the North side)
-	makeBox(mhFolder, "MimbarStep", -6.15, -1.35, -5.35, -0.55, FLOOR_Y_M, FLOOR_Y_M + 0.25, COLORS.TeakDark, Enum.Material.Wood, true)
-	makeBox(mhFolder, "MimbarBase", -6.28, -1.35, -5.65, -0.55, FLOOR_Y_M + 0.25, FLOOR_Y_M + 0.55, COLORS.TeakWood, Enum.Material.Wood, true)
-	makeBox(mhFolder, "MimbarLectern", -5.85, -1.32, -5.58, -0.58, FLOOR_Y_M + 0.55, FLOOR_Y_M + 1.25, COLORS.TeakWood, Enum.Material.Wood, true)
-	makeBox(mhFolder, "MimbarTopRail", -6.30, -1.38, -5.55, -0.52, FLOOR_Y_M + 1.25, FLOOR_Y_M + 1.33, COLORS.GoldAccent, Enum.Material.Wood, false)
+	makeBox(
+		mhFolder,
+		"MimbarStep",
+		-6.15,
+		-1.35,
+		-5.35,
+		-0.55,
+		FLOOR_Y_M,
+		FLOOR_Y_M + 0.25,
+		COLORS.TeakDark,
+		Enum.Material.Wood,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"MimbarBase",
+		-6.28,
+		-1.35,
+		-5.65,
+		-0.55,
+		FLOOR_Y_M + 0.25,
+		FLOOR_Y_M + 0.55,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"MimbarLectern",
+		-5.85,
+		-1.32,
+		-5.58,
+		-0.58,
+		FLOOR_Y_M + 0.55,
+		FLOOR_Y_M + 1.25,
+		COLORS.TeakWood,
+		Enum.Material.Wood,
+		true
+	)
+	makeBox(
+		mhFolder,
+		"MimbarTopRail",
+		-6.30,
+		-1.38,
+		-5.55,
+		-0.52,
+		FLOOR_Y_M + 1.25,
+		FLOOR_Y_M + 1.33,
+		COLORS.GoldAccent,
+		Enum.Material.Wood,
+		false
+	)
 
 	-- 4. Classic white verandas: SR1 (east 2.4 x 10.0 m) & SR2 (south 9.0 x 3.6 m), floorY = +0.45
 	local srFolder = Instance.new("Folder")
@@ -664,26 +1250,134 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 	local sr2Z2 = hd + SR2_D_M -- 8.6
 	local sr2X1 = sr1X2 - SR2_W_M -- -1.4
 
-	makeBox(srFolder, "SR1_Base", hw, -hd, sr1X2, hd, 0.00, VERANDA_Y_M - 0.04, COLORS.PlinthConcrete, Enum.Material.Concrete, true)
-	local sr1Top = makeBox(srFolder, "SR1_Floor", hw, -hd, sr1X2, hd, VERANDA_Y_M - 0.04, VERANDA_Y_M, COLORS.VerandaTile, Enum.Material.SmoothPlastic, true)
+	makeBox(
+		srFolder,
+		"SR1_Base",
+		hw,
+		-hd,
+		sr1X2,
+		hd,
+		0.00,
+		VERANDA_Y_M - 0.04,
+		COLORS.PlinthConcrete,
+		Enum.Material.Concrete,
+		true
+	)
+	local sr1Top = makeBox(
+		srFolder,
+		"SR1_Floor",
+		hw,
+		-hd,
+		sr1X2,
+		hd,
+		VERANDA_Y_M - 0.04,
+		VERANDA_Y_M,
+		COLORS.VerandaTile,
+		Enum.Material.SmoothPlastic,
+		true
+	)
 	sr1Top.Reflectance = 0.05
 
-	makeBox(srFolder, "SR2_Base", sr2X1, hd, sr1X2, sr2Z2, 0.00, VERANDA_Y_M - 0.04, COLORS.PlinthConcrete, Enum.Material.Concrete, true)
-	local sr2Top = makeBox(srFolder, "SR2_Floor", sr2X1, hd, sr1X2, sr2Z2, VERANDA_Y_M - 0.04, VERANDA_Y_M, COLORS.VerandaTile, Enum.Material.SmoothPlastic, true)
+	makeBox(
+		srFolder,
+		"SR2_Base",
+		sr2X1,
+		hd,
+		sr1X2,
+		sr2Z2,
+		0.00,
+		VERANDA_Y_M - 0.04,
+		COLORS.PlinthConcrete,
+		Enum.Material.Concrete,
+		true
+	)
+	local sr2Top = makeBox(
+		srFolder,
+		"SR2_Floor",
+		sr2X1,
+		hd,
+		sr1X2,
+		sr2Z2,
+		VERANDA_Y_M - 0.04,
+		VERANDA_Y_M,
+		COLORS.VerandaTile,
+		Enum.Material.SmoothPlastic,
+		true
+	)
 	sr2Top.Reflectance = 0.05
 
 	-- Classic square white veranda columns + fascia ring beam
 	local srColTop = VERANDA_Y_M + 3.00
 	for i, cz in ipairs({ -4.8, -1.6, 1.6, 4.8 }) do
-		makeBox(srFolder, "SR1_Col_" .. tostring(i), sr1X2 - 0.30, cz - 0.14, sr1X2 - 0.02, cz + 0.14, VERANDA_Y_M, srColTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+		makeBox(
+			srFolder,
+			"SR1_Col_" .. tostring(i),
+			sr1X2 - 0.30,
+			cz - 0.14,
+			sr1X2 - 0.02,
+			cz + 0.14,
+			VERANDA_Y_M,
+			srColTop,
+			COLORS.WallWhite,
+			Enum.Material.Concrete,
+			true
+		)
 	end
-	makeBox(srFolder, "SR1_Beam", sr1X2 - 0.30, -hd, sr1X2, hd, srColTop, srColTop + 0.28, COLORS.WallWhite, Enum.Material.Concrete, false)
+	makeBox(
+		srFolder,
+		"SR1_Beam",
+		sr1X2 - 0.30,
+		-hd,
+		sr1X2,
+		hd,
+		srColTop,
+		srColTop + 0.28,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		false
+	)
 
 	for i, cx in ipairs({ sr2X1 + 0.16, sr2X1 + 3.0, sr1X2 - 3.0, sr1X2 - 0.16 }) do
-		makeBox(srFolder, "SR2_Col_" .. tostring(i), cx - 0.14, sr2Z2 - 0.30, cx + 0.14, sr2Z2 - 0.02, VERANDA_Y_M, srColTop, COLORS.WallWhite, Enum.Material.Concrete, true)
+		makeBox(
+			srFolder,
+			"SR2_Col_" .. tostring(i),
+			cx - 0.14,
+			sr2Z2 - 0.30,
+			cx + 0.14,
+			sr2Z2 - 0.02,
+			VERANDA_Y_M,
+			srColTop,
+			COLORS.WallWhite,
+			Enum.Material.Concrete,
+			true
+		)
 	end
-	makeBox(srFolder, "SR2_BeamS", sr2X1, sr2Z2 - 0.30, sr1X2, sr2Z2, srColTop, srColTop + 0.28, COLORS.WallWhite, Enum.Material.Concrete, false)
-	makeBox(srFolder, "SR2_BeamE", sr1X2 - 0.30, hd, sr1X2, sr2Z2, srColTop, srColTop + 0.28, COLORS.WallWhite, Enum.Material.Concrete, false)
+	makeBox(
+		srFolder,
+		"SR2_BeamS",
+		sr2X1,
+		sr2Z2 - 0.30,
+		sr1X2,
+		sr2Z2,
+		srColTop,
+		srColTop + 0.28,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		false
+	)
+	makeBox(
+		srFolder,
+		"SR2_BeamE",
+		sr1X2 - 0.30,
+		hd,
+		sr1X2,
+		sr2Z2,
+		srColTop,
+		srColTop + 0.28,
+		COLORS.WallWhite,
+		Enum.Material.Concrete,
+		false
+	)
 
 	-- Simple steps down to courtyard from SR1 (East) and SR2 (South)
 	makeSimpleSteps(srFolder, "StepsEast", sr1X2, -1.3, sr1X2 + 0.90, 1.3, VERANDA_Y_M, 3, "+X")

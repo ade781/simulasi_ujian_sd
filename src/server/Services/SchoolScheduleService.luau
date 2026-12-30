@@ -66,10 +66,7 @@ local function buildSlots(): { SlotEntry }
 				continue
 			end
 			local overlaps = a.startHour < b.endHour and b.startHour < a.endHour
-			assert(
-				not overlaps,
-				`Courtyard conflict: "{a.id}" overlaps "{b.id}"`
-			)
+			assert(not overlaps, `Courtyard conflict: "{a.id}" overlaps "{b.id}"`)
 		end
 	end
 

@@ -190,12 +190,7 @@ local function buildServingCounter(
 end
 
 -- Glass food display case (etalase kaca) stocked with miniature gorengan/bakwan & snack trays
-local function buildEtalaseKaca(
-	parent: Folder,
-	cx: number,
-	cz: number,
-	topY: number
-): Model
+local function buildEtalaseKaca(parent: Folder, cx: number, cz: number, topY: number): Model
 	local model = Instance.new("Model")
 	model.Name = "EtalaseKaca"
 	model.Parent = parent

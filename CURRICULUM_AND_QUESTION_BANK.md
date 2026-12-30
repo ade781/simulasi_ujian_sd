@@ -119,4 +119,4 @@ Seluruh **9 mata pelajaran** telah terisi untuk **Kelas 1 sampai Kelas 6** denga
 | **Total** | **159** | **4.128** | **100% mapel K1–K6, 0 error skema** |
 
 Distribusi kunci jawaban keseluruhan (`correct_index` `0/1/2/3`): `A=1.137`, `B=1.015`, `C=989`, `D=987`.
-Audit lanjutan (33 grup prompt mirip lintas kelas & catatan EYD huruf kapital): lihat [`docs/references/question_bank_audit.md`](./docs/references/question_bank_audit.md).
+Audit lanjutan (cek duplikasi & distribusi kunci jawaban): jalankan `node tools/check_question_dupes.js`, `node tools/check_question_balance.js`, dan `python tools/report_question_bank.py`.

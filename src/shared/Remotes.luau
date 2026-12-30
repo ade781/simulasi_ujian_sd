@@ -158,13 +158,21 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		SignGuestbook = waitForRemoteFunction(folderInst, NAMES.SignGuestbook, timeout),
 		GetDailyChallenge = waitForRemoteFunction(folderInst, NAMES.GetDailyChallenge, timeout),
 		RecordLandmarkVisit = waitForRemoteEvent(folderInst, NAMES.RecordLandmarkVisit, timeout),
-		GetExplorationBadges = waitForRemoteFunction(folderInst, NAMES.GetExplorationBadges, timeout),
+		GetExplorationBadges = waitForRemoteFunction(
+			folderInst,
+			NAMES.GetExplorationBadges,
+			timeout
+		),
 		GetSchoolSchedule = waitForRemoteFunction(folderInst, NAMES.GetSchoolSchedule, timeout),
 		ScheduleChanged = waitForRemoteEvent(folderInst, NAMES.ScheduleChanged, timeout),
 		GetEconomyProfile = waitForRemoteFunction(folderInst, NAMES.GetEconomyProfile, timeout),
 		BuyCanteenItem = waitForRemoteFunction(folderInst, NAMES.BuyCanteenItem, timeout),
 		EquipUniform = waitForRemoteFunction(folderInst, NAMES.EquipUniform, timeout),
-		TriggerSchoolActivity = waitForRemoteFunction(folderInst, NAMES.TriggerSchoolActivity, timeout),
+		TriggerSchoolActivity = waitForRemoteFunction(
+			folderInst,
+			NAMES.TriggerSchoolActivity,
+			timeout
+		),
 	}
 end
 

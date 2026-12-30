@@ -42,8 +42,6 @@ local UniformService = {}
 
 local started = false
 local economyService: EconomyServiceLike? = nil
-local playerAddedConn: RBXScriptConnection? = nil
-local playerRemovingConn: RBXScriptConnection? = nil
 local characterConns: { [Player]: RBXScriptConnection } = {}
 
 local function rgbToColor3(rgb: Config.RgbColor): Color3
@@ -251,8 +249,8 @@ function UniformService.start(): ()
 		bindPlayer(player)
 	end
 
-	playerAddedConn = Players.PlayerAdded:Connect(bindPlayer)
-	playerRemovingConn = Players.PlayerRemoving:Connect(unbindPlayer)
+	Players.PlayerAdded:Connect(bindPlayer)
+	Players.PlayerRemoving:Connect(unbindPlayer)
 end
 
 return UniformService

@@ -253,12 +253,11 @@ Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v3 — Kehidupan S
 
 Pastikan **semua** perintah audit Batch v3 di bawah keluar dengan exit code `0`:
 
-- [ ] Audit konfigurasi ekonomi, waypoint NPC, slot lapangan, dan kontrak Batch v3 (Python):
+- [ ] Audit konfigurasi ekonomi, waypoint NPC, dan slot lapangan (Python):
   ```powershell
   python3 tools/audit_economy_config.py
   python3 tools/check_npc_waypoints.py
   python3 tools/check_courtyard_slots.py
-  python3 tools/audit_batch_v3.py
   ```
 - [ ] Verifikasi integrasi Batch v3 (Node.js):
   ```powershell

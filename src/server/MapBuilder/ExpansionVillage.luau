@@ -22,19 +22,8 @@ local function makeFlatBox(
 	material: Enum.Material,
 	canCollide: boolean
 ): Part
-	local part = MapUtils.makeBoxM(
-		parent,
-		name,
-		x1,
-		z1,
-		x2,
-		z2,
-		baseY,
-		heightM,
-		color,
-		material,
-		canCollide
-	)
+	local part =
+		MapUtils.makeBoxM(parent, name, x1, z1, x2, z2, baseY, heightM, color, material, canCollide)
 	part.CastShadow = false
 	return part
 end
