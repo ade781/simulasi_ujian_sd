@@ -835,6 +835,39 @@ function ExamService.submitExam(
 		end
 	end
 
+	local economyModule = if script.Parent ~= nil
+		then script.Parent:FindFirstChild("EconomyService")
+		else nil
+	if economyModule ~= nil and economyModule:IsA("ModuleScript") then
+		local okReq, economyService = pcall(require, economyModule)
+		if
+			okReq
+			and typeof(economyService) == "table"
+			and typeof(economyService.awardActivity) == "function"
+		then
+			local coinsReward = math.clamp(math.floor(10 + score * 0.15), 10, 25)
+			local starsReward = if score >= 70 then 1 else 0
+			local okAward, awardErr = pcall(
+				economyService.awardActivity,
+				player.UserId,
+				"exam_" .. session.mode,
+				coinsReward,
+				starsReward,
+				5
+			)
+			if not okAward then
+				warn(string.format("[ExamService] awardActivity failed: %s", tostring(awardErr)))
+			end
+		elseif not okReq then
+			warn(
+				string.format(
+					"[ExamService] Failed to require EconomyService: %s",
+					tostring(economyService)
+				)
+			)
+		end
+	end
+
 	local closingMessage = if passed
 		then string.format(
 			"Terima kasih telah menyelesaikan %s! Nilaimu %d/100 (Lulus). Pertahankan prestasimu!",

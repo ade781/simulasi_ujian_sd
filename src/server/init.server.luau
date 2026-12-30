@@ -53,6 +53,10 @@ startOptionalService("EnvironmentMotionService", mapRoot)
 startOptionalService("AtmosphereService", mapRoot)
 startOptionalService("TrafficService", mapRoot)
 local dailyChallengeService = startOptionalService("DailyChallengeService")
+local schoolScheduleService = startOptionalService("SchoolScheduleService", remotes)
+local economyService = startOptionalService("EconomyService")
+local uniformService = startOptionalService("UniformService")
+local canteenService = startOptionalService("CanteenService")
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
@@ -89,8 +93,96 @@ remotes.GetExplorationBadges.OnServerInvoke = function(player: Player)
 	return ReportService.getExplorationBadges(player.UserId)
 end
 
+-- 4c. Wire Batch v3 remotes (School Schedule, Economy, Canteen, Uniforms)
+local BATCH_V3_COOLDOWN = 0.4
+local lastBatchV3InvokeAt: { [number]: { [string]: number } } = {}
+
+local function allowBatchV3Invoke(userId: number, actionKey: string): boolean
+	local now = os.clock()
+	local userMap = lastBatchV3InvokeAt[userId]
+	if userMap == nil then
+		userMap = {}
+		lastBatchV3InvokeAt[userId] = userMap
+	end
+	local lastAt = userMap[actionKey]
+	if lastAt ~= nil and (now - lastAt) < BATCH_V3_COOLDOWN then
+		return false
+	end
+	userMap[actionKey] = now
+	return true
+end
+
+remotes.GetSchoolSchedule.OnServerInvoke = function(player: Player)
+	if not allowBatchV3Invoke(player.UserId, "GetSchoolSchedule") then
+		return nil
+	end
+	if schoolScheduleService ~= nil and type(schoolScheduleService.getState) == "function" then
+		return schoolScheduleService.getState()
+	end
+	return nil
+end
+
+remotes.GetEconomyProfile.OnServerInvoke = function(player: Player)
+	if not allowBatchV3Invoke(player.UserId, "GetEconomyProfile") then
+		return nil
+	end
+	if economyService ~= nil and type(economyService.getProfile) == "function" then
+		return economyService.getProfile(player.UserId)
+	end
+	return {
+		coins = 0,
+		disciplineStars = 0,
+		ownedUniforms = { merah_putih = true },
+		equippedUniform = "merah_putih",
+		snacksBought = 0,
+	}
+end
+
+remotes.BuyCanteenItem.OnServerInvoke = function(player: Player, itemId: any)
+	if type(itemId) ~= "string" or #itemId == 0 or #itemId > 64 then
+		return { ok = false, message = "Item tidak valid." }
+	end
+	if not allowBatchV3Invoke(player.UserId, "BuyCanteenItem") then
+		return { ok = false, message = "Tunggu sebentar sebelum membeli lagi." }
+	end
+	if economyService == nil or type(economyService.purchaseCanteenItem) ~= "function" then
+		return { ok = false, message = "Layanan kantin belum tersedia." }
+	end
+	local ok, message, profile, item = economyService.purchaseCanteenItem(player.UserId, itemId)
+	if
+		ok == true
+		and canteenService ~= nil
+		and type(canteenService.giveSnackTool) == "function"
+	then
+		pcall(canteenService.giveSnackTool, player, itemId)
+	end
+	return { ok = ok == true, message = message, profile = profile, item = item }
+end
+
+remotes.EquipUniform.OnServerInvoke = function(player: Player, uniformId: any)
+	if type(uniformId) ~= "string" or #uniformId == 0 or #uniformId > 64 then
+		return { ok = false, message = "Seragam tidak valid." }
+	end
+	if not allowBatchV3Invoke(player.UserId, "EquipUniform") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengganti seragam." }
+	end
+	if economyService == nil or type(economyService.unlockOrEquipUniform) ~= "function" then
+		return { ok = false, message = "Layanan seragam belum tersedia." }
+	end
+	local ok, message, profile = economyService.unlockOrEquipUniform(player.UserId, uniformId)
+	if
+		ok == true
+		and uniformService ~= nil
+		and type(uniformService.applyUniform) == "function"
+	then
+		pcall(uniformService.applyUniform, player, uniformId)
+	end
+	return { ok = ok == true, message = message, profile = profile }
+end
+
 Players.PlayerRemoving:Connect(function(player: Player)
 	lastLandmarkVisitAt[player.UserId] = nil
+	lastBatchV3InvokeAt[player.UserId] = nil
 end)
 
 -- 5. Attach lightweight inspection prompts to landmarks carrying LandmarkInfo
