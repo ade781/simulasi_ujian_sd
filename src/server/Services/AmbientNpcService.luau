@@ -208,42 +208,6 @@ local AMBIENT_NPCS: { NpcSpec } = {
 		skinIndex = 1,
 		hairIndex = 1,
 	},
-	-- 2 Siswa playing lightly in courtyard near gazebo (x ≈ -6.5, z ≈ 6.0)
-	{
-		name = "Siswa_Halaman_01",
-		role = "Siswa",
-		xM = -6.85,
-		zM = 5.75,
-		yawDeg = -135,
-		scale = 0.84,
-		shirtColor = COLORS.ShirtWhite,
-		pantsColor = COLORS.UniformMaroon,
-		isFemale = false,
-		hasHijab = false,
-		hasPeci = false,
-		hasCap = false,
-		hasBadge = true,
-		skinIndex = 1,
-		hairIndex = 2,
-	},
-	{
-		name = "Siswa_Halaman_02",
-		role = "Siswa",
-		xM = -5.95,
-		zM = 6.35,
-		yawDeg = 45,
-		scale = 0.82,
-		shirtColor = COLORS.ShirtWhite,
-		pantsColor = COLORS.UniformMaroon,
-		isFemale = true,
-		hasHijab = true,
-		hijabColor = COLORS.ShirtWhite,
-		hasPeci = false,
-		hasCap = false,
-		hasBadge = true,
-		skinIndex = 4,
-		hairIndex = 3,
-	},
 }
 
 local function makePart(
@@ -381,9 +345,9 @@ local function buildNpc(parent: Folder, mapRoot: Folder, spec: NpcSpec): Model
 		)
 	end
 
-	-- Arms (relaxed greeting/play pose; slight wave for Siswa_Halaman_01)
+	-- Arms (relaxed greeting/idle pose)
 	local leftArmPitch = if spec.name == "GuruPiket" then math.rad(18) else math.rad(8)
-	local rightArmPitch = if spec.name == "Siswa_Halaman_01" then math.rad(38) else math.rad(6)
+	local rightArmPitch = math.rad(6)
 
 	for _, side in ipairs({ -1, 1 }) do
 		local pitch = if side < 0 then leftArmPitch else rightArmPitch
