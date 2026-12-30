@@ -291,7 +291,7 @@
       "id": "k2_mtk_s1_sas_016",
       "topic": "Bangun Datar",
       "difficulty": "medium",
-      "prompt": "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut ...",
+      "prompt": "Hanger baju dan potongan kue yang berbentuk bangun datar bersisi tiga serta bersudut tiga disebut ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -302,7 +302,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Segitiga mempunyai 3 buah sisi dan 3 buah titik sudut.",
+      "explanation": "Segitiga adalah bangun datar yang memiliki tepat 3 sisi lurus dan 3 titik sudut.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {

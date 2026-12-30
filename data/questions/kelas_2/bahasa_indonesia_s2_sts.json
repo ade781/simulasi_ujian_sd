@@ -111,7 +111,7 @@
       "id": "k2_bind_s2_sts_006",
       "topic": "Antonim (Lawan Kata)",
       "difficulty": "easy",
-      "prompt": "Lawan kata dari 'besar' adalah ...",
+      "prompt": "Rumah nenek sangat besar, berbeda dengan rumah boneka adik yang berukuran ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -122,14 +122,14 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Kebalikan atau lawan kata dari besar adalah kecil.",
+      "explanation": "Dalam kalimat perbandingan tersebut, antonim atau lawan kata dari 'besar' adalah 'kecil'.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bind_s2_sts_007",
       "topic": "Antonim (Lawan Kata)",
       "difficulty": "easy",
-      "prompt": "Lawan kata dari 'mahal' adalah ...",
+      "prompt": "Harga tas kulit itu sangat mahal, sedangkan harga buku tulis ini lebih ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -140,7 +140,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Lawan kata dari harga yang mahal adalah murah.",
+      "explanation": "Antonim atau lawan kata dari harga yang 'mahal' adalah 'murah'.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {

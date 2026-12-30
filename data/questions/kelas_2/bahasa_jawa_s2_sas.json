@@ -57,7 +57,7 @@
       "id": "k2_bjw_s2_sas_003",
       "topic": "Tembung Kosok Balen",
       "difficulty": "easy",
-      "prompt": "Kosok balene (lawan kata) tembung 'gedhe' yaiku ...",
+      "prompt": "Ing pekarangan ana wit gedhe banget. Kosok balene tembung 'gedhe' ing basa Jawa yaiku ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -68,7 +68,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Gedhe (besar) kosok balene cilik (kecil).",
+      "explanation": "Ing basa Jawa, tembung 'gedhe' (besar) kosok balene yaiku 'cilik' (kecil).",
       "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {

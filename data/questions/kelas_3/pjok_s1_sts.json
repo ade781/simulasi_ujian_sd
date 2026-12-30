@@ -21,7 +21,7 @@
       "id": "k3_pjok_s1_sts_001",
       "topic": "Gerak Dasar Lokomotor",
       "difficulty": "easy",
-      "prompt": "Gerakan berpindah tempat dari satu titik ke titik lain disebut gerak ...",
+      "prompt": "Dalam pelajaran PJOK, aktivitas tubuh yang membuat seseorang berpindah posisi, seperti berlari dan melompat, termasuk gerak ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -32,7 +32,7 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Gerak lokomotor ditandai dengan berpindahnya tubuh, misalnya berjalan, berlari, dan melompat.",
+      "explanation": "Gerak lokomotor adalah gerakan berpindah tempat dari satu posisi ke posisi lain, misalnya berjalan, berlari, dan melompat.",
       "source_note": "Adaptasi kisi-kisi PJOK Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

@@ -13,8 +13,7 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 QUESTIONS_DIR = ROOT_DIR / "data" / "questions"
 GRADES = tuple(range(1, 7))
-VALID_DIFFICULTIES = ("easy", "medium", "hard")
-VALID_DIFFICULTY_SET = frozenset(VALID_DIFFICULTIES)
+VALID_DIFFICULTY_SET = frozenset(("easy", "medium", "hard"))
 MIN_EXPLANATION_LEN = 30
 SAMPLE_LIMIT = 15
 

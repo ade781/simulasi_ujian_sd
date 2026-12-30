@@ -1,0 +1,47 @@
+{
+  "schema_version": 5,
+  "batch": "v5",
+  "audited_at": "2026-12-30T18:35:00+07:00",
+  "scope": {
+    "luau_files": 83,
+    "luau_lines": 87049,
+    "question_files": 159,
+    "question_count": 4128,
+    "duplicate_prompt_groups": 33,
+    "duplicate_book_ids": 12,
+    "empty_asset_ids": 20,
+    "forbidden_files_tracked": 0
+  },
+  "critical_fixes": [
+    { "id": "SRV-01", "file": "src/server/Services/DataPersistenceService.luau", "lines": "295,438-441,579-582,662-665", "summary": "Disable allowLockTakeoverOnLast force takeover after 1.75s" },
+    { "id": "SRV-02", "file": "src/server/Services/CosmeticCatalogService.luau", "lines": "249,299-332", "summary": "Add per-user activePurchases lock and refund on updateProfileV2 failure" },
+    { "id": "SRV-03", "file": "src/server/init.server.luau", "lines": "232-240", "summary": "Restrict TriggerSchoolActivity advance_slot to Studio/creator/admin" },
+    { "id": "CLI-01", "file": "src/client/ExamUI.luau", "lines": "2751", "summary": "Raise ExamUI DisplayOrder to 38 and hide MinimapUI/BatchV4HudGui during exams" },
+    { "id": "CLI-02", "file": "src/client/ReportUI.luau", "lines": "1441-1444", "summary": "Resolve SchoolPill vs WardrobeCanteenUI ToggleButton and QuickActionBar vs Minimap/TopRightBar HUD overlaps" }
+  ],
+  "high_fixes": [
+    { "id": "SRV-04", "file": "src/server/Services/DataPersistenceService.luau", "summary": "Add per-key write throttling, parallel BindToClose flush, prevent EconomyService post-unlock cache leak" },
+    { "id": "SRV-05", "file": "src/server/Services/EconomyService.luau", "lines": "386-388,541-574", "summary": "Reserve cooldown before UpdateAsync yield and return false on UpdateAsync failure" },
+    { "id": "SRV-06", "file": "src/server/init.server.luau", "lines": "100-115", "summary": "Validate RecordLandmarkVisit against server allowlist and cap entries" },
+    { "id": "SRV-07", "file": "src/server/Services/InteractiveHighlightService.luau", "lines": "27-39,69-81,148", "summary": "Map model names to canonical lowercase DialogService NPC IDs" },
+    { "id": "SRV-08", "file": "src/server/Services/ReportService.luau", "lines": "263", "summary": "Allow quick_5 mode in sanitizeBestScore" },
+    { "id": "CLI-03", "file": "src/client/init.client.luau", "lines": "252-270", "summary": "Route onUiHint wardrobe to WardrobeCanteenUI(uniform) and close competing modals" },
+    { "id": "CLI-04", "file": "src/client/init.client.luau", "summary": "Add shared invokeWithTimeout helper to prevent permanent isBusy locks" },
+    { "id": "CLI-05", "file": "src/client/WardrobeCanteenUI.luau", "lines": "462-470", "summary": "Widen uniform card text column for 300px phones" }
+  ],
+  "medium_fixes": [
+    { "id": "SRV-09", "file": "src/server/init.server.luau", "summary": "Add cooldowns to GetDailyChallenge, GetExplorationBadges, GetReport, SavePreferences" },
+    { "id": "SRV-10", "file": "src/server/init.server.luau", "lines": "591", "summary": "Tighten SaveLockerConfig themeId check to non-empty string <= 64" },
+    { "id": "SRV-11", "file": "src/server/Services/ExamService.luau", "lines": "82,113,954", "summary": "Key lastCallAt per (userId, actionName)" },
+    { "id": "SRV-12", "file": "src/server/Services/AdaptivePracticeService.luau", "summary": "Require >=1 correct or cooldown/cap on completion reward" },
+    { "id": "SRV-13", "file": "src/server/Services/DataPersistenceService.luau", "summary": "Add lockerDecor/trophyIds/uniformPresets caps in sanitizeProfileV2" },
+    { "id": "DATA-01", "file": "default.project.json", "summary": "Map data/dialogs, data/quests, data/npcs, data/minigames and support ModuleScript JSON loaders" },
+    { "id": "DATA-02", "file": "data/questions/", "summary": "Eliminate all 33 duplicate prompt groups" },
+    { "id": "CLI-06", "file": "src/client/ExamUI.luau", "summary": "Disconnect camera/viewport connections on Destroying" },
+    { "id": "CLI-07", "file": "src/client/ReportUI.luau", "summary": "Connect cleanupConnections to gui.Destroying" }
+  ],
+  "safe_coordinates_m": {
+    "fishing_spot_south": { "x": 98.0, "y": 0.37, "z": 106.5, "w": 6.0, "d": 4.0, "yaw_deg": 0, "approach": [98.0, 0.37, 104.0] },
+    "club_corner": { "x": -1.48, "y": 0.0, "z": -15.7, "w": 0.6, "d": 2.8, "yaw_deg": 90 }
+  }
+}

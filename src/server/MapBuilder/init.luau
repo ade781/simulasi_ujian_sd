@@ -85,6 +85,8 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	runOptionalModule(root, "ActivityPropsBuilder", "ActivitySlotProps", denah)
 	runOptionalModule(root, "TournamentBoardBuilder", "TournamentBoardProps", denah)
 	runOptionalModule(root, "LockerRoomBuilder", "StudentLockerProps", denah)
+	runOptionalModule(root, "FishingSpotBuilder", "FishingSpotProps", denah)
+	runOptionalModule(root, "ClubCornerBuilder", "ClubCornerProps", denah)
 	VehicleBuilder.build(vehiclesFolder, denah)
 
 	if Config.EXPANSION_ENABLED then

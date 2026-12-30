@@ -237,7 +237,7 @@
       "id": "k5_sbdp_s1_sts_013",
       "topic": "Seni Musik - Alat Musik",
       "difficulty": "hard",
-      "prompt": "Alat musik yang berfungsi mengatur irama dan tidak memiliki nada pasti disebut alat musik ...",
+      "prompt": "Dalam pertunjukan musik daerah, kendang dan rebana tidak dapat memainkan rangkaian melodi lagu karena tidak bernada tetap. Berdasarkan fungsinya, kedua alat musik tersebut termasuk golongan alat musik ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -248,7 +248,7 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Alat musik ritmis seperti kendang, rebana, dan triangle berfungsi menjaga tempo dan irama.",
+      "explanation": "Kendang, rebana, dan triangle termasuk alat musik ritmis karena tidak memiliki nada pasti dan berfungsi mengatur ketukan serta irama.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 5 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
@@ -399,7 +399,7 @@
       "id": "k5_sbdp_s1_sts_022",
       "topic": "Seni Rupa - Karya 3 Dimensi",
       "difficulty": "medium",
-      "prompt": "Karya seni rupa yang memiliki panjang, lebar, dan tinggi sehingga dapat dilihat dari berbagai arah disebut karya ...",
+      "prompt": "Guci gerabah dari Kasongan dan patung kayu ukir memiliki volume ruang sehingga penikmat seni dapat mengamatinya dari depan, samping, maupun belakang. Jenis karya seni rupa seperti itu termasuk karya ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -410,7 +410,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Karya 3 dimensi memiliki volume/ruang, misalnya patung, gerabah Kasongan, dan anyaman besek.",
+      "explanation": "Karya 3 dimensi memiliki panjang, lebar, dan tinggi (volume/ruang), seperti patung, gerabah Kasongan, dan anyaman besek, sehingga tampak dari segala arah.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 5 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

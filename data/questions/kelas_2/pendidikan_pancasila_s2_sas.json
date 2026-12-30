@@ -255,7 +255,7 @@
       "id": "k2_ppkn_s2_sas_014",
       "topic": "Lagu Kebangsaan",
       "difficulty": "medium",
-      "prompt": "Judul lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
+      "prompt": "Setiap hari Senin saat bendera Merah Putih dikibarkan di halaman sekolah, kita menyanyikan lagu kebangsaan berjudul ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -266,7 +266,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Lagu kebangsaan Indonesia adalah 'Indonesia Raya' ciptaan W.R. Supratman.",
+      "explanation": "Lagu kebangsaan Indonesia adalah 'Indonesia Raya' ciptaan W.R. Supratman yang wajib dinyanyikan dengan sikap sempurna saat upacara.",
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {

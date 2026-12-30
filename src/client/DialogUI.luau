@@ -7,9 +7,21 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
+
+export type NpcMetaPayload = {
+	familyId: string?,
+	surname: string?,
+	relation: string?,
+	role: string?,
+	activity: string?,
+	weatherId: string?,
+	isRaining: boolean?,
+	isSheltering: boolean?,
+}
 
 export type DialogUIOpts = {
-	onUiHint: ((uiHint: string) -> ())?,
+	onUiHint: ((uiHint: string, clubHintId: string?) -> ())?,
 	onSfx: ((sfxId: string) -> ())?,
 }
 
@@ -18,6 +30,9 @@ local WHITE = Color3.fromRGB(255, 255, 255)
 local SOFT_TEAL = Color3.fromRGB(204, 251, 241)
 local SOFT_GOLD = Color3.fromRGB(254, 243, 199)
 local GOLD_TEXT = Color3.fromRGB(146, 64, 14)
+local SOFT_BLUE = Color3.fromRGB(219, 234, 254)
+local BLUE_TEXT = Color3.fromRGB(30, 64, 175)
+local SOFT_SLATE = Color3.fromRGB(226, 232, 240)
 local CHOICE_BG = Color3.fromRGB(238, 242, 255)
 local CHOICE_BORDER = Color3.fromRGB(165, 180, 252)
 
@@ -27,6 +42,7 @@ local VALID_UI_HINTS: { [string]: boolean } = {
 	wardrobe = true,
 	duel = true,
 	tournament = true,
+	club = true,
 }
 
 local function v4Color(key: string, fallback: Color3): Color3
@@ -39,6 +55,24 @@ local function v4Color(key: string, fallback: Color3): Color3
 	end
 	return fallback
 end
+
+local function v5Color(key: string, fallback: Color3): Color3
+	local palette: any = SchoolPalette
+	if type(palette) == "table" and type(palette.UIv5) == "table" then
+		local value = palette.UIv5[key]
+		if typeof(value) == "Color3" then
+			return value
+		end
+	end
+	return fallback
+end
+
+local SecretColors = table.freeze({
+	Gold = v5Color("SecretGold", Color3.fromRGB(250, 204, 21)),
+	Bg = v5Color("SecretBg", Color3.fromRGB(28, 22, 42)),
+	Border = v5Color("SecretBorder", Color3.fromRGB(161, 98, 7)),
+	Text = v5Color("SecretText", Color3.fromRGB(254, 243, 199)),
+})
 
 local Colors = table.freeze({
 	Indigo = v4Color("PrimaryIndigo", Color3.fromRGB(67, 56, 202)),
@@ -61,9 +95,11 @@ local initialized = false
 local isOpen = false
 local isBusy = false
 local remotesRef: any = nil
-local onUiHintRef: ((uiHint: string) -> ())? = nil
+local onUiHintRef: ((uiHint: string, clubHintId: string?) -> ())? = nil
 local onSfxRef: ((sfxId: string) -> ())? = nil
 local currentNode: Types.DialogNode? = nil
+local currentNpcMeta: NpcMetaPayload? = nil
+local currentSecretBanner: string? = nil
 local toastToken = 0
 
 local screenGui: ScreenGui? = nil
@@ -71,6 +107,9 @@ local dialogBox: Frame? = nil
 local speakerLabel: TextLabel? = nil
 local greetingBadge: Frame? = nil
 local greetingLabel: TextLabel? = nil
+local metaRowFrame: Frame? = nil
+local secretBannerFrame: Frame? = nil
+local secretBannerLabel: TextLabel? = nil
 local bodyTextLabel: TextLabel? = nil
 local choicesContainer: Frame? = nil
 local dialogContentScroll: ScrollingFrame? = nil
@@ -182,6 +221,121 @@ local function clearChoices(): ()
 	end
 end
 
+local function makeMetaChip(
+	parent: Instance,
+	name: string,
+	text: string,
+	bgColor: Color3,
+	textColor: Color3,
+	strokeColor: Color3,
+	order: number
+): ()
+	local chip = Instance.new("Frame")
+	chip.Name = name
+	chip.LayoutOrder = order
+	chip.AutomaticSize = Enum.AutomaticSize.X
+	chip.Size = UDim2.fromOffset(0, 22)
+	chip.BackgroundColor3 = bgColor
+	chip.BorderSizePixel = 0
+	chip.Parent = parent
+	addCorner(chip, 8)
+	addStroke(chip, strokeColor, 1, 0.35)
+	addPadding(chip, 0, 0, 8, 8)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = "Text"
+	lbl.AutomaticSize = Enum.AutomaticSize.X
+	lbl.Size = UDim2.fromOffset(0, 22)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamMedium
+	lbl.TextSize = 11
+	lbl.TextColor3 = textColor
+	lbl.Text = text
+	lbl.Parent = chip
+end
+
+local function renderMetaChips(meta: NpcMetaPayload?): ()
+	local row = metaRowFrame
+	if row == nil then
+		return
+	end
+	for _, child in ipairs(row:GetChildren()) do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+	if type(meta) ~= "table" then
+		row.Visible = false
+		return
+	end
+
+	local count = 0
+	if type(meta.surname) == "string" and meta.surname ~= "" then
+		count += 1
+		makeMetaChip(
+			row,
+			"FamilyChip",
+			"Keluarga " .. meta.surname,
+			SOFT_SLATE,
+			Colors.SlateText,
+			Colors.CreamBorder,
+			count
+		)
+	end
+	if type(meta.activity) == "string" and meta.activity ~= "" then
+		count += 1
+		makeMetaChip(
+			row,
+			"ActivityChip",
+			meta.activity,
+			CHOICE_BG,
+			Colors.IndigoDark,
+			CHOICE_BORDER,
+			count
+		)
+	end
+	if meta.isSheltering == true then
+		count += 1
+		makeMetaChip(
+			row,
+			"ShelterChip",
+			"Berteduh",
+			SOFT_GOLD,
+			GOLD_TEXT,
+			Colors.Gold,
+			count
+		)
+	elseif meta.isRaining == true then
+		count += 1
+		makeMetaChip(
+			row,
+			"RainChip",
+			"Hujan",
+			SOFT_BLUE,
+			BLUE_TEXT,
+			v5Color("WeatherHujan", Color3.fromRGB(37, 99, 235)),
+			count
+		)
+	end
+
+	row.Visible = count > 0
+end
+
+local function renderSecretBanner(message: string?): ()
+	local banner = secretBannerFrame
+	local lbl = secretBannerLabel
+	if banner == nil or lbl == nil then
+		return
+	end
+	if type(message) == "string" and message ~= "" then
+		lbl.Text = message
+		banner.Visible = true
+	else
+		lbl.Text = ""
+		banner.Visible = false
+	end
+end
+
 local renderNode: (node: Types.DialogNode) -> ()
 
 local function handleChoice(nodeId: string, choiceId: string): ()
@@ -194,9 +348,12 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 	end
 
 	isBusy = true
-	local ok, res = pcall(function()
-		return remotesRef.DialogChoose:InvokeServer(nodeId, choiceId)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.DialogChoose,
+		nil,
+		nodeId,
+		choiceId
+	)
 	isBusy = false
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -208,6 +365,18 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 		return
 	end
 
+	if type(res.npcMeta) == "table" then
+		currentNpcMeta = res.npcMeta :: NpcMetaPayload
+	end
+
+	local secretMsg = if type(res.secretTriggered) == "string" and res.secretTriggered ~= ""
+		then res.secretTriggered
+		else nil
+	if secretMsg ~= nil then
+		currentSecretBanner = secretMsg
+		fireSfx("secret_found")
+	end
+
 	if res.rewardGranted == true then
 		local msg = if type(res.message) == "string" and res.message ~= ""
 			then res.message
@@ -217,16 +386,29 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 
 	local uiHint = res.uiHint
 	local hasHint = type(uiHint) == "string" and VALID_UI_HINTS[uiHint] == true
+	local clubHint = if type(res.clubHintId) == "string" and res.clubHintId ~= ""
+		then res.clubHintId
+		else nil
 
-	if type(res.node) == "table" and type(res.node.id) == "string" then
+	if hasHint and onUiHintRef ~= nil then
+		local hintStr = uiHint :: string
+		if secretMsg ~= nil then
+			showRewardToast(secretMsg)
+		end
+		DialogUI.close()
+		if hintStr == "club" and clubHint ~= nil then
+			pcall(onUiHintRef :: any, hintStr, clubHint)
+		else
+			pcall(onUiHintRef :: any, hintStr)
+		end
+	elseif type(res.node) == "table" and type(res.node.id) == "string" then
 		fireSfx("dialog_blip")
 		renderNode(res.node :: Types.DialogNode)
 	else
+		if secretMsg ~= nil then
+			showRewardToast(secretMsg)
+		end
 		DialogUI.close()
-	end
-
-	if hasHint and onUiHintRef ~= nil then
-		pcall(onUiHintRef, uiHint :: string)
 	end
 end
 
@@ -252,6 +434,9 @@ renderNode = function(node: Types.DialogNode)
 		greetingLabel.Text = node.javaGreeting :: string
 	end
 
+	renderMetaChips(currentNpcMeta)
+	renderSecretBanner(currentSecretBanner)
+
 	if bodyTextLabel ~= nil then
 		bodyTextLabel.Text = if type(node.text) == "string" then node.text else ""
 	end
@@ -271,7 +456,7 @@ renderNode = function(node: Types.DialogNode)
 		local closeChoice = Instance.new("TextButton")
 		closeChoice.Name = "Choice_Close"
 		closeChoice.LayoutOrder = 1
-		closeChoice.Size = UDim2.new(1, 0, 0, 40)
+		closeChoice.Size = UDim2.new(1, 0, 0, 44)
 		closeChoice.BackgroundColor3 = Colors.Indigo
 		closeChoice.Font = Enum.Font.GothamBold
 		closeChoice.TextSize = 13
@@ -291,7 +476,7 @@ renderNode = function(node: Types.DialogNode)
 			local btn = Instance.new("TextButton")
 			btn.Name = "Choice_" .. choice.id
 			btn.LayoutOrder = idx
-			btn.Size = UDim2.new(1, 0, 0, 40)
+			btn.Size = UDim2.new(1, 0, 0, 44)
 			btn.BackgroundColor3 = CHOICE_BG
 			btn.Font = Enum.Font.GothamMedium
 			btn.TextSize = 13
@@ -395,13 +580,13 @@ local function buildGui(): ScreenGui
 	local headerRow = Instance.new("Frame")
 	headerRow.Name = "HeaderRow"
 	headerRow.LayoutOrder = 1
-	headerRow.Size = UDim2.new(1, 0, 0, 36)
+	headerRow.Size = UDim2.new(1, 0, 0, 44)
 	headerRow.BackgroundTransparency = 1
 	headerRow.Parent = box
 
 	local chipsWrap = Instance.new("Frame")
 	chipsWrap.Name = "Chips"
-	chipsWrap.Size = UDim2.new(1, -46, 1, 0)
+	chipsWrap.Size = UDim2.new(1, -52, 1, 0)
 	chipsWrap.BackgroundTransparency = 1
 	chipsWrap.Parent = headerRow
 
@@ -462,7 +647,7 @@ local function buildGui(): ScreenGui
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 	closeBtn.Position = UDim2.fromScale(1, 0.5)
-	closeBtn.Size = UDim2.fromOffset(36, 36)
+	closeBtn.Size = UDim2.fromOffset(44, 44)
 	closeBtn.BackgroundColor3 = Colors.CreamBorder
 	closeBtn.Font = Enum.Font.GothamBold
 	closeBtn.TextSize = 15
@@ -480,7 +665,7 @@ local function buildGui(): ScreenGui
 	local contentScroll = Instance.new("ScrollingFrame")
 	contentScroll.Name = "ContentScroll"
 	contentScroll.LayoutOrder = 2
-	contentScroll.Size = UDim2.new(1, 0, 1, -44)
+	contentScroll.Size = UDim2.new(1, 0, 1, -52)
 	contentScroll.BackgroundTransparency = 1
 	contentScroll.BorderSizePixel = 0
 	contentScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -496,10 +681,57 @@ local function buildGui(): ScreenGui
 	contentLayout.Padding = UDim.new(0, 8)
 	contentLayout.Parent = contentScroll
 
+	-- Optional NPC live metadata chips (family, activity, rain/shelter)
+	local metaRow = Instance.new("Frame")
+	metaRow.Name = "MetaChipsRow"
+	metaRow.LayoutOrder = 0
+	metaRow.Size = UDim2.new(1, 0, 0, 0)
+	metaRow.AutomaticSize = Enum.AutomaticSize.Y
+	metaRow.BackgroundTransparency = 1
+	metaRow.Visible = false
+	metaRow.Parent = contentScroll
+	metaRowFrame = metaRow
+
+	local metaLayout = Instance.new("UIListLayout")
+	metaLayout.FillDirection = Enum.FillDirection.Horizontal
+	metaLayout.Wraps = true
+	metaLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	metaLayout.Padding = UDim.new(0, 6)
+	metaLayout.Parent = metaRow
+
+	-- Optional golden banner when a secret mission is triggered
+	local sBanner = Instance.new("Frame")
+	sBanner.Name = "SecretBanner"
+	sBanner.LayoutOrder = 1
+	sBanner.Size = UDim2.new(1, 0, 0, 0)
+	sBanner.AutomaticSize = Enum.AutomaticSize.Y
+	sBanner.BackgroundColor3 = SecretColors.Bg
+	sBanner.BorderSizePixel = 0
+	sBanner.Visible = false
+	sBanner.Parent = contentScroll
+	addCorner(sBanner, 9)
+	addStroke(sBanner, SecretColors.Gold, 1.5, 0)
+	addPadding(sBanner, 6, 6, 10, 10)
+	secretBannerFrame = sBanner
+
+	local sBannerLabel = Instance.new("TextLabel")
+	sBannerLabel.Name = "Text"
+	sBannerLabel.Size = UDim2.new(1, 0, 0, 0)
+	sBannerLabel.AutomaticSize = Enum.AutomaticSize.Y
+	sBannerLabel.BackgroundTransparency = 1
+	sBannerLabel.Font = Enum.Font.GothamBold
+	sBannerLabel.TextSize = 12
+	sBannerLabel.TextColor3 = SecretColors.Gold
+	sBannerLabel.TextWrapped = true
+	sBannerLabel.TextXAlignment = Enum.TextXAlignment.Left
+	sBannerLabel.Text = ""
+	sBannerLabel.Parent = sBanner
+	secretBannerLabel = sBannerLabel
+
 	-- Wrapped Indonesian dialog text
 	local textLabel = Instance.new("TextLabel")
 	textLabel.Name = "DialogText"
-	textLabel.LayoutOrder = 1
+	textLabel.LayoutOrder = 2
 	textLabel.Size = UDim2.new(1, 0, 0, 0)
 	textLabel.AutomaticSize = Enum.AutomaticSize.Y
 	textLabel.BackgroundTransparency = 1
@@ -517,7 +749,7 @@ local function buildGui(): ScreenGui
 	-- Dynamic choice buttons container
 	local choices = Instance.new("Frame")
 	choices.Name = "ChoicesContainer"
-	choices.LayoutOrder = 2
+	choices.LayoutOrder = 3
 	choices.Size = UDim2.new(1, 0, 0, 0)
 	choices.AutomaticSize = Enum.AutomaticSize.Y
 	choices.BackgroundTransparency = 1
@@ -543,12 +775,17 @@ local function buildGui(): ScreenGui
 		speakerLabel = nil
 		greetingBadge = nil
 		greetingLabel = nil
+		metaRowFrame = nil
+		secretBannerFrame = nil
+		secretBannerLabel = nil
 		bodyTextLabel = nil
 		choicesContainer = nil
 		dialogContentScroll = nil
 		rewardToast = nil
 		rewardToastLabel = nil
 		currentNode = nil
+		currentNpcMeta = nil
+		currentSecretBanner = nil
 		initialized = false
 		isOpen = false
 		isBusy = false
@@ -573,9 +810,11 @@ function DialogUI.open(npcId: string): ()
 	end
 
 	isBusy = true
-	local ok, res = pcall(function()
-		return remotesRef.DialogStart:InvokeServer(npcId)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.DialogStart,
+		nil,
+		npcId
+	)
 	isBusy = false
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -590,6 +829,10 @@ function DialogUI.open(npcId: string): ()
 		return
 	end
 
+	currentNpcMeta = if type(res.npcMeta) == "table"
+		then res.npcMeta :: NpcMetaPayload
+		else nil
+	currentSecretBanner = nil
 	fireSfx("dialog_blip")
 	renderNode(res.node :: Types.DialogNode)
 end
@@ -597,6 +840,10 @@ end
 function DialogUI.close(): ()
 	isOpen = false
 	currentNode = nil
+	currentNpcMeta = nil
+	currentSecretBanner = nil
+	renderMetaChips(nil)
+	renderSecretBanner(nil)
 	if dialogContentScroll ~= nil then
 		dialogContentScroll.CanvasPosition = Vector2.zero
 	end

@@ -18,11 +18,13 @@ type DataPersistenceServiceLike = {
 	update: (namespace: string, userId: number, transformFn: (any) -> any) -> (boolean, any),
 	save: ((namespace: string, userId: number, value: any) -> boolean)?,
 	flushUser: ((userId: number) -> ())?,
+	registerPreReleaseFlush: ((fn: (userId: number) -> ()) -> ())?,
 }
 
 local PERSISTENCE_NAMESPACE = "economy"
 local STARTING_COINS = 20
 local DEFAULT_UNIFORM: Types.UniformId = "merah_putih"
+local LOAD_WAIT_TIMEOUT_SECONDS = 5
 
 local canteenById: { [string]: Config.CanteenItemDef } = {}
 for _, item in ipairs(Config.CANTEEN_MENU) do
@@ -36,6 +38,7 @@ end
 
 local started = false
 local bindToCloseRegistered = false
+local preReleaseRegistered = false
 local useMemoryFallback = false
 local warnedFallback = false
 local dataStore: DataStore? = nil
@@ -44,6 +47,7 @@ local persistenceLookupFailed = false
 
 local profiles: { [number]: Types.EconomyProfile } = {}
 local loadedUsers: { [number]: boolean } = {}
+local loadingUsers: { [number]: boolean } = {}
 local dirtyUsers: { [number]: boolean } = {}
 local activityCooldowns: { [number]: { [string]: number } } = {}
 local removingConn: RBXScriptConnection? = nil
@@ -234,9 +238,21 @@ local function ensureProfile(userId: number): Types.EconomyProfile
 		return existing
 	end
 
+	local waitDeadline = os.clock() + LOAD_WAIT_TIMEOUT_SECONDS
+	while loadingUsers[userId] == true and os.clock() < waitDeadline do
+		task.wait(0.05)
+		local loaded = profiles[userId]
+		if loaded ~= nil then
+			return loaded
+		end
+	end
+	if loadingUsers[userId] == true then
+		return createDefaultProfile()
+	end
+
 	local profile = createDefaultProfile()
 	if not loadedUsers[userId] then
-		loadedUsers[userId] = true
+		loadingUsers[userId] = true
 		local persistence = getPersistenceService()
 		if persistence ~= nil then
 			local ok, rawOrErr = pcall(
@@ -281,6 +297,10 @@ local function ensureProfile(userId: number): Types.EconomyProfile
 				end
 			end
 		end
+		loadedUsers[userId] = true
+		profiles[userId] = profile
+		loadingUsers[userId] = nil
+		return profile
 	end
 
 	profiles[userId] = profile
@@ -385,7 +405,7 @@ local function applyAtomicUpdate(
 			)
 			profiles[userId] = sanitized
 			dirtyUsers[userId] = true
-			return true, sanitized
+			return false, sanitized
 		end
 
 		warn(
@@ -432,25 +452,46 @@ function EconomyService.start(): ()
 	end
 	started = true
 
-	if getPersistenceService() == nil then
+	local persistence = getPersistenceService()
+	if persistence == nil then
 		getStore()
+	elseif not preReleaseRegistered and persistence.registerPreReleaseFlush ~= nil then
+		preReleaseRegistered = true
+		persistence.registerPreReleaseFlush(function(userId: number)
+			if dirtyUsers[userId] then
+				persistProfile(userId)
+			end
+		end)
 	end
 
 	if removingConn == nil then
 		removingConn = Players.PlayerRemoving:Connect(function(player: Player)
 			local userId = player.UserId
+			if preReleaseRegistered then
+				-- Defer cleanup so DataPersistenceService's pre-release hook sees state
+				-- regardless of PlayerRemoving listener order.
+				task.defer(function()
+					profiles[userId] = nil
+					loadedUsers[userId] = nil
+					loadingUsers[userId] = nil
+					dirtyUsers[userId] = nil
+					activityCooldowns[userId] = nil
+				end)
+				return
+			end
 			if dirtyUsers[userId] then
 				persistProfile(userId)
 			end
-			local persistence = getPersistenceService()
-			if persistence ~= nil then
-				local flushFn = persistence.flushUser
+			local currentPersistence = getPersistenceService()
+			if currentPersistence ~= nil then
+				local flushFn = currentPersistence.flushUser
 				if flushFn ~= nil then
 					pcall(flushFn, userId)
 				end
 			end
 			profiles[userId] = nil
 			loadedUsers[userId] = nil
+			loadingUsers[userId] = nil
 			dirtyUsers[userId] = nil
 			activityCooldowns[userId] = nil
 		end)
@@ -525,6 +566,7 @@ function EconomyService.awardActivity(
 
 	local now = os.clock()
 	local userCooldowns: { [string]: number }? = nil
+	local previousCooldown: number? = nil
 	if cooldownSeconds ~= nil and isFiniteNumber(cooldownSeconds) and cooldownSeconds > 0 then
 		local bucket = activityCooldowns[safeUserId]
 		if bucket == nil then
@@ -551,6 +593,8 @@ function EconomyService.awardActivity(
 				}
 			end
 		end
+		previousCooldown = lastAt
+		bucket[cleanActivityId] = now
 	end
 
 	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
@@ -559,6 +603,9 @@ function EconomyService.awardActivity(
 		return true
 	end)
 	if not applied then
+		if userCooldowns ~= nil then
+			userCooldowns[cleanActivityId] = previousCooldown
+		end
 		return {
 			ok = false,
 			message = "Gagal menyimpan hadiah aktivitas.",
@@ -567,9 +614,6 @@ function EconomyService.awardActivity(
 			totalCoins = updated.coins,
 			totalStars = updated.disciplineStars,
 		}
-	end
-	if userCooldowns ~= nil then
-		userCooldowns[cleanActivityId] = now
 	end
 
 	return {

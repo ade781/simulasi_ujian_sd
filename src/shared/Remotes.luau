@@ -63,6 +63,29 @@ local NAMES = table.freeze({
 	AdaptiveStartSession = "AdaptiveStartSession",
 	AdaptiveSubmitAnswer = "AdaptiveSubmitAnswer",
 	AdaptiveGetStats = "AdaptiveGetStats",
+	-- Batch v5: NPC & Secret (RF C->S: 1.0/0.5/0.5s, RE S->C)
+	GetNpcLifeSnapshot = "GetNpcLifeSnapshot",
+	InspectSecretClue = "InspectSecretClue",
+	GetSecretMissions = "GetSecretMissions",
+	NpcLifeUpdated = "NpcLifeUpdated",
+	SecretMissionEvent = "SecretMissionEvent",
+	-- Batch v5: Weather & World (RF C->S: 0.5/0.5/0.3/0.5/0.5/0.4s, RE S->C)
+	GetWeatherState = "GetWeatherState",
+	WeatherChanged = "WeatherChanged",
+	FishingCast = "FishingCast",
+	FishingReel = "FishingReel",
+	FishingSellAll = "FishingSellAll",
+	FishingGetState = "FishingGetState",
+	GotongRoyongAction = "GotongRoyongAction",
+	GotongRoyongUpdated = "GotongRoyongUpdated",
+	-- Batch v5: Clubs (RF C->S: 0.5/1.0/1.0s)
+	ClubGetState = "ClubGetState",
+	ClubJoin = "ClubJoin",
+	ClubGetLeaderboard = "ClubGetLeaderboard",
+	-- Batch v5: Mini-Games (RF C->S: 0.8/0.4/0.5s)
+	MiniGameStart = "MiniGameStart",
+	MiniGameSubmit = "MiniGameSubmit",
+	MiniGameGetStats = "MiniGameGetStats",
 })
 
 export type RemoteSet = {
@@ -122,6 +145,29 @@ export type RemoteSet = {
 	AdaptiveStartSession: RemoteFunction,
 	AdaptiveSubmitAnswer: RemoteFunction,
 	AdaptiveGetStats: RemoteFunction,
+	-- NPC & Secret (Batch v5)
+	GetNpcLifeSnapshot: RemoteFunction,
+	InspectSecretClue: RemoteFunction,
+	GetSecretMissions: RemoteFunction,
+	NpcLifeUpdated: RemoteEvent,
+	SecretMissionEvent: RemoteEvent,
+	-- Weather & World (Batch v5)
+	GetWeatherState: RemoteFunction,
+	WeatherChanged: RemoteEvent,
+	FishingCast: RemoteFunction,
+	FishingReel: RemoteFunction,
+	FishingSellAll: RemoteFunction,
+	FishingGetState: RemoteFunction,
+	GotongRoyongAction: RemoteFunction,
+	GotongRoyongUpdated: RemoteEvent,
+	-- Clubs (Batch v5)
+	ClubGetState: RemoteFunction,
+	ClubJoin: RemoteFunction,
+	ClubGetLeaderboard: RemoteFunction,
+	-- Mini-Games (Batch v5)
+	MiniGameStart: RemoteFunction,
+	MiniGameSubmit: RemoteFunction,
+	MiniGameGetStats: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -238,6 +284,29 @@ local function ensureAll(): RemoteSet
 		AdaptiveStartSession = ensureRemoteFunction(folder, NAMES.AdaptiveStartSession),
 		AdaptiveSubmitAnswer = ensureRemoteFunction(folder, NAMES.AdaptiveSubmitAnswer),
 		AdaptiveGetStats = ensureRemoteFunction(folder, NAMES.AdaptiveGetStats),
+		-- NPC & Secret (Batch v5)
+		GetNpcLifeSnapshot = ensureRemoteFunction(folder, NAMES.GetNpcLifeSnapshot),
+		InspectSecretClue = ensureRemoteFunction(folder, NAMES.InspectSecretClue),
+		GetSecretMissions = ensureRemoteFunction(folder, NAMES.GetSecretMissions),
+		NpcLifeUpdated = ensureRemoteEvent(folder, NAMES.NpcLifeUpdated),
+		SecretMissionEvent = ensureRemoteEvent(folder, NAMES.SecretMissionEvent),
+		-- Weather & World (Batch v5)
+		GetWeatherState = ensureRemoteFunction(folder, NAMES.GetWeatherState),
+		WeatherChanged = ensureRemoteEvent(folder, NAMES.WeatherChanged),
+		FishingCast = ensureRemoteFunction(folder, NAMES.FishingCast),
+		FishingReel = ensureRemoteFunction(folder, NAMES.FishingReel),
+		FishingSellAll = ensureRemoteFunction(folder, NAMES.FishingSellAll),
+		FishingGetState = ensureRemoteFunction(folder, NAMES.FishingGetState),
+		GotongRoyongAction = ensureRemoteFunction(folder, NAMES.GotongRoyongAction),
+		GotongRoyongUpdated = ensureRemoteEvent(folder, NAMES.GotongRoyongUpdated),
+		-- Clubs (Batch v5)
+		ClubGetState = ensureRemoteFunction(folder, NAMES.ClubGetState),
+		ClubJoin = ensureRemoteFunction(folder, NAMES.ClubJoin),
+		ClubGetLeaderboard = ensureRemoteFunction(folder, NAMES.ClubGetLeaderboard),
+		-- Mini-Games (Batch v5)
+		MiniGameStart = ensureRemoteFunction(folder, NAMES.MiniGameStart),
+		MiniGameSubmit = ensureRemoteFunction(folder, NAMES.MiniGameSubmit),
+		MiniGameGetStats = ensureRemoteFunction(folder, NAMES.MiniGameGetStats),
 	}
 end
 
@@ -334,6 +403,29 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 			timeout
 		),
 		AdaptiveGetStats = waitForRemoteFunction(folderInst, NAMES.AdaptiveGetStats, timeout),
+		-- NPC & Secret (Batch v5)
+		GetNpcLifeSnapshot = waitForRemoteFunction(folderInst, NAMES.GetNpcLifeSnapshot, timeout),
+		InspectSecretClue = waitForRemoteFunction(folderInst, NAMES.InspectSecretClue, timeout),
+		GetSecretMissions = waitForRemoteFunction(folderInst, NAMES.GetSecretMissions, timeout),
+		NpcLifeUpdated = waitForRemoteEvent(folderInst, NAMES.NpcLifeUpdated, timeout),
+		SecretMissionEvent = waitForRemoteEvent(folderInst, NAMES.SecretMissionEvent, timeout),
+		-- Weather & World (Batch v5)
+		GetWeatherState = waitForRemoteFunction(folderInst, NAMES.GetWeatherState, timeout),
+		WeatherChanged = waitForRemoteEvent(folderInst, NAMES.WeatherChanged, timeout),
+		FishingCast = waitForRemoteFunction(folderInst, NAMES.FishingCast, timeout),
+		FishingReel = waitForRemoteFunction(folderInst, NAMES.FishingReel, timeout),
+		FishingSellAll = waitForRemoteFunction(folderInst, NAMES.FishingSellAll, timeout),
+		FishingGetState = waitForRemoteFunction(folderInst, NAMES.FishingGetState, timeout),
+		GotongRoyongAction = waitForRemoteFunction(folderInst, NAMES.GotongRoyongAction, timeout),
+		GotongRoyongUpdated = waitForRemoteEvent(folderInst, NAMES.GotongRoyongUpdated, timeout),
+		-- Clubs (Batch v5)
+		ClubGetState = waitForRemoteFunction(folderInst, NAMES.ClubGetState, timeout),
+		ClubJoin = waitForRemoteFunction(folderInst, NAMES.ClubJoin, timeout),
+		ClubGetLeaderboard = waitForRemoteFunction(folderInst, NAMES.ClubGetLeaderboard, timeout),
+		-- Mini-Games (Batch v5)
+		MiniGameStart = waitForRemoteFunction(folderInst, NAMES.MiniGameStart, timeout),
+		MiniGameSubmit = waitForRemoteFunction(folderInst, NAMES.MiniGameSubmit, timeout),
+		MiniGameGetStats = waitForRemoteFunction(folderInst, NAMES.MiniGameGetStats, timeout),
 	}
 end
 

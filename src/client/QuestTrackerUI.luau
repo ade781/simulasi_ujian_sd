@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 export type QuestTab = "story" | "daily" | "weekly"
 
@@ -75,6 +76,23 @@ local Colors = table.freeze({
 	QuestWeekly = v4Color("QuestWeekly", Color3.fromRGB(217, 119, 6)),
 })
 
+local function v5Color(key: string, fallback: Color3): Color3
+	local palette: any = SchoolPalette
+	if type(palette) == "table" and type(palette.UIv5) == "table" then
+		local value = palette.UIv5[key]
+		if typeof(value) == "Color3" then
+			return value
+		end
+	end
+	return fallback
+end
+
+local SecretColors = table.freeze({
+	Gold = v5Color("SecretGold", Color3.fromRGB(250, 204, 21)),
+	Bg = v5Color("SecretBg", Color3.fromRGB(28, 22, 42)),
+	Border = v5Color("SecretBorder", Color3.fromRGB(161, 98, 7)),
+})
+
 local TAB_META: { { id: QuestTab, label: string, accent: Color3, softBg: Color3 } } = {
 	{ id = "story", label = "Cerita", accent = Colors.QuestStory, softBg = SOFT_PURPLE },
 	{ id = "daily", label = "Harian", accent = Colors.QuestDaily, softBg = SOFT_BLUE },
@@ -98,6 +116,10 @@ local storyState: StoryStatePayload? = nil
 local dayKey = ""
 local weekKey = ""
 local claimingById: { [string]: boolean } = {}
+local secretDiscoveredCount = 0
+local secretTotalCount = 0
+local secretLoaded = false
+local isFetchingSecret = false
 
 local screenGui: ScreenGui? = nil
 local toggleBadge: TextLabel? = nil
@@ -105,6 +127,7 @@ local toggleSubtitle: TextLabel? = nil
 local panelFrame: Frame? = nil
 local chapterChip: Frame? = nil
 local chapterChipLabel: TextLabel? = nil
+local secretBadgeLabel: TextLabel? = nil
 local statusBanner: TextLabel? = nil
 local questScroll: ScrollingFrame? = nil
 local tabButtons: { [QuestTab]: TextButton } = {}
@@ -288,6 +311,57 @@ local function updateCompactPill(): ()
 	end
 end
 
+local function updateSecretBadge(): ()
+	local lbl = secretBadgeLabel
+	if lbl == nil then
+		return
+	end
+	if secretTotalCount > 0 then
+		lbl.Text = string.format("★ %d/%d", secretDiscoveredCount, secretTotalCount)
+	else
+		lbl.Text = string.format("★ %d", secretDiscoveredCount)
+	end
+end
+
+local function fetchSecretCount(): ()
+	if isFetchingSecret or remotesRef == nil or remotesRef.GetSecretMissions == nil then
+		return
+	end
+	isFetchingSecret = true
+	local ok, payload = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.GetSecretMissions,
+		8
+	)
+	isFetchingSecret = false
+
+	if screenGui == nil or screenGui.Parent == nil then
+		return
+	end
+	if not ok or type(payload) ~= "table" then
+		return
+	end
+
+	-- Spoiler-free: only count discovered/active/claimed entries; never read titles or hints.
+	local count = 0
+	if type(payload.missions) == "table" then
+		for _, entry in ipairs(payload.missions) do
+			if
+				type(entry) == "table"
+				and entry.status ~= nil
+				and entry.status ~= "undiscovered"
+			then
+				count += 1
+			end
+		end
+	end
+	secretDiscoveredCount = count
+	secretTotalCount = if type(payload.totalCount) == "number"
+		then math.max(0, math.floor(payload.totalCount))
+		else 0
+	secretLoaded = true
+	updateSecretBadge()
+end
+
 local function updateChapterBadge(): ()
 	if chapterChipLabel ~= nil then
 		if activeTab == "story" then
@@ -397,9 +471,11 @@ local function handleClaim(def: Types.QuestDef): ()
 	showStatus(string.format("Mengklaim %s...", def.title), "info")
 	renderQuestList()
 
-	local ok, res = pcall(function()
-		return remotesRef.ClaimQuestReward:InvokeServer(def.id)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.ClaimQuestReward,
+		nil,
+		def.id
+	)
 	claimingById[def.id] = nil
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -583,7 +659,7 @@ local function createQuestCard(scroll: ScrollingFrame, def: Types.QuestDef, orde
 	local footer = Instance.new("Frame")
 	footer.Name = "Footer"
 	footer.LayoutOrder = 4
-	footer.Size = UDim2.new(1, 0, 0, 34)
+	footer.Size = UDim2.new(1, 0, 0, 44)
 	footer.BackgroundTransparency = 1
 	footer.Parent = card
 
@@ -605,7 +681,7 @@ local function createQuestCard(scroll: ScrollingFrame, def: Types.QuestDef, orde
 	claimBtn.Name = "ClaimButton"
 	claimBtn.AnchorPoint = Vector2.new(1, 0.5)
 	claimBtn.Position = UDim2.fromScale(1, 0.5)
-	claimBtn.Size = UDim2.fromScale(0.32, 0.92)
+	claimBtn.Size = UDim2.new(0.32, 0, 0, 44)
 	claimBtn.Font = Enum.Font.GothamBold
 	claimBtn.TextSize = 12
 	claimBtn.BorderSizePixel = 0
@@ -691,11 +767,11 @@ local function buildGui(): ScreenGui
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = playerGui
 
-	-- Compact expandable toggle pill on the right edge
+	-- Compact expandable toggle pill below MinimapAnchor toggle (y=62, h=44)
 	local pillBtn = Instance.new("TextButton")
 	pillBtn.Name = "TrackerPill"
 	pillBtn.AnchorPoint = Vector2.new(1, 0)
-	pillBtn.Position = UDim2.fromScale(0.985, 0.22)
+	pillBtn.Position = UDim2.new(1, -12, 0, 114)
 	pillBtn.Size = UDim2.fromScale(0.18, 0.08)
 	pillBtn.BackgroundColor3 = Colors.DarkBackdrop
 	pillBtn.BackgroundTransparency = 0.08
@@ -760,7 +836,7 @@ local function buildGui(): ScreenGui
 	local panel = Instance.new("Frame")
 	panel.Name = "TrackerPanel"
 	panel.AnchorPoint = Vector2.new(1, 0)
-	panel.Position = UDim2.fromScale(0.985, 0.31)
+	panel.Position = UDim2.new(1, -12, 0, 176)
 	panel.Size = UDim2.fromScale(0.32, 0.56)
 	panel.BackgroundColor3 = Colors.Cream
 	panel.BorderSizePixel = 0
@@ -832,14 +908,20 @@ local function buildGui(): ScreenGui
 	bodyLayout.Padding = UDim.new(0, 7)
 	bodyLayout.Parent = body
 
-	-- Chapter header badge
+	-- Chapter header badge + compact secret mission count chip
+	local chRow = Instance.new("Frame")
+	chRow.Name = "ChapterRow"
+	chRow.LayoutOrder = 1
+	chRow.Size = UDim2.new(1, 0, 0, 28)
+	chRow.BackgroundTransparency = 1
+	chRow.Parent = body
+
 	local chChip = Instance.new("Frame")
 	chChip.Name = "ChapterBadge"
-	chChip.LayoutOrder = 1
-	chChip.Size = UDim2.new(1, 0, 0, 28)
+	chChip.Size = UDim2.new(1, -74, 1, 0)
 	chChip.BackgroundColor3 = SOFT_PURPLE
 	chChip.BorderSizePixel = 0
-	chChip.Parent = body
+	chChip.Parent = chRow
 	addCorner(chChip, 8)
 	addStroke(chChip, Colors.QuestStory, 1, 0.35)
 	addPadding(chChip, 2, 2, 10, 10)
@@ -857,6 +939,30 @@ local function buildGui(): ScreenGui
 	chLabel.Text = "Cerita Dusun Cimpon"
 	chLabel.Parent = chChip
 	chapterChipLabel = chLabel
+
+	local secretChip = Instance.new("Frame")
+	secretChip.Name = "SecretBadgeChip"
+	secretChip.AnchorPoint = Vector2.new(1, 0.5)
+	secretChip.Position = UDim2.fromScale(1, 0.5)
+	secretChip.Size = UDim2.fromOffset(68, 28)
+	secretChip.BackgroundColor3 = SecretColors.Bg
+	secretChip.BorderSizePixel = 0
+	secretChip.Parent = chRow
+	addCorner(secretChip, 8)
+	addStroke(secretChip, SecretColors.Border, 1, 0)
+	addPadding(secretChip, 2, 2, 6, 6)
+
+	local secretLbl = Instance.new("TextLabel")
+	secretLbl.Name = "CountLabel"
+	secretLbl.Size = UDim2.fromScale(1, 1)
+	secretLbl.BackgroundTransparency = 1
+	secretLbl.Font = Enum.Font.GothamBold
+	secretLbl.TextSize = 11
+	secretLbl.TextColor3 = SecretColors.Gold
+	secretLbl.TextXAlignment = Enum.TextXAlignment.Center
+	secretLbl.Text = "★ 0"
+	secretLbl.Parent = secretChip
+	secretBadgeLabel = secretLbl
 
 	-- Tabs row (Cerita, Harian, Mingguan)
 	local tabBar = Instance.new("Frame")
@@ -947,11 +1053,14 @@ local function buildGui(): ScreenGui
 		panelFrame = nil
 		chapterChip = nil
 		chapterChipLabel = nil
+		secretBadgeLabel = nil
 		statusBanner = nil
 		questScroll = nil
 		table.clear(tabButtons)
 		initialized = false
 		isExpanded = false
+		secretLoaded = false
+		isFetchingSecret = false
 	end)
 
 	return gui
@@ -1057,6 +1166,26 @@ function QuestTrackerUI.refresh(): ()
 	end
 end
 
+local function onSecretMissionEvent(payload: any): ()
+	if type(payload) == "table" then
+		if
+			type(payload.claimedCount) == "number"
+			and payload.claimedCount > secretDiscoveredCount
+		then
+			secretDiscoveredCount = math.floor(payload.claimedCount)
+		end
+		if type(payload.totalCount) == "number" and payload.totalCount > 0 then
+			secretTotalCount = math.floor(payload.totalCount)
+		end
+		updateSecretBadge()
+	end
+	if isExpanded then
+		task.spawn(fetchSecretCount)
+	else
+		secretLoaded = false
+	end
+end
+
 function QuestTrackerUI.open(): ()
 	if screenGui == nil or screenGui.Parent == nil then
 		return
@@ -1065,8 +1194,12 @@ function QuestTrackerUI.open(): ()
 	if panelFrame ~= nil then
 		panelFrame.Visible = true
 	end
+	updateSecretBadge()
 	renderQuestList()
 	task.spawn(QuestTrackerUI.refresh)
+	if not secretLoaded then
+		task.spawn(fetchSecretCount)
+	end
 end
 
 function QuestTrackerUI.close(): ()
@@ -1098,11 +1231,16 @@ function QuestTrackerUI.init(remotes: any, opts: any?): ()
 	updateCompactPill()
 	updateTabStyles()
 	updateChapterBadge()
+	updateSecretBadge()
 
 	if type(remotes) == "table" then
 		local questUpdated = remotes.QuestUpdated
 		if questUpdated ~= nil and questUpdated.OnClientEvent ~= nil then
 			trackConn(questUpdated.OnClientEvent:Connect(onQuestUpdated))
+		end
+		local secretEvt = remotes.SecretMissionEvent
+		if secretEvt ~= nil and secretEvt.OnClientEvent ~= nil then
+			trackConn(secretEvt.OnClientEvent:Connect(onSecretMissionEvent))
 		end
 		task.spawn(QuestTrackerUI.refresh)
 	end

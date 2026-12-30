@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
+local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 
 local MinimapUI = {}
 
@@ -147,12 +148,33 @@ local LANDMARKS: { LandmarkPin } = {
 		labelOffset = Vector2.new(-7, -2),
 		labelAnchor = Vector2.new(1, 0.5),
 	},
+	{
+		name = "Kolam Pancing Nana",
+		x = 98.0,
+		z = 106.5,
+		color = SchoolPalette.UIv5.WaterDeep,
+		labelOffset = Vector2.new(-6, 8),
+		labelAnchor = Vector2.new(1, 0),
+	},
+	{
+		name = "Sudut Klub",
+		x = -1.48,
+		z = -15.70,
+		color = SchoolPalette.UIv5.ClubSains,
+		labelOffset = Vector2.new(6, -8),
+		labelAnchor = Vector2.new(0, 1),
+	},
 }
 
 local screenGui: ScreenGui? = nil
 local panelFrame: Frame? = nil
 local toggleBtn: TextButton? = nil
 local playerDot: Frame? = nil
+local weatherBadgeFrame: Frame? = nil
+local weatherBadgeDot: Frame? = nil
+local weatherBadgeLabel: TextLabel? = nil
+local weatherText = "Cerah"
+local weatherIsRaining = false
 local heartbeatConn: RBXScriptConnection? = nil
 local isExpanded = false
 local isHudVisible = true
@@ -273,6 +295,29 @@ local function updatePlayerDot()
 	end
 end
 
+local function applyWeatherBadgeVisual()
+	if weatherBadgeLabel then
+		weatherBadgeLabel.Text = weatherText
+	end
+	local accent = if weatherIsRaining
+		then SchoolPalette.UIv5.WeatherHujan
+		else SchoolPalette.UIv5.WeatherCerah
+	if weatherBadgeDot then
+		weatherBadgeDot.BackgroundColor3 = accent
+	end
+	if weatherBadgeFrame then
+		weatherBadgeFrame.BackgroundColor3 = if weatherIsRaining
+			then Color3.fromRGB(22, 42, 74)
+			else Colors.PanelBg
+	end
+end
+
+function MinimapUI.setWeatherBadge(label: string, isRaining: boolean?)
+	weatherText = if label ~= "" then label else "Cerah"
+	weatherIsRaining = isRaining == true
+	applyWeatherBadgeVisual()
+end
+
 function MinimapUI.setVisible(visible: boolean)
 	isHudVisible = visible
 	if screenGui then
@@ -317,9 +362,73 @@ function MinimapUI.init()
 	anchorLayout.Padding = UDim.new(0, 6)
 	anchorLayout.Parent = anchor
 
+	local topRow = Instance.new("Frame")
+	topRow.Name = "TopRow"
+	topRow.LayoutOrder = 1
+	topRow.AutomaticSize = Enum.AutomaticSize.X
+	topRow.Size = UDim2.fromOffset(0, MIN_TOUCH_SIZE)
+	topRow.BackgroundTransparency = 1
+	topRow.Parent = anchor
+
+	local topRowLayout = Instance.new("UIListLayout")
+	topRowLayout.FillDirection = Enum.FillDirection.Horizontal
+	topRowLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+	topRowLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	topRowLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	topRowLayout.Padding = UDim.new(0, 6)
+	topRowLayout.Parent = topRow
+
+	local weatherPill = Instance.new("Frame")
+	weatherPill.Name = "WeatherBadge"
+	weatherPill.LayoutOrder = 1
+	weatherPill.AutomaticSize = Enum.AutomaticSize.X
+	weatherPill.Size = UDim2.fromOffset(0, 26)
+	weatherPill.BackgroundColor3 = Colors.PanelBg
+	weatherPill.BackgroundTransparency = 0.14
+	weatherPill.BorderSizePixel = 0
+	addCorner(weatherPill, 13)
+	addStroke(weatherPill, Colors.PanelBorder, 1, 0.3)
+	weatherPill.Parent = topRow
+	weatherBadgeFrame = weatherPill
+
+	local weatherPad = Instance.new("UIPadding")
+	weatherPad.PaddingLeft = UDim.new(0, 8)
+	weatherPad.PaddingRight = UDim.new(0, 8)
+	weatherPad.Parent = weatherPill
+
+	local weatherLayout = Instance.new("UIListLayout")
+	weatherLayout.FillDirection = Enum.FillDirection.Horizontal
+	weatherLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	weatherLayout.Padding = UDim.new(0, 5)
+	weatherLayout.Parent = weatherPill
+
+	local weatherDot = Instance.new("Frame")
+	weatherDot.Name = "Dot"
+	weatherDot.LayoutOrder = 1
+	weatherDot.Size = UDim2.fromOffset(7, 7)
+	weatherDot.BackgroundColor3 = SchoolPalette.UIv5.WeatherCerah
+	weatherDot.BorderSizePixel = 0
+	addCorner(weatherDot, 99)
+	weatherDot.Parent = weatherPill
+	weatherBadgeDot = weatherDot
+
+	local weatherLabel = Instance.new("TextLabel")
+	weatherLabel.Name = "Label"
+	weatherLabel.LayoutOrder = 2
+	weatherLabel.AutomaticSize = Enum.AutomaticSize.X
+	weatherLabel.Size = UDim2.fromScale(0, 1)
+	weatherLabel.BackgroundTransparency = 1
+	weatherLabel.Text = weatherText
+	weatherLabel.TextColor3 = Colors.TitleText
+	weatherLabel.TextSize = 11
+	weatherLabel.Font = Enum.Font.GothamBold
+	weatherLabel.Parent = weatherPill
+	weatherBadgeLabel = weatherLabel
+	applyWeatherBadgeVisual()
+
 	local btn = Instance.new("TextButton")
 	btn.Name = "MinimapToggle"
-	btn.LayoutOrder = 1
+	btn.LayoutOrder = 2
 	btn.Size = UDim2.fromOffset(TOGGLE_WIDTH, MIN_TOUCH_SIZE)
 	btn.BackgroundColor3 = Colors.ButtonOpenBg
 	btn.Text = "Peta"
@@ -329,7 +438,7 @@ function MinimapUI.init()
 	btn.AutoButtonColor = true
 	addCorner(btn, 10)
 	addStroke(btn, Colors.PanelBorder, 1.5, 0.2)
-	btn.Parent = anchor
+	btn.Parent = topRow
 	toggleBtn = btn
 
 	local panel = Instance.new("Frame")
@@ -418,6 +527,9 @@ function MinimapUI.init()
 		panelFrame = nil
 		toggleBtn = nil
 		playerDot = nil
+		weatherBadgeFrame = nil
+		weatherBadgeDot = nil
+		weatherBadgeLabel = nil
 	end)
 end
 

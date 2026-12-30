@@ -8,6 +8,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
+
 export type WardrobeCanteenTab = "canteen" | "uniform"
 
 local GUI_NAME = "WardrobeCanteenGui"
@@ -229,9 +231,10 @@ local function refreshProfile(): ()
 	if remotesRef == nil or remotesRef.GetEconomyProfile == nil then
 		return
 	end
-	local ok, result = pcall(function()
-		return remotesRef.GetEconomyProfile:InvokeServer()
-	end)
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.GetEconomyProfile,
+		10
+	)
 	if ok and applyProfile(result) then
 		updateBalanceHeader()
 		if isOpen then
@@ -252,9 +255,11 @@ local function handleBuyCanteen(item: Config.CanteenItemDef): ()
 	isBusy = true
 	setStatus(string.format("Membeli %s...", item.label), "info")
 
-	local ok, res = pcall(function()
-		return remotesRef.BuyCanteenItem:InvokeServer(item.id)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.BuyCanteenItem,
+		10,
+		item.id
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -292,9 +297,11 @@ local function handleEquipUniform(uniform: Config.UniformDef): ()
 	isBusy = true
 	setStatus(string.format("Memproses %s...", uniform.label), "info")
 
-	local ok, res = pcall(function()
-		return remotesRef.EquipUniform:InvokeServer(uniform.id)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.EquipUniform,
+		10,
+		uniform.id
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -462,7 +469,7 @@ local function renderUniformItems(scroll: ScrollingFrame): ()
 		local infoCol = Instance.new("Frame")
 		infoCol.Name = "Info"
 		infoCol.Position = UDim2.fromOffset(60, 0)
-		infoCol.Size = UDim2.new(1, -210, 1, 0)
+		infoCol.Size = UDim2.new(1, -172, 1, 0)
 		infoCol.BackgroundTransparency = 1
 		infoCol.Parent = card
 
@@ -501,9 +508,9 @@ local function renderUniformItems(scroll: ScrollingFrame): ()
 		actionBtn.Name = "ActionButton"
 		actionBtn.AnchorPoint = Vector2.new(1, 0.5)
 		actionBtn.Position = UDim2.fromScale(1, 0.5)
-		actionBtn.Size = UDim2.fromOffset(140, BUTTON_HEIGHT)
+		actionBtn.Size = UDim2.fromOffset(104, BUTTON_HEIGHT)
 		actionBtn.Font = Enum.Font.GothamBold
-		actionBtn.TextSize = 13
+		actionBtn.TextSize = 12
 		actionBtn.AutoButtonColor = not isEquipped
 		actionBtn.Parent = card
 		addCorner(actionBtn, 8)
@@ -519,7 +526,7 @@ local function renderUniformItems(scroll: ScrollingFrame): ()
 		else
 			actionBtn.BackgroundColor3 = Colors.GoldBg
 			actionBtn.TextColor3 = Colors.GoldText
-			actionBtn.Text = string.format("Beli (%d Koin)", uniform.price)
+			actionBtn.Text = string.format("Beli %d Koin", uniform.price)
 			addStroke(actionBtn, Colors.GoldText, 1, 0.55)
 		end
 
@@ -567,10 +574,10 @@ local function buildGui(): ScreenGui
 	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	screenGui.Parent = playerGui
 
-	-- Compact top-left toggle button (>= 44px height)
+	-- Compact top-left toggle button (>= 44px height, below ReportUI.SchoolPill)
 	local toggleBtn = Instance.new("TextButton")
 	toggleBtn.Name = "ToggleButton"
-	toggleBtn.Position = UDim2.fromOffset(12, 10)
+	toggleBtn.Position = UDim2.fromOffset(12, 54)
 	toggleBtn.Size = UDim2.fromOffset(168, BUTTON_HEIGHT)
 	toggleBtn.BackgroundColor3 = Colors.HudChipBg
 	toggleBtn.BackgroundTransparency = 0.08

@@ -6,12 +6,25 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
+
+export type NpcMeta = {
+	familyId: string,
+	surname: string,
+	relation: string,
+	role: string,
+	activity: string,
+	weatherId: Types.WeatherId,
+	isRaining: boolean,
+	isSheltering: boolean,
+}
 
 export type DialogStartResult = {
 	ok: boolean,
 	message: string,
 	node: Types.DialogNode?,
+	npcMeta: NpcMeta?,
 }
 
 export type DialogChooseResult = {
@@ -20,6 +33,9 @@ export type DialogChooseResult = {
 	node: Types.DialogNode?,
 	rewardGranted: boolean?,
 	uiHint: string?,
+	secretTriggered: string?,
+	clubHintId: string?,
+	npcMeta: NpcMeta?,
 }
 
 type ActiveSession = {
@@ -34,6 +50,10 @@ type StoredDialogData = {
 local PERSISTENCE_NAMESPACE = "dialogs_v4"
 local TRIVIA_REWARD_COINS = 10
 local TRIVIA_REWARD_XP = 15
+local AFFINITY_GAIN_AMOUNT = 5
+local AFFINITY_MIN = 0
+local AFFINITY_MAX = 100
+local AFFINITY_COOLDOWN_SEC = 60
 
 local VALID_UI_HINTS: { [string]: boolean } = {
 	canteen = true,
@@ -41,12 +61,14 @@ local VALID_UI_HINTS: { [string]: boolean } = {
 	wardrobe = true,
 	duel = true,
 	tournament = true,
+	club = true,
 }
 
 local ACTION_UI_HINT_MAP: { [string]: string } = {
 	open_canteen = "canteen",
 	open_library = "library",
 	open_uniform = "wardrobe",
+	open_wardrobe = "wardrobe",
 	open_duel = "duel",
 	open_tournament = "tournament",
 }
@@ -1101,9 +1123,13 @@ local activeSessions: { [number]: ActiveSession } = {}
 local loadedUsers: { [number]: boolean } = {}
 local triviaMemoryCache: { [number]: StoredDialogData } = {}
 local activeTriviaClaims: { [number]: boolean } = {}
+local affinityCooldowns: { [number]: { [string]: number } } = {}
 
 local serviceCache: { [string]: any } = {}
 local serviceLookupFailed: { [string]: boolean } = {}
+local injectedNpcLifeService: any? = nil
+local injectedSecretMissionService: any? = nil
+local injectedPersistenceService: any? = nil
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -1146,6 +1172,206 @@ local function getSiblingService(moduleName: string): any?
 
 	serviceLookupFailed[moduleName] = true
 	warn(string.format("[DialogService] Gagal memuat %s: %s", moduleName, tostring(mod)))
+	return nil
+end
+
+local function getNpcLifeService(): any?
+	if injectedNpcLifeService ~= nil then
+		return injectedNpcLifeService
+	end
+	return getSiblingService("NpcLifeService")
+end
+
+local function getSecretMissionService(): any?
+	if injectedSecretMissionService ~= nil then
+		return injectedSecretMissionService
+	end
+	return getSiblingService("SecretMissionService")
+end
+
+local function getPersistenceService(): any?
+	if injectedPersistenceService ~= nil then
+		return injectedPersistenceService
+	end
+	return getSiblingService("DataPersistenceService")
+end
+
+local function getWeatherLabel(weatherId: any): string
+	local states = Config.WEATHER_CONFIG.states
+	if type(weatherId) == "string" then
+		local entry = states[weatherId :: Types.WeatherId]
+		if entry ~= nil and type(entry.label) == "string" and #entry.label > 0 then
+			return entry.label
+		end
+	end
+	return "Cerah"
+end
+
+local function formatDialogHour(hour: any): string
+	if not isFiniteNumber(hour) then
+		return "pagi ini"
+	end
+	local totalMinutes = math.floor(math.clamp(hour, 0, 24) * 60 + 0.5)
+	local hh = math.floor(totalMinutes / 60) % 24
+	local mm = totalMinutes % 60
+	return string.format("%02d:%02d", hh, mm)
+end
+
+local function nonEmptyString(value: any, fallback: string): string
+	if type(value) == "string" and #value > 0 then
+		return value
+	end
+	return fallback
+end
+
+local function interpolateDialogText(text: string, ctx: any?, fallbackName: string?): string
+	if string.find(text, "{", 1, true) == nil then
+		return text
+	end
+	local hasCtx = type(ctx) == "table"
+	local safeName = nonEmptyString(
+		if hasCtx then ctx.name else nil,
+		nonEmptyString(fallbackName, "Warga Cimpon")
+	)
+	local safeFamily = nonEmptyString(
+		if hasCtx then ctx.surname else nil,
+		nonEmptyString(if hasCtx then ctx.familyId else nil, "Cimpon")
+	)
+	local safeActivity = nonEmptyString(if hasCtx then ctx.activity else nil, "beraktivitas")
+	local safeWeather = if hasCtx then getWeatherLabel(ctx.weatherId) else "Cerah"
+	local safeTime = if hasCtx then formatDialogHour(ctx.hour) else "pagi ini"
+
+	local tokens: { [string]: string } = {
+		nama_npc = safeName,
+		keluarga = safeFamily,
+		aktivitas = safeActivity,
+		cuaca = safeWeather,
+		waktu = safeTime,
+	}
+
+	local result = string.gsub(text, "{([%a_]+)}", function(key: string): string
+		local replacement = tokens[key]
+		if replacement ~= nil then
+			return replacement
+		end
+		return ""
+	end)
+	return result
+end
+
+local function getNpcContextSafe(npcId: string): any?
+	local npcLife = getNpcLifeService()
+	if npcLife == nil or type(npcLife.getNpcContext) ~= "function" then
+		return nil
+	end
+	local ok, ctx = pcall(npcLife.getNpcContext, npcId)
+	if ok and type(ctx) == "table" then
+		return ctx
+	end
+	return nil
+end
+
+local function buildNpcMeta(ctx: any?): NpcMeta?
+	if type(ctx) ~= "table" then
+		return nil
+	end
+	local weatherStates = Config.WEATHER_CONFIG.states
+	local weatherId: Types.WeatherId = "cerah"
+	if
+		type(ctx.weatherId) == "string"
+		and weatherStates[ctx.weatherId :: Types.WeatherId] ~= nil
+	then
+		weatherId = ctx.weatherId :: Types.WeatherId
+	end
+	return {
+		familyId = nonEmptyString(ctx.familyId, "kel_cimpon"),
+		surname = nonEmptyString(ctx.surname, "Cimpon"),
+		relation = nonEmptyString(ctx.relation, "Warga"),
+		role = nonEmptyString(ctx.role, "Warga Sekolah"),
+		activity = nonEmptyString(ctx.activity, "Beraktivitas"),
+		weatherId = weatherId,
+		isRaining = ctx.isRaining == true,
+		isSheltering = ctx.isSheltering == true,
+	}
+end
+
+local function tryIncrementAffinity(userId: number, npcId: string): (boolean, number?, string)
+	local now = os.clock()
+	local bucket = affinityCooldowns[userId]
+	if bucket == nil then
+		bucket = {}
+		affinityCooldowns[userId] = bucket
+	end
+	local prevAt = bucket[npcId]
+	if prevAt ~= nil and (now - prevAt) < AFFINITY_COOLDOWN_SEC then
+		local remain = math.ceil(AFFINITY_COOLDOWN_SEC - (now - prevAt))
+		return false, nil, string.format("Tunggu %d detik sebelum menyapa akrab lagi.", remain)
+	end
+
+	local dp = getPersistenceService()
+	if dp == nil or type(dp.updateProfileV3) ~= "function" then
+		return false, nil, "Layanan kedekatan NPC belum tersedia."
+	end
+
+	-- Reserve cooldown before yielding into persistence to prevent spam double-increments.
+	bucket[npcId] = now
+	local nextValue: number? = nil
+	local pcallOk, updateOk = pcall(dp.updateProfileV3, userId, function(profile: any)
+		if type(profile) ~= "table" then
+			return profile
+		end
+		if type(profile.npcAffinity) ~= "table" then
+			profile.npcAffinity = {}
+		end
+		local current = if isFiniteNumber(profile.npcAffinity[npcId])
+			then math.floor(profile.npcAffinity[npcId])
+			else 0
+		local clamped = math.clamp(current + AFFINITY_GAIN_AMOUNT, AFFINITY_MIN, AFFINITY_MAX)
+		profile.npcAffinity[npcId] = clamped
+		nextValue = clamped
+		return profile
+	end)
+
+	if not pcallOk or updateOk ~= true or nextValue == nil then
+		bucket[npcId] = prevAt
+		return false, nil, "Gagal menyimpan kedekatan NPC saat ini."
+	end
+
+	return true,
+		nextValue,
+		string.format(
+			"Kedekatan bertambah +%d (%d/%d).",
+			AFFINITY_GAIN_AMOUNT,
+			nextValue,
+			AFFINITY_MAX
+		)
+end
+
+local function tryTriggerSecret(player: Player, npcId: string, missionHint: string?): string?
+	local secret = getSecretMissionService()
+	if secret == nil or type(secret.tryTriggerByDialog) ~= "function" then
+		return nil
+	end
+	local ok, result = pcall(secret.tryTriggerByDialog, player, npcId, missionHint)
+	if not ok then
+		warn(
+			string.format(
+				"[DialogService] tryTriggerByDialog gagal npc=%s: %s",
+				npcId,
+				tostring(result)
+			)
+		)
+		return nil
+	end
+	if type(result) == "string" and #result > 0 then
+		return result
+	end
+	if type(result) == "table" and result.ok == true then
+		return nonEmptyString(result.message, "Misi rahasia ditemukan!")
+	end
+	if result == true then
+		return "Misi rahasia ditemukan!"
+	end
 	return nil
 end
 
@@ -1257,41 +1483,63 @@ local function indexDialogNodes(nodes: { Types.DialogNode }): ()
 	end
 end
 
+local function decodeDataInstance(inst: Instance?): any?
+	if inst == nil then
+		return nil
+	end
+	if inst:IsA("ModuleScript") then
+		local ok, decoded = pcall(require, inst)
+		if ok and type(decoded) == "table" then
+			return decoded
+		end
+	elseif inst:IsA("StringValue") and #inst.Value > 0 then
+		local ok, decoded = pcall(HttpService.JSONDecode, HttpService, inst.Value)
+		if ok and type(decoded) == "table" then
+			return decoded
+		end
+	end
+	return nil
+end
+
 local function loadDialogs(): ()
 	local candidateNodes: { Types.DialogNode }? = nil
 	local startNodesOverride: { [string]: string }? = nil
 	local dialogsData = ServerStorage:FindFirstChild("DialogsData")
-	if dialogsData ~= nil and dialogsData:IsA("StringValue") and #dialogsData.Value > 0 then
-		local ok, decoded = pcall(HttpService.JSONDecode, HttpService, dialogsData.Value)
-		if ok and type(decoded) == "table" then
-			if type(decoded.start_nodes) == "table" then
-				local map: { [string]: string } = {}
-				for npcId, nodeId in pairs(decoded.start_nodes) do
-					if
-						type(npcId) == "string"
-						and #npcId > 0
-						and type(nodeId) == "string"
-						and #nodeId > 0
-					then
-						map[npcId] = nodeId
-					end
-				end
-				startNodesOverride = map
-			end
+	local target: Instance? = dialogsData
+	if dialogsData ~= nil and dialogsData:IsA("Folder") then
+		target = dialogsData:FindFirstChild("dialogs_v5")
+			or dialogsData:FindFirstChild("dialogs_v4")
+	end
 
-			local list = if type(decoded.nodes) == "table" then decoded.nodes else decoded
-			local parsed: { Types.DialogNode } = {}
-			local seenIds: { [string]: boolean } = {}
-			for _, rawNode in pairs(list) do
-				local node = sanitizeNode(rawNode)
-				if node ~= nil and not seenIds[node.id] then
-					seenIds[node.id] = true
-					table.insert(parsed, node)
+	local decoded = decodeDataInstance(target)
+	if type(decoded) == "table" then
+		if type(decoded.start_nodes) == "table" then
+			local map: { [string]: string } = {}
+			for npcId, nodeId in pairs(decoded.start_nodes) do
+				if
+					type(npcId) == "string"
+					and #npcId > 0
+					and type(nodeId) == "string"
+					and #nodeId > 0
+				then
+					map[npcId] = nodeId
 				end
 			end
-			if #parsed > 0 then
-				candidateNodes = parsed
+			startNodesOverride = map
+		end
+
+		local list = if type(decoded.nodes) == "table" then decoded.nodes else decoded
+		local parsed: { Types.DialogNode } = {}
+		local seenIds: { [string]: boolean } = {}
+		for _, rawNode in pairs(list) do
+			local node = sanitizeNode(rawNode)
+			if node ~= nil and not seenIds[node.id] then
+				seenIds[node.id] = true
+				table.insert(parsed, node)
 			end
+		end
+		if #parsed > 0 then
+			candidateNodes = parsed
 		end
 	end
 
@@ -1459,20 +1707,31 @@ local function isChoiceVisible(userId: number, choice: Types.DialogChoice): bool
 	return true
 end
 
-local function buildClientNode(userId: number, node: Types.DialogNode): Types.DialogNode
+local function buildClientNode(
+	userId: number,
+	node: Types.DialogNode,
+	ctx: any?
+): Types.DialogNode
 	local visibleChoices: { Types.DialogChoice } = {}
 	for _, choice in ipairs(node.choices) do
 		if isChoiceVisible(userId, choice) then
-			table.insert(visibleChoices, cloneChoice(choice))
+			local cloned = cloneChoice(choice)
+			cloned.text = interpolateDialogText(cloned.text, ctx, node.speaker)
+			table.insert(visibleChoices, cloned)
 		end
+	end
+
+	local greeting: string? = nil
+	if node.javaGreeting ~= nil then
+		greeting = interpolateDialogText(node.javaGreeting, ctx, node.speaker)
 	end
 
 	return {
 		id = node.id,
 		npcId = node.npcId,
 		speaker = node.speaker,
-		text = node.text,
-		javaGreeting = node.javaGreeting,
+		text = interpolateDialogText(node.text, ctx, node.speaker),
+		javaGreeting = greeting,
 		choices = visibleChoices,
 	}
 end
@@ -1537,7 +1796,20 @@ end
 
 local DialogService = {}
 
-function DialogService.start(): ()
+DialogService.interpolateDialogText = interpolateDialogText
+
+function DialogService.start(deps: any?): ()
+	if type(deps) == "table" then
+		if deps.npcLifeService ~= nil then
+			injectedNpcLifeService = deps.npcLifeService
+		end
+		if deps.secretMissionService ~= nil then
+			injectedSecretMissionService = deps.secretMissionService
+		end
+		if deps.dataPersistenceService ~= nil then
+			injectedPersistenceService = deps.dataPersistenceService
+		end
+	end
 	if started then
 		return
 	end
@@ -1550,9 +1822,10 @@ function DialogService.start(): ()
 			local userId = player.UserId
 			activeSessions[userId] = nil
 			activeTriviaClaims[userId] = nil
+			affinityCooldowns[userId] = nil
 			loadedUsers[userId] = nil
 			triviaMemoryCache[userId] = nil
-			local dp = getSiblingService("DataPersistenceService")
+			local dp = getPersistenceService()
 			if dp ~= nil and type(dp.flushUser) == "function" then
 				pcall(dp.flushUser, userId)
 			end
@@ -1618,10 +1891,13 @@ function DialogService.startDialog(player: Player, npcId: string): DialogStartRe
 		pcall(quest.recordEvent, userId, "npc_talk", npcId, 1)
 	end
 
+	local ctx = getNpcContextSafe(npcId)
+
 	return {
 		ok = true,
 		message = "Dialog dimulai.",
-		node = buildClientNode(userId, rootNode),
+		node = buildClientNode(userId, rootNode, ctx),
+		npcMeta = buildNpcMeta(ctx),
 	}
 end
 
@@ -1689,18 +1965,24 @@ function DialogService.chooseOption(
 		end
 	end
 
+	local ctx = getNpcContextSafe(session.npcId)
+	local npcMeta = buildNpcMeta(ctx)
+
 	if selectedChoice == nil or not isChoiceVisible(userId, selectedChoice) then
 		return {
 			ok = false,
 			message = "Pilihan dialog tidak tersedia.",
-			node = buildClientNode(userId, currentNode),
+			node = buildClientNode(userId, currentNode, ctx),
 			rewardGranted = nil,
 			uiHint = nil,
+			npcMeta = npcMeta,
 		}
 	end
 
 	local rewardGranted: boolean? = nil
 	local uiHint: string? = nil
+	local secretTriggered: string? = nil
+	local clubHintId: string? = nil
 	local message = "OK."
 
 	if selectedChoice.action == "trivia_reward" then
@@ -1728,6 +2010,25 @@ function DialogService.chooseOption(
 			uiHint = arg
 			message = "Membuka panel."
 		end
+	elseif selectedChoice.action == "quest_talk" then
+		local quest = getSiblingService("QuestService")
+		if quest ~= nil and type(quest.recordEvent) == "function" then
+			local targetNpc = selectedChoice.actionArg or session.npcId
+			pcall(quest.recordEvent, userId, "npc_talk", targetNpc, 1)
+		end
+		message = "Percakapan tercatat."
+	elseif selectedChoice.action == "trigger_secret" then
+		secretTriggered = tryTriggerSecret(player, session.npcId, selectedChoice.actionArg)
+		if secretTriggered ~= nil then
+			message = secretTriggered
+		end
+	elseif selectedChoice.action == "npc_affinity" then
+		local _, _, affinityMsg = tryIncrementAffinity(userId, session.npcId)
+		message = affinityMsg
+	elseif selectedChoice.action == "club_info" then
+		uiHint = "club"
+		clubHintId = selectedChoice.actionArg
+		message = "Membuka info ekstrakurikuler."
 	elseif selectedChoice.action ~= nil and ACTION_UI_HINT_MAP[selectedChoice.action] ~= nil then
 		uiHint = ACTION_UI_HINT_MAP[selectedChoice.action]
 		message = "Membuka panel."
@@ -1741,7 +2042,7 @@ function DialogService.chooseOption(
 				npcId = session.npcId,
 				nodeId = candidate.id,
 			}
-			nextNode = buildClientNode(userId, candidate)
+			nextNode = buildClientNode(userId, candidate, ctx)
 		else
 			activeSessions[userId] = nil
 		end
@@ -1755,6 +2056,9 @@ function DialogService.chooseOption(
 		node = nextNode,
 		rewardGranted = rewardGranted,
 		uiHint = uiHint,
+		secretTriggered = secretTriggered,
+		clubHintId = clubHintId,
+		npcMeta = npcMeta,
 	}
 end
 

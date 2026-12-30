@@ -345,18 +345,18 @@
       "id": "k3_mtk_s1_sts_019",
       "topic": "Perkalian Bilangan Dua Angka",
       "difficulty": "medium",
-      "prompt": "Hasil dari 16 × 4 adalah ...",
+      "prompt": "Ibu membeli 4 bungkus roti yang masing-masing berisi 16 buah roti. Jumlah seluruh roti yang dibeli ibu adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "54",
-        "60",
-        "64",
-        "68"
+        "54 buah",
+        "60 buah",
+        "64 buah",
+        "68 buah"
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Uraikan: (10 × 4) + (6 × 4) = 40 + 24 = 64.",
+      "explanation": "Total roti dihitung dengan perkalian: 4 × 16 = (4 × 10) + (4 × 6) = 40 + 24 = 64 buah.",
       "source_note": "Pengembangan soal Matematika Kelas 3 Semester 1 Kurikulum Merdeka"
     },
     {

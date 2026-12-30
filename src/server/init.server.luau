@@ -2,6 +2,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
@@ -79,12 +80,122 @@ local accessoryVisualService = startOptionalService("AccessoryVisualService")
 local adaptivePracticeService = startOptionalService("AdaptivePracticeService")
 startOptionalService("TextChatCommandService", remotes)
 startOptionalService("InteractiveHighlightService", mapRoot)
+local npcLifeService = if Config.NPC_LIFE_V5_ENABLED == true
+	then startOptionalService("NpcLifeService", {
+		parent = mapRoot,
+		remotes = remotes,
+	})
+	else nil
+local secretMissionService = startOptionalService("SecretMissionService", {
+	remotes = remotes,
+	clueParent = mapRoot,
+	mapRoot = mapRoot,
+})
+local weatherService = startOptionalService("WeatherService", {
+	remotes = remotes,
+})
+local fishingService = startOptionalService("FishingService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+	weatherService = weatherService,
+})
+local gotongRoyongService = startOptionalService("GotongRoyongService", {
+	remotes = remotes,
+	propParent = mapRoot,
+	mapRoot = mapRoot,
+})
+local clubService = startOptionalService("ClubService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local miniGameService = startOptionalService("MiniGameService", {
+	remotes = remotes,
+})
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
 local lastLandmarkVisitAt: { [number]: number } = {}
+local BATCH_V4_COOLDOWN = 0.4
+local lastBatchV4InvokeAt: { [number]: { [string]: number } } = {}
+
+local function allowBatchV4Invoke(
+	userId: number,
+	actionKey: string,
+	cooldownSeconds: number?
+): boolean
+	local cooldown = cooldownSeconds or BATCH_V4_COOLDOWN
+	local now = os.clock()
+	local userMap = lastBatchV4InvokeAt[userId]
+	if userMap == nil then
+		userMap = {}
+		lastBatchV4InvokeAt[userId] = userMap
+	end
+	local lastAt = userMap[actionKey]
+	if lastAt ~= nil and (now - lastAt) < cooldown then
+		return false
+	end
+	userMap[actionKey] = now
+	return true
+end
+
+local function isAdminOrStudio(player: Player): boolean
+	if RunService:IsStudio() then
+		return true
+	end
+	if game.CreatorType == Enum.CreatorType.User and player.UserId == game.CreatorId then
+		return true
+	end
+	local adminIds = (Config :: any).ADMIN_USER_IDS
+	if type(adminIds) == "table" then
+		if adminIds[player.UserId] == true or table.find(adminIds, player.UserId) ~= nil then
+			return true
+		end
+	end
+	return false
+end
+
+local CANONICAL_LANDMARK_IDS: { [string]: boolean } = {
+	gerbang_sd = true,
+	perpus = true,
+	perpustakaan = true,
+	kantin = true,
+	mushola = true,
+	masjid_darussalam = true,
+	toko_mbak_sati = true,
+	toko_mbak_sati_wip = true,
+	jl_samas_kretek = true,
+	nana_pancing = true,
+	mie_ayam_merapi = true,
+	toko_putra_cell = true,
+	rumah_messi = true,
+	lapangan = true,
+	loker = true,
+	papan_turnamen = true,
+}
+local landmarkAllowlist: { [string]: boolean }? = nil
+
+local function getLandmarkAllowlist(): { [string]: boolean }
+	if landmarkAllowlist ~= nil then
+		return landmarkAllowlist
+	end
+	local allowlist: { [string]: boolean } = table.clone(CANONICAL_LANDMARK_IDS)
+	for _, desc in ipairs(mapRoot:GetDescendants()) do
+		if desc:IsA("BasePart") or desc:IsA("Model") then
+			local info = desc:GetAttribute("LandmarkInfo")
+			if type(info) == "string" and info ~= "" then
+				allowlist[desc.Name] = true
+				allowlist[string.lower(desc.Name)] = true
+			end
+		end
+	end
+	landmarkAllowlist = allowlist
+	return allowlist
+end
 
 remotes.GetDailyChallenge.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetDailyChallenge") then
+		return nil
+	end
 	if dailyChallengeService ~= nil and type(dailyChallengeService.getState) == "function" then
 		return dailyChallengeService.getState(player.UserId)
 	end
@@ -102,9 +213,15 @@ remotes.RecordLandmarkVisit.OnServerEvent:Connect(function(player: Player, landm
 		return
 	end
 	local userId = player.UserId
+	if not allowBatchV4Invoke(userId, "RecordLandmarkVisit") then
+		return
+	end
 	local now = os.clock()
 	local lastAt = lastLandmarkVisitAt[userId]
 	if lastAt ~= nil and (now - lastAt) < LANDMARK_VISIT_COOLDOWN then
+		return
+	end
+	if not getLandmarkAllowlist()[landmarkId] then
 		return
 	end
 	lastLandmarkVisitAt[userId] = now
@@ -115,6 +232,9 @@ remotes.RecordLandmarkVisit.OnServerEvent:Connect(function(player: Player, landm
 end)
 
 remotes.GetExplorationBadges.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetExplorationBadges") then
+		return {}
+	end
 	return ReportService.getExplorationBadges(player.UserId)
 end
 
@@ -230,6 +350,9 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 		end
 		return scoutSportService.participate(player, activityId, extra)
 	elseif activityId == "advance_slot" then
+		if not isAdminOrStudio(player) then
+			return { ok = false, message = "Aksi ini hanya untuk pengujian/admin." }
+		end
 		if
 			schoolScheduleService == nil
 			or type(schoolScheduleService.advanceSlot) ~= "function"
@@ -244,23 +367,6 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 end
 
 -- 4d. Wire Batch v4 Phase 2 remotes (Progression, Daily Login, Cosmetics)
-local BATCH_V4_COOLDOWN = 0.4
-local lastBatchV4InvokeAt: { [number]: { [string]: number } } = {}
-
-local function allowBatchV4Invoke(userId: number, actionKey: string): boolean
-	local now = os.clock()
-	local userMap = lastBatchV4InvokeAt[userId]
-	if userMap == nil then
-		userMap = {}
-		lastBatchV4InvokeAt[userId] = userMap
-	end
-	local lastAt = userMap[actionKey]
-	if lastAt ~= nil and (now - lastAt) < BATCH_V4_COOLDOWN then
-		return false
-	end
-	userMap[actionKey] = now
-	return true
-end
 
 remotes.GetProfileV2.OnServerInvoke = function(player: Player)
 	if not allowBatchV4Invoke(player.UserId, "GetProfileV2") then
@@ -588,7 +694,7 @@ remotes.GetLockerState.OnServerInvoke = function(player: Player)
 end
 
 remotes.SaveLockerConfig.OnServerInvoke = function(player: Player, themeId: any, decorMap: any)
-	if themeId ~= nil and (type(themeId) ~= "string" or #themeId > 64) then
+	if type(themeId) ~= "string" or #themeId == 0 or #themeId > 64 then
 		return { ok = false, message = "Tema loker tidak valid." }
 	end
 	if decorMap ~= nil and type(decorMap) ~= "table" then
@@ -701,6 +807,302 @@ remotes.AdaptiveGetStats.OnServerInvoke = function(player: Player, grade: any, s
 		return nil
 	end
 	return adaptivePracticeService.getStats(player, grade, subject)
+end
+
+-- 4k. Wire Batch v5 remotes & schedule sync (Living NPCs)
+if
+	npcLifeService ~= nil
+	and type(npcLifeService.setSchoolHour) == "function"
+	and schoolScheduleService ~= nil
+	and type(schoolScheduleService.getState) == "function"
+then
+	local lastSyncedNpcHour: number? = nil
+	local function syncNpcLifeHour(hour: any)
+		if
+			isFiniteNumber(hour)
+			and (lastSyncedNpcHour == nil or math.abs(hour - lastSyncedNpcHour) >= 0.05)
+		then
+			lastSyncedNpcHour = hour
+			local ok, err = pcall(npcLifeService.setSchoolHour, hour)
+			if not ok then
+				warn(
+					string.format(
+						"[Server] NpcLifeService.setSchoolHour failed: %s",
+						tostring(err)
+					)
+				)
+			end
+		end
+	end
+
+	local initOk, initialState = pcall(schoolScheduleService.getState)
+	if initOk and type(initialState) == "table" then
+		syncNpcLifeHour(initialState.clockHour)
+	end
+
+	if type(schoolScheduleService.onSlotChanged) == "function" then
+		schoolScheduleService.onSlotChanged(function(state: any)
+			if type(state) == "table" then
+				syncNpcLifeHour(state.clockHour)
+			end
+		end)
+	end
+
+	task.spawn(function()
+		while task.wait(3) do
+			local ok, state = pcall(schoolScheduleService.getState)
+			if ok and type(state) == "table" then
+				syncNpcLifeHour(state.clockHour)
+			end
+		end
+	end)
+end
+
+remotes.GetNpcLifeSnapshot.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetNpcLifeSnapshot", 1.0) then
+		return nil
+	end
+	if npcLifeService == nil then
+		return {
+			npcs = {},
+			families = {},
+			activeRigs = 0,
+			totalNpcs = 0,
+		}
+	end
+	local npcs = if type(npcLifeService.getSnapshots) == "function"
+		then npcLifeService.getSnapshots()
+		else {}
+	local families = if type(npcLifeService.getFamiliesSummary) == "function"
+		then npcLifeService.getFamiliesSummary()
+		else {}
+	local activeRigs = if type(npcLifeService.getActiveRigCount) == "function"
+		then npcLifeService.getActiveRigCount()
+		else 0
+	local totalNpcs = if type(npcLifeService.getTotalNpcCount) == "function"
+		then npcLifeService.getTotalNpcCount()
+		else 0
+	return {
+		npcs = npcs,
+		families = families,
+		activeRigs = activeRigs,
+		totalNpcs = totalNpcs,
+	}
+end
+
+-- 4l. Wire Batch v5 Phase 6 remotes (Secret Missions)
+remotes.GetSecretMissions.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetSecretMissions", 0.5) then
+		return nil
+	end
+	if
+		secretMissionService == nil
+		or type(secretMissionService.getClientMissions) ~= "function"
+	then
+		return {
+			missions = {},
+			undiscoveredCount = 0,
+			totalCount = 0,
+		}
+	end
+	return secretMissionService.getClientMissions(player.UserId)
+end
+
+remotes.InspectSecretClue.OnServerInvoke = function(player: Player, clueId: any)
+	if type(clueId) ~= "string" or #clueId == 0 or #clueId > 64 then
+		return { ok = false, message = "ID petunjuk tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "InspectSecretClue", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum memeriksa petunjuk lagi." }
+	end
+	if
+		secretMissionService == nil
+		or type(secretMissionService.inspectClue) ~= "function"
+	then
+		return { ok = false, message = "Layanan misi rahasia belum tersedia." }
+	end
+	return secretMissionService.inspectClue(player, clueId)
+end
+
+-- 4m. Wire Batch v5 Phase 7 remotes (Weather, Fishing, Gotong Royong)
+remotes.GetWeatherState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetWeatherState", 0.5) then
+		return nil
+	end
+	if weatherService == nil or type(weatherService.getState) ~= "function" then
+		return nil
+	end
+	return weatherService.getState()
+end
+
+remotes.FishingGetState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "FishingGetState", 0.5) then
+		return nil
+	end
+	if fishingService == nil or type(fishingService.getState) ~= "function" then
+		return nil
+	end
+	return fishingService.getState(player.UserId)
+end
+
+local function unwrapOkPayload(ok: any, payload: any): { [string]: any }
+	local isOk = ok == true
+	if type(payload) == "table" then
+		if payload.ok == nil then
+			payload.ok = isOk
+		end
+		return payload
+	end
+	return { ok = isOk, message = tostring(payload or "") }
+end
+
+remotes.FishingCast.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "FishingCast", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum melempar kail lagi." }
+	end
+	if fishingService == nil or type(fishingService.cast) ~= "function" then
+		return { ok = false, message = "Layanan memancing belum tersedia." }
+	end
+	local ok, payload = fishingService.cast(player)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.FishingReel.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "FishingReel", 0.3) then
+		return { ok = false, message = "Tunggu sebentar sebelum menarik kail lagi." }
+	end
+	if fishingService == nil or type(fishingService.reel) ~= "function" then
+		return { ok = false, message = "Layanan memancing belum tersedia." }
+	end
+	local ok, payload = fishingService.reel(player)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.FishingSellAll.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "FishingSellAll", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum menjual ikan lagi." }
+	end
+	if fishingService == nil or type(fishingService.sellAll) ~= "function" then
+		return { ok = false, message = "Layanan memancing belum tersedia." }
+	end
+	local ok, payload = fishingService.sellAll(player)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.GotongRoyongAction.OnServerInvoke = function(player: Player, propId: any)
+	if propId ~= nil and (type(propId) ~= "string" or #propId > 64) then
+		return { ok = false, message = "Aksi gotong royong tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "GotongRoyongAction", 0.4) then
+		return { ok = false, message = "Tunggu sebentar sebelum beraksi lagi." }
+	end
+	if gotongRoyongService == nil then
+		return { ok = false, message = "Layanan gotong royong belum tersedia." }
+	end
+	if propId == nil or propId == "" or propId == "status" then
+		if type(gotongRoyongService.getState) ~= "function" then
+			return { ok = false, message = "Layanan gotong royong belum tersedia." }
+		end
+		return gotongRoyongService.getState(player.UserId)
+	elseif propId == "start" then
+		if not isAdminOrStudio(player) then
+			return { ok = false, message = "Aksi ini hanya untuk pengujian/admin." }
+		end
+		if type(gotongRoyongService.startEvent) ~= "function" then
+			return { ok = false, message = "Layanan gotong royong belum tersedia." }
+		end
+		local started = gotongRoyongService.startEvent(player.UserId) == true
+		return { ok = started, state = gotongRoyongService.getState(player.UserId) }
+	end
+	if type(gotongRoyongService.performAction) ~= "function" then
+		return { ok = false, message = "Layanan gotong royong belum tersedia." }
+	end
+	local ok, payload = gotongRoyongService.performAction(player, propId)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4n. Wire Batch v5 Phase 8 remotes (Clubs)
+remotes.ClubGetState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "ClubGetState", 0.5) then
+		return nil
+	end
+	if clubService == nil or type(clubService.getState) ~= "function" then
+		return nil
+	end
+	return clubService.getState(player.UserId)
+end
+
+remotes.ClubJoin.OnServerInvoke = function(player: Player, clubId: any)
+	if type(clubId) ~= "string" or #clubId == 0 or #clubId > 32 then
+		return { ok = false, message = "ID klub tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "ClubJoin", 1.0) then
+		return { ok = false, message = "Tunggu sebentar sebelum bergabung klub lagi." }
+	end
+	if clubService == nil or type(clubService.joinClub) ~= "function" then
+		return { ok = false, message = "Layanan klub belum tersedia." }
+	end
+	local ok, payload = clubService.joinClub(player, clubId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.ClubGetLeaderboard.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "ClubGetLeaderboard", 1.0) then
+		return {}
+	end
+	if clubService == nil or type(clubService.getLeaderboard) ~= "function" then
+		return {}
+	end
+	return clubService.getLeaderboard()
+end
+
+-- 4o. Wire Batch v5 Phase 9 remotes (Mini-Games)
+remotes.MiniGameStart.OnServerInvoke = function(player: Player, gameId: any, grade: any)
+	if type(gameId) ~= "string" or #gameId == 0 or #gameId > 32 then
+		return { ok = false, message = "ID mini-game tidak valid." }
+	end
+	if grade ~= nil and (not isFiniteNumber(grade) or grade < 1 or grade > 6) then
+		return { ok = false, message = "Kelas harus antara 1 sampai 6." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "MiniGameStart", 0.8) then
+		return { ok = false, message = "Tunggu sebentar sebelum memulai mini-game lagi." }
+	end
+	if miniGameService == nil or type(miniGameService.startSession) ~= "function" then
+		return { ok = false, message = "Layanan mini-game belum tersedia." }
+	end
+	local ok, payload = miniGameService.startSession(player, gameId, grade)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.MiniGameSubmit.OnServerInvoke = function(
+	player: Player,
+	sessionId: any,
+	optionIndex: any
+)
+	if type(sessionId) ~= "string" or #sessionId == 0 or #sessionId > 64 then
+		return { ok = false, message = "ID sesi mini-game tidak valid." }
+	end
+	if not isFiniteNumber(optionIndex) or optionIndex < 0 or optionIndex > 3 then
+		return { ok = false, message = "Pilihan jawaban tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "MiniGameSubmit", 0.4) then
+		return { ok = false, message = "Tunggu sebentar sebelum mengirim jawaban lagi." }
+	end
+	if miniGameService == nil or type(miniGameService.submitAnswer) ~= "function" then
+		return { ok = false, message = "Layanan mini-game belum tersedia." }
+	end
+	local ok, payload = miniGameService.submitAnswer(player, sessionId, optionIndex)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.MiniGameGetStats.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "MiniGameGetStats", 0.5) then
+		return {}
+	end
+	if miniGameService == nil or type(miniGameService.getStats) ~= "function" then
+		return {}
+	end
+	return miniGameService.getStats(player.UserId)
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

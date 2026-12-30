@@ -1,0 +1,2573 @@
+{
+  "schema_version": 5,
+  "total_npcs": 38,
+  "total_families": 10,
+  "families": [
+    {
+      "id": "kel_darmawan",
+      "surname": "Darmawan",
+      "homeNode": "g3_north_res",
+      "memberIds": [
+        "kepala_sekolah",
+        "bu_endang",
+        "dimas_k6",
+        "nadia_k3"
+      ],
+      "summary": "Keluarga Pak Darmawan (Kepala Sekolah SDN Cimpon) di utara Gang 3. Terkenal disiplin, ramah, dan rajin mengantar kedua anaknya lebih pagi sebelum upacara."
+    },
+    {
+      "id": "kel_sari",
+      "surname": "Sari-Joko",
+      "homeNode": "g4_east_end",
+      "memberIds": [
+        "ibu_kantin",
+        "pak_joko",
+        "ratna_k5",
+        "bima_k1"
+      ],
+      "summary": "Keluarga pengelola kantin sehat sekolah di ujung timur Gang 4. Pak Joko memasok bahan segar dan mengantar si bungsu Bima yang baru masuk kelas 1."
+    },
+    {
+      "id": "kel_nana",
+      "surname": "Nana",
+      "homeNode": "j2_nana_front",
+      "memberIds": [
+        "pemilik_nana_pancing",
+        "bu_wati",
+        "fajar_k4",
+        "putri_k2"
+      ],
+      "summary": "Keluarga pemilik toko & kolam pancing Nana Pancing di sisi timur Jl. Samas Kretek. Dekat dengan warga dan sering jadi tempat istirahat pemancing dusun."
+    },
+    {
+      "id": "kel_ahmad",
+      "surname": "Ahmad",
+      "homeNode": "masjid_gate_out",
+      "memberIds": [
+        "penjaga_masjid",
+        "nyai_hasanah",
+        "zaki_k6",
+        "alya_k2"
+      ],
+      "summary": "Keluarga takmir Masjid Darussalam yang tinggal bersebelahan dengan gerbang masjid. Kakek-nenek ini hangat dan mendampingi cucu mereka Zaki dan Alya."
+    },
+    {
+      "id": "kel_rini",
+      "surname": "Rini-Arif",
+      "homeNode": "g3_mid_tengah",
+      "memberIds": [
+        "guru_kelas",
+        "pak_arif",
+        "citra_k4"
+      ],
+      "summary": "Keluarga guru kelas SDN Cimpon di tengah Gang 3. Pak Arif bekerja sebagai pengrajin bambu dan Bu Rini rutin berangkat maupun pulang bersama Citra."
+    },
+    {
+      "id": "kel_slamet",
+      "surname": "Slamet",
+      "homeNode": "g3_south_end",
+      "memberIds": [
+        "mandor_proyek",
+        "bu_sumi",
+        "tukang_parjo",
+        "bayu_k3"
+      ],
+      "summary": "Keluarga mandor pembangunan Toko Mbak Sati (WIP) di selatan Gang 3 bersama paman tukang Pak Parjo. Mereka selalu menjaga keselamatan di luar pagar proyek."
+    },
+    {
+      "id": "kel_lestari",
+      "surname": "Lestari-Hendro",
+      "homeNode": "g3_north_res",
+      "memberIds": [
+        "petugas_perpus",
+        "pak_hendro",
+        "kirana_k5",
+        "rafi_k1"
+      ],
+      "summary": "Keluarga pustakawan SDN Cimpon yang bertetangga dengan keluarga Kepala Sekolah di utara Gang 3. Rumah mereka penuh buku cerita anak Bantul."
+    },
+    {
+      "id": "kel_budi",
+      "surname": "Budi",
+      "homeNode": "j2_merapi_front",
+      "memberIds": [
+        "pak_budi",
+        "bu_ratih",
+        "yoga_k5",
+        "nisa_k2"
+      ],
+      "summary": "Keluarga pemilik warung Mie Ayam Merapi 2 di depan Jl. Samas Kretek. Jadi langganan makan siang guru, tukang proyek, dan warga seusai sekolah."
+    },
+    {
+      "id": "kel_messi",
+      "surname": "Antoni",
+      "homeNode": "j2_rumah_messi",
+      "memberIds": [
+        "pak_antoni",
+        "bu_maya",
+        "messi_k6",
+        "tari_k4"
+      ],
+      "summary": "Keluarga Rumah Messi di barat pertigaan Jl. Samas Kretek. Messi dikenal jago sepak bola lapangan sekolah dan adiknya Tari rajin ikut klub seni."
+    },
+    {
+      "id": "kel_sekolah",
+      "surname": "Pegawai SD",
+      "homeNode": "g2_bengkel_las",
+      "memberIds": [
+        "pembina_pramuka",
+        "guru_olahraga",
+        "penjaga_sekolah"
+      ],
+      "summary": "Rekan pegawai dan pembina ekstrakurikuler SDN Cimpon yang berbagi hunian dan bengkel kecil di sekitar Gang 2 dekat Bengkel Las."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "kepala_sekolah",
+      "name": "Pak Darmawan",
+      "familyId": "kel_darmawan",
+      "relation": "Ayah",
+      "role": "Kepala Sekolah",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#a89878",
+      "pantsColor": "#574b38",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Antar Dimas ke gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "dimas_k6",
+          "dialogTag": "antar_pagi_kepsek"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Menyambut upacara & supervisi pagi di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "supervisi_pagi"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.2,
+          "activity": "Istirahat singkat & ngopi bersama guru di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "jajan_guru"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 11.9,
+          "activity": "Memantau lomba & mading di papan turnamen",
+          "nodeId": "papan_turnamen",
+          "escortTargetId": null,
+          "dialogTag": "pantau_turnamen"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur berjamaah di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu & mengantar pulang Dimas ke rumah",
+          "nodeId": "g3_north_res",
+          "escortTargetId": "dimas_k6",
+          "dialogTag": "jemput_pulang_kepsek"
+        }
+      ]
+    },
+    {
+      "id": "bu_endang",
+      "name": "Bu Endang",
+      "familyId": "kel_darmawan",
+      "relation": "Ibu",
+      "role": "Ibu Rumah Tangga & Penggerak PKK",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "g3_north_res",
+      "walkSpeed": 2.4,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#b45309",
+      "pantsColor": "#451a03",
+      "skinColor": "#d2a27c",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar Nadia sampai gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": "nadia_k3",
+          "dialogTag": "antar_pagi_endang"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.6,
+          "activity": "Beres rumah & menyiapkan bahan sayur di Gang 3",
+          "nodeId": "g3_north_res",
+          "escortTargetId": null,
+          "dialogTag": "aktivitas_rumah"
+        },
+        {
+          "startHour": 9.6,
+          "endHour": 10.9,
+          "activity": "Belanja bumbu & silaturahmi di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "belanja_pagi"
+        },
+        {
+          "startHour": 10.9,
+          "endHour": 12,
+          "activity": "Koordinasi warga PKK di halaman tengah Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": null,
+          "dialogTag": "pkk_dusun"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Nadia dari gerbang pulang ke rumah",
+          "nodeId": "gerbang",
+          "escortTargetId": "nadia_k3",
+          "dialogTag": "jemput_pulang_endang"
+        }
+      ]
+    },
+    {
+      "id": "dimas_k6",
+      "name": "Dimas",
+      "familyId": "kel_darmawan",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 6",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "teras_utara",
+      "walkSpeed": 2.95,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#991b1b",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat sekolah bersama ayah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar persiapan ASPD di teras utara",
+          "nodeId": "teras_utara",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas6"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan es teh & tempe mendoan di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Diskusi soal duel kuis di papan turnamen",
+          "nodeId": "papan_turnamen",
+          "escortTargetId": null,
+          "dialogTag": "latihan_kuis"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur berjamaah di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang sekolah bareng ayah ke Gang 3",
+          "nodeId": "g3_north_res",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "nadia_k3",
+      "name": "Nadia",
+      "familyId": "kel_darmawan",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 3",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.85,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f1f5f9",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar ibu menuju gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Membaca buku cerita bersama di depan perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "baca_pagi"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Istirahat & beli roti di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Belajar tematik di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas3"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Istirahat siang & antre wudhu di mushola",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu jemputan ibu di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "ibu_kantin",
+      "name": "Bu Sari",
+      "familyId": "kel_sari",
+      "relation": "Ibu",
+      "role": "Pengelola Kantin Sekolah",
+      "homeNode": "g4_east_end",
+      "rainOverrideNode": "kantin",
+      "walkSpeed": 2.5,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#0f766e",
+      "pantsColor": "#1e293b",
+      "skinColor": "#cfa078",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.45,
+          "activity": "Datang lebih awal sambil mengantar Ratna ke sekolah",
+          "nodeId": "kantin",
+          "escortTargetId": "ratna_k5",
+          "dialogTag": "antar_pagi_sari"
+        },
+        {
+          "startHour": 7.45,
+          "endHour": 9.4,
+          "activity": "Menyiapkan gorengan hangat, soto, & minuman segar",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "siap_kantin"
+        },
+        {
+          "startHour": 9.4,
+          "endHour": 10.5,
+          "activity": "Melayani jam istirahat siswa & guru di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "ramai_kantin"
+        },
+        {
+          "startHour": 10.5,
+          "endHour": 12,
+          "activity": "Merapikan meja & cek stok bahan makanan kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "rapikan_kantin"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menutup kantin & pulang bersama Ratna ke Gang 4",
+          "nodeId": "g4_east_end",
+          "escortTargetId": "ratna_k5",
+          "dialogTag": "jemput_pulang_sari"
+        }
+      ]
+    },
+    {
+      "id": "pak_joko",
+      "name": "Pak Joko",
+      "familyId": "kel_sari",
+      "relation": "Ayah",
+      "role": "Pemasok Sayur & Bahan Kantin",
+      "homeNode": "g4_east_end",
+      "rainOverrideNode": "g4_east_end",
+      "walkSpeed": 2.6,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#3f6212",
+      "pantsColor": "#334155",
+      "skinColor": "#bd895e",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar Bima (kelas 1) sampai gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "bima_k1",
+          "dialogTag": "antar_pagi_joko"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 8.6,
+          "activity": "Menurunkan keranjang sayur & buah di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "kirim_bahan"
+        },
+        {
+          "startHour": 8.6,
+          "endHour": 10.7,
+          "activity": "Mengambil kiriman telur & beras di pertigaan Jl. Samas",
+          "nodeId": "j2_pertigaan",
+          "escortTargetId": null,
+          "dialogTag": "belanja_pasok"
+        },
+        {
+          "startHour": 10.7,
+          "endHour": 12,
+          "activity": "Bersih-bersih pekarangan & istirahat di Gang 4",
+          "nodeId": "g4_east_end",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_rumah"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Bima dari gerbang pulang ke Gang 4",
+          "nodeId": "gerbang",
+          "escortTargetId": "bima_k1",
+          "dialogTag": "jemput_pulang_joko"
+        }
+      ]
+    },
+    {
+      "id": "ratna_k5",
+      "name": "Ratna",
+      "familyId": "kel_sari",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 5",
+      "homeNode": "g4_east_end",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 2.9,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#ffffff",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d2a27c",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.45,
+          "activity": "Bantu ibu membawa tas bekal ke kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.45,
+          "endHour": 9.5,
+          "activity": "Belajar matematika & IPAS di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas5"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.2,
+          "activity": "Bantu ibu melayani antrean sebentar di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "bantu_kantin"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 11.9,
+          "activity": "Berkumpul ekstrakurikuler di sudut klub",
+          "nodeId": "sudut_klub",
+          "escortTargetId": null,
+          "dialogTag": "kegiatan_klub"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ibu ke rumah Gang 4",
+          "nodeId": "g4_east_end",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "bima_k1",
+      "name": "Bima",
+      "familyId": "kel_sari",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 1",
+      "homeNode": "g4_east_end",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.75,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#dc2626",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Digandeng ayah menuju gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Belajar membaca huruf di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas1"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan susu kotak di kantin ibunya",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.8,
+          "activity": "Main tebak gambar & berbaris di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "main_lapangan"
+        },
+        {
+          "startHour": 11.8,
+          "endHour": 12.6,
+          "activity": "Menyimpan tas di dekat loker depan",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "rapikan_tas"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu ayah menjemput di gerbang",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "pemilik_nana_pancing",
+      "name": "Pak Nana",
+      "familyId": "kel_nana",
+      "relation": "Ayah",
+      "role": "Pemilik Toko & Kolam Nana Pancing",
+      "homeNode": "j2_nana_front",
+      "rainOverrideNode": "j2_nana_front",
+      "walkSpeed": 2.4,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#1d4ed8",
+      "pantsColor": "#1f2937",
+      "skinColor": "#bc885e",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.6,
+          "activity": "Mengantar Fajar sampai jalan depan sekolah",
+          "nodeId": "sd_gate_road",
+          "escortTargetId": "fajar_k4",
+          "dialogTag": "antar_pagi_nana"
+        },
+        {
+          "startHour": 7.6,
+          "endHour": 9.8,
+          "activity": "Membuka toko alat pancing & cek umpan segar",
+          "nodeId": "j2_nana_front",
+          "escortTargetId": null,
+          "dialogTag": "buka_toko_pancing"
+        },
+        {
+          "startHour": 9.8,
+          "endHour": 11.2,
+          "activity": "Mengontrol air & ikan di kolam pancing timur",
+          "nodeId": "fishing_spot_e",
+          "escortTargetId": null,
+          "dialogTag": "cek_kolam_timur"
+        },
+        {
+          "startHour": 11.2,
+          "endHour": 12,
+          "activity": "Menemani warga di tepi kolam pancing selatan",
+          "nodeId": "fishing_spot_s",
+          "escortTargetId": null,
+          "dialogTag": "cek_kolam_selatan"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Fajar di jalan depan sekolah menuju rumah",
+          "nodeId": "j2_nana_front",
+          "escortTargetId": "fajar_k4",
+          "dialogTag": "jemput_pulang_nana"
+        }
+      ]
+    },
+    {
+      "id": "bu_wati",
+      "name": "Bu Wati",
+      "familyId": "kel_nana",
+      "relation": "Ibu",
+      "role": "Penjaga Toko Nana Pancing",
+      "homeNode": "j2_nana_front",
+      "rainOverrideNode": "j2_nana_front",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#7e22ce",
+      "pantsColor": "#1e293b",
+      "skinColor": "#d2a27c",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar Putri berjalan ke gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "putri_k2",
+          "dialogTag": "antar_pagi_wati"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 10.2,
+          "activity": "Melayani pembeli kail & senar di Nana Pancing",
+          "nodeId": "j2_nana_front",
+          "escortTargetId": null,
+          "dialogTag": "jaga_toko"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 11,
+          "activity": "Membeli makan siang di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "beli_makan"
+        },
+        {
+          "startHour": 11,
+          "endHour": 12.1,
+          "activity": "Menata etalase umpan di Nana Pancing",
+          "nodeId": "j2_nana_front",
+          "escortTargetId": null,
+          "dialogTag": "tata_toko"
+        },
+        {
+          "startHour": 12.1,
+          "endHour": 12.6,
+          "activity": "Berbincang santai bersama tetangga di timur Jl. Samas",
+          "nodeId": "j2_east_end",
+          "escortTargetId": null,
+          "dialogTag": "sapa_tetangga"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Putri di gerbang sekolah pulang ke timur",
+          "nodeId": "gerbang",
+          "escortTargetId": "putri_k2",
+          "dialogTag": "jemput_pulang_wati"
+        }
+      ]
+    },
+    {
+      "id": "fajar_k4",
+      "name": "Fajar",
+      "familyId": "kel_nana",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 4",
+      "homeNode": "j2_nana_front",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 3,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#991b1b",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.6,
+          "activity": "Jalan kaki bersama ayah lewat Jl. Samas",
+          "nodeId": "sd_gate_road",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.6,
+          "endHour": 9.5,
+          "activity": "Belajar IPAS & Bahasa Jawa di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas4"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Beli batagor & minum di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Bermain tebak ikan & olahraga di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "main_lapangan"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ayah menuju Nana Pancing",
+          "nodeId": "j2_nana_front",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "putri_k2",
+      "name": "Putri",
+      "familyId": "kel_nana",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 2",
+      "homeNode": "j2_nana_front",
+      "rainOverrideNode": "perpus_depan",
+      "walkSpeed": 2.8,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f1f5f9",
+      "pantsColor": "#dc2626",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar ibu dari Nana Pancing ke gerbang SD",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Menulis & berhitung di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas2"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan kue basah di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Melihat buku bergambar di depan perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "baca_buku"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Beristirahat di loker depan menunggu bel pulang",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_bel"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu jemputan ibu di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_masjid",
+      "name": "H. Ahmad",
+      "familyId": "kel_ahmad",
+      "relation": "Kakek",
+      "role": "Takmir Masjid Darussalam",
+      "homeNode": "masjid_gate_out",
+      "rainOverrideNode": "masjid_gate_out",
+      "walkSpeed": 2.15,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#f1f5f9",
+      "pantsColor": "#374151",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Mengantar cucu Zaki menuju gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": "zaki_k6",
+          "dialogTag": "antar_pagi_ahmad"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.8,
+          "activity": "Membersihkan serambi & halaman Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "bersih_masjid"
+        },
+        {
+          "startHour": 9.8,
+          "endHour": 10.8,
+          "activity": "Menyapa warga yang lewat di Gang Masjid",
+          "nodeId": "gang_masjid_n",
+          "escortTargetId": null,
+          "dialogTag": "sapa_gang_masjid"
+        },
+        {
+          "startHour": 10.8,
+          "endHour": 11.9,
+          "activity": "Persiapan adzan & merapikan karpet masjid",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "siap_dzuhur"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Memimpin sholat Dzuhur berjamaah di masjid",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Zaki dari gerbang sekolah pulang ke masjid",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": "zaki_k6",
+          "dialogTag": "jemput_pulang_ahmad"
+        }
+      ]
+    },
+    {
+      "id": "nyai_hasanah",
+      "name": "Nyai Hasanah",
+      "familyId": "kel_ahmad",
+      "relation": "Nenek",
+      "role": "Guru Ngaji Anak Dusun",
+      "homeNode": "masjid_gate_out",
+      "rainOverrideNode": "masjid_gate_out",
+      "walkSpeed": 2.1,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#065f46",
+      "pantsColor": "#1e293b",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar cucu Alya sampai gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "alya_k2",
+          "dialogTag": "antar_pagi_hasanah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.9,
+          "activity": "Menyiapkan buku iqra & teh hangat di rumah masjid",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "siap_ngaji"
+        },
+        {
+          "startHour": 9.9,
+          "endHour": 11.1,
+          "activity": "Menengok kebun kecil di lahan terbuka timur masjid",
+          "nodeId": "east_open_masjid",
+          "escortTargetId": null,
+          "dialogTag": "kebun_timur"
+        },
+        {
+          "startHour": 11.1,
+          "endHour": 12,
+          "activity": "Berbincang santai dengan ibu-ibu di Gang Masjid",
+          "nodeId": "gang_masjid_n",
+          "escortTargetId": null,
+          "dialogTag": "sapa_ibu"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Alya di gerbang sekolah pulang ke masjid",
+          "nodeId": "gerbang",
+          "escortTargetId": "alya_k2",
+          "dialogTag": "jemput_pulang_hasanah"
+        }
+      ]
+    },
+    {
+      "id": "zaki_k6",
+      "name": "Zaki",
+      "familyId": "kel_ahmad",
+      "relation": "Cucu Sulung",
+      "role": "Siswa Kelas 6",
+      "homeNode": "masjid_gate_out",
+      "rainOverrideNode": "mushola_depan",
+      "walkSpeed": 2.95,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#991b1b",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berjalan pagi bersama kakek H. Ahmad",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar PAI & Matematika di teras utara",
+          "nodeId": "teras_utara",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas6"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan cilok & teh hangat di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.8,
+          "activity": "Bantu cek mikrofon & persiapan mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "bantu_mushola"
+        },
+        {
+          "startHour": 11.8,
+          "endHour": 12.6,
+          "activity": "Adzan & sholat Dzuhur berjamaah di mushola",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama kakek ke Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "alya_k2",
+      "name": "Alya",
+      "familyId": "kel_ahmad",
+      "relation": "Cucu Bungsu",
+      "role": "Siswa Kelas 2",
+      "homeNode": "masjid_gate_out",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.8,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#ffffff",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar nenek ke gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Belajar membaca & menggambar di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas2"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Istirahat di depan perpustakaan bersama teman",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_perpus"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Belajar lagu daerah di sudut klub",
+          "nodeId": "sudut_klub",
+          "escortTargetId": null,
+          "dialogTag": "seni_musik"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur & merapikan mukena di mushola",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu nenek di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "guru_kelas",
+      "name": "Bu Rini",
+      "familyId": "kel_rini",
+      "relation": "Ibu",
+      "role": "Guru Kelas SD",
+      "homeNode": "g3_mid_tengah",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 2.5,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#c2a878",
+      "pantsColor": "#44403c",
+      "skinColor": "#d4a47e",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat bersama Citra menuju teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": "citra_k4",
+          "dialogTag": "antar_pagi_rini"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.6,
+          "activity": "Mengajar pelajaran utama di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "mengajar_pagi"
+        },
+        {
+          "startHour": 9.6,
+          "endHour": 10.3,
+          "activity": "Istirahat singkat & minum teh di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "jajan_guru"
+        },
+        {
+          "startHour": 10.3,
+          "endHour": 12,
+          "activity": "Bimbingan remedial & koreksi tugas di teras utara",
+          "nodeId": "teras_utara",
+          "escortTargetId": null,
+          "dialogTag": "bimbingan_belajar"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur berjamaah di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Mengantar Citra pulang ke rumah tengah Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": "citra_k4",
+          "dialogTag": "jemput_pulang_rini"
+        }
+      ]
+    },
+    {
+      "id": "pak_arif",
+      "name": "Pak Arif",
+      "familyId": "kel_rini",
+      "relation": "Ayah",
+      "role": "Pengrajin Bambu Dusun",
+      "homeNode": "g3_mid_tengah",
+      "rainOverrideNode": "g3_mid_tengah",
+      "walkSpeed": 2.55,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#475569",
+      "pantsColor": "#1e293b",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Menyiapkan bengkel bambu & menyapa warga di Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": null,
+          "dialogTag": "siap_bambu"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 10,
+          "activity": "Menganyam kerajinan bambu di halaman tengah Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": null,
+          "dialogTag": "kerja_bambu"
+        },
+        {
+          "startHour": 10,
+          "endHour": 11.1,
+          "activity": "Ambil kawat & kayu di sekitar Bengkel Las Gang 2",
+          "nodeId": "g2_bengkel_las",
+          "escortTargetId": null,
+          "dialogTag": "beli_bahan_las"
+        },
+        {
+          "startHour": 11.1,
+          "endHour": 12,
+          "activity": "Mampir ngobrol & makan mie ayam di Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "jajan_siang"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang istirahat & menyambut Citra di Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_rumah"
+        }
+      ]
+    },
+    {
+      "id": "citra_k4",
+      "name": "Citra",
+      "familyId": "kel_rini",
+      "relation": "Anak Tunggal",
+      "role": "Siswa Kelas 4",
+      "homeNode": "g3_mid_tengah",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 2.9,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat bersama ibu guru ke sekolah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar bersama kelas 4 di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas4"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan arem-arem di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Pinjam buku IPA di depan perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "pinjam_buku"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ibu ke rumah Gang 3",
+          "nodeId": "g3_mid_tengah",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "mandor_proyek",
+      "name": "Pak Slamet",
+      "familyId": "kel_slamet",
+      "relation": "Ayah",
+      "role": "Mandor Proyek Toko Mbak Sati (WIP)",
+      "homeNode": "g3_south_end",
+      "rainOverrideNode": "g3_south_end",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#ea580c",
+      "pantsColor": "#334155",
+      "skinColor": "#b88257",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Mengantar Bayu sampai gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "bayu_k3",
+          "dialogTag": "antar_pagi_slamet"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 10,
+          "activity": "Briefing & inspeksi aman di gerbang selatan Toko Mbak Sati",
+          "nodeId": "j2_sati_gate_s",
+          "escortTargetId": null,
+          "dialogTag": "inspeksi_wip"
+        },
+        {
+          "startHour": 10,
+          "endHour": 10.8,
+          "activity": "Koordinasi pengangkutan material dari sisi Gang Masjid",
+          "nodeId": "gang_masjid_mid",
+          "escortTargetId": null,
+          "dialogTag": "material_wip"
+        },
+        {
+          "startHour": 10.8,
+          "endHour": 12,
+          "activity": "Mencatat progres proyek di luar pagar Toko Mbak Sati",
+          "nodeId": "j2_sati_gate_s",
+          "escortTargetId": null,
+          "dialogTag": "catat_progres"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Bayu pulang ke rumah selatan Gang 3",
+          "nodeId": "g3_south_end",
+          "escortTargetId": "bayu_k3",
+          "dialogTag": "jemput_pulang_slamet"
+        }
+      ]
+    },
+    {
+      "id": "bu_sumi",
+      "name": "Bu Sumi",
+      "familyId": "kel_slamet",
+      "relation": "Ibu",
+      "role": "Pedagang Jajanan Pasar",
+      "homeNode": "g3_south_end",
+      "rainOverrideNode": "g3_south_end",
+      "walkSpeed": 2.4,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#db2777",
+      "pantsColor": "#374151",
+      "skinColor": "#cfa078",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.6,
+          "activity": "Menitipkan jajanan pagi & sapa warga di pertigaan",
+          "nodeId": "j2_pertigaan",
+          "escortTargetId": null,
+          "dialogTag": "titip_jajanan"
+        },
+        {
+          "startHour": 7.6,
+          "endHour": 9.7,
+          "activity": "Berjualan kue tradisional di dekat Toko Antara",
+          "nodeId": "j2_antara_front",
+          "escortTargetId": null,
+          "dialogTag": "jualan_pagi"
+        },
+        {
+          "startHour": 9.7,
+          "endHour": 10.7,
+          "activity": "Mengantar teh hangat untuk pekerja di sisi Gang Masjid",
+          "nodeId": "gang_masjid_mid",
+          "escortTargetId": null,
+          "dialogTag": "antar_teh_tukang"
+        },
+        {
+          "startHour": 10.7,
+          "endHour": 12,
+          "activity": "Pulang membereskan nampan jajanan di Gang 3",
+          "nodeId": "g3_south_end",
+          "escortTargetId": null,
+          "dialogTag": "beres_rumah"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menyambut keluarga pulang di selatan Gang 3",
+          "nodeId": "g3_south_end",
+          "escortTargetId": null,
+          "dialogTag": "santai_rumah"
+        }
+      ]
+    },
+    {
+      "id": "tukang_parjo",
+      "name": "Pak Parjo",
+      "familyId": "kel_slamet",
+      "relation": "Paman",
+      "role": "Tukang Bangunan Proyek WIP",
+      "homeNode": "g3_south_end",
+      "rainOverrideNode": "j2_merapi_front",
+      "walkSpeed": 2.35,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#eab308",
+      "pantsColor": "#475569",
+      "skinColor": "#b27c52",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.45,
+          "activity": "Mempersiapkan perkakas kerja di rumah selatan Gang 3",
+          "nodeId": "g3_south_end",
+          "escortTargetId": null,
+          "dialogTag": "siap_perkakas"
+        },
+        {
+          "startHour": 7.45,
+          "endHour": 9.9,
+          "activity": "Merapikan adukan semen di samping Gang Masjid tengah",
+          "nodeId": "gang_masjid_mid",
+          "escortTargetId": null,
+          "dialogTag": "kerja_wip"
+        },
+        {
+          "startHour": 9.9,
+          "endHour": 10.6,
+          "activity": "Istirahat ngopi & gorengan di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_tukang"
+        },
+        {
+          "startHour": 10.6,
+          "endHour": 12,
+          "activity": "Mengawasi bongkar bata di gerbang selatan Toko Mbak Sati",
+          "nodeId": "j2_sati_gate_s",
+          "escortTargetId": null,
+          "dialogTag": "bongkar_bata"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Membereskan alat & berjalan pulang ke Gang 3 selatan",
+          "nodeId": "g3_south_end",
+          "escortTargetId": null,
+          "dialogTag": "pulang_kerja"
+        }
+      ]
+    },
+    {
+      "id": "bayu_k3",
+      "name": "Bayu",
+      "familyId": "kel_slamet",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 3",
+      "homeNode": "g3_south_end",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.95,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#ffffff",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat bersama ayah mandor ke gerbang SD",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar berhitung di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas3"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan es lilin & pisang goreng di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Bermain lompat tali di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "main_lapangan"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Merapikan buku di loker depan",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "rapikan_tas"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ayah ke Gang 3 selatan",
+          "nodeId": "g3_south_end",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "petugas_perpus",
+      "name": "Bu Lestari",
+      "familyId": "kel_lestari",
+      "relation": "Ibu",
+      "role": "Pustakawan Sekolah",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "perpus_depan",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#2563eb",
+      "pantsColor": "#1e293b",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Mengantar Kirana sampai depan perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": "kirana_k5",
+          "dialogTag": "antar_pagi_lestari"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.6,
+          "activity": "Menyusun katalog buku baru di perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "jaga_perpus"
+        },
+        {
+          "startHour": 9.6,
+          "endHour": 10.2,
+          "activity": "Istirahat singkat beli snack di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "jajan_guru"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 12,
+          "activity": "Memandu sesi membaca siswa di depan perpustakaan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "bimbing_baca"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menutup perpus & pulang bersama Kirana ke Gang 3",
+          "nodeId": "g3_north_res",
+          "escortTargetId": "kirana_k5",
+          "dialogTag": "jemput_pulang_lestari"
+        }
+      ]
+    },
+    {
+      "id": "pak_hendro",
+      "name": "Pak Hendro",
+      "familyId": "kel_lestari",
+      "relation": "Ayah",
+      "role": "Karyawan Percetakan Bantul",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "g3_north_res",
+      "walkSpeed": 2.6,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#334155",
+      "pantsColor": "#0f172a",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar si kecil Rafi sampai gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "rafi_k1",
+          "dialogTag": "antar_pagi_hendro"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.8,
+          "activity": "Berangkat & koordinasi pesanan di Jl. Samas depan Toko Putra",
+          "nodeId": "j2_putra_front",
+          "escortTargetId": null,
+          "dialogTag": "kirim_cetakan"
+        },
+        {
+          "startHour": 9.8,
+          "endHour": 11.2,
+          "activity": "Mencatat nota langganan di sekitar pertigaan J1-J2",
+          "nodeId": "j2_pertigaan",
+          "escortTargetId": null,
+          "dialogTag": "urusan_kerja"
+        },
+        {
+          "startHour": 11.2,
+          "endHour": 12,
+          "activity": "Mampir makan siang di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "makan_siang"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Rafi di gerbang sekolah pulang ke Gang 3",
+          "nodeId": "gerbang",
+          "escortTargetId": "rafi_k1",
+          "dialogTag": "jemput_pulang_hendro"
+        }
+      ]
+    },
+    {
+      "id": "kirana_k5",
+      "name": "Kirana",
+      "familyId": "kel_lestari",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 5",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "perpus_depan",
+      "walkSpeed": 2.9,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat pagi membantu ibu membawa buku ke perpus",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar Bahasa Indonesia & Pancasila di teras utara",
+          "nodeId": "teras_utara",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas5"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan roti coklat di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Merapikan rak majalah & mading di papan turnamen",
+          "nodeId": "papan_turnamen",
+          "escortTargetId": null,
+          "dialogTag": "rapikan_mading"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ibu ke utara Gang 3",
+          "nodeId": "g3_north_res",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "rafi_k1",
+      "name": "Rafi",
+      "familyId": "kel_lestari",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 1",
+      "homeNode": "g3_north_res",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.75,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f1f5f9",
+      "pantsColor": "#dc2626",
+      "skinColor": "#c9976f",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar ayah menuju gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Belajar berhitung jari di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas1"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Beli susu kedelai di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Membaca dongeng anak di depan perpustakaan ibu",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "baca_dongeng"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Duduk menunggu di loker depan",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_bel"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu ayah menjemput di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "pak_budi",
+      "name": "Pak Budi",
+      "familyId": "kel_budi",
+      "relation": "Ayah",
+      "role": "Pemilik Warung Mie Ayam Merapi 2",
+      "homeNode": "j2_merapi_front",
+      "rainOverrideNode": "j2_merapi_front",
+      "walkSpeed": 2.4,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#dc2626",
+      "pantsColor": "#1f2937",
+      "skinColor": "#bc885e",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Menyalakan kompor & mengantar Yoga ke jalan depan SD",
+          "nodeId": "sd_gate_road",
+          "escortTargetId": "yoga_k5",
+          "dialogTag": "antar_pagi_budi"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.6,
+          "activity": "Meracik bumbu & merebus kuah di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "siap_mie_ayam"
+        },
+        {
+          "startHour": 9.6,
+          "endHour": 11.9,
+          "activity": "Melayani pelanggan mie ayam & es jeruk",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "buka_warung"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Yoga sambil kembali menjaga warung",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": "yoga_k5",
+          "dialogTag": "jemput_pulang_budi"
+        }
+      ]
+    },
+    {
+      "id": "bu_ratih",
+      "name": "Bu Ratih",
+      "familyId": "kel_budi",
+      "relation": "Ibu",
+      "role": "Pengelola Warung Mie Ayam Merapi 2",
+      "homeNode": "j2_merapi_front",
+      "rainOverrideNode": "j2_merapi_front",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#f97316",
+      "pantsColor": "#374151",
+      "skinColor": "#d2a27c",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar Nisa berjalan kaki ke gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": "nisa_k2",
+          "dialogTag": "antar_pagi_ratih"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 10.2,
+          "activity": "Menyiapkan pangsit & sayuran sawi di warung",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "siap_pangsit"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 11.3,
+          "activity": "Belanja tambahan minyak & kecap di Toko Putra",
+          "nodeId": "j2_putra_front",
+          "escortTargetId": null,
+          "dialogTag": "belanja_warung"
+        },
+        {
+          "startHour": 11.3,
+          "endHour": 12.6,
+          "activity": "Melayani makan siang ramai di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "ramai_siang"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Nisa di gerbang pulang ke warung",
+          "nodeId": "gerbang",
+          "escortTargetId": "nisa_k2",
+          "dialogTag": "jemput_pulang_ratih"
+        }
+      ]
+    },
+    {
+      "id": "yoga_k5",
+      "name": "Yoga",
+      "familyId": "kel_budi",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 5",
+      "homeNode": "j2_merapi_front",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 3.05,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f8fafc",
+      "pantsColor": "#991b1b",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat bersama ayah dari warung Merapi 2",
+          "nodeId": "sd_gate_road",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar IPAS & Matematika di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas5"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan es teh manis di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Latihan lari cepat di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "olahraga_siang"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang membantu ayah angkat mangkuk di warung",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "nisa_k2",
+      "name": "Nisa",
+      "familyId": "kel_budi",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 2",
+      "homeNode": "j2_merapi_front",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.8,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#ffffff",
+      "pantsColor": "#dc2626",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar ibu dari warung menuju gerbang SD",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Belajar SBdP & menggambar di teras selatan",
+          "nodeId": "teras_selatan",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas2"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan risoles di kantin sekolah",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Membaca buku cerita bergambar di perpus depan",
+          "nodeId": "perpus_depan",
+          "escortTargetId": null,
+          "dialogTag": "baca_buku"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Antre merapikan sepatu di loker depan",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_bel"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu jemputan ibu di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "pak_antoni",
+      "name": "Pak Antoni",
+      "familyId": "kel_messi",
+      "relation": "Ayah",
+      "role": "Pelatih Sepak Bola Pemuda & Teknisi Motor",
+      "homeNode": "j2_rumah_messi",
+      "rainOverrideNode": "j2_rumah_messi",
+      "walkSpeed": 2.65,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#0284c7",
+      "pantsColor": "#1e293b",
+      "skinColor": "#bd895e",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Mengantar Messi dari Rumah Messi ke gerbang SD",
+          "nodeId": "gerbang",
+          "escortTargetId": "messi_k6",
+          "dialogTag": "antar_pagi_antoni"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.8,
+          "activity": "Merawat motor & peralatan bola di depan Rumah Messi",
+          "nodeId": "j2_rumah_messi",
+          "escortTargetId": null,
+          "dialogTag": "kerja_rumah_messi"
+        },
+        {
+          "startHour": 9.8,
+          "endHour": 11,
+          "activity": "Diskusi suku cadang bersama rekan di Gang 2 Bengkel Las",
+          "nodeId": "g2_bengkel_las",
+          "escortTargetId": null,
+          "dialogTag": "koordinasi_bengkel"
+        },
+        {
+          "startHour": 11,
+          "endHour": 12,
+          "activity": "Makan siang & obrol bola di Mie Ayam Merapi 2",
+          "nodeId": "j2_merapi_front",
+          "escortTargetId": null,
+          "dialogTag": "makan_siang"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di Masjid Darussalam",
+          "nodeId": "masjid_gate_out",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_masjid"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Messi pulang menuju Rumah Messi",
+          "nodeId": "j2_rumah_messi",
+          "escortTargetId": "messi_k6",
+          "dialogTag": "jemput_pulang_antoni"
+        }
+      ]
+    },
+    {
+      "id": "bu_maya",
+      "name": "Bu Maya",
+      "familyId": "kel_messi",
+      "relation": "Ibu",
+      "role": "Penjahit Seragam & Pakaian Dusun",
+      "homeNode": "j2_rumah_messi",
+      "rainOverrideNode": "j2_rumah_messi",
+      "walkSpeed": 2.45,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#be123c",
+      "pantsColor": "#334155",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Mengantar Tari berjalan ke gerbang SDN Cimpon",
+          "nodeId": "gerbang",
+          "escortTargetId": "tari_k4",
+          "dialogTag": "antar_pagi_maya"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 10.2,
+          "activity": "Menjahit seragam sekolah pesanan di Rumah Messi",
+          "nodeId": "j2_rumah_messi",
+          "escortTargetId": null,
+          "dialogTag": "menjahit"
+        },
+        {
+          "startHour": 10.2,
+          "endHour": 11.2,
+          "activity": "Membeli kancing & benang di sekitar Jl. Samas tengah",
+          "nodeId": "j1_mid_south",
+          "escortTargetId": null,
+          "dialogTag": "beli_benang"
+        },
+        {
+          "startHour": 11.2,
+          "endHour": 12.6,
+          "activity": "Melanjutkan pesanan jahitan & istirahat siang",
+          "nodeId": "j2_rumah_messi",
+          "escortTargetId": null,
+          "dialogTag": "kerja_jahit"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menjemput Tari di gerbang sekolah pulang ke rumah",
+          "nodeId": "gerbang",
+          "escortTargetId": "tari_k4",
+          "dialogTag": "jemput_pulang_maya"
+        }
+      ]
+    },
+    {
+      "id": "messi_k6",
+      "name": "Messi",
+      "familyId": "kel_messi",
+      "relation": "Anak Sulung",
+      "role": "Siswa Kelas 6 & Kapten Sepak Bola",
+      "homeNode": "j2_rumah_messi",
+      "rainOverrideNode": "teras_utara",
+      "walkSpeed": 3.15,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#ffffff",
+      "pantsColor": "#991b1b",
+      "skinColor": "#c38e63",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Jalan cepat bersama ayah menuju gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.5,
+          "activity": "Belajar kelas 6 di teras utara",
+          "nodeId": "teras_utara",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas6"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Jajan air mineral & tahu isi di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Latihan dribble & adu penalti di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "main_bola"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Pulang bersama ayah menuju Rumah Messi",
+          "nodeId": "j2_rumah_messi",
+          "escortTargetId": null,
+          "dialogTag": "pulang_sekolah"
+        }
+      ]
+    },
+    {
+      "id": "tari_k4",
+      "name": "Tari",
+      "familyId": "kel_messi",
+      "relation": "Anak Bungsu",
+      "role": "Siswa Kelas 4",
+      "homeNode": "j2_rumah_messi",
+      "rainOverrideNode": "teras_tengah",
+      "walkSpeed": 2.9,
+      "escortTargetId": null,
+      "isChild": true,
+      "shirtColor": "#f1f5f9",
+      "pantsColor": "#b91c1c",
+      "skinColor": "#d7ab86",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.55,
+          "activity": "Diantar ibu dari Rumah Messi ke gerbang SD",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_sekolah"
+        },
+        {
+          "startHour": 7.55,
+          "endHour": 9.5,
+          "activity": "Belajar Bahasa Inggris & Matematika di teras tengah",
+          "nodeId": "teras_tengah",
+          "escortTargetId": null,
+          "dialogTag": "belajar_kelas4"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.1,
+          "activity": "Istirahat di kantin membeli pisang goreng",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "istirahat_kantin"
+        },
+        {
+          "startHour": 10.1,
+          "endHour": 11.9,
+          "activity": "Latihan tari & kreativitas di sudut klub",
+          "nodeId": "sudut_klub",
+          "escortTargetId": null,
+          "dialogTag": "kegiatan_klub"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_siswa"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Menunggu jemputan ibu di gerbang sekolah",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "tunggu_jemput"
+        }
+      ]
+    },
+    {
+      "id": "pembina_pramuka",
+      "name": "Kak Hendra",
+      "familyId": "kel_sekolah",
+      "relation": "Pembina",
+      "role": "Pembina Pramuka",
+      "homeNode": "g2_bengkel_las",
+      "rainOverrideNode": "teras_utara",
+      "walkSpeed": 2.75,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#92623a",
+      "pantsColor": "#4a321d",
+      "skinColor": "#be8a60",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.5,
+          "activity": "Berangkat dari Gang 2 menuju persimpangan utara J1",
+          "nodeId": "j1_gang_utara",
+          "escortTargetId": null,
+          "dialogTag": "berangkat_pramuka"
+        },
+        {
+          "startHour": 7.5,
+          "endHour": 9.6,
+          "activity": "Menyiapkan tali temali & tenda mini di sudut klub",
+          "nodeId": "sudut_klub",
+          "escortTargetId": null,
+          "dialogTag": "siap_pramuka"
+        },
+        {
+          "startHour": 9.6,
+          "endHour": 10.3,
+          "activity": "Ngobrol santai & ngopi di kantin sekolah",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "jajan_guru"
+        },
+        {
+          "startHour": 10.3,
+          "endHour": 12,
+          "activity": "Melatih yel-yel & baris-berbaris di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "latih_pramuka"
+        },
+        {
+          "startHour": 12,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur berjamaah di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Kembali menuju Gang 2 Bengkel Las",
+          "nodeId": "g2_bengkel_las",
+          "escortTargetId": null,
+          "dialogTag": "pulang_kerja"
+        }
+      ]
+    },
+    {
+      "id": "guru_olahraga",
+      "name": "Pak Yoga",
+      "familyId": "kel_sekolah",
+      "relation": "Guru",
+      "role": "Guru PJOK / Olahraga",
+      "homeNode": "g2_bengkel_las",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.95,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#15803d",
+      "pantsColor": "#111827",
+      "skinColor": "#b88257",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.6,
+          "activity": "Mengatur barisan pagi & senam ringan di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "senam_pagi"
+        },
+        {
+          "startHour": 7.6,
+          "endHour": 9.7,
+          "activity": "Mengajar praktik PJOK di lapangan tengah",
+          "nodeId": "lapangan_tengah",
+          "escortTargetId": null,
+          "dialogTag": "mengajar_pjok"
+        },
+        {
+          "startHour": 9.7,
+          "endHour": 10.3,
+          "activity": "Minum air jahe & istirahat di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "jajan_guru"
+        },
+        {
+          "startHour": 10.3,
+          "endHour": 11.9,
+          "activity": "Mencatat skor kebugaran di papan turnamen",
+          "nodeId": "papan_turnamen",
+          "escortTargetId": null,
+          "dialogTag": "catat_skor"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Mampir lewat simpang Gang 2 menuju rumah",
+          "nodeId": "g2_g3_junction",
+          "escortTargetId": null,
+          "dialogTag": "pulang_kerja"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_sekolah",
+      "name": "Pak Tono",
+      "familyId": "kel_sekolah",
+      "relation": "Penjaga",
+      "role": "Penjaga & Kebersihan SDN Cimpon",
+      "homeNode": "g2_bengkel_las",
+      "rainOverrideNode": "teras_selatan",
+      "walkSpeed": 2.35,
+      "escortTargetId": null,
+      "isChild": false,
+      "shirtColor": "#64748b",
+      "pantsColor": "#334155",
+      "skinColor": "#b27c52",
+      "schedule": [
+        {
+          "startHour": 7,
+          "endHour": 7.65,
+          "activity": "Membuka gembok gerbang & menyapa siswa datang",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "jaga_gerbang_pagi"
+        },
+        {
+          "startHour": 7.65,
+          "endHour": 9.5,
+          "activity": "Menyapu halaman & merapikan area loker depan",
+          "nodeId": "loker_depan",
+          "escortTargetId": null,
+          "dialogTag": "bersih_loker"
+        },
+        {
+          "startHour": 9.5,
+          "endHour": 10.3,
+          "activity": "Sarapan bubur & kopi hangat di kantin",
+          "nodeId": "kantin",
+          "escortTargetId": null,
+          "dialogTag": "sarapan_kantin"
+        },
+        {
+          "startHour": 10.3,
+          "endHour": 11.9,
+          "activity": "Cek keamanan jalan depan SDN Cimpon & drainase",
+          "nodeId": "j1_gang_timur",
+          "escortTargetId": null,
+          "dialogTag": "kontrol_sekitar"
+        },
+        {
+          "startHour": 11.9,
+          "endHour": 12.6,
+          "activity": "Sholat Dzuhur di mushola sekolah",
+          "nodeId": "mushola_depan",
+          "escortTargetId": null,
+          "dialogTag": "dzuhur_sekolah"
+        },
+        {
+          "startHour": 12.6,
+          "endHour": 13.5,
+          "activity": "Mengatur penyeberangan siswa pulang di gerbang",
+          "nodeId": "gerbang",
+          "escortTargetId": null,
+          "dialogTag": "jaga_gerbang_pulang"
+        }
+      ]
+    }
+  ]
+}

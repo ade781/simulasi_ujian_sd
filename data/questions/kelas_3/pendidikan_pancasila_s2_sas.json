@@ -147,7 +147,7 @@
       "id": "k3_ppkn_s2_sas_008",
       "topic": "Ayo Mengenal Pancasila",
       "difficulty": "easy",
-      "prompt": "Lambang negara Republik Indonesia adalah ...",
+      "prompt": "Burung gagah berbulu keemasan yang membawa perisai berisi lima simbol dan menjadi lambang negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -158,7 +158,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Lambang negara Indonesia adalah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
+      "explanation": "Lambang negara Republik Indonesia adalah Garuda Pancasila dengan pita bertuliskan semboyan Bhinneka Tunggal Ika.",
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {

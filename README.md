@@ -77,6 +77,20 @@ Hasil pengecekan & setup:
 
 ---
 
+## Status Batch v5 (Tahap 4) — Kehidupan Dusun Cimpon, Cuaca Dinamis, Klub & Mini-Game
+
+- **Basis Kode, Helper & Bank Soal:** **103** file `.luau` `--!strict` ber-line-ending LF di `src/` (termasuk helper hasil ekstraksi: `BookReaderHelpers`, `ExamUIHelpers`, `ReportUIHelpers`, `CompetitionUIHelpers`, `RemoteInvokeHelper`), **159** paket / **4.128** soal (**0** grup duplikat prompt persis, **159/159** seimbang, **0** pembahasan `< 30` karakter).
+- **Remotes & Pemetaan Rojo:** **67** total remotes (**48** v1–v4 + **19** v5); `default.project.json` kini memetakan `QuestsData`, `DialogsData`, `NpcLifeData`, dan `MiniGamesData` ke `ServerStorage`.
+- **Kehidupan 38 NPC / 10 Keluarga Dusun Cimpon:** **225** slot aktivitas kontigu, **16** pasangan *escort* antar-jemput, `VillageWaypointGraph` **42** simpul, pool LOD `MAX_ACTIVE_NPC_RIGS = 18`, pembaruan via `BulkMoveTo`, dan payung hujan 2-part.
+- **Dialog Bercabang 38 NPC:** **203** node dialog, **481** pilihan, template dinamis (`{nama_npc}`, `{keluarga}`, `{aktivitas}`, `{cuaca}`, `{waktu}`), serta metadata `npcMeta`.
+- **12 Misi Rahasia Tersembunyi:** desain anti-spoiler, **3** `ProximityPrompt` petunjuk fisik, gelar `detektif_dusun_cimpon`, dan lencana `pemburu_rahasia`.
+- **Cuaca Dinamis 5-Status:** `cerah`, `berawan`, `gerimis`, `hujan_ringan`, dan `pelangi` (**0** `BlurEffect`, partikel hujan `Rate = 18/45`, pelangi 7-beam).
+- **Memancing & Gotong Royong:** spot pancing di **Nana Pancing** (`FishingSpotBuilder`, **16** parts di `(98.0, 0.37, 106.5)` m, **12** spesies ikan, **3** joran Koin) dan aktivitas **Gotong Royong** (≤12 prop daun/kertas, target bersama **18**).
+- **4 Klub Sekolah & 4 Mini-Game Edukasi:** `ClubCornerBuilder` (**14** parts di `(-1.48, 0.0, -15.70)` m, `OrderedDataStore` `CLUB_YYYY_WXX`, jenjang `anggota`/`pengurus`/`kapten`) serta mini-game `aksara_jawa`, `math_sprint`, `ipas_chain`, dan `bind_spell` (**64** soal kurasi, combo, dan batas harian).
+- **16 Lencana & Status Layanan:** **+5** lencana baru Batch v5 (`pemburu_rahasia`, `pemancing_cimpon`, `kapten_klub`, `master_minigame`, `warga_teladan`). `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**; **0** Robux live; **0** `MemoryStoreService`/`MessagingService`.
+
+---
+
 ## Peta Dokumen
 
 | Dokumen | Isi |

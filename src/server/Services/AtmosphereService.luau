@@ -1,6 +1,7 @@
 --!strict
 
 local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local MIN_CLOCK_TIME = 7.0 -- 07:00 WIB
@@ -82,6 +83,9 @@ local lastSyncedClockHour: number? = nil
 local elapsedInCycle = 0
 local accumulatedDt = 0
 local currentClockTime = LOCKED_CLOCK_TIME
+local weatherBrightnessDelta = 0
+local weatherFogEndFactor = 1.0
+local baseFogEnd = if Lighting.FogEnd > 0 then Lighting.FogEnd else 100000
 local floodlights: { CachedLight } = {}
 local mosqueLights: { CachedLight } = {}
 
@@ -201,16 +205,68 @@ local function applyLightingForClockTime(clockTime: number): ()
 
 	currentClockTime = clamped
 	Lighting.ClockTime = clamped
-	Lighting.Brightness = lerpNumber(fromKey.brightness, toKey.brightness, localAlpha)
+	local baseBrightness = lerpNumber(fromKey.brightness, toKey.brightness, localAlpha)
+	Lighting.Brightness = math.clamp(baseBrightness + weatherBrightnessDelta, 0.4, 3.0)
 	Lighting.Ambient = fromKey.ambient:Lerp(toKey.ambient, localAlpha)
 	Lighting.OutdoorAmbient = fromKey.outdoorAmbient:Lerp(toKey.outdoorAmbient, localAlpha)
+	Lighting.FogEnd = math.max(baseFogEnd * weatherFogEndFactor, 50)
 
 	local atm = getOrCreateAtmosphere()
-	atm.Density = lerpNumber(fromKey.density, toKey.density, localAlpha)
+	local densityDelta = math.clamp((1 - weatherFogEndFactor) * 0.25, -0.05, 0.2)
+	atm.Density = math.clamp(
+		lerpNumber(fromKey.density, toKey.density, localAlpha) + densityDelta,
+		0.1,
+		0.7
+	)
 	atm.Offset = lerpNumber(fromKey.offset, toKey.offset, localAlpha)
 	atm.Haze = lerpNumber(fromKey.haze, toKey.haze, localAlpha)
 
 	applyWarmLights(clamped)
+end
+
+local function readInitialWeatherModifier(): ()
+	local servicesFolder = script.Parent
+	local weatherInst = if servicesFolder ~= nil
+		then servicesFolder:FindFirstChild("WeatherService")
+		else nil
+	if weatherInst == nil or not weatherInst:IsA("ModuleScript") then
+		return
+	end
+
+	local okWeather, weatherMod = pcall(require, weatherInst)
+	if not okWeather or type(weatherMod) ~= "table" then
+		return
+	end
+	if type(weatherMod.getCurrentWeather) ~= "function" then
+		return
+	end
+
+	local okId, weatherId = pcall(weatherMod.getCurrentWeather)
+	if not okId or type(weatherId) ~= "string" then
+		return
+	end
+
+	local shared = ReplicatedStorage:FindFirstChild("Shared")
+	local configInst = if shared ~= nil then shared:FindFirstChild("Config") else nil
+	if configInst == nil or not configInst:IsA("ModuleScript") then
+		return
+	end
+
+	local okConfig, configMod = pcall(require, configInst)
+	if not okConfig or type(configMod) ~= "table" then
+		return
+	end
+	local weatherCfg = configMod.WEATHER_CONFIG
+	local stateCfg = if type(weatherCfg) == "table" and type(weatherCfg.states) == "table"
+		then weatherCfg.states[weatherId]
+		else nil
+	if type(stateCfg) ~= "table" then
+		return
+	end
+	if type(stateCfg.brightnessDelta) == "number" and type(stateCfg.fogEndFactor) == "number" then
+		weatherBrightnessDelta = math.clamp(stateCfg.brightnessDelta, -1.5, 1.0)
+		weatherFogEndFactor = math.clamp(stateCfg.fogEndFactor, 0.25, 2.0)
+	end
 end
 
 local function clockTimeFromCycleElapsed(elapsed: number): number
@@ -251,6 +307,18 @@ function AtmosphereService.syncSchoolClock(clockHour: number): ()
 	accumulatedDt = 0
 end
 
+function AtmosphereService.setWeatherModifier(
+	brightnessDelta: number,
+	fogEndFactor: number
+): ()
+	if brightnessDelta ~= brightnessDelta or fogEndFactor ~= fogEndFactor then
+		return
+	end
+	weatherBrightnessDelta = math.clamp(brightnessDelta, -1.5, 1.0)
+	weatherFogEndFactor = math.clamp(fogEndFactor, 0.25, 2.0)
+	applyLightingForClockTime(currentClockTime)
+end
+
 function AtmosphereService.start(mapRoot: Folder?): ()
 	refreshLightCache(mapRoot)
 
@@ -259,6 +327,7 @@ function AtmosphereService.start(mapRoot: Folder?): ()
 		return
 	end
 
+	readInitialWeatherModifier()
 	accumulatedDt = 0
 	if isLockedMorning then
 		applyLightingForClockTime(LOCKED_CLOCK_TIME)

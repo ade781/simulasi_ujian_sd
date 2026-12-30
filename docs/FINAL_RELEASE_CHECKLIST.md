@@ -331,3 +331,68 @@ Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan di Roblox Studio:
 - [ ] **Latihan Adaptif & Perpustakaan**: uji pemilihan tingkat kesulitan adaptif (`easy`/`medium`/`hard` dari 4.128 soal, pembahasan `>= 30` karakter) serta baca **44** buku perpustakaan (termasuk 12 buku baru Bantul/SD & trik belajar).
 - [ ] **Undang Teman (`SocialService:PromptGameInvite`)**: pastikan tombol ajak teman memanggil prompt resmi Roblox dengan aman (termasuk fallback rapi di Studio).
 - [ ] **Verifikasi Monetisasi Non-Robux**: pastikan tidak ada pembelian Robux live yang aktif (seluruh kosmetik memakai Koin & Bintang Disiplin in-game, placeholder ID `0`).
+
+---
+
+## 10. Batch v5 (Tahap 4) — Kehidupan Dusun Cimpon, Cuaca Dinamis, Klub & Mini-Game
+
+Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v5 (Tahap 4)**.
+
+### 10.1 Ringkasan Metrik Terverifikasi & Status Layanan
+
+- **Kode, Helper & Bank Soal:** **103** file `.luau` `--!strict` ber-LF di `src/` (`BookReaderHelpers`, `ExamUIHelpers`, `ReportUIHelpers`, `CompetitionUIHelpers`, `RemoteInvokeHelper`); **159** paket / **4.128** soal (**0** grup duplikat prompt persis, **159/159** seimbang, **0** pembahasan `< 30` karakter).
+- **Remotes & Rojo:** **67** total remotes (**48** v1–v4 + **19** v5); `default.project.json` memetakan `QuestsData`, `DialogsData`, `NpcLifeData`, dan `MiniGamesData` ke `ServerStorage`.
+- **38 NPC / 10 Keluarga Dusun Cimpon:** **225** slot aktivitas kontigu, **16** pasangan *escort* antar-jemput, `VillageWaypointGraph` **42** simpul, pool LOD `MAX_ACTIVE_NPC_RIGS = 18`, `BulkMoveTo`, payung hujan 2-part.
+- **Dialog Bercabang 38 NPC:** **203** node, **481** pilihan, template dinamis (`{nama_npc}`, `{keluarga}`, `{aktivitas}`, `{cuaca}`, `{waktu}`), serta `npcMeta`.
+- **12 Misi Rahasia Tersembunyi:** anti-spoiler, **3** `ProximityPrompt` petunjuk fisik, gelar `detektif_dusun_cimpon`, lencana `pemburu_rahasia`.
+- **Cuaca Dinamis 5-Status:** `cerah`, `berawan`, `gerimis`, `hujan_ringan`, `pelangi` (**0** `BlurEffect`, hujan `Rate = 18/45`, pelangi 7-beam).
+- **Memancing & Gotong Royong:** `FishingSpotBuilder` (**16** parts di `(98.0, 0.37, 106.5)` m, **12** spesies, **3** joran Koin); Gotong Royong ≤12 prop daun/kertas, target bersama **18**.
+- **4 Klub Sekolah:** `ClubCornerBuilder` (**14** parts di `(-1.48, 0.0, -15.70)` m, `OrderedDataStore` `CLUB_YYYY_WXX`, jenjang `anggota`/`pengurus`/`kapten`).
+- **4 Mini-Game Edukasi:** `aksara_jawa`, `math_sprint`, `ipas_chain`, `bind_spell` (**64** soal kurasi, sistem combo, batas harian).
+- **16 Lencana:** **+5** Batch v5 (`pemburu_rahasia`, `pemancing_cimpon`, `kapten_klub`, `master_minigame`, `warga_teladan`).
+- **Status Layanan & WIP:** `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**; **0** Robux live; **0** `MemoryStoreService`/`MessagingService`.
+
+### 10.2 CLI Quality Gates (Wajib Dijalankan di VPS Linux / CI)
+
+> [!NOTE]
+> Pada host Windows ini **`stylua`, `selene`, `rojo`, dan Python 3.7+** tidak tersedia (perintah `python`/`python3` hanya mengarah ke stub Microsoft Store). Seluruh gerbang CLI di bawah **wajib** dijalankan di **VPS Linux / CI** sebelum rilis final.
+
+- [ ] Format & lint Luau:
+  ```bash
+  stylua --check src
+  selene src
+  ```
+- [ ] Validasi sintaks Python, bank soal, spasial peta, kontinuitas jalan, budget scene, quest, dan dialog:
+  ```bash
+  python3 -m py_compile tools/*.py
+  python3 tools/validate_data.py --strict --report
+  python3 tools/check_map_v6_overlaps.py
+  python3 tools/check_road_continuity.py
+  python3 tools/check_scene_budgets.py
+  python3 tools/validate_quests.py
+  python3 tools/validate_dialogs.py
+  ```
+- [ ] Audit ekonomi, keamanan, dan performa:
+  ```bash
+  python3 tools/audit_economy_v4.py
+  python3 tools/audit_security_v4.py
+  python3 tools/audit_performance_v4.py
+  ```
+- [ ] Uji build Rojo:
+  ```bash
+  rojo build default.project.json -o build/SimulasiUjianSD.rbxl && rm -rf build
+  ```
+
+### 10.3 Playtest Manual Roblox Studio Windows (Batch v5)
+
+Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playtest berjalan di Roblox Studio:
+
+- [ ] **38 NPC & 10 Keluarga Dusun Cimpon**: cek pool LOD (`MAX_ACTIVE_NPC_RIGS = 18`), pergerakan `BulkMoveTo` di `VillageWaypointGraph` (42 simpul), 16 pasangan *escort* antar-jemput, dan payung hujan 2-part saat gerimis/hujan.
+- [ ] **Dialog 38 NPC**: uji beberapa NPC keluarga baru (`npcMeta`) dan pastikan placeholder `{nama_npc}/{keluarga}/{aktivitas}/{cuaca}/{waktu}` terisi natural tanpa tag mentah atau error.
+- [ ] **12 Misi Rahasia**: pastikan daftar misi tidak membocorkan spoiler, **3** `ProximityPrompt` petunjuk fisik dapat diinspeksi, serta gelar `detektif_dusun_cimpon` dan lencana `pemburu_rahasia` terbuka sesuai syarat.
+- [ ] **Cuaca Dinamis 5-Status**: verifikasi transisi `cerah` → `berawan` → `gerimis` → `hujan_ringan` → `pelangi` (0 `BlurEffect`, hujan `Rate = 18/45`, pelangi 7-beam terlihat bersih di PC maupun HP).
+- [ ] **Spot Pancing Nana Pancing (`FishingSpotBuilder`)**: cek **16** parts di `(98.0, 0.37, 106.5)` m, beli salah satu dari **3** joran Koin, lempar/tarik pancing (`FishingCast`/`FishingReel`/`FishingSellAll`), tangkap spesies dari daftar **12** ikan, dan verifikasi lencana `pemancing_cimpon`.
+- [ ] **Gotong Royong**: pastikan maksimal 12 prop daun/kertas muncul di area yang tepat, progres bersama menuju target **18** tersinkron antar pemain, dan lencana `warga_teladan` tercatat.
+- [ ] **Pojok Klub Sekolah (`ClubCornerBuilder`)**: cek **14** parts di `(-1.48, 0.0, -15.70)` m, gabung salah satu dari **4** klub, verifikasi `OrderedDataStore` `CLUB_YYYY_WXX`, jenjang `anggota`/`pengurus`/`kapten`, serta lencana `kapten_klub`.
+- [ ] **4 Mini-Game Edukasi**: mainkan `aksara_jawa`, `math_sprint`, `ipas_chain`, dan `bind_spell` (**64** soal kurasi), cek perhitungan combo, batas harian (*daily cap*), dan lencana `master_minigame`.
+- [ ] **Verifikasi Regresi & Layanan**: pastikan `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** pembelian Robux live, **0** panggilan `MemoryStoreService`/`MessagingService`, dan Output Studio bebas error merah.

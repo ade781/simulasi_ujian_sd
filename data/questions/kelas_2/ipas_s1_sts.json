@@ -291,7 +291,7 @@
       "id": "k2_ipas_s1_sts_016",
       "topic": "Arah Mata Angin",
       "difficulty": "easy",
-      "prompt": "Matahari terbit di sebelah ...",
+      "prompt": "Setiap pagi saat kita berangkat ke sekolah, cahaya matahari mulai muncul terbit dari arah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -302,7 +302,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Setiap pagi, matahari terbit dari arah timur dan sore hari terbenam di arah barat.",
+      "explanation": "Matahari selalu terbit dari arah timur pada pagi hari dan terbenam di arah barat pada sore hari.",
       "source_note": "Adaptasi kisi-kisi IPAS (Pengenalan Sekitar) Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

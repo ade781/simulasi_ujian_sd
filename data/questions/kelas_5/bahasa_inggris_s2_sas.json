@@ -327,7 +327,7 @@
       "id": "k5_bing_s2_sas_018",
       "topic": "Prepositions of Place",
       "difficulty": "medium",
-      "prompt": "The cat is sleeping ... the table. (di bawah meja)",
+      "prompt": "Look at the room! My brown dog is hiding ... the sofa to avoid the loud thunder. (di bawah sofa)",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -338,7 +338,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Preposisi 'di bawah' dalam bahasa Inggris adalah 'under'.",
+      "explanation": "Preposisi bahasa Inggris yang berarti 'di bawah' untuk menunjukkan posisi suatu benda di bagian bawah benda lain adalah 'under'.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 5 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {

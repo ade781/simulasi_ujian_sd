@@ -598,6 +598,11 @@ function DynamicNpcScheduleService.start(mapRoot: Folder): Folder
 	folder.Parent = mapRoot
 	npcFolder = folder
 
+	if Config.NPC_LIFE_V5_ENABLED == true then
+		-- Legacy 18 scheduled rigs are replaced by NpcLifeService when v5 is enabled.
+		return folder
+	end
+
 	waypointGraph = safeRequireSibling("NpcWaypointGraph") :: WaypointGraphModule?
 	local scheduleService = safeRequireSibling("SchoolScheduleService") :: ScheduleServiceModule?
 

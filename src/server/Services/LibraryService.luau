@@ -33,6 +33,10 @@ type QuestServiceLike = {
 	) -> number,
 }
 
+type ClubServiceLike = {
+	addPoints: (userId: number, amount: number, reason: string) -> any,
+}
+
 type BookMeta = {
 	id: string,
 	title: string,
@@ -72,6 +76,7 @@ local ACTIVITY_ID = "perpustakaan"
 local REWARD_COINS = 10
 local REWARD_STARS = 1
 local REWARD_COOLDOWN_SECONDS = 45
+local CLUB_POINTS_LIBRARY_READ = 8
 local BADGE_ID = "kutu_buku"
 local DESK_PROMPT_NAME = "LibraryDeskPrompt"
 
@@ -122,6 +127,7 @@ local wiredDeskRoots: { [Instance]: boolean } = {}
 local cachedEconomyService: EconomyServiceLike? = nil
 local cachedReportService: ReportServiceLike? = nil
 local cachedQuestService: QuestServiceLike? = nil
+local cachedClubService: ClubServiceLike? = nil
 
 local function safeRequireSibling(moduleName: string): any
 	local parent = script.Parent
@@ -192,6 +198,23 @@ local function recordQuestEvent(
 	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
 	if not ok then
 		warn(string.format("[LibraryService] recordEvent failed: %s", tostring(err)))
+	end
+end
+
+local function recordClubPoints(userId: number, amount: number, reason: string): ()
+	local clubService = cachedClubService
+	if clubService == nil then
+		local loaded = safeRequireSibling("ClubService")
+		if loaded == nil or type(loaded.addPoints) ~= "function" then
+			return
+		end
+		clubService = loaded :: ClubServiceLike
+		cachedClubService = clubService
+	end
+
+	local ok, err = pcall(clubService.addPoints, userId, amount, reason)
+	if not ok then
+		warn(string.format("[LibraryService] ClubService.addPoints failed: %s", tostring(err)))
 	end
 end
 
@@ -881,6 +904,7 @@ function LibraryService.init(remotesArg: any?, mapRoot: Instance?)
 		refreshGuestbookSnapshot(player)
 		if not wasRead then
 			recordQuestEvent(player.UserId, "book_read", sanitizeTopic(book.category), 1)
+			recordClubPoints(player.UserId, CLUB_POINTS_LIBRARY_READ, "library_read")
 		end
 	end)
 

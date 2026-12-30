@@ -6,12 +6,24 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local AssetIds = require(Shared:WaitForChild("AssetIds"))
 local Config = require(Shared:WaitForChild("Config"))
-local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
+local ExamUIHelpers = require(script.Parent:WaitForChild("ExamUIHelpers"))
+
+local Colors = ExamUIHelpers.Colors
+local addCorner = ExamUIHelpers.addCorner
+local addStroke = ExamUIHelpers.addStroke
+local addPadding = ExamUIHelpers.addPadding
+local addHeaderPatch = ExamUIHelpers.addHeaderPatch
+local addFooterChrome = ExamUIHelpers.addFooterChrome
+local buildSectionLabel = ExamUIHelpers.buildSectionLabel
+local formatTimeMMSS = ExamUIHelpers.formatTimeMMSS
+local getSubjectLabel = ExamUIHelpers.getSubjectLabel
+local getExamTypeLabel = ExamUIHelpers.getExamTypeLabel
+local getQuickDurationDefault = ExamUIHelpers.getQuickDurationDefault
+local findCatalogEntry = ExamUIHelpers.findCatalogEntry
 
 export type ExamUICallbacks = {
 	onStartExam: (req: Types.ExamRequest) -> (),
@@ -21,80 +33,6 @@ export type ExamUICallbacks = {
 }
 
 type ActiveView = "none" | "picker" | "session" | "result"
-
-local Colors = table.freeze({
-	Backdrop = Color3.fromRGB(16, 24, 20),
-	PanelBg = Color3.fromRGB(246, 244, 236),
-	HeaderBg = SchoolPalette.Exterior.SignTextBlue,
-	HeaderText = Color3.fromRGB(250, 252, 255),
-	HeaderSubText = Color3.fromRGB(210, 224, 244),
-	CardBg = Color3.fromRGB(255, 255, 255),
-	CardBorder = Color3.fromRGB(210, 216, 222),
-	SoftBg = Color3.fromRGB(238, 241, 245),
-	Ink = Color3.fromRGB(28, 36, 44),
-	InkMuted = Color3.fromRGB(84, 96, 108),
-	InkSoft = Color3.fromRGB(116, 126, 138),
-
-	PrimaryBlue = SchoolPalette.Exterior.SignTextBlue,
-	PrimaryBlueHover = Color3.fromRGB(24, 56, 108),
-	PrimaryBlueSoft = Color3.fromRGB(228, 238, 252),
-	PrimaryBlueBorder = Color3.fromRGB(96, 140, 204),
-
-	Green = Color3.fromRGB(36, 134, 76),
-	GreenSoft = Color3.fromRGB(224, 245, 231),
-	GreenBorder = Color3.fromRGB(72, 168, 106),
-	GreenText = Color3.fromRGB(20, 96, 52),
-
-	Amber = Color3.fromRGB(204, 122, 12),
-	AmberSoft = Color3.fromRGB(254, 243, 212),
-	AmberBorder = Color3.fromRGB(228, 164, 42),
-	AmberText = Color3.fromRGB(132, 74, 6),
-
-	Red = Color3.fromRGB(190, 44, 44),
-	RedSoft = Color3.fromRGB(253, 228, 228),
-	RedBorder = Color3.fromRGB(220, 82, 82),
-	RedText = Color3.fromRGB(142, 24, 24),
-
-	Gold = Color3.fromRGB(218, 158, 18),
-	GoldSoft = Color3.fromRGB(255, 244, 204),
-
-	DisabledBg = Color3.fromRGB(204, 210, 216),
-	DisabledText = Color3.fromRGB(108, 118, 128),
-
-	White = Color3.fromRGB(255, 255, 255),
-	FooterBg = Color3.fromRGB(252, 252, 250),
-	ExplanationBg = Color3.fromRGB(236, 244, 252),
-	NavEmptyBg = Color3.fromRGB(224, 229, 234),
-	NavEmptyText = Color3.fromRGB(58, 68, 78),
-	NavAnsweredBg = Color3.fromRGB(46, 150, 88),
-	NavFlaggedBg = Color3.fromRGB(224, 152, 24),
-	ProctorBg = Color3.fromRGB(24, 52, 92),
-	ToastBg = Color3.fromRGB(28, 36, 44),
-})
-
-local OPTION_LETTERS = {
-	"A",
-	"B",
-	"C",
-	"D",
-	"E",
-	"F",
-}
-
-local SUBJECT_LABELS: { [string]: string } = {}
-for _, def in ipairs(Config.SUBJECTS) do
-	SUBJECT_LABELS[def.code] = def.label
-end
-
-local EXAM_TYPE_LABELS: { [string]: string } = {}
-for _, def in ipairs(Config.EXAM_TYPES) do
-	EXAM_TYPE_LABELS[def.code] = def.label
-end
-
-local ACHIEVEMENT_TITLES: { [string]: string } = {}
-for _, def in ipairs(Config.ACHIEVEMENTS) do
-	ACHIEVEMENT_TITLES[def.id] = def.title
-end
 
 local ExamUI = {}
 
@@ -183,7 +121,7 @@ local sessionImageLabel: ImageLabel? = nil
 local sessionImageCaptionLabel: TextLabel? = nil
 local sessionOptionsContainer: Frame? = nil
 local sessionNavScroll: ScrollingFrame? = nil
-local sessionNavButtons: { { button: TextButton, stroke: UIStroke } } = {}
+local sessionNavButtons: { ExamUIHelpers.NavButtonEntry } = {}
 local sessionActionRow: Frame? = nil
 local sessionPrevButton: TextButton? = nil
 local sessionFlagButton: TextButton? = nil
@@ -211,7 +149,7 @@ local guiDestroyingConn: RBXScriptConnection? = nil
 
 -- Dynamic text labels updated when textScale changes
 local sessionOptionTextLabels: { TextLabel } = {}
-local resultScaledLabels: { { label: TextLabel, baseSize: number } } = {}
+local resultScaledLabels: { ExamUIHelpers.ScaledLabelEntry } = {}
 
 local function playClick(): ()
 	AudioController.playSfx("ui_click")
@@ -225,58 +163,8 @@ local function playSubmit(): ()
 	AudioController.playSfx("exam_submit")
 end
 
-local function clampTextScale(scale: number): number
-	if scale ~= scale then
-		return Config.DEFAULT_PREFERENCES.textScale
-	end
-	return math.clamp(scale, 0.85, 1.4)
-end
-
 local function scaledFontSize(baseSize: number): number
-	return math.max(11, math.round(baseSize * textScale))
-end
-
-local function getOptionLetter(index: number): string
-	return OPTION_LETTERS[index] or tostring(index)
-end
-
-local function formatTimeMMSS(totalSeconds: number): string
-	local clamped = math.max(0, math.floor(totalSeconds + 0.5))
-	local minutes = math.floor(clamped / 60)
-	local seconds = clamped % 60
-	return string.format("%02d:%02d", minutes, seconds)
-end
-
-local function addCorner(parent: Instance, radiusPx: number): UICorner
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, radiusPx)
-	corner.Parent = parent
-	return corner
-end
-
-local function addStroke(parent: Instance, color: Color3, thickness: number?): UIStroke
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = color
-	stroke.Thickness = thickness or 1
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Parent = parent
-	return stroke
-end
-
-local function addPadding(
-	parent: Instance,
-	top: number,
-	right: number,
-	bottom: number,
-	left: number
-): UIPadding
-	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0, top)
-	pad.PaddingRight = UDim.new(0, right)
-	pad.PaddingBottom = UDim.new(0, bottom)
-	pad.PaddingLeft = UDim.new(0, left)
-	pad.Parent = parent
-	return pad
+	return ExamUIHelpers.scaledFontSize(baseSize, textScale)
 end
 
 local function getViewportSize(): Vector2
@@ -287,35 +175,13 @@ local function getViewportSize(): Vector2
 	return Vector2.new(1280, 720)
 end
 
-local function findCatalogEntry(
+local function findCurrentCatalogEntry(
 	grade: number,
 	semester: number,
 	subject: string,
 	examType: Types.ExamType
 ): Types.ExamCatalogEntry?
-	for _, entry in ipairs(catalogEntries) do
-		if
-			entry.grade == grade
-			and entry.semester == semester
-			and entry.subject == subject
-			and entry.examType == examType
-		then
-			return entry
-		end
-	end
-	return nil
-end
-
-local function getSubjectLabel(code: string): string
-	return SUBJECT_LABELS[code] or code
-end
-
-local function getExamTypeLabel(code: string): string
-	return EXAM_TYPE_LABELS[code] or code
-end
-
-local function getQuickDurationDefault(grade: number): number
-	return Config.QUICK_MODE.durationMinutesByGrade[grade] or 10
+	return findCatalogEntry(catalogEntries, grade, semester, subject, examType)
 end
 
 local function getPanelWidthEstimate(): number
@@ -488,8 +354,12 @@ local function updatePickerState(): ()
 	for _, subj in ipairs(Config.SUBJECTS) do
 		local chip = pickerSubjectChips[subj.code]
 		if chip ~= nil then
-			local entry =
-				findCatalogEntry(selectedGrade, selectedSemester, subj.code, selectedExamType)
+			local entry = findCurrentCatalogEntry(
+				selectedGrade,
+				selectedSemester,
+				subj.code,
+				selectedExamType
+			)
 			local isSelected = (subj.code == selectedSubject)
 			if isSelected then
 				chip.button.BackgroundColor3 = Colors.PrimaryBlueSoft
@@ -516,8 +386,12 @@ local function updatePickerState(): ()
 	end
 
 	-- Matching pack for selected combo
-	local matchedEntry =
-		findCatalogEntry(selectedGrade, selectedSemester, selectedSubject, selectedExamType)
+	local matchedEntry = findCurrentCatalogEntry(
+		selectedGrade,
+		selectedSemester,
+		selectedSubject,
+		selectedExamType
+	)
 
 	-- Mode cards
 	local quick5Count = if matchedEntry ~= nil then math.min(5, matchedEntry.questionCount) else 5
@@ -693,19 +567,10 @@ local function renderSessionTimer(remainingSeconds: number): ()
 		return
 	end
 	sessionTimerLabel.Text = formatTimeMMSS(remainingSeconds)
-	if remainingSeconds <= 30 then
-		sessionTimerFrame.BackgroundColor3 = Colors.RedSoft
-		sessionTimerStroke.Color = Colors.RedBorder
-		sessionTimerLabel.TextColor3 = Colors.RedText
-	elseif remainingSeconds < 120 then
-		sessionTimerFrame.BackgroundColor3 = Colors.AmberSoft
-		sessionTimerStroke.Color = Colors.AmberBorder
-		sessionTimerLabel.TextColor3 = Colors.AmberText
-	else
-		sessionTimerFrame.BackgroundColor3 = Colors.PrimaryBlueSoft
-		sessionTimerStroke.Color = Colors.PrimaryBlueBorder
-		sessionTimerLabel.TextColor3 = Colors.PrimaryBlue
-	end
+	local style = ExamUIHelpers.getTimerStyle(remainingSeconds)
+	sessionTimerFrame.BackgroundColor3 = style.bg
+	sessionTimerStroke.Color = style.stroke
+	sessionTimerLabel.TextColor3 = style.text
 end
 
 local function submitCurrentSession(autoSubmitted: boolean): ()
@@ -760,23 +625,7 @@ local function renderCurrentQuestion(): ()
 	end
 
 	if sessionImageFrame ~= nil and sessionImageLabel ~= nil then
-		local resolvedImageId: string? = nil
-		if q.imageRef ~= nil and string.match(q.imageRef, "%S") ~= nil then
-			local assetId = AssetIds.Images[q.imageRef]
-			if
-				assetId ~= nil
-				and string.sub(assetId, 1, 13) == "rbxassetid://"
-				and #assetId > 13
-			then
-				resolvedImageId = assetId
-			end
-		elseif
-			q.imageUrl ~= nil
-			and string.sub(q.imageUrl, 1, 13) == "rbxassetid://"
-			and #q.imageUrl > 13
-		then
-			resolvedImageId = q.imageUrl
-		end
+		local resolvedImageId = ExamUIHelpers.resolveQuestionImageId(q)
 
 		if resolvedImageId ~= nil then
 			sessionImageFrame.Visible = true
@@ -812,86 +661,24 @@ local function renderCurrentQuestion(): ()
 
 		local selectedIdx = answers[q.id]
 		for optIdx, optText in ipairs(q.options) do
-			local isSelected = (selectedIdx == optIdx)
-			local btn = Instance.new("TextButton")
-			btn.Name = "Option_" .. getOptionLetter(optIdx)
-			btn.LayoutOrder = optIdx
-			btn.Size = UDim2.fromScale(1, 0)
-			btn.AutomaticSize = Enum.AutomaticSize.Y
-			btn.BackgroundColor3 = if isSelected then Colors.PrimaryBlueSoft else Colors.CardBg
-			btn.BorderSizePixel = 0
-			btn.Text = ""
-			btn.AutoButtonColor = true
-			btn.Parent = sessionOptionsContainer
-
-			local sizeConstraint = Instance.new("UISizeConstraint")
-			sizeConstraint.MinSize = Vector2.new(0, 50)
-			sizeConstraint.Parent = btn
-
-			addCorner(btn, 10)
-			addStroke(
-				btn,
-				if isSelected then Colors.PrimaryBlue else Colors.CardBorder,
-				if isSelected then 2 else 1
-			)
-			addPadding(btn, 10, 12, 10, 12)
-
-			local row = Instance.new("Frame")
-			row.Name = "Row"
-			row.BackgroundTransparency = 1
-			row.Size = UDim2.fromScale(1, 0)
-			row.AutomaticSize = Enum.AutomaticSize.Y
-			row.Parent = btn
-
-			local letterChip = Instance.new("Frame")
-			letterChip.Name = "Letter"
-			letterChip.Size = UDim2.fromOffset(32, 32)
-			letterChip.Position = UDim2.fromOffset(0, 0)
-			letterChip.BackgroundColor3 = if isSelected then Colors.PrimaryBlue else Colors.SoftBg
-			letterChip.BorderSizePixel = 0
-			letterChip.Parent = row
-			addCorner(letterChip, 16)
-
-			local letterLabel = Instance.new("TextLabel")
-			letterLabel.Size = UDim2.fromScale(1, 1)
-			letterLabel.BackgroundTransparency = 1
-			letterLabel.Font = Enum.Font.GothamBold
-			letterLabel.TextSize = 15
-			letterLabel.Text = getOptionLetter(optIdx)
-			letterLabel.TextColor3 = if isSelected then Colors.White else Colors.Ink
-			letterLabel.Parent = letterChip
-
-			local optLabel = Instance.new("TextLabel")
-			optLabel.Name = "OptionText"
-			optLabel.Position = UDim2.fromOffset(44, 0)
-			optLabel.Size = UDim2.new(1, -44, 0, 0)
-			optLabel.AutomaticSize = Enum.AutomaticSize.Y
-			optLabel.BackgroundTransparency = 1
-			optLabel.Font = if isSelected then Enum.Font.GothamMedium else Enum.Font.Gotham
-			optLabel.TextSize = scaledFontSize(15)
-			optLabel.TextColor3 = if isSelected then Colors.PrimaryBlue else Colors.Ink
-			optLabel.TextXAlignment = Enum.TextXAlignment.Left
-			optLabel.TextYAlignment = Enum.TextYAlignment.Center
-			optLabel.TextWrapped = true
-			optLabel.Text = optText
-			optLabel.Parent = row
-
-			local optConstraint = Instance.new("UISizeConstraint")
-			optConstraint.MinSize = Vector2.new(0, 32)
-			optConstraint.Parent = optLabel
-
-			table.insert(sessionOptionTextLabels, optLabel)
-
-			btn.Activated:Connect(function()
-				if sessionSubmitted then
-					return
+			local _, optLabel = ExamUIHelpers.buildOptionButton(
+				sessionOptionsContainer,
+				optIdx,
+				optText,
+				selectedIdx == optIdx,
+				textScale,
+				function()
+					if sessionSubmitted then
+						return
+					end
+					playClick()
+					answers[q.id] = optIdx
+					updateSessionProgress()
+					updateSessionNavStrip()
+					renderCurrentQuestion()
 				end
-				playClick()
-				answers[q.id] = optIdx
-				updateSessionProgress()
-				updateSessionNavStrip()
-				renderCurrentQuestion()
-			end)
+			)
+			table.insert(sessionOptionTextLabels, optLabel)
 		end
 	end
 
@@ -954,22 +741,7 @@ local function buildSessionNavStrip(totalQuestions: number): ()
 	end
 
 	for idx = 1, totalQuestions do
-		local btn = Instance.new("TextButton")
-		btn.Name = "Nav_" .. tostring(idx)
-		btn.LayoutOrder = idx
-		btn.Size = UDim2.fromOffset(44, 42)
-		btn.BackgroundColor3 = Colors.NavEmptyBg
-		btn.BorderSizePixel = 0
-		btn.Font = Enum.Font.GothamBold
-		btn.TextSize = 14
-		btn.TextColor3 = Colors.NavEmptyText
-		btn.Text = tostring(idx)
-		btn.AutoButtonColor = true
-		btn.Parent = sessionNavScroll
-		addCorner(btn, 8)
-		local stroke = addStroke(btn, Colors.CardBorder, 1)
-
-		btn.Activated:Connect(function()
+		local entry = ExamUIHelpers.buildNavButton(sessionNavScroll, idx, function()
 			if sessionSubmitted or idx == currentQuestionIndex then
 				return
 			end
@@ -978,52 +750,8 @@ local function buildSessionNavStrip(totalQuestions: number): ()
 			setConfirmingSubmit(false)
 			renderCurrentQuestion()
 		end)
-
-		table.insert(sessionNavButtons, {
-			button = btn,
-			stroke = stroke,
-		})
+		table.insert(sessionNavButtons, entry)
 	end
-end
-
-local function buildStatChip(
-	parent: Instance,
-	layoutOrder: number,
-	title: string,
-	value: string,
-	bgColor: Color3,
-	textColor: Color3
-): Frame
-	local chip = Instance.new("Frame")
-	chip.Name = "Stat_" .. title
-	chip.LayoutOrder = layoutOrder
-	chip.Size = UDim2.fromOffset(92, 54)
-	chip.BackgroundColor3 = bgColor
-	chip.BorderSizePixel = 0
-	chip.Parent = parent
-	addCorner(chip, 10)
-	addPadding(chip, 6, 8, 6, 8)
-
-	local valLabel = Instance.new("TextLabel")
-	valLabel.Size = UDim2.new(1, 0, 0, 24)
-	valLabel.BackgroundTransparency = 1
-	valLabel.Font = Enum.Font.GothamBold
-	valLabel.TextSize = 19
-	valLabel.TextColor3 = textColor
-	valLabel.Text = value
-	valLabel.Parent = chip
-
-	local titleLabel = Instance.new("TextLabel")
-	titleLabel.Position = UDim2.fromOffset(0, 24)
-	titleLabel.Size = UDim2.new(1, 0, 0, 18)
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Font = Enum.Font.GothamMedium
-	titleLabel.TextSize = 12
-	titleLabel.TextColor3 = Colors.InkMuted
-	titleLabel.Text = title
-	titleLabel.Parent = chip
-
-	return chip
 end
 
 local function buildPickerPanel(parent: Instance): Frame
@@ -1047,12 +775,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	addCorner(header, 14)
 
 	-- Square bottom corners of header
-	local headerPatch = Instance.new("Frame")
-	headerPatch.Size = UDim2.new(1, 0, 0, 14)
-	headerPatch.Position = UDim2.new(0, 0, 1, -14)
-	headerPatch.BackgroundColor3 = Colors.HeaderBg
-	headerPatch.BorderSizePixel = 0
-	headerPatch.Parent = header
+	addHeaderPatch(header, Colors.HeaderBg)
 
 	local titleLabel = Instance.new("TextLabel")
 	titleLabel.Name = "Title"
@@ -1151,23 +874,8 @@ local function buildPickerPanel(parent: Instance): Frame
 	bodyLayout.Padding = UDim.new(0, 14)
 	bodyLayout.Parent = scroll
 
-	local function makeSectionLabel(order: number, text: string): TextLabel
-		local lbl = Instance.new("TextLabel")
-		lbl.Name = "Section_" .. tostring(order)
-		lbl.LayoutOrder = order
-		lbl.Size = UDim2.new(1, 0, 0, 20)
-		lbl.BackgroundTransparency = 1
-		lbl.Font = Enum.Font.GothamBold
-		lbl.TextSize = 13
-		lbl.TextColor3 = Colors.InkMuted
-		lbl.TextXAlignment = Enum.TextXAlignment.Left
-		lbl.Text = text
-		lbl.Parent = scroll
-		return lbl
-	end
-
 	-- 1. Semester
-	makeSectionLabel(1, "SEMESTER")
+	buildSectionLabel(scroll, 1, "SEMESTER")
 	local semRow = Instance.new("Frame")
 	semRow.Name = "SemesterRow"
 	semRow.LayoutOrder = 2
@@ -1204,7 +912,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	end
 
 	-- 2. Jenis Ujian
-	makeSectionLabel(3, "JENIS UJIAN")
+	buildSectionLabel(scroll, 3, "JENIS UJIAN")
 	local examTypeBox = Instance.new("Frame")
 	examTypeBox.Name = "ExamTypeContainer"
 	examTypeBox.LayoutOrder = 4
@@ -1256,7 +964,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	end
 
 	-- 3. Mata Pelajaran
-	makeSectionLabel(5, "MATA PELAJARAN")
+	buildSectionLabel(scroll, 5, "MATA PELAJARAN")
 	local subjBox = Instance.new("Frame")
 	subjBox.Name = "SubjectContainer"
 	subjBox.LayoutOrder = 6
@@ -1334,7 +1042,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	end
 
 	-- 4. Mode Durasi
-	makeSectionLabel(7, "MODE DURASI")
+	buildSectionLabel(scroll, 7, "MODE DURASI")
 	local modeBox = Instance.new("Frame")
 	modeBox.Name = "ModeContainer"
 	modeBox.LayoutOrder = 8
@@ -1413,18 +1121,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	footer.BorderSizePixel = 0
 	footer.Parent = panel
 	addCorner(footer, 14)
-
-	local footerPatch = Instance.new("Frame")
-	footerPatch.Size = UDim2.new(1, 0, 0, 14)
-	footerPatch.BackgroundColor3 = Colors.FooterBg
-	footerPatch.BorderSizePixel = 0
-	footerPatch.Parent = footer
-
-	local footerLine = Instance.new("Frame")
-	footerLine.Size = UDim2.new(1, 0, 0, 1)
-	footerLine.BackgroundColor3 = Colors.CardBorder
-	footerLine.BorderSizePixel = 0
-	footerLine.Parent = footer
+	addFooterChrome(footer, Colors.FooterBg)
 
 	local hintLabel = Instance.new("TextLabel")
 	hintLabel.Name = "Hint"
@@ -1464,8 +1161,12 @@ local function buildPickerPanel(parent: Instance): Frame
 	pickerStartLabel = startLabel
 
 	startBtn.Activated:Connect(function()
-		local entry =
-			findCatalogEntry(selectedGrade, selectedSemester, selectedSubject, selectedExamType)
+		local entry = findCurrentCatalogEntry(
+			selectedGrade,
+			selectedSemester,
+			selectedSubject,
+			selectedExamType
+		)
 		if entry == nil then
 			playClick()
 			ExamUI.showToast("Paket soal belum tersedia untuk pilihan ini.", true)
@@ -1507,13 +1208,7 @@ local function buildSessionPanel(parent: Instance): Frame
 	header.BorderSizePixel = 0
 	header.Parent = panel
 	addCorner(header, 14)
-
-	local headerPatch = Instance.new("Frame")
-	headerPatch.Size = UDim2.new(1, 0, 0, 14)
-	headerPatch.Position = UDim2.new(0, 0, 1, -14)
-	headerPatch.BackgroundColor3 = Colors.CardBg
-	headerPatch.BorderSizePixel = 0
-	headerPatch.Parent = header
+	addHeaderPatch(header, Colors.CardBg)
 
 	local headerLine = Instance.new("Frame")
 	headerLine.Position = UDim2.new(0, 0, 1, -1)
@@ -1788,18 +1483,7 @@ local function buildSessionPanel(parent: Instance): Frame
 	footer.BorderSizePixel = 0
 	footer.Parent = panel
 	addCorner(footer, 14)
-
-	local footerPatch = Instance.new("Frame")
-	footerPatch.Size = UDim2.new(1, 0, 0, 14)
-	footerPatch.BackgroundColor3 = Colors.FooterBg
-	footerPatch.BorderSizePixel = 0
-	footerPatch.Parent = footer
-
-	local footerLine = Instance.new("Frame")
-	footerLine.Size = UDim2.new(1, 0, 0, 1)
-	footerLine.BackgroundColor3 = Colors.CardBorder
-	footerLine.BorderSizePixel = 0
-	footerLine.Parent = footer
+	addFooterChrome(footer, Colors.FooterBg)
 
 	-- Scrollable number nav strip
 	local navScroll = Instance.new("ScrollingFrame")
@@ -2028,246 +1712,8 @@ local function populateResultContent(result: Types.ExamResultPayload): ()
 		resultHeaderTitle.Text = string.format("Hasil Ujian — %s", result.title)
 	end
 
-	local wrongCount = 0
-	local blankCount = 0
-	for _, item in ipairs(result.review) do
-		if item.selectedIndex == nil then
-			blankCount += 1
-		elseif not item.isCorrect then
-			wrongCount += 1
-		end
-	end
+	ExamUIHelpers.buildResultSummaryCard(resultScroll, result)
 
-	-- Summary hero card
-	local hero = Instance.new("Frame")
-	hero.Name = "SummaryCard"
-	hero.LayoutOrder = 1
-	hero.Size = UDim2.fromScale(1, 0)
-	hero.AutomaticSize = Enum.AutomaticSize.Y
-	hero.BackgroundColor3 = Colors.CardBg
-	hero.BorderSizePixel = 0
-	hero.Parent = resultScroll
-	addCorner(hero, 12)
-	addStroke(hero, if result.passed then Colors.GreenBorder else Colors.AmberBorder, 1.5)
-	addPadding(hero, 16, 16, 16, 16)
-
-	local heroLayout = Instance.new("UIListLayout")
-	heroLayout.SortOrder = Enum.SortOrder.LayoutOrder
-	heroLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	heroLayout.Padding = UDim.new(0, 10)
-	heroLayout.Parent = hero
-
-	local scoreCircle = Instance.new("Frame")
-	scoreCircle.Name = "ScoreBadge"
-	scoreCircle.LayoutOrder = 1
-	scoreCircle.Size = UDim2.fromOffset(108, 108)
-	scoreCircle.BackgroundColor3 = if result.passed then Colors.GreenSoft else Colors.AmberSoft
-	scoreCircle.BorderSizePixel = 0
-	scoreCircle.Parent = hero
-	addCorner(scoreCircle, 54)
-	addStroke(scoreCircle, if result.passed then Colors.Green else Colors.Amber, 4)
-
-	local scoreLbl = Instance.new("TextLabel")
-	scoreLbl.Position = UDim2.fromOffset(0, 22)
-	scoreLbl.Size = UDim2.new(1, 0, 0, 44)
-	scoreLbl.BackgroundTransparency = 1
-	scoreLbl.Font = Enum.Font.GothamBold
-	scoreLbl.TextSize = 36
-	scoreLbl.TextColor3 = if result.passed then Colors.GreenText else Colors.AmberText
-	scoreLbl.Text = tostring(math.round(result.score))
-	scoreLbl.Parent = scoreCircle
-
-	local scoreCap = Instance.new("TextLabel")
-	scoreCap.Position = UDim2.fromOffset(0, 68)
-	scoreCap.Size = UDim2.new(1, 0, 0, 18)
-	scoreCap.BackgroundTransparency = 1
-	scoreCap.Font = Enum.Font.GothamBold
-	scoreCap.TextSize = 11
-	scoreCap.TextColor3 = Colors.InkMuted
-	scoreCap.Text = "NILAI / 100"
-	scoreCap.Parent = scoreCircle
-
-	-- Status + optional new record badges
-	local badgeRow = Instance.new("Frame")
-	badgeRow.Name = "Badges"
-	badgeRow.LayoutOrder = 2
-	badgeRow.Size = UDim2.fromScale(1, 0)
-	badgeRow.AutomaticSize = Enum.AutomaticSize.Y
-	badgeRow.BackgroundTransparency = 1
-	badgeRow.Parent = hero
-
-	local badgeLayout = Instance.new("UIListLayout")
-	badgeLayout.FillDirection = Enum.FillDirection.Horizontal
-	badgeLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	badgeLayout.Wraps = true
-	badgeLayout.Padding = UDim.new(0, 8)
-	badgeLayout.Parent = badgeRow
-
-	local statusPill = Instance.new("Frame")
-	statusPill.LayoutOrder = 1
-	statusPill.Size = UDim2.fromOffset(0, 30)
-	statusPill.AutomaticSize = Enum.AutomaticSize.X
-	statusPill.BackgroundColor3 = if result.passed then Colors.Green else Colors.Amber
-	statusPill.BorderSizePixel = 0
-	statusPill.Parent = badgeRow
-	addCorner(statusPill, 8)
-	addPadding(statusPill, 0, 14, 0, 14)
-
-	local statusLbl = Instance.new("TextLabel")
-	statusLbl.Size = UDim2.fromScale(0, 1)
-	statusLbl.AutomaticSize = Enum.AutomaticSize.X
-	statusLbl.BackgroundTransparency = 1
-	statusLbl.Font = Enum.Font.GothamBold
-	statusLbl.TextSize = 13
-	statusLbl.TextColor3 = Colors.White
-	statusLbl.Text = if result.passed then "LULUS KKM ≥ 75" else "Perlu Latihan Lagi"
-	statusLbl.Parent = statusPill
-
-	if result.isNewBest then
-		local recordPill = Instance.new("Frame")
-		recordPill.LayoutOrder = 2
-		recordPill.Size = UDim2.fromOffset(0, 30)
-		recordPill.AutomaticSize = Enum.AutomaticSize.X
-		recordPill.BackgroundColor3 = Colors.GoldSoft
-		recordPill.BorderSizePixel = 0
-		recordPill.Parent = badgeRow
-		addCorner(recordPill, 8)
-		addStroke(recordPill, Colors.Gold, 1.5)
-		addPadding(recordPill, 0, 14, 0, 14)
-
-		local recordLbl = Instance.new("TextLabel")
-		recordLbl.Size = UDim2.fromScale(0, 1)
-		recordLbl.AutomaticSize = Enum.AutomaticSize.X
-		recordLbl.BackgroundTransparency = 1
-		recordLbl.Font = Enum.Font.GothamBold
-		recordLbl.TextSize = 13
-		recordLbl.TextColor3 = Colors.AmberText
-		recordLbl.Text = "REKOR BARU!"
-		recordLbl.Parent = recordPill
-	end
-
-	-- Meta line
-	local metaLbl = Instance.new("TextLabel")
-	metaLbl.LayoutOrder = 3
-	metaLbl.Size = UDim2.fromScale(1, 0)
-	metaLbl.AutomaticSize = Enum.AutomaticSize.Y
-	metaLbl.BackgroundTransparency = 1
-	metaLbl.Font = Enum.Font.Gotham
-	metaLbl.TextSize = 12
-	metaLbl.TextColor3 = Colors.InkMuted
-	metaLbl.TextWrapped = true
-	metaLbl.Text = string.format(
-		"Kelas %d • Semester %d • %s • %s",
-		result.grade,
-		result.semester,
-		getSubjectLabel(result.subject),
-		getExamTypeLabel(result.examType)
-	)
-	metaLbl.Parent = hero
-
-	-- Stats row
-	local statsRow = Instance.new("Frame")
-	statsRow.Name = "StatsRow"
-	statsRow.LayoutOrder = 4
-	statsRow.Size = UDim2.fromScale(1, 0)
-	statsRow.AutomaticSize = Enum.AutomaticSize.Y
-	statsRow.BackgroundTransparency = 1
-	statsRow.Parent = hero
-
-	local statsLayout = Instance.new("UIListLayout")
-	statsLayout.FillDirection = Enum.FillDirection.Horizontal
-	statsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	statsLayout.Wraps = true
-	statsLayout.Padding = UDim.new(0, 8)
-	statsLayout.Parent = statsRow
-
-	buildStatChip(
-		statsRow,
-		1,
-		"Benar",
-		tostring(result.correctCount),
-		Colors.GreenSoft,
-		Colors.GreenText
-	)
-	buildStatChip(statsRow, 2, "Salah", tostring(wrongCount), Colors.RedSoft, Colors.RedText)
-	buildStatChip(statsRow, 3, "Kosong", tostring(blankCount), Colors.SoftBg, Colors.InkMuted)
-	buildStatChip(
-		statsRow,
-		4,
-		"Durasi",
-		formatTimeMMSS(result.elapsedSeconds),
-		Colors.PrimaryBlueSoft,
-		Colors.PrimaryBlue
-	)
-
-	-- Unlocked achievements
-	if #result.unlockedAchievements > 0 then
-		local achBox = Instance.new("Frame")
-		achBox.Name = "Achievements"
-		achBox.LayoutOrder = 5
-		achBox.Size = UDim2.fromScale(1, 0)
-		achBox.AutomaticSize = Enum.AutomaticSize.Y
-		achBox.BackgroundColor3 = Colors.GoldSoft
-		achBox.BorderSizePixel = 0
-		achBox.Parent = hero
-		addCorner(achBox, 10)
-		addStroke(achBox, Colors.Gold, 1)
-		addPadding(achBox, 10, 12, 10, 12)
-
-		local achLayout = Instance.new("UIListLayout")
-		achLayout.SortOrder = Enum.SortOrder.LayoutOrder
-		achLayout.Padding = UDim.new(0, 6)
-		achLayout.Parent = achBox
-
-		local achHeader = Instance.new("TextLabel")
-		achHeader.LayoutOrder = 1
-		achHeader.Size = UDim2.new(1, 0, 0, 18)
-		achHeader.BackgroundTransparency = 1
-		achHeader.Font = Enum.Font.GothamBold
-		achHeader.TextSize = 12
-		achHeader.TextColor3 = Colors.AmberText
-		achHeader.TextXAlignment = Enum.TextXAlignment.Left
-		achHeader.Text = "LENCANA BARU TERBUKA"
-		achHeader.Parent = achBox
-
-		local achList = Instance.new("Frame")
-		achList.LayoutOrder = 2
-		achList.Size = UDim2.fromScale(1, 0)
-		achList.AutomaticSize = Enum.AutomaticSize.Y
-		achList.BackgroundTransparency = 1
-		achList.Parent = achBox
-
-		local achListLayout = Instance.new("UIListLayout")
-		achListLayout.FillDirection = Enum.FillDirection.Horizontal
-		achListLayout.Wraps = true
-		achListLayout.Padding = UDim.new(0, 6)
-		achListLayout.Parent = achList
-
-		for idx, achId in ipairs(result.unlockedAchievements) do
-			local pill = Instance.new("Frame")
-			pill.LayoutOrder = idx
-			pill.Size = UDim2.fromOffset(0, 26)
-			pill.AutomaticSize = Enum.AutomaticSize.X
-			pill.BackgroundColor3 = Colors.CardBg
-			pill.BorderSizePixel = 0
-			pill.Parent = achList
-			addCorner(pill, 6)
-			addStroke(pill, Colors.Gold, 1)
-			addPadding(pill, 0, 10, 0, 10)
-
-			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.fromScale(0, 1)
-			lbl.AutomaticSize = Enum.AutomaticSize.X
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamBold
-			lbl.TextSize = 12
-			lbl.TextColor3 = Colors.AmberText
-			lbl.Text = ACHIEVEMENT_TITLES[achId] or achId
-			lbl.Parent = pill
-		end
-	end
-
-	-- Review Section Header
 	local revHeader = Instance.new("TextLabel")
 	revHeader.Name = "ReviewHeader"
 	revHeader.LayoutOrder = 2
@@ -2280,175 +1726,8 @@ local function populateResultContent(result: Types.ExamResultPayload): ()
 	revHeader.Text = "Pembahasan Lengkap"
 	revHeader.Parent = resultScroll
 
-	-- Review cards for each item
 	for idx, item in ipairs(result.review) do
-		local isBlank = (item.selectedIndex == nil)
-		local rCard = Instance.new("Frame")
-		rCard.Name = "Review_" .. tostring(idx)
-		rCard.LayoutOrder = 2 + idx
-		rCard.Size = UDim2.fromScale(1, 0)
-		rCard.AutomaticSize = Enum.AutomaticSize.Y
-		rCard.BackgroundColor3 = Colors.CardBg
-		rCard.BorderSizePixel = 0
-		rCard.Parent = resultScroll
-		addCorner(rCard, 12)
-		addStroke(
-			rCard,
-			if item.isCorrect
-				then Colors.GreenBorder
-				elseif isBlank then Colors.CardBorder
-				else Colors.RedBorder,
-			1.5
-		)
-		addPadding(rCard, 12, 14, 14, 14)
-
-		local rLayout = Instance.new("UIListLayout")
-		rLayout.SortOrder = Enum.SortOrder.LayoutOrder
-		rLayout.Padding = UDim.new(0, 8)
-		rLayout.Parent = rCard
-
-		local rMeta = Instance.new("Frame")
-		rMeta.LayoutOrder = 1
-		rMeta.Size = UDim2.new(1, 0, 0, 24)
-		rMeta.BackgroundTransparency = 1
-		rMeta.Parent = rCard
-
-		local numLbl = Instance.new("TextLabel")
-		numLbl.Size = UDim2.new(1, -96, 1, 0)
-		numLbl.BackgroundTransparency = 1
-		numLbl.Font = Enum.Font.GothamBold
-		numLbl.TextSize = 13
-		numLbl.TextColor3 = Colors.InkMuted
-		numLbl.TextXAlignment = Enum.TextXAlignment.Left
-		numLbl.Text = string.format("Soal %d", idx)
-		numLbl.Parent = rMeta
-
-		local resBadge = Instance.new("Frame")
-		resBadge.AnchorPoint = Vector2.new(1, 0.5)
-		resBadge.Position = UDim2.fromScale(1, 0.5)
-		resBadge.Size = UDim2.fromOffset(82, 24)
-		resBadge.BackgroundColor3 = if item.isCorrect
-			then Colors.GreenSoft
-			elseif isBlank then Colors.SoftBg
-			else Colors.RedSoft
-		resBadge.BorderSizePixel = 0
-		resBadge.Parent = rMeta
-		addCorner(resBadge, 6)
-
-		local resBadgeLbl = Instance.new("TextLabel")
-		resBadgeLbl.Size = UDim2.fromScale(1, 1)
-		resBadgeLbl.BackgroundTransparency = 1
-		resBadgeLbl.Font = Enum.Font.GothamBold
-		resBadgeLbl.TextSize = 12
-		resBadgeLbl.TextColor3 = if item.isCorrect
-			then Colors.GreenText
-			elseif isBlank then Colors.InkMuted
-			else Colors.RedText
-		resBadgeLbl.Text = if item.isCorrect then "Benar" elseif isBlank then "Kosong" else "Salah"
-		resBadgeLbl.Parent = resBadge
-
-		local qLbl = Instance.new("TextLabel")
-		qLbl.LayoutOrder = 2
-		qLbl.Size = UDim2.fromScale(1, 0)
-		qLbl.AutomaticSize = Enum.AutomaticSize.Y
-		qLbl.BackgroundTransparency = 1
-		qLbl.Font = Enum.Font.GothamMedium
-		qLbl.TextSize = scaledFontSize(15)
-		qLbl.TextColor3 = Colors.Ink
-		qLbl.TextXAlignment = Enum.TextXAlignment.Left
-		qLbl.TextWrapped = true
-		qLbl.Text = item.question
-		qLbl.Parent = rCard
-		table.insert(resultScaledLabels, { label = qLbl, baseSize = 15 })
-
-		-- Answer comparison summary
-		local userAnswerText = "Tidak dijawab"
-		if item.selectedIndex ~= nil then
-			local opt = item.options[item.selectedIndex] or ""
-			userAnswerText = string.format("%s. %s", getOptionLetter(item.selectedIndex), opt)
-		end
-		local correctOpt = item.options[item.correctIndex] or ""
-		local correctAnswerText =
-			string.format("%s. %s", getOptionLetter(item.correctIndex), correctOpt)
-
-		local userRow = Instance.new("Frame")
-		userRow.LayoutOrder = 3
-		userRow.Size = UDim2.fromScale(1, 0)
-		userRow.AutomaticSize = Enum.AutomaticSize.Y
-		userRow.BackgroundColor3 = if item.isCorrect
-			then Colors.GreenSoft
-			elseif isBlank then Colors.SoftBg
-			else Colors.RedSoft
-		userRow.BorderSizePixel = 0
-		userRow.Parent = rCard
-		addCorner(userRow, 8)
-		addPadding(userRow, 8, 10, 8, 10)
-
-		local userLbl = Instance.new("TextLabel")
-		userLbl.Size = UDim2.fromScale(1, 0)
-		userLbl.AutomaticSize = Enum.AutomaticSize.Y
-		userLbl.BackgroundTransparency = 1
-		userLbl.Font = Enum.Font.GothamMedium
-		userLbl.TextSize = scaledFontSize(13)
-		userLbl.TextColor3 = if item.isCorrect
-			then Colors.GreenText
-			elseif isBlank then Colors.InkMuted
-			else Colors.RedText
-		userLbl.TextXAlignment = Enum.TextXAlignment.Left
-		userLbl.TextWrapped = true
-		userLbl.Text = "Jawabanmu: " .. userAnswerText
-		userLbl.Parent = userRow
-		table.insert(resultScaledLabels, { label = userLbl, baseSize = 13 })
-
-		if not item.isCorrect then
-			local keyRow = Instance.new("Frame")
-			keyRow.LayoutOrder = 4
-			keyRow.Size = UDim2.fromScale(1, 0)
-			keyRow.AutomaticSize = Enum.AutomaticSize.Y
-			keyRow.BackgroundColor3 = Colors.GreenSoft
-			keyRow.BorderSizePixel = 0
-			keyRow.Parent = rCard
-			addCorner(keyRow, 8)
-			addPadding(keyRow, 8, 10, 8, 10)
-
-			local keyLbl = Instance.new("TextLabel")
-			keyLbl.Size = UDim2.fromScale(1, 0)
-			keyLbl.AutomaticSize = Enum.AutomaticSize.Y
-			keyLbl.BackgroundTransparency = 1
-			keyLbl.Font = Enum.Font.GothamBold
-			keyLbl.TextSize = scaledFontSize(13)
-			keyLbl.TextColor3 = Colors.GreenText
-			keyLbl.TextXAlignment = Enum.TextXAlignment.Left
-			keyLbl.TextWrapped = true
-			keyLbl.Text = "Kunci Jawaban: " .. correctAnswerText
-			keyLbl.Parent = keyRow
-			table.insert(resultScaledLabels, { label = keyLbl, baseSize = 13 })
-		end
-
-		if string.match(item.explanation, "%S") ~= nil then
-			local expBox = Instance.new("Frame")
-			expBox.LayoutOrder = 5
-			expBox.Size = UDim2.fromScale(1, 0)
-			expBox.AutomaticSize = Enum.AutomaticSize.Y
-			expBox.BackgroundColor3 = Colors.ExplanationBg
-			expBox.BorderSizePixel = 0
-			expBox.Parent = rCard
-			addCorner(expBox, 8)
-			addPadding(expBox, 8, 10, 8, 10)
-
-			local expLbl = Instance.new("TextLabel")
-			expLbl.Size = UDim2.fromScale(1, 0)
-			expLbl.AutomaticSize = Enum.AutomaticSize.Y
-			expLbl.BackgroundTransparency = 1
-			expLbl.Font = Enum.Font.Gotham
-			expLbl.TextSize = scaledFontSize(13)
-			expLbl.TextColor3 = Colors.Ink
-			expLbl.TextXAlignment = Enum.TextXAlignment.Left
-			expLbl.TextWrapped = true
-			expLbl.Text = "Pembahasan: " .. item.explanation
-			expLbl.Parent = expBox
-			table.insert(resultScaledLabels, { label = expLbl, baseSize = 13 })
-		end
+		ExamUIHelpers.buildReviewCard(resultScroll, idx, item, textScale, resultScaledLabels)
 	end
 
 	resultScroll.CanvasPosition = Vector2.new(0, 0)
@@ -2473,13 +1752,7 @@ local function buildResultPanel(parent: Instance): Frame
 	header.BorderSizePixel = 0
 	header.Parent = panel
 	addCorner(header, 14)
-
-	local headerPatch = Instance.new("Frame")
-	headerPatch.Size = UDim2.new(1, 0, 0, 14)
-	headerPatch.Position = UDim2.new(0, 0, 1, -14)
-	headerPatch.BackgroundColor3 = Colors.HeaderBg
-	headerPatch.BorderSizePixel = 0
-	headerPatch.Parent = header
+	addHeaderPatch(header, Colors.HeaderBg)
 
 	local titleLbl = Instance.new("TextLabel")
 	titleLbl.Name = "Title"
@@ -2542,18 +1815,7 @@ local function buildResultPanel(parent: Instance): Frame
 	footer.BorderSizePixel = 0
 	footer.Parent = panel
 	addCorner(footer, 14)
-
-	local footerPatch = Instance.new("Frame")
-	footerPatch.Size = UDim2.new(1, 0, 0, 14)
-	footerPatch.BackgroundColor3 = Colors.FooterBg
-	footerPatch.BorderSizePixel = 0
-	footerPatch.Parent = footer
-
-	local footerLine = Instance.new("Frame")
-	footerLine.Size = UDim2.new(1, 0, 0, 1)
-	footerLine.BackgroundColor3 = Colors.CardBorder
-	footerLine.BorderSizePixel = 0
-	footerLine.Parent = footer
+	addFooterChrome(footer, Colors.FooterBg)
 
 	local btnRow = Instance.new("Frame")
 	btnRow.Name = "ButtonRow"
@@ -2748,7 +2010,7 @@ local function ensureGui(): ScreenGui
 	gui.ResetOnSpawn = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.IgnoreGuiInset = false
-	gui.DisplayOrder = 10
+	gui.DisplayOrder = 38
 	gui.Parent = playerGui
 	screenGui = gui
 
@@ -2806,6 +2068,14 @@ local function ensureGui(): ScreenGui
 	end
 
 	guiDestroyingConn = gui.Destroying:Connect(function()
+		if currentCameraConn ~= nil then
+			currentCameraConn:Disconnect()
+			currentCameraConn = nil
+		end
+		if cameraViewportConn ~= nil then
+			cameraViewportConn:Disconnect()
+			cameraViewportConn = nil
+		end
 		if inputBeganConn ~= nil then
 			inputBeganConn:Disconnect()
 			inputBeganConn = nil
@@ -2887,7 +2157,7 @@ local function selectDefaultForGrade(grade: number): ()
 
 	-- Keep current selection if it already has a pack for this grade
 	local currentMatch =
-		findCatalogEntry(grade, selectedSemester, selectedSubject, selectedExamType)
+		findCurrentCatalogEntry(grade, selectedSemester, selectedSubject, selectedExamType)
 	if currentMatch ~= nil then
 		return
 	end
@@ -2917,7 +2187,7 @@ function ExamUI.setCatalog(catalog: { Types.ExamCatalogEntry }): ()
 end
 
 function ExamUI.setTextScale(scale: number): ()
-	textScale = clampTextScale(scale)
+	textScale = ExamUIHelpers.clampTextScale(scale)
 	if sessionPromptLabel ~= nil then
 		sessionPromptLabel.TextSize = scaledFontSize(18)
 	end
@@ -2976,10 +2246,7 @@ function ExamUI.openSession(session: Types.ExamSessionPayload): ()
 			string.format("%s — Kelas %d", getSubjectLabel(session.subject), session.grade)
 	end
 	if sessionSubtitleLabel ~= nil then
-		local modeLabel = if session.mode == "quick_5"
-			then "Kuis Kilat (5 Soal)"
-			elseif session.mode == "quick" then "Mode Cepat"
-			else "Mode Asli"
+		local modeLabel = ExamUIHelpers.getModeDisplayLabel(session.mode)
 		sessionSubtitleLabel.Text = string.format(
 			"Semester %d • %s • %s",
 			session.semester,

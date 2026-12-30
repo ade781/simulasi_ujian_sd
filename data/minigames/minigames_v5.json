@@ -1,0 +1,698 @@
+{
+  "schema_version": 5,
+  "games": {
+    "aksara_jawa": [
+      {
+        "id": "aksara_jawa_01",
+        "gameId": "aksara_jawa",
+        "grade": 1,
+        "prompt": "Aksara Jawa nglegena 'ꦲ' dibaca ...",
+        "options": ["ha", "na", "ca", "ra"],
+        "correctIndex": 0,
+        "hint": "Aksara pertama dalam urutan dentawyanjana.",
+        "explanation": "Aksara 'ꦲ' merupakan huruf pertama carakan Jawa yang dibaca ha atau a."
+      },
+      {
+        "id": "aksara_jawa_02",
+        "gameId": "aksara_jawa",
+        "grade": 1,
+        "prompt": "Aksara Jawa nglegena 'ꦤ' dibaca ...",
+        "options": ["ka", "na", "da", "ta"],
+        "correctIndex": 1,
+        "hint": "Aksara kedua tepat setelah huruf ha.",
+        "explanation": "Dalam urutan ha-na-ca-ra-ka, aksara 'ꦤ' berada di posisi kedua dan dibaca na."
+      },
+      {
+        "id": "aksara_jawa_03",
+        "gameId": "aksara_jawa",
+        "grade": 1,
+        "prompt": "Aksara Jawa nglegena 'ꦕ' dibaca ...",
+        "options": ["ra", "sa", "ca", "wa"],
+        "correctIndex": 2,
+        "hint": "Aksara ketiga pada baris pertama carakan.",
+        "explanation": "Aksara 'ꦕ' adalah urutan ketiga dalam carakan Jawa dan dilafalkan ca."
+      },
+      {
+        "id": "aksara_jawa_04",
+        "gameId": "aksara_jawa",
+        "grade": 2,
+        "prompt": "Urutan lima aksara pertama dalam dentawyanjana adalah ...",
+        "options": ["ha-na-ca-da-ta", "ha-ca-na-ra-ka", "ha-na-ra-ca-ka", "ha-na-ca-ra-ka"],
+        "correctIndex": 3,
+        "hint": "Ingat kalimat legenda utusan Prabu Ajisaka.",
+        "explanation": "Baris pertama aksara Jawa berbunyi ha-na-ca-ra-ka yang berarti ada utusan."
+      },
+      {
+        "id": "aksara_jawa_05",
+        "gameId": "aksara_jawa",
+        "grade": 2,
+        "prompt": "Aksara Jawa nglegena 'ꦫ' dibaca ...",
+        "options": ["ra", "la", "wa", "pa"],
+        "correctIndex": 0,
+        "hint": "Aksara keempat dalam baris ha-na-ca-ra-ka.",
+        "explanation": "Aksara 'ꦫ' menempati urutan keempat dalam carakan Jawa dan dibaca ra."
+      },
+      {
+        "id": "aksara_jawa_06",
+        "gameId": "aksara_jawa",
+        "grade": 2,
+        "prompt": "Aksara Jawa nglegena 'ꦏ' dibaca ...",
+        "options": ["ga", "ka", "ba", "nga"],
+        "correctIndex": 1,
+        "hint": "Aksara penutup baris pertama dentawyanjana.",
+        "explanation": "Aksara 'ꦏ' berada di urutan kelima baris pertama dan dilafalkan ka."
+      },
+      {
+        "id": "aksara_jawa_07",
+        "gameId": "aksara_jawa",
+        "grade": 3,
+        "prompt": "Sandhangan wulu pada aksara Jawa mengubah bunyi vokal menjadi ...",
+        "options": ["u", "e", "i", "o"],
+        "correctIndex": 2,
+        "hint": "Bentuknya lingkaran kecil di atas aksara.",
+        "explanation": "Sandhangan wulu diletakkan di atas aksara untuk mengubah vokal dasar menjadi i."
+      },
+      {
+        "id": "aksara_jawa_08",
+        "gameId": "aksara_jawa",
+        "grade": 3,
+        "prompt": "Sandhangan suku pada aksara Jawa mengubah bunyi vokal menjadi ...",
+        "options": ["i", "a", "e", "u"],
+        "correctIndex": 3,
+        "hint": "Ditulis menyambung di bagian bawah aksara.",
+        "explanation": "Sandhangan suku ditempatkan di kaki aksara untuk menghasilkan bunyi vokal u."
+      },
+      {
+        "id": "aksara_jawa_09",
+        "gameId": "aksara_jawa",
+        "grade": 3,
+        "prompt": "Aksara Jawa nglegena 'ꦱ' dibaca ...",
+        "options": ["sa", "ta", "da", "ja"],
+        "correctIndex": 0,
+        "hint": "Termasuk baris kedua: da-ta-sa-wa-la.",
+        "explanation": "Aksara 'ꦱ' merupakan urutan ketiga pada baris da-ta-sa-wa-la dan dibaca sa."
+      },
+      {
+        "id": "aksara_jawa_10",
+        "gameId": "aksara_jawa",
+        "grade": 4,
+        "prompt": "Sandhangan panyigeg untuk bunyi akhir '-ng' adalah ...",
+        "options": ["layar", "cecak", "wignyan", "pangkon"],
+        "correctIndex": 1,
+        "hint": "Bentuknya seperti koma kecil di atas aksara.",
+        "explanation": "Cecak ditulis di atas aksara untuk menambahkan bunyi sengau -ng di akhir suku kata."
+      },
+      {
+        "id": "aksara_jawa_11",
+        "gameId": "aksara_jawa",
+        "grade": 4,
+        "prompt": "Sandhangan layar menambahkan bunyi konsonan akhir ... pada suku kata.",
+        "options": ["-h", "-ng", "-r", "-k"],
+        "correctIndex": 2,
+        "hint": "Ditulis miring seperti garis kecil di atas aksara.",
+        "explanation": "Sandhangan layar diletakkan di atas aksara untuk menambah bunyi akhir -r."
+      },
+      {
+        "id": "aksara_jawa_12",
+        "gameId": "aksara_jawa",
+        "grade": 4,
+        "prompt": "Sandhangan wignyan menambahkan bunyi konsonan akhir ... pada suku kata.",
+        "options": ["-r", "-n", "-ng", "-h"],
+        "correctIndex": 3,
+        "hint": "Ditulis di sebelah kanan aksara utama.",
+        "explanation": "Wignyan diletakkan di belakang aksara untuk menambahkan bunyi hembus -h di akhir."
+      },
+      {
+        "id": "aksara_jawa_13",
+        "gameId": "aksara_jawa",
+        "grade": 5,
+        "prompt": "Fungsi utama sandhangan pangkon dalam penulisan aksara Jawa adalah ...",
+        "options": [
+          "mematikan vokal aksara di depannya",
+          "mengubah vokal menjadi o",
+          "menambah bunyi -r di akhir",
+          "menggandakan huruf vokal"
+        ],
+        "correctIndex": 0,
+        "hint": "Biasanya diletakkan di akhir kata atau kalimat.",
+        "explanation": "Pangkon berfungsi menghilangkan vokal dasar /a/ pada aksara Jawa di depannya."
+      },
+      {
+        "id": "aksara_jawa_14",
+        "gameId": "aksara_jawa",
+        "grade": 5,
+        "prompt": "Aksara nglegena ke-20 (terakhir) dalam carakan Jawa adalah ...",
+        "options": ["tha", "nga", "ga", "nya"],
+        "correctIndex": 1,
+        "hint": "Bagian akhir baris ma-ga-ba-tha-nga.",
+        "explanation": "Baris keempat carakan berakhir pada aksara 'ꦔ' yang dibaca nga sebagai urutan ke-20."
+      },
+      {
+        "id": "aksara_jawa_15",
+        "gameId": "aksara_jawa",
+        "grade": 6,
+        "prompt": "Kata beraksara Jawa 'ꦱꦥꦶ' jika ditulis dalam huruf Latin dibaca ...",
+        "options": ["sapa", "sipi", "sapi", "supi"],
+        "correctIndex": 2,
+        "hint": "Perhatikan sandhangan wulu pada huruf kedua.",
+        "explanation": "Aksara 'ꦱ' (sa) diikuti 'ꦥ' (pa) berwulu menjadi 'pi', sehingga dibaca sapi."
+      },
+      {
+        "id": "aksara_jawa_16",
+        "gameId": "aksara_jawa",
+        "grade": 6,
+        "prompt": "Pasangan aksara Jawa digunakan di tengah kalimat untuk ...",
+        "options": [
+          "menandai kalimat tanya",
+          "mengubah vokal menjadi i",
+          "menulis angka ribuan",
+          "mematikan vokal aksara sebelumnya tanpa pangkon"
+        ],
+        "correctIndex": 3,
+        "hint": "Menghindari penggunaan pangkon di tengah kalimat.",
+        "explanation": "Pasangan dipakai agar dua konsonan dapat bertemu tanpa pangkon di tengah kalimat."
+      }
+    ],
+    "math_sprint": [
+      {
+        "id": "math_sprint_01",
+        "gameId": "math_sprint",
+        "grade": 1,
+        "prompt": "Hasil dari 7 + 5 adalah ...",
+        "options": ["12", "11", "13", "14"],
+        "correctIndex": 0,
+        "hint": "Tambahkan 3 dulu supaya jadi 10, lalu tambah sisanya.",
+        "explanation": "7 ditambah 3 sama dengan 10, kemudian ditambah 2 lagi menghasilkan 12."
+      },
+      {
+        "id": "math_sprint_02",
+        "gameId": "math_sprint",
+        "grade": 1,
+        "prompt": "Hasil dari 15 - 6 adalah ...",
+        "options": ["8", "9", "7", "10"],
+        "correctIndex": 1,
+        "hint": "Kurangi 5 dulu menjadi 10, lalu kurangi 1 lagi.",
+        "explanation": "15 dikurangi 5 sama dengan 10, lalu dikurangi 1 lagi sehingga hasilnya 9."
+      },
+      {
+        "id": "math_sprint_03",
+        "gameId": "math_sprint",
+        "grade": 1,
+        "prompt": "Hasil dari 4 + 9 adalah ...",
+        "options": ["11", "12", "13", "14"],
+        "correctIndex": 2,
+        "hint": "Mulai dari 9 lalu hitung maju 4 langkah.",
+        "explanation": "Mulai dari 9 lalu ditambah 4 menghasilkan 13 (9 + 1 + 3 = 13)."
+      },
+      {
+        "id": "math_sprint_04",
+        "gameId": "math_sprint",
+        "grade": 2,
+        "prompt": "Hasil perkalian 6 × 4 adalah ...",
+        "options": ["20", "22", "26", "24"],
+        "correctIndex": 3,
+        "hint": "Sama dengan menjumlahkan angka 6 sebanyak 4 kali.",
+        "explanation": "6 × 4 = 6 + 6 + 6 + 6 = 24 pada perkalian bilangan cacah."
+      },
+      {
+        "id": "math_sprint_05",
+        "gameId": "math_sprint",
+        "grade": 2,
+        "prompt": "Hasil dari 35 + 28 adalah ...",
+        "options": ["63", "53", "62", "73"],
+        "correctIndex": 0,
+        "hint": "Jumlahkan puluhan (30+20) dan satuan (5+8).",
+        "explanation": "30 + 20 = 50 dan 5 + 8 = 13, sehingga 50 + 13 = 63."
+      },
+      {
+        "id": "math_sprint_06",
+        "gameId": "math_sprint",
+        "grade": 2,
+        "prompt": "Hasil dari 42 - 19 adalah ...",
+        "options": ["24", "23", "22", "21"],
+        "correctIndex": 1,
+        "hint": "Kurangi 20 dulu lalu tambahkan kembali 1.",
+        "explanation": "42 dikurangi 20 sama dengan 22, lalu ditambah 1 menghasilkan 23."
+      },
+      {
+        "id": "math_sprint_07",
+        "gameId": "math_sprint",
+        "grade": 3,
+        "prompt": "Hasil pembagian 56 ÷ 8 adalah ...",
+        "options": ["6", "8", "7", "9"],
+        "correctIndex": 2,
+        "hint": "Cari angka yang jika dikalikan 8 bernilai 56.",
+        "explanation": "Karena 8 × 7 = 56, maka hasil pembagian 56 ÷ 8 adalah 7."
+      },
+      {
+        "id": "math_sprint_08",
+        "gameId": "math_sprint",
+        "grade": 3,
+        "prompt": "Hasil perkalian 9 × 7 adalah ...",
+        "options": ["56", "62", "64", "63"],
+        "correctIndex": 3,
+        "hint": "Coba hitung 10 × 7 lalu dikurangi 7.",
+        "explanation": "10 × 7 = 70, lalu dikurangi 7 sehingga hasil dari 9 × 7 adalah 63."
+      },
+      {
+        "id": "math_sprint_09",
+        "gameId": "math_sprint",
+        "grade": 3,
+        "prompt": "Keliling persegi dengan panjang sisi 9 cm adalah ...",
+        "options": ["36 cm", "18 cm", "27 cm", "81 cm"],
+        "correctIndex": 0,
+        "hint": "Persegi memiliki 4 sisi yang sama panjang.",
+        "explanation": "Rumus keliling persegi adalah 4 × sisi, jadi 4 × 9 cm = 36 cm."
+      },
+      {
+        "id": "math_sprint_10",
+        "gameId": "math_sprint",
+        "grade": 4,
+        "prompt": "Hasil penjumlahan pecahan 1/2 + 1/4 adalah ...",
+        "options": ["2/6", "3/4", "1/4", "2/4"],
+        "correctIndex": 1,
+        "hint": "Samakan penyebutnya menjadi 4 terlebih dahulu.",
+        "explanation": "Ubah 1/2 menjadi 2/4, lalu jumlahkan 2/4 + 1/4 sehingga diperoleh 3/4."
+      },
+      {
+        "id": "math_sprint_11",
+        "gameId": "math_sprint",
+        "grade": 4,
+        "prompt": "Luas persegi panjang dengan panjang 12 cm dan lebar 5 cm adalah ...",
+        "options": ["34 cm²", "50 cm²", "60 cm²", "65 cm²"],
+        "correctIndex": 2,
+        "hint": "Kalikan panjang dengan lebar bangun tersebut.",
+        "explanation": "Luas persegi panjang = panjang × lebar = 12 cm × 5 cm = 60 cm²."
+      },
+      {
+        "id": "math_sprint_12",
+        "gameId": "math_sprint",
+        "grade": 4,
+        "prompt": "Faktor persekutuan terbesar (FPB) dari 12 dan 18 adalah ...",
+        "options": ["2", "3", "4", "6"],
+        "correctIndex": 3,
+        "hint": "Cari bilangan terbesar yang habis membagi 12 dan 18.",
+        "explanation": "Faktor 12: 1,2,3,4,6,12 dan faktor 18: 1,2,3,6,9,18; yang terbesar adalah 6."
+      },
+      {
+        "id": "math_sprint_13",
+        "gameId": "math_sprint",
+        "grade": 5,
+        "prompt": "Bilangan desimal 0,75 diubah ke pecahan paling sederhana menjadi ...",
+        "options": ["3/4", "2/3", "3/5", "4/5"],
+        "correctIndex": 0,
+        "hint": "Tulis dulu sebagai 75/100 lalu bagi dengan 25.",
+        "explanation": "0,75 = 75/100; jika pembilang dan penyebut dibagi 25 diperoleh 3/4."
+      },
+      {
+        "id": "math_sprint_14",
+        "gameId": "math_sprint",
+        "grade": 5,
+        "prompt": "Kelipatan persekutuan terkecil (KPK) dari 6 dan 8 adalah ...",
+        "options": ["12", "24", "18", "48"],
+        "correctIndex": 1,
+        "hint": "Daftarkan kelipatan 6 dan 8 hingga bertemu pertama kali.",
+        "explanation": "Kelipatan 6 (6,12,18,24) dan kelipatan 8 (8,16,24) bertemu paling kecil di 24."
+      },
+      {
+        "id": "math_sprint_15",
+        "gameId": "math_sprint",
+        "grade": 6,
+        "prompt": "Hasil dari 25% × 80 adalah ...",
+        "options": ["15", "16", "20", "25"],
+        "correctIndex": 2,
+        "hint": "25% nilainya sama dengan seperempat (1/4).",
+        "explanation": "25% = 1/4, sehingga 1/4 × 80 = 80 ÷ 4 = 20."
+      },
+      {
+        "id": "math_sprint_16",
+        "gameId": "math_sprint",
+        "grade": 6,
+        "prompt": "Volume kubus dengan panjang rusuk 5 cm adalah ...",
+        "options": ["25 cm³", "75 cm³", "100 cm³", "125 cm³"],
+        "correctIndex": 3,
+        "hint": "Kalikan panjang rusuk sebanyak tiga kali (s × s × s).",
+        "explanation": "Rumus volume kubus adalah rusuk pangkat tiga: 5 × 5 × 5 = 125 cm³."
+      }
+    ],
+    "ipas_chain": [
+      {
+        "id": "ipas_chain_01",
+        "gameId": "ipas_chain",
+        "grade": 1,
+        "prompt": "Bagian tumbuhan yang menyerap air dan mineral dari tanah adalah ...",
+        "options": ["akar", "daun", "bunga", "buah"],
+        "correctIndex": 0,
+        "hint": "Bagian ini tumbuh tersembunyi di dalam tanah.",
+        "explanation": "Akar berfungsi menopang tumbuhan serta menyerap air dan mineral dari dalam tanah."
+      },
+      {
+        "id": "ipas_chain_02",
+        "gameId": "ipas_chain",
+        "grade": 1,
+        "prompt": "Sumber cahaya dan panas utama bagi kehidupan di Bumi adalah ...",
+        "options": ["Bulan", "Matahari", "bintang jauh", "awan"],
+        "correctIndex": 1,
+        "hint": "Bersinar terang di langit pada siang hari.",
+        "explanation": "Matahari memancarkan cahaya dan panas utama yang menopang kehidupan di Bumi."
+      },
+      {
+        "id": "ipas_chain_03",
+        "gameId": "ipas_chain",
+        "grade": 1,
+        "prompt": "Hewan pemakan tumbuhan seperti sapi dan kambing disebut ...",
+        "options": ["karnivora", "omnivora", "herbivora", "dekomposer"],
+        "correctIndex": 2,
+        "hint": "Nama golongannya berasal dari kata herba (tumbuhan).",
+        "explanation": "Herbivora adalah kelompok hewan yang makanan utamanya berasal dari tumbuhan."
+      },
+      {
+        "id": "ipas_chain_04",
+        "gameId": "ipas_chain",
+        "grade": 2,
+        "prompt": "Perubahan wujud dari air cair menjadi es batu disebut ...",
+        "options": ["mencair", "menguap", "menyublim", "membeku"],
+        "correctIndex": 3,
+        "hint": "Terjadi saat air didinginkan di lemari es.",
+        "explanation": "Membeku adalah perubahan wujud benda cair menjadi padat karena melepas panas."
+      },
+      {
+        "id": "ipas_chain_05",
+        "gameId": "ipas_chain",
+        "grade": 2,
+        "prompt": "Di sawah Cimpon, tikus memakan padi lalu dimangsa ular. Peran tikus adalah ...",
+        "options": ["konsumen tingkat 1", "produsen", "konsumen tingkat 2", "pengurai"],
+        "correctIndex": 0,
+        "hint": "Hewan pertama yang memakan produsen (padi).",
+        "explanation": "Padi adalah produsen, sehingga tikus yang memakannya disebut konsumen tingkat 1."
+      },
+      {
+        "id": "ipas_chain_06",
+        "gameId": "ipas_chain",
+        "grade": 2,
+        "prompt": "Alat indra manusia yang berfungsi menerima rangsangan bunyi adalah ...",
+        "options": ["mata", "telinga", "hidung", "kulit"],
+        "correctIndex": 1,
+        "hint": "Terletak di sisi kanan dan kiri kepala.",
+        "explanation": "Telinga menangkap gelombang bunyi sehingga kita dapat mendengar suara di sekitar."
+      },
+      {
+        "id": "ipas_chain_07",
+        "gameId": "ipas_chain",
+        "grade": 3,
+        "prompt": "Perubahan energi saat kipas angin listrik menyala adalah ...",
+        "options": [
+          "listrik menjadi panas",
+          "kimia menjadi gerak",
+          "listrik menjadi gerak",
+          "cahaya menjadi bunyi"
+        ],
+        "correctIndex": 2,
+        "hint": "Baling-baling berputar setelah dihubungkan ke listrik.",
+        "explanation": "Kipas angin mengubah energi listrik menjadi energi gerak pada baling-balingnya."
+      },
+      {
+        "id": "ipas_chain_08",
+        "gameId": "ipas_chain",
+        "grade": 3,
+        "prompt": "Tahap ketiga pada metamorfosis sempurna kupu-kupu adalah ...",
+        "options": ["telur", "larva", "imago", "pupa"],
+        "correctIndex": 3,
+        "hint": "Sering disebut kepompong sebelum menjadi kupu-kupu.",
+        "explanation": "Urutan metamorfosis kupu-kupu adalah telur, larva (ulat), pupa (kepompong), lalu imago."
+      },
+      {
+        "id": "ipas_chain_09",
+        "gameId": "ipas_chain",
+        "grade": 3,
+        "prompt": "Proses tumbuhan hijau membuat makanan dengan bantuan cahaya disebut ...",
+        "options": ["fotosintesis", "respirasi", "penyerbukan", "adaptasi"],
+        "correctIndex": 0,
+        "hint": "Terjadi di daun yang mengandung klorofil.",
+        "explanation": "Fotosintesis mengubah air dan karbon dioksida menjadi glukosa dengan cahaya matahari."
+      },
+      {
+        "id": "ipas_chain_10",
+        "gameId": "ipas_chain",
+        "grade": 4,
+        "prompt": "Gaya yang menyebabkan bola jatuh kembali ke tanah adalah ...",
+        "options": ["gaya gesek", "gaya gravitasi", "gaya magnet", "gaya pegas"],
+        "correctIndex": 1,
+        "hint": "Gaya tarik bumi terhadap setiap benda bermassa.",
+        "explanation": "Gaya gravitasi Bumi menarik benda menuju pusat Bumi sehingga benda jatuh ke bawah."
+      },
+      {
+        "id": "ipas_chain_11",
+        "gameId": "ipas_chain",
+        "grade": 4,
+        "prompt": "Dalam ekosistem sawah Bantul, jamur dan bakteri berperan sebagai ...",
+        "options": ["produsen", "konsumen puncak", "pengurai", "herbivora"],
+        "correctIndex": 2,
+        "hint": "Menguraikan sisa makhluk hidup kembali ke tanah.",
+        "explanation": "Jamur dan bakteri bertindak sebagai pengurai yang mengembalikan zat hara ke tanah."
+      },
+      {
+        "id": "ipas_chain_12",
+        "gameId": "ipas_chain",
+        "grade": 4,
+        "prompt": "Perubahan wujud dari air mendidih menjadi uap air disebut ...",
+        "options": ["membeku", "mengembun", "mencair", "menguap"],
+        "correctIndex": 3,
+        "hint": "Terjadi saat air terus dipanaskan sampai titik didih.",
+        "explanation": "Menguap adalah perubahan wujud zat cair menjadi gas karena menyerap energi panas."
+      },
+      {
+        "id": "ipas_chain_13",
+        "gameId": "ipas_chain",
+        "grade": 5,
+        "prompt": "Organ pernapasan tempat pertukaran oksigen dan karbon dioksida adalah ...",
+        "options": ["paru-paru", "jantung", "lambung", "ginjal"],
+        "correctIndex": 0,
+        "hint": "Terlindung di dalam rongga dada manusia.",
+        "explanation": "Di alveolus paru-paru terjadi pertukaran oksigen (O2) dan karbon dioksida (CO2)."
+      },
+      {
+        "id": "ipas_chain_14",
+        "gameId": "ipas_chain",
+        "grade": 5,
+        "prompt": "Perpindahan panas melalui aliran air mendidih atau udara disebut ...",
+        "options": ["konduksi", "konveksi", "radiasi", "isolasi"],
+        "correctIndex": 1,
+        "hint": "Disertai perpindahan partikel zat perantaranya.",
+        "explanation": "Konveksi adalah perpindahan kalor yang disertai gerak zat perantara cair atau gas."
+      },
+      {
+        "id": "ipas_chain_15",
+        "gameId": "ipas_chain",
+        "grade": 6,
+        "prompt": "Planet yang letaknya paling dekat dengan Matahari adalah ...",
+        "options": ["Venus", "Mars", "Merkurius", "Bumi"],
+        "correctIndex": 2,
+        "hint": "Planet terkecil di urutan pertama tata surya.",
+        "explanation": "Merkurius adalah planet pertama dan terdekat dari Matahari dalam tata surya kita."
+      },
+      {
+        "id": "ipas_chain_16",
+        "gameId": "ipas_chain",
+        "grade": 6,
+        "prompt": "Rangkaian listrik bercabang agar lampu lain tetap menyala saat satu padam adalah ...",
+        "options": [
+          "rangkaian seri",
+          "rangkaian terbuka",
+          "rangkaian tunggal",
+          "rangkaian paralel"
+        ],
+        "correctIndex": 3,
+        "hint": "Banyak dipakai pada instalasi listrik di rumah.",
+        "explanation": "Rangkaian paralel memiliki jalur bercabang sehingga tiap lampu bekerja mandiri."
+      }
+    ],
+    "bind_spell": [
+      {
+        "id": "bind_spell_01",
+        "gameId": "bind_spell",
+        "grade": 1,
+        "prompt": "Penulisan kata baku yang tepat untuk tempat membeli obat adalah ...",
+        "options": ["apotek", "apotik", "apoteek", "apotheek"],
+        "correctIndex": 0,
+        "hint": "Huruf keempatnya adalah 't' dan kelimanya 'e'.",
+        "explanation": "Menurut KBBI, bentuk baku yang benar adalah apotek, bukan apotik."
+      },
+      {
+        "id": "bind_spell_02",
+        "gameId": "bind_spell",
+        "grade": 1,
+        "prompt": "Awal sebuah kalimat dalam Bahasa Indonesia harus ditulis dengan huruf ...",
+        "options": ["kecil", "kapital", "miring", "tebal"],
+        "correctIndex": 1,
+        "hint": "Disebut juga huruf besar di awal kalimat.",
+        "explanation": "Sesuai kaidah ejaan, huruf pertama pada awal kalimat wajib memakai huruf kapital."
+      },
+      {
+        "id": "bind_spell_03",
+        "gameId": "bind_spell",
+        "grade": 1,
+        "prompt": "Tanda baca yang tepat untuk mengakhiri kalimat tanya adalah ...",
+        "options": ["tanda titik (.)", "tanda seru (!)", "tanda tanya (?)", "tanda koma (,)"],
+        "correctIndex": 2,
+        "hint": "Dipakai pada kalimat seperti 'Siapa namamu...'",
+        "explanation": "Kalimat tanya selalu diakhiri dengan tanda tanya (?) agar maknanya jelas."
+      },
+      {
+        "id": "bind_spell_04",
+        "gameId": "bind_spell",
+        "grade": 2,
+        "prompt": "Penulisan kata baku untuk tempat menunggu bus yang benar adalah ...",
+        "options": ["halteh", "halt", "halté", "halte"],
+        "correctIndex": 3,
+        "hint": "Lima huruf tanpa tambahan huruf 'h' di akhir.",
+        "explanation": "Bentuk baku dalam Bahasa Indonesia adalah halte sesuai ejaan KBBI."
+      },
+      {
+        "id": "bind_spell_05",
+        "gameId": "bind_spell",
+        "grade": 2,
+        "prompt": "Sinonim (persamaan makna) dari kata 'rajin' adalah ...",
+        "options": ["tekun", "malas", "cepat", "ramai"],
+        "correctIndex": 0,
+        "hint": "Menggambarkan sikap sungguh-sungguh saat belajar.",
+        "explanation": "Kata tekun memiliki makna sepadan dengan rajin atau giat berusaha."
+      },
+      {
+        "id": "bind_spell_06",
+        "gameId": "bind_spell",
+        "grade": 2,
+        "prompt": "Antonim (lawan makna) dari kata 'luas' adalah ...",
+        "options": ["besar", "sempit", "panjang", "tinggi"],
+        "correctIndex": 1,
+        "hint": "Kebalikan dari ruangan yang lega dan lapang.",
+        "explanation": "Lawan kata atau antonim dari luas (lapang) dalam Bahasa Indonesia adalah sempit."
+      },
+      {
+        "id": "bind_spell_07",
+        "gameId": "bind_spell",
+        "grade": 3,
+        "prompt": "Penulisan kata depan 'di' yang benar terdapat pada kalimat ...",
+        "options": [
+          "Adik bermain dihalaman.",
+          "Buku itu di letakkan rapi.",
+          "Ibu memasak di dapur.",
+          "Lampu kamar di nyalakan."
+        ],
+        "correctIndex": 2,
+        "hint": "'di' sebagai penunjuk tempat harus ditulis terpisah.",
+        "explanation": "Kata depan 'di' pada 'di dapur' dipisah karena menunjukkan tempat berlangsungnya aksi."
+      },
+      {
+        "id": "bind_spell_08",
+        "gameId": "bind_spell",
+        "grade": 3,
+        "prompt": "Penulisan kata baku sesuai KBBI adalah ...",
+        "options": ["resiko", "nasehat", "aktifitas", "risiko"],
+        "correctIndex": 3,
+        "hint": "Huruf keduanya memakai 'i', bukan 'e'.",
+        "explanation": "Menurut KBBI, kata risiko baku sedangkan resiko, nasehat, dan aktifitas tidak baku."
+      },
+      {
+        "id": "bind_spell_09",
+        "gameId": "bind_spell",
+        "grade": 3,
+        "prompt": "Penulisan ejaan baku yang benar adalah ...",
+        "options": ["aktivitas", "aktifitas", "activitas", "aktipitas"],
+        "correctIndex": 0,
+        "hint": "Memakai huruf 'v', bukan 'f' atau 'p'.",
+        "explanation": "Bentuk baku menurut KBBI adalah aktivitas karena diserap dengan huruf konsonan v."
+      },
+      {
+        "id": "bind_spell_10",
+        "gameId": "bind_spell",
+        "grade": 4,
+        "prompt": "Penulisan kata baku untuk daftar rencana waktu kegiatan adalah ...",
+        "options": ["jadual", "jadwal", "jadwaal", "jatwal"],
+        "correctIndex": 1,
+        "hint": "Gunakan huruf 'w', bukan huruf vokal 'u'.",
+        "explanation": "Menurut KBBI, kata yang baku adalah jadwal (memakai huruf w setelah d)."
+      },
+      {
+        "id": "bind_spell_11",
+        "gameId": "bind_spell",
+        "grade": 4,
+        "prompt": "Bentuk baku dari kata tidak baku 'praktek' adalah ...",
+        "options": ["praktekan", "praktic", "praktik", "pratik"],
+        "correctIndex": 2,
+        "hint": "Suku kata terakhir memakai vokal 'i'.",
+        "explanation": "Bentuk baku sesuai KBBI adalah praktik, bukan praktek yang sering dipakai secara lisan."
+      },
+      {
+        "id": "bind_spell_12",
+        "gameId": "bind_spell",
+        "grade": 4,
+        "prompt": "Ciri utama dari sebuah kalimat efektif adalah ...",
+        "options": [
+          "selalu sangat panjang",
+          "mengulang kata yang sama",
+          "memakai banyak bahasa asing",
+          "jelas, padat, dan sesuai kaidah"
+        ],
+        "correctIndex": 3,
+        "hint": "Mudah dipahami pembaca tanpa pemborosan kata.",
+        "explanation": "Kalimat efektif menyampaikan gagasan secara jelas, hemat kata, dan sesuai kaidah EYD."
+      },
+      {
+        "id": "bind_spell_13",
+        "gameId": "bind_spell",
+        "grade": 5,
+        "prompt": "Penulisan kata baku yang benar menurut KBBI adalah ...",
+        "options": ["nasihat", "nasehat", "nasiaht", "naséhat"],
+        "correctIndex": 0,
+        "hint": "Gunakan huruf 'i' pada suku kata kedua.",
+        "explanation": "Dalam KBBI, bentuk baku yang tepat adalah nasihat sehingga penulisannya memakai i."
+      },
+      {
+        "id": "bind_spell_14",
+        "gameId": "bind_spell",
+        "grade": 5,
+        "prompt": "Ide pokok atau gagasan utama sebuah paragraf umumnya terdapat pada ...",
+        "options": [
+          "kalimat penutup saja",
+          "kalimat utama",
+          "daftar pustaka",
+          "catatan kaki"
+        ],
+        "correctIndex": 1,
+        "hint": "Kalimat yang dijelaskan oleh kalimat-kalimat penjelas.",
+        "explanation": "Ide pokok paragraf tercantum dalam kalimat utama, lalu didukung kalimat penjelas."
+      },
+      {
+        "id": "bind_spell_15",
+        "gameId": "bind_spell",
+        "grade": 6,
+        "prompt": "Penulisan huruf kapital yang tepat terdapat pada kalimat ...",
+        "options": [
+          "kami tinggal di kabupaten bantul.",
+          "Saya belajar di sd negeri cimpon.",
+          "Sinta mengunjungi Pantai Parangtritis.",
+          "hari senin kami upacara bendera."
+        ],
+        "correctIndex": 2,
+        "hint": "Nama diri, awal kalimat, dan nama tempat ditulis kapital.",
+        "explanation": "Nama orang dan nama tempat wisata Pantai Parangtritis tepat ditulis dengan huruf kapital."
+      },
+      {
+        "id": "bind_spell_16",
+        "gameId": "bind_spell",
+        "grade": 6,
+        "prompt": "Pasangan penulisan kata baku yang tepat adalah ...",
+        "options": [
+          "ijasah dan analisa",
+          "ijazah dan analisa",
+          "ijasah dan analisis",
+          "ijazah dan analisis"
+        ],
+        "correctIndex": 3,
+        "hint": "Pilih huruf 'z' pada kata pertama dan '-sis' di kata kedua.",
+        "explanation": "Bentuk baku dalam KBBI adalah ijazah (pakai z) dan analisis (berakhiran -sis)."
+      }
+    ]
+  }
+}

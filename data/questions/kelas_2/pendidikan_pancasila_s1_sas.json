@@ -363,7 +363,7 @@
       "id": "k2_ppkn_s1_sas_020",
       "topic": "Manfaat Mematuhi Aturan",
       "difficulty": "medium",
-      "prompt": "Jika semua anggota keluarga mematuhi aturan di rumah, suasana rumah akan menjadi ...",
+      "prompt": "Manfaat yang dirasakan ketika ayah, ibu, dan anak sama-sama menaati aturan di rumah adalah suasana rumah menjadi ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -374,7 +374,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Aturan yang dipatuhi bersama menciptakan keharmonisan dan kenyamanan di rumah.",
+      "explanation": "Mematuhi aturan bersama membuat setiap anggota keluarga hidup rukun, damai, dan nyaman di rumah.",
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {

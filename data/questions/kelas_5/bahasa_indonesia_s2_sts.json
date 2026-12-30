@@ -93,36 +93,36 @@
       "id": "k5_bind_s2_sts_005",
       "topic": "Fakta dan Opini",
       "difficulty": "easy",
-      "prompt": "Kalimat berikut yang merupakan FAKTA adalah ...",
+      "prompt": "Saat menulis berita sekolah, seorang siswa harus memisahkan kenyataan dari pendapat pribadi. Kalimat di bawah ini yang dapat dibuktikan kebenarannya (fakta) adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Menurutku, soto adalah makanan paling lezat di dunia.",
-        "Indonesia merdeka pada tanggal 17 Agustus 1945.",
-        "Pantai Parangtritis tampak sangat menawan dibandingkan pantai lain.",
-        "Besok mungkin seluruh kota akan diguyur hujan deras."
+        "Pelajaran olahraga adalah kegiatan paling seru bagi seluruh siswa.",
+        "Bendera negara Indonesia berwarna merah di bagian atas dan putih di bagian bawah.",
+        "Sepertinya lomba kebersihan kelas minggu depan akan berjalan sangat meriah.",
+        "Taman sekolah kita jauh lebih indah dibandingkan taman di kota besar."
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Fakta adalah pernyataan yang terbukti kebenarannya dan tidak terbantahkan, seperti tanggal kemerdekaan Indonesia.",
+      "explanation": "Warna bendera Indonesia (merah di atas, putih di bawah) merupakan kenyataan objektif yang dapat dibuktikan oleh siapa pun, sehingga termasuk fakta.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
     },
     {
       "id": "k5_bind_s2_sts_006",
       "topic": "Fakta dan Opini",
       "difficulty": "medium",
-      "prompt": "Kalimat berikut yang merupakan OPINI (pendapat) adalah ...",
+      "prompt": "Dalam diskusi kelompok, siswa perlu membedakan informasi pasti dengan pandangan pribadi. Di antara pernyataan berikut, manakah yang masih berupa penilaian atau opini pribadi?",
       "image_ref": null,
       "image_alt": null,
       "options": [
         "Ibu kota Daerah Istimewa Yogyakarta adalah Kota Yogyakarta.",
         "Satu minggu terdiri atas tujuh hari.",
-        "Pelajaran Matematika lebih mudah daripada Bahasa Indonesia.",
+        "Pelajaran Matematika lebih mudah dipahami daripada Bahasa Indonesia.",
         "Gunung Merapi terletak di perbatasan DIY dan Jawa Tengah."
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Opini berisi pendapat atau penilaian pribadi yang bisa berbeda-beda bagi setiap orang.",
+      "explanation": "Opini berisi pendapat atau penilaian pribadi yang kebenarannya belum tentu sama bagi setiap orang, misalnya anggapan pelajaran tertentu lebih mudah.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 2 DIY"
     },
     {

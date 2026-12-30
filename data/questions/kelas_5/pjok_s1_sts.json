@@ -327,7 +327,7 @@
       "id": "k5_pjok_s1_sts_018",
       "topic": "Kebugaran Jasmani",
       "difficulty": "medium",
-      "prompt": "Setelah selesai berolahraga berat, kita sebaiknya melakukan gerakan ...",
+      "prompt": "Usai berlari mengelilingi lapangan dalam pelajaran PJOK, denyut jantung siswa meningkat cepat. Agar detak jantung kembali normal secara bertahap dan otot tidak kaku, aktivitas yang perlu dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -338,7 +338,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Pendinginan membantu menurunkan denyut jantung secara bertahap dan merilekskan otot.",
+      "explanation": "Pendinginan (cooling down) seperti jalan santai dan peregangan ringan membantu menurunkan denyut jantung secara bertahap serta merilekskan otot.",
       "source_note": "Adaptasi kisi-kisi PJOK Kelas 5 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

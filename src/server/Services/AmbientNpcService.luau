@@ -12,6 +12,13 @@ local STUDS_PER_METER = Config.STUDS_PER_METER
 local ROAD_Y = Config.ROAD_ELEVATION_M * STUDS_PER_METER
 local FOLDER_NAME = "AmbientNPCs"
 
+-- Unlinked background citizens replaced by NpcLifeService when v5 is enabled.
+-- Dialog/prompt-anchored role NPCs stay active for InteractiveHighlightService.
+local V5_GATED_CITIZENS: { [string]: boolean } = table.freeze({
+	Warga_SuroGarage = true,
+	Warga_MieAyamMerapi = true,
+})
+
 local SKIN_TONES = {
 	Color3.fromRGB(224, 182, 146),
 	Color3.fromRGB(209, 163, 125),
@@ -532,8 +539,11 @@ function AmbientNpcService.start(mapRoot: Folder): Folder
 	folder.Name = FOLDER_NAME
 	folder.Parent = mapRoot
 
+	local skipCitizens = Config.NPC_LIFE_V5_ENABLED == true
 	for _, spec in ipairs(AMBIENT_NPCS) do
-		buildNpc(folder, mapRoot, spec)
+		if not (skipCitizens and V5_GATED_CITIZENS[spec.name]) then
+			buildNpc(folder, mapRoot, spec)
+		end
 	end
 
 	return folder

@@ -57,7 +57,7 @@
       "id": "k3_sbdp_s1_sts_003",
       "topic": "Seni Rupa dan Warna",
       "difficulty": "easy",
-      "prompt": "Garis yang bentuknya naik turun seperti ombak di laut disebut garis ...",
+      "prompt": "Saat menggambar permukaan air laut atau bukit yang berlekuk naik turun, jenis garis yang digunakan adalah garis ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -68,7 +68,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Garis bergelombang memiliki lekukan naik turun menyerupai riak air atau ombak.",
+      "explanation": "Garis bergelombang memiliki bentuk melengkung naik turun menyerupai riak air atau ombak di laut.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
@@ -129,7 +129,7 @@
       "id": "k3_sbdp_s1_sts_007",
       "topic": "Seni Musik",
       "difficulty": "easy",
-      "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
+      "prompt": "Pada pelajaran seni musik, contoh alat musik melodis yang dibunyikan dengan embusan napas atau ditiup adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -140,7 +140,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Suling atau rekorder menghasilkan bunyi ketika ditiup.",
+      "explanation": "Suling atau rekorder termasuk alat musik tiup melodis yang menghasilkan nada saat ditiup.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

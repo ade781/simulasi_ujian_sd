@@ -35,6 +35,23 @@ local KNOWN_NPC_NAMES: { [string]: boolean } = table.freeze({
 	Warga_MieAyamMerapi = true,
 	Pembina_Upacara_Pramuka = true,
 	Guru_Olahraga = true,
+	Petugas_Perpus = true,
+	Guru_Kelas = true,
+	Penjaga_Sekolah = true,
+})
+
+local MODEL_NAME_TO_DIALOG_NPC_ID: { [string]: string } = table.freeze({
+	GuruPiket = "kepala_sekolah",
+	Ibu_Kantin = "ibu_kantin",
+	Marbot_MasjidDarussalam = "penjaga_masjid",
+	Pekerja_Proyek_01 = "mandor_proyek",
+	Pekerja_Proyek_02 = "mandor_proyek",
+	Warga_NanaPancing = "pemilik_nana_pancing",
+	Pembina_Upacara_Pramuka = "pembina_pramuka",
+	Guru_Olahraga = "guru_olahraga",
+	Petugas_Perpus = "petugas_perpus",
+	Guru_Kelas = "guru_kelas",
+	Penjaga_Sekolah = "penjaga_sekolah",
 })
 
 export type TaggedCount = {
@@ -66,19 +83,33 @@ local function isNonEmptyString(value: any): boolean
 	return type(value) == "string" and value ~= ""
 end
 
+local function mapModelNameToDialogNpcId(name: string): string?
+	local mapped = MODEL_NAME_TO_DIALOG_NPC_ID[name]
+	if mapped ~= nil then
+		return mapped
+	end
+	if string.match(name, "^Teacher_K%d+$") ~= nil then
+		return "guru_kelas"
+	end
+	return nil
+end
+
 local function resolveNpcId(inst: Instance, explicitNpcId: string?): string
 	if isNonEmptyString(explicitNpcId) then
-		return explicitNpcId :: string
+		local explicit = explicitNpcId :: string
+		return mapModelNameToDialogNpcId(explicit) or explicit
 	end
 	local attrNpcId = inst:GetAttribute("NpcId")
 	if isNonEmptyString(attrNpcId) then
-		return attrNpcId :: string
+		local attr = attrNpcId :: string
+		return mapModelNameToDialogNpcId(attr) or attr
 	end
 	local attrDialogId = inst:GetAttribute("DialogNpcId")
 	if isNonEmptyString(attrDialogId) then
-		return attrDialogId :: string
+		local dialogId = attrDialogId :: string
+		return mapModelNameToDialogNpcId(dialogId) or dialogId
 	end
-	return inst.Name
+	return mapModelNameToDialogNpcId(inst.Name) or inst.Name
 end
 
 local function getNpcDisplayName(inst: Instance, npcId: string): string
@@ -113,7 +144,11 @@ end
 local function ensureDialogPrompt(inst: Instance, npcId: string): ()
 	local existing = inst:FindFirstChild(PROMPT_NAME, true)
 	if existing and existing:IsA("ProximityPrompt") then
-		if not isNonEmptyString(existing:GetAttribute("NpcId")) then
+		local existingId = existing:GetAttribute("NpcId")
+		if
+			not isNonEmptyString(existingId)
+			or mapModelNameToDialogNpcId(existingId :: string) ~= nil
+		then
 			existing:SetAttribute("NpcId", npcId)
 		end
 		return

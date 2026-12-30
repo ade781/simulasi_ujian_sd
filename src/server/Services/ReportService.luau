@@ -69,6 +69,8 @@ local MAX_TEXT_SCALE = 1.35
 local MASTER_SCORE_THRESHOLD = 80
 local PERFECT_SCORE_THRESHOLD = 100
 local DEFAULT_WEAK_TOPICS_LIMIT = 5
+local MAX_VISITED_LANDMARKS = 32
+local REMOTE_COOLDOWN_SECONDS = 0.4
 
 local dataStore: DataStore? = nil
 local useMemoryFallback = false
@@ -83,6 +85,22 @@ local lastSaveAt: { [number]: number } = {}
 local flushScheduled: { [number]: boolean } = {}
 local saving: { [number]: boolean } = {}
 local loading: { [number]: boolean } = {}
+local lastRemoteInvokeAt: { [number]: { [string]: number } } = {}
+
+local function allowRemoteInvoke(userId: number, actionKey: string): boolean
+	local now = os.clock()
+	local userMap = lastRemoteInvokeAt[userId]
+	if userMap == nil then
+		userMap = {}
+		lastRemoteInvokeAt[userId] = userMap
+	end
+	local lastAt = userMap[actionKey]
+	if lastAt ~= nil and (now - lastAt) < REMOTE_COOLDOWN_SECONDS then
+		return false
+	end
+	userMap[actionKey] = now
+	return true
+end
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -260,7 +278,7 @@ local function sanitizeBestScore(raw: any): Types.BestScoreEntry?
 		or not isFiniteNumber(raw.semester)
 		or type(raw.subject) ~= "string"
 		or (raw.examType ~= "sts" and raw.examType ~= "sas" and raw.examType ~= "aspd_tka")
-		or (raw.mode ~= "quick" and raw.mode ~= "real")
+		or (raw.mode ~= "quick" and raw.mode ~= "quick_5" and raw.mode ~= "real")
 		or not isFiniteNumber(raw.score)
 		or not isFiniteNumber(raw.correctCount)
 		or not isFiniteNumber(raw.totalCount)
@@ -385,9 +403,14 @@ local function sanitizeExploration(raw: any): ExplorationState
 	end
 
 	if type(raw.visitedLandmarks) == "table" then
+		local count = 0
 		for landmarkId, visited in pairs(raw.visitedLandmarks) do
+			if count >= MAX_VISITED_LANDMARKS then
+				break
+			end
 			if type(landmarkId) == "string" and #landmarkId > 0 and visited == true then
 				state.visitedLandmarks[landmarkId] = true
+				count += 1
 			end
 		end
 	end
@@ -442,9 +465,19 @@ local function mergeExploration(existingRaw: any, snapshot: ExplorationState): E
 	local existing = sanitizeExploration(existingRaw)
 	local merged = copyExploration(snapshot)
 
-	for landmarkId, visited in pairs(existing.visitedLandmarks) do
+	local visitedCount = 0
+	for _, visited in pairs(merged.visitedLandmarks) do
 		if visited == true then
+			visitedCount += 1
+		end
+	end
+	for landmarkId, visited in pairs(existing.visitedLandmarks) do
+		if visitedCount >= MAX_VISITED_LANDMARKS then
+			break
+		end
+		if visited == true and merged.visitedLandmarks[landmarkId] ~= true then
 			merged.visitedLandmarks[landmarkId] = true
+			visitedCount += 1
 		end
 	end
 	if existing.dailyCompleted then
@@ -880,6 +913,16 @@ function ReportService.recordLandmarkVisit(userId: number, landmarkId: string): 
 		return false
 	end
 
+	local visitedCount = 0
+	for _, visited in pairs(state.visitedLandmarks) do
+		if visited == true then
+			visitedCount += 1
+		end
+	end
+	if visitedCount >= MAX_VISITED_LANDMARKS then
+		return false
+	end
+
 	state.visitedLandmarks[landmarkId] = true
 	if cache[userId] ~= nil then
 		dirty[userId] = true
@@ -1121,6 +1164,7 @@ local function onPlayerRemoving(player: Player): ()
 	lastSaveAt[userId] = nil
 	flushScheduled[userId] = nil
 	loading[userId] = nil
+	lastRemoteInvokeAt[userId] = nil
 end
 
 local function onBindToClose(): ()
@@ -1169,10 +1213,16 @@ function ReportService.init(remotes: any): ()
 	end
 
 	remotes.GetReport.OnServerInvoke = function(player: Player)
+		if not allowRemoteInvoke(player.UserId, "GetReport") then
+			return nil
+		end
 		return ReportService.getSaveData(player)
 	end
 
 	remotes.SavePreferences.OnServerInvoke = function(player: Player, prefs: any)
+		if not allowRemoteInvoke(player.UserId, "SavePreferences") then
+			return false, table.clone(ensureCache(player.UserId).preferences)
+		end
 		return ReportService.savePreferences(player, prefs)
 	end
 end

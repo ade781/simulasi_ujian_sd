@@ -327,18 +327,18 @@
       "id": "k6_bind_s2_sas_018",
       "topic": "Fakta vs Opini",
       "difficulty": "easy",
-      "prompt": "Kalimat berikut yang merupakan fakta adalah ...",
+      "prompt": "Dalam menyusun teks argumentasi yang meyakinkan, penulis perlu menyertakan data nyata. Manakah kalimat berikut yang bersifat objektif dan teruji kebenarannya?",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Esai adalah jenis tulisan yang paling sulit dibuat.",
-        "Indonesia memproklamasikan kemerdekaannya pada 17 Agustus 1945.",
-        "Buku cerita itu sangat membosankan bagi semua anak.",
-        "Hari ini pasti akan menjadi hari terbaik sepanjang tahun."
+        "Esai adalah jenis tulisan yang paling sulit dibuat oleh pelajar SD.",
+        "Candi Borobudur terletak di Kabupaten Magelang, Provinsi Jawa Tengah.",
+        "Buku cerita itu terasa sangat membosankan bagi semua pembacanya.",
+        "Tahun ini pasti akan menjadi tahun terbaik sepanjang hidup kita."
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Tanggal proklamasi kemerdekaan Indonesia merupakan peristiwa sejarah yang pasti dan dapat dibuktikan.",
+      "explanation": "Letak geografis Candi Borobudur di Kabupaten Magelang, Jawa Tengah, dapat diverifikasi kebenarannya secara objektif sehingga merupakan fakta, bukan opini.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 2 Kurikulum Merdeka (Bantul, DIY)"
     },
     {

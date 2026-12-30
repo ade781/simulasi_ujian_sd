@@ -32,6 +32,7 @@ type StoredQuestData = {
 	dayKey: string,
 	weekKey: string,
 	states: { [string]: RawQuestEntry },
+	completedSecrets: { [string]: boolean }?,
 }
 
 local PERSISTENCE_NAMESPACE = "quests_v4"
@@ -606,36 +607,46 @@ local function sanitizeQuestDef(raw: any): Types.QuestDef?
 	}
 end
 
+local function decodeDataInstance(inst: Instance?): any?
+	if inst == nil then
+		return nil
+	end
+	if inst:IsA("ModuleScript") then
+		local ok, decoded = pcall(require, inst)
+		if ok and type(decoded) == "table" then
+			return decoded
+		end
+	elseif inst:IsA("StringValue") and #inst.Value > 0 then
+		local ok, decoded = pcall(HttpService.JSONDecode, HttpService, inst.Value)
+		if ok and type(decoded) == "table" then
+			return decoded
+		end
+	end
+	return nil
+end
+
 local function loadQuestDefinitions(): ()
 	local candidateDefs: { Types.QuestDef }? = nil
 	local questsData = ServerStorage:FindFirstChild("QuestsData")
-	local jsonText: string? = nil
-
-	if questsData ~= nil and questsData:IsA("StringValue") then
-		jsonText = questsData.Value
-	elseif questsData ~= nil and questsData:IsA("Folder") then
-		local child = questsData:FindFirstChild("quests_v4")
-		if child ~= nil and child:IsA("StringValue") then
-			jsonText = child.Value
-		end
+	local target: Instance? = questsData
+	if questsData ~= nil and questsData:IsA("Folder") then
+		target = questsData:FindFirstChild("quests_v4")
 	end
 
-	if jsonText ~= nil and #jsonText > 0 then
-		local ok, decoded = pcall(HttpService.JSONDecode, HttpService, jsonText)
-		if ok and type(decoded) == "table" then
-			local list = if type(decoded.quests) == "table" then decoded.quests else decoded
-			local parsed: { Types.QuestDef } = {}
-			local seen: { [string]: boolean } = {}
-			for _, rawDef in ipairs(list) do
-				local def = sanitizeQuestDef(rawDef)
-				if def ~= nil and not seen[def.id] then
-					seen[def.id] = true
-					table.insert(parsed, def)
-				end
+	local decoded = decodeDataInstance(target)
+	if type(decoded) == "table" then
+		local list = if type(decoded.quests) == "table" then decoded.quests else decoded
+		local parsed: { Types.QuestDef } = {}
+		local seen: { [string]: boolean } = {}
+		for _, rawDef in ipairs(list) do
+			local def = sanitizeQuestDef(rawDef)
+			if def ~= nil and not seen[def.id] then
+				seen[def.id] = true
+				table.insert(parsed, def)
 			end
-			if #parsed > 0 then
-				candidateDefs = parsed
-			end
+		end
+		if #parsed > 0 then
+			candidateDefs = parsed
 		end
 	end
 
@@ -732,10 +743,26 @@ local function normalizeStoredData(raw: any): (StoredQuestData, boolean)
 		end
 	end
 
+	local completedSecrets: { [string]: boolean }? = nil
+	if type(raw) == "table" and type(raw.completedSecrets) == "table" then
+		local copy: { [string]: boolean } = {}
+		local count = 0
+		for missionId, done in pairs(raw.completedSecrets) do
+			if type(missionId) == "string" and #missionId > 0 and done == true then
+				copy[missionId] = true
+				count += 1
+			end
+		end
+		if count > 0 then
+			completedSecrets = copy
+		end
+	end
+
 	return {
 		dayKey = nowDay,
 		weekKey = nowWeek,
 		states = states,
+		completedSecrets = completedSecrets,
 	},
 		changed
 end
@@ -749,10 +776,21 @@ local function cloneStoredData(data: StoredQuestData): StoredQuestData
 			claimed = entry.claimed,
 		}
 	end
+	local secretsCopy: { [string]: boolean }? = nil
+	if data.completedSecrets ~= nil then
+		local map: { [string]: boolean } = {}
+		for missionId, done in pairs(data.completedSecrets) do
+			if done then
+				map[missionId] = true
+			end
+		end
+		secretsCopy = map
+	end
 	return {
 		dayKey = data.dayKey,
 		weekKey = data.weekKey,
 		states = statesCopy,
+		completedSecrets = secretsCopy,
 	}
 end
 
@@ -1208,6 +1246,31 @@ function QuestService.isQuestCompleted(userId: number, questId: string): boolean
 	local data = ensureUserLoaded(safeUserId)
 	local entry = data.states[questId]
 	return entry ~= nil and entry.completed == true
+end
+
+function QuestService.recordSecretCompleted(userId: number, missionId: string): boolean
+	local safeUserId = sanitizeUserId(userId)
+	if safeUserId == nil or type(missionId) ~= "string" or #missionId == 0 then
+		return false
+	end
+
+	local updated = updateStoredData(safeUserId, function(data: StoredQuestData)
+		local secrets = data.completedSecrets
+		if secrets == nil then
+			secrets = {}
+			data.completedSecrets = secrets
+		end
+		if secrets[missionId] == true then
+			return false, data
+		end
+		secrets[missionId] = true
+		return true, data
+	end)
+
+	if updated then
+		notifyStoryArc(safeUserId)
+	end
+	return updated
 end
 
 return QuestService

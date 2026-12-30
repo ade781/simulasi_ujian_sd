@@ -273,7 +273,7 @@
       "id": "k4_bind_s1_sts_015",
       "topic": "Huruf Kapital",
       "difficulty": "medium",
-      "prompt": "Penulisan huruf kapital yang tepat terdapat pada kalimat ...",
+      "prompt": "Cermati empat kalimat tentang rencana liburan sekolah berikut! Manakah kalimat yang menerapkan aturan huruf kapital dengan benar?",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -284,7 +284,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Huruf kapital dipakai di awal kalimat, nama hari (Minggu), dan nama geografis resmi (Pantai Parangtritis).",
+      "explanation": "Huruf kapital dipakai di awal kalimat, nama hari (Minggu), dan nama geografis resmi (Pantai Parangtritis), sedangkan kata \"hari\" ditulis huruf kecil.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
     },
     {
@@ -399,7 +399,7 @@
       "id": "k4_bind_s1_sts_022",
       "topic": "Antonim",
       "difficulty": "easy",
-      "prompt": "Lawan kata (antonim) dari kata \"hemat\" adalah ...",
+      "prompt": "Bacalah kalimat berikut: \"Siti selalu hidup hemat dengan menabung sisa uang jajannya setiap hari.\" Antonim dari kata yang menunjukkan sikap Siti tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -410,7 +410,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Hemat berarti cermat menggunakan sesuatu, sedangkan lawannya adalah boros (berlebih-lebihan).",
+      "explanation": "Hemat berarti berhati-hati dan cermat dalam memakai uang atau barang, sedangkan lawan katanya (antonim) adalah boros.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 4 Semester 1 DIY"
     },
     {

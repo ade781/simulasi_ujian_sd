@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -22,6 +23,13 @@ type EconomyServiceLike = {
 		stars: number,
 		reason: string?
 	) -> (boolean, string, Types.EconomyProfile?),
+	awardActivity: ((
+		userId: number,
+		activityId: string,
+		coins: number,
+		stars: number,
+		cooldownSeconds: number?
+	) -> Types.ActivityRewardResult)?,
 }
 
 export type BuyCosmeticResult = {
@@ -61,6 +69,8 @@ end
 local started = false
 local dataPersistenceService: DataPersistenceServiceLike? = nil
 local economyService: EconomyServiceLike? = nil
+local activePurchases: { [number]: boolean } = {}
+local removingConn: RBXScriptConnection? = nil
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -162,6 +172,39 @@ local function ensureProfileTables(profile: Types.ProfileV2): ()
 	end
 end
 
+local function refundCosmeticPurchase(
+	economy: EconomyServiceLike,
+	userId: number,
+	item: Config.CosmeticItemDef
+): (boolean, Types.EconomyProfile?)
+	local awardFn = economy.awardActivity
+	if awardFn == nil then
+		return false, nil
+	end
+	local ok, refundResult = pcall(
+		awardFn,
+		userId,
+		"refund_cosmetic_" .. item.id,
+		item.coinPrice,
+		item.starPrice,
+		nil
+	)
+	if ok and type(refundResult) == "table" and refundResult.ok then
+		return true, economy.getProfile(userId)
+	end
+	warn(
+		string.format(
+			"[CosmeticCatalogService] Gagal refund userId=%d item=%s (%d koin, %d bintang): %s",
+			userId,
+			item.id,
+			item.coinPrice,
+			item.starPrice,
+			tostring(if ok then refundResult and refundResult.message else refundResult)
+		)
+	)
+	return false, nil
+end
+
 local CosmeticCatalogService = {}
 
 function CosmeticCatalogService.start(): ()
@@ -169,6 +212,12 @@ function CosmeticCatalogService.start(): ()
 		return
 	end
 	started = true
+
+	if removingConn == nil then
+		removingConn = Players.PlayerRemoving:Connect(function(player: Player)
+			activePurchases[player.UserId] = nil
+		end)
+	end
 
 	if Config.LIVE_ROBUX_ENABLED ~= false then
 		warn(
@@ -246,106 +295,166 @@ function CosmeticCatalogService.buyCosmetic(
 		}
 	end
 
-	local currentProfile = dataService.getProfileV2(safeUserId)
-	local currentEconomy = economy.getProfile(safeUserId)
-	local ownedMap = if type(currentProfile.ownedCosmetics) == "table"
-		then currentProfile.ownedCosmetics
-		else {}
-
-	if ownedMap[item.id] == true then
+	if activePurchases[safeUserId] then
 		return {
-			ok = true,
-			message = string.format(
-				"%s sudah kamu miliki! Kamu bisa langsung memakainya.",
-				item.label
-			),
+			ok = false,
+			message = "Pembelian sebelumnya sedang diproses. Tunggu sebentar.",
 			cosmeticId = item.id,
-			profile = currentProfile,
-			economy = currentEconomy,
 		}
 	end
+	activePurchases[safeUserId] = true
 
-	if isFreeItem(item) then
-		if item.placeholder.futureRobuxPrice > 0 then
+	local flowOk, flowResult = pcall(function(): BuyCosmeticResult
+		local currentProfile = dataService.getProfileV2(safeUserId)
+		local currentEconomy = economy.getProfile(safeUserId)
+		local ownedMap = if type(currentProfile.ownedCosmetics) == "table"
+			then currentProfile.ownedCosmetics
+			else {}
+
+		if ownedMap[item.id] == true then
 			return {
-				ok = false,
-				message = "Pembelian Robux tidak aktif. Item ini belum tersedia untuk dibeli.",
+				ok = true,
+				message = string.format(
+					"%s sudah kamu miliki! Kamu bisa langsung memakainya.",
+					item.label
+				),
 				cosmeticId = item.id,
 				profile = currentProfile,
 				economy = currentEconomy,
 			}
 		end
 
+		if isFreeItem(item) then
+			if item.placeholder.futureRobuxPrice > 0 then
+				return {
+					ok = false,
+					message = "Pembelian Robux tidak aktif. Item ini belum tersedia untuk dibeli.",
+					cosmeticId = item.id,
+					profile = currentProfile,
+					economy = currentEconomy,
+				}
+			end
+
+			local savedOk, updatedProfile = dataService.updateProfileV2(
+				safeUserId,
+				function(profile: Types.ProfileV2): Types.ProfileV2
+					ensureProfileTables(profile)
+					if profile.ownedCosmetics[item.id] == true then
+						return profile
+					end
+					profile.ownedCosmetics[item.id] = true
+					return profile
+				end
+			)
+
+			return {
+				ok = savedOk,
+				message = if savedOk
+					then string.format("%s gratis dan sudah masuk ke koleksimu!", item.label)
+					else "Gagal menyimpan item gratis. Coba ulangi sebentar lagi.",
+				cosmeticId = item.id,
+				profile = updatedProfile,
+				economy = currentEconomy,
+			}
+		end
+
+		local paidOk, payMessage, updatedEconomy = economy.spendCurrency(
+			safeUserId,
+			item.coinPrice,
+			item.starPrice,
+			"cosmetic_" .. item.id
+		)
+		if not paidOk then
+			return {
+				ok = false,
+				message = if type(payMessage) == "string" and #payMessage > 0
+					then payMessage
+					else string.format(
+						"Koin atau Bintang Disiplin belum cukup untuk %s.",
+						item.label
+					),
+				cosmeticId = item.id,
+				profile = currentProfile,
+				economy = updatedEconomy or currentEconomy,
+			}
+		end
+
+		local alreadyOwnedDuringUpdate = false
 		local savedOk, updatedProfile = dataService.updateProfileV2(
 			safeUserId,
 			function(profile: Types.ProfileV2): Types.ProfileV2
 				ensureProfileTables(profile)
+				if profile.ownedCosmetics[item.id] == true then
+					alreadyOwnedDuringUpdate = true
+					return profile
+				end
+				alreadyOwnedDuringUpdate = false
 				profile.ownedCosmetics[item.id] = true
+				profile.equippedCosmetics[item.category] = item.id
+				if item.category == "theme" then
+					profile.lockerTheme = item.id
+				end
 				return profile
 			end
 		)
-
-		return {
-			ok = savedOk,
-			message = if savedOk
-				then string.format("%s gratis dan sudah masuk ke koleksimu!", item.label)
-				else "Gagal menyimpan item gratis. Coba ulangi sebentar lagi.",
-			cosmeticId = item.id,
-			profile = updatedProfile,
-			economy = currentEconomy,
-		}
-	end
-
-	local paidOk, payMessage, updatedEconomy = economy.spendCurrency(
-		safeUserId,
-		item.coinPrice,
-		item.starPrice,
-		"cosmetic_" .. item.id
-	)
-	if not paidOk then
-		return {
-			ok = false,
-			message = if type(payMessage) == "string" and #payMessage > 0
-				then payMessage
-				else string.format(
-					"Koin atau Bintang Disiplin belum cukup untuk %s.",
-					item.label
-				),
-			cosmeticId = item.id,
-			profile = currentProfile,
-			economy = updatedEconomy or currentEconomy,
-		}
-	end
-
-	local savedOk, updatedProfile = dataService.updateProfileV2(
-		safeUserId,
-		function(profile: Types.ProfileV2): Types.ProfileV2
-			ensureProfileTables(profile)
-			profile.ownedCosmetics[item.id] = true
-			profile.equippedCosmetics[item.category] = item.id
-			if item.category == "theme" then
-				profile.lockerTheme = item.id
-			end
-			return profile
+		if not savedOk then
+			local refunded, refundedEconomy = refundCosmeticPurchase(economy, safeUserId, item)
+			return {
+				ok = false,
+				message = if refunded
+					then "Gagal menyimpan kosmetik. Koin dan bintangmu sudah dikembalikan."
+					else "Pembayaran diterima, tetapi gagal menyimpan kosmetik. Coba buka ulang.",
+				cosmeticId = item.id,
+				profile = updatedProfile,
+				economy = refundedEconomy or updatedEconomy,
+			}
 		end
-	)
-	if not savedOk then
+		if alreadyOwnedDuringUpdate then
+			local refunded, refundedEconomy = refundCosmeticPurchase(economy, safeUserId, item)
+			return {
+				ok = refunded,
+				message = if refunded
+					then string.format(
+						"%s sudah kamu miliki! Pembayaran telah dikembalikan.",
+						item.label
+					)
+					else string.format(
+						"%s sudah kamu miliki, tetapi pengembalian dana gagal.",
+						item.label
+					),
+				cosmeticId = item.id,
+				profile = updatedProfile,
+				economy = refundedEconomy or updatedEconomy,
+			}
+		end
+
 		return {
-			ok = false,
-			message = "Pembayaran diterima, tetapi gagal menyimpan kosmetik. Coba buka ulang.",
+			ok = true,
+			message = string.format("Hore! %s berhasil dibeli dan langsung dipakai.", item.label),
 			cosmeticId = item.id,
 			profile = updatedProfile,
 			economy = updatedEconomy,
 		}
+	end)
+	activePurchases[safeUserId] = nil
+
+	if not flowOk then
+		warn(
+			string.format(
+				"[CosmeticCatalogService] Error buyCosmetic userId=%d item=%s: %s",
+				safeUserId,
+				item.id,
+				tostring(flowResult)
+			)
+		)
+		return {
+			ok = false,
+			message = "Terjadi kesalahan saat membeli kosmetik. Coba ulangi sebentar lagi.",
+			cosmeticId = item.id,
+		}
 	end
 
-	return {
-		ok = true,
-		message = string.format("Hore! %s berhasil dibeli dan langsung dipakai.", item.label),
-		cosmeticId = item.id,
-		profile = updatedProfile,
-		economy = updatedEconomy,
-	}
+	return flowResult
 end
 
 function CosmeticCatalogService.equipCosmetic(

@@ -31,6 +31,12 @@ local KEY_ALIASES: { [string]: string } = {
 	click = "ui_click",
 	open = "ui_click",
 	close = "ui_click",
+	rain_soft = "classroom_fan",
+	fish_bite = "pencil_tick",
+	fish_catch = "submit_success",
+	secret_found = "submit_success",
+	club_join = "bell_start",
+	minigame_combo = "pencil_tick",
 }
 
 local LEGACY_FALLBACK_KEYS: { [string]: string } = {
@@ -86,6 +92,12 @@ local SFX_VOLUMES: { [string]: number } = {
 	click = 0.40,
 	open = 0.40,
 	close = 0.35,
+	rain_soft = 0.25,
+	fish_bite = 0.60,
+	fish_catch = 0.70,
+	secret_found = 0.75,
+	club_join = 0.65,
+	minigame_combo = 0.55,
 }
 
 local SFX_KEYS: { string } = {
@@ -246,11 +258,12 @@ end
 
 function AudioController.playSfx(key: string): ()
 	local canonicalKey = KEY_ALIASES[key] or key
-	local sound =
-		getOrCreateSound(sfxSounds, canonicalKey, SFX_VOLUMES[canonicalKey] or 0.60, false)
+	local volume = SFX_VOLUMES[key] or SFX_VOLUMES[canonicalKey] or 0.60
+	local sound = getOrCreateSound(sfxSounds, canonicalKey, volume, false)
 	if sound == nil then
 		return
 	end
+	sound.Volume = volume
 	sound.TimePosition = 0
 	sound:Play()
 end

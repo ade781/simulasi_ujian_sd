@@ -10,12 +10,29 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local PROFILE_V2_NAMESPACE = "profile_v2"
-local PROFILE_V2_SCHEMA_VERSION = 2
+local PROFILE_V3_SCHEMA_VERSION = 3
 local DEFAULT_SCHEMA_VERSION = 1
 
 local LOCK_TTL_SECONDS = 120
+local MIN_SAVE_INTERVAL_SEC = 6
+local BIND_TO_CLOSE_TIMEOUT_SECONDS = 25
+local LOAD_WAIT_TIMEOUT_SECONDS = 5
 local MAX_RETRIES = 3
 local RETRY_BASE_SECONDS = 0.25
+
+local MAX_PROFILE_STRING_LENGTH = 64
+local MAX_LOCKER_DECOR_ENTRIES = 6
+local MAX_TROPHY_IDS = 24
+local MAX_UNIFORM_PRESETS = 4
+local MAX_SECRET_MISSIONS = 24
+local MAX_OWNED_RODS = 8
+local MAX_FISH_BAG_ENTRIES = 24
+local MAX_FISH_BAG_QTY = 100
+local MAX_ROD_TIER = 3
+local MAX_CLUB_PINS = 16
+local MAX_MINI_GAMES = 16
+local MAX_NPC_AFFINITY = 48
+local MAX_NPC_AFFINITY_VALUE = 100
 
 local DEFAULT_TITLE_ID = "siswa_baru"
 local DEFAULT_UNIFORM_ID = "merah_putih"
@@ -77,6 +94,11 @@ local storesByNamespace: { [string]: DataStore } = {}
 local cachesByNamespace: { [string]: { [number]: any } } = {}
 local dirtyByNamespace: { [string]: { [number]: boolean } } = {}
 local lockTokensByNamespace: { [string]: { [number]: string } } = {}
+local lastSaveAtByNamespace: { [string]: { [number]: number } } = {}
+local scheduledFlushByNamespace: { [string]: { [number]: boolean } } = {}
+local loadingByNamespace: { [string]: { [number]: boolean } } = {}
+local releasingUsers: { [number]: boolean } = {}
+local preReleaseFlushHooks: { (userId: number) -> () } = {}
 local memoryEnvelopesByNamespace: { [string]: { [number]: StoredEnvelope } } = {}
 
 local DataPersistenceService = {}
@@ -105,6 +127,85 @@ local function sanitizePositiveInt(value: any, fallback: number): number
 		return fallback
 	end
 	return math.floor(value)
+end
+
+local function sanitizeOptionalNonNegativeInt(value: any): number?
+	if not isFiniteNumber(value) or value < 0 then
+		return nil
+	end
+	return math.floor(value)
+end
+
+local function sanitizeClampedInt(
+	value: any,
+	minValue: number,
+	maxValue: number,
+	fallback: number
+): number
+	if not isFiniteNumber(value) then
+		return fallback
+	end
+	local floored = math.floor(value)
+	if floored < minValue then
+		return minValue
+	end
+	if floored > maxValue then
+		return maxValue
+	end
+	return floored
+end
+
+local function isValidProfileKey(value: any): boolean
+	return type(value) == "string" and value ~= "" and #value <= MAX_PROFILE_STRING_LENGTH
+end
+
+local function sanitizeStringList(raw: any, maxEntries: number): { string }
+	local out: { string } = {}
+	local seen: { [string]: boolean } = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	for _, entry in ipairs(raw) do
+		if #out >= maxEntries then
+			break
+		end
+		if isValidProfileKey(entry) and not seen[entry] then
+			seen[entry] = true
+			table.insert(out, entry)
+		end
+	end
+	return out
+end
+
+local function sanitizeMissionStatus(value: any): Types.SecretMissionStatus
+	if
+		value == "undiscovered"
+		or value == "active"
+		or value == "completed"
+		or value == "claimed"
+	then
+		return value
+	end
+	return "undiscovered"
+end
+
+local function sanitizeClubId(value: any): Types.ClubId?
+	if
+		value == "pramuka"
+		or value == "sains_mipa"
+		or value == "seni_karawitan"
+		or value == "olahraga"
+	then
+		return value
+	end
+	return nil
+end
+
+local function sanitizeClubRank(value: any): Types.ClubRankId
+	if value == "anggota" or value == "pengurus" or value == "kapten" then
+		return value
+	end
+	return "anggota"
 end
 
 local function deepClone(value: any, seen: { [any]: any }?): any
@@ -376,6 +477,21 @@ local function extractDataWithMigration(
 	if isEnvelope(raw) then
 		local data = deepClone(raw.data)
 		local version = sanitizePositiveInt(raw.schemaVersion, DEFAULT_SCHEMA_VERSION)
+		-- Upgrade v1/v2 envelopes to v3 on load so cache & DataStore share the new schema.
+		if migrateFn ~= nil and version < PROFILE_V3_SCHEMA_VERSION then
+			local ok, migrated = pcall(migrateFn, data)
+			if ok and migrated ~= nil then
+				return migrated, inferSchemaVersion(migrated, version)
+			end
+			warn(
+				string.format(
+					"[DataPersistenceService] Migrasi v%d gagal (%s). "
+						.. "Menggunakan data apa adanya.",
+					version,
+					tostring(migrated)
+				)
+			)
+		end
 		return data, version
 	end
 
@@ -383,7 +499,7 @@ local function extractDataWithMigration(
 	if migrateFn ~= nil then
 		local ok, migrated = pcall(migrateFn, legacyData)
 		if ok and migrated ~= nil then
-			return migrated, inferSchemaVersion(migrated, PROFILE_V2_SCHEMA_VERSION)
+			return migrated, inferSchemaVersion(migrated, PROFILE_V3_SCHEMA_VERSION)
 		end
 		warn(
 			string.format(
@@ -434,24 +550,14 @@ local function persistRecord(
 		namespace,
 		userId,
 		ownToken,
-		true,
-		function(existing: any, forceTakeover: boolean)
+		false,
+		function(existing: any, _forceTakeover: boolean)
 			local now = os.time()
-			if
-				not forceTakeover
-				and isEnvelope(existing)
-				and isLockHeldByOther(existing.lock, ownToken, now)
-			then
+			if isEnvelope(existing) and isLockHeldByOther(existing.lock, ownToken, now) then
 				return false, nil, nil
 			end
 
-			local nextLock: LockInfo? = nil
-			if not releaseLock then
-				nextLock = makeLock(ownToken, now)
-			elseif isEnvelope(existing) and isLockHeldByOther(existing.lock, ownToken, now) then
-				nextLock = existing.lock
-			end
-
+			local nextLock: LockInfo? = if releaseLock then nil else makeLock(ownToken, now)
 			local envelope: StoredEnvelope = {
 				data = clonedValue,
 				schemaVersion = schemaVersion,
@@ -471,13 +577,58 @@ local function persistRecord(
 		return true
 	end
 
+	if result.ok then
+		getNamespaceMap(lastSaveAtByNamespace, namespace)[userId] = os.clock()
+	end
 	return result.ok
+end
+
+local function scheduleLazyFlush(namespace: string, uid: number, delaySeconds: number): ()
+	local scheduledBucket = getNamespaceMap(scheduledFlushByNamespace, namespace)
+	if scheduledBucket[uid] then
+		return
+	end
+	scheduledBucket[uid] = true
+	task.delay(math.max(0.05, delaySeconds), function()
+		scheduledBucket[uid] = nil
+		local dirtyBucket = dirtyByNamespace[namespace]
+		local cacheBucket = cachesByNamespace[namespace]
+		if
+			dirtyBucket == nil
+			or cacheBucket == nil
+			or dirtyBucket[uid] ~= true
+			or cacheBucket[uid] == nil
+		then
+			return
+		end
+		local ok = persistRecord(namespace, uid, cacheBucket[uid], false)
+		if ok then
+			dirtyBucket[uid] = false
+		end
+	end)
 end
 
 local function flushUserInternal(userId: number, releaseLock: boolean, clearCache: boolean): ()
 	local uid = normalizeUserId(userId)
 	if uid == 0 then
 		return
+	end
+
+	if releaseLock then
+		releasingUsers[uid] = true
+		for _, hook in ipairs(preReleaseFlushHooks) do
+			local hookOk, hookErr = pcall(hook, uid)
+			if not hookOk then
+				warn(
+					string.format(
+						"[DataPersistenceService] Pre-release flush hook gagal (userId=%d): %s",
+						uid,
+						tostring(hookErr)
+					)
+				)
+			end
+		end
+		releasingUsers[uid] = nil
 	end
 
 	for namespace, cacheBucket in pairs(cachesByNamespace) do
@@ -502,21 +653,74 @@ local function flushUserInternal(userId: number, releaseLock: boolean, clearCach
 			if tokenBucket ~= nil then
 				tokenBucket[uid] = nil
 			end
+			local lastSaveBucket = lastSaveAtByNamespace[namespace]
+			if lastSaveBucket ~= nil then
+				lastSaveBucket[uid] = nil
+			end
+			local scheduledBucket = scheduledFlushByNamespace[namespace]
+			if scheduledBucket ~= nil then
+				scheduledBucket[uid] = nil
+			end
 		end
 	end
 end
 
 local function flushAllInternal(releaseLock: boolean): ()
-	local userIds: { [number]: boolean } = {}
+	local userIdList: { number } = {}
+	local seen: { [number]: boolean } = {}
 	for _, cacheBucket in pairs(cachesByNamespace) do
 		for uid in pairs(cacheBucket) do
-			userIds[uid] = true
+			if not seen[uid] then
+				seen[uid] = true
+				table.insert(userIdList, uid)
+			end
 		end
 	end
 
-	for uid in pairs(userIds) do
-		flushUserInternal(uid, releaseLock, false)
+	local total = #userIdList
+	if total == 0 then
+		return
 	end
+
+	local remaining = total
+	local deadline = os.clock() + BIND_TO_CLOSE_TIMEOUT_SECONDS
+	local allDone = false
+
+	for _, uid in ipairs(userIdList) do
+		task.spawn(function()
+			pcall(flushUserInternal, uid, releaseLock, false)
+			remaining -= 1
+			if remaining <= 0 then
+				allDone = true
+			end
+		end)
+	end
+
+	while not allDone and os.clock() < deadline do
+		task.wait(0.05)
+	end
+
+	if not allDone then
+		warn(
+			string.format(
+				"[DataPersistenceService] flushAll melewati batas waktu (%ds), %d pemain tersisa.",
+				BIND_TO_CLOSE_TIMEOUT_SECONDS,
+				remaining
+			)
+		)
+	end
+end
+
+function DataPersistenceService.registerPreReleaseFlush(fn: (userId: number) -> ()): ()
+	if type(fn) ~= "function" then
+		return
+	end
+	for _, existing in ipairs(preReleaseFlushHooks) do
+		if existing == fn then
+			return
+		end
+	end
+	table.insert(preReleaseFlushHooks, fn)
 end
 
 function DataPersistenceService.isUsingMemoryFallback(): boolean
@@ -557,66 +761,90 @@ function DataPersistenceService.load(
 		return deepClone(cachedBucket[uid])
 	end
 
-	local ownToken = getOrCreateLockToken(namespace, uid)
-
-	if useMemoryFallback or getStore(namespace) == nil then
-		local existing = getMemoryEnvelope(namespace, uid)
-		local loaded, schemaVersion = extractDataWithMigration(existing, defaultFactory, migrateFn)
-		setMemoryEnvelope(namespace, uid, {
-			data = loaded,
-			schemaVersion = schemaVersion,
-			lock = makeLock(ownToken, os.time()),
-		})
-		setCachedInternal(namespace, uid, loaded, false)
-		return deepClone(loaded)
+	local loadingBucket = getNamespaceMap(loadingByNamespace, namespace)
+	local waitDeadline = os.clock() + LOAD_WAIT_TIMEOUT_SECONDS
+	while loadingBucket[uid] == true and os.clock() < waitDeadline do
+		task.wait(0.05)
+		if cachedBucket[uid] ~= nil then
+			return deepClone(cachedBucket[uid])
+		end
+	end
+	if loadingBucket[uid] == true then
+		return deepClone(defaultFactory())
 	end
 
-	local result = runUpdateAsyncWithRetry(
-		namespace,
-		uid,
-		ownToken,
-		true,
-		function(existing: any, forceTakeover: boolean)
-			local now = os.time()
-			if
-				not forceTakeover
-				and isEnvelope(existing)
-				and isLockHeldByOther(existing.lock, ownToken, now)
-			then
-				return false, nil, nil
-			end
+	loadingBucket[uid] = true
+	local ok, loadedResult = pcall(function(): any
+		if cachedBucket[uid] ~= nil then
+			return deepClone(cachedBucket[uid])
+		end
 
+		local ownToken = getOrCreateLockToken(namespace, uid)
+
+		if useMemoryFallback or getStore(namespace) == nil then
+			local existing = getMemoryEnvelope(namespace, uid)
 			local loaded, schemaVersion =
 				extractDataWithMigration(existing, defaultFactory, migrateFn)
-			local nextEnvelope: StoredEnvelope = {
-				data = deepClone(loaded),
+			setMemoryEnvelope(namespace, uid, {
+				data = loaded,
 				schemaVersion = schemaVersion,
-				lock = makeLock(ownToken, now),
-			}
-			return true, nextEnvelope, loaded
+				lock = makeLock(ownToken, os.time()),
+			})
+			setCachedInternal(namespace, uid, loaded, false)
+			return deepClone(loaded)
 		end
-	)
 
-	if result.ok then
-		setCachedInternal(namespace, uid, result.value, false)
-		return deepClone(result.value)
+		local result = runUpdateAsyncWithRetry(
+			namespace,
+			uid,
+			ownToken,
+			false,
+			function(existing: any, _forceTakeover: boolean)
+				local now = os.time()
+				if isEnvelope(existing) and isLockHeldByOther(existing.lock, ownToken, now) then
+					return false, nil, nil
+				end
+
+				local loaded, schemaVersion =
+					extractDataWithMigration(existing, defaultFactory, migrateFn)
+				local nextEnvelope: StoredEnvelope = {
+					data = deepClone(loaded),
+					schemaVersion = schemaVersion,
+					lock = makeLock(ownToken, now),
+				}
+				return true, nextEnvelope, loaded
+			end
+		)
+
+		if result.ok then
+			getNamespaceMap(lastSaveAtByNamespace, namespace)[uid] = os.clock()
+			setCachedInternal(namespace, uid, result.value, false)
+			return deepClone(result.value)
+		end
+
+		if result.apiDisabled then
+			local existing = getMemoryEnvelope(namespace, uid)
+			local loaded, schemaVersion =
+				extractDataWithMigration(existing, defaultFactory, migrateFn)
+			setMemoryEnvelope(namespace, uid, {
+				data = loaded,
+				schemaVersion = schemaVersion,
+				lock = makeLock(ownToken, os.time()),
+			})
+			setCachedInternal(namespace, uid, loaded, false)
+			return deepClone(loaded)
+		end
+
+		local fallbackData = defaultFactory()
+		setCachedInternal(namespace, uid, fallbackData, true)
+		return deepClone(fallbackData)
+	end)
+	loadingBucket[uid] = nil
+
+	if not ok then
+		error(loadedResult, 0)
 	end
-
-	if result.apiDisabled then
-		local existing = getMemoryEnvelope(namespace, uid)
-		local loaded, schemaVersion = extractDataWithMigration(existing, defaultFactory, migrateFn)
-		setMemoryEnvelope(namespace, uid, {
-			data = loaded,
-			schemaVersion = schemaVersion,
-			lock = makeLock(ownToken, os.time()),
-		})
-		setCachedInternal(namespace, uid, loaded, false)
-		return deepClone(loaded)
-	end
-
-	local fallbackData = defaultFactory()
-	setCachedInternal(namespace, uid, fallbackData, true)
-	return deepClone(fallbackData)
+	return loadedResult
 end
 
 function DataPersistenceService.update(
@@ -658,14 +886,10 @@ function DataPersistenceService.update(
 		namespace,
 		uid,
 		ownToken,
-		true,
-		function(existing: any, forceTakeover: boolean)
+		false,
+		function(existing: any, _forceTakeover: boolean)
 			local now = os.time()
-			if
-				not forceTakeover
-				and isEnvelope(existing)
-				and isLockHeldByOther(existing.lock, ownToken, now)
-			then
+			if isEnvelope(existing) and isLockHeldByOther(existing.lock, ownToken, now) then
 				return false, nil, nil
 			end
 
@@ -692,6 +916,7 @@ function DataPersistenceService.update(
 	)
 
 	if result.ok then
+		getNamespaceMap(lastSaveAtByNamespace, namespace)[uid] = os.clock()
 		setCachedInternal(namespace, uid, result.value, false)
 		return true, deepClone(result.value)
 	end
@@ -715,6 +940,25 @@ end
 
 function DataPersistenceService.save(namespace: string, userId: number, value: any): boolean
 	local uid = normalizeUserId(userId)
+	if releasingUsers[uid] then
+		setCachedInternal(namespace, uid, value, true)
+		return true
+	end
+
+	local lastSaveBucket = getNamespaceMap(lastSaveAtByNamespace, namespace)
+	local lastSaveAt = lastSaveBucket[uid]
+	local now = os.clock()
+	if
+		not useMemoryFallback
+		and getStore(namespace) ~= nil
+		and lastSaveAt ~= nil
+		and (now - lastSaveAt) < MIN_SAVE_INTERVAL_SEC
+	then
+		setCachedInternal(namespace, uid, value, true)
+		scheduleLazyFlush(namespace, uid, MIN_SAVE_INTERVAL_SEC - (now - lastSaveAt))
+		return true
+	end
+
 	local ok = persistRecord(namespace, uid, value, false)
 	setCachedInternal(namespace, uid, value, not ok)
 	return ok
@@ -737,9 +981,9 @@ function DataPersistenceService.flushAll(): ()
 	flushAllInternal(false)
 end
 
-function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
+function DataPersistenceService.getDefaultProfileV3(): Types.ProfileV3
 	return {
-		schemaVersion = PROFILE_V2_SCHEMA_VERSION,
+		schemaVersion = PROFILE_V3_SCHEMA_VERSION,
 		xp = 0,
 		level = 1,
 		title = DEFAULT_TITLE_ID,
@@ -770,11 +1014,39 @@ function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
 		storyChapter = 1,
 		completedQuests = {},
 		updatedAt = os.time(),
+		secretMissions = {},
+		fishing = {
+			rodTier = 1,
+			ownedRods = {},
+			totalCaught = 0,
+			fishBag = {},
+			bestSpeciesId = nil,
+		},
+		club = {
+			clubId = nil,
+			joinedAt = 0,
+			lastSwitchAt = 0,
+			totalPoints = 0,
+			weeklyPoints = 0,
+			weekId = "",
+			rank = "anggota",
+			unlockedPins = {},
+		},
+		miniGames = {},
+		gotongRoyong = {
+			totalActions = 0,
+			eventsCompleted = 0,
+		},
+		npcAffinity = {},
 	}
 end
 
-function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
-	local defaults = DataPersistenceService.createDefaultProfileV2()
+function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
+	return DataPersistenceService.getDefaultProfileV3()
+end
+
+function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV3
+	local defaults = DataPersistenceService.getDefaultProfileV3()
 	if type(raw) ~= "table" then
 		return defaults
 	end
@@ -846,10 +1118,21 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 	end
 
 	local lockerDecor: { [string]: string } = {}
+	local decorCount = 0
 	if type(raw.lockerDecor) == "table" then
 		for slotKey, decorId in pairs(raw.lockerDecor) do
-			if type(slotKey) == "string" and type(decorId) == "string" and slotKey ~= "" then
+			if decorCount >= MAX_LOCKER_DECOR_ENTRIES then
+				break
+			end
+			if
+				type(slotKey) == "string"
+				and type(decorId) == "string"
+				and slotKey ~= ""
+				and #slotKey <= MAX_PROFILE_STRING_LENGTH
+				and #decorId <= MAX_PROFILE_STRING_LENGTH
+			then
 				lockerDecor[slotKey] = decorId
+				decorCount += 1
 			end
 		end
 	end
@@ -858,7 +1141,15 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 	local seenTrophies: { [string]: boolean } = {}
 	if type(raw.trophyIds) == "table" then
 		for _, trophyId in ipairs(raw.trophyIds) do
-			if type(trophyId) == "string" and trophyId ~= "" and not seenTrophies[trophyId] then
+			if #trophyIds >= MAX_TROPHY_IDS then
+				break
+			end
+			if
+				type(trophyId) == "string"
+				and trophyId ~= ""
+				and #trophyId <= MAX_PROFILE_STRING_LENGTH
+				and not seenTrophies[trophyId]
+			then
 				seenTrophies[trophyId] = true
 				table.insert(trophyIds, trophyId)
 			end
@@ -866,18 +1157,36 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 	end
 
 	local uniformPresets: { [string]: { uniformId: string, cosmetics: { [string]: string } } } = {}
+	local presetCount = 0
 	if type(raw.uniformPresets) == "table" then
 		for presetId, preset in pairs(raw.uniformPresets) do
-			if type(presetId) == "string" and presetId ~= "" and type(preset) == "table" then
+			if presetCount >= MAX_UNIFORM_PRESETS then
+				break
+			end
+			if
+				type(presetId) == "string"
+				and presetId ~= ""
+				and #presetId <= MAX_PROFILE_STRING_LENGTH
+				and type(preset) == "table"
+			then
 				local uniformId = DEFAULT_UNIFORM_ID
-				if type(preset.uniformId) == "string" and validUniformIds[preset.uniformId] then
+				if
+					type(preset.uniformId) == "string"
+					and #preset.uniformId <= MAX_PROFILE_STRING_LENGTH
+					and validUniformIds[preset.uniformId]
+				then
 					uniformId = preset.uniformId
 				end
 
 				local presetCosmetics: { [string]: string } = {}
 				if type(preset.cosmetics) == "table" then
 					for category, itemId in pairs(preset.cosmetics) do
-						if type(category) == "string" and type(itemId) == "string" then
+						if
+							type(category) == "string"
+							and type(itemId) == "string"
+							and #category <= MAX_PROFILE_STRING_LENGTH
+							and #itemId <= MAX_PROFILE_STRING_LENGTH
+						then
 							local def = cosmeticById[itemId]
 							if
 								def ~= nil
@@ -894,6 +1203,7 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 					uniformId = uniformId,
 					cosmetics = presetCosmetics,
 				}
+				presetCount += 1
 			end
 		end
 	end
@@ -907,8 +1217,93 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 		end
 	end
 
+	local secretMissions: {
+		[string]: {
+			status: Types.SecretMissionStatus,
+			progress: number,
+			discoveredAt: number?,
+			completedAt: number?,
+		},
+	} = {}
+	local missionCount = 0
+	if type(raw.secretMissions) == "table" then
+		for missionId, entry in pairs(raw.secretMissions) do
+			if missionCount >= MAX_SECRET_MISSIONS then
+				break
+			end
+			if isValidProfileKey(missionId) and type(entry) == "table" then
+				secretMissions[missionId] = {
+					status = sanitizeMissionStatus(entry.status),
+					progress = sanitizeNonNegativeInt(entry.progress, 0),
+					discoveredAt = sanitizeOptionalNonNegativeInt(entry.discoveredAt),
+					completedAt = sanitizeOptionalNonNegativeInt(entry.completedAt),
+				}
+				missionCount += 1
+			end
+		end
+	end
+
+	local rawFishing = if type(raw.fishing) == "table" then raw.fishing else {}
+	local fishBag: { [string]: number } = {}
+	local fishCount = 0
+	if type(rawFishing.fishBag) == "table" then
+		for speciesId, qty in pairs(rawFishing.fishBag) do
+			if fishCount >= MAX_FISH_BAG_ENTRIES then
+				break
+			end
+			if isValidProfileKey(speciesId) then
+				fishBag[speciesId] = sanitizeClampedInt(qty, 0, MAX_FISH_BAG_QTY, 0)
+				fishCount += 1
+			end
+		end
+	end
+	local bestSpeciesId: string? = if isValidProfileKey(rawFishing.bestSpeciesId)
+		then rawFishing.bestSpeciesId
+		else nil
+
+	local rawClub = if type(raw.club) == "table" then raw.club else {}
+	local clubWeekId = if isValidProfileKey(rawClub.weekId) then rawClub.weekId else ""
+
+	local miniGames: { [string]: Types.MiniGameStatsEntry } = {}
+	local miniGameCount = 0
+	if type(raw.miniGames) == "table" then
+		for gameId, stats in pairs(raw.miniGames) do
+			if miniGameCount >= MAX_MINI_GAMES then
+				break
+			end
+			if isValidProfileKey(gameId) and type(stats) == "table" then
+				local lastPlayedDay = if isValidProfileKey(stats.lastPlayedDay)
+					then stats.lastPlayedDay
+					else ""
+				miniGames[gameId] = {
+					bestScore = sanitizeNonNegativeInt(stats.bestScore, 0),
+					plays = sanitizeNonNegativeInt(stats.plays, 0),
+					lastPlayedDay = lastPlayedDay,
+					rewardsToday = sanitizeNonNegativeInt(stats.rewardsToday, 0),
+				}
+				miniGameCount += 1
+			end
+		end
+	end
+
+	local rawGotong = if type(raw.gotongRoyong) == "table" then raw.gotongRoyong else {}
+
+	local npcAffinity: { [string]: number } = {}
+	local affinityCount = 0
+	if type(raw.npcAffinity) == "table" then
+		for npcId, value in pairs(raw.npcAffinity) do
+			if affinityCount >= MAX_NPC_AFFINITY then
+				break
+			end
+			if isValidProfileKey(npcId) then
+				npcAffinity[npcId] = sanitizeClampedInt(value, 0, MAX_NPC_AFFINITY_VALUE, 0)
+				affinityCount += 1
+			end
+		end
+	end
+
 	return {
-		schemaVersion = PROFILE_V2_SCHEMA_VERSION,
+		schemaVersion = PROFILE_V3_SCHEMA_VERSION,
 		xp = sanitizeNonNegativeInt(raw.xp, 0),
 		level = level,
 		title = title,
@@ -929,27 +1324,37 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV2
 		storyChapter = sanitizePositiveInt(raw.storyChapter, 1),
 		completedQuests = completedQuests,
 		updatedAt = sanitizeNonNegativeInt(raw.updatedAt, os.time()),
+		secretMissions = secretMissions,
+		fishing = {
+			rodTier = sanitizeClampedInt(rawFishing.rodTier, 1, MAX_ROD_TIER, 1),
+			ownedRods = sanitizeStringList(rawFishing.ownedRods, MAX_OWNED_RODS),
+			totalCaught = sanitizeNonNegativeInt(rawFishing.totalCaught, 0),
+			fishBag = fishBag,
+			bestSpeciesId = bestSpeciesId,
+		},
+		club = {
+			clubId = sanitizeClubId(rawClub.clubId),
+			joinedAt = sanitizeNonNegativeInt(rawClub.joinedAt, 0),
+			lastSwitchAt = sanitizeNonNegativeInt(rawClub.lastSwitchAt, 0),
+			totalPoints = sanitizeNonNegativeInt(rawClub.totalPoints, 0),
+			weeklyPoints = sanitizeNonNegativeInt(rawClub.weeklyPoints, 0),
+			weekId = clubWeekId,
+			rank = sanitizeClubRank(rawClub.rank),
+			unlockedPins = sanitizeStringList(rawClub.unlockedPins, MAX_CLUB_PINS),
+		},
+		miniGames = miniGames,
+		gotongRoyong = {
+			totalActions = sanitizeNonNegativeInt(rawGotong.totalActions, 0),
+			eventsCompleted = sanitizeNonNegativeInt(rawGotong.eventsCompleted, 0),
+		},
+		npcAffinity = npcAffinity,
 	}
 end
 
-function DataPersistenceService.getProfileV2(userId: number): Types.ProfileV2
-	local raw = DataPersistenceService.load(
-		PROFILE_V2_NAMESPACE,
-		userId,
-		function()
-			return DataPersistenceService.createDefaultProfileV2()
-		end,
-		function(legacy: any)
-			return DataPersistenceService.sanitizeProfileV2(legacy)
-		end
-	)
-	return DataPersistenceService.sanitizeProfileV2(raw)
-end
-
-function DataPersistenceService.updateProfileV2(
+local function updateProfileRecord(
 	userId: number,
-	transformFn: (Types.ProfileV2) -> Types.ProfileV2
-): (boolean, Types.ProfileV2)
+	transformFn: (Types.ProfileV3) -> any
+): (boolean, Types.ProfileV3)
 	local ok, updated = DataPersistenceService.update(
 		PROFILE_V2_NAMESPACE,
 		userId,
@@ -962,6 +1367,36 @@ function DataPersistenceService.updateProfileV2(
 		end
 	)
 	return ok, DataPersistenceService.sanitizeProfileV2(updated)
+end
+
+function DataPersistenceService.getProfileV2(userId: number): Types.ProfileV2
+	local raw = DataPersistenceService.load(
+		PROFILE_V2_NAMESPACE,
+		userId,
+		function()
+			return DataPersistenceService.getDefaultProfileV3()
+		end,
+		function(legacy: any)
+			return DataPersistenceService.sanitizeProfileV2(legacy)
+		end
+	)
+	return DataPersistenceService.sanitizeProfileV2(raw)
+end
+
+function DataPersistenceService.updateProfileV2(
+	userId: number,
+	transformFn: (Types.ProfileV2) -> Types.ProfileV2
+): (boolean, Types.ProfileV2)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV3)
+		return transformFn(draft)
+	end)
+end
+
+function DataPersistenceService.updateProfileV3(
+	userId: number,
+	transformFn: (Types.ProfileV3) -> Types.ProfileV3
+): (boolean, Types.ProfileV3)
+	return updateProfileRecord(userId, transformFn)
 end
 
 return DataPersistenceService

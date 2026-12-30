@@ -201,7 +201,7 @@
       "id": "k3_bind_s2_sas_011",
       "topic": "Antonim",
       "difficulty": "easy",
-      "prompt": "Lawan kata dari \"tinggi\" adalah ...",
+      "prompt": "Pohon kelapa itu tumbuh menjulang tinggi, kebalikannya dari semak rumput di bawahnya yang tampak ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -212,7 +212,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Antonim (lawan kata) dari tinggi adalah rendah.",
+      "explanation": "Antonim atau lawan kata dari 'tinggi' dalam kalimat tersebut adalah 'rendah'.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 3 Semester 2 DIY"
     },
     {

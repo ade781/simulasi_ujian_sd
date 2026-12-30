@@ -39,7 +39,7 @@
       "id": "k6_sbdp_s2_sts_002",
       "topic": "Seni Tari - Pola Lantai",
       "difficulty": "easy",
-      "prompt": "Formasi penari yang berbaris lurus dari depan ke belakang disebut pola lantai ...",
+      "prompt": "Pada pembukaan pentas tari, enam penari berbaris satu per satu lurus memanjang ke belakang dari tepi depan panggung menuju tengah belakang. Pola lantai yang dibentuk oleh keenam penari tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -50,14 +50,14 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Pola lantai vertikal membentuk garis lurus memanjang dari depan ke belakang panggung.",
+      "explanation": "Formasi lurus memanjang dari depan ke belakang panggung disebut pola lantai vertikal, yang memberikan kesan sederhana namun kuat.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k6_sbdp_s2_sts_003",
       "topic": "Seni Tari - Pola Lantai",
       "difficulty": "easy",
-      "prompt": "Tari Kecak dari Bali terkenal menggunakan pola lantai berbentuk ...",
+      "prompt": "Puluhan penari pria duduk bersila sambil mengangkat tangan dan berseru \"cak-cak-cak\" mengelilingi pusat api obor dalam Tari Kecak asal Bali. Formasi tersebut membentuk pola lantai ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -68,7 +68,7 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Penari Kecak duduk melingkar mengelilingi pusat arena pertunjukan.",
+      "explanation": "Dalam Tari Kecak, para penari duduk melingkar mengelilingi tengah arena sehingga membentuk pola lantai melengkung berbentuk lingkaran.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 6 Semester 2 (STS) Kurikulum Merdeka"
     },
     {

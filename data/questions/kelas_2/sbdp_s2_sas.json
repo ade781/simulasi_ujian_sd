@@ -39,7 +39,7 @@
       "id": "k2_sbdp_s2_sas_002",
       "topic": "Alat Musik Tiup",
       "difficulty": "easy",
-      "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
+      "prompt": "Di antara alat musik berikut, yang menghasilkan bunyi dengan cara ditiup adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -50,7 +50,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Seruling atau rekorder menghasilkan suara merdu saat ditiup.",
+      "explanation": "Seruling atau rekorder termasuk alat musik tiup karena menghasilkan suara merdu ketika ditiup.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
@@ -363,7 +363,7 @@
       "id": "k2_sbdp_s2_sas_020",
       "topic": "Lagu Daerah",
       "difficulty": "medium",
-      "prompt": "Lagu 'Gundhul-gundhul Pacul' adalah lagu daerah yang berasal dari ...",
+      "prompt": "Tembang dolanan 'Gundhul-Gundhul Pacul' yang biasa dinyanyikan anak-anak berasal dari daerah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -374,7 +374,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Gundhul-gundhul Pacul adalah tembang dolanan berbahasa Jawa yang akrab di Jawa Tengah dan DIY.",
+      "explanation": "Gundhul-Gundhul Pacul adalah tembang dolanan berbahasa Jawa yang berasal dari Jawa Tengah dan DIY.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {

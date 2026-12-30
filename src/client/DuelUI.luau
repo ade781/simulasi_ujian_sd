@@ -7,8 +7,9 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
-local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+
+local CompetitionUIHelpers = require(script.Parent:WaitForChild("CompetitionUIHelpers"))
 
 type SfxCallback = (key: string) -> ()
 
@@ -27,58 +28,20 @@ local DEFAULT_GRADE = 4
 local DEFAULT_SUBJECT = "all"
 local DEFAULT_ROUND_SECONDS = 15
 
-local rawUi = (SchoolPalette :: any).UIv4
-local Colors = table.freeze({
-	PrimaryIndigo = if rawUi and rawUi.PrimaryIndigo
-		then rawUi.PrimaryIndigo
-		else Color3.fromRGB(67, 56, 202),
-	PrimaryIndigoDark = if rawUi and rawUi.PrimaryIndigoDark
-		then rawUi.PrimaryIndigoDark
-		else Color3.fromRGB(49, 46, 129),
-	PrimaryTeal = if rawUi and rawUi.PrimaryTeal
-		then rawUi.PrimaryTeal
-		else Color3.fromRGB(13, 148, 136),
-	GoldTrophy = if rawUi and rawUi.GoldTrophy
-		then rawUi.GoldTrophy
-		else Color3.fromRGB(234, 179, 8),
-	EmeraldSuccess = if rawUi and rawUi.EmeraldSuccess
-		then rawUi.EmeraldSuccess
-		else Color3.fromRGB(16, 185, 129),
-	EmeraldSuccessDark = if rawUi and rawUi.EmeraldSuccessDark
-		then rawUi.EmeraldSuccessDark
-		else Color3.fromRGB(5, 150, 105),
-	CrimsonDanger = if rawUi and rawUi.CrimsonDanger
-		then rawUi.CrimsonDanger
-		else Color3.fromRGB(220, 38, 38),
-	CreamCard = if rawUi and rawUi.CreamCard
-		then rawUi.CreamCard
-		else Color3.fromRGB(252, 249, 242),
-	CreamCardBorder = if rawUi and rawUi.CreamCardBorder
-		then rawUi.CreamCardBorder
-		else Color3.fromRGB(226, 218, 202),
-	SlateMuted = if rawUi and rawUi.SlateMuted
-		then rawUi.SlateMuted
-		else Color3.fromRGB(100, 116, 139),
-	SlateText = if rawUi and rawUi.SlateText
-		then rawUi.SlateText
-		else Color3.fromRGB(30, 41, 59),
-	DarkBackdrop = if rawUi and rawUi.DarkBackdrop
-		then rawUi.DarkBackdrop
-		else Color3.fromRGB(15, 23, 42),
-	DarkSurface = if rawUi and rawUi.DarkSurface
-		then rawUi.DarkSurface
-		else Color3.fromRGB(30, 41, 59),
-	DuelPlayerA = if rawUi and rawUi.DuelPlayerA
-		then rawUi.DuelPlayerA
-		else Color3.fromRGB(37, 99, 235),
-	DuelPlayerB = if rawUi and rawUi.DuelPlayerB
-		then rawUi.DuelPlayerB
-		else Color3.fromRGB(225, 29, 72),
-	White = Color3.fromRGB(255, 255, 255),
-	SoftSurface = Color3.fromRGB(241, 245, 249),
-	SoftBorder = Color3.fromRGB(203, 213, 225),
-	SoftSelected = Color3.fromRGB(224, 231, 255),
-})
+local Colors = CompetitionUIHelpers.Colors
+local addCorner = CompetitionUIHelpers.addCorner
+local addStroke = CompetitionUIHelpers.addStroke
+local addGradient = CompetitionUIHelpers.addGradient
+local addPadding = CompetitionUIHelpers.addPadding
+local clearGuiChildren = CompetitionUIHelpers.clearGuiChildren
+local createCard = CompetitionUIHelpers.createCard
+local createButton = CompetitionUIHelpers.createButton
+local createModalShell = CompetitionUIHelpers.createModalShell
+local createProgressBar = CompetitionUIHelpers.createProgressBar
+local setProgressBar = CompetitionUIHelpers.setProgressBar
+local createTimerBar = CompetitionUIHelpers.createTimerBar
+local updateTimerBar = CompetitionUIHelpers.updateTimerBar
+local createScoreSlot = CompetitionUIHelpers.createScoreSlot
 
 local SUBJECT_LABEL_MAP: { [string]: string } = {
 	all = "Semua Mapel",
@@ -140,17 +103,11 @@ local inviteTimerLabel: TextLabel? = nil
 
 local countdownNumberLabel: TextLabel? = nil
 local countdownMatchLabel: TextLabel? = nil
-local countdownBarFill: Frame? = nil
+local countdownBar: CompetitionUIHelpers.ProgressBarRefs? = nil
 
-local roundBadgeLabel: TextLabel? = nil
-local roundTimerLabel: TextLabel? = nil
-local roundTimerFill: Frame? = nil
-local playerANameLabel: TextLabel? = nil
-local playerAScoreLabel: TextLabel? = nil
-local playerABarFill: Frame? = nil
-local playerBNameLabel: TextLabel? = nil
-local playerBScoreLabel: TextLabel? = nil
-local playerBBarFill: Frame? = nil
+local roundTimerBar: CompetitionUIHelpers.TimerBarRefs? = nil
+local playerASlot: CompetitionUIHelpers.ScoreSlotRefs? = nil
+local playerBSlot: CompetitionUIHelpers.ScoreSlotRefs? = nil
 local questionTopicLabel: TextLabel? = nil
 local questionPromptLabel: TextLabel? = nil
 local answerButtons: { TextButton } = {}
@@ -187,46 +144,6 @@ local function disconnectAll(): ()
 		conn:Disconnect()
 	end
 	table.clear(connections)
-end
-
-local function addCorner(parent: GuiObject, radiusPx: number): UICorner
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, radiusPx)
-	corner.Parent = parent
-	return corner
-end
-
-local function addStroke(parent: GuiObject, color: Color3, thickness: number?): UIStroke
-	local stroke = Instance.new("UIStroke")
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Color = color
-	stroke.Thickness = thickness or 1.2
-	stroke.Parent = parent
-	return stroke
-end
-
-local function addGradient(parent: GuiObject, c1: Color3, c2: Color3, rotation: number?): UIGradient
-	local grad = Instance.new("UIGradient")
-	grad.Color = ColorSequence.new(c1, c2)
-	grad.Rotation = rotation or 90
-	grad.Parent = parent
-	return grad
-end
-
-local function addPadding(
-	parent: GuiObject,
-	top: number,
-	right: number,
-	bottom: number,
-	left: number
-): UIPadding
-	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0, top)
-	pad.PaddingRight = UDim.new(0, right)
-	pad.PaddingBottom = UDim.new(0, bottom)
-	pad.PaddingLeft = UDim.new(0, left)
-	pad.Parent = parent
-	return pad
 end
 
 local function getLocalUserId(): number
@@ -341,11 +258,7 @@ local function refreshNearbyPlayers(): ()
 	if list == nil then
 		return
 	end
-	for _, child in ipairs(list:GetChildren()) do
-		if child:IsA("GuiObject") then
-			child:Destroy()
-		end
-	end
+	clearGuiChildren(list)
 
 	local lp = Players.LocalPlayer
 	local count = 0
@@ -354,14 +267,15 @@ local function refreshNearbyPlayers(): ()
 			continue
 		end
 		count += 1
-		local row = Instance.new("Frame")
-		row.Name = "PlayerRow_" .. tostring(other.UserId)
+		local row = createCard(
+			list,
+			"PlayerRow_" .. tostring(other.UserId),
+			Colors.SoftSurface,
+			nil,
+			8
+		)
 		row.LayoutOrder = count
 		row.Size = UDim2.new(1, 0, 0, 38)
-		row.BackgroundColor3 = Colors.SoftSurface
-		row.BorderSizePixel = 0
-		row.Parent = list
-		addCorner(row, 8)
 
 		local nameLbl = Instance.new("TextLabel")
 		nameLbl.Name = "PlayerName"
@@ -376,19 +290,18 @@ local function refreshNearbyPlayers(): ()
 		nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		nameLbl.Parent = row
 
-		local inviteBtn = Instance.new("TextButton")
-		inviteBtn.Name = "InviteBtn"
-		inviteBtn.AnchorPoint = Vector2.new(1, 0.5)
-		inviteBtn.Position = UDim2.fromScale(0.97, 0.5)
-		inviteBtn.Size = UDim2.fromScale(0.28, 0.78)
-		inviteBtn.BackgroundColor3 = Colors.PrimaryTeal
-		inviteBtn.BorderSizePixel = 0
-		inviteBtn.Text = "Tantang"
-		inviteBtn.TextColor3 = Colors.White
-		inviteBtn.TextSize = 12
-		inviteBtn.Font = Enum.Font.GothamBold
-		inviteBtn.Parent = row
-		addCorner(inviteBtn, 6)
+		local inviteBtn = createButton(row, {
+			name = "InviteBtn",
+			anchorPoint = Vector2.new(1, 0.5),
+			position = UDim2.fromScale(0.97, 0.5),
+			size = UDim2.fromScale(0.28, 0.78),
+			bgColor = Colors.PrimaryTeal,
+			text = "Tantang",
+			textColor = Colors.White,
+			textSize = 12,
+			font = Enum.Font.GothamBold,
+			cornerRadius = 6,
+		})
 
 		local targetId = other.UserId
 		local targetName = nameLbl.Text
@@ -460,8 +373,8 @@ local function updateTimerVisuals(): ()
 		if countdownNumberLabel ~= nil then
 			countdownNumberLabel.Text = if secInt > 0 then tostring(secInt) else "MULAI!"
 		end
-		if countdownBarFill ~= nil then
-			countdownBarFill.Size = UDim2.fromScale(ratio, 1)
+		if countdownBar ~= nil then
+			setProgressBar(countdownBar, ratio)
 		end
 		if secInt ~= lastCountdownSec then
 			lastCountdownSec = secInt
@@ -470,17 +383,16 @@ local function updateTimerVisuals(): ()
 			end
 		end
 	elseif match.status == "playing" or match.status == "sudden_death" then
-		if roundTimerLabel ~= nil then
-			roundTimerLabel.Text = string.format("%dd", secInt)
-			roundTimerLabel.TextColor3 = if secInt <= 5
-				then Colors.CrimsonDanger
-				else Colors.SlateText
-		end
-		if roundTimerFill ~= nil then
-			roundTimerFill.Size = UDim2.fromScale(ratio, 1)
-			roundTimerFill.BackgroundColor3 = if secInt <= 5
-				then Colors.CrimsonDanger
-				else Colors.PrimaryTeal
+		if roundTimerBar ~= nil then
+			updateTimerBar(
+				roundTimerBar,
+				remaining,
+				activeTimerTotal,
+				5,
+				Colors.PrimaryTeal,
+				Colors.CrimsonDanger,
+				Colors.SlateText
+			)
 		end
 	end
 end
@@ -638,17 +550,17 @@ local function renderMatch(match: Types.DuelMatch?): ()
 			feedbackColor = Colors.SlateMuted
 		end
 
-		if roundBadgeLabel ~= nil then
+		if roundTimerBar ~= nil then
 			if match.isSuddenDeath then
-				roundBadgeLabel.Text = "SUDDEN DEATH!"
-				roundBadgeLabel.TextColor3 = Colors.CrimsonDanger
+				roundTimerBar.badgeLabel.Text = "SUDDEN DEATH!"
+				roundTimerBar.badgeLabel.TextColor3 = Colors.CrimsonDanger
 			else
-				roundBadgeLabel.Text = string.format(
+				roundTimerBar.badgeLabel.Text = string.format(
 					"Ronde %d / %d",
 					match.roundIndex,
 					match.totalRounds
 				)
-				roundBadgeLabel.TextColor3 = Colors.PrimaryIndigo
+				roundTimerBar.badgeLabel.TextColor3 = Colors.PrimaryIndigo
 			end
 		end
 
@@ -656,30 +568,23 @@ local function renderMatch(match: Types.DuelMatch?): ()
 		local scoreB = if opp ~= nil then opp.score else 0
 		local maxScore = math.max(100, scoreA, scoreB)
 
-		if playerANameLabel ~= nil then
+		if playerASlot ~= nil then
 			local streakA = if me ~= nil and me.streak >= 2
 				then string.format(" (🔥%d)", me.streak)
 				else ""
-			playerANameLabel.Text = (if me ~= nil then me.displayName else "Kamu") .. streakA
-		end
-		if playerAScoreLabel ~= nil then
-			playerAScoreLabel.Text = tostring(scoreA)
-		end
-		if playerABarFill ~= nil then
-			playerABarFill.Size = UDim2.fromScale(math.clamp(scoreA / maxScore, 0.04, 1), 1)
+			playerASlot.nameLabel.Text = (if me ~= nil then me.displayName else "Kamu") .. streakA
+			playerASlot.scoreLabel.Text = tostring(scoreA)
+			setProgressBar(playerASlot.bar, math.clamp(scoreA / maxScore, 0.04, 1))
 		end
 
-		if playerBNameLabel ~= nil then
+		if playerBSlot ~= nil then
 			local streakB = if opp ~= nil and opp.streak >= 2
 				then string.format(" (🔥%d)", opp.streak)
 				else ""
-			playerBNameLabel.Text = (if opp ~= nil then opp.displayName else "Lawan") .. streakB
-		end
-		if playerBScoreLabel ~= nil then
-			playerBScoreLabel.Text = tostring(scoreB)
-		end
-		if playerBBarFill ~= nil then
-			playerBBarFill.Size = UDim2.fromScale(math.clamp(scoreB / maxScore, 0.04, 1), 1)
+			playerBSlot.nameLabel.Text = (if opp ~= nil then opp.displayName else "Lawan")
+				.. streakB
+			playerBSlot.scoreLabel.Text = tostring(scoreB)
+			setProgressBar(playerBSlot.bar, math.clamp(scoreB / maxScore, 0.04, 1))
 		end
 
 		if q ~= nil then
@@ -1058,17 +963,11 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	screenGui = gui
 
 	-- Floating incoming invite popup (visible even when main modal is closed)
-	local popup = Instance.new("Frame")
-	popup.Name = "DuelInvitePopup"
+	local popup = createCard(gui, "DuelInvitePopup", Colors.CreamCard, Colors.PrimaryIndigo, 14, 2)
 	popup.AnchorPoint = Vector2.new(0.5, 0)
 	popup.Position = UDim2.fromScale(0.5, 0.12)
 	popup.Size = UDim2.fromScale(0.84, 0.16)
-	popup.BackgroundColor3 = Colors.CreamCard
-	popup.BorderSizePixel = 0
 	popup.Visible = false
-	popup.Parent = gui
-	addCorner(popup, 14)
-	addStroke(popup, Colors.PrimaryIndigo, 2)
 	local popupConstraint = Instance.new("UISizeConstraint")
 	popupConstraint.MaxSize = Vector2.new(400, 128)
 	popupConstraint.MinSize = Vector2.new(260, 108)
@@ -1122,110 +1021,57 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	invActions.BackgroundTransparency = 1
 	invActions.Parent = popup
 
-	local acceptBtn = Instance.new("TextButton")
-	acceptBtn.Name = "AcceptButton"
-	acceptBtn.Size = UDim2.fromScale(0.48, 1)
-	acceptBtn.BackgroundColor3 = Colors.EmeraldSuccess
-	acceptBtn.BorderSizePixel = 0
-	acceptBtn.Text = "Terima"
-	acceptBtn.TextColor3 = Colors.White
-	acceptBtn.TextSize = 14
-	acceptBtn.Font = Enum.Font.GothamBold
-	acceptBtn.Parent = invActions
-	addCorner(acceptBtn, 8)
+	local acceptBtn = createButton(invActions, {
+		name = "AcceptButton",
+		size = UDim2.fromScale(0.48, 1),
+		bgColor = Colors.EmeraldSuccess,
+		text = "Terima",
+		textColor = Colors.White,
+		textSize = 14,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 8,
+	})
 	trackConn(acceptBtn.Activated:Connect(function()
 		respondInvite(true)
 	end))
 
-	local declineBtn = Instance.new("TextButton")
-	declineBtn.Name = "DeclineButton"
-	declineBtn.AnchorPoint = Vector2.new(1, 0)
-	declineBtn.Position = UDim2.fromScale(1, 0)
-	declineBtn.Size = UDim2.fromScale(0.48, 1)
-	declineBtn.BackgroundColor3 = Colors.CrimsonDanger
-	declineBtn.BorderSizePixel = 0
-	declineBtn.Text = "Tolak"
-	declineBtn.TextColor3 = Colors.White
-	declineBtn.TextSize = 14
-	declineBtn.Font = Enum.Font.GothamBold
-	declineBtn.Parent = invActions
-	addCorner(declineBtn, 8)
+	local declineBtn = createButton(invActions, {
+		name = "DeclineButton",
+		anchorPoint = Vector2.new(1, 0),
+		position = UDim2.fromScale(1, 0),
+		size = UDim2.fromScale(0.48, 1),
+		bgColor = Colors.CrimsonDanger,
+		text = "Tolak",
+		textColor = Colors.White,
+		textSize = 14,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 8,
+	})
 	trackConn(declineBtn.Activated:Connect(function()
 		respondInvite(false)
 	end))
 
-	-- Modal backdrop
-	local backdrop = Instance.new("Frame")
-	backdrop.Name = "DuelBackdrop"
-	backdrop.Size = UDim2.fromScale(1, 1)
-	backdrop.BackgroundColor3 = Colors.DarkBackdrop
-	backdrop.BackgroundTransparency = 0.42
-	backdrop.BorderSizePixel = 0
-	backdrop.Visible = false
-	backdrop.Parent = gui
-	backdropFrame = backdrop
-
-	local modal = Instance.new("Frame")
-	modal.Name = "DuelCard"
-	modal.AnchorPoint = Vector2.new(0.5, 0.5)
-	modal.Position = UDim2.fromScale(0.5, 0.5)
-	modal.Size = UDim2.fromScale(0.92, 0.86)
-	modal.BackgroundColor3 = Colors.CreamCard
-	modal.BorderSizePixel = 0
-	modal.ClipsDescendants = true
-	modal.Parent = backdrop
-	addCorner(modal, 16)
-	addStroke(modal, Colors.CreamCardBorder, 1.5)
-	local modalConstraint = Instance.new("UISizeConstraint")
-	modalConstraint.MaxSize = Vector2.new(540, 560)
-	modalConstraint.MinSize = Vector2.new(280, 380)
-	modalConstraint.Parent = modal
-
-	-- Header
-	local header = Instance.new("Frame")
-	header.Name = "Header"
-	header.Size = UDim2.fromScale(1, 0.11)
-	header.BackgroundColor3 = Colors.PrimaryIndigo
-	header.BorderSizePixel = 0
-	header.Parent = modal
-	addGradient(header, Colors.PrimaryIndigo, Colors.PrimaryIndigoDark, 0)
-
-	local headerTitle = Instance.new("TextLabel")
-	headerTitle.Name = "Title"
-	headerTitle.BackgroundTransparency = 1
-	headerTitle.Position = UDim2.fromScale(0.04, 0)
-	headerTitle.Size = UDim2.fromScale(0.72, 1)
-	headerTitle.Text = "Duel Cerdas 1v1"
-	headerTitle.TextColor3 = Colors.White
-	headerTitle.TextSize = 18
-	headerTitle.Font = Enum.Font.GothamBold
-	headerTitle.TextXAlignment = Enum.TextXAlignment.Left
-	headerTitle.Parent = header
-
-	local closeBtn = Instance.new("TextButton")
-	closeBtn.Name = "CloseButton"
-	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
-	closeBtn.Position = UDim2.fromScale(0.97, 0.5)
-	closeBtn.Size = UDim2.fromScale(0.18, 0.68)
-	closeBtn.BackgroundColor3 = Colors.White
-	closeBtn.BorderSizePixel = 0
-	closeBtn.Text = "Tutup"
-	closeBtn.TextColor3 = Colors.PrimaryIndigoDark
-	closeBtn.TextSize = 13
-	closeBtn.Font = Enum.Font.GothamBold
-	closeBtn.Parent = header
-	addCorner(closeBtn, 8)
-	trackConn(closeBtn.Activated:Connect(function()
+	-- Modal shell
+	local shell = createModalShell(gui, {
+		title = "Duel Cerdas 1v1",
+		backdropName = "DuelBackdrop",
+		cardName = "DuelCard",
+		headerColor1 = Colors.PrimaryIndigo,
+		headerColor2 = Colors.PrimaryIndigoDark,
+		cardColor = Colors.CreamCard,
+		borderColor = Colors.CreamCardBorder,
+		cardSize = UDim2.fromScale(0.92, 0.86),
+		maxSize = Vector2.new(540, 560),
+		minSize = Vector2.new(280, 380),
+		headerHeightScale = 0.11,
+		closeText = "Tutup",
+	})
+	backdropFrame = shell.backdrop
+	trackConn(shell.closeButton.Activated:Connect(function()
 		DuelUI.close()
 	end))
 
-	local body = Instance.new("Frame")
-	body.Name = "Body"
-	body.Position = UDim2.fromScale(0, 0.11)
-	body.Size = UDim2.fromScale(1, 0.89)
-	body.BackgroundTransparency = 1
-	body.Parent = modal
-	addPadding(body, 12, 14, 12, 14)
+	local body = shell.body
 
 	-- 1. LOBBY / QUEUE PANEL
 	local lobby = Instance.new("Frame")
@@ -1235,14 +1081,8 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	lobby.Parent = body
 	lobbyPanel = lobby
 
-	local statusBox = Instance.new("Frame")
-	statusBox.Name = "StatusBox"
+	local statusBox = createCard(lobby, "StatusBox", Colors.SoftSurface, Colors.SoftBorder, 10, 1)
 	statusBox.Size = UDim2.fromScale(1, 0.10)
-	statusBox.BackgroundColor3 = Colors.SoftSurface
-	statusBox.BorderSizePixel = 0
-	statusBox.Parent = lobby
-	addCorner(statusBox, 10)
-	addStroke(statusBox, Colors.SoftBorder, 1)
 	addPadding(statusBox, 4, 10, 4, 10)
 
 	local statusLbl = Instance.new("TextLabel")
@@ -1283,18 +1123,18 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	gradeLayout.Parent = gradeRow
 
 	for g = Config.MIN_GRADE, Config.MAX_GRADE do
-		local gBtn = Instance.new("TextButton")
-		gBtn.Name = "Grade_" .. tostring(g)
-		gBtn.Size = UDim2.fromScale(0.153, 1)
-		gBtn.BackgroundColor3 = Colors.SoftSurface
-		gBtn.BorderSizePixel = 0
-		gBtn.Text = "K" .. tostring(g)
-		gBtn.TextColor3 = Colors.SlateText
-		gBtn.TextSize = 14
-		gBtn.Font = Enum.Font.GothamBold
-		gBtn.Parent = gradeRow
-		addCorner(gBtn, 8)
-		addStroke(gBtn, Colors.SoftBorder, 1)
+		local gBtn = createButton(gradeRow, {
+			name = "Grade_" .. tostring(g),
+			size = UDim2.fromScale(0.153, 1),
+			bgColor = Colors.SoftSurface,
+			text = "K" .. tostring(g),
+			textColor = Colors.SlateText,
+			textSize = 14,
+			font = Enum.Font.GothamBold,
+			cornerRadius = 8,
+			strokeColor = Colors.SoftBorder,
+			strokeThickness = 1,
+		})
 		gradeButtons[g] = gBtn
 		trackConn(gBtn.Activated:Connect(function()
 			if isQueued then
@@ -1335,20 +1175,20 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	subjectLayout.Parent = subjectScroll
 
 	for i, opt in ipairs(SUBJECT_OPTIONS) do
-		local sBtn = Instance.new("TextButton")
-		sBtn.Name = "Subj_" .. opt.code
-		sBtn.LayoutOrder = i
-		sBtn.Size = UDim2.new(0, 0, 0.85, 0)
-		sBtn.AutomaticSize = Enum.AutomaticSize.X
-		sBtn.BackgroundColor3 = Colors.SoftSurface
-		sBtn.BorderSizePixel = 0
-		sBtn.Text = opt.label
-		sBtn.TextColor3 = Colors.SlateText
-		sBtn.TextSize = 12
-		sBtn.Font = Enum.Font.GothamBold
-		sBtn.Parent = subjectScroll
-		addCorner(sBtn, 8)
-		addStroke(sBtn, Colors.SoftBorder, 1)
+		local sBtn = createButton(subjectScroll, {
+			name = "Subj_" .. opt.code,
+			layoutOrder = i,
+			size = UDim2.new(0, 0, 0.85, 0),
+			automaticSize = Enum.AutomaticSize.X,
+			bgColor = Colors.SoftSurface,
+			text = opt.label,
+			textColor = Colors.SlateText,
+			textSize = 12,
+			font = Enum.Font.GothamBold,
+			cornerRadius = 8,
+			strokeColor = Colors.SoftBorder,
+			strokeThickness = 1,
+		})
 		addPadding(sBtn, 0, 12, 0, 12)
 		subjectButtons[opt.code] = sBtn
 		trackConn(sBtn.Activated:Connect(function()
@@ -1394,19 +1234,18 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	inviteHeader.TextXAlignment = Enum.TextXAlignment.Left
 	inviteHeader.Parent = lobby
 
-	local refreshBtn = Instance.new("TextButton")
-	refreshBtn.Name = "RefreshPlayersButton"
-	refreshBtn.AnchorPoint = Vector2.new(1, 0)
-	refreshBtn.Position = UDim2.fromScale(1, 0.665)
-	refreshBtn.Size = UDim2.fromScale(0.22, 0.065)
-	refreshBtn.BackgroundColor3 = Colors.SoftSurface
-	refreshBtn.BorderSizePixel = 0
-	refreshBtn.Text = "Segarkan"
-	refreshBtn.TextColor3 = Colors.PrimaryIndigo
-	refreshBtn.TextSize = 11
-	refreshBtn.Font = Enum.Font.GothamBold
-	refreshBtn.Parent = lobby
-	addCorner(refreshBtn, 6)
+	local refreshBtn = createButton(lobby, {
+		name = "RefreshPlayersButton",
+		anchorPoint = Vector2.new(1, 0),
+		position = UDim2.fromScale(1, 0.665),
+		size = UDim2.fromScale(0.22, 0.065),
+		bgColor = Colors.SoftSurface,
+		text = "Segarkan",
+		textColor = Colors.PrimaryIndigo,
+		textSize = 11,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 6,
+	})
 	trackConn(refreshBtn.Activated:Connect(refreshNearbyPlayers))
 
 	local pScroll = Instance.new("ScrollingFrame")
@@ -1465,22 +1304,16 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	cdNum.Parent = cdPanel
 	countdownNumberLabel = cdNum
 
-	local cdTrack = Instance.new("Frame")
-	cdTrack.Position = UDim2.fromScale(0.15, 0.78)
-	cdTrack.Size = UDim2.fromScale(0.7, 0.04)
-	cdTrack.BackgroundColor3 = Colors.DarkBackdrop
-	cdTrack.BorderSizePixel = 0
-	cdTrack.ClipsDescendants = true
-	cdTrack.Parent = cdPanel
-	addCorner(cdTrack, 8)
-
-	local cdFill = Instance.new("Frame")
-	cdFill.Size = UDim2.fromScale(1, 1)
-	cdFill.BackgroundColor3 = Colors.GoldTrophy
-	cdFill.BorderSizePixel = 0
-	cdFill.Parent = cdTrack
-	addCorner(cdFill, 8)
-	countdownBarFill = cdFill
+	countdownBar = createProgressBar(
+		cdPanel,
+		"CountdownTrack",
+		UDim2.fromScale(0.7, 0.04),
+		UDim2.fromScale(0.15, 0.78),
+		Colors.DarkBackdrop,
+		Colors.GoldTrophy,
+		8,
+		1
+	)
 
 	-- 3. PLAYING PANEL
 	local playPanel = Instance.new("Frame")
@@ -1491,169 +1324,28 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	playPanel.Parent = body
 	playingPanel = playPanel
 
-	local topMeta = Instance.new("Frame")
-	topMeta.Size = UDim2.fromScale(1, 0.08)
-	topMeta.BackgroundTransparency = 1
-	topMeta.Parent = playPanel
-
-	local rBadge = Instance.new("TextLabel")
-	rBadge.Size = UDim2.fromScale(0.55, 1)
-	rBadge.BackgroundTransparency = 1
-	rBadge.Text = "Ronde 1 / 5"
-	rBadge.TextColor3 = Colors.PrimaryIndigo
-	rBadge.TextSize = 15
-	rBadge.Font = Enum.Font.GothamBold
-	rBadge.TextXAlignment = Enum.TextXAlignment.Left
-	rBadge.Parent = topMeta
-	roundBadgeLabel = rBadge
-
-	local rTimer = Instance.new("TextLabel")
-	rTimer.AnchorPoint = Vector2.new(1, 0)
-	rTimer.Position = UDim2.fromScale(1, 0)
-	rTimer.Size = UDim2.fromScale(0.35, 1)
-	rTimer.BackgroundTransparency = 1
-	rTimer.Text = "15d"
-	rTimer.TextColor3 = Colors.SlateText
-	rTimer.TextSize = 15
-	rTimer.Font = Enum.Font.GothamBold
-	rTimer.TextXAlignment = Enum.TextXAlignment.Right
-	rTimer.Parent = topMeta
-	roundTimerLabel = rTimer
-
-	local timerTrack = Instance.new("Frame")
-	timerTrack.Position = UDim2.fromScale(0, 0.085)
-	timerTrack.Size = UDim2.fromScale(1, 0.025)
-	timerTrack.BackgroundColor3 = Colors.SoftBorder
-	timerTrack.BorderSizePixel = 0
-	timerTrack.ClipsDescendants = true
-	timerTrack.Parent = playPanel
-	addCorner(timerTrack, 6)
-
-	local timerFill = Instance.new("Frame")
-	timerFill.Size = UDim2.fromScale(1, 1)
-	timerFill.BackgroundColor3 = Colors.PrimaryTeal
-	timerFill.BorderSizePixel = 0
-	timerFill.Parent = timerTrack
-	addCorner(timerFill, 6)
-	roundTimerFill = timerFill
+	roundTimerBar = createTimerBar(
+		playPanel,
+		"RoundTimer",
+		"Ronde 1 / 5",
+		"15d",
+		Colors.PrimaryIndigo,
+		Colors.SoftBorder
+	)
 
 	-- Both players' score progress bars
-	local scoreRow = Instance.new("Frame")
-	scoreRow.Name = "ScoreBars"
+	local scoreRow = createCard(playPanel, "ScoreBars", Colors.White, Colors.SoftBorder, 10, 1)
 	scoreRow.Position = UDim2.fromScale(0, 0.13)
 	scoreRow.Size = UDim2.fromScale(1, 0.14)
-	scoreRow.BackgroundColor3 = Colors.White
-	scoreRow.BorderSizePixel = 0
-	scoreRow.Parent = playPanel
-	addCorner(scoreRow, 10)
-	addStroke(scoreRow, Colors.SoftBorder, 1)
 	addPadding(scoreRow, 6, 10, 6, 10)
 
-	local pAFrame = Instance.new("Frame")
-	pAFrame.Size = UDim2.fromScale(0.47, 1)
-	pAFrame.BackgroundTransparency = 1
-	pAFrame.Parent = scoreRow
-
-	local pAName = Instance.new("TextLabel")
-	pAName.Size = UDim2.fromScale(0.72, 0.5)
-	pAName.BackgroundTransparency = 1
-	pAName.Text = "Kamu"
-	pAName.TextColor3 = Colors.DuelPlayerA
-	pAName.TextSize = 12
-	pAName.Font = Enum.Font.GothamBold
-	pAName.TextXAlignment = Enum.TextXAlignment.Left
-	pAName.TextTruncate = Enum.TextTruncate.AtEnd
-	pAName.Parent = pAFrame
-	playerANameLabel = pAName
-
-	local pAScore = Instance.new("TextLabel")
-	pAScore.AnchorPoint = Vector2.new(1, 0)
-	pAScore.Position = UDim2.fromScale(1, 0)
-	pAScore.Size = UDim2.fromScale(0.28, 0.5)
-	pAScore.BackgroundTransparency = 1
-	pAScore.Text = "0"
-	pAScore.TextColor3 = Colors.SlateText
-	pAScore.TextSize = 13
-	pAScore.Font = Enum.Font.GothamBold
-	pAScore.TextXAlignment = Enum.TextXAlignment.Right
-	pAScore.Parent = pAFrame
-	playerAScoreLabel = pAScore
-
-	local pATrack = Instance.new("Frame")
-	pATrack.Position = UDim2.fromScale(0, 0.62)
-	pATrack.Size = UDim2.fromScale(1, 0.30)
-	pATrack.BackgroundColor3 = Colors.SoftSurface
-	pATrack.BorderSizePixel = 0
-	pATrack.ClipsDescendants = true
-	pATrack.Parent = pAFrame
-	addCorner(pATrack, 6)
-
-	local pAFill = Instance.new("Frame")
-	pAFill.Size = UDim2.fromScale(0.05, 1)
-	pAFill.BackgroundColor3 = Colors.DuelPlayerA
-	pAFill.BorderSizePixel = 0
-	pAFill.Parent = pATrack
-	addCorner(pAFill, 6)
-	playerABarFill = pAFill
-
-	local pBFrame = Instance.new("Frame")
-	pBFrame.AnchorPoint = Vector2.new(1, 0)
-	pBFrame.Position = UDim2.fromScale(1, 0)
-	pBFrame.Size = UDim2.fromScale(0.47, 1)
-	pBFrame.BackgroundTransparency = 1
-	pBFrame.Parent = scoreRow
-
-	local pBName = Instance.new("TextLabel")
-	pBName.Size = UDim2.fromScale(0.72, 0.5)
-	pBName.BackgroundTransparency = 1
-	pBName.Text = "Lawan"
-	pBName.TextColor3 = Colors.DuelPlayerB
-	pBName.TextSize = 12
-	pBName.Font = Enum.Font.GothamBold
-	pBName.TextXAlignment = Enum.TextXAlignment.Left
-	pBName.TextTruncate = Enum.TextTruncate.AtEnd
-	pBName.Parent = pBFrame
-	playerBNameLabel = pBName
-
-	local pBScore = Instance.new("TextLabel")
-	pBScore.AnchorPoint = Vector2.new(1, 0)
-	pBScore.Position = UDim2.fromScale(1, 0)
-	pBScore.Size = UDim2.fromScale(0.28, 0.5)
-	pBScore.BackgroundTransparency = 1
-	pBScore.Text = "0"
-	pBScore.TextColor3 = Colors.SlateText
-	pBScore.TextSize = 13
-	pBScore.Font = Enum.Font.GothamBold
-	pBScore.TextXAlignment = Enum.TextXAlignment.Right
-	pBScore.Parent = pBFrame
-	playerBScoreLabel = pBScore
-
-	local pBTrack = Instance.new("Frame")
-	pBTrack.Position = UDim2.fromScale(0, 0.62)
-	pBTrack.Size = UDim2.fromScale(1, 0.30)
-	pBTrack.BackgroundColor3 = Colors.SoftSurface
-	pBTrack.BorderSizePixel = 0
-	pBTrack.ClipsDescendants = true
-	pBTrack.Parent = pBFrame
-	addCorner(pBTrack, 6)
-
-	local pBFill = Instance.new("Frame")
-	pBFill.Size = UDim2.fromScale(0.05, 1)
-	pBFill.BackgroundColor3 = Colors.DuelPlayerB
-	pBFill.BorderSizePixel = 0
-	pBFill.Parent = pBTrack
-	addCorner(pBFill, 6)
-	playerBBarFill = pBFill
+	playerASlot = createScoreSlot(scoreRow, "PlayerA", "Kamu", Colors.DuelPlayerA, false)
+	playerBSlot = createScoreSlot(scoreRow, "PlayerB", "Lawan", Colors.DuelPlayerB, true)
 
 	-- Question card
-	local qCard = Instance.new("Frame")
+	local qCard = createCard(playPanel, "QuestionCard", Colors.White, Colors.CreamCardBorder, 12)
 	qCard.Position = UDim2.fromScale(0, 0.29)
 	qCard.Size = UDim2.fromScale(1, 0.24)
-	qCard.BackgroundColor3 = Colors.White
-	qCard.BorderSizePixel = 0
-	qCard.Parent = playPanel
-	addCorner(qCard, 12)
-	addStroke(qCard, Colors.CreamCardBorder, 1.2)
 	addPadding(qCard, 8, 12, 8, 12)
 
 	local qTopic = Instance.new("TextLabel")
@@ -1770,14 +1462,16 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	finSub.Parent = finPanel
 	finishedSubtitleLabel = finSub
 
-	local finScores = Instance.new("Frame")
+	local finScores = createCard(
+		finPanel,
+		"FinishedScores",
+		Colors.White,
+		Colors.CreamCardBorder,
+		12,
+		1.5
+	)
 	finScores.Position = UDim2.fromScale(0.05, 0.36)
 	finScores.Size = UDim2.fromScale(0.9, 0.26)
-	finScores.BackgroundColor3 = Colors.White
-	finScores.BorderSizePixel = 0
-	finScores.Parent = finPanel
-	addCorner(finScores, 12)
-	addStroke(finScores, Colors.CreamCardBorder, 1.5)
 
 	local finA = Instance.new("TextLabel")
 	finA.Size = UDim2.fromScale(0.5, 1)
@@ -1808,51 +1502,48 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	finActions.BackgroundTransparency = 1
 	finActions.Parent = finPanel
 
-	local rBtn = Instance.new("TextButton")
-	rBtn.Name = "RematchButton"
-	rBtn.Size = UDim2.fromScale(1, 0.45)
-	rBtn.BackgroundColor3 = Colors.PrimaryIndigo
-	rBtn.BorderSizePixel = 0
-	rBtn.Text = "Rematch"
-	rBtn.TextColor3 = Colors.White
-	rBtn.TextSize = 15
-	rBtn.Font = Enum.Font.GothamBold
-	rBtn.Parent = finActions
-	addCorner(rBtn, 10)
+	local rBtn = createButton(finActions, {
+		name = "RematchButton",
+		size = UDim2.fromScale(1, 0.45),
+		bgColor = Colors.PrimaryIndigo,
+		text = "Rematch",
+		textColor = Colors.White,
+		textSize = 15,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 10,
+	})
 	rematchBtn = rBtn
 	trackConn(rBtn.Activated:Connect(requestRematch))
 
-	local backBtn = Instance.new("TextButton")
-	backBtn.Name = "BackToQueueButton"
-	backBtn.Position = UDim2.fromScale(0, 0.55)
-	backBtn.Size = UDim2.fromScale(0.48, 0.45)
-	backBtn.BackgroundColor3 = Colors.PrimaryTeal
-	backBtn.BorderSizePixel = 0
-	backBtn.Text = "Lobi Duel"
-	backBtn.TextColor3 = Colors.White
-	backBtn.TextSize = 14
-	backBtn.Font = Enum.Font.GothamBold
-	backBtn.Parent = finActions
-	addCorner(backBtn, 10)
+	local backBtn = createButton(finActions, {
+		name = "BackToQueueButton",
+		position = UDim2.fromScale(0, 0.55),
+		size = UDim2.fromScale(0.48, 0.45),
+		bgColor = Colors.PrimaryTeal,
+		text = "Lobi Duel",
+		textColor = Colors.White,
+		textSize = 14,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 10,
+	})
 	trackConn(backBtn.Activated:Connect(function()
 		playSfx("click")
 		currentMatch = nil
 		renderMatch(nil)
 	end))
 
-	local finCloseBtn = Instance.new("TextButton")
-	finCloseBtn.Name = "FinishedCloseButton"
-	finCloseBtn.AnchorPoint = Vector2.new(1, 0)
-	finCloseBtn.Position = UDim2.fromScale(1, 0.55)
-	finCloseBtn.Size = UDim2.fromScale(0.48, 0.45)
-	finCloseBtn.BackgroundColor3 = Colors.SoftSurface
-	finCloseBtn.BorderSizePixel = 0
-	finCloseBtn.Text = "Tutup"
-	finCloseBtn.TextColor3 = Colors.SlateText
-	finCloseBtn.TextSize = 14
-	finCloseBtn.Font = Enum.Font.GothamBold
-	finCloseBtn.Parent = finActions
-	addCorner(finCloseBtn, 10)
+	local finCloseBtn = createButton(finActions, {
+		name = "FinishedCloseButton",
+		anchorPoint = Vector2.new(1, 0),
+		position = UDim2.fromScale(1, 0.55),
+		size = UDim2.fromScale(0.48, 0.45),
+		bgColor = Colors.SoftSurface,
+		text = "Tutup",
+		textColor = Colors.SlateText,
+		textSize = 14,
+		font = Enum.Font.GothamBold,
+		cornerRadius = 10,
+	})
 	trackConn(finCloseBtn.Activated:Connect(function()
 		currentMatch = nil
 		DuelUI.close()
@@ -1913,16 +1604,10 @@ function DuelUI.init(remotes: any, opts: any?): ()
 		inviteTimerLabel = nil
 		countdownNumberLabel = nil
 		countdownMatchLabel = nil
-		countdownBarFill = nil
-		roundBadgeLabel = nil
-		roundTimerLabel = nil
-		roundTimerFill = nil
-		playerANameLabel = nil
-		playerAScoreLabel = nil
-		playerABarFill = nil
-		playerBNameLabel = nil
-		playerBScoreLabel = nil
-		playerBBarFill = nil
+		countdownBar = nil
+		roundTimerBar = nil
+		playerASlot = nil
+		playerBSlot = nil
 		questionTopicLabel = nil
 		questionPromptLabel = nil
 		answerFeedbackLabel = nil

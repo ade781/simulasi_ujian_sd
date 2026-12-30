@@ -31,6 +31,10 @@ type QuestServiceLike = {
 	) -> number,
 }
 
+type ClubServiceLike = {
+	addPoints: (userId: number, amount: number, reason: string) -> any,
+}
+
 local WUDHU_ACTIVITY_ID = "worship_wudhu"
 local SHALAT_ACTIVITY_ID = "worship_shalat"
 local WORSHIP_BADGE_ID = "rajin_ibadah"
@@ -44,6 +48,7 @@ local SHALAT_WUDHU_STARS = 2
 local SHALAT_NO_WUDHU_COINS = 10
 local SHALAT_NO_WUDHU_STARS = 1
 local SHALAT_COOLDOWN_SECONDS = 60
+local CLUB_POINTS_WORSHIP = 6
 
 local PROMPT_ACTIVATION_DISTANCE = 12
 local PROMPT_NAME_PREFIX = "WorshipPrompt_"
@@ -57,6 +62,7 @@ local playerRemovingConn: RBXScriptConnection? = nil
 local cachedEconomyService: EconomyServiceLike? = nil
 local cachedReportService: ReportServiceLike? = nil
 local cachedQuestService: QuestServiceLike? = nil
+local cachedClubService: ClubServiceLike? = nil
 
 local function makeErrorResult(message: string): Types.ActivityRewardResult
 	return {
@@ -138,6 +144,23 @@ local function recordQuestEvent(
 	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
 	if not ok then
 		warn(string.format("[WorshipService] recordEvent failed: %s", tostring(err)))
+	end
+end
+
+local function recordClubPoints(userId: number, amount: number, reason: string): ()
+	local clubService = cachedClubService
+	if clubService == nil then
+		local loaded = safeRequireSibling("ClubService")
+		if loaded == nil or type(loaded.addPoints) ~= "function" then
+			return
+		end
+		clubService = loaded :: ClubServiceLike
+		cachedClubService = clubService
+	end
+
+	local ok, err = pcall(clubService.addPoints, userId, amount, reason)
+	if not ok then
+		warn(string.format("[WorshipService] ClubService.addPoints failed: %s", tostring(err)))
 	end
 end
 
@@ -291,6 +314,7 @@ function WorshipService.perform(player: Player, actionId: string): Types.Activit
 		local result = rawResult :: Types.ActivityRewardResult
 		if result.ok then
 			recordQuestEvent(userId, "worship", actionType, 1)
+			recordClubPoints(userId, CLUB_POINTS_WORSHIP, "worship_activity")
 			return {
 				ok = true,
 				message = "Alhamdulillah, wudhu selesai! (+5 Koin). Yuk lanjut shalat berjamaah.",
@@ -335,6 +359,7 @@ function WorshipService.perform(player: Player, actionId: string): Types.Activit
 		end
 		recordWorshipBadge(userId)
 		recordQuestEvent(userId, "worship", actionType, 1)
+		recordClubPoints(userId, CLUB_POINTS_WORSHIP, "worship_activity")
 
 		local warmMessage = if hadWudhu
 			then "Alhamdulillah, shalat berjamaah dengan tertib setelah wudhu! (+15 Koin, +2 Bintang Disiplin)."

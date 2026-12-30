@@ -25,6 +25,18 @@
       "$ignoreUnknownInstances": true,
       "QuestionsData": {
         "$path": "data/questions"
+      },
+      "QuestsData": {
+        "$path": "data/quests"
+      },
+      "DialogsData": {
+        "$path": "data/dialogs"
+      },
+      "NpcLifeData": {
+        "$path": "data/npcs"
+      },
+      "MiniGamesData": {
+        "$path": "data/minigames"
       }
     },
     "ServerScriptService": {

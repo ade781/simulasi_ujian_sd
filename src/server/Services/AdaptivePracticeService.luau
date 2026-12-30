@@ -126,6 +126,14 @@ local ENRICHMENT_THRESHOLD = 0.75
 
 local SESSION_REWARD_COINS = 10
 local SESSION_REWARD_XP = 20
+local COMPLETION_REWARD_COOLDOWN_SECONDS = 60
+local DAILY_REWARD_CAP = 10
+
+type RewardTracker = {
+	lastRewardAt: number,
+	dayKey: string,
+	rewardedToday: number,
+}
 
 local VALID_DIFFICULTIES: { [string]: boolean } = {
 	easy = true,
@@ -224,6 +232,7 @@ local questionBank: { NormalizedQuestion } = {}
 local activeSessions: { [number]: ActiveSession } = {}
 local statsCache: { [number]: StatsMap } = {}
 local loadedUsers: { [number]: boolean } = {}
+local rewardTrackers: { [number]: RewardTracker } = {}
 local serviceCache: { [string]: any } = {}
 local serviceLookupFailed: { [string]: boolean } = {}
 
@@ -987,6 +996,56 @@ local function pickAdaptiveQuestions(
 	return picked
 end
 
+local function getUtcDayKey(nowTime: number): string
+	return os.date("!%Y-%m-%d", nowTime) :: string
+end
+
+local function canGrantCompletionReward(userId: number, correctCount: number): boolean
+	if correctCount < 1 then
+		return false
+	end
+	local nowTime = os.time()
+	local dayKey = getUtcDayKey(nowTime)
+	local tracker = rewardTrackers[userId]
+	if tracker == nil then
+		return true
+	end
+	if tracker.dayKey ~= dayKey then
+		tracker.dayKey = dayKey
+		tracker.rewardedToday = 0
+	end
+	if tracker.rewardedToday >= DAILY_REWARD_CAP then
+		return false
+	end
+	if
+		tracker.lastRewardAt > 0
+		and (nowTime - tracker.lastRewardAt) < COMPLETION_REWARD_COOLDOWN_SECONDS
+	then
+		return false
+	end
+	return true
+end
+
+local function markCompletionRewardGranted(userId: number): ()
+	local nowTime = os.time()
+	local dayKey = getUtcDayKey(nowTime)
+	local tracker = rewardTrackers[userId]
+	if tracker == nil then
+		rewardTrackers[userId] = {
+			lastRewardAt = nowTime,
+			dayKey = dayKey,
+			rewardedToday = 1,
+		}
+		return
+	end
+	if tracker.dayKey ~= dayKey then
+		tracker.dayKey = dayKey
+		tracker.rewardedToday = 0
+	end
+	tracker.lastRewardAt = nowTime
+	tracker.rewardedToday += 1
+end
+
 local function grantCompletionRewards(
 	userId: number,
 	sessionId: string,
@@ -1065,6 +1124,7 @@ function AdaptivePracticeService.start(): ()
 			activeSessions[userId] = nil
 			statsCache[userId] = nil
 			loadedUsers[userId] = nil
+			rewardTrackers[userId] = nil
 
 			local dp = getSiblingService("DataPersistenceService")
 			if dp ~= nil and type(dp.flushUser) == "function" then
@@ -1275,8 +1335,13 @@ function AdaptivePracticeService.submitAnswer(
 		session.rewardsGranted = true
 		activeSessions[userId] = nil
 
-		local coinsAwarded, xpAwarded =
-			grantCompletionRewards(userId, session.sessionId, session.subject)
+		local coinsAwarded = 0
+		local xpAwarded = 0
+		if canGrantCompletionReward(userId, session.correctCount) then
+			markCompletionRewardGranted(userId)
+			coinsAwarded, xpAwarded =
+				grantCompletionRewards(userId, session.sessionId, session.subject)
+		end
 
 		summary = {
 			sessionId = session.sessionId,

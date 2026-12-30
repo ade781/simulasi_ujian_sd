@@ -237,7 +237,7 @@
       "id": "k6_sbdp_s1_sas_013",
       "topic": "Seni Musik - Alat Musik",
       "difficulty": "hard",
-      "prompt": "Alat musik yang berfungsi mengatur irama dan tidak memiliki nada pasti disebut alat musik ...",
+      "prompt": "Saat latihan ansambel kelas 6, Dimas memainkan tamborin dan marakas untuk menjaga kestabilan tempo agar teman-temannya tetap kompak bernyanyi. Jenis alat musik yang dimainkan Dimas adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -248,7 +248,7 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Alat musik ritmis seperti kendang, rebana, dan tamborin berfungsi menjaga ketukan dan irama.",
+      "explanation": "Tamborin, marakas, dan kendang tidak menghasilkan melodi bernada pasti; alat musik seperti ini digolongkan ritmis karena berfungsi menjaga tempo dan irama.",
       "source_note": "Adaptasi kisi-kisi SBdP Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {

@@ -3,6 +3,8 @@
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
+
 type ActivityItem = {
 	id: string,
 	label: string,
@@ -187,9 +189,12 @@ local function triggerActivity(activityId: string, extra: any)
 	setFeedback("Menjalankan kegiatan...", nil, nil)
 
 	task.spawn(function()
-		local ok, rawResult = pcall(function()
-			return triggerRemote:InvokeServer(activityId, extra)
-		end)
+		local ok, rawResult = RemoteInvokeHelper.invokeWithTimeout(
+			triggerRemote,
+			nil,
+			activityId,
+			extra
+		)
 		isBusy = false
 
 		if not activeGui or not activeGui.Parent then
@@ -269,11 +274,11 @@ function ActivityMiniUI.init(remotes: any)
 	gui.Parent = playerGui
 	activeGui = gui
 
-	-- Compact top-left toggle button below Kantin button (x = 12, y = 62, height >= 44px)
+	-- Compact top-left toggle button below WardrobeCanteenUI button (y = 54, h = 44)
 	local toggleBtn = Instance.new("TextButton")
 	toggleBtn.Name = "KegiatanToggleButton"
 	toggleBtn.AutoButtonColor = true
-	toggleBtn.Position = UDim2.fromOffset(12, 62)
+	toggleBtn.Position = UDim2.fromOffset(12, 104)
 	toggleBtn.Size = UDim2.fromOffset(112, MIN_TOUCH_HEIGHT)
 	toggleBtn.BackgroundColor3 = Colors.ToggleBg
 	toggleBtn.BorderSizePixel = 0

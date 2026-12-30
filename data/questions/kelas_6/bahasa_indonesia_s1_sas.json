@@ -273,18 +273,18 @@
       "id": "k6_bind_s1_sas_015",
       "topic": "Tanda Baca",
       "difficulty": "easy",
-      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat ...",
+      "prompt": "Cermati kalimat pemerincian perlengkapan piknik berikut! Kalimat yang meletakkan tanda koma sesuai kaidah EYD V adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "Ibu membeli gula pasir kopi dan teh di pasar.",
-        "Ibu membeli gula pasir, kopi dan, teh di pasar.",
-        "Ibu membeli gula pasir, kopi, dan teh di pasar.",
-        "Ibu, membeli gula pasir kopi, dan teh di pasar."
+        "Ibu membawa tikar bekal makanan dan air minum.",
+        "Ibu membawa tikar, bekal makanan dan, air minum.",
+        "Ibu membawa tikar, bekal makanan, dan air minum.",
+        "Ibu, membawa tikar bekal makanan, dan air minum."
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Pada pemerincian tiga unsur atau lebih, tanda koma dipakai di antara unsur-unsur tersebut termasuk sebelum kata \"dan\".",
+      "explanation": "Pada pemerincian tiga unsur atau lebih, tanda koma diletakkan di antara setiap unsur termasuk sebelum kata hubung \"dan\".",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     },
     {

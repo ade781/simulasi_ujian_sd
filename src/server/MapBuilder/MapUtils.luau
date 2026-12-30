@@ -67,7 +67,8 @@ function MapUtils.makePart(
 	color: Color3,
 	material: Enum.Material,
 	canCollide: boolean?,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -80,6 +81,7 @@ function MapUtils.makePart(
 	p.Material = material
 	p.CanCollide = if canCollide == nil then true else canCollide
 	p.Transparency = transparency or 0
+	p.CastShadow = if castShadow ~= nil then castShadow else true
 	p.Parent = parent
 	return p
 end

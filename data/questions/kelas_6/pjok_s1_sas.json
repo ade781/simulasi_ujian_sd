@@ -291,7 +291,7 @@
       "id": "k6_pjok_s1_sas_016",
       "topic": "Kebugaran Jasmani",
       "difficulty": "easy",
-      "prompt": "Latihan push-up terutama bermanfaat untuk melatih kekuatan otot ...",
+      "prompt": "Raka rutin melakukan gerakan menekuk dan meluruskan siku dengan posisi badan telungkup lurus (push-up) saat latihan kebugaran jasmani. Latihan tersebut paling banyak memperkuat otot ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -302,7 +302,7 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Push-up menopang dan mengangkat berat tubuh menggunakan otot lengan, bahu, dan dada.",
+      "explanation": "Saat melakukan push-up, berat tubuh ditopang dan diangkat secara berulang sehingga otot lengan, bahu, dan dada menjadi lebih kuat.",
       "source_note": "Adaptasi kisi-kisi PJOK Kelas 6 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {

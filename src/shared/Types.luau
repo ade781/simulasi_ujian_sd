@@ -466,6 +466,264 @@ export type AdaptiveTopicStats = {
 	lastSeenAt: number,
 }
 
+export type WeatherId = "cerah" | "berawan" | "gerimis" | "hujan_ringan" | "pelangi"
+
+export type WeatherState = {
+	id: WeatherId,
+	label: string,
+	isRaining: boolean,
+	startedAt: number,
+	endsAt: number,
+	fishingRareBonus: number,
+	cycleIndex: number,
+}
+
+export type NpcRoutineSlot = {
+	startHour: number,
+	endHour: number,
+	activity: string,
+	nodeId: string,
+	escortTargetId: string?,
+	dialogTag: string?,
+}
+
+export type NpcFamilyDef = {
+	id: string,
+	surname: string,
+	homeNode: string,
+	memberIds: { string },
+	summary: string,
+}
+
+export type NpcLifeDef = {
+	id: string,
+	name: string,
+	familyId: string,
+	relation: string,
+	role: string,
+	homeNode: string,
+	rainOverrideNode: string,
+	walkSpeed: number,
+	escortTargetId: string?,
+	schedule: { NpcRoutineSlot },
+	shirtColor: string?,
+	pantsColor: string?,
+	skinColor: string?,
+	isChild: boolean?,
+}
+
+export type NpcRuntimeSnapshot = {
+	id: string,
+	name: string,
+	familyId: string,
+	relation: string,
+	role: string,
+	activity: string,
+	currentNode: string,
+	targetNode: string,
+	isSheltering: boolean,
+	isRigActive: boolean,
+	escortTargetId: string?,
+}
+
+export type SecretMissionStatus = "undiscovered" | "active" | "completed" | "claimed"
+
+export type SecretMissionTriggerType =
+	"dialog_choice"
+	| "clue_inspect"
+	| "weather_talk"
+	| "time_talk"
+
+export type SecretMissionDef = {
+	id: string,
+	title: string,
+	hint: string,
+	description: string,
+	triggerType: SecretMissionTriggerType,
+	npcId: string?,
+	nodeId: string?,
+	requiredWeather: WeatherId?,
+	requiredHourMin: number?,
+	requiredHourMax: number?,
+	clueId: string?,
+	rewardCoins: number,
+	rewardStars: number,
+	rewardXp: number,
+	badgeId: string?,
+}
+
+-- Server omits title/description while status is "undiscovered"
+export type SecretMissionState = {
+	id: string,
+	status: SecretMissionStatus,
+	progress: number,
+	target: number,
+	discoveredAt: number?,
+	completedAt: number?,
+	title: string?,
+	description: string?,
+}
+
+export type FishingRarity = "common" | "uncommon" | "rare" | "legendary"
+
+export type FishingSpeciesDef = {
+	id: string,
+	name: string,
+	rarity: FishingRarity,
+	coinValue: number,
+	xpValue: number,
+	minRodTier: number,
+	rainBoost: boolean,
+}
+
+export type FishingRodDef = {
+	id: string,
+	name: string,
+	tier: number,
+	coinPrice: number,
+	biteSpeedMult: number,
+	rareBonus: number,
+}
+
+export type FishingState = {
+	rodTier: number,
+	ownedRods: { string },
+	totalCaught: number,
+	fishBag: { [string]: number },
+	bestSpeciesId: string?,
+	activeCast: boolean,
+	biteReadyAt: number?,
+	biteExpiresAt: number?,
+}
+
+export type GotongRoyongState = {
+	active: boolean,
+	eventId: string,
+	progress: number,
+	goal: number,
+	remainingProps: number,
+	participants: number,
+	playerContributed: number,
+	endsAt: number,
+}
+
+export type ClubId = "pramuka" | "sains_mipa" | "seni_karawitan" | "olahraga"
+
+export type ClubRankId = "anggota" | "pengurus" | "kapten"
+
+export type ClubDef = {
+	id: ClubId,
+	name: string,
+	shortLabel: string,
+	mentorNpcId: string,
+	description: string,
+	pinId: string,
+}
+
+export type ClubState = {
+	clubId: ClubId?,
+	joinedAt: number,
+	lastSwitchAt: number,
+	totalPoints: number,
+	weeklyPoints: number,
+	rank: ClubRankId,
+	unlockedPins: { string },
+}
+
+export type ClubRankEntry = {
+	rank: number,
+	userId: number,
+	displayName: string,
+	clubId: ClubId,
+	points: number,
+	weekId: string,
+}
+
+export type MiniGameId = "aksara_jawa" | "math_sprint" | "ipas_chain" | "bind_spell"
+
+-- Sent to client without answer key
+export type MiniGameQuestionClient = {
+	id: string,
+	gameId: MiniGameId,
+	prompt: string,
+	options: { string },
+	grade: number,
+	hint: string?,
+}
+
+export type MiniGameSessionState = {
+	sessionId: string,
+	gameId: MiniGameId,
+	grade: number,
+	questionIndex: number,
+	totalQuestions: number,
+	score: number,
+	combo: number,
+	startedAt: number,
+}
+
+export type MiniGameStatsEntry = {
+	bestScore: number,
+	plays: number,
+	lastPlayedDay: string,
+	rewardsToday: number,
+}
+
+export type ProfileV3 = {
+	schemaVersion: number,
+	xp: number,
+	level: number,
+	title: string,
+	loginStreak: number,
+	lastLoginDay: string,
+	ownedCosmetics: { [string]: boolean },
+	equippedCosmetics: { [string]: string },
+	duelWins: number,
+	duelLosses: number,
+	duelStreak: number,
+	tournamentWins: number,
+	totalTournaments: number,
+	unlockedTitles: { [string]: boolean },
+	trophyIds: { string },
+	lockerTheme: string,
+	lockerDecor: { [string]: string },
+	uniformPresets: { [string]: { uniformId: string, cosmetics: { [string]: string } } },
+	storyChapter: number,
+	completedQuests: { [string]: boolean },
+	updatedAt: number,
+	secretMissions: {
+		[string]: {
+			status: SecretMissionStatus,
+			progress: number,
+			discoveredAt: number?,
+			completedAt: number?,
+		},
+	},
+	fishing: {
+		rodTier: number,
+		ownedRods: { string },
+		totalCaught: number,
+		fishBag: { [string]: number },
+		bestSpeciesId: string?,
+	},
+	club: {
+		clubId: ClubId?,
+		joinedAt: number,
+		lastSwitchAt: number,
+		totalPoints: number,
+		weeklyPoints: number,
+		weekId: string,
+		rank: ClubRankId,
+		unlockedPins: { string },
+	},
+	miniGames: { [string]: MiniGameStatsEntry },
+	gotongRoyong: {
+		totalActions: number,
+		eventsCompleted: number,
+	},
+	npcAffinity: { [string]: number },
+}
+
 local Types = {}
 
 return table.freeze(Types)

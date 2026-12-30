@@ -201,7 +201,7 @@
       "id": "k5_bind_s1_sas_011",
       "topic": "Wawancara",
       "difficulty": "medium",
-      "prompt": "Orang yang memberikan informasi atau menjawab pertanyaan dalam kegiatan wawancara disebut ...",
+      "prompt": "Kelompok Rani mengunjungi perajin batik di Imogiri untuk mengumpulkan informasi tugas sekolah. Saat Rani mengajukan pertanyaan seputar proses membatik, perajin batik yang menjawab pertanyaan tersebut berperan sebagai ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -212,7 +212,7 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Narasumber adalah pihak yang diwawancarai karena memiliki informasi atau keahlian sesuai topik.",
+      "explanation": "Narasumber adalah pihak yang diwawancarai karena memiliki pengetahuan, pengalaman, atau informasi sesuai topik yang ditanyakan.",
       "source_note": "Adaptasi kisi-kisi Bahasa Indonesia Kelas 5 Semester 1 DIY"
     },
     {

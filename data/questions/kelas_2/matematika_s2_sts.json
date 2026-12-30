@@ -147,18 +147,18 @@
       "id": "k2_mtk_s2_sts_008",
       "topic": "Perkalian Tabel 2-5",
       "difficulty": "medium",
-      "prompt": "Hasil dari 5 × 4 adalah ...",
+      "prompt": "Siti menata 5 piring kue, dan setiap piring berisi 4 potong kue. Jumlah seluruh kue Siti adalah ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
-        "16",
-        "18",
-        "25",
-        "20"
+        "16 potong",
+        "18 potong",
+        "25 potong",
+        "20 potong"
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "5 × 4 = 4 + 4 + 4 + 4 + 4 = 20.",
+      "explanation": "Perkalian 5 × 4 sama dengan penjumlahan berulang 4 + 4 + 4 + 4 + 4 = 20 potong kue.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {

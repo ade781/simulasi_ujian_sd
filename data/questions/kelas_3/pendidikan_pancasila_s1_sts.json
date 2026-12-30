@@ -399,7 +399,7 @@
       "id": "k3_ppkn_s1_sts_022",
       "topic": "Identitas Diri dan Lingkungan",
       "difficulty": "easy",
-      "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
+      "prompt": "Saat teman yang berbeda agama sedang berdoa, kita tidak mengganggunya. Sikap tersebut sesuai dengan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -410,7 +410,7 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Sila pertama berbunyi 'Ketuhanan Yang Maha Esa', yang mengajarkan toleransi antarumat beragama.",
+      "explanation": "Sila pertama berbunyi 'Ketuhanan Yang Maha Esa', yang mengajarkan sikap saling menghormati antarumat beragama.",
       "source_note": "Adaptasi kisi-kisi Pendidikan Pancasila Kelas 3 Semester 1 (STS) Kurikulum Merdeka"
     },
     {

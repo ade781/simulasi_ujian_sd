@@ -79,7 +79,7 @@ local packsById: { [string]: LoadedPack } = {}
 local packsByKey: { [string]: LoadedPack } = {}
 local orderedPacks: { LoadedPack } = {}
 local activeSessions: { [number]: ActiveSession } = {}
-local lastCallAt: { [number]: number } = {}
+local lastCallAt: { [number]: { [string]: number } } = {}
 
 local reportServiceRef: any = nil
 local remotesRef: any = nil
@@ -108,13 +108,19 @@ local function isValidExamMode(value: any): boolean
 	return value == "quick" or value == "quick_5" or value == "real"
 end
 
-local function checkCooldown(player: Player): boolean
+local function checkCooldown(player: Player, actionName: string): boolean
 	local now = os.clock()
-	local last = lastCallAt[player.UserId]
+	local userId = player.UserId
+	local userMap = lastCallAt[userId]
+	if userMap == nil then
+		userMap = {}
+		lastCallAt[userId] = userMap
+	end
+	local last = userMap[actionName]
 	if last ~= nil and (now - last) < EXAM_REMOTE_COOLDOWN_SECONDS then
 		return false
 	end
-	lastCallAt[player.UserId] = now
+	userMap[actionName] = now
 	return true
 end
 
@@ -574,7 +580,7 @@ function ExamService.startExam(
 	player: Player,
 	req: Types.ExamRequest
 ): (boolean, Types.ExamSessionPayload | string)
-	if not checkCooldown(player) then
+	if not checkCooldown(player, "StartExam") then
 		return false, "Terlalu cepat. Mohon tunggu sebentar sebelum mencoba lagi."
 	end
 
@@ -731,7 +737,7 @@ function ExamService.submitExam(
 	sessionId: string,
 	answers: { [string]: number }
 ): (boolean, Types.ExamResultPayload | string)
-	if not checkCooldown(player) then
+	if not checkCooldown(player, "SubmitExam") then
 		return false, "Terlalu cepat. Mohon tunggu sebentar sebelum mencoba lagi."
 	end
 
@@ -903,6 +909,38 @@ function ExamService.submitExam(
 		end
 	end
 
+	if score >= 60 then
+		local clubModule = if script.Parent ~= nil
+			then script.Parent:FindFirstChild("ClubService")
+			else nil
+		if clubModule ~= nil and clubModule:IsA("ModuleScript") then
+			local okClub, clubService = pcall(require, clubModule)
+			if
+				okClub
+				and typeof(clubService) == "table"
+				and typeof(clubService.addPoints) == "function"
+			then
+				local clubPoints = if score >= 85 then 20 else 10
+				local okAdd, addErr = pcall(
+					clubService.addPoints,
+					player.UserId,
+					clubPoints,
+					"exam_finish"
+				)
+				if not okAdd then
+					warn(string.format("[ExamService] addPoints failed: %s", tostring(addErr)))
+				end
+			elseif not okClub then
+				warn(
+					string.format(
+						"[ExamService] Failed to require ClubService: %s",
+						tostring(clubService)
+					)
+				)
+			end
+		end
+	end
+
 	local closingMessage = if passed
 		then string.format(
 			"Terima kasih telah menyelesaikan %s! Nilaimu %d/100 (Lulus). Pertahankan prestasimu!",
@@ -944,7 +982,7 @@ function ExamService.init(reportService: any, remotes: any): ()
 
 	if remotes ~= nil then
 		remotes.GetExamCatalog.OnServerInvoke = function(player: Player, gradeFilter: number?)
-			if not checkCooldown(player) then
+			if not checkCooldown(player, "GetExamCatalog") then
 				return nil
 			end
 			if typeof(gradeFilter) == "number" then

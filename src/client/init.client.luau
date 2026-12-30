@@ -18,7 +18,46 @@ local AudioController = require(script:WaitForChild("AudioController"))
 local BookReaderUI = require(script:WaitForChild("BookReaderUI"))
 local ExamUI = require(script:WaitForChild("ExamUI"))
 local PosterViewerUI = require(script:WaitForChild("PosterViewerUI"))
+local RemoteInvokeHelper = require(script:WaitForChild("RemoteInvokeHelper"))
 local ReportUI = require(script:WaitForChild("ReportUI"))
+
+-- shortcut: RemoteInvokeHelper.invokeWithTimeout only returns 1 value;
+-- keep this small multi-return wrapper for 2-value exam/prefs remotes.
+local function invokePairWithTimeout(
+	rf: RemoteFunction,
+	timeoutSec: number,
+	...: any
+): (boolean, any, any)
+	local args = table.pack(...)
+	local deadline = os.clock() + timeoutSec
+	local completed = false
+	local timedOut = false
+	local callOk = false
+	local first: any = nil
+	local second: any = nil
+
+	task.spawn(function()
+		local ok, r1, r2 = pcall(function()
+			return rf:InvokeServer(table.unpack(args, 1, args.n))
+		end)
+		if timedOut then
+			return
+		end
+		callOk = ok
+		first = r1
+		second = r2
+		completed = true
+	end)
+
+	while not completed and os.clock() < deadline do
+		task.wait(0.05)
+	end
+	if not completed then
+		timedOut = true
+		return false, "timeout", nil
+	end
+	return callOk, first, second
+end
 
 local player = Players.LocalPlayer
 local remotes = Remotes.waitForAll()
@@ -45,9 +84,11 @@ local function standUpFromSeat()
 end
 
 local function fetchCatalog(gradeFilter: number?): { Types.ExamCatalogEntry }
-	local ok, result = pcall(function()
-		return remotes.GetExamCatalog:InvokeServer(gradeFilter)
-	end)
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
+		remotes.GetExamCatalog,
+		10,
+		gradeFilter
+	)
 	if ok and type(result) == "table" then
 		cachedCatalog = result :: { Types.ExamCatalogEntry }
 	else
@@ -57,9 +98,7 @@ local function fetchCatalog(gradeFilter: number?): { Types.ExamCatalogEntry }
 end
 
 local function fetchReport(): Types.PlayerSaveData?
-	local ok, result = pcall(function()
-		return remotes.GetReport:InvokeServer()
-	end)
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(remotes.GetReport, 10)
 	if ok and type(result) == "table" then
 		return result :: Types.PlayerSaveData
 	end
@@ -110,7 +149,7 @@ local function getInfoToastLabel(): TextLabel
 	local label = Instance.new("TextLabel")
 	label.Name = "InfoToastPill"
 	label.AnchorPoint = Vector2.new(0.5, 1)
-	label.Position = UDim2.new(0.5, 0, 1, -28)
+	label.Position = UDim2.new(0.5, 0, 1, -98)
 	label.Size = UDim2.fromScale(0.92, 0)
 	label.AutomaticSize = Enum.AutomaticSize.Y
 	label.BackgroundColor3 = Color3.fromRGB(24, 30, 38)
@@ -191,12 +230,42 @@ BookReaderUI.init()
 PosterViewerUI.init()
 
 -- Safely require & initialize MinimapUI (optional module in Phase 9)
+local minimapUiRef: any = nil
+local batchV4HudGui: ScreenGui? = nil
+local fishingUI: any = nil
+local clubUI: any = nil
+local miniGameUI: any = nil
+local npcRoutineUI: any = nil
+
+local function closeV5Modals(): ()
+	for _, mod in ipairs({ fishingUI, clubUI, miniGameUI, npcRoutineUI }) do
+		if type(mod) == "table" and type(mod.close) == "function" then
+			pcall(mod.close)
+		end
+	end
+end
+
+local function setAllHudVisible(visible: boolean): ()
+	ReportUI.setHudVisible(visible)
+	if type(minimapUiRef) == "table" and type(minimapUiRef.setVisible) == "function" then
+		pcall(minimapUiRef.setVisible, visible)
+	end
+	if batchV4HudGui and batchV4HudGui.Parent then
+		batchV4HudGui.Enabled = visible
+	end
+	if not visible then
+		closeV5Modals()
+	end
+end
+
 local minimapModule = script:FindFirstChild("MinimapUI")
 if minimapModule and minimapModule:IsA("ModuleScript") then
 	local ok, minimapUi = pcall(require, minimapModule)
 	if ok and type(minimapUi) == "table" and type((minimapUi :: any).init) == "function" then
 		local initOk, initErr = pcall((minimapUi :: any).init)
-		if not initOk then
+		if initOk then
+			minimapUiRef = minimapUi
+		else
 			warn("[Client] Failed to initialize MinimapUI: " .. tostring(initErr))
 		end
 	elseif not ok then
@@ -240,6 +309,12 @@ local function openOptionalModule(mod: any, ...: any): ()
 	end
 end
 
+local function closeOptionalModule(mod: any): ()
+	if type(mod) == "table" and type(mod.close) == "function" then
+		pcall(mod.close)
+	end
+end
+
 local duelUI: any = nil
 local tournamentUI: any = nil
 local questTrackerUI: any = nil
@@ -247,28 +322,71 @@ local dialogUI: any = nil
 local lockerUI: any = nil
 local adaptivePracticeUI: any = nil
 
+local function closeCompetingModals(): ()
+	closeOptionalModule(dialogUI)
+	ReportUI.close()
+	BookReaderUI.close()
+	PosterViewerUI.close()
+	closeV5Modals()
+end
+
 local v4UiOptions = {
 	onSfx = AudioController.playSfx,
-	onUiHint = function(hint: string)
+	playSfx = AudioController.playSfx,
+	onUiHint = function(hint: string, arg: any?)
 		if hint == "duel" then
 			openOptionalModule(duelUI)
 		elseif hint == "tournament" then
 			openOptionalModule(tournamentUI)
+		elseif hint == "club" then
+			closeCompetingModals()
+			local clubId = if type(arg) == "string" and arg ~= "" then arg else nil
+			openOptionalModule(clubUI, clubId)
 		elseif hint == "wardrobe" then
+			closeOptionalModule(dialogUI)
+			ReportUI.close()
+			PosterViewerUI.close()
+			openOptionalModule(wardrobeCanteenUI, "uniform")
+		elseif hint == "locker" then
+			closeOptionalModule(dialogUI)
+			ReportUI.close()
+			PosterViewerUI.close()
 			openOptionalModule(lockerUI)
 		elseif hint == "canteen" then
-			if
-				type(wardrobeCanteenUI) == "table"
-				and type(wardrobeCanteenUI.open) == "function"
-			then
-				pcall(wardrobeCanteenUI.open, "canteen")
-			end
+			closeOptionalModule(dialogUI)
+			ReportUI.close()
+			PosterViewerUI.close()
+			openOptionalModule(wardrobeCanteenUI, "canteen")
 		elseif hint == "library" then
-			ReportUI.setHudVisible(false)
+			closeOptionalModule(dialogUI)
+			ReportUI.close()
+			PosterViewerUI.close()
+			setAllHudVisible(false)
 			BookReaderUI.open(nil)
 		end
 	end,
 }
+
+local function loadOptionalModule(moduleName: string, opts: any): any?
+	local mod = script:FindFirstChild(moduleName)
+	if not mod or not mod:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, loaded = pcall(require, mod)
+	if not ok then
+		warn("[Client] Failed to require " .. moduleName .. ": " .. tostring(loaded))
+		return nil
+	end
+	if type(loaded) == "table" and type((loaded :: any).init) == "function" then
+		local initOk, initErr = pcall((loaded :: any).init, remotes, opts)
+		if not initOk then
+			warn("[Client] Failed to initialize " .. moduleName .. ": " .. tostring(initErr))
+			return nil
+		end
+		return loaded
+	end
+	return loaded
+end
 
 local function initOptionalBatchV4UI(moduleName: string): any?
 	local mod = script:FindFirstChild(moduleName)
@@ -298,7 +416,30 @@ dialogUI = initOptionalBatchV4UI("DialogUI")
 lockerUI = initOptionalBatchV4UI("LockerUI")
 adaptivePracticeUI = initOptionalBatchV4UI("AdaptivePracticeUI")
 
--- Compact mobile-friendly top-right quick-action bar (Batch v4)
+-- Batch v5 client modules (Phase 9)
+local function applyWeatherToMinimap(state: any): ()
+	if type(minimapUiRef) ~= "table" or type(minimapUiRef.setWeatherBadge) ~= "function" then
+		return
+	end
+	if type(state) ~= "table" then
+		return
+	end
+	local rawLabel = if type(state.label) == "string" and state.label ~= ""
+		then state.label
+		elseif type(state.id) == "string" and state.id ~= "" then state.id
+		else "Cerah"
+	pcall(minimapUiRef.setWeatherBadge, rawLabel, state.isRaining == true)
+end
+
+loadOptionalModule("WeatherClientFX", {
+	onWeatherChanged = applyWeatherToMinimap,
+})
+fishingUI = loadOptionalModule("FishingUI", v4UiOptions)
+clubUI = loadOptionalModule("ClubUI", v4UiOptions)
+miniGameUI = loadOptionalModule("MiniGameUI", v4UiOptions)
+npcRoutineUI = loadOptionalModule("NpcRoutineUI", v4UiOptions)
+
+-- Compact mobile-friendly bottom-center quick-action bar (Batch v4)
 local function buildBatchV4HudBar(): ()
 	local playerGui = player:WaitForChild("PlayerGui")
 	local existing = playerGui:FindFirstChild("BatchV4HudGui")
@@ -312,20 +453,21 @@ local function buildBatchV4HudBar(): ()
 	gui.DisplayOrder = 10
 	gui.IgnoreGuiInset = false
 	gui.Parent = playerGui
+	batchV4HudGui = gui
 
 	local bar = Instance.new("Frame")
 	bar.Name = "QuickActionBar"
-	bar.AnchorPoint = Vector2.new(1, 0)
-	bar.Position = UDim2.fromScale(0.985, 0.095)
-	bar.Size = UDim2.fromScale(0.42, 0.052)
+	bar.AnchorPoint = Vector2.new(0.5, 1)
+	bar.Position = UDim2.new(0.5, 0, 1, -10)
+	bar.Size = UDim2.fromScale(0.92, 0.06)
 	bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
 	bar.BackgroundTransparency = 0.28
 	bar.BorderSizePixel = 0
 	bar.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(280, 32)
-	sizeConstraint.MaxSize = Vector2.new(430, 38)
+	sizeConstraint.MinSize = Vector2.new(280, 40)
+	sizeConstraint.MaxSize = Vector2.new(440, 44)
 	sizeConstraint.Parent = bar
 
 	local barCorner = Instance.new("UICorner")
@@ -416,7 +558,7 @@ local function buildBatchV4HudBar(): ()
 		btnCorner.Parent = btn
 
 		local textLimit = Instance.new("UITextSizeConstraint")
-		textLimit.MinTextSize = 9
+		textLimit.MinTextSize = 11
 		textLimit.MaxTextSize = 13
 		textLimit.Parent = btn
 
@@ -428,6 +570,107 @@ local function buildBatchV4HudBar(): ()
 			ReportUI.close()
 			BookReaderUI.close()
 			PosterViewerUI.close()
+			closeV5Modals()
+			action.onClick()
+		end)
+	end
+
+	-- Slim secondary row above QuickActionBar for Batch v5 quick actions (clears CreatorCreditPill)
+	local v5Bar = Instance.new("Frame")
+	v5Bar.Name = "QuickActionBarV5"
+	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
+	v5Bar.Position = UDim2.new(0.5, 0, 1, -58)
+	v5Bar.Size = UDim2.fromScale(0.68, 0.048)
+	v5Bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
+	v5Bar.BackgroundTransparency = 0.28
+	v5Bar.BorderSizePixel = 0
+	v5Bar.Parent = gui
+
+	local v5SizeConstraint = Instance.new("UISizeConstraint")
+	v5SizeConstraint.MinSize = Vector2.new(210, 32)
+	v5SizeConstraint.MaxSize = Vector2.new(280, 34)
+	v5SizeConstraint.Parent = v5Bar
+
+	local v5Corner = Instance.new("UICorner")
+	v5Corner.CornerRadius = UDim.new(1, 0)
+	v5Corner.Parent = v5Bar
+
+	local v5Stroke = Instance.new("UIStroke")
+	v5Stroke.Color = SchoolPalette.UIv4.SlateMuted
+	v5Stroke.Transparency = 0.55
+	v5Stroke.Thickness = 1
+	v5Stroke.Parent = v5Bar
+
+	local v5Pad = Instance.new("UIPadding")
+	v5Pad.PaddingTop = UDim.new(0.08, 0)
+	v5Pad.PaddingBottom = UDim.new(0.08, 0)
+	v5Pad.PaddingLeft = UDim.new(0.02, 0)
+	v5Pad.PaddingRight = UDim.new(0.02, 0)
+	v5Pad.Parent = v5Bar
+
+	local v5Layout = Instance.new("UIListLayout")
+	v5Layout.FillDirection = Enum.FillDirection.Horizontal
+	v5Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	v5Layout.VerticalAlignment = Enum.VerticalAlignment.Center
+	v5Layout.Padding = UDim.new(0.02, 0)
+	v5Layout.Parent = v5Bar
+
+	local v5Actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
+		{
+			name = "KlubBtn",
+			label = "Klub",
+			color = SchoolPalette.UIv5.ClubSains,
+			onClick = function()
+				openOptionalModule(clubUI)
+			end,
+		},
+		{
+			name = "GameBtn",
+			label = "Game",
+			color = SchoolPalette.UIv5.ClubSeni,
+			onClick = function()
+				openOptionalModule(miniGameUI)
+			end,
+		},
+		{
+			name = "WargaBtn",
+			label = "Warga",
+			color = SchoolPalette.UIv5.GotongGreen,
+			onClick = function()
+				openOptionalModule(npcRoutineUI)
+			end,
+		},
+	}
+
+	for index, action in ipairs(v5Actions) do
+		local btn = Instance.new("TextButton")
+		btn.Name = action.name
+		btn.LayoutOrder = index
+		btn.Size = UDim2.fromScale(0.315, 1)
+		btn.BackgroundColor3 = action.color
+		btn.BorderSizePixel = 0
+		btn.AutoButtonColor = true
+		btn.Font = Enum.Font.GothamBold
+		btn.Text = action.label
+		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.TextScaled = true
+		btn.Parent = v5Bar
+
+		local btnCorner = Instance.new("UICorner")
+		btnCorner.CornerRadius = UDim.new(1, 0)
+		btnCorner.Parent = btn
+
+		local textLimit = Instance.new("UITextSizeConstraint")
+		textLimit.MinTextSize = 10
+		textLimit.MaxTextSize = 12
+		textLimit.Parent = btn
+
+		btn.Activated:Connect(function()
+			if isExamActive then
+				return
+			end
+			AudioController.playSfx("ui_click")
+			closeCompetingModals()
 			action.onClick()
 		end)
 	end
@@ -456,6 +699,7 @@ for i = 1, MAX_POOLED_HIGHLIGHTS do
 end
 
 local promptHighlights: { [ProximityPrompt]: Highlight } = {}
+local promptDestroyConns: { [ProximityPrompt]: RBXScriptConnection } = {}
 local activeHighlightOrder: { ProximityPrompt } = {}
 
 local function resolveHighlightTarget(prompt: ProximityPrompt): (Instance?, Color3?)
@@ -479,6 +723,11 @@ local function resolveHighlightTarget(prompt: ProximityPrompt): (Instance?, Colo
 end
 
 local function detachHighlight(prompt: ProximityPrompt): ()
+	local destroyConn = promptDestroyConns[prompt]
+	if destroyConn then
+		destroyConn:Disconnect()
+		promptDestroyConns[prompt] = nil
+	end
 	local hl = promptHighlights[prompt]
 	if not hl then
 		return
@@ -493,7 +742,20 @@ local function detachHighlight(prompt: ProximityPrompt): ()
 	end
 end
 
+local function pruneDestroyedHighlights(): ()
+	local stale: { ProximityPrompt } = {}
+	for p in pairs(promptHighlights) do
+		if not p.Parent then
+			table.insert(stale, p)
+		end
+	end
+	for _, p in ipairs(stale) do
+		detachHighlight(p)
+	end
+end
+
 local function attachHighlight(prompt: ProximityPrompt): ()
+	pruneDestroyedHighlights()
 	local adornee, color = resolveHighlightTarget(prompt)
 	if not adornee or not color then
 		return
@@ -518,6 +780,11 @@ local function attachHighlight(prompt: ProximityPrompt): ()
 	if not chosen then
 		local oldest = table.remove(activeHighlightOrder, 1)
 		if oldest then
+			local oldestConn = promptDestroyConns[oldest]
+			if oldestConn then
+				oldestConn:Disconnect()
+				promptDestroyConns[oldest] = nil
+			end
 			chosen = promptHighlights[oldest]
 			promptHighlights[oldest] = nil
 		end
@@ -531,6 +798,11 @@ local function attachHighlight(prompt: ProximityPrompt): ()
 	chosen.OutlineColor = color
 	chosen.Enabled = true
 	promptHighlights[prompt] = chosen
+	if not promptDestroyConns[prompt] then
+		promptDestroyConns[prompt] = prompt.Destroying:Connect(function()
+			detachHighlight(prompt)
+		end)
+	end
 	table.insert(activeHighlightOrder, prompt)
 end
 
@@ -544,13 +816,13 @@ end)
 
 BookReaderUI.setOnClose(function()
 	if not isExamActive then
-		ReportUI.setHudVisible(true)
+		setAllHudVisible(true)
 	end
 end)
 
 PosterViewerUI.setOnClose(function()
 	if not isExamActive then
-		ReportUI.setHudVisible(true)
+		setAllHudVisible(true)
 	end
 end)
 
@@ -559,9 +831,11 @@ ReportUI.init({
 		openReportModal(nil)
 	end,
 	onSavePreferences = function(prefs: Types.PlayerPreferences)
-		local ok, savedOk, savedPrefs = pcall(function()
-			return remotes.SavePreferences:InvokeServer(prefs)
-		end)
+		local ok, savedOk, savedPrefs = invokePairWithTimeout(
+			remotes.SavePreferences,
+			10,
+			prefs
+		)
 		if ok and savedOk and type(savedPrefs) == "table" then
 			local p = savedPrefs :: Types.PlayerPreferences
 			AudioController.setVolume(p.audioVolume)
@@ -581,9 +855,7 @@ ExamUI.init({
 			return
 		end
 		isOpeningExam = true
-		local ok, success, payload = pcall(function()
-			return remotes.StartExam:InvokeServer(req)
-		end)
+		local ok, success, payload = invokePairWithTimeout(remotes.StartExam, 10, req)
 		isOpeningExam = false
 
 		if not ok then
@@ -596,15 +868,18 @@ ExamUI.init({
 		end
 
 		isExamActive = true
-		ReportUI.setHudVisible(false)
+		setAllHudVisible(false)
 		AudioController.playBell("start")
 		AudioController.setFanActive(true)
 		ExamUI.openSession(payload :: Types.ExamSessionPayload)
 	end,
 	onSubmitExam = function(sessionId: string, answers: { [string]: number })
-		local ok, success, result = pcall(function()
-			return remotes.SubmitExam:InvokeServer(sessionId, answers)
-		end)
+		local ok, success, result = invokePairWithTimeout(
+			remotes.SubmitExam,
+			10,
+			sessionId,
+			answers
+		)
 		if not ok then
 			ExamUI.showToast("Koneksi terputus saat mengumpulkan jawaban.", true)
 			return
@@ -621,14 +896,14 @@ ExamUI.init({
 	onClose = function()
 		isExamActive = false
 		AudioController.setFanActive(false)
-		ReportUI.setHudVisible(true)
+		setAllHudVisible(true)
 		standUpFromSeat()
 	end,
 	onOpenReport = function()
 		ExamUI.closeAll()
 		isExamActive = false
 		AudioController.setFanActive(false)
-		ReportUI.setHudVisible(true)
+		setAllHudVisible(true)
 		standUpFromSeat()
 		openReportModal("report")
 	end,
@@ -697,6 +972,24 @@ ProximityPromptService.PromptTriggered:Connect(
 			return
 		end
 
+		if prompt.Name == "FishingPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(fishingUI)
+			end
+			return
+		end
+
+		if prompt.Name == "ClubBoardPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(clubUI)
+			end
+			return
+		end
+
 		if prompt.Name == "ReportPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
@@ -712,7 +1005,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				PosterViewerUI.close()
-				ReportUI.setHudVisible(false)
+				setAllHudVisible(false)
 				local shelfAttr = prompt:GetAttribute("ShelfCategory")
 				local category = if type(shelfAttr) == "string" and shelfAttr ~= ""
 					then shelfAttr
@@ -727,7 +1020,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				PosterViewerUI.close()
-				ReportUI.setHudVisible(false)
+				setAllHudVisible(false)
 				BookReaderUI.openGuestbook()
 			end
 			return
@@ -762,7 +1055,7 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				ReportUI.close()
 				BookReaderUI.close()
-				ReportUI.setHudVisible(false)
+				setAllHudVisible(false)
 				PosterViewerUI.open(if madingId ~= nil then tostring(madingId) else "mading_perpus")
 			end
 			return
@@ -806,7 +1099,7 @@ ProximityPromptService.PromptTriggered:Connect(
 			ReportUI.close()
 			BookReaderUI.close()
 			PosterViewerUI.close()
-			ReportUI.setHudVisible(false)
+			setAllHudVisible(false)
 
 			local catalog = fetchCatalog(grade)
 			ExamUI.setCatalog(catalog)
@@ -831,6 +1124,7 @@ end
 player.CharacterAdded:Connect(watchCharacter)
 
 -- Gently spin classroom & library ceiling fans (single lightweight loop)
+local fanHeartbeatConn: RBXScriptConnection? = nil
 task.spawn(function()
 	local mapRoot = Workspace:WaitForChild("SDNCimponMap", 30)
 	if not mapRoot then
@@ -845,12 +1139,22 @@ task.spawn(function()
 	if #fans == 0 then
 		return
 	end
-	RunService.Heartbeat:Connect(function(dt: number)
+	if fanHeartbeatConn then
+		fanHeartbeatConn:Disconnect()
+		fanHeartbeatConn = nil
+	end
+	fanHeartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
 		local delta = CFrame.Angles(0, dt * 3.2, 0)
+		local anyAlive = false
 		for _, blade in ipairs(fans) do
 			if blade.Parent then
+				anyAlive = true
 				blade.CFrame = blade.CFrame * delta
 			end
+		end
+		if not anyAlive and fanHeartbeatConn then
+			fanHeartbeatConn:Disconnect()
+			fanHeartbeatConn = nil
 		end
 	end)
 end)
@@ -895,10 +1199,12 @@ local LANDMARKS: { LandmarkDef } = {
 }
 
 local discoveredLandmarks: { [string]: boolean } = {}
+local discoveredCount = 0
 local landmarkCheckElapsed = 0
 local LANDMARK_CHECK_INTERVAL = 1.5
+local landmarkHeartbeatConn: RBXScriptConnection? = nil
 
-RunService.Heartbeat:Connect(function(dt: number)
+landmarkHeartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
 	landmarkCheckElapsed += dt
 	if landmarkCheckElapsed < LANDMARK_CHECK_INTERVAL then
 		return
@@ -927,6 +1233,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 			end
 			if found then
 				discoveredLandmarks[lm.id] = true
+				discoveredCount += 1
 				showInfoToast("Kamu menemukan: " .. lm.label)
 				local playLandmarkPing = (AudioController :: any).playLandmarkPing
 				if type(playLandmarkPing) == "function" then
@@ -940,6 +1247,11 @@ RunService.Heartbeat:Connect(function(dt: number)
 				end
 			end
 		end
+	end
+
+	if discoveredCount >= #LANDMARKS and landmarkHeartbeatConn then
+		landmarkHeartbeatConn:Disconnect()
+		landmarkHeartbeatConn = nil
 	end
 end)
 

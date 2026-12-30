@@ -165,7 +165,7 @@
       "id": "k3_bjw_s2_sas_009",
       "topic": "Kosakata Jawa",
       "difficulty": "easy",
-      "prompt": "Kosok balene tembung 'resik' yaiku ...",
+      "prompt": "Yen kelas disaponi saben esuk, ruwangane katon resik. Kosok balene tembung 'resik' yaiku ...",
       "image_ref": null,
       "image_alt": null,
       "options": [
@@ -176,7 +176,7 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "'Resik' (bersih) kosok balene 'reged' (kotor).",
+      "explanation": "Tembung 'resik' tegese bersih, mula kosok balene (lawan katane) yaiku 'reged' sing tegese kotor.",
       "source_note": "Adaptasi kisi-kisi Bahasa Jawa (DIY/Bantul) Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
