@@ -363,12 +363,12 @@ local function updateResponsiveLayout(): ()
 		pickerExamTypeGrid.CellPadding = UDim2.fromOffset(gap, gap)
 	end
 
-	-- Picker mode grid: 2 side-by-side on medium/wide, stacked on narrow
+	-- Picker mode grid: 3 side-by-side on wide, 2 on medium, stacked on narrow
 	if pickerModeGrid ~= nil then
-		local cols = if innerW >= 460 then 2 else 1
+		local cols = if innerW >= 620 then 3 elseif innerW >= 420 then 2 else 1
 		local gap = 10
 		local cellW = math.floor((innerW - gap * (cols - 1)) / cols)
-		pickerModeGrid.CellSize = UDim2.fromOffset(math.max(180, cellW), 66)
+		pickerModeGrid.CellSize = UDim2.fromOffset(math.max(160, cellW), 66)
 		pickerModeGrid.CellPadding = UDim2.fromOffset(gap, gap)
 	end
 end
@@ -520,6 +520,18 @@ local function updatePickerState(): ()
 		findCatalogEntry(selectedGrade, selectedSemester, selectedSubject, selectedExamType)
 
 	-- Mode cards
+	local quick5Count = if matchedEntry ~= nil then math.min(5, matchedEntry.questionCount) else 5
+	local quick5Card = pickerModeButtons.quick_5
+	if quick5Card ~= nil then
+		local active = (selectedMode == "quick_5")
+		quick5Card.button.BackgroundColor3 = if active then Colors.AmberSoft else Colors.CardBg
+		quick5Card.stroke.Color = if active then Colors.Amber else Colors.CardBorder
+		quick5Card.stroke.Thickness = if active then 2 else 1
+		quick5Card.title.Text = "Kuis Kilat (5 Soal)"
+		quick5Card.title.TextColor3 = if active then Colors.AmberText else Colors.Ink
+		quick5Card.subtitle.Text = string.format("%d soal • 5 menit", quick5Count)
+	end
+
 	local quickCount = if matchedEntry ~= nil
 		then matchedEntry.quickQuestionCount
 		else Config.QUICK_MODE.questionCount
@@ -559,11 +571,13 @@ local function updatePickerState(): ()
 
 	-- Footer hint & Start button
 	if matchedEntry ~= nil then
-		local count = if selectedMode == "quick"
-			then matchedEntry.quickQuestionCount
+		local count = if selectedMode == "quick_5"
+			then quick5Count
+			elseif selectedMode == "quick" then matchedEntry.quickQuestionCount
 			else matchedEntry.questionCount
-		local mins = if selectedMode == "quick"
-			then matchedEntry.quickDurationMinutes
+		local mins = if selectedMode == "quick_5"
+			then 5
+			elseif selectedMode == "quick" then matchedEntry.quickDurationMinutes
 			else matchedEntry.durationMinutes
 		if pickerHintLabel ~= nil then
 			pickerHintLabel.TextColor3 = Colors.GreenText
@@ -1338,6 +1352,7 @@ local function buildPickerPanel(parent: Instance): Frame
 	pickerModeGrid = modeGrid
 
 	local modeDefs: { { code: Types.ExamMode, title: string, subtitle: string } } = {
+		{ code = "quick_5", title = "Kuis Kilat (5 Soal)", subtitle = "5 soal • 5 menit" },
 		{ code = "quick", title = "Mode Cepat — 10 Soal", subtitle = "Latihan singkat" },
 		{ code = "real", title = "Mode Asli — Penuh", subtitle = "Durasi penuh paket" },
 	}
@@ -2961,7 +2976,10 @@ function ExamUI.openSession(session: Types.ExamSessionPayload): ()
 			string.format("%s — Kelas %d", getSubjectLabel(session.subject), session.grade)
 	end
 	if sessionSubtitleLabel ~= nil then
-		local modeLabel = if session.mode == "quick" then "Mode Cepat" else "Mode Asli"
+		local modeLabel = if session.mode == "quick_5"
+			then "Kuis Kilat (5 Soal)"
+			elseif session.mode == "quick" then "Mode Cepat"
+			else "Mode Asli"
 		sessionSubtitleLabel.Text = string.format(
 			"Semester %d • %s • %s",
 			session.semester,

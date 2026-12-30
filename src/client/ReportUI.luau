@@ -11,7 +11,7 @@ local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
 
-export type ReportTab = "report" | "stats" | "stickers" | "settings"
+export type ReportTab = "report" | "stats" | "stickers" | "explore" | "settings"
 
 export type ReportCallbacks = {
 	onOpenReport: () -> (),
@@ -32,6 +32,44 @@ local TEXT_SCALE_OPTIONS: { TextScaleOption } = {
 	{ value = 1.0, shortLabel = "Normal", fullLabel = "Normal 1.0×" },
 	{ value = 1.15, shortLabel = "Besar", fullLabel = "Besar 1.15×" },
 	{ value = 1.3, shortLabel = "Ekstra", fullLabel = "Ekstra 1.3×" },
+}
+
+local EXPLORE_EMPTY_MESSAGE =
+	"Belum ada data jelajah. Mulai berkeliling Dusun Cimpon untuk mencatat progres."
+
+local DEFAULT_EXPLORATION_BADGES: { Types.BadgeProgress } = {
+	{
+		id = "penjelajah_cimpon",
+		title = "Penjelajah Cimpon",
+		description = "Kunjungi landmark penting di sekitar Dusun Cimpon dan lingkungan sekolah.",
+		unlocked = false,
+		progress = 0,
+		target = 5,
+	},
+	{
+		id = "ziarah_masjid_darussalam",
+		title = "Ziarah Masjid Darussalam",
+		description = "Singgah dan jelajahi area Masjid Darussalam di Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 1,
+	},
+	{
+		id = "pengawas_proyek",
+		title = "Pengawas Proyek",
+		description = "Tinjau area proyek pembangunan di sekitar SDN Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 1,
+	},
+	{
+		id = "pejuang_harian",
+		title = "Pejuang Harian",
+		description = "Selesaikan tantangan harian secara beruntun untuk menjaga semangat belajar.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
 }
 
 local Colors = {
@@ -100,6 +138,9 @@ local draftPrefs: Types.PlayerPreferences = {
 }
 local isDraggingSlider = false
 local saveNoticeToken = 0
+local explorationBadges: { Types.BadgeProgress } = {}
+local explorationStatusMessage: string? = nil
+local isFetchingExploration = false
 
 local hudContainer: Frame? = nil
 local modalRoot: Frame? = nil
@@ -125,6 +166,12 @@ local stickerProgressLabel: TextLabel? = nil
 local stickerProgressFill: Frame? = nil
 local stickerScroll: ScrollingFrame? = nil
 local stickerGridLayout: UIGridLayout? = nil
+
+-- Tab Jelajah references
+local exploreProgressLabel: TextLabel? = nil
+local exploreProgressFill: Frame? = nil
+local exploreStatusLabel: TextLabel? = nil
+local exploreScroll: ScrollingFrame? = nil
 
 -- Tab Pengaturan references
 local volumeValueLabel: TextLabel? = nil
@@ -1076,6 +1123,223 @@ local function updateSliderFromInputPosition(xPos: number): ()
 	setDraftVolume(snapped)
 end
 
+local function renderExploreTab(): ()
+	local scroll = exploreScroll
+	if scroll == nil then
+		return
+	end
+
+	local list = if #explorationBadges > 0 then explorationBadges else DEFAULT_EXPLORATION_BADGES
+	local unlocked = 0
+	for _, badge in ipairs(list) do
+		if badge.unlocked then
+			unlocked += 1
+		end
+	end
+	local total = #list
+	local ratio = if total > 0 then math.clamp(unlocked / total, 0, 1) else 0
+
+	if exploreProgressLabel ~= nil then
+		exploreProgressLabel.Text =
+			string.format("Lencana Jelajah Terbuka: %d dari %d", unlocked, total)
+	end
+	if exploreProgressFill ~= nil then
+		exploreProgressFill.Size = UDim2.fromScale(ratio, 1)
+	end
+	if exploreStatusLabel ~= nil then
+		if explorationStatusMessage ~= nil and explorationStatusMessage ~= "" then
+			exploreStatusLabel.Text = explorationStatusMessage
+			exploreStatusLabel.Visible = true
+		else
+			exploreStatusLabel.Visible = false
+		end
+	end
+
+	clearDynamicChildren(scroll)
+
+	for index, badge in ipairs(list) do
+		local target = math.max(badge.target, 1)
+		local progress = math.clamp(badge.progress, 0, target)
+		local pct = math.clamp(progress / target, 0, 1)
+		local isUnlocked = badge.unlocked or progress >= target
+
+		local card = Instance.new("Frame")
+		card.Name = "ExploreBadge_" .. badge.id
+		card.LayoutOrder = index
+		card.Size = UDim2.new(1, -6, 0, 92)
+		card.BackgroundColor3 = if isUnlocked then Colors.GoldSoft else Colors.SurfaceWhite
+		card.BorderSizePixel = 0
+		addCorner(card, 12)
+		addStroke(card, if isUnlocked then Colors.GoldBorder else Colors.Border, 1.5)
+		addPadding(card, 10, 14, 10, 14)
+		card.Parent = scroll
+
+		local headerRow = Instance.new("Frame")
+		headerRow.Name = "HeaderRow"
+		headerRow.BackgroundTransparency = 1
+		headerRow.Size = UDim2.new(1, 0, 0, 22)
+		headerRow.Parent = card
+
+		local titleLabel = makeLabel(
+			headerRow,
+			badge.title,
+			14,
+			Colors.TextPrimary,
+			Enum.Font.GothamBold,
+			Enum.TextXAlignment.Left
+		)
+		titleLabel.Size = UDim2.new(1, -130, 1, 0)
+		titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+
+		local rightGroup = Instance.new("Frame")
+		rightGroup.Name = "RightGroup"
+		rightGroup.AnchorPoint = Vector2.new(1, 0.5)
+		rightGroup.Position = UDim2.fromScale(1, 0.5)
+		rightGroup.BackgroundTransparency = 1
+		rightGroup.Size = UDim2.fromOffset(124, 20)
+		rightGroup.Parent = headerRow
+
+		local rightLayout = Instance.new("UIListLayout")
+		rightLayout.FillDirection = Enum.FillDirection.Horizontal
+		rightLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+		rightLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+		rightLayout.Padding = UDim.new(0, 6)
+		rightLayout.Parent = rightGroup
+
+		local countLabel = makeLabel(
+			rightGroup,
+			string.format("%d / %d", math.floor(progress + 0.5), math.floor(target + 0.5)),
+			12,
+			if isUnlocked then Colors.ScoreGreen else Colors.TextSecondary,
+			Enum.Font.GothamBold,
+			Enum.TextXAlignment.Right
+		)
+		countLabel.AutomaticSize = Enum.AutomaticSize.X
+		countLabel.Size = UDim2.fromScale(0, 1)
+
+		local statusBadge = Instance.new("Frame")
+		statusBadge.Name = "Status"
+		statusBadge.AutomaticSize = Enum.AutomaticSize.X
+		statusBadge.Size = UDim2.fromOffset(0, 18)
+		statusBadge.BackgroundColor3 = if isUnlocked
+			then Colors.ScoreGreen
+			else Color3.fromRGB(168, 178, 172)
+		statusBadge.BorderSizePixel = 0
+		addCorner(statusBadge, 5)
+		addPadding(statusBadge, 0, 7, 0, 7)
+		statusBadge.Parent = rightGroup
+
+		local statusText = makeLabel(
+			statusBadge,
+			if isUnlocked then "TERBUKA" else "PROGRES",
+			10,
+			Colors.White,
+			Enum.Font.GothamBold,
+			Enum.TextXAlignment.Center
+		)
+		statusText.AutomaticSize = Enum.AutomaticSize.X
+		statusText.Size = UDim2.fromScale(0, 1)
+
+		local descLabel = makeLabel(
+			card,
+			badge.description,
+			12,
+			Colors.TextSecondary,
+			Enum.Font.Gotham,
+			Enum.TextXAlignment.Left
+		)
+		descLabel.Position = UDim2.fromOffset(0, 26)
+		descLabel.Size = UDim2.new(1, 0, 0, 28)
+		descLabel.TextYAlignment = Enum.TextYAlignment.Top
+		descLabel.TextWrapped = true
+
+		local track = Instance.new("Frame")
+		track.Name = "ProgressTrack"
+		track.AnchorPoint = Vector2.new(0, 1)
+		track.Position = UDim2.fromScale(0, 1)
+		track.Size = UDim2.new(1, 0, 0, 10)
+		track.BackgroundColor3 = Colors.SurfaceMuted
+		track.BorderSizePixel = 0
+		track.ClipsDescendants = true
+		addCorner(track, 5)
+		track.Parent = card
+
+		local fill = Instance.new("Frame")
+		fill.Name = "ProgressFill"
+		fill.Size = UDim2.fromScale(pct, 1)
+		fill.BackgroundColor3 = if isUnlocked then Colors.ScoreGreen else Colors.Primary
+		fill.BorderSizePixel = 0
+		addCorner(fill, 5)
+		fill.Parent = track
+	end
+end
+
+local function fetchExplorationBadges(): ()
+	if isFetchingExploration then
+		return
+	end
+
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	if remotesFolder == nil then
+		explorationStatusMessage = EXPLORE_EMPTY_MESSAGE
+		renderExploreTab()
+		return
+	end
+
+	local remote = remotesFolder:FindFirstChild("GetExplorationBadges")
+	if remote == nil or not remote:IsA("RemoteFunction") then
+		explorationStatusMessage = EXPLORE_EMPTY_MESSAGE
+		renderExploreTab()
+		return
+	end
+
+	isFetchingExploration = true
+	task.spawn(function()
+		local ok, result = pcall(function()
+			return remote:InvokeServer()
+		end)
+		isFetchingExploration = false
+
+		if ok and type(result) == "table" and #result > 0 then
+			local parsed: { Types.BadgeProgress } = {}
+			for _, item in ipairs(result) do
+				if type(item) == "table" and type(item.title) == "string" then
+					local target = if type(item.target) == "number"
+						then math.max(item.target, 1)
+						else 1
+					local progress = if type(item.progress) == "number"
+						then math.clamp(item.progress, 0, target)
+						else 0
+					local description = if type(item.description) == "string"
+						then item.description
+						else ""
+					table.insert(parsed, {
+						id = if type(item.id) == "string" then item.id else item.title,
+						title = item.title,
+						description = description,
+						unlocked = item.unlocked == true or progress >= target,
+						progress = progress,
+						target = target,
+					})
+				end
+			end
+
+			if #parsed > 0 then
+				explorationBadges = parsed
+				explorationStatusMessage = nil
+			else
+				explorationStatusMessage = EXPLORE_EMPTY_MESSAGE
+			end
+		else
+			explorationStatusMessage = EXPLORE_EMPTY_MESSAGE
+		end
+
+		if modalOpen and activeTab == "explore" then
+			renderExploreTab()
+		end
+	end)
+end
+
 local function setActiveTab(tab: ReportTab): ()
 	activeTab = tab
 	for key, btn in pairs(tabButtons) do
@@ -1099,6 +1363,9 @@ local function setActiveTab(tab: ReportTab): ()
 	elseif tab == "stickers" then
 		renderStickersTab()
 		task.defer(updateStickerGridCellSize)
+	elseif tab == "explore" then
+		renderExploreTab()
+		fetchExplorationBadges()
 	else
 		updateSettingsVisuals()
 	end
@@ -1551,6 +1818,100 @@ local function buildStickersPanel(parent: Frame): Frame
 		connections,
 		scroll:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateStickerGridCellSize)
 	)
+
+	return panel
+end
+
+local function buildExplorePanel(parent: Frame): Frame
+	local panel = Instance.new("Frame")
+	panel.Name = "PanelExplore"
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundTransparency = 1
+	panel.Visible = false
+	panel.Parent = parent
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Vertical
+	layout.Padding = UDim.new(0, 10)
+	layout.Parent = panel
+
+	local progressCard = Instance.new("Frame")
+	progressCard.Name = "ExploreProgress"
+	progressCard.LayoutOrder = 1
+	progressCard.Size = UDim2.new(1, 0, 0, 56)
+	progressCard.BackgroundColor3 = Colors.SurfaceWhite
+	progressCard.BorderSizePixel = 0
+	addCorner(progressCard, 12)
+	addStroke(progressCard, Colors.Border, 1)
+	addPadding(progressCard, 8, 14, 8, 14)
+	progressCard.Parent = panel
+
+	local progressText = makeLabel(
+		progressCard,
+		"Lencana Jelajah Terbuka: 0 dari 4",
+		13,
+		Colors.TextPrimary,
+		Enum.Font.GothamBold,
+		Enum.TextXAlignment.Left
+	)
+	progressText.Size = UDim2.new(1, 0, 0, 20)
+	exploreProgressLabel = progressText
+
+	local barTrack = Instance.new("Frame")
+	barTrack.Name = "ProgressTrack"
+	barTrack.Position = UDim2.fromOffset(0, 26)
+	barTrack.Size = UDim2.new(1, 0, 0, 10)
+	barTrack.BackgroundColor3 = Colors.SurfaceMuted
+	barTrack.BorderSizePixel = 0
+	barTrack.ClipsDescendants = true
+	addCorner(barTrack, 5)
+	barTrack.Parent = progressCard
+
+	local barFill = Instance.new("Frame")
+	barFill.Name = "ProgressFill"
+	barFill.Size = UDim2.fromScale(0, 1)
+	barFill.BackgroundColor3 = Colors.Primary
+	barFill.BorderSizePixel = 0
+	addCorner(barFill, 5)
+	barFill.Parent = barTrack
+	exploreProgressFill = barFill
+
+	local statusLabel = makeLabel(
+		panel,
+		"Belum ada data jelajah. Mulai berkeliling Dusun Cimpon untuk mencatat progres.",
+		12,
+		Colors.TextSecondary,
+		Enum.Font.GothamMedium,
+		Enum.TextXAlignment.Left
+	)
+	statusLabel.Name = "ExploreStatus"
+	statusLabel.LayoutOrder = 2
+	statusLabel.Size = UDim2.new(1, 0, 0, 18)
+	statusLabel.TextWrapped = true
+	statusLabel.Visible = false
+	exploreStatusLabel = statusLabel
+
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.Name = "ExploreScroll"
+	scroll.LayoutOrder = 3
+	scroll.Size = UDim2.new(1, 0, 1, -94)
+	scroll.BackgroundTransparency = 1
+	scroll.BorderSizePixel = 0
+	scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	scroll.CanvasSize = UDim2.fromOffset(0, 0)
+	scroll.ScrollBarThickness = 5
+	scroll.ScrollBarImageColor3 = Colors.BorderStrong
+	scroll.Parent = panel
+
+	local listLayout = Instance.new("UIListLayout")
+	listLayout.FillDirection = Enum.FillDirection.Vertical
+	listLayout.Padding = UDim.new(0, 8)
+	listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	listLayout.Parent = scroll
+
+	addPadding(scroll, 2, 2, 10, 2)
+	exploreScroll = scroll
 
 	return panel
 end
@@ -2043,6 +2404,7 @@ local function buildModal(gui: ScreenGui): ()
 		{ key = "report", label = "Rapor" },
 		{ key = "stats", label = "Statistik" },
 		{ key = "stickers", label = "Stiker" },
+		{ key = "explore", label = "Jelajah" },
 		{ key = "settings", label = "Pengaturan" },
 	}
 
@@ -2052,13 +2414,14 @@ local function buildModal(gui: ScreenGui): ()
 			def.label,
 			Colors.SurfaceMuted,
 			Colors.TextSecondary,
-			14,
+			13,
 			Enum.Font.GothamBold
 		)
 		btn.Name = "Tab_" .. def.key
 		btn.LayoutOrder = index
 		btn.AutoButtonColor = false
 		btn.Size = UDim2.fromScale(1 / #tabDefs, 1)
+		btn.TextTruncate = Enum.TextTruncate.AtEnd
 		tabButtons[def.key] = btn
 
 		local indicator = Instance.new("Frame")
@@ -2091,6 +2454,7 @@ local function buildModal(gui: ScreenGui): ()
 	tabPanels.report = buildReportPanel(contentArea)
 	tabPanels.stats = buildStatsPanel(contentArea)
 	tabPanels.stickers = buildStickersPanel(contentArea)
+	tabPanels.explore = buildExplorePanel(contentArea)
 	tabPanels.settings = buildSettingsPanel(contentArea)
 end
 
@@ -2178,6 +2542,7 @@ function ReportUI.open(reportData: Types.PlayerSaveData, initialTab: ReportTab?)
 	renderReportTab()
 	renderStatsTab()
 	renderStickersTab()
+	renderExploreTab()
 	updateSettingsVisuals()
 	setActiveTab(targetTab)
 end

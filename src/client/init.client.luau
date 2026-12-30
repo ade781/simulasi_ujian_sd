@@ -188,6 +188,20 @@ end
 BookReaderUI.init()
 PosterViewerUI.init()
 
+-- Safely require & initialize MinimapUI (optional module in Phase 9)
+local minimapModule = script:FindFirstChild("MinimapUI")
+if minimapModule and minimapModule:IsA("ModuleScript") then
+	local ok, minimapUi = pcall(require, minimapModule)
+	if ok and type(minimapUi) == "table" and type((minimapUi :: any).init) == "function" then
+		local initOk, initErr = pcall((minimapUi :: any).init)
+		if not initOk then
+			warn("[Client] Failed to initialize MinimapUI: " .. tostring(initErr))
+		end
+	elseif not ok then
+		warn("[Client] Failed to require MinimapUI: " .. tostring(minimapUi))
+	end
+end
+
 BookReaderUI.setOnClose(function()
 	if not isExamActive then
 		ReportUI.setHudVisible(true)
@@ -443,6 +457,94 @@ task.spawn(function()
 			end
 		end
 	end)
+end)
+
+-- Throttled landmark discovery check (~1.5 s interval via Heartbeat)
+type LandmarkDef = {
+	id: string,
+	label: string,
+	x: number?,
+	z: number?,
+	radius: number?,
+	minZ: number?,
+}
+
+local LANDMARKS: { LandmarkDef } = {
+	{
+		id = "masjid_darussalam",
+		label = "Masjid Darussalam",
+		x = 55.55,
+		z = 44.05,
+		radius = 14,
+	},
+	{
+		id = "toko_mbak_sati",
+		label = "Toko Mbak Sati (Sedang Dibangun)",
+		x = 73.4,
+		z = 82.0,
+		radius = 15,
+	},
+	{
+		id = "jl_samas_kretek",
+		label = "Jl. Samas Kretek",
+		minZ = 93.0,
+	},
+	{
+		id = "nana_pancing",
+		label = "Nana Pancing",
+		x = 98.0,
+		z = 87.5,
+		radius = 10,
+	},
+}
+
+local discoveredLandmarks: { [string]: boolean } = {}
+local landmarkCheckElapsed = 0
+local LANDMARK_CHECK_INTERVAL = 1.5
+
+RunService.Heartbeat:Connect(function(dt: number)
+	landmarkCheckElapsed += dt
+	if landmarkCheckElapsed < LANDMARK_CHECK_INTERVAL then
+		return
+	end
+	landmarkCheckElapsed = 0
+
+	local char = player.Character
+	if not char then
+		return
+	end
+	local hrp = char:FindFirstChild("HumanoidRootPart")
+	if not hrp or not hrp:IsA("BasePart") then
+		return
+	end
+	local pos = hrp.Position
+
+	for _, lm in ipairs(LANDMARKS) do
+		if not discoveredLandmarks[lm.id] then
+			local found = false
+			if lm.minZ ~= nil then
+				found = pos.Z >= lm.minZ
+			elseif lm.x ~= nil and lm.z ~= nil and lm.radius ~= nil then
+				local dx = pos.X - lm.x
+				local dz = pos.Z - lm.z
+				found = (dx * dx + dz * dz) <= (lm.radius * lm.radius)
+			end
+			if found then
+				discoveredLandmarks[lm.id] = true
+				showInfoToast("Kamu menemukan: " .. lm.label)
+				local playLandmarkPing = (AudioController :: any).playLandmarkPing
+				if type(playLandmarkPing) == "function" then
+					pcall(playLandmarkPing)
+				end
+				local recordLandmarkRemote = remotes.RecordLandmarkVisit
+				if recordLandmarkRemote then
+					pcall(function()
+						recordLandmarkRemote:FireServer(lm.id)
+					end)
+				end
+			end
+		end
+	end
 end)
 
 print(string.format("[Client] %s — %s ready", Config.GAME_TITLE, Config.SCHOOL_NAME))

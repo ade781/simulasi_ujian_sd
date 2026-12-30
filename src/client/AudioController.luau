@@ -15,6 +15,7 @@ local AMBIENT_VOLUMES: { [string]: number } = {
 	distant_motor = 0.12,
 	morning_birds = 0.25,
 	village_ambience = 0.20,
+	construction_ambience = 0.22,
 }
 
 local AMBIENT_KEYS: { string } = {
@@ -35,6 +36,8 @@ local SFX_VOLUMES: { [string]: number } = {
 	paper_flip = 0.55,
 	exam_submit = 0.70,
 	submit_success = 0.70,
+	landmark_ping = 0.55,
+	bedug_soft = 0.45,
 }
 
 local SFX_KEYS: { string } = {
@@ -205,6 +208,27 @@ end
 
 function AudioController.playSubmitSuccess(): ()
 	AudioController.playSfx("submit_success")
+end
+
+function AudioController.playLandmarkPing(): ()
+	AudioController.playSfx("landmark_ping")
+end
+
+function AudioController.playConstructionAmbience(): ()
+	local sound = getOrCreateSound(
+		ambientSounds,
+		"construction_ambience",
+		AMBIENT_VOLUMES.construction_ambience or 0.22,
+		true
+	)
+	if sound == nil or sound.IsPlaying then
+		return
+	end
+	sound:Play()
+end
+
+function AudioController.playBedugSoft(): ()
+	AudioController.playSfx("bedug_soft")
 end
 
 function AudioController.startVillageAmbience(): ()
