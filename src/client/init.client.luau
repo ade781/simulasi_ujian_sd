@@ -202,6 +202,32 @@ if minimapModule and minimapModule:IsA("ModuleScript") then
 	end
 end
 
+-- Safely require & initialize Batch v3 UI modules (Phase 9)
+local function initOptionalBatchV3UI(moduleName: string): any?
+	local mod = script:FindFirstChild(moduleName)
+	if not mod or not mod:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, loaded = pcall(require, mod)
+	if not ok then
+		warn("[Client] Failed to require " .. moduleName .. ": " .. tostring(loaded))
+		return nil
+	end
+	if type(loaded) == "table" and type((loaded :: any).init) == "function" then
+		local initOk, initErr = pcall((loaded :: any).init, remotes)
+		if not initOk then
+			warn("[Client] Failed to initialize " .. moduleName .. ": " .. tostring(initErr))
+			return nil
+		end
+		return loaded
+	end
+	return nil
+end
+
+initOptionalBatchV3UI("SchoolScheduleUI")
+local wardrobeCanteenUI: any = initOptionalBatchV3UI("WardrobeCanteenUI")
+initOptionalBatchV3UI("ActivityMiniUI")
+
 BookReaderUI.setOnClose(function()
 	if not isExamActive then
 		ReportUI.setHudVisible(true)
@@ -352,6 +378,25 @@ ProximityPromptService.PromptTriggered:Connect(
 				PosterViewerUI.close()
 				ReportUI.setHudVisible(false)
 				BookReaderUI.openGuestbook()
+			end
+			return
+		end
+
+		if prompt:GetAttribute("OpenUI") == "Canteen" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				BookReaderUI.close()
+				PosterViewerUI.close()
+				if
+					type(wardrobeCanteenUI) == "table"
+					and type(wardrobeCanteenUI.open) == "function"
+				then
+					local openOk, openErr = pcall(wardrobeCanteenUI.open, "canteen")
+					if not openOk then
+						warn("[Client] Failed to open WardrobeCanteenUI: " .. tostring(openErr))
+					end
+				end
 			end
 			return
 		end
