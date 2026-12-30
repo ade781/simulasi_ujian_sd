@@ -1,0 +1,51 @@
+{
+  "new_image": "C:\\Users\\ad\\.gemini\\antigravity\\brain\\fc250e39-ebb1-4524-9cb0-26a85cbcd926\\.user_uploaded\\media_1798545289905_3f1e6f4a.jpg",
+  "new_size_px": [
+    718,
+    577
+  ],
+  "ref_image": "C:\\ad\\Roblox\\simulasi_ujian_sd\\raw_photos_private\\sdn_cimpon\\01_satelit_google_maps.jpg",
+  "ref_origin_px": [
+    892.0,
+    508.0
+  ],
+  "ref_pixels_per_meter": 7.0,
+  "studs_per_meter": 4.25,
+  "affine_new_to_ref": [
+    [
+      1.600093103796805,
+      -0.00021120860706425352,
+      652.4184671887942
+    ],
+    [
+      0.00021120860706425352,
+      1.600093103796805,
+      305.9174193904162
+    ]
+  ],
+  "scale_ref_per_new": 1.6000931177363298,
+  "new_pixels_per_meter": 4.374745396007316,
+  "rotation_deg": 0.007562910984755546,
+  "inliers": 938,
+  "good_matches": 965,
+  "residual_median_m": 0.0661361723124757,
+  "residual_mean_m": 0.07738289991300042,
+  "new_extent_meters": {
+    "x_min": -34.22593325874368,
+    "x_max": 129.880492621232,
+    "z_min": -28.868940087083395,
+    "z_max": 103.04611258014926
+  },
+  "red_circle_px": [
+    399,
+    431,
+    517,
+    563
+  ],
+  "red_circle_meters": {
+    "x_min": 56.96636924201068,
+    "z_min": 69.66311705157968,
+    "x_max": 83.93538448656646,
+    "z_max": 99.83986166826708
+  }
+}

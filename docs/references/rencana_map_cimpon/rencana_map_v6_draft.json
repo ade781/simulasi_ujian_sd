@@ -1,0 +1,358 @@
+{
+  "schema_version": 2,
+  "plan_id": "rencana_map_v6_draft",
+  "status": "draft_siap_review_user",
+  "title": "Draft Rencana Map v6 SDN Cimpon & Dusun Cimpon Selatan (Registrasi SIFT Satelit Baru)",
+  "generated_from": {
+    "satelit_registration": "docs/references/rencana_map_cimpon/satelit_registration.json",
+    "reference_denah": "data/map/sdn_cimpon_denah.json",
+    "old_expansion": "data/map/dusun_cimpon_expanded.json",
+    "scale_config": "data/map/scale_config.json"
+  },
+  "registration_summary": {
+    "image_size_px": [718, 577],
+    "pixels_per_meter": 4.374745396007316,
+    "rotation_deg": 0.007562910984755546,
+    "inliers": 938,
+    "good_matches": 965,
+    "residual_median_m": 0.0661361723124757,
+    "extent_m": {
+      "x_min": -34.23,
+      "x_max": 129.88,
+      "z_min": -28.87,
+      "z_max": 103.05
+    },
+    "red_circle_toko_sati_m": {
+      "x_min": 56.97,
+      "z_min": 69.66,
+      "x_max": 83.94,
+      "z_max": 99.84
+    }
+  },
+  "scale": {
+    "studs_per_meter": 4.25,
+    "origin_description": "Titik tengah Gerbang Utama SDN Cimpon; +X = Timur, -X = Barat, +Z = Selatan, -Z = Utara."
+  },
+  "corrections": [
+    {
+      "id": "toko_mbak_sati",
+      "label": "Toko Mbak Sati",
+      "old_bounds_m": {"x_min": 8.0, "z_min": 42.0, "x_max": 20.0, "z_max": 52.0},
+      "old_center_m": [14.0, 47.0],
+      "old_center_studs": [59.5, 199.75],
+      "new_bounds_m": {"x_min": 61.5, "z_min": 75.0, "x_max": 80.5, "z_max": 94.0},
+      "new_center_m": [71.0, 84.5],
+      "new_center_studs": [301.75, 359.13],
+      "delta_m": [57.0, 37.5],
+      "delta_studs": [242.25, 159.38],
+      "distance_m": 68.23,
+      "distance_studs": 289.99,
+      "note": "Geser tenggara ke dalam lingkaran merah user di tepi utara Jl. Samas Kretek, menghadap Selatan."
+    },
+    {
+      "id": "nana_pancing",
+      "label": "Nana Pancing",
+      "old_bounds_m": {"x_min": 22.0, "z_min": 42.0, "x_max": 34.0, "z_max": 52.0},
+      "old_center_m": [28.0, 47.0],
+      "old_center_studs": [119.0, 199.75],
+      "new_bounds_m": {"x_min": 90.0, "z_min": 80.5, "x_max": 106.0, "z_max": 94.5},
+      "new_center_m": [98.0, 87.5],
+      "new_center_studs": [416.5, 371.88],
+      "delta_m": [70.0, 40.5],
+      "delta_studs": [297.5, 172.13],
+      "distance_m": 80.87,
+      "distance_studs": 343.7,
+      "note": "Geser ke timur Toko Mbak Sati (sebelah selatan petak sawah/kebun kecil)."
+    },
+    {
+      "id": "pertigaan_jalan_raya",
+      "label": "Pertigaan Jalan Depan x Jl. Samas Kretek",
+      "old_bounds_m": {"x_min": 0.57, "z_min": 36.0, "x_max": 5.14, "z_max": 41.0},
+      "old_center_m": [2.86, 38.5],
+      "old_center_studs": [12.16, 163.63],
+      "new_bounds_m": {"x_min": 0.57, "z_min": 95.0, "x_max": 5.14, "z_max": 102.0},
+      "new_center_m": [2.86, 98.5],
+      "new_center_studs": [12.16, 418.63],
+      "delta_m": [0.0, 60.0],
+      "delta_studs": [0.0, 255.0],
+      "distance_m": 60.0,
+      "distance_studs": 255.0,
+      "note": "Jalan Depan diperpanjang lurus ke Selatan hingga bertemu Jl. Samas Kretek di Z=95 m (bukan Z=36 m yang menabrak Masjid Darussalam)."
+    }
+  ],
+  "zones": [
+    {
+      "no": 1,
+      "id": "sdn_cimpon",
+      "label": "SDN Cimpon (Kompleks Utama)",
+      "category": "sekolah",
+      "status": "PERTAHANKAN",
+      "facing": "Timur (+X)",
+      "meters": {"x_min": -28.21, "z_min": -30.0, "x_max": 0.57, "z_max": 28.57, "w": 28.78, "d": 58.57, "cx": -13.82, "cz": -0.71},
+      "studs": {"x_min": -119.89, "z_min": -127.5, "x_max": 2.42, "z_max": 121.42, "w": 122.32, "d": 248.92, "cx": -58.74, "cz": -3.02},
+      "note": "Sudah sesuai denah v5 & citra satelit (kelas, mushola, perpus, kantin, dapur, UKS, WC, parkiran sepeda)."
+    },
+    {
+      "no": 2,
+      "id": "jalan_depan",
+      "label": "Jalan Depan (Lurus U-S)",
+      "category": "jalan",
+      "status": "GESER",
+      "facing": "Utara-Selatan",
+      "meters": {"x_min": 0.57, "z_min": -47.0, "x_max": 5.14, "z_max": 95.0, "w": 4.57, "d": 142.0, "cx": 2.86, "cz": 24.0},
+      "studs": {"x_min": 2.42, "z_min": -199.75, "x_max": 21.85, "z_max": 403.75, "w": 19.42, "d": 603.5, "cx": 12.16, "cz": 102.0},
+      "note": "Diperpanjang lurus dari Z=36/74 m menjadi Z=95.0 m bertemu langsung Jl. Samas Kretek."
+    },
+    {
+      "no": 3,
+      "id": "jl_samas_kretek",
+      "label": "Jl. Samas Kretek (Jalan Raya)",
+      "category": "jalan_raya",
+      "status": "BARU",
+      "facing": "Timur-Barat",
+      "meters": {"x_min": -34.0, "z_min": 95.0, "x_max": 130.0, "z_max": 102.0, "w": 164.0, "d": 7.0, "cx": 48.0, "cz": 98.5},
+      "studs": {"x_min": -144.5, "z_min": 403.75, "x_max": 552.5, "z_max": 433.5, "w": 697.0, "d": 29.75, "cx": 204.0, "cz": 418.63},
+      "note": "Jalan raya utama aspal T-B selebar 7 m; menggantikan pertigaan_cimpon_selatan yang salah tempat di Z=36..41 m."
+    },
+    {
+      "no": 4,
+      "id": "sawah_selatan_sd",
+      "label": "Sawah Selatan SD (Barat Jalan)",
+      "category": "sawah",
+      "status": "BARU",
+      "facing": "-",
+      "meters": {"x_min": -34.0, "z_min": 29.0, "x_max": 0.0, "z_max": 76.5, "w": 34.0, "d": 47.5, "cx": -17.0, "cz": 52.75},
+      "studs": {"x_min": -144.5, "z_min": 123.25, "x_max": 0.0, "z_max": 325.13, "w": 144.5, "d": 201.88, "cx": -72.25, "cz": 224.19},
+      "note": "Hamparan sawah & kebun hijau di barat jalan (0 bangunan rumah)."
+    },
+    {
+      "no": 5,
+      "id": "lahan_kosong_timur",
+      "label": "Lahan Kosong & Pohon Timur Jalan",
+      "category": "lahan_terbuka",
+      "status": "BARU",
+      "facing": "-",
+      "meters": {"x_min": 5.5, "z_min": 29.0, "x_max": 46.0, "z_max": 68.5, "w": 40.5, "d": 39.5, "cx": 25.75, "cz": 48.75},
+      "studs": {"x_min": 23.38, "z_min": 123.25, "x_max": 195.5, "z_max": 291.13, "w": 172.13, "d": 167.88, "cx": 109.44, "cz": 207.19},
+      "note": "Lapangan rumput/tanah & pepohonan rimbun (sisi barat hingga Z=76.0 lewat zona kebun_pohon_timur_jalan)."
+    },
+    {
+      "no": 6,
+      "id": "kebun_pohon_timur_jalan",
+      "label": "Kebun & Pohon Sudut Timur Pertigaan",
+      "category": "lahan_terbuka",
+      "status": "BARU",
+      "facing": "-",
+      "meters": {"x_min": 5.5, "z_min": 68.5, "x_max": 33.5, "z_max": 94.0, "w": 28.0, "d": 25.5, "cx": 19.5, "cz": 81.25},
+      "studs": {"x_min": 23.38, "z_min": 291.13, "x_max": 142.38, "z_max": 399.5, "w": 119.0, "d": 108.38, "cx": 82.88, "cz": 345.31},
+      "note": "Area pohon rimbun di sudut timur-utara pertigaan Jalan Depan x Jl. Samas Kretek (tanpa rumah besar)."
+    },
+    {
+      "no": 7,
+      "id": "masjid_darussalam",
+      "label": "Masjid Darussalam (Bangunan + Kubah)",
+      "category": "masjid",
+      "status": "BARU",
+      "facing": "Timur (+X)",
+      "meters": {"x_min": 47.5, "z_min": 37.5, "x_max": 62.5, "z_max": 53.5, "w": 15.0, "d": 16.0, "cx": 55.0, "cz": 45.5},
+      "studs": {"x_min": 201.88, "z_min": 159.38, "x_max": 265.63, "z_max": 227.38, "w": 63.75, "d": 68.0, "cx": 233.75, "cz": 193.38},
+      "dome_center_m": [55.0, 42.5],
+      "note": "Bangunan utama beratap tajug + kubah perak/hijau. Sebelumnya TERTABRAK pertigaan_cimpon_selatan, Warung Pojok, Pos Ronda & EastR3_S2!"
+    },
+    {
+      "no": 8,
+      "id": "serambi_halaman_masjid",
+      "label": "Serambi / Halaman Selatan Masjid",
+      "category": "halaman_masjid",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 47.5, "z_min": 53.5, "x_max": 63.5, "z_max": 56.5, "w": 16.0, "d": 3.0, "cx": 55.5, "cz": 55.0},
+      "studs": {"x_min": 201.88, "z_min": 227.38, "x_max": 269.88, "z_max": 240.13, "w": 68.0, "d": 12.75, "cx": 235.88, "cz": 233.75},
+      "note": "Pelataran beton terang di selatan masjid yang terhubung langsung ke Gang Masjid di tenggara."
+    },
+    {
+      "no": 9,
+      "id": "gang_masjid",
+      "label": "Gang Masjid (Tenggara -> Jl. Samas)",
+      "category": "gang",
+      "status": "BARU",
+      "facing": "Serong U-SB",
+      "meters": {"x_min": 56.0, "z_min": 44.0, "x_max": 66.0, "z_max": 95.0, "w": 10.0, "d": 51.0, "cx": 61.0, "cz": 69.5},
+      "studs": {"x_min": 238.0, "z_min": 187.0, "x_max": 280.5, "z_max": 403.75, "w": 42.5, "d": 216.75, "cx": 259.25, "cz": 295.38},
+      "polygon_m": [
+        [62.5, 44.0],
+        [66.0, 44.0],
+        [66.0, 56.5],
+        [65.5, 70.0],
+        [63.5, 77.0],
+        [60.0, 95.0],
+        [56.0, 95.0],
+        [59.5, 76.0],
+        [62.0, 69.0],
+        [62.5, 56.5]
+      ],
+      "note": "Gang beton/paving selebar ~3.5-4.0 m dari sisi timur/tenggara Masjid Darussalam serong ke Jl. Samas Kretek, memisahkan Mie Ayam & Bakso Merapi 2 (barat) dan Toko Mbak Sati (timur)."
+    },
+    {
+      "no": 10,
+      "id": "pekarangan_belakang_toko_sati",
+      "label": "Pekarangan Toko Sati (Kandang & Gazebo)",
+      "category": "pekarangan",
+      "status": "BARU",
+      "facing": "Utara Toko",
+      "meters": {"x_min": 65.5, "z_min": 62.0, "x_max": 80.5, "z_max": 75.0, "w": 15.0, "d": 13.0, "cx": 73.0, "cz": 68.5},
+      "studs": {"x_min": 278.38, "z_min": 263.5, "x_max": 342.13, "z_max": 318.75, "w": 63.75, "d": 55.25, "cx": 310.25, "cz": 291.13},
+      "subparts_m": [
+        {"id": "kandang_ayam", "label": "Kandang Ayam", "x_min": 66.5, "z_min": 63.5, "x_max": 73.5, "z_max": 69.5},
+        {"id": "gazebo_belakang", "label": "Gazebo", "x_min": 74.5, "z_min": 64.5, "x_max": 79.5, "z_max": 69.5}
+      ],
+      "note": "Area pekarangan belakang/utara Toko Mbak Sati (tepat di timur Gang Masjid & barat sawah Nana Pancing) untuk kandang ayam dan gazebo."
+    },
+    {
+      "no": 11,
+      "id": "toko_mbak_sati",
+      "label": "Toko Mbak Sati (Kios + Rumah + Sayap)",
+      "category": "toko_sati",
+      "status": "GESER",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 61.5, "z_min": 75.0, "x_max": 80.5, "z_max": 94.0, "w": 19.0, "d": 19.0, "cx": 71.0, "cz": 84.5},
+      "studs": {"x_min": 261.38, "z_min": 318.75, "x_max": 342.13, "z_max": 399.5, "w": 80.75, "d": 80.75, "cx": 301.75, "cz": 359.13},
+      "subparts_m": [
+        {"id": "rumah_utama", "label": "Rumah Utama (Genteng)", "x_min": 61.5, "z_min": 75.0, "x_max": 72.0, "z_max": 88.0},
+        {"id": "kios_depan", "label": "Kios Depan", "x_min": 61.5, "z_min": 88.0, "x_max": 75.5, "z_max": 94.0},
+        {"id": "sayap_timur", "label": "Sayap Timur", "x_min": 72.0, "z_min": 75.0, "x_max": 80.5, "z_max": 94.0}
+      ],
+      "note": "TERLETAK DI DALAM LINGKARAN MERAH USER. Kios depan menghadap Selatan ke Jl. Samas Kretek; koreksi 68.2 m (290.0 studs) dari posisi lama!"
+    },
+    {
+      "no": 12,
+      "id": "mie_ayam_bakso_merapi_2",
+      "label": "Mie Ayam & Bakso Merapi 2",
+      "category": "warung",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 34.0, "z_min": 78.5, "x_max": 55.5, "z_max": 94.0, "w": 21.5, "d": 15.5, "cx": 44.75, "cz": 86.25},
+      "studs": {"x_min": 144.5, "z_min": 333.63, "x_max": 235.88, "z_max": 399.5, "w": 91.38, "d": 65.88, "cx": 190.19, "cz": 366.56},
+      "note": "Deretan warung & rumah tepat di barat Gang Masjid, utara Jl. Samas Kretek."
+    },
+    {
+      "no": 13,
+      "id": "rumah_belakang_mie_ayam",
+      "label": "Rumah Belakang Mie Ayam",
+      "category": "rumah_warga",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 41.0, "z_min": 68.5, "x_max": 56.5, "z_max": 76.5, "w": 15.5, "d": 8.0, "cx": 48.75, "cz": 72.5},
+      "studs": {"x_min": 174.25, "z_min": 291.13, "x_max": 240.13, "z_max": 325.13, "w": 65.88, "d": 34.0, "cx": 207.19, "cz": 308.13},
+      "note": "Atap cokelat terang terlihat jelas di belakang (utara) Mie Ayam & Bakso Merapi 2."
+    },
+    {
+      "no": 14,
+      "id": "bangunan_antara_sati_nana",
+      "label": "Ruko/Garasi Antara Sati & Nana",
+      "category": "warung",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 81.5, "z_min": 82.5, "x_max": 89.5, "z_max": 94.5, "w": 8.0, "d": 12.0, "cx": 85.5, "cz": 88.5},
+      "studs": {"x_min": 346.38, "z_min": 350.63, "x_max": 380.38, "z_max": 401.63, "w": 34.0, "d": 51.0, "cx": 363.38, "cz": 376.13},
+      "note": "Bangunan kecil berkanopi depan di tepi timur lingkaran merah antara sayap timur Toko Mbak Sati dan Nana Pancing."
+    },
+    {
+      "no": 15,
+      "id": "nana_pancing",
+      "label": "Nana Pancing",
+      "category": "warung",
+      "status": "GESER",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 90.0, "z_min": 80.5, "x_max": 106.0, "z_max": 94.5, "w": 16.0, "d": 14.0, "cx": 98.0, "cz": 87.5},
+      "studs": {"x_min": 382.5, "z_min": 342.13, "x_max": 450.5, "z_max": 401.63, "w": 68.0, "d": 59.5, "cx": 416.5, "cz": 371.88},
+      "note": "Geser 80.9 m (343.7 studs) dari posisi lama ke timur Toko Mbak Sati, utara Jl. Samas Kretek."
+    },
+    {
+      "no": 16,
+      "id": "toko_putra_cell",
+      "label": "Toko Putra Cell",
+      "category": "warung",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": 106.5, "z_min": 83.0, "x_max": 122.0, "z_max": 94.5, "w": 15.5, "d": 11.5, "cx": 114.25, "cz": 88.75},
+      "studs": {"x_min": 452.63, "z_min": 352.75, "x_max": 518.5, "z_max": 401.63, "w": 65.88, "d": 48.88, "cx": 485.56, "cz": 377.19},
+      "note": "Toko ponsel di sebelah timur Nana Pancing menghadap Selatan ke Jl. Samas Kretek."
+    },
+    {
+      "no": 17,
+      "id": "sawah_nana_pancing",
+      "label": "Sawah/Kebun Kecil Nana Pancing",
+      "category": "sawah",
+      "status": "BARU",
+      "facing": "-",
+      "meters": {"x_min": 80.5, "z_min": 55.0, "x_max": 95.5, "z_max": 74.5, "w": 15.0, "d": 19.5, "cx": 88.0, "cz": 64.75},
+      "studs": {"x_min": 342.13, "z_min": 233.75, "x_max": 405.88, "z_max": 316.63, "w": 63.75, "d": 82.88, "cx": 374.0, "cz": 275.19},
+      "note": "Petak sawah/ladang bergaris hijau rapi terlihat jelas di utara-barat Nana Pancing (timur pekarangan Toko Mbak Sati)."
+    },
+    {
+      "no": 18,
+      "id": "sawah_timur_nana_pancing",
+      "label": "Sawah/Kebun Timur Nana & Putra Cell",
+      "category": "sawah",
+      "status": "BARU",
+      "facing": "-",
+      "meters": {"x_min": 108.0, "z_min": 56.0, "x_max": 129.5, "z_max": 82.0, "w": 21.5, "d": 26.0, "cx": 118.75, "cz": 69.0},
+      "studs": {"x_min": 459.0, "z_min": 238.0, "x_max": 550.38, "z_max": 348.5, "w": 91.38, "d": 110.5, "cx": 504.69, "cz": 293.25},
+      "note": "Hamparan bedengan hijau besar di timur laut Nana Pancing & utara Toko Putra Cell."
+    },
+    {
+      "no": 19,
+      "id": "rumah_messi_dan_sudut_barat",
+      "label": "Rumah Messi & Sudut Barat Pertigaan",
+      "category": "rumah_warga",
+      "status": "BARU",
+      "facing": "Selatan (+Z)",
+      "meters": {"x_min": -31.0, "z_min": 76.5, "x_max": -5.0, "z_max": 93.5, "w": 26.0, "d": 17.0, "cx": -18.0, "cz": 85.0},
+      "studs": {"x_min": -131.75, "z_min": 325.13, "x_max": -21.25, "z_max": 397.38, "w": 110.5, "d": 72.25, "cx": -76.5, "cz": 361.25},
+      "subparts_m": [
+        {"id": "rumah_messi", "label": "Rumah Messi", "x_min": -13.5, "z_min": 77.0, "x_max": -5.0, "z_max": 92.5},
+        {"id": "rumah_barat_tengah", "label": "Rumah Barat Tengah", "x_min": -22.5, "z_min": 76.5, "x_max": -14.0, "z_max": 93.0},
+        {"id": "rumah_barat_ujung", "label": "Rumah Barat Ujung", "x_min": -31.0, "z_min": 77.5, "x_max": -23.5, "z_max": 92.5}
+      ],
+      "note": "Deretan 3 atap rumah warga nyata di barat pertigaan Jalan Depan x Jl. Samas Kretek."
+    },
+    {
+      "no": 20,
+      "id": "rumah_warga_timur_eksisting",
+      "label": "Klaster Rumah Warga Timur (Eksisting)",
+      "category": "rumah_warga_eks",
+      "status": "PERTAHANKAN",
+      "facing": "Bervariasi",
+      "meters": {"x_min": 6.29, "z_min": -28.0, "x_max": 127.5, "z_max": 46.5, "w": 121.21, "d": 74.5, "cx": 66.9, "cz": 9.25},
+      "studs": {"x_min": 26.73, "z_min": -119.0, "x_max": 541.88, "z_max": 197.63, "w": 515.14, "d": 316.63, "cx": 284.3, "cz": 39.31},
+      "footprints_m": [
+        {"id": "seberang_rumah_1", "label": "Kios Marun", "x_min": 6.86, "z_min": -28.5, "x_max": 18.29, "z_max": -11.14, "status": "PERTAHANKAN"},
+        {"id": "seberang_rumah_2", "label": "Rmh Baluster", "x_min": 6.86, "z_min": -9.71, "x_max": 18.29, "z_max": 5.29, "status": "PERTAHANKAN"},
+        {"id": "seberang_kanopi_galvalum", "label": "Kanopi Galvalum", "x_min": 6.29, "z_min": 6.0, "x_max": 18.29, "z_max": 17.43, "status": "PERTAHANKAN"},
+        {"id": "rmh_timur_sudut_19", "label": "Rmh T-Sudut", "x_min": 11.5, "z_min": 19.0, "x_max": 24.5, "z_max": 26.5, "status": "BARU"},
+        {"id": "rmh_timur_a", "label": "Rmh T-A", "x_min": 25.5, "z_min": -15.5, "x_max": 35.5, "z_max": 2.5, "status": "GESER"},
+        {"id": "rmh_timur_b", "label": "Rmh T-B", "x_min": 35.5, "z_min": -14.0, "x_max": 45.5, "z_max": -4.5, "status": "GESER"},
+        {"id": "rmh_timur_c", "label": "Rmh T-C", "x_min": 68.5, "z_min": -17.0, "x_max": 76.5, "z_max": -7.0, "status": "BARU"},
+        {"id": "rmh_timur_d_utara_masjid", "label": "Rmh NE Masjid", "x_min": 68.5, "z_min": 24.0, "x_max": 77.0, "z_max": 43.5, "status": "BARU"},
+        {"id": "rmh_timur_e", "label": "Rmh T-E", "x_min": 77.5, "z_min": 36.0, "x_max": 86.5, "z_max": 46.5, "status": "BARU"},
+        {"id": "rmh_timur_f", "label": "Rmh T-F", "x_min": 80.5, "z_min": 3.0, "x_max": 92.5, "z_max": 20.5, "status": "BARU"},
+        {"id": "rmh_timur_g", "label": "Rmh T-G", "x_min": 99.5, "z_min": 3.0, "x_max": 113.0, "z_max": 19.5, "status": "BARU"},
+        {"id": "rmh_timur_h", "label": "Rmh T-H", "x_min": 116.0, "z_min": 2.0, "x_max": 127.5, "z_max": 22.0, "status": "BARU"},
+        {"id": "rmh_timur_i", "label": "Rmh T-I", "x_min": 77.0, "z_min": -28.0, "x_max": 96.0, "z_max": -10.5, "status": "BARU"},
+        {"id": "rmh_timur_j", "label": "Rmh T-J", "x_min": 68.5, "z_min": 11.0, "x_max": 75.5, "z_max": 21.5, "status": "BARU"}
+      ],
+      "note": "Rumah warga nyata yang atapnya tampak jelas di utara Z=28 m (dan dua atap tepat di timur laut Masjid Darussalam). Bounding box mencakup seluruh klaster."
+    }
+  ],
+  "removed_old_zones": [
+    {"id": "pertigaan_cimpon_selatan", "source": "dusun_cimpon_expanded.json", "old_m": "X=[5.14..94], Z=[36..41]", "reason": "Fiktif; memotong atap utara Masjid Darussalam."},
+    {"id": "warung_pojok_cimpon", "source": "ExpansionShops.luau", "old_m": "X=[36..46], Z=[42..51]", "reason": "Menempati pepohonan & sisi barat Masjid Darussalam."},
+    {"id": "pos_ronda_cimpon", "source": "ExpansionLandmarks.luau", "old_m": "X=[48..53], Z=[42..46]", "reason": "Tepat di atas bangunan utama Masjid Darussalam!"},
+    {"id": "SouthEastKampung_1/2", "source": "NeighborhoodBuilder.luau", "old_m": "X=[7.5..18.8], Z=[35.6..60.4]", "reason": "Di atas lahan kosong/pohon timur jalan."},
+    {"id": "EastR2_S1/S2, EastR3_S1/S2", "source": "NeighborhoodBuilder.luau", "old_m": "X=[20.5..49], Z=[28..52.8]", "reason": "Tidak ada bangunan di satelit; menabrak lahan kosong & Masjid."},
+    {"id": "rumah_warga_timur_09..14", "source": "ExpansionVillage.luau", "old_m": "X=[8..48], Z=[55..80]", "reason": "Area asli adalah pohon rimbun & lahan kosong."},
+    {"id": "sawah_timur_selatan (lama)", "source": "dusun_cimpon_expanded.json", "old_m": "X=[65..94], Z=[42..92]", "reason": "Menabrak Toko Mbak Sati & pekarangannya!"},
+    {"id": "gang_kampung_timur_3", "source": "dusun_cimpon_expanded.json", "old_m": "X=[60..63], Z=[41..86]", "reason": "Diganti gang_masjid (serong mengikuti jalur asli satelit)."}
+  ]
+}

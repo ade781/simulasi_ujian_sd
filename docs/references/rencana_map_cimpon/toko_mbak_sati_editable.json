@@ -1,0 +1,1689 @@
+{
+  "schema_version": 1,
+  "title": "Denah Toko Mbak Sati Editable (Pra-ACC Roblox)",
+  "status": "draft_editable_before_roblox",
+  "scale": {
+    "status": "locked_v5_spacious_2026",
+    "studs_per_meter": 4.25,
+    "new_sat_pixels_per_meter_x": 4.37521,
+    "new_sat_pixels_per_meter_z": 4.37403
+  },
+  "source_image": "C:\\Users\\ad\\.gemini\\antigravity\\brain\\fc250e39-ebb1-4524-9cb0-26a85cbcd926\\.user_uploaded\\media_1798545289905_3f1e6f4a.jpg",
+  "extent_meters": {
+    "x_min": -34.22593325874368,
+    "x_max": 129.880492621232,
+    "z_min": -28.868940087083395,
+    "z_max": 103.04611258014926
+  },
+  "red_circle_meters": {
+    "x_min": 56.96636924201068,
+    "z_min": 69.66311705157968,
+    "x_max": 83.93538448656646,
+    "z_max": 99.83986166826708
+  },
+  "access_routes": [
+    {
+      "id": "akses_1_sd_jl_samas",
+      "name": "Jalur 1 (Utama): SDN Cimpon -> Jalan Depan -> Jl. Samas Kretek -> Kios Toko Mbak Sati (K1–K3)",
+      "waypoints_m": [
+        [
+          2.85,
+          0.0
+        ],
+        [
+          2.85,
+          99.0
+        ],
+        [
+          69.4,
+          99.0
+        ],
+        [
+          69.4,
+          92.8
+        ]
+      ],
+      "color": "#facc15"
+    },
+    {
+      "id": "akses_2_masjid_gang",
+      "name": "Jalur 2 (Pintas): Masjid Darussalam -> Gang Masjid -> Pagar Besi Hitam (PG1)",
+      "waypoints_m": [
+        [
+          60.5,
+          55.5
+        ],
+        [
+          61.95,
+          55.5
+        ],
+        [
+          61.95,
+          73.8
+        ],
+        [
+          64.0,
+          73.8
+        ]
+      ],
+      "color": "#22d3ee"
+    },
+    {
+      "id": "akses_2b_gang_ke_kios",
+      "name": "Jalur 2B: Gang Masjid -> Pertigaan Jl. Samas -> Depan Kios",
+      "waypoints_m": [
+        [
+          61.95,
+          73.8
+        ],
+        [
+          61.95,
+          99.0
+        ],
+        [
+          69.4,
+          99.0
+        ]
+      ],
+      "color": "#22d3ee"
+    }
+  ],
+  "zones": [
+    {
+      "id": "jl_samas_kretek",
+      "label": "Jl. Samas Kretek (Akses 1 - Jalan Raya)",
+      "category": "jalan_raya",
+      "layer": "jalan",
+      "color": "#334155",
+      "rect_m": [
+        -34.0,
+        95.5,
+        129.5,
+        102.5
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.4,
+      "facing": "E",
+      "build_mode": "ground",
+      "note": "Jalan raya timur-barat di SELATAN Toko Mbak Sati — ikut di-build di Roblox nanti.",
+      "meters": {
+        "x_min": -34.0,
+        "z_min": 95.5,
+        "x_max": 129.5,
+        "z_max": 102.5,
+        "width_m": 163.5,
+        "depth_m": 7.0,
+        "center_x_m": 47.75,
+        "center_z_m": 99.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": -144.5,
+        "z_min": 405.88,
+        "x_max": 550.38,
+        "z_max": 435.62,
+        "width_st": 694.88,
+        "depth_st": 29.75,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "jalan_depan_selatan",
+      "label": "Jl. Depan SD (Akses 1)",
+      "category": "jalan_raya",
+      "layer": "jalan",
+      "color": "#334155",
+      "rect_m": [
+        0.57,
+        -28.0,
+        5.14,
+        95.5
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.4,
+      "facing": "S",
+      "build_mode": "ground",
+      "note": "Jalan aspal lurus dari SDN Cimpon turun ke pertigaan Jl. Samas Kretek.",
+      "meters": {
+        "x_min": 0.57,
+        "z_min": -28.0,
+        "x_max": 5.14,
+        "z_max": 95.5,
+        "width_m": 4.57,
+        "depth_m": 123.5,
+        "center_x_m": 2.85,
+        "center_z_m": 33.75
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 2.42,
+        "z_min": -119.0,
+        "x_max": 21.84,
+        "z_max": 405.88,
+        "width_st": 19.42,
+        "depth_st": 524.88,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "gang_masjid",
+      "label": "Gang Masjid (Akses 2 - Barat Toko)",
+      "category": "gang",
+      "layer": "jalan",
+      "color": "#94a3b8",
+      "rect_m": [
+        60.5,
+        55.0,
+        63.4,
+        95.5
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.15,
+      "facing": "S",
+      "build_mode": "ground",
+      "note": "Akses ke-2 dari Masjid Darussalam menuju samping/depan Toko Mbak Sati & Jl. Samas Kretek.",
+      "meters": {
+        "x_min": 60.5,
+        "z_min": 55.0,
+        "x_max": 63.4,
+        "z_max": 95.5,
+        "width_m": 2.9,
+        "depth_m": 40.5,
+        "center_x_m": 61.95,
+        "center_z_m": 75.25
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 257.12,
+        "z_min": 233.75,
+        "x_max": 269.45,
+        "z_max": 405.88,
+        "width_st": 12.32,
+        "depth_st": 172.12,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "selokan_barat",
+      "label": "SL1 Selokan Barat",
+      "category": "selokan",
+      "layer": "toko",
+      "color": "#0284c7",
+      "rect_m": [
+        63.4,
+        71.8,
+        64.0,
+        95.5
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": -0.25,
+      "facing": "W",
+      "build_mode": "ground",
+      "note": "Selokan terbuka di sisi timur Gang Masjid sepanjang dinding pink K1, dinding semen R1, hingga pagar besi hitam.",
+      "meters": {
+        "x_min": 63.4,
+        "z_min": 71.8,
+        "x_max": 64.0,
+        "z_max": 95.5,
+        "width_m": 0.6,
+        "depth_m": 23.7,
+        "center_x_m": 63.7,
+        "center_z_m": 83.65
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 269.45,
+        "z_min": 305.15,
+        "x_max": 272.0,
+        "z_max": 405.88,
+        "width_st": 2.55,
+        "depth_st": 100.73,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "apron_parkir",
+      "label": "AP1 Pelataran Beton & Parkir",
+      "category": "parkir",
+      "layer": "toko",
+      "color": "#475569",
+      "rect_m": [
+        64.0,
+        92.8,
+        82.8,
+        95.5
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.42,
+      "facing": "S",
+      "build_mode": "ground",
+      "note": "Pelataran beton depan 6 pintu kios tepi utara Jl. Samas Kretek — tempat booth Teh Idaman, rak Puri Laundry, & parkir motor.",
+      "meters": {
+        "x_min": 64.0,
+        "z_min": 92.8,
+        "x_max": 82.8,
+        "z_max": 95.5,
+        "width_m": 18.8,
+        "depth_m": 2.7,
+        "center_x_m": 73.4,
+        "center_z_m": 94.15
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.0,
+        "z_min": 394.4,
+        "x_max": 351.9,
+        "z_max": 405.88,
+        "width_st": 79.9,
+        "depth_st": 11.48,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "teras_kanopi",
+      "label": "T1 Teras & Kanopi Depan (6 Kios)",
+      "category": "teras",
+      "layer": "toko",
+      "color": "#93c5fd",
+      "rect_m": [
+        64.0,
+        91.4,
+        82.8,
+        92.8
+      ],
+      "height_m": 2.85,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "open_roof",
+      "note": "Kanopi atap gelombang depan sepanjang K1–K6 dengan parapet beton berundak di atas K3–K6.",
+      "meters": {
+        "x_min": 64.0,
+        "z_min": 91.4,
+        "x_max": 82.8,
+        "z_max": 92.8,
+        "width_m": 18.8,
+        "depth_m": 1.4,
+        "center_x_m": 73.4,
+        "center_z_m": 92.1
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.0,
+        "z_min": 388.45,
+        "x_max": 351.9,
+        "z_max": 394.4,
+        "width_st": 79.9,
+        "depth_st": 5.95,
+        "height_st": 12.11
+      }
+    },
+    {
+      "id": "kanopi_teh_idaman",
+      "label": "TI-K Kanopi Hitam Teh Idaman",
+      "category": "teras",
+      "layer": "toko",
+      "color": "#1e293b",
+      "rect_m": [
+        64.0,
+        92.8,
+        68.8,
+        95.2
+      ],
+      "height_m": 2.85,
+      "floor_elevation_m": 0.42,
+      "facing": "S",
+      "build_mode": "open_roof",
+      "note": "Kanopi rangka besi hitam terbuka di atas booth Teh Idaman (terdapat sangkar burung gantung & freezer putih di bawahnya).",
+      "meters": {
+        "x_min": 64.0,
+        "z_min": 92.8,
+        "x_max": 68.8,
+        "z_max": 95.2,
+        "width_m": 4.8,
+        "depth_m": 2.4,
+        "center_x_m": 66.4,
+        "center_z_m": 94.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.0,
+        "z_min": 394.4,
+        "x_max": 292.4,
+        "z_max": 404.6,
+        "width_st": 20.4,
+        "depth_st": 10.2,
+        "height_st": 12.11
+      }
+    },
+    {
+      "id": "booth_teh_idaman",
+      "label": "TI1 Teh Idaman (Booth Hijau)",
+      "category": "teh_idaman",
+      "layer": "toko",
+      "color": "#16a34a",
+      "rect_m": [
+        64.2,
+        93.2,
+        66.4,
+        94.9
+      ],
+      "height_m": 2.35,
+      "floor_elevation_m": 0.42,
+      "facing": "S",
+      "build_mode": "structure",
+      "note": "Booth seng hijau tua Teh Idaman di sudut barat-daya pelataran beton, logo bulat hijau muda menghadap Jl. Samas Kretek.",
+      "meters": {
+        "x_min": 64.2,
+        "z_min": 93.2,
+        "x_max": 66.4,
+        "z_max": 94.9,
+        "width_m": 2.2,
+        "depth_m": 1.7,
+        "center_x_m": 65.3,
+        "center_z_m": 94.05
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.85,
+        "z_min": 396.1,
+        "x_max": 282.2,
+        "z_max": 403.33,
+        "width_st": 9.35,
+        "depth_st": 7.23,
+        "height_st": 9.99
+      }
+    },
+    {
+      "id": "aframe_teh_idaman",
+      "label": "TI-A A-frame Cup Jumbo 3.000",
+      "category": "papan_nama",
+      "layer": "toko",
+      "color": "#e2e8f0",
+      "rect_m": [
+        66.6,
+        94.0,
+        67.4,
+        94.8
+      ],
+      "height_m": 1.15,
+      "floor_elevation_m": 0.42,
+      "facing": "S",
+      "build_mode": "structure",
+      "note": "Papan lipat A-frame bertuliskan 'CUP JUMBO 3.000' di depan-timur booth Teh Idaman.",
+      "meters": {
+        "x_min": 66.6,
+        "z_min": 94.0,
+        "x_max": 67.4,
+        "z_max": 94.8,
+        "width_m": 0.8,
+        "depth_m": 0.8,
+        "center_x_m": 67.0,
+        "center_z_m": 94.4
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 283.05,
+        "z_min": 399.5,
+        "x_max": 286.45,
+        "z_max": 402.9,
+        "width_st": 3.4,
+        "depth_st": 3.4,
+        "height_st": 4.89
+      }
+    },
+    {
+      "id": "lincak_bambu",
+      "label": "LC1 Lincak Bambu",
+      "category": "lincak",
+      "layer": "toko",
+      "color": "#ca8a04",
+      "rect_m": [
+        64.0,
+        91.4,
+        65.0,
+        92.6
+      ],
+      "height_m": 0.55,
+      "floor_elevation_m": 0.55,
+      "facing": "E",
+      "build_mode": "structure",
+      "note": "Bangku lincak bambu di ujung barat teras K1 menempel dinding luar pink pudar sisi Gang Masjid (sesuai Street View).",
+      "meters": {
+        "x_min": 64.0,
+        "z_min": 91.4,
+        "x_max": 65.0,
+        "z_max": 92.6,
+        "width_m": 1.0,
+        "depth_m": 1.2,
+        "center_x_m": 64.5,
+        "center_z_m": 92.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.0,
+        "z_min": 388.45,
+        "x_max": 276.25,
+        "z_max": 393.55,
+        "width_st": 4.25,
+        "depth_st": 5.1,
+        "height_st": 2.34
+      }
+    },
+    {
+      "id": "rak_puri_laundry",
+      "label": "PL-R Rak Puri Laundry",
+      "category": "laundry",
+      "layer": "toko",
+      "color": "#eab308",
+      "rect_m": [
+        76.2,
+        93.3,
+        79.4,
+        94.8
+      ],
+      "height_m": 1.55,
+      "floor_elevation_m": 0.42,
+      "facing": "S",
+      "build_mode": "structure",
+      "note": "Rak jemuran stainless panjang & papan berdiri kuning 'PURI LAUNDRY' di pelataran beton depan K5.",
+      "meters": {
+        "x_min": 76.2,
+        "z_min": 93.3,
+        "x_max": 79.4,
+        "z_max": 94.8,
+        "width_m": 3.2,
+        "depth_m": 1.5,
+        "center_x_m": 77.8,
+        "center_z_m": 94.05
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 323.85,
+        "z_min": 396.52,
+        "x_max": 337.45,
+        "z_max": 402.9,
+        "width_st": 13.6,
+        "depth_st": 6.38,
+        "height_st": 6.59
+      }
+    },
+    {
+      "id": "papan_nama",
+      "label": "SN1 Papan Toko Mbak Sati (2:1)",
+      "category": "papan_nama",
+      "layer": "toko",
+      "color": "#f59e0b",
+      "rect_m": [
+        67.8,
+        92.35,
+        71.8,
+        92.8
+      ],
+      "height_m": 2.0,
+      "floor_elevation_m": 2.85,
+      "facing": "S",
+      "build_mode": "structure",
+      "note": "Pakai papan_toko_mbak_sati.png rasio 2:1 di fascia atas K1–K3 menghadap Jl. Samas Kretek.",
+      "meters": {
+        "x_min": 67.8,
+        "z_min": 92.35,
+        "x_max": 71.8,
+        "z_max": 92.8,
+        "width_m": 4.0,
+        "depth_m": 0.45,
+        "center_x_m": 69.8,
+        "center_z_m": 92.57
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 288.15,
+        "z_min": 392.49,
+        "x_max": 305.15,
+        "z_max": 394.4,
+        "width_st": 17.0,
+        "depth_st": 1.91,
+        "height_st": 8.5
+      }
+    },
+    {
+      "id": "kios_1",
+      "label": "K1 Toko Mbak Sati 1 (Lebar*)",
+      "category": "kios",
+      "layer": "toko",
+      "color": "#f8fafc",
+      "rect_m": [
+        64.0,
+        87.8,
+        67.6,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Pintu ke-1 paling barat (lebih lebar, 3.6 m). Etalase & sembako, dinding luar barat pink pudar dekat lincak bambu. TERHUBUNG DI BAGIAN DALAM dengan K2 dan K3 (pasca-renovasi).",
+      "meters": {
+        "x_min": 64.0,
+        "z_min": 87.8,
+        "x_max": 67.6,
+        "z_max": 91.4,
+        "width_m": 3.6,
+        "depth_m": 3.6,
+        "center_x_m": 65.8,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 272.0,
+        "z_min": 373.15,
+        "x_max": 287.3,
+        "z_max": 388.45,
+        "width_st": 15.3,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "kios_2",
+      "label": "K2 Toko Mbak Sati 2 (Lebar*)",
+      "category": "kios",
+      "layer": "toko",
+      "color": "#f1f5f9",
+      "rect_m": [
+        67.6,
+        87.8,
+        71.2,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Pintu ke-2 (lebih lebar, 3.6 m). Pintu kaca/aluminium & area sembako utama. TERHUBUNG DI BAGIAN DALAM dengan K1 dan K3 (pasca-renovasi).",
+      "meters": {
+        "x_min": 67.6,
+        "z_min": 87.8,
+        "x_max": 71.2,
+        "z_max": 91.4,
+        "width_m": 3.6,
+        "depth_m": 3.6,
+        "center_x_m": 69.4,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 287.3,
+        "z_min": 373.15,
+        "x_max": 302.6,
+        "z_max": 388.45,
+        "width_st": 15.3,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "kios_3",
+      "label": "K3 Toko Mbak Sati 3 (Gabung*)",
+      "category": "kios",
+      "layer": "toko",
+      "color": "#e2e8f0",
+      "rect_m": [
+        71.2,
+        87.8,
+        74.1,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Pintu ke-3 (2.9 m). Folding gate merah marun (terbuka). TERHUBUNG DI BAGIAN DALAM dengan K1 dan K2 (pasca-renovasi) sebagai satu kesatuan Toko Mbak Sati.",
+      "meters": {
+        "x_min": 71.2,
+        "z_min": 87.8,
+        "x_max": 74.1,
+        "z_max": 91.4,
+        "width_m": 2.9,
+        "depth_m": 3.6,
+        "center_x_m": 72.65,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 302.6,
+        "z_min": 373.15,
+        "x_max": 314.92,
+        "z_max": 388.45,
+        "width_st": 12.32,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "kios_4",
+      "label": "K4 Gudang Toko Mbak Sati",
+      "category": "gudang",
+      "layer": "toko",
+      "color": "#ea580c",
+      "rect_m": [
+        74.1,
+        87.8,
+        77.0,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Pintu ke-4 (2.9 m). Folding gate merah marun (terbuka), lemari kaca & stok barang gudang Toko Mbak Sati.",
+      "meters": {
+        "x_min": 74.1,
+        "z_min": 87.8,
+        "x_max": 77.0,
+        "z_max": 91.4,
+        "width_m": 2.9,
+        "depth_m": 3.6,
+        "center_x_m": 75.55,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 314.92,
+        "z_min": 373.15,
+        "x_max": 327.25,
+        "z_max": 388.45,
+        "width_st": 12.33,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "kios_5",
+      "label": "K5 Puri Laundry",
+      "category": "laundry",
+      "layer": "toko",
+      "color": "#facc15",
+      "rect_m": [
+        77.0,
+        87.8,
+        79.9,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Pintu ke-5 (2.9 m). Folding gate merah marun; di depan ada rak jemuran stainless & papan kuning 'PURI LAUNDRY'.",
+      "meters": {
+        "x_min": 77.0,
+        "z_min": 87.8,
+        "x_max": 79.9,
+        "z_max": 91.4,
+        "width_m": 2.9,
+        "depth_m": 3.6,
+        "center_x_m": 78.45,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 327.25,
+        "z_min": 373.15,
+        "x_max": 339.58,
+        "z_max": 388.45,
+        "width_st": 12.33,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "kios_6",
+      "label": "K6 Kosongan (ex. Drh. Septi)",
+      "category": "kosong_drh",
+      "layer": "toko",
+      "color": "#9f1239",
+      "rect_m": [
+        79.9,
+        87.8,
+        82.8,
+        91.4
+      ],
+      "height_m": 3.3,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "Pintu ke-6 paling timur (2.9 m). Folding gate merah marun tertutup, bekas papan 'Praktik Dokter Hewan Drh. Septi — Kretek Bantul'.",
+      "meters": {
+        "x_min": 79.9,
+        "z_min": 87.8,
+        "x_max": 82.8,
+        "z_max": 91.4,
+        "width_m": 2.9,
+        "depth_m": 3.6,
+        "center_x_m": 81.35,
+        "center_z_m": 89.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 339.58,
+        "z_min": 373.15,
+        "x_max": 351.9,
+        "z_max": 388.45,
+        "width_st": 12.32,
+        "depth_st": 15.3,
+        "height_st": 14.02
+      }
+    },
+    {
+      "id": "rumah_utama",
+      "label": "R1 Rumah Utama (Genteng Cokelat)",
+      "category": "rumah",
+      "layer": "toko",
+      "color": "#b45309",
+      "rect_m": [
+        64.4,
+        75.8,
+        73.6,
+        87.8
+      ],
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "interior",
+      "note": "Rumah utama beratap genteng cokelat (bubungan utara-selatan), dinding barat semen abu menghadap Gang Masjid.",
+      "meters": {
+        "x_min": 64.4,
+        "z_min": 75.8,
+        "x_max": 73.6,
+        "z_max": 87.8,
+        "width_m": 9.2,
+        "depth_m": 12.0,
+        "center_x_m": 69.0,
+        "center_z_m": 81.8
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 273.7,
+        "z_min": 322.15,
+        "x_max": 312.8,
+        "z_max": 373.15,
+        "width_st": 39.1,
+        "depth_st": 51.0,
+        "height_st": 15.3
+      }
+    },
+    {
+      "id": "kanopi_samping_barat",
+      "label": "KS1 Kanopi Asbes Samping",
+      "category": "teras",
+      "layer": "toko",
+      "color": "#64748b",
+      "rect_m": [
+        63.7,
+        75.8,
+        64.4,
+        81.5
+      ],
+      "height_m": 2.3,
+      "floor_elevation_m": 0.45,
+      "facing": "W",
+      "build_mode": "open_roof",
+      "note": "Kanopi asbes miring di dinding semen abu sisi barat R1 di atas pintu kayu & jendela menghadap Gang Masjid (Street View #4).",
+      "meters": {
+        "x_min": 63.7,
+        "z_min": 75.8,
+        "x_max": 64.4,
+        "z_max": 81.5,
+        "width_m": 0.7,
+        "depth_m": 5.7,
+        "center_x_m": 64.05,
+        "center_z_m": 78.65
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 270.73,
+        "z_min": 322.15,
+        "x_max": 273.7,
+        "z_max": 346.38,
+        "width_st": 2.98,
+        "depth_st": 24.23,
+        "height_st": 9.77
+      }
+    },
+    {
+      "id": "sayap_timur",
+      "label": "R2 Sayap Timur (Atap Seng)",
+      "category": "sayap",
+      "layer": "toko",
+      "color": "#64748b",
+      "rect_m": [
+        73.6,
+        75.8,
+        82.2,
+        87.8
+      ],
+      "height_m": 3.05,
+      "floor_elevation_m": 0.55,
+      "facing": "E",
+      "build_mode": "interior",
+      "note": "Dapur, kamar mandi/WC, dan ruang belakang/stok di belakang K4–K6 (diperlebar selaras bentang 6 kios).",
+      "meters": {
+        "x_min": 73.6,
+        "z_min": 75.8,
+        "x_max": 82.2,
+        "z_max": 87.8,
+        "width_m": 8.6,
+        "depth_m": 12.0,
+        "center_x_m": 77.9,
+        "center_z_m": 81.8
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 312.8,
+        "z_min": 322.15,
+        "x_max": 349.35,
+        "z_max": 373.15,
+        "width_st": 36.55,
+        "depth_st": 51.0,
+        "height_st": 12.96
+      }
+    },
+    {
+      "id": "teras_belakang",
+      "label": "TB1 Teras Belakang",
+      "category": "teras",
+      "layer": "toko",
+      "color": "#93c5fd",
+      "rect_m": [
+        69.8,
+        74.0,
+        75.4,
+        75.8
+      ],
+      "height_m": 2.4,
+      "floor_elevation_m": 0.42,
+      "facing": "N",
+      "build_mode": "open_roof",
+      "note": "Akses keluar dari rumah ke latar kandang ayam & gazebo.",
+      "meters": {
+        "x_min": 69.8,
+        "z_min": 74.0,
+        "x_max": 75.4,
+        "z_max": 75.8,
+        "width_m": 5.6,
+        "depth_m": 1.8,
+        "center_x_m": 72.6,
+        "center_z_m": 74.9
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 296.65,
+        "z_min": 314.5,
+        "x_max": 320.45,
+        "z_max": 322.15,
+        "width_st": 23.8,
+        "depth_st": 7.65,
+        "height_st": 10.2
+      }
+    },
+    {
+      "id": "latar_belakang",
+      "label": "L1 Latar Belakang (Ubah Sesuai Asli)",
+      "category": "latar",
+      "layer": "toko",
+      "color": "#65a30d",
+      "rect_m": [
+        64.4,
+        66.2,
+        82.2,
+        75.8
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.0,
+      "facing": "N",
+      "build_mode": "ground",
+      "note": "Pekarang belakang hijau di utara rumah utama & sayap timur.",
+      "meters": {
+        "x_min": 64.4,
+        "z_min": 66.2,
+        "x_max": 82.2,
+        "z_max": 75.8,
+        "width_m": 17.8,
+        "depth_m": 9.6,
+        "center_x_m": 73.3,
+        "center_z_m": 71.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 273.7,
+        "z_min": 281.35,
+        "x_max": 349.35,
+        "z_max": 322.15,
+        "width_st": 75.65,
+        "depth_st": 40.8,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "gazebo",
+      "label": "G1 Gazebo Limas Kayu",
+      "category": "gazebo",
+      "layer": "toko",
+      "color": "#d97706",
+      "rect_m": [
+        67.6,
+        68.6,
+        71.2,
+        72.2
+      ],
+      "height_m": 4.15,
+      "floor_elevation_m": 0.5,
+      "facing": "N",
+      "build_mode": "open_roof",
+      "note": "Gazebo kayu/bambu 4 tiang, lantai panggung, atap limas.",
+      "meters": {
+        "x_min": 67.6,
+        "z_min": 68.6,
+        "x_max": 71.2,
+        "z_max": 72.2,
+        "width_m": 3.6,
+        "depth_m": 3.6,
+        "center_x_m": 69.4,
+        "center_z_m": 70.4
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 287.3,
+        "z_min": 291.55,
+        "x_max": 302.6,
+        "z_max": 306.85,
+        "width_st": 15.3,
+        "depth_st": 15.3,
+        "height_st": 17.64
+      }
+    },
+    {
+      "id": "kandang_ayam",
+      "label": "KA1 Kandang Ayam Panggung",
+      "category": "kandang_ayam",
+      "layer": "toko",
+      "color": "#a16207",
+      "rect_m": [
+        74.6,
+        67.8,
+        79.6,
+        70.8
+      ],
+      "height_m": 2.65,
+      "floor_elevation_m": 0.65,
+      "facing": "S",
+      "build_mode": "structure",
+      "note": "Kandang panggung kawat ram & atap asbes miring.",
+      "meters": {
+        "x_min": 74.6,
+        "z_min": 67.8,
+        "x_max": 79.6,
+        "z_max": 70.8,
+        "width_m": 5.0,
+        "depth_m": 3.0,
+        "center_x_m": 77.1,
+        "center_z_m": 69.3
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 317.05,
+        "z_min": 288.15,
+        "x_max": 338.3,
+        "z_max": 300.9,
+        "width_st": 21.25,
+        "depth_st": 12.75,
+        "height_st": 11.26
+      }
+    },
+    {
+      "id": "area_umbaran",
+      "label": "KA1-UM Umbaran / Sekam Ayam",
+      "category": "umbaran",
+      "layer": "toko",
+      "color": "#92400e",
+      "rect_m": [
+        74.2,
+        70.8,
+        79.8,
+        72.7
+      ],
+      "height_m": 0.0,
+      "floor_elevation_m": 0.0,
+      "facing": "S",
+      "build_mode": "ground",
+      "note": "Tanah/sekam berpagar bambu di depan kandang ayam.",
+      "meters": {
+        "x_min": 74.2,
+        "z_min": 70.8,
+        "x_max": 79.8,
+        "z_max": 72.7,
+        "width_m": 5.6,
+        "depth_m": 1.9,
+        "center_x_m": 77.0,
+        "center_z_m": 71.75
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 315.35,
+        "z_min": 300.9,
+        "x_max": 339.15,
+        "z_max": 308.98,
+        "width_st": 23.8,
+        "depth_st": 8.08,
+        "height_st": 0.0
+      }
+    },
+    {
+      "id": "sumur_kran",
+      "label": "S1 Sumur Cincin & Kran",
+      "category": "sumur",
+      "layer": "toko",
+      "color": "#0ea5e9",
+      "rect_m": [
+        77.2,
+        73.4,
+        79.2,
+        75.2
+      ],
+      "height_m": 0.9,
+      "floor_elevation_m": 0.0,
+      "facing": "W",
+      "build_mode": "structure",
+      "note": "Sumur cincin + bak/kran cuci.",
+      "meters": {
+        "x_min": 77.2,
+        "z_min": 73.4,
+        "x_max": 79.2,
+        "z_max": 75.2,
+        "width_m": 2.0,
+        "depth_m": 1.8,
+        "center_x_m": 78.2,
+        "center_z_m": 74.3
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 328.1,
+        "z_min": 311.95,
+        "x_max": 336.6,
+        "z_max": 319.6,
+        "width_st": 8.5,
+        "depth_st": 7.65,
+        "height_st": 3.83
+      }
+    },
+    {
+      "id": "jemuran",
+      "label": "JM1 Jemuran Pakaian",
+      "category": "jemuran",
+      "layer": "toko",
+      "color": "#e2e8f0",
+      "rect_m": [
+        71.9,
+        72.8,
+        73.9,
+        73.8
+      ],
+      "height_m": 1.5,
+      "floor_elevation_m": 0.0,
+      "facing": "N",
+      "build_mode": "structure",
+      "note": "Tali/rak jemuran di antara gazebo & kandang ayam.",
+      "meters": {
+        "x_min": 71.9,
+        "z_min": 72.8,
+        "x_max": 73.9,
+        "z_max": 73.8,
+        "width_m": 2.0,
+        "depth_m": 1.0,
+        "center_x_m": 72.9,
+        "center_z_m": 73.3
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 305.58,
+        "z_min": 309.4,
+        "x_max": 314.08,
+        "z_max": 313.65,
+        "width_st": 8.5,
+        "depth_st": 4.25,
+        "height_st": 6.38
+      }
+    },
+    {
+      "id": "pagar_besi_hitam",
+      "label": "PG1 Pagar Besi Hitam (Pintu Samping)",
+      "category": "pintu",
+      "layer": "toko",
+      "color": "#14b8a6",
+      "rect_m": [
+        63.9,
+        71.8,
+        64.6,
+        75.8
+      ],
+      "height_m": 1.65,
+      "floor_elevation_m": 0.0,
+      "facing": "W",
+      "build_mode": "structure",
+      "note": "Pagar besi hitam & pintu samping dari Gang Masjid menuju pekarangan belakang (gazebo & kandang ayam, Street View #4).",
+      "meters": {
+        "x_min": 63.9,
+        "z_min": 71.8,
+        "x_max": 64.6,
+        "z_max": 75.8,
+        "width_m": 0.7,
+        "depth_m": 4.0,
+        "center_x_m": 64.25,
+        "center_z_m": 73.8
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 271.57,
+        "z_min": 305.15,
+        "x_max": 274.55,
+        "z_max": 322.15,
+        "width_st": 2.97,
+        "depth_st": 17.0,
+        "height_st": 7.01
+      }
+    },
+    {
+      "id": "pohon_pisang",
+      "label": "PH1 Rumpun Pisang",
+      "category": "pohon",
+      "layer": "toko",
+      "color": "#15803d",
+      "rect_m": [
+        66.3,
+        66.3,
+        68.1,
+        68.0
+      ],
+      "height_m": 3.5,
+      "floor_elevation_m": 0.0,
+      "facing": "N",
+      "build_mode": "structure",
+      "note": "",
+      "meters": {
+        "x_min": 66.3,
+        "z_min": 66.3,
+        "x_max": 68.1,
+        "z_max": 68.0,
+        "width_m": 1.8,
+        "depth_m": 1.7,
+        "center_x_m": 67.2,
+        "center_z_m": 67.15
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 281.77,
+        "z_min": 281.77,
+        "x_max": 289.42,
+        "z_max": 289.0,
+        "width_st": 7.65,
+        "depth_st": 7.23,
+        "height_st": 14.88
+      }
+    },
+    {
+      "id": "pohon_mangga",
+      "label": "PH2 Pohon Mangga",
+      "category": "pohon",
+      "layer": "toko",
+      "color": "#15803d",
+      "rect_m": [
+        71.5,
+        66.5,
+        74.3,
+        69.3
+      ],
+      "height_m": 5.2,
+      "floor_elevation_m": 0.0,
+      "facing": "N",
+      "build_mode": "structure",
+      "note": "",
+      "meters": {
+        "x_min": 71.5,
+        "z_min": 66.5,
+        "x_max": 74.3,
+        "z_max": 69.3,
+        "width_m": 2.8,
+        "depth_m": 2.8,
+        "center_x_m": 72.9,
+        "center_z_m": 67.9
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 303.88,
+        "z_min": 282.62,
+        "x_max": 315.77,
+        "z_max": 294.52,
+        "width_st": 11.9,
+        "depth_st": 11.9,
+        "height_st": 22.1
+      }
+    },
+    {
+      "id": "pohon_kelapa",
+      "label": "PH3 Pohon Kelapa",
+      "category": "pohon",
+      "layer": "toko",
+      "color": "#15803d",
+      "rect_m": [
+        79.6,
+        73.4,
+        82.0,
+        75.8
+      ],
+      "height_m": 7.8,
+      "floor_elevation_m": 0.0,
+      "facing": "N",
+      "build_mode": "structure",
+      "note": "",
+      "meters": {
+        "x_min": 79.6,
+        "z_min": 73.4,
+        "x_max": 82.0,
+        "z_max": 75.8,
+        "width_m": 2.4,
+        "depth_m": 2.4,
+        "center_x_m": 80.8,
+        "center_z_m": 74.6
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 338.3,
+        "z_min": 311.95,
+        "x_max": 348.5,
+        "z_max": 322.15,
+        "width_st": 10.2,
+        "depth_st": 10.2,
+        "height_st": 33.15
+      }
+    },
+    {
+      "id": "sdn_cimpon_ref",
+      "label": "SDN Cimpon (Patokan)",
+      "category": "masjid",
+      "layer": "konteks",
+      "color": "#06b6d4",
+      "rect_m": [
+        -28.2,
+        -28.0,
+        0.57,
+        28.57
+      ],
+      "height_m": 4.0,
+      "floor_elevation_m": 0.65,
+      "facing": "E",
+      "build_mode": "exterior_only",
+      "note": "Patokan posisi sekolah (tidak diubah di editor ini).",
+      "meters": {
+        "x_min": -28.2,
+        "z_min": -28.0,
+        "x_max": 0.57,
+        "z_max": 28.57,
+        "width_m": 28.77,
+        "depth_m": 56.57,
+        "center_x_m": -13.81,
+        "center_z_m": 0.29
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": -119.85,
+        "z_min": -119.0,
+        "x_max": 2.42,
+        "z_max": 121.42,
+        "width_st": 122.27,
+        "depth_st": 240.42,
+        "height_st": 17.0
+      }
+    },
+    {
+      "id": "masjid_darussalam",
+      "label": "Masjid Darussalam (Patokan)",
+      "category": "masjid",
+      "layer": "konteks",
+      "color": "#10b981",
+      "rect_m": [
+        47.5,
+        37.5,
+        63.5,
+        56.5
+      ],
+      "height_m": 11.3,
+      "floor_elevation_m": 0.6,
+      "facing": "E",
+      "build_mode": "interior",
+      "note": "Patokan posisi masjid asli (+7.5° di satelit).",
+      "meters": {
+        "x_min": 47.5,
+        "z_min": 37.5,
+        "x_max": 63.5,
+        "z_max": 56.5,
+        "width_m": 16.0,
+        "depth_m": 19.0,
+        "center_x_m": 55.5,
+        "center_z_m": 47.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 201.88,
+        "z_min": 159.38,
+        "x_max": 269.88,
+        "z_max": 240.12,
+        "width_st": 68.0,
+        "depth_st": 80.75,
+        "height_st": 48.03
+      }
+    },
+    {
+      "id": "mie_ayam_merapi",
+      "label": "Mie Ayam & Bakso Merapi 2",
+      "category": "tetangga",
+      "layer": "konteks",
+      "color": "#fb923c",
+      "rect_m": [
+        34.0,
+        78.5,
+        55.5,
+        94.0
+      ],
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "Tetangga barat Gang Masjid.",
+      "meters": {
+        "x_min": 34.0,
+        "z_min": 78.5,
+        "x_max": 55.5,
+        "z_max": 94.0,
+        "width_m": 21.5,
+        "depth_m": 15.5,
+        "center_x_m": 44.75,
+        "center_z_m": 86.25
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 144.5,
+        "z_min": 333.62,
+        "x_max": 235.88,
+        "z_max": 399.5,
+        "width_st": 91.38,
+        "depth_st": 65.88,
+        "height_st": 15.3
+      }
+    },
+    {
+      "id": "nana_pancing",
+      "label": "Nana Pancing",
+      "category": "tetangga",
+      "layer": "konteks",
+      "color": "#fb923c",
+      "rect_m": [
+        90.0,
+        80.5,
+        106.0,
+        94.5
+      ],
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "Tetangga timur Toko Mbak Sati.",
+      "meters": {
+        "x_min": 90.0,
+        "z_min": 80.5,
+        "x_max": 106.0,
+        "z_max": 94.5,
+        "width_m": 16.0,
+        "depth_m": 14.0,
+        "center_x_m": 98.0,
+        "center_z_m": 87.5
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 382.5,
+        "z_min": 342.12,
+        "x_max": 450.5,
+        "z_max": 401.62,
+        "width_st": 68.0,
+        "depth_st": 59.5,
+        "height_st": 15.3
+      }
+    },
+    {
+      "id": "toko_putra_cell",
+      "label": "toko putra Cell",
+      "category": "tetangga",
+      "layer": "konteks",
+      "color": "#fb923c",
+      "rect_m": [
+        106.5,
+        83.0,
+        122.0,
+        94.5
+      ],
+      "height_m": 3.5,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "Timur Nana Pancing di utara Jl. Samas Kretek.",
+      "meters": {
+        "x_min": 106.5,
+        "z_min": 83.0,
+        "x_max": 122.0,
+        "z_max": 94.5,
+        "width_m": 15.5,
+        "depth_m": 11.5,
+        "center_x_m": 114.25,
+        "center_z_m": 88.75
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 452.62,
+        "z_min": 352.75,
+        "x_max": 518.5,
+        "z_max": 401.62,
+        "width_st": 65.88,
+        "depth_st": 48.88,
+        "height_st": 14.88
+      }
+    },
+    {
+      "id": "rumah_messi",
+      "label": "Rumah messi / Sudut Barat",
+      "category": "tetangga",
+      "layer": "konteks",
+      "color": "#fb923c",
+      "rect_m": [
+        -31.0,
+        76.5,
+        -5.0,
+        93.5
+      ],
+      "height_m": 3.8,
+      "floor_elevation_m": 0.55,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "Klaster sudut barat pertigaan Jalan Depan x Jl. Samas Kretek.",
+      "meters": {
+        "x_min": -31.0,
+        "z_min": 76.5,
+        "x_max": -5.0,
+        "z_max": 93.5,
+        "width_m": 26.0,
+        "depth_m": 17.0,
+        "center_x_m": -18.0,
+        "center_z_m": 85.0
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": -131.75,
+        "z_min": 325.12,
+        "x_max": -21.25,
+        "z_max": 397.38,
+        "width_st": 110.5,
+        "depth_st": 72.25,
+        "height_st": 16.15
+      }
+    },
+    {
+      "id": "zona_39",
+      "label": "Zona Baru 39",
+      "category": "lainnya",
+      "layer": "toko",
+      "color": "#e11d48",
+      "rect_m": [
+        44.98,
+        54.92,
+        60.67,
+        55.87
+      ],
+      "height_m": 3.0,
+      "floor_elevation_m": 0.0,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "",
+      "meters": {
+        "x_min": 44.98,
+        "z_min": 54.92,
+        "x_max": 60.67,
+        "z_max": 55.87,
+        "width_m": 15.69,
+        "depth_m": 0.95,
+        "center_x_m": 52.83,
+        "center_z_m": 55.39
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 191.16,
+        "z_min": 233.41,
+        "x_max": 257.85,
+        "z_max": 237.45,
+        "width_st": 66.68,
+        "depth_st": 4.04,
+        "height_st": 12.75
+      }
+    },
+    {
+      "id": "zona_40",
+      "label": "Zona Baru 40",
+      "category": "lainnya",
+      "layer": "toko",
+      "color": "#e11d48",
+      "rect_m": [
+        4.71,
+        23.07,
+        46.65,
+        26.52
+      ],
+      "height_m": 3.0,
+      "floor_elevation_m": 0.0,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "",
+      "meters": {
+        "x_min": 4.71,
+        "z_min": 23.07,
+        "x_max": 46.65,
+        "z_max": 26.52,
+        "width_m": 41.94,
+        "depth_m": 3.45,
+        "center_x_m": 25.68,
+        "center_z_m": 24.8
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 20.02,
+        "z_min": 98.05,
+        "x_max": 198.26,
+        "z_max": 112.71,
+        "width_st": 178.25,
+        "depth_st": 14.66,
+        "height_st": 12.75
+      }
+    },
+    {
+      "id": "zona_41",
+      "label": "Zona Baru 41",
+      "category": "lainnya",
+      "layer": "toko",
+      "color": "#e11d48",
+      "rect_m": [
+        45.82,
+        26.4,
+        46.53,
+        55.99
+      ],
+      "height_m": 3.0,
+      "floor_elevation_m": 0.0,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "",
+      "meters": {
+        "x_min": 45.82,
+        "z_min": 26.4,
+        "x_max": 46.53,
+        "z_max": 55.99,
+        "width_m": 0.71,
+        "depth_m": 29.59,
+        "center_x_m": 46.17,
+        "center_z_m": 41.2
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 194.74,
+        "z_min": 112.2,
+        "x_max": 197.75,
+        "z_max": 237.96,
+        "width_st": 3.02,
+        "depth_st": 125.76,
+        "height_st": 12.75
+      }
+    },
+    {
+      "id": "zona_42",
+      "label": "Zona Baru 42",
+      "category": "lainnya",
+      "layer": "toko",
+      "color": "#e11d48",
+      "rect_m": [
+        45.54,
+        -6.25,
+        46.53,
+        22.86
+      ],
+      "height_m": 3.0,
+      "floor_elevation_m": 0.0,
+      "facing": "S",
+      "build_mode": "exterior_only",
+      "note": "",
+      "meters": {
+        "x_min": 45.54,
+        "z_min": -6.25,
+        "x_max": 46.53,
+        "z_max": 22.86,
+        "width_m": 0.99,
+        "depth_m": 29.11,
+        "center_x_m": 46.03,
+        "center_z_m": 8.3
+      },
+      "studs": {
+        "scale": 4.25,
+        "x_min": 193.54,
+        "z_min": -26.56,
+        "x_max": 197.75,
+        "z_max": 97.16,
+        "width_st": 4.21,
+        "depth_st": 123.72,
+        "height_st": 12.75
+      }
+    }
+  ]
+}

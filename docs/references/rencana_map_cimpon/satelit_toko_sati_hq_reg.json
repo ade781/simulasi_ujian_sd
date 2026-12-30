@@ -1,0 +1,19 @@
+{
+  "image_path": "raw_photos_private/sdn_cimpon/satelit_toko_mbak_sati_hq.jpg",
+  "size_px": [
+    610,
+    544
+  ],
+  "extent_m": {
+    "x_min": 54.285,
+    "z_min": 67.337,
+    "x_max": 89.171,
+    "z_max": 98.498
+  },
+  "ppm_x": 17.4855,
+  "ppm_z": 17.4578,
+  "rotation_deg": 0.0375,
+  "inliers": 79,
+  "good_matches": 104,
+  "median_err_m": 0.0824
+}

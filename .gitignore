@@ -8,6 +8,9 @@
 # Private unredacted school photos / personal docs (DO NOT COMMIT TO PUBLIC REPO)
 raw_photos_private/
 
+# Generated local blueprint preview PNGs (heavy & derived from satellite photos; keep .json/.md only)
+docs/references/rencana_map_cimpon/*.png
+
 # Raw unsplit Gemini image sheets (keep only compressed outputs in assets/generated_2d/)
 assets/incoming_gemini/
 
