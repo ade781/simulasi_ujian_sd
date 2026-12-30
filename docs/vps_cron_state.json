@@ -10,10 +10,10 @@
   "subagents_per_phase": 5,
   "delay_seconds_between_phases": 60,
   "toko_mbak_sati_mode": "under_construction_with_backyard_zinc_fence",
-  "current_phase": 8,
+  "current_phase": 9,
   "completed": false,
-  "last_run_at": "2026-12-30T14:27:00+07:00",
-  "last_commit": "60b5913",
+  "last_run_at": "2026-12-30T14:30:15+07:00",
+  "last_commit": "ede3609",
   "phases": [
     { "phase": 1, "title": "Fondasi Data Map v6, Fix Skala 4.25 & Validator", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:01:30+07:00", "note": "Node PASS: scale 4.25 locked across all 3 map JSONs, 15 v6 zones, 0 building overlaps, Hygiene PASS; stylua/selene/rojo/python3 not installed on this Windows host" },
     { "phase": 2, "title": "Pembersihan Rumah Fiktif & Jaringan Jalan Full Map v6", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:05:30+07:00", "note": "8 fictional houses removed, J1/J2/G1 built (~81 road parts), Gate_South moved to Z=108m, MapVersion=v6, road continuity gaps 0.000m/0.000m/0.000m/1.500m PASS, Hygiene PASS; stylua/selene/rojo/python3 not installed on this Windows host" },
@@ -22,7 +22,7 @@
     { "phase": 5, "title": "Tetangga Jl. Samas Kretek, Vegetasi & Jalan Lengkap", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:19:30+07:00", "note": "ExpansionSamasSouth (142) + ExpansionVegetation (409, deterministic LCG, shadowless foliage) + VehicleBuilder (4 bikes) + PropBuilder (junction sign & lamp) + check_scene_budgets.py, Hygiene PASS" },
     { "phase": 6, "title": "Peningkatan Detail Aset 3D, Sekolah & Generator Papan Nama v6", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:22:30+07:00", "note": "SchoolBuilder (29) + InteriorBuilder (36) + ExteriorBuilder (15) = 80 shadowless/non-colliding polish parts; AssetIds 183/183 intact + BannersDanPapanV6 (5 keys); generate_signboards_v6.py + manifest (36 total), Hygiene PASS" },
     { "phase": 7, "title": "Dunia Hidup: NPC Proyek, Jemaah Masjid, Trafik Jl. Samas & Atmosfer", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:27:00+07:00", "note": "AmbientNpcService (2 Pekerja Proyek, Marbot, Mie Ayam, Nana Pancing), EnvironmentMotionService (HazardTape_*), TrafficService (3 bikes/15 parts BulkMoveTo), AtmosphereService (warm floodlight/mosque), init.server.luau wiring, Hygiene PASS" },
-    { "phase": 8, "title": "Fitur Gameplay & Edukasi Baru (Tantangan Harian, Kuis Kilat & Lencana)", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
+    { "phase": 8, "title": "Fitur Gameplay & Edukasi Baru (Tantangan Harian, Kuis Kilat & Lencana)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-30T14:30:15+07:00", "note": "Types (quick_5 + v6 types), DailyChallengeService (WIB streak + fallback), ReportService (4 exploration badges), ExamService (quick_5 + 0.4s rate-limit), Remotes (3 new), Hygiene PASS" },
     { "phase": 9, "title": "Polish UI: Minimap Dusun Cimpon, Tab Lencana & Audio Hooks", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null },
     { "phase": 10, "title": "Optimasi 60 FPS Mobile, Audit Keamanan & Final Release v6", "status": "pending", "attempts": 0, "last_error": null, "completed_at": null }
   ]

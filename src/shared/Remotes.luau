@@ -18,6 +18,9 @@ local NAMES = table.freeze({
 	ToggleBookmark = "ToggleBookmark",
 	GetLibraryState = "GetLibraryState",
 	SignGuestbook = "SignGuestbook",
+	GetDailyChallenge = "GetDailyChallenge",
+	RecordLandmarkVisit = "RecordLandmarkVisit",
+	GetExplorationBadges = "GetExplorationBadges",
 })
 
 export type RemoteSet = {
@@ -33,6 +36,9 @@ export type RemoteSet = {
 	ToggleBookmark: RemoteEvent,
 	GetLibraryState: RemoteFunction,
 	SignGuestbook: RemoteFunction,
+	GetDailyChallenge: RemoteFunction,
+	RecordLandmarkVisit: RemoteEvent,
+	GetExplorationBadges: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -105,6 +111,9 @@ local function ensureAll(): RemoteSet
 		ToggleBookmark = ensureRemoteEvent(folder, NAMES.ToggleBookmark),
 		GetLibraryState = ensureRemoteFunction(folder, NAMES.GetLibraryState),
 		SignGuestbook = ensureRemoteFunction(folder, NAMES.SignGuestbook),
+		GetDailyChallenge = ensureRemoteFunction(folder, NAMES.GetDailyChallenge),
+		RecordLandmarkVisit = ensureRemoteEvent(folder, NAMES.RecordLandmarkVisit),
+		GetExplorationBadges = ensureRemoteFunction(folder, NAMES.GetExplorationBadges),
 	}
 end
 
@@ -129,6 +138,9 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		ToggleBookmark = waitForRemoteEvent(folderInst, NAMES.ToggleBookmark, timeout),
 		GetLibraryState = waitForRemoteFunction(folderInst, NAMES.GetLibraryState, timeout),
 		SignGuestbook = waitForRemoteFunction(folderInst, NAMES.SignGuestbook, timeout),
+		GetDailyChallenge = waitForRemoteFunction(folderInst, NAMES.GetDailyChallenge, timeout),
+		RecordLandmarkVisit = waitForRemoteEvent(folderInst, NAMES.RecordLandmarkVisit, timeout),
+		GetExplorationBadges = waitForRemoteFunction(folderInst, NAMES.GetExplorationBadges, timeout),
 	}
 end
 

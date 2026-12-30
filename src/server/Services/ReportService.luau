@@ -38,6 +38,19 @@ export type WeakTopicEntry = {
 	accuracy: number,
 }
 
+export type ExplorationBadge = {
+	id: string,
+	title: string,
+	progress: number,
+	target: number,
+	unlocked: boolean,
+}
+
+type ExplorationState = {
+	visitedLandmarks: { [string]: boolean },
+	dailyCompleted: boolean,
+}
+
 local SAVE_VERSION = 1
 local MAX_RETRIES = 3
 local RETRY_BASE_DELAY = 0.4
@@ -60,6 +73,7 @@ local initialized = false
 
 local cache: { [number]: Types.PlayerSaveData } = {}
 local topicStatsCache: { [number]: { [string]: TopicStat } } = {}
+local explorationCache: { [number]: ExplorationState } = {}
 local dirty: { [number]: boolean } = {}
 local lastSaveAt: { [number]: number } = {}
 local flushScheduled: { [number]: boolean } = {}
@@ -347,6 +361,82 @@ local function ensureTopicStats(userId: number): { [string]: TopicStat }
 	return fresh
 end
 
+local function sanitizeExploration(raw: any): ExplorationState
+	local state: ExplorationState = {
+		visitedLandmarks = {},
+		dailyCompleted = false,
+	}
+	if type(raw) ~= "table" then
+		return state
+	end
+
+	if type(raw.visitedLandmarks) == "table" then
+		for landmarkId, visited in pairs(raw.visitedLandmarks) do
+			if type(landmarkId) == "string" and #landmarkId > 0 and visited == true then
+				state.visitedLandmarks[landmarkId] = true
+			end
+		end
+	end
+
+	if raw.dailyCompleted == true then
+		state.dailyCompleted = true
+	end
+
+	return state
+end
+
+local function copyExploration(state: ExplorationState?): ExplorationState
+	local copy: ExplorationState = {
+		visitedLandmarks = {},
+		dailyCompleted = false,
+	}
+	if state == nil then
+		return copy
+	end
+
+	for landmarkId, visited in pairs(state.visitedLandmarks) do
+		if visited == true then
+			copy.visitedLandmarks[landmarkId] = true
+		end
+	end
+	copy.dailyCompleted = state.dailyCompleted == true
+	return copy
+end
+
+local function mergeExploration(existingRaw: any, snapshot: ExplorationState): ExplorationState
+	local existing = sanitizeExploration(existingRaw)
+	local merged = copyExploration(snapshot)
+
+	for landmarkId, visited in pairs(existing.visitedLandmarks) do
+		if visited == true then
+			merged.visitedLandmarks[landmarkId] = true
+		end
+	end
+	if existing.dailyCompleted then
+		merged.dailyCompleted = true
+	end
+
+	return merged
+end
+
+local function hasExplorationData(state: ExplorationState): boolean
+	return state.dailyCompleted or next(state.visitedLandmarks) ~= nil
+end
+
+local function ensureExploration(userId: number): ExplorationState
+	local existing = explorationCache[userId]
+	if existing ~= nil then
+		return existing
+	end
+
+	local fresh: ExplorationState = {
+		visitedLandmarks = {},
+		dailyCompleted = false,
+	}
+	explorationCache[userId] = fresh
+	return fresh
+end
+
 local function sanitizeSaveData(raw: any): Types.PlayerSaveData
 	local data = createDefaultSaveData()
 	if type(raw) ~= "table" then
@@ -475,6 +565,7 @@ persistUser = function(userId: number, force: boolean): boolean
 
 	local snapshot = deepCopySaveData(data)
 	local topicSnapshot = copyTopicStats(topicStatsCache[userId])
+	local explorationSnapshot = copyExploration(explorationCache[userId])
 	local key = getUserKey(userId)
 
 	saving[userId] = true
@@ -490,6 +581,13 @@ persistUser = function(userId: number, force: boolean): boolean
 			)
 			if next(mergedTopics) ~= nil then
 				(merged :: any).topicStats = mergedTopics
+			end
+			local mergedExploration = mergeExploration(
+				if type(oldData) == "table" then oldData.exploration else nil,
+				explorationSnapshot
+			)
+			if hasExplorationData(mergedExploration) then
+				(merged :: any).exploration = mergedExploration
 			end
 			return merged
 		end)
@@ -534,6 +632,9 @@ local function loadPlayer(player: Player): Types.PlayerSaveData
 	local loadedTopics = if ok and type(rawData) == "table"
 		then sanitizeTopicStats(rawData.topicStats)
 		else {}
+	local loadedExploration = if ok and type(rawData) == "table"
+		then sanitizeExploration(rawData.exploration)
+		else sanitizeExploration(nil)
 	if Players:GetPlayerByUserId(userId) == nil then
 		return loaded
 	end
@@ -543,6 +644,13 @@ local function loadPlayer(player: Player): Types.PlayerSaveData
 		topicStatsCache[userId] = mergeTopicStats(loadedTopics, existingTopics)
 	else
 		topicStatsCache[userId] = loadedTopics
+	end
+
+	local existingExploration = explorationCache[userId]
+	if existingExploration ~= nil then
+		explorationCache[userId] = mergeExploration(loadedExploration, existingExploration)
+	else
+		explorationCache[userId] = loadedExploration
 	end
 
 	local existing = cache[userId]
@@ -714,6 +822,102 @@ function ReportService.getWeakestTopics(userId: number, limit: number?): { WeakT
 	return entries
 end
 
+function ReportService.recordLandmarkVisit(userId: number, landmarkId: string): boolean
+	if not isFiniteNumber(userId) or type(landmarkId) ~= "string" or #landmarkId == 0 then
+		return false
+	end
+
+	local state = ensureExploration(userId)
+	if state.visitedLandmarks[landmarkId] == true then
+		return false
+	end
+
+	state.visitedLandmarks[landmarkId] = true
+	if cache[userId] ~= nil then
+		dirty[userId] = true
+		task.spawn(persistUser, userId, false)
+	end
+	return true
+end
+
+function ReportService.recordDailyBadge(userId: number): boolean
+	if not isFiniteNumber(userId) then
+		return false
+	end
+
+	local state = ensureExploration(userId)
+	if state.dailyCompleted then
+		return false
+	end
+
+	state.dailyCompleted = true
+	if cache[userId] ~= nil then
+		dirty[userId] = true
+		task.spawn(persistUser, userId, false)
+	end
+	return true
+end
+
+function ReportService.getExplorationBadges(userId: number): { ExplorationBadge }
+	local state = explorationCache[userId]
+	local visitedCount = 0
+	local visitedMasjid = false
+	local visitedToko = false
+	local dailyUnlocked = false
+
+	if state ~= nil then
+		for landmarkId, visited in pairs(state.visitedLandmarks) do
+			if visited == true then
+				visitedCount += 1
+				if landmarkId == "masjid_darussalam" then
+					visitedMasjid = true
+				elseif landmarkId == "toko_mbak_sati" then
+					visitedToko = true
+				end
+			end
+		end
+		dailyUnlocked = state.dailyCompleted
+	end
+
+	if not dailyUnlocked then
+		local saveData = cache[userId]
+		if saveData ~= nil and saveData.totalExams >= 1 then
+			dailyUnlocked = true
+		end
+	end
+
+	return {
+		{
+			id = "penjelajah_cimpon",
+			title = "Penjelajah Cimpon",
+			progress = math.min(visitedCount, 4),
+			target = 4,
+			unlocked = visitedCount >= 4,
+		},
+		{
+			id = "ziarah_masjid_darussalam",
+			title = "Ziarah Masjid Darussalam",
+			progress = if visitedMasjid then 1 else 0,
+			target = 1,
+			unlocked = visitedMasjid,
+		},
+		{
+			id = "pengawas_proyek",
+			title = "Pengawas Proyek",
+			progress = if visitedToko then 1 else 0,
+			target = 1,
+			unlocked = visitedToko,
+		},
+		{
+			id = "pejuang_harian",
+			title = "Pejuang Harian",
+			progress = if dailyUnlocked then 1 else 0,
+			target = 1,
+			unlocked = dailyUnlocked,
+		},
+	}
+end
+
 function ReportService.savePreferences(
 	player: Player,
 	prefs: Types.PlayerPreferences
@@ -748,6 +952,7 @@ local function onPlayerRemoving(player: Player): ()
 	end
 	cache[userId] = nil
 	topicStatsCache[userId] = nil
+	explorationCache[userId] = nil
 	dirty[userId] = nil
 	lastSaveAt[userId] = nil
 	flushScheduled[userId] = nil

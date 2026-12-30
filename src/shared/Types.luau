@@ -1,6 +1,6 @@
 --!strict
 
-export type ExamMode = "quick" | "real" | "practice"
+export type ExamMode = "quick" | "real" | "practice" | "quick_5"
 export type ExamType = "sts" | "sas" | "aspd_tka"
 
 export type ExamRequest = {
@@ -164,6 +164,38 @@ export type DenahZone = {
 	size: { x: number, y: number, z: number },
 	rotationDeg: number?,
 	note: string?,
+}
+
+export type DailyChallengeState = {
+	dayKey: string,
+	completedToday: boolean,
+	streak: number,
+	bestScore: number,
+	lastScore: number?,
+}
+
+export type LandmarkVisit = {
+	id: string,
+	label: string,
+	visitedAt: number,
+}
+
+export type BadgeProgress = {
+	id: string,
+	title: string,
+	description: string,
+	unlocked: boolean,
+	progress: number,
+	target: number,
+}
+
+export type MinimapPin = {
+	id: string,
+	label: string,
+	xM: number,
+	zM: number,
+	colorHex: string,
+	kind: string,
 }
 
 local Types = {}

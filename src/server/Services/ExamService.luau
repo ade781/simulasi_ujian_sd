@@ -12,6 +12,9 @@ local Types = require(Shared:WaitForChild("Types"))
 local QUESTIONS_FOLDER_NAME = "QuestionsData"
 local PASSING_SCORE = 75
 local DEFAULT_REAL_DURATION_MINUTES = 60
+local QUICK_5_QUESTION_COUNT = 5
+local QUICK_5_DURATION_MINUTES = 5
+local EXAM_REMOTE_COOLDOWN_SECONDS = 0.4
 
 type LoadedQuestion = {
 	data: Types.ServerQuestion,
@@ -51,7 +54,7 @@ type ActiveSession = {
 	semester: number,
 	subject: string,
 	examType: Types.ExamType,
-	mode: Types.ExamMode,
+	mode: Types.ExamMode | "quick_5",
 	startedAt: number,
 	durationSeconds: number,
 	endsAt: number,
@@ -75,6 +78,7 @@ local packsById: { [string]: LoadedPack } = {}
 local packsByKey: { [string]: LoadedPack } = {}
 local orderedPacks: { LoadedPack } = {}
 local activeSessions: { [number]: ActiveSession } = {}
+local lastCallAt: { [number]: number } = {}
 
 local reportServiceRef: any = nil
 local remotesRef: any = nil
@@ -100,7 +104,17 @@ local function isValidExamType(value: any): boolean
 end
 
 local function isValidExamMode(value: any): boolean
-	return value == "quick" or value == "real"
+	return value == "quick" or value == "quick_5" or value == "real"
+end
+
+local function checkCooldown(player: Player): boolean
+	local now = os.clock()
+	local last = lastCallAt[player.UserId]
+	if last ~= nil and (now - last) < EXAM_REMOTE_COOLDOWN_SECONDS then
+		return false
+	end
+	lastCallAt[player.UserId] = now
+	return true
 end
 
 local function makePackKey(
@@ -559,6 +573,10 @@ function ExamService.startExam(
 	player: Player,
 	req: Types.ExamRequest
 ): (boolean, Types.ExamSessionPayload | string)
+	if not checkCooldown(player) then
+		return false, "Terlalu cepat. Mohon tunggu sebentar sebelum mencoba lagi."
+	end
+
 	if typeof(req) ~= "table" then
 		return false, "Permintaan ujian tidak valid."
 	end
@@ -587,9 +605,9 @@ function ExamService.startExam(
 		return false, "Try Out / TKA / TKAD (ASPD) hanya tersedia untuk Kelas 6."
 	end
 
-	local mode = req.mode
+	local mode: any = req.mode
 	if not isValidExamMode(mode) then
-		return false, "Mode ujian harus 'quick' atau 'real'."
+		return false, "Mode ujian harus 'quick', 'quick_5', atau 'real'."
 	end
 
 	local pack = packsByKey[makePackKey(grade, semester, subject, examType)]
@@ -602,7 +620,10 @@ function ExamService.startExam(
 		return false, "Paket soal ini belum memiliki pertanyaan."
 	end
 
-	local targetCount = if mode == "quick" then pack.quickQuestionCount else pack.realQuestionCount
+	local targetCount = if mode == "quick_5"
+		then QUICK_5_QUESTION_COUNT
+		elseif mode == "quick" then pack.quickQuestionCount
+		else pack.realQuestionCount
 	local pickCount = math.min(targetCount, totalAvailable)
 	local pickedOrder = shuffleIndices(totalAvailable)
 
@@ -648,8 +669,9 @@ function ExamService.startExam(
 		})
 	end
 
-	local durationMinutes = if mode == "quick"
-		then pack.quickDurationMinutes
+	local durationMinutes = if mode == "quick_5"
+		then QUICK_5_DURATION_MINUTES
+		elseif mode == "quick" then pack.quickDurationMinutes
 		else pack.durationMinutes
 	local durationSeconds = durationMinutes * 60
 	local startedAt = os.time()
@@ -708,6 +730,10 @@ function ExamService.submitExam(
 	sessionId: string,
 	answers: { [string]: number }
 ): (boolean, Types.ExamResultPayload | string)
+	if not checkCooldown(player) then
+		return false, "Terlalu cepat. Mohon tunggu sebentar sebelum mencoba lagi."
+	end
+
 	if not isNonEmptyString(sessionId) then
 		return false, "ID sesi ujian tidak valid."
 	end
@@ -773,7 +799,7 @@ function ExamService.submitExam(
 		semester = session.semester,
 		subject = session.subject,
 		examType = session.examType,
-		mode = session.mode,
+		mode = session.mode :: any,
 		score = score,
 		correctCount = correctCount,
 		totalCount = totalCount,
@@ -838,6 +864,7 @@ function ExamService.init(reportService: any, remotes: any): ()
 		playerRemovingConnected = true
 		Players.PlayerRemoving:Connect(function(player: Player)
 			activeSessions[player.UserId] = nil
+			lastCallAt[player.UserId] = nil
 		end)
 	end
 
