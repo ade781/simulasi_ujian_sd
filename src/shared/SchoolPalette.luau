@@ -138,6 +138,24 @@ local SportEquipment = table.freeze({
 	ConeOrange = Color3.fromRGB(236, 112, 34),
 })
 
+local Mosque = table.freeze({
+	MosqueCeramicGreen = Color3.fromRGB(48, 134, 88),
+	MosqueEmeraldDome = Color3.fromRGB(34, 128, 86),
+	MosqueCeramicWhite = Color3.fromRGB(234, 236, 232),
+	MosqueTeak = Color3.fromRGB(112, 72, 42),
+	MosqueCalligraphyGold = Color3.fromRGB(214, 174, 62),
+})
+
+local Construction = table.freeze({
+	ConstructionZinc = Color3.fromRGB(162, 170, 176),
+	BambooScaffold = Color3.fromRGB(156, 126, 78),
+	HazardYellow = Color3.fromRGB(236, 188, 32),
+	HazardBlack = Color3.fromRGB(36, 36, 38),
+	BrickStackRed = Color3.fromRGB(166, 78, 56),
+	CementBagGrey = Color3.fromRGB(158, 156, 148),
+	SandPileTan = Color3.fromRGB(196, 174, 132),
+})
+
 export type SurfaceStyle = {
 	color: Color3,
 	material: Enum.Material,
@@ -186,6 +204,8 @@ local SchoolPalette = {
 	Mushola = Mushola,
 	Surroundings = Surroundings,
 	SportEquipment = SportEquipment,
+	Mosque = Mosque,
+	Construction = Construction,
 	Materials = Materials,
 	applyStyle = applyStyle,
 	makeStyle = makeStyle,
