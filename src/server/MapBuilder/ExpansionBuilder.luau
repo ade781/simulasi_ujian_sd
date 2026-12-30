@@ -11,14 +11,34 @@ local MapUtils = require(script.Parent.MapUtils)
 local ExpansionBuilder = {}
 
 local ROAD_Y: number = Config.ROAD_ELEVATION_M or 0.40
-local ALLEY_Y: number = ROAD_Y - 0.03
 local SHOULDER_Y: number = ROAD_Y - 0.04
+local GANG_MASJID_Y = 0.15
 local SLAB_THICKNESS_M = 0.25
+
+-- Map v6 road geometry (meters, origin = center of SDN Cimpon main gate)
+local J1_BOUNDS = table.freeze({
+	xMin = 0.57,
+	xMax = 5.14,
+	zMin = 36.0,
+	zMax = 95.5,
+})
+
+local J2_BOUNDS = table.freeze({
+	xMin = -52.0,
+	xMax = 132.0,
+	zMin = 95.5,
+	zMax = 102.5,
+})
+
+-- Exact Gang Masjid polygon: (60.5,95.5)-(63.4,95.5)-(66.5,55.0)-(63.6,55.0)
+local G1_SOUTH_M = Vector2.new(61.95, 95.5)
+local G1_NORTH_M = Vector2.new(65.05, 55.0)
+local G1_WIDTH_M = 2.9
 
 local COLORS = table.freeze({
 	DirtShoulder = Color3.fromRGB(136, 126, 108),
+	RoadMarking = Color3.fromRGB(238, 224, 152),
 	AlleyPaving = Color3.fromRGB(144, 140, 132),
-	CurbConcrete = Color3.fromRGB(138, 140, 138),
 	DitchConcrete = Color3.fromRGB(122, 124, 120),
 	UtilityPole = Color3.fromRGB(116, 118, 116),
 	PoleBandWhite = Color3.fromRGB(236, 238, 234),
@@ -27,14 +47,22 @@ local COLORS = table.freeze({
 	PowerCable = Color3.fromRGB(36, 38, 40),
 })
 
-local function buildUtilityPoles(parent: Folder, zone: MapUtils.ZoneDef)
-	local m = zone.meters
+local SUBMODULES = table.freeze({
+	{ moduleName = "ExpansionShops", folderName = "Shops", optional = false },
+	{ moduleName = "ExpansionLandmarks", folderName = "Landmarks", optional = false },
+	{ moduleName = "ExpansionVillage", folderName = "Village", optional = false },
+	{ moduleName = "ExpansionMosque", folderName = "Mosque", optional = true },
+	{ moduleName = "ExpansionSamasSouth", folderName = "SamasSouth", optional = true },
+	{ moduleName = "ExpansionVegetation", folderName = "Vegetation", optional = true },
+})
+
+local function buildUtilityPoles(parent: Folder, xMin: number, xMax: number, zMin: number)
 	local polesFolder = MapUtils.ensureFolder(parent, "UtilityPoles")
-	local poleZ = m.z_min - 0.55
+	local poleZ = zMin - 0.55
 	local poleHeightM = 7.2
-	local spacingM = 18.0
-	local startX = m.x_min + 4.0
-	local endX = m.x_max - 4.0
+	local spacingM = 26.0
+	local startX = xMin + 6.0
+	local endX = xMax - 6.0
 
 	local prevTopPos: Vector3? = nil
 	local index = 0
@@ -129,17 +157,19 @@ local function buildUtilityPoles(parent: Folder, zone: MapUtils.ZoneDef)
 	end
 end
 
-local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
-	local m = zone.meters
-	local folder = MapUtils.ensureFolder(parent, "JalanSelatanLanjutan")
+-- J1: Jalan Depan SDN Cimpon south extension (Z = 36.0..95.5 m)
+local function buildJalanDepanSelatan(parent: Folder)
+	local folder = MapUtils.ensureFolder(parent, "jalan_depan_selatan")
+	local xMin, xMax = J1_BOUNDS.xMin, J1_BOUNDS.xMax
+	local zMin, zMax = J1_BOUNDS.zMin, J1_BOUNDS.zMax
 
 	MapUtils.makeBoxM(
 		folder,
 		"Asphalt",
-		m.x_min,
-		m.z_min,
-		m.x_max,
-		m.z_max,
+		xMin,
+		zMin,
+		xMax,
+		zMax,
 		ROAD_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		SchoolPalette.Surroundings.RoadAsphalt,
@@ -147,40 +177,40 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 		true
 	)
 
-	-- Subtle dirt shoulders on west and east edges
+	-- Subtle dirt shoulders (non-colliding, shadowless)
 	local shoulderW = 0.45
 	local westShoulder = MapUtils.makeBoxM(
 		folder,
 		"ShoulderWest",
-		m.x_min - shoulderW,
-		m.z_min,
-		m.x_min,
-		m.z_max,
+		xMin - shoulderW,
+		zMin,
+		xMin,
+		zMax,
 		SHOULDER_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		COLORS.DirtShoulder,
 		SchoolPalette.Materials.Earth,
-		true
+		false
 	)
 	westShoulder.CastShadow = false
 
 	local eastShoulder = MapUtils.makeBoxM(
 		folder,
 		"ShoulderEast",
-		m.x_max,
-		m.z_min,
-		m.x_max + shoulderW,
-		m.z_max,
+		xMax,
+		zMin,
+		xMax + shoulderW,
+		zMax,
 		SHOULDER_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		COLORS.DirtShoulder,
 		SchoolPalette.Materials.Earth,
-		true
+		false
 	)
 	eastShoulder.CastShadow = false
 
 	-- Concrete drainage ditch along the west edge
-	local ditchEast = m.x_min - shoulderW
+	local ditchEast = xMin - shoulderW
 	local ditchWidth = 0.7
 	local ditchWest = ditchEast - ditchWidth
 	local wallThick = 0.12
@@ -191,9 +221,9 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 		folder,
 		"DitchFloor",
 		ditchWest,
-		m.z_min,
+		zMin,
 		ditchEast,
-		m.z_max,
+		zMax,
 		ditchFloorY - 0.1,
 		0.1,
 		COLORS.DitchConcrete,
@@ -205,9 +235,9 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 		folder,
 		"DitchWallWest",
 		ditchWest,
-		m.z_min,
+		zMin,
 		ditchWest + wallThick,
-		m.z_max,
+		zMax,
 		ditchFloorY,
 		wallTopY - ditchFloorY,
 		COLORS.DitchConcrete,
@@ -220,9 +250,9 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 		folder,
 		"DitchWallEast",
 		ditchEast - wallThick,
-		m.z_min,
+		zMin,
 		ditchEast,
-		m.z_max,
+		zMax,
 		ditchFloorY,
 		wallTopY - ditchFloorY,
 		COLORS.DitchConcrete,
@@ -235,9 +265,9 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 		folder,
 		"DitchWater",
 		ditchWest + wallThick,
-		m.z_min,
+		zMin,
 		ditchEast - wallThick,
-		m.z_max,
+		zMax,
 		ditchFloorY,
 		0.12,
 		SchoolPalette.Surroundings.DitchWater,
@@ -248,17 +278,20 @@ local function buildJalanSelatan(parent: Folder, zone: MapUtils.ZoneDef)
 	water.CastShadow = false
 end
 
-local function buildPertigaanTimur(parent: Folder, zone: MapUtils.ZoneDef)
-	local m = zone.meters
-	local folder = MapUtils.ensureFolder(parent, "PertigaanCimponSelatan")
+-- J2: Jl. Samas Kretek (2-lane arterial road, X = -52.0..132.0 m, Z = 95.5..102.5 m)
+local function buildJlSamasKretek(parent: Folder)
+	local folder = MapUtils.ensureFolder(parent, "jl_samas_kretek")
+	local xMin, xMax = J2_BOUNDS.xMin, J2_BOUNDS.xMax
+	local zMin, zMax = J2_BOUNDS.zMin, J2_BOUNDS.zMax
+	local zCenter = (zMin + zMax) / 2
 
 	MapUtils.makeBoxM(
 		folder,
 		"Asphalt",
-		m.x_min,
-		m.z_min,
-		m.x_max,
-		m.z_max,
+		xMin,
+		zMin,
+		xMax,
+		zMax,
 		ROAD_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		SchoolPalette.Surroundings.RoadAsphalt,
@@ -266,132 +299,100 @@ local function buildPertigaanTimur(parent: Folder, zone: MapUtils.ZoneDef)
 		true
 	)
 
-	local shoulderW = 0.4
+	-- Thin shoulders along north and south edges
+	local shoulderW = 0.45
 	local northShoulder = MapUtils.makeBoxM(
 		folder,
 		"ShoulderNorth",
-		m.x_min,
-		m.z_min - shoulderW,
-		m.x_max,
-		m.z_min,
+		xMin,
+		zMin - shoulderW,
+		xMax,
+		zMin,
 		SHOULDER_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		COLORS.DirtShoulder,
 		SchoolPalette.Materials.Earth,
-		true
+		false
 	)
 	northShoulder.CastShadow = false
 
 	local southShoulder = MapUtils.makeBoxM(
 		folder,
 		"ShoulderSouth",
-		m.x_min,
-		m.z_max,
-		m.x_max,
-		m.z_max + shoulderW,
+		xMin,
+		zMax,
+		xMax,
+		zMax + shoulderW,
 		SHOULDER_Y - SLAB_THICKNESS_M,
 		SLAB_THICKNESS_M,
 		COLORS.DirtShoulder,
 		SchoolPalette.Materials.Earth,
-		true
+		false
 	)
 	southShoulder.CastShadow = false
 
-	buildUtilityPoles(folder, zone)
+	-- Dashed center line markings (lightweight spacing: 3.2 m dash / 8.0 m pitch)
+	local dashLen = 3.2
+	local dashHalfW = 0.07
+	local dashStep = 8.0
+	local dashIdx = 0
+	local x = xMin + 2.0
+	while x + dashLen <= xMax - 1.0 do
+		dashIdx += 1
+		local dash = MapUtils.makeBoxM(
+			folder,
+			"CenterDash_" .. tostring(dashIdx),
+			x,
+			zCenter - dashHalfW,
+			x + dashLen,
+			zCenter + dashHalfW,
+			ROAD_Y + 0.005,
+			0.02,
+			COLORS.RoadMarking,
+			Enum.Material.SmoothPlastic,
+			false
+		)
+		dash.CastShadow = false
+		x += dashStep
+	end
+
+	buildUtilityPoles(folder, xMin, xMax, zMin)
 end
 
-local function buildAlley(parent: Folder, zone: MapUtils.ZoneDef)
-	local m = zone.meters
-	local folder = MapUtils.ensureFolder(parent, zone.id)
+-- G1: Gang Masjid concrete slab connecting (62.0, 95.5) up to (65.05, 55.0)
+local function buildGangMasjid(parent: Folder)
+	local folder = MapUtils.ensureFolder(parent, "gang_masjid")
+	local delta = G1_NORTH_M - G1_SOUTH_M
+	local lengthM = delta.Magnitude
+	local centerY = MapUtils.m(GANG_MASJID_Y - SLAB_THICKNESS_M / 2)
 
-	MapUtils.makeBoxM(
+	local startPos = Vector3.new(MapUtils.m(G1_SOUTH_M.X), centerY, MapUtils.m(G1_SOUTH_M.Y))
+	local endPos = Vector3.new(MapUtils.m(G1_NORTH_M.X), centerY, MapUtils.m(G1_NORTH_M.Y))
+	local midPos = (startPos + endPos) / 2
+
+	MapUtils.makePart(
 		folder,
-		"Paving",
-		m.x_min,
-		m.z_min,
-		m.x_max,
-		m.z_max,
-		ALLEY_Y - SLAB_THICKNESS_M,
-		SLAB_THICKNESS_M,
+		"ConcreteSlab",
+		Vector3.new(MapUtils.m(G1_WIDTH_M), MapUtils.m(SLAB_THICKNESS_M), MapUtils.m(lengthM)),
+		CFrame.lookAt(midPos, endPos),
 		COLORS.AlleyPaving,
-		SchoolPalette.Materials.Paving,
+		Enum.Material.Concrete,
 		true
 	)
-
-	local curbT = 0.14
-	local alongZ = m.depth_m >= m.width_m
-	if alongZ then
-		local curbW = MapUtils.makeBoxM(
-			folder,
-			"CurbWest",
-			m.x_min - curbT,
-			m.z_min,
-			m.x_min,
-			m.z_max,
-			ALLEY_Y - 0.15,
-			0.17,
-			COLORS.CurbConcrete,
-			Enum.Material.Concrete,
-			true
-		)
-		curbW.CastShadow = false
-
-		local curbE = MapUtils.makeBoxM(
-			folder,
-			"CurbEast",
-			m.x_max,
-			m.z_min,
-			m.x_max + curbT,
-			m.z_max,
-			ALLEY_Y - 0.15,
-			0.17,
-			COLORS.CurbConcrete,
-			Enum.Material.Concrete,
-			true
-		)
-		curbE.CastShadow = false
-	else
-		local curbN = MapUtils.makeBoxM(
-			folder,
-			"CurbNorth",
-			m.x_min,
-			m.z_min - curbT,
-			m.x_max,
-			m.z_min,
-			ALLEY_Y - 0.15,
-			0.17,
-			COLORS.CurbConcrete,
-			Enum.Material.Concrete,
-			true
-		)
-		curbN.CastShadow = false
-
-		local curbS = MapUtils.makeBoxM(
-			folder,
-			"CurbSouth",
-			m.x_min,
-			m.z_max,
-			m.x_max,
-			m.z_max + curbT,
-			ALLEY_Y - 0.15,
-			0.17,
-			COLORS.CurbConcrete,
-			Enum.Material.Concrete,
-			true
-		)
-		curbS.CastShadow = false
-	end
 end
 
 local function buildSubModule(
 	parent: Folder,
 	moduleName: string,
 	folderName: string,
+	optional: boolean,
 	expandedDenah: any
 )
 	local mod = script.Parent:FindFirstChild(moduleName)
 	if not mod or not mod:IsA("ModuleScript") then
-		warn("[ExpansionBuilder] Missing sibling module: " .. moduleName)
+		if not optional then
+			warn("[ExpansionBuilder] Missing sibling module: " .. moduleName)
+		end
 		return
 	end
 	local ok, builder = pcall(require, mod)
@@ -410,31 +411,13 @@ function ExpansionBuilder.build(parent: Folder, expandedDenah: any)
 	end
 
 	local roadsFolder = MapUtils.ensureFolder(parent, "RoadsAndAlleys")
+	buildJalanDepanSelatan(roadsFolder)
+	buildJlSamasKretek(roadsFolder)
+	buildGangMasjid(roadsFolder)
 
-	local jalanSelatan = MapUtils.getZoneById(expandedDenah, "jalan_selatan_lanjutan")
-	if jalanSelatan then
-		buildJalanSelatan(roadsFolder, jalanSelatan)
+	for _, entry in ipairs(SUBMODULES) do
+		buildSubModule(parent, entry.moduleName, entry.folderName, entry.optional, expandedDenah)
 	end
-
-	local pertigaan = MapUtils.getZoneById(expandedDenah, "pertigaan_cimpon_selatan")
-	if pertigaan then
-		buildPertigaanTimur(roadsFolder, pertigaan)
-	end
-
-	for _, alleyId in ipairs({
-		"gang_kampung_timur_1",
-		"gang_kampung_timur_2",
-		"gang_kampung_timur_3",
-	}) do
-		local alleyZone = MapUtils.getZoneById(expandedDenah, alleyId)
-		if alleyZone then
-			buildAlley(roadsFolder, alleyZone)
-		end
-	end
-
-	buildSubModule(parent, "ExpansionShops", "Shops", expandedDenah)
-	buildSubModule(parent, "ExpansionLandmarks", "Landmarks", expandedDenah)
-	buildSubModule(parent, "ExpansionVillage", "Village", expandedDenah)
 end
 
 return ExpansionBuilder

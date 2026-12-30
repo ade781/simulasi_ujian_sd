@@ -1470,14 +1470,14 @@ local function buildBaseGround(parent: Folder, bounds: LayoutBounds): ()
 		true
 	)
 
-	-- 2. East Village Ground (x = roadX2 .. 86, z = -86 .. 86) at top Y = GROUND_Y (0.37 m)
+	-- 2. East Village Ground (x = roadX2 .. 135, z = -86 .. 112) at top Y = GROUND_Y (0.37 m)
 	MapUtils.makeBoxM(
 		folder,
 		"EastVillageGround",
 		bounds.roadX2,
 		-86,
-		86,
-		86,
+		135,
+		112,
 		-1.25,
 		GROUND_Y + 1.25,
 		PALETTE_EXTRA.BaseGrass,
@@ -1507,7 +1507,7 @@ local function buildBaseGround(parent: Folder, bounds: LayoutBounds): ()
 		bounds.schoolXMin,
 		bounds.ditchZ2,
 		bounds.roadX1,
-		86,
+		112,
 		-1.25,
 		GROUND_Y + 1.25,
 		PALETTE_EXTRA.KebunGrass,
@@ -1530,14 +1530,14 @@ local function buildBaseGround(parent: Folder, bounds: LayoutBounds): ()
 		true
 	)
 
-	-- 6. West Sawah Basin (x = -86 .. schoolXMin, z = -86 .. 86) at top Y = SAWAH_Y (-0.25 m)
+	-- 6. West Sawah Basin (x = -86 .. schoolXMin, z = -86 .. 112) at top Y = SAWAH_Y (-0.25 m)
 	MapUtils.makeBoxM(
 		folder,
 		"WestSawahBasin",
 		-86,
 		-86,
 		bounds.schoolXMin,
-		86,
+		112,
 		-1.45,
 		SAWAH_Y + 1.45,
 		PALETTE_EXTRA.BundEarth,
@@ -1835,7 +1835,7 @@ local function buildFrontRoadAndLanes(parent: Folder, bounds: LayoutBounds): ()
 		"GangTimurSurface",
 		bounds.roadX2,
 		bounds.gangTimurZ1,
-		58.0,
+		22.0,
 		bounds.gangTimurZ2,
 		GROUND_Y - 0.06,
 		0.085,
@@ -1852,7 +1852,7 @@ local function buildFrontRoadAndLanes(parent: Folder, bounds: LayoutBounds): ()
 			"GangTimurVerge_" .. tostring(idx),
 			bounds.roadX2,
 			vz.z1,
-			58.0,
+			22.0,
 			vz.z2,
 			GROUND_Y - 0.04,
 			0.055,
@@ -1911,7 +1911,7 @@ local function buildFrontRoadAndLanes(parent: Folder, bounds: LayoutBounds): ()
 		bounds.gangDalamX1,
 		-64.0,
 		bounds.gangDalamX2,
-		56.0,
+		20.0,
 		GROUND_Y - 0.06,
 		0.085,
 		PALETTE_EXTRA.AlleySurface,
@@ -4606,13 +4606,13 @@ local function buildNorthNeighborhood(parent: Folder, denah: any, bounds: Layout
 	})
 end
 
--- South Side of School (z > parkiran_sepeda.z_max, ZERO Mosque — rural Bantul kampung homes & kebun!)
+-- South Side of School (z > parkiran_sepeda.z_max — rural Bantul kebun west of road; east reserved for garden & Masjid Darussalam)
 local function buildSouthNeighborhood(parent: Folder, bounds: LayoutBounds): ()
 	local folder = MapUtils.ensureFolder(parent, "NeighborhoodSouth")
 
 	-- South-West side directly south of SD: NO buildings! Pure green kebun & rural open land matching user report
 	local kebunZ1 = bounds.ditchZ2 + 0.25
-	local kebunZ2 = 63.0
+	local kebunZ2 = 76.5
 	MapUtils.makeBoxM(
 		folder,
 		"KebunSelatanBarat",
@@ -4645,26 +4645,6 @@ local function buildSouthNeighborhood(parent: Folder, bounds: LayoutBounds): ()
 			false
 		)
 	end
-
-	-- 2 South-East kampung homes (East of road, z = 35.5 .. 61.5 m)
-	buildKampungHouse(folder, "SouthEastKampung_1", 7.5, 35.6, 18.6, 46.6, GROUND_Y, {
-		roofType = "limasan",
-		ridgeAlongZ = true,
-		facing = "W",
-		wallColor = SchoolPalette.Surroundings.HouseWallCream,
-		withYardWall = true,
-		withPots = true,
-	})
-	buildKampungHouse(folder, "SouthEastKampung_2", 7.6, 49.2, 18.8, 60.4, GROUND_Y, {
-		roofType = "gable",
-		ridgeAlongZ = true,
-		facing = "W",
-		wallColor = PALETTE_EXTRA.HouseWallSage,
-		roofColor = PALETTE_EXTRA.HouseRoofAged,
-		withYardWall = true,
-		withMotorbike = true,
-		withClothesline = true,
-	})
 end
 
 -- Dense East Dusun Cimpon Village: Row 1 (Street View 2026) + Row 2 & Row 3 (18 kampung houses + Bengkel LAS!)
@@ -4851,35 +4831,6 @@ local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutB
 					withYardWall = true,
 				},
 			},
-			{
-				name = "EastR2_S1",
-				x1 = 20.8,
-				z1 = 28.0,
-				x2 = 31.2,
-				z2 = 38.2,
-				style = {
-					roofType = "limasan",
-					ridgeAlongZ = false,
-					facing = "N",
-					wallColor = PALETTE_EXTRA.HouseWallWhite,
-					withMotorbike = true,
-				},
-			},
-			{
-				name = "EastR2_S2",
-				x1 = 20.5,
-				z1 = 41.0,
-				x2 = 31.2,
-				z2 = 52.0,
-				style = {
-					roofType = "gable",
-					ridgeAlongZ = true,
-					facing = "E",
-					wallColor = PALETTE_EXTRA.HouseWallSage,
-					withYardWall = true,
-					withClothesline = true,
-				},
-			},
 		}
 	for _, spec in ipairs(row2Specs) do
 		buildKampungHouse(
@@ -4974,47 +4925,6 @@ local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutB
 				},
 			},
 			{
-				name = "EastR3_M4",
-				x1 = 36.5,
-				z1 = 13.8,
-				x2 = 48.2,
-				z2 = 22.4,
-				style = {
-					roofType = "limasan",
-					ridgeAlongZ = false,
-					facing = "S",
-					wallColor = PALETTE_EXTRA.HouseWallBlueGrey,
-					roofColor = PALETTE_EXTRA.HouseRoofAged,
-				},
-			},
-			{
-				name = "EastR3_S1",
-				x1 = 36.2,
-				z1 = 28.2,
-				x2 = 49.0,
-				z2 = 39.2,
-				style = {
-					roofType = "limasan",
-					ridgeAlongZ = false,
-					facing = "N",
-					wallColor = PALETTE_EXTRA.HouseWallOchre,
-					withYardWall = true,
-				},
-			},
-			{
-				name = "EastR3_S2",
-				x1 = 36.5,
-				z1 = 41.8,
-				x2 = 48.8,
-				z2 = 52.8,
-				style = {
-					roofType = "gable",
-					ridgeAlongZ = true,
-					facing = "W",
-					wallColor = PALETTE_EXTRA.HouseWallPeach,
-				},
-			},
-			{
 				name = "EastR4_BackdropN",
 				x1 = 50.8,
 				z1 = -25.0,
@@ -5026,19 +4936,6 @@ local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutB
 					facing = "W",
 					wallColor = PALETTE_EXTRA.HouseWallWhite,
 					roofColor = PALETTE_EXTRA.HouseRoofAged,
-				},
-			},
-			{
-				name = "EastR4_BackdropS",
-				x1 = 50.8,
-				z1 = 5.0,
-				x2 = 59.5,
-				z2 = 16.5,
-				style = {
-					roofType = "gable",
-					ridgeAlongZ = true,
-					facing = "W",
-					wallColor = SchoolPalette.Surroundings.HouseWallCream,
 				},
 			},
 		}

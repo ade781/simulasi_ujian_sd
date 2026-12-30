@@ -18,6 +18,28 @@ local HorizonBuilder = require(script.HorizonBuilder)
 
 local MapBuilder = {}
 
+local function runOptionalExpansionModule(
+	expansionFolder: Folder,
+	moduleName: string,
+	folderName: string,
+	expandedDenah: any
+)
+	if expansionFolder:FindFirstChild(folderName) ~= nil then
+		return
+	end
+	local mod = script:FindFirstChild(moduleName)
+	if not mod or not mod:IsA("ModuleScript") then
+		return
+	end
+	local ok, builder = pcall(require, mod)
+	if not ok or type(builder) ~= "table" or type(builder.build) ~= "function" then
+		warn("[MapBuilder] Failed to load " .. moduleName .. ": " .. tostring(builder))
+		return
+	end
+	local folder = MapUtils.ensureFolder(expansionFolder, folderName)
+	builder.build(folder, expandedDenah)
+end
+
 function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	local existing = Workspace:FindFirstChild("SDNCimponMap")
 	if existing and existing:IsA("Folder") then
@@ -40,6 +62,7 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 
 	local root = Instance.new("Folder")
 	root.Name = "SDNCimponMap"
+	root:SetAttribute("MapVersion", Config.MAP_VERSION or "v6")
 
 	local schoolFolder = MapUtils.ensureFolder(root, "SchoolBuildings")
 	local exteriorFolder = MapUtils.ensureFolder(root, "CourtyardAndGate")
@@ -62,6 +85,27 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 			local expandedDenah = require(expandedModule)
 			local expansionFolder = MapUtils.ensureFolder(root, "DusunCimponExpansion")
 			ExpansionBuilder.build(expansionFolder, expandedDenah)
+
+			if Config.MOSQUE_ENABLED then
+				runOptionalExpansionModule(
+					expansionFolder,
+					"ExpansionMosque",
+					"Mosque",
+					expandedDenah
+				)
+			end
+			runOptionalExpansionModule(
+				expansionFolder,
+				"ExpansionSamasSouth",
+				"SamasSouth",
+				expandedDenah
+			)
+			runOptionalExpansionModule(
+				expansionFolder,
+				"ExpansionVegetation",
+				"Vegetation",
+				expandedDenah
+			)
 		end
 	end
 

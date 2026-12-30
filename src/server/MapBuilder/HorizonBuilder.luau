@@ -282,7 +282,7 @@ local function buildHillRings(parent: Folder): ()
 		local seSwBoost = southBias * (0.65 + 0.35 * math.abs(math.cos(angle * 2)))
 		local wave = 0.5 + 0.5 * math.sin(i * 2.13 + 0.4)
 
-		local radiusM = 172 + (1 - southBias) * 32 + wave * 20
+		local radiusM = 204 + (1 - southBias) * 28 + wave * 20
 		local heightM = 18 + wave * 12 + seSwBoost * 12 -- 18..42 m
 		local widthM = 112 + wave * 28 + seSwBoost * 14
 		local depthM = 58 + wave * 18
@@ -416,28 +416,30 @@ local function buildTreelinePerimeter(parent: Folder): ()
 		placeTreelineClump(folder, "NorthTree_" .. tostring(idx), x, z, idx)
 	end
 
-	-- South outer edge (z ~= 66..74 west of road, z ~= 92..98 east behind expanded dusun)
+	-- South outer edge (strictly south of Jl. Samas Kretek Z = 95.5..102.5 m and Gate_South Z = 108.0 m)
 	local southPoints = {
-		{ x = -40, z = 68 },
-		{ x = -26, z = 71 },
-		{ x = -12, z = 68 },
-		{ x = -5, z = 74 },
-		{ x = 14, z = 94 },
-		{ x = 31, z = 95 },
-		{ x = 49, z = 94 },
-		{ x = 67, z = 96 },
-		{ x = 85, z = 94 },
+		{ x = -40, z = 113 },
+		{ x = -26, z = 116 },
+		{ x = -12, z = 113 },
+		{ x = 14, z = 114 },
+		{ x = 31, z = 116 },
+		{ x = 49, z = 113 },
+		{ x = 67, z = 115 },
+		{ x = 85, z = 114 },
+		{ x = 104, z = 116 },
+		{ x = 124, z = 114 },
+		{ x = 140, z = 116 },
 	}
 	for _, pt in ipairs(southPoints) do
 		idx += 1
 		placeTreelineClump(folder, "SouthTree_" .. tostring(idx), pt.x, pt.z, idx)
 	end
 
-	-- East outer edge (x ~= 96..106 m outside dusun_cimpon_expanded), opening at pertigaan (z ~= 36..41)
+	-- East outer edge (strictly east of toko_putra_cell X <= 122.0 m and Jl. Samas Kretek X <= 132.0 m), opening at pertigaan (z ~= 36..41)
 	local eastZs = { -58, -42, -26, -10, 6, 22, 52, 68, 84 }
 	for i, z in ipairs(eastZs) do
 		idx += 1
-		local x = 98.5 + (i % 3) * 2.8
+		local x = 142.0 + (i % 3) * 2.8
 		placeTreelineClump(folder, "EastTree_" .. tostring(idx), x, z, idx)
 	end
 end
@@ -620,8 +622,8 @@ local function buildRoadEndGates(parent: Folder, denah: any): ()
 	-- North road end (jalan_depan north end, sign faces South / +Z)
 	buildVillageGate(folder, "Gate_North", roadCenterX, -72.0, Vector3.new(0, 0, 1), 5.6)
 
-	-- South road end (jalan_selatan_lanjutan south end, sign faces North / -Z)
-	buildVillageGate(folder, "Gate_South", roadCenterX, 90.0, Vector3.new(0, 0, -1), 5.6)
+	-- South road end (south of Jl. Samas Kretek Z = 95.5..102.5 m, sign faces North / -Z)
+	buildVillageGate(folder, "Gate_South", roadCenterX, 108.0, Vector3.new(0, 0, -1), 5.6)
 
 	-- East road end (pertigaan_cimpon_selatan east end, sign faces West / -X)
 	buildVillageGate(folder, "Gate_East", 92.0, 38.5, Vector3.new(-1, 0, 0), 6.0)
