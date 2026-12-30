@@ -19,6 +19,7 @@ local DATASTORE_WRITE_COOLDOWN_SECONDS = 5
 local DATASTORE_READ_CACHE_TTL_SECONDS = 15
 
 local started = false
+local playerRemovingConnected = false
 local useMemoryFallback = false
 local warnedFallback = false
 
@@ -205,6 +206,16 @@ function LeaderboardService.start(): ()
 		return
 	end
 	started = true
+
+	if not playerRemovingConnected then
+		playerRemovingConnected = true
+		Players.PlayerRemoving:Connect(function(player: Player)
+			local userPrefix = tostring(player.UserId) .. ":"
+			for grade = Config.MIN_GRADE, Config.MAX_GRADE do
+				lastWriteAt[userPrefix .. tostring(grade)] = nil
+			end
+		end)
+	end
 
 	for grade = Config.MIN_GRADE, Config.MAX_GRADE do
 		ensureGradeBucket(grade)

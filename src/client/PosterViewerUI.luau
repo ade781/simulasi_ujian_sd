@@ -1276,6 +1276,7 @@ function PosterViewerUI.init(): ()
 	gui.DisplayOrder = 40
 	gui.Parent = playerGui
 	activeGui = gui
+	table.insert(connections, gui.Destroying:Connect(cleanupConnections))
 
 	buildModal(gui)
 	updateResponsiveLayout()

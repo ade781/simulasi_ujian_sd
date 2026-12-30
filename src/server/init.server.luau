@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -28,30 +29,69 @@ VehicleService.init(mapRoot)
 LibraryService.init(remotes, mapRoot)
 
 -- 4. Safely load and start Phase 8 ambient/environment services if present
-local function startOptionalService(moduleName: string, ...: any)
+local function startOptionalService(moduleName: string, ...: any): any
 	local moduleInst = Services:FindFirstChild(moduleName)
 	if not moduleInst or not moduleInst:IsA("ModuleScript") then
-		return
+		return nil
 	end
 	local ok, mod = pcall(require, moduleInst)
 	if not ok or type(mod) ~= "table" then
 		warn(string.format("[Server] Failed to require %s: %s", moduleName, tostring(mod)))
-		return
+		return nil
 	end
-	if type(mod.start) ~= "function" then
-		return
+	if type(mod.start) == "function" then
+		local startOk, err = pcall(mod.start, ...)
+		if not startOk then
+			warn(string.format("[Server] Failed to start %s: %s", moduleName, tostring(err)))
+		end
 	end
-	local startOk, err = pcall(mod.start, ...)
-	if not startOk then
-		warn(string.format("[Server] Failed to start %s: %s", moduleName, tostring(err)))
-	end
+	return mod
 end
 
 startOptionalService("AmbientNpcService", mapRoot)
 startOptionalService("EnvironmentMotionService", mapRoot)
 startOptionalService("AtmosphereService", mapRoot)
 startOptionalService("TrafficService", mapRoot)
-startOptionalService("DailyChallengeService")
+local dailyChallengeService = startOptionalService("DailyChallengeService")
+
+-- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
+local LANDMARK_VISIT_COOLDOWN = 0.5
+local lastLandmarkVisitAt: { [number]: number } = {}
+
+remotes.GetDailyChallenge.OnServerInvoke = function(player: Player)
+	if dailyChallengeService ~= nil and type(dailyChallengeService.getState) == "function" then
+		return dailyChallengeService.getState(player.UserId)
+	end
+	return {
+		dayKey = "",
+		completedToday = false,
+		streak = 0,
+		bestScore = 0,
+		lastScore = nil,
+	}
+end
+
+remotes.RecordLandmarkVisit.OnServerEvent:Connect(function(player: Player, landmarkId: any)
+	if type(landmarkId) ~= "string" or #landmarkId == 0 or #landmarkId > 64 then
+		return
+	end
+	local userId = player.UserId
+	local now = os.clock()
+	local lastAt = lastLandmarkVisitAt[userId]
+	if lastAt ~= nil and (now - lastAt) < LANDMARK_VISIT_COOLDOWN then
+		return
+	end
+	lastLandmarkVisitAt[userId] = now
+	ReportService.recordLandmarkVisit(userId, landmarkId)
+end)
+
+remotes.GetExplorationBadges.OnServerInvoke = function(player: Player)
+	return ReportService.getExplorationBadges(player.UserId)
+end
+
+Players.PlayerRemoving:Connect(function(player: Player)
+	lastLandmarkVisitAt[player.UserId] = nil
+end)
 
 -- 5. Attach lightweight inspection prompts to landmarks carrying LandmarkInfo
 local function getLandmarkLabel(info: string): string

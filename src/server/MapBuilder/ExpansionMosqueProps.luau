@@ -95,53 +95,79 @@ local function makeBoxM(
 	)
 end
 
--- Tall teak-framed glass window + 3 vertical louver vents above it (6 parts)
+-- Tall teak-framed exterior window trim + 3 vertical louver vents above it.
+-- When hasWallOpening is true, ExpansionMosque already builds the recessed frame/glass/mullion,
+-- so we only add proud exterior trim + vents offset cleanly outward (+0.06 m) with zero z-fighting.
 local function buildWindowWithVents(
 	parent: Instance,
 	name: string,
 	S: number,
 	cf: CFrame,
 	widthM: number,
-	heightM: number
+	heightM: number,
+	hasWallOpening: boolean
 ): ()
 	local w = widthM * S
 	local h = heightM * S
-	local d = 0.14 * S
+	local trimD = 0.06 * S
 
-	-- Outer teak frame backing (slightly proud of wall)
-	makePart(
-		parent,
-		name .. "_Frame",
-		Vector3.new(w, h, d),
-		cf,
-		COLORS.Teak,
-		Enum.Material.Wood,
-		false,
-		false
-	)
-	-- Glass pane inset inside frame
-	makePart(
-		parent,
-		name .. "_Glass",
-		Vector3.new(w - 0.18 * S, h - 0.22 * S, d * 0.5),
-		cf * CFrame.new(0, 0, -0.048 * S),
-		COLORS.Glass,
-		Enum.Material.Glass,
-		false,
-		false,
-		0.32
-	)
-	-- Center teak mullion
-	makePart(
-		parent,
-		name .. "_Mullion",
-		Vector3.new(0.07 * S, h - 0.16 * S, d * 0.9),
-		cf * CFrame.new(0, 0, -0.03 * S),
-		COLORS.TeakDark,
-		Enum.Material.Wood,
-		false,
-		false
-	)
+	if hasWallOpening then
+		-- Exterior teak lintel & sill trim proud of wall (no duplicate glass/frame plane)
+		makePart(
+			parent,
+			name .. "_TrimTop",
+			Vector3.new(w + 0.14 * S, 0.08 * S, trimD),
+			cf * CFrame.new(0, h / 2 + 0.04 * S, 0),
+			COLORS.Teak,
+			Enum.Material.Wood,
+			false,
+			false
+		)
+		makePart(
+			parent,
+			name .. "_TrimBot",
+			Vector3.new(w + 0.14 * S, 0.08 * S, trimD),
+			cf * CFrame.new(0, -h / 2 - 0.04 * S, 0),
+			COLORS.Teak,
+			Enum.Material.Wood,
+			false,
+			false
+		)
+	else
+		-- Solid wall (West): layered faux exterior window cleanly offset outward
+		makePart(
+			parent,
+			name .. "_Frame",
+			Vector3.new(w, h, trimD),
+			cf,
+			COLORS.Teak,
+			Enum.Material.Wood,
+			false,
+			false
+		)
+		makePart(
+			parent,
+			name .. "_Glass",
+			Vector3.new(w - 0.18 * S, h - 0.22 * S, 0.02 * S),
+			cf * CFrame.new(0, 0, -0.045 * S),
+			COLORS.Glass,
+			Enum.Material.Glass,
+			false,
+			false,
+			0.32
+		)
+		makePart(
+			parent,
+			name .. "_Mullion",
+			Vector3.new(0.07 * S, h - 0.16 * S, 0.03 * S),
+			cf * CFrame.new(0, 0, -0.06 * S),
+			COLORS.TeakDark,
+			Enum.Material.Wood,
+			false,
+			false
+		)
+	end
+
 	-- 3 vertical vents above each window panel
 	local ventY = h / 2 + 0.30 * S
 	local ventW = 0.14 * S
@@ -151,7 +177,7 @@ local function buildWindowWithVents(
 		makePart(
 			parent,
 			name .. "_Vent_" .. tostring(i + 2),
-			Vector3.new(ventW, ventH, d * 0.8),
+			Vector3.new(ventW, ventH, trimD),
 			cf * CFrame.new(vx, ventY, 0),
 			COLORS.VentBg,
 			Enum.Material.SmoothPlastic,
@@ -161,55 +187,43 @@ local function buildWindowWithVents(
 	end
 end
 
--- Double teak main door + arched green-gold transom accent (8 parts)
+-- Exterior door header trim, gold handles (on ExpansionMosque leaves), and arched transom accent
 local function buildMainDoor(parent: Instance, name: string, S: number, cf: CFrame): ()
 	local doorW = 1.66 * S
 	local doorH = 2.38 * S
-	local leafW = doorW * 0.48
-	local thick = 0.12 * S
 
-	-- Header jamb
+	-- Exterior header jamb trim proud of wall (no duplicate leaves; ExpansionMosque builds them)
 	makePart(
 		parent,
 		name .. "_Header",
-		Vector3.new(doorW + 0.24 * S, 0.14 * S, thick * 1.4),
+		Vector3.new(doorW + 0.24 * S, 0.14 * S, 0.08 * S),
 		cf * CFrame.new(0, doorH / 2 + 0.07 * S, 0),
 		COLORS.TeakDark,
 		Enum.Material.Wood,
 		false,
 		false
 	)
-	-- Two teak leaves
+	-- Gold handles seated on exterior face of ExpansionMosque's recessed teak door leaves
 	for _, side in ipairs({ -1, 1 }) do
 		local suffix = if side < 0 then "L" else "R"
 		makePart(
 			parent,
-			name .. "_Leaf_" .. suffix,
-			Vector3.new(leafW, doorH, thick),
-			cf * CFrame.new(side * (leafW * 0.52), 0, 0),
-			COLORS.Teak,
-			Enum.Material.Wood,
-			true,
-			false
-		)
-		makePart(
-			parent,
 			name .. "_Handle_" .. suffix,
-			Vector3.new(0.05 * S, 0.22 * S, 0.07 * S),
-			cf * CFrame.new(side * 0.12 * S, -0.05 * S, -thick * 0.72),
+			Vector3.new(0.05 * S, 0.22 * S, 0.04 * S),
+			cf * CFrame.new(side * 0.12 * S, -0.05 * S, 0.11 * S),
 			COLORS.Gold,
 			Enum.Material.Metal,
 			false,
 			false
 		)
 	end
-	-- Arched green-gold calligraphy/rooster transom accent
+	-- Arched green-gold calligraphy/rooster transom accent (cleanly layered outward)
 	local archY = doorH / 2 + 0.48 * S
 	local archDisc = makePart(
 		parent,
 		name .. "_TransomGreen",
-		Vector3.new(0.10 * S, doorW * 0.92, doorW * 0.56),
-		cf * CFrame.new(0, archY, 0.01 * S) * CFrame.Angles(0, math.rad(90), 0),
+		Vector3.new(0.06 * S, doorW * 0.92, doorW * 0.56),
+		cf * CFrame.new(0, archY, 0) * CFrame.Angles(0, math.rad(90), 0),
 		COLORS.MosqueGreen,
 		Enum.Material.SmoothPlastic,
 		false,
@@ -217,23 +231,22 @@ local function buildMainDoor(parent: Instance, name: string, S: number, cf: CFra
 	)
 	archDisc.Shape = Enum.PartType.Cylinder
 
-	local archTrim = makePart(
+	makePart(
 		parent,
 		name .. "_TransomGoldArch",
-		Vector3.new(doorW * 0.96, 0.08 * S, 0.13 * S),
-		cf * CFrame.new(0, archY - 0.16 * S, -0.02 * S),
+		Vector3.new(doorW * 0.96, 0.08 * S, 0.04 * S),
+		cf * CFrame.new(0, archY - 0.16 * S, -0.055 * S),
 		COLORS.Gold,
 		Enum.Material.Metal,
 		false,
 		false
 	)
-	archTrim.CastShadow = false
 
 	makePart(
 		parent,
 		name .. "_TransomCrest",
-		Vector3.new(0.46 * S, 0.26 * S, 0.13 * S),
-		cf * CFrame.new(0, archY + 0.06 * S, -0.03 * S),
+		Vector3.new(0.46 * S, 0.26 * S, 0.04 * S),
+		cf * CFrame.new(0, archY + 0.06 * S, -0.06 * S),
 		COLORS.Gold,
 		Enum.Material.Metal,
 		false,
@@ -277,11 +290,11 @@ local function buildFenceBay(
 		true,
 		false
 	)
-	-- X-cross iron diagonals
+	-- X-cross iron diagonals (slightly different Z thickness avoids center-cross z-fighting)
 	makePart(
 		parent,
 		name .. "_X1",
-		Vector3.new(diagLen * S, 0.045 * S, 0.04 * S),
+		Vector3.new(diagLen * S, 0.045 * S, 0.042 * S),
 		baseCf * CFrame.Angles(0, 0, diagAngle),
 		COLORS.FenceWhite,
 		Enum.Material.Metal,
@@ -291,7 +304,7 @@ local function buildFenceBay(
 	makePart(
 		parent,
 		name .. "_X2",
-		Vector3.new(diagLen * S, 0.045 * S, 0.04 * S),
+		Vector3.new(diagLen * S, 0.045 * S, 0.036 * S),
 		baseCf * CFrame.Angles(0, 0, -diagAngle),
 		COLORS.FenceWhite,
 		Enum.Material.Metal,
@@ -743,86 +756,101 @@ function ExpansionMosqueProps.build(parent: Instance, ctx: any): ()
 	local winW = 1.60
 	local winH = 1.85
 
-	-- 1. Windows + 3 vertical vents along all 4 hall walls (48 parts)
-	-- Aligned with ExpansionMosque wall openings
+	-- 1. Window trims + 3 vertical vents along all 4 hall walls
+	-- Offset cleanly outward by +0.06 m; N/S/E reuse ExpansionMosque's real openings & glass
+	local trimOffsetM = 0.06
 	buildWindowWithVents(
 		folder,
 		"Win_N1",
 		S,
-		CFrame.new(-2.5 * S, winY * S, (-halfD - 0.04) * S),
+		CFrame.new(-2.5 * S, winY * S, (-halfD - trimOffsetM) * S),
 		winW,
-		winH
+		winH,
+		true
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_N2",
 		S,
-		CFrame.new(2.5 * S, winY * S, (-halfD - 0.04) * S),
+		CFrame.new(2.5 * S, winY * S, (-halfD - trimOffsetM) * S),
 		winW,
-		winH
+		winH,
+		true
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_S1",
 		S,
-		CFrame.new(-2.8 * S, winY * S, (halfD + 0.04) * S) * CFrame.Angles(0, math.rad(180), 0),
+		CFrame.new(-2.8 * S, winY * S, (halfD + trimOffsetM) * S)
+			* CFrame.Angles(0, math.rad(180), 0),
 		winW,
-		winH
+		winH,
+		true
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_S2",
 		S,
-		CFrame.new(2.8 * S, winY * S, (halfD + 0.04) * S) * CFrame.Angles(0, math.rad(180), 0),
+		CFrame.new(2.8 * S, winY * S, (halfD + trimOffsetM) * S)
+			* CFrame.Angles(0, math.rad(180), 0),
 		winW,
-		winH
+		winH,
+		true
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_W1",
 		S,
-		CFrame.new((-halfW - 0.04) * S, winY * S, -3.2 * S) * CFrame.Angles(0, math.rad(90), 0),
+		CFrame.new((-halfW - trimOffsetM) * S, winY * S, -3.2 * S)
+			* CFrame.Angles(0, math.rad(90), 0),
 		winW,
-		winH
+		winH,
+		false
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_W2",
 		S,
-		CFrame.new((-halfW - 0.04) * S, winY * S, 3.2 * S) * CFrame.Angles(0, math.rad(90), 0),
+		CFrame.new((-halfW - trimOffsetM) * S, winY * S, 3.2 * S)
+			* CFrame.Angles(0, math.rad(90), 0),
 		winW,
-		winH
+		winH,
+		false
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_E1",
 		S,
-		CFrame.new((halfW + 0.04) * S, winY * S, -2.9 * S) * CFrame.Angles(0, math.rad(-90), 0),
+		CFrame.new((halfW + trimOffsetM) * S, winY * S, -2.9 * S)
+			* CFrame.Angles(0, math.rad(-90), 0),
 		winW,
-		winH
+		winH,
+		true
 	)
 	buildWindowWithVents(
 		folder,
 		"Win_E2",
 		S,
-		CFrame.new((halfW + 0.04) * S, winY * S, 2.9 * S) * CFrame.Angles(0, math.rad(-90), 0),
+		CFrame.new((halfW + trimOffsetM) * S, winY * S, 2.9 * S)
+			* CFrame.Angles(0, math.rad(-90), 0),
 		winW,
-		winH
+		winH,
+		true
 	)
 
-	-- 2. Double teak main doors (east & south) with green-gold arch transom (16 parts)
+	-- 2. Main door exterior trim, handles & green-gold arch transom (east & south)
 	local doorY = floorY + 1.19
 	buildMainDoor(
 		folder,
 		"Door_East",
 		S,
-		CFrame.new((halfW + 0.05) * S, doorY * S, 0) * CFrame.Angles(0, math.rad(-90), 0)
+		CFrame.new((halfW + trimOffsetM) * S, doorY * S, 0) * CFrame.Angles(0, math.rad(-90), 0)
 	)
 	buildMainDoor(
 		folder,
 		"Door_South",
 		S,
-		CFrame.new(0, doorY * S, (halfD + 0.05) * S) * CFrame.Angles(0, math.rad(180), 0)
+		CFrame.new(0, doorY * S, (halfD + trimOffsetM) * S) * CFrame.Angles(0, math.rad(180), 0)
 	)
 
 	-- 3. White X-cross iron perimeter fence + capped concrete pillars (72 parts)
@@ -969,7 +997,7 @@ function ExpansionMosqueProps.build(parent: Instance, ctx: any): ()
 		makePart(
 			folder,
 			"SignPost_" .. (if xOff < 0 then "L" else "R"),
-			Vector3.new(0.08 * S, 1.9 * S, 0.08 * S),
+			Vector3.new(0.08 * S, 1.9 * S, 0.06 * S),
 			signCf * CFrame.new(xOff * S, -0.58 * S, 0),
 			COLORS.ConcreteDark,
 			Enum.Material.Metal,

@@ -9,19 +9,34 @@ local Config = require(Shared:WaitForChild("Config"))
 
 local SOUND_GROUP_NAME = "SchoolAudio"
 
+local KEY_ALIASES: { [string]: string } = {
+	bird_morning = "morning_birds",
+	ceiling_fan = "classroom_fan",
+	distant_motor = "motorcycle_pass",
+	paper_flip = "pencil_tick",
+	exam_submit = "submit_success",
+}
+
+local LEGACY_FALLBACK_KEYS: { [string]: string } = {
+	morning_birds = "bird_morning",
+	classroom_fan = "ceiling_fan",
+	motorcycle_pass = "distant_motor",
+	pencil_tick = "paper_flip",
+	submit_success = "exam_submit",
+}
+
 local AMBIENT_VOLUMES: { [string]: number } = {
-	bird_morning = 0.25,
-	ceiling_fan = 0.30,
-	distant_motor = 0.12,
 	morning_birds = 0.25,
+	classroom_fan = 0.30,
+	motorcycle_pass = 0.12,
 	village_ambience = 0.20,
 	construction_ambience = 0.22,
 }
 
 local AMBIENT_KEYS: { string } = {
-	"bird_morning",
-	"ceiling_fan",
-	"distant_motor",
+	"morning_birds",
+	"classroom_fan",
+	"motorcycle_pass",
 }
 
 local VILLAGE_AMBIENCE_KEYS: { string } = {
@@ -33,8 +48,7 @@ local SFX_VOLUMES: { [string]: number } = {
 	bell_start = 0.80,
 	bell_end = 0.80,
 	ui_click = 0.45,
-	paper_flip = 0.55,
-	exam_submit = 0.70,
+	pencil_tick = 0.55,
 	submit_success = 0.70,
 	landmark_ping = 0.55,
 	bedug_soft = 0.45,
@@ -44,8 +58,8 @@ local SFX_KEYS: { string } = {
 	"bell_start",
 	"bell_end",
 	"ui_click",
-	"paper_flip",
-	"exam_submit",
+	"pencil_tick",
+	"submit_success",
 }
 
 local AudioController = {}
@@ -64,8 +78,7 @@ local function clampVolume(volume: number): number
 	return math.clamp(volume, 0, 1)
 end
 
-local function getValidAssetId(key: string): string?
-	local raw = AssetIds.Audio[key]
+local function parseValidAssetId(raw: unknown): string?
 	if type(raw) ~= "string" then
 		return nil
 	end
@@ -74,6 +87,21 @@ local function getValidAssetId(key: string): string?
 		return nil
 	end
 	return trimmed
+end
+
+local function getValidAssetId(key: string): string?
+	local canonicalKey = KEY_ALIASES[key] or key
+	local primary = parseValidAssetId(AssetIds.Audio[canonicalKey])
+	if primary ~= nil then
+		return primary
+	end
+
+	local legacyKey = LEGACY_FALLBACK_KEYS[canonicalKey]
+	if legacyKey ~= nil then
+		return parseValidAssetId(AssetIds.Audio[legacyKey])
+	end
+
+	return nil
 end
 
 local function ensureSoundGroup(): SoundGroup
@@ -102,13 +130,14 @@ local function getOrCreateSound(
 	volume: number,
 	looped: boolean
 ): Sound?
-	local assetId = getValidAssetId(key)
+	local canonicalKey = KEY_ALIASES[key] or key
+	local assetId = getValidAssetId(canonicalKey)
 	if assetId == nil then
 		return nil
 	end
 
 	local group = ensureSoundGroup()
-	local cached = cache[key]
+	local cached = cache[canonicalKey]
 	if cached ~= nil and cached.Parent ~= nil then
 		if cached.SoundId ~= assetId then
 			cached.SoundId = assetId
@@ -116,24 +145,24 @@ local function getOrCreateSound(
 		return cached
 	end
 
-	local existing = group:FindFirstChild(key)
+	local existing = group:FindFirstChild(canonicalKey)
 	if existing ~= nil and existing:IsA("Sound") then
 		existing.SoundId = assetId
 		existing.Volume = volume
 		existing.Looped = looped
 		existing.SoundGroup = group
-		cache[key] = existing
+		cache[canonicalKey] = existing
 		return existing
 	end
 
 	local sound = Instance.new("Sound")
-	sound.Name = key
+	sound.Name = canonicalKey
 	sound.SoundId = assetId
 	sound.Volume = volume
 	sound.Looped = looped
 	sound.SoundGroup = group
 	sound.Parent = group
-	cache[key] = sound
+	cache[canonicalKey] = sound
 	return sound
 end
 
@@ -150,7 +179,7 @@ function AudioController.init(initialVolume: number?): ()
 	for _, key in ipairs(AMBIENT_KEYS) do
 		local sound = getOrCreateSound(ambientSounds, key, AMBIENT_VOLUMES[key] or 0.25, true)
 		if sound ~= nil then
-			if key == "ceiling_fan" then
+			if key == "classroom_fan" then
 				if fanActive then
 					if not sound.IsPlaying then
 						sound:Play()
@@ -182,7 +211,9 @@ function AudioController.getVolume(): number
 end
 
 function AudioController.playSfx(key: string): ()
-	local sound = getOrCreateSound(sfxSounds, key, SFX_VOLUMES[key] or 0.60, false)
+	local canonicalKey = KEY_ALIASES[key] or key
+	local sound =
+		getOrCreateSound(sfxSounds, canonicalKey, SFX_VOLUMES[canonicalKey] or 0.60, false)
 	if sound == nil then
 		return
 	end
@@ -249,8 +280,12 @@ function AudioController.setFanActive(active: boolean): ()
 		return
 	end
 
-	local sound =
-		getOrCreateSound(ambientSounds, "ceiling_fan", AMBIENT_VOLUMES.ceiling_fan or 0.30, true)
+	local sound = getOrCreateSound(
+		ambientSounds,
+		"classroom_fan",
+		AMBIENT_VOLUMES.classroom_fan or 0.30,
+		true
+	)
 	if sound == nil then
 		return
 	end

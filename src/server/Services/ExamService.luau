@@ -15,6 +15,7 @@ local DEFAULT_REAL_DURATION_MINUTES = 60
 local QUICK_5_QUESTION_COUNT = 5
 local QUICK_5_DURATION_MINUTES = 5
 local EXAM_REMOTE_COOLDOWN_SECONDS = 0.4
+local SUBMIT_NETWORK_GRACE_SECONDS = 15
 
 type LoadedQuestion = {
 	data: Types.ServerQuestion,
@@ -789,6 +790,8 @@ function ExamService.submitExam(
 	local score = if totalCount > 0 then math.round((correctCount / totalCount) * 100) else 0
 	local passed = score >= PASSING_SCORE
 	local submittedAt = os.time()
+	local timedOut = session.endsAt > 0
+		and submittedAt > (session.endsAt + SUBMIT_NETWORK_GRACE_SECONDS)
 	local elapsedSeconds = math.max(0, submittedAt - session.startedAt)
 
 	local result: Types.ExamResultPayload = {
@@ -810,6 +813,8 @@ function ExamService.submitExam(
 		unlockedAchievements = {},
 		review = review,
 	}
+	local resultAny: any = result
+	resultAny.timedOut = timedOut
 
 	if reportServiceRef ~= nil and typeof(reportServiceRef.recordExamResult) == "function" then
 		local ok, ret1, ret2 = pcall(reportServiceRef.recordExamResult, player, result)
@@ -848,6 +853,7 @@ function ExamService.submitExam(
 		title = session.title,
 		score = score,
 		passed = passed,
+		timedOut = timedOut,
 		message = closingMessage,
 	})
 
@@ -869,7 +875,10 @@ function ExamService.init(reportService: any, remotes: any): ()
 	end
 
 	if remotes ~= nil then
-		remotes.GetExamCatalog.OnServerInvoke = function(_player: Player, gradeFilter: number?)
+		remotes.GetExamCatalog.OnServerInvoke = function(player: Player, gradeFilter: number?)
+			if not checkCooldown(player) then
+				return nil
+			end
 			if typeof(gradeFilter) == "number" then
 				return ExamService.getCatalog(gradeFilter)
 			end

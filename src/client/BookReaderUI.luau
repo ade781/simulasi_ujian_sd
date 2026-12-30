@@ -5467,6 +5467,7 @@ function BookReaderUI.init(): ()
 	gui.DisplayOrder = 40
 	gui.Parent = playerGui
 	rootGui = gui
+	table.insert(connections, gui.Destroying:Connect(cleanupConnections))
 
 	buildModal(gui)
 
@@ -5544,11 +5545,12 @@ function BookReaderUI.setOnClose(cb: (() -> ())?): ()
 end
 
 function BookReaderUI.close(): ()
+	local wasOpen = isOpenState
 	isOpenState = false
 	if modalRoot then
 		modalRoot.Visible = false
 	end
-	if onCloseCallback then
+	if wasOpen and onCloseCallback then
 		onCloseCallback()
 	end
 end
