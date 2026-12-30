@@ -70,9 +70,6 @@ local PALETTE = table.freeze({
 	PlinthGrey = Color3.fromRGB(92, 96, 100),
 	RecessDark = Color3.fromRGB(36, 40, 46),
 	Bamboo = Color3.fromRGB(168, 132, 76),
-	BambooDark = Color3.fromRGB(124, 92, 48),
-	KentonganWood = Color3.fromRGB(112, 68, 36),
-	KentonganSlit = Color3.fromRGB(28, 18, 12),
 	BucketBlue = Color3.fromRGB(42, 122, 204),
 	BucketRed = Color3.fromRGB(198, 62, 54),
 	BucketYellow = Color3.fromRGB(228, 184, 48),
@@ -137,13 +134,12 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 
 	local model = Instance.new("Model")
 	model.Name = "NanaPancing"
-	model:SetAttribute("IsEstimated", true)
-	model:SetAttribute("LandmarkInfo", "Nana Pancing (Dusun Cimpon - koordinat estimasi)")
+	model:SetAttribute("LandmarkInfo", "Nana Pancing (Dusun Cimpon - Jl. Samas Kretek)")
 	model.Parent = parent
 
-	-- Footprint plinth & front terrace slab
+	-- Footprint plinth & front terrace slab (south/+Z facing Jl. Samas Kretek)
 	local terraceDepth = 2.3
-	local frontWallZ = z1 + terraceDepth
+	local frontWallZ = z2 - terraceDepth
 
 	MapUtils.makeBoxM(
 		model,
@@ -164,9 +160,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		model,
 		"TerraceSlab",
 		x1 + 0.1,
-		z1 + 0.05,
-		x2 - 0.1,
 		frontWallZ,
+		x2 - 0.1,
+		z2 - 0.05,
 		floorY,
 		0.05,
 		SchoolPalette.Exterior.TerracePillarWhite,
@@ -174,14 +170,14 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		true
 	)
 
-	-- Entry step along road-facing north edge (-Z)
+	-- Entry step along road-facing south edge (+Z)
 	MapUtils.makeBoxM(
 		model,
 		"FrontStep",
 		cx - 2.6,
-		z1 - 0.35,
+		z2,
 		cx + 2.6,
-		z1,
+		z2 + 0.35,
 		GROUND_Y,
 		(floorY - GROUND_Y) * 0.55,
 		SchoolPalette.Exterior.StairConcreteTread,
@@ -191,7 +187,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 
 	-- Main kiosk body (clean white walls)
 	local bx1, bx2 = x1 + 0.35, x2 - 0.35
-	local bz1, bz2 = frontWallZ, z2 - 0.35
+	local bz1, bz2 = z1 + 0.35, frontWallZ
 	MapUtils.makeBoxM(
 		model,
 		"KioskBody",
@@ -253,15 +249,15 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		Enum.Material.Metal
 	)
 
-	-- Front shop facade details (facing -Z toward road)
+	-- Front shop facade details (facing +Z toward Jl. Samas Kretek)
 	local doorX = bx1 + 2.1
 	MapUtils.makeBoxM(
 		model,
 		"ShopDoorFrame",
 		doorX - 0.65,
-		bz1 - 0.08,
+		bz2 - 0.02,
 		doorX + 0.65,
-		bz1 + 0.02,
+		bz2 + 0.08,
 		floorY,
 		2.25,
 		PALETTE.DeepBlue,
@@ -272,9 +268,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		model,
 		"ShopDoor",
 		doorX - 0.55,
-		bz1 - 0.1,
+		bz2 + 0.02,
 		doorX + 0.55,
-		bz1 - 0.02,
+		bz2 + 0.1,
 		floorY + 0.04,
 		2.12,
 		SchoolPalette.Exterior.WoodDoor,
@@ -290,9 +286,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		model,
 		"DisplayRecess",
 		winCenterX - winW / 2,
-		bz1 - 0.06,
+		bz2 - 0.02,
 		winCenterX + winW / 2,
-		bz1 + 0.02,
+		bz2 + 0.06,
 		winBottomY,
 		1.35,
 		PALETTE.RecessDark,
@@ -302,7 +298,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 	MapUtils.makeWindow(
 		model,
 		"FrontDisplayWindow",
-		CFrame.new(winCenterX * STUDS, (winBottomY + 0.675) * STUDS, (bz1 - 0.08) * STUDS),
+		CFrame.new(winCenterX * STUDS, (winBottomY + 0.675) * STUDS, (bz2 + 0.08) * STUDS),
 		winW,
 		1.35
 	)
@@ -311,9 +307,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		model,
 		"CounterLedge",
 		winCenterX - winW / 2 - 0.15,
-		bz1 - 0.45,
+		bz2,
 		winCenterX + winW / 2 + 0.15,
-		bz1,
+		bz2 + 0.45,
 		winBottomY - 0.12,
 		0.14,
 		SchoolPalette.Exterior.WoodFrame,
@@ -325,7 +321,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 	MapUtils.makeWindow(
 		model,
 		"SideWindowWest",
-		CFrame.new((bx1 - 0.05) * STUDS, (floorY + 1.65) * STUDS, (bz1 + 3.6) * STUDS)
+		CFrame.new((bx1 - 0.05) * STUDS, (floorY + 1.65) * STUDS, (bz2 - 3.6) * STUDS)
 			* CFrame.Angles(0, math.rad(90), 0),
 		1.8,
 		1.15
@@ -333,13 +329,13 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 	MapUtils.makeWindow(
 		model,
 		"SideWindowEast",
-		CFrame.new((bx2 + 0.05) * STUDS, (floorY + 1.65) * STUDS, (bz1 + 3.6) * STUDS)
+		CFrame.new((bx2 + 0.05) * STUDS, (floorY + 1.65) * STUDS, (bz2 - 3.6) * STUDS)
 			* CFrame.Angles(0, math.rad(90), 0),
 		1.8,
 		1.15
 	)
 
-	-- Front terrace metal canopy (sloping gently toward -Z)
+	-- Front terrace metal canopy (sloping gently toward +Z)
 	local canopyEaveY = floorY + 2.65
 	local canopyBackY = floorY + 3.05
 	local canopyDepth = terraceDepth + 0.45
@@ -353,8 +349,8 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		CFrame.new(
 			cx * STUDS,
 			((canopyEaveY + canopyBackY) / 2) * STUDS,
-			(bz1 - canopyDepth / 2) * STUDS
-		) * CFrame.Angles(-slopeAngle, 0, 0),
+			(bz2 + canopyDepth / 2) * STUDS
+		) * CFrame.Angles(slopeAngle, 0, 0),
 		PALETTE.CanopyBlue,
 		Enum.Material.Metal,
 		true
@@ -367,9 +363,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 			model,
 			"CanopyPost_" .. tostring(i),
 			px - 0.06,
-			z1 + 0.25,
+			z2 - 0.37,
 			px + 0.06,
-			z1 + 0.37,
+			z2 - 0.25,
 			floorY + 0.05,
 			canopyEaveY - floorY - 0.05,
 			PALETTE.DeepBlue,
@@ -378,23 +374,22 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		)
 	end
 
-	-- Prominent fascia signboard above the canopy edge (facing -Z toward road)
+	-- Prominent fascia signboard above the canopy edge (facing +Z toward Jl. Samas Kretek)
 	local signBoard = MapUtils.makeSign(
 		model,
 		"NanaPancingSign",
 		Vector3.new(6.2 * STUDS, 1.15 * STUDS, 0.14 * STUDS),
-		CFrame.new(cx * STUDS, (canopyEaveY + 0.58) * STUDS, (z1 - 0.12) * STUDS),
+		CFrame.new(cx * STUDS, (canopyEaveY + 0.58) * STUDS, (z2 + 0.12) * STUDS),
 		PALETTE.AccentBlue,
 		PALETTE.WallWhite,
 		"NANA PANCING\nAlat & Umpan Pancing",
-		Enum.NormalId.Front,
+		Enum.NormalId.Back,
 		Enum.Font.GothamBold
 	)
-	signBoard:SetAttribute("IsEstimated", true)
-	signBoard:SetAttribute("LandmarkInfo", "Nana Pancing (Dusun Cimpon - koordinat estimasi)")
+	signBoard:SetAttribute("LandmarkInfo", "Nana Pancing (Dusun Cimpon - Jl. Samas Kretek)")
 	applySignImage(
 		signBoard,
-		Enum.NormalId.Front,
+		Enum.NormalId.Back,
 		AssetIds.BannersDanPapan.papan_nana_pancing,
 		Color3.fromRGB(37, 83, 104)
 	)
@@ -404,9 +399,9 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		model,
 		"SignBackingFrame",
 		cx - 3.2,
-		z1 - 0.07,
+		z2 - 0.02,
 		cx + 3.2,
-		z1 + 0.02,
+		z2 + 0.07,
 		canopyEaveY - 0.05,
 		1.26,
 		PALETTE.LightBlue,
@@ -421,7 +416,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 
 	local rackX1 = x1 + 1.15
 	local rackX2 = x1 + 3.15
-	local rackZ = bz1 - 0.95
+	local rackZ = bz2 + 0.95
 	local rackBaseY = floorY + 0.05
 
 	-- Rack base & upper rail
@@ -518,7 +513,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		{
 			name = "BaitBucket_Blue",
 			x = x2 - 1.35,
-			z = bz1 - 0.85,
+			z = bz2 + 0.85,
 			color = PALETTE.BucketBlue,
 			h = 0.46,
 			d = 0.38,
@@ -526,7 +521,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		{
 			name = "BaitBucket_Red",
 			x = x2 - 1.92,
-			z = bz1 - 0.72,
+			z = bz2 + 0.72,
 			color = PALETTE.BucketRed,
 			h = 0.42,
 			d = 0.34,
@@ -534,7 +529,7 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 		{
 			name = "BaitBucket_Yellow",
 			x = x2 - 1.62,
-			z = bz1 - 1.32,
+			z = bz2 + 1.32,
 			color = PALETTE.BucketYellow,
 			h = 0.38,
 			d = 0.32,
@@ -569,378 +564,133 @@ local function buildNanaPancing(parent: Instance, zone: MapUtils.ZoneDef): ()
 	end
 end
 
-local function buildPosRonda(parent: Instance, zone: MapUtils.ZoneDef): ()
-	local m = zone.meters
-	local x1, x2 = m.x_min, m.x_max
-	local z1, z2 = m.z_min, m.z_max
-	local cx = m.center_x_m
-	local baseFloorY = zone.floor_elevation_m or 0.50
-	local deckTopY = baseFloorY + 0.45
-	local eaveY = GROUND_Y + (zone.height_m or 2.8)
+local function buildTokoMbakSatiSignboard(parent: Instance): ()
+	local sx = 73.4
+	local sz = 95.8
+	local boardW = 5.4
+	local boardH = 2.0
+	local boardBottomY = GROUND_Y + 1.25
+	local boardCenterY = boardBottomY + boardH / 2
+	local landmarkInfo =
+		"Toko Mbak Sati (Under Construction) — Tahap berikutnya: 6 kios, Teh Idaman, rumah, gazebo & kandang ayam"
 
 	local model = Instance.new("Model")
-	model.Name = "PosRondaCimpon"
-	model:SetAttribute("IsEstimated", true)
-	model:SetAttribute("LandmarkInfo", "Pos Ronda Cimpon (Dusun Cimpon - koordinat estimasi)")
+	model.Name = "TokoMbakSatiProjectSign"
+	model:SetAttribute("LandmarkInfo", landmarkInfo)
 	model.Parent = parent
 
-	-- Concrete anchor pad on ground
-	MapUtils.makeBoxM(
-		model,
-		"AnchorPad",
-		x1 - 0.15,
-		z1 - 0.15,
-		x2 + 0.15,
-		z2 + 0.15,
-		GROUND_Y,
-		0.1,
-		PALETTE.PlinthGrey,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-
-	-- Elevated wooden/bamboo platform deck
-	local px1, px2 = x1 + 0.25, x2 - 0.25
-	local pz1, pz2 = z1 + 0.25, z2 - 0.25
-	MapUtils.makeBoxM(
-		model,
-		"PlatformSkirt",
-		px1 + 0.2,
-		pz1 + 0.2,
-		px2 - 0.2,
-		pz2 - 0.2,
-		GROUND_Y + 0.1,
-		deckTopY - (GROUND_Y + 0.1) - 0.12,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-	MapUtils.makeBoxM(
-		model,
-		"PlatformDeck",
-		px1,
-		pz1,
-		px2,
-		pz2,
-		deckTopY - 0.12,
-		0.12,
-		PALETTE.Bamboo,
-		SchoolPalette.Materials.WoodPlanks,
-		true
-	)
-
-	-- Front wooden entry step facing road (-Z)
-	MapUtils.makeBoxM(
-		model,
-		"EntryStep",
-		cx - 0.85,
-		pz1 - 0.4,
-		cx + 0.85,
-		pz1,
-		GROUND_Y + 0.1,
-		(deckTopY - GROUND_Y - 0.1) * 0.5,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.WoodPlanks,
-		true
-	)
-
-	-- 4 corner timber posts rising from anchor pad to eave
-	local postSize = 0.18
-	local corners = {
-		{ name = "Post_NW", x = px1 + postSize / 2, z = pz1 + postSize / 2 },
-		{ name = "Post_NE", x = px2 - postSize / 2, z = pz1 + postSize / 2 },
-		{ name = "Post_SW", x = px1 + postSize / 2, z = pz2 - postSize / 2 },
-		{ name = "Post_SE", x = px2 - postSize / 2, z = pz2 - postSize / 2 },
-	}
-	for _, c in ipairs(corners) do
+	-- Two concrete anchor collars and wooden support posts
+	local postOffsets = { -boardW / 2 + 0.35, boardW / 2 - 0.35 }
+	for i, ox in ipairs(postOffsets) do
+		local px = sx + ox
+		makeVerticalCylinder(
+			model,
+			"PostBase_" .. tostring(i),
+			0.25,
+			0.42,
+			px,
+			GROUND_Y,
+			sz,
+			PALETTE.PlinthGrey,
+			SchoolPalette.Materials.Plinth,
+			true
+		)
 		MapUtils.makeBoxM(
 			model,
-			c.name,
-			c.x - postSize / 2,
-			c.z - postSize / 2,
-			c.x + postSize / 2,
-			c.z + postSize / 2,
-			GROUND_Y + 0.1,
-			eaveY - (GROUND_Y + 0.1),
+			"SupportPost_" .. tostring(i),
+			px - 0.09,
+			sz - 0.09,
+			px + 0.09,
+			sz + 0.09,
+			GROUND_Y + 0.15,
+			boardBottomY + boardH - GROUND_Y,
 			SchoolPalette.Exterior.WoodFrame,
 			SchoolPalette.Materials.Wood,
 			true
 		)
 	end
 
-	-- Top perimeter eave beams
+	-- Wooden frame backing panel & perimeter rails
+	local framePad = 0.16
 	MapUtils.makeBoxM(
 		model,
-		"BeamNorth",
-		px1,
-		pz1,
-		px2,
-		pz1 + 0.14,
-		eaveY - 0.16,
-		0.16,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	MapUtils.makeBoxM(
-		model,
-		"BeamSouth",
-		px1,
-		pz2 - 0.14,
-		px2,
-		pz2,
-		eaveY - 0.16,
-		0.16,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	MapUtils.makeBoxM(
-		model,
-		"BeamWest",
-		px1,
-		pz1,
-		px1 + 0.14,
-		pz2,
-		eaveY - 0.16,
-		0.16,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	MapUtils.makeBoxM(
-		model,
-		"BeamEast",
-		px2 - 0.14,
-		pz1,
-		px2,
-		pz2,
-		eaveY - 0.16,
-		0.16,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-
-	-- Low backrest rails on West, East, and South sides (open front on North/-Z)
-	local railY = deckTopY + 0.42
-	MapUtils.makeBoxM(
-		model,
-		"BackRailSouth",
-		px1 + 0.15,
-		pz2 - 0.12,
-		px2 - 0.15,
-		pz2 - 0.04,
-		railY,
-		0.12,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-	MapUtils.makeBoxM(
-		model,
-		"BackRailWest",
-		px1 + 0.04,
-		pz1 + 0.15,
-		px1 + 0.12,
-		pz2 - 0.15,
-		railY,
-		0.12,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-	MapUtils.makeBoxM(
-		model,
-		"BackRailEast",
-		px2 - 0.12,
-		pz1 + 0.15,
-		px2 - 0.04,
-		pz2 - 0.15,
-		railY,
-		0.12,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-	-- Lower horizontal rail bar
-	MapUtils.makeBoxM(
-		model,
-		"BackRailSouthLow",
-		px1 + 0.15,
-		pz2 - 0.11,
-		px2 - 0.15,
-		pz2 - 0.05,
-		deckTopY + 0.18,
-		0.08,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-
-	-- Terracotta pitched gable roof
-	MapUtils.makeGableRoof(
-		model,
-		"PosRondaRoof",
-		px1,
-		pz1,
-		px2,
-		pz2,
-		eaveY,
-		1.05,
-		0.55,
-		false,
-		SchoolPalette.Exterior.RoofTerracotta,
-		SchoolPalette.Exterior.RoofTerracottaRidge,
-		SchoolPalette.Materials.Roof
-	)
-
-	-- Hanging wooden kentongan drum on front-east side
-	local kentonganX = px2 - 0.72
-	local kentonganZ = pz1 + 0.08
-	local kentonganTopY = eaveY - 0.62
-	-- Hanging rope/wire
-	makeVerticalCylinder(
-		model,
-		"KentonganRope",
-		0.48,
-		0.03,
-		kentonganX,
-		kentonganTopY,
-		kentonganZ,
-		PALETTE.BambooDark,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	-- Main hollow-looking wooden drum
-	makeVerticalCylinder(
-		model,
-		"KentonganDrum",
-		0.68,
-		0.22,
-		kentonganX,
-		kentonganTopY - 0.68,
-		kentonganZ,
-		PALETTE.KentonganWood,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	-- Vertical slit indicator on north face
-	MapUtils.makeBoxM(
-		model,
-		"KentonganSlit",
-		kentonganX - 0.025,
-		kentonganZ - 0.115,
-		kentonganX + 0.025,
-		kentonganZ - 0.08,
-		kentonganTopY - 0.56,
-		0.42,
-		PALETTE.KentonganSlit,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-	-- Small wooden mallet hanging beside it
-	makeVerticalCylinder(
-		model,
-		"KentonganMallet",
-		0.32,
-		0.045,
-		kentonganX - 0.22,
-		kentonganTopY - 0.52,
-		kentonganZ,
-		PALETTE.Bamboo,
-		SchoolPalette.Materials.Wood,
-		false
-	)
-
-	-- Small sign mounted under front eave facing -Z
-	local posRondaSign = MapUtils.makeSign(
-		model,
-		"PosRondaSign",
-		Vector3.new(2.2 * STUDS, 0.42 * STUDS, 0.08 * STUDS),
-		CFrame.new((cx - 0.25) * STUDS, (eaveY - 0.12) * STUDS, (pz1 - 0.08) * STUDS),
-		SchoolPalette.Exterior.SignBackground,
-		SchoolPalette.Exterior.SignTextBlue,
-		"POS RONDA CIMPON",
-		Enum.NormalId.Front,
-		Enum.Font.GothamBold
-	)
-	applySignImage(
-		posRondaSign,
-		Enum.NormalId.Front,
-		AssetIds.BannersDanPapan.papan_pos_ronda,
-		Color3.fromRGB(28, 78, 48)
-	)
-end
-
-local function buildDirectionalSignpost(parent: Instance): ()
-	local sx = 5.4
-	local sz = 35.4
-
-	local model = Instance.new("Model")
-	model.Name = "PertigaanSignpost"
-	model:SetAttribute("IsEstimated", true)
-	model:SetAttribute("LandmarkInfo", "Penunjuk arah pertigaan Dusun Cimpon Selatan")
-	model.Parent = parent
-
-	-- Concrete base collar
-	makeVerticalCylinder(
-		model,
-		"SignpostBase",
-		0.22,
-		0.36,
-		sx,
-		GROUND_Y,
-		sz,
-		PALETTE.PlinthGrey,
-		SchoolPalette.Materials.Plinth,
-		true
-	)
-
-	-- Wooden vertical post
-	MapUtils.makeBoxM(
-		model,
-		"SignpostPole",
-		sx - 0.07,
-		sz - 0.07,
-		sx + 0.07,
-		sz + 0.07,
-		GROUND_Y + 0.15,
-		2.55,
-		SchoolPalette.Exterior.WoodFrame,
-		SchoolPalette.Materials.Wood,
-		true
-	)
-
-	local signText = "← SDN CIMPON | → TOKO MBAK SATI / NANA PANCING"
-	local boardY = GROUND_Y + 2.32
-	local boardSize = Vector3.new(3.15 * STUDS, 0.56 * STUDS, 0.1 * STUDS)
-	local boardCf = CFrame.new(sx * STUDS, boardY * STUDS, (sz - 0.09) * STUDS)
-
-	MapUtils.makeSign(
-		model,
-		"SignBoardFront",
-		boardSize,
-		boardCf,
+		"SignBacking",
+		sx - boardW / 2 - framePad,
+		sz - 0.1,
+		sx + boardW / 2 + framePad,
+		sz + 0.02,
+		boardBottomY - framePad,
+		boardH + framePad * 2,
 		SchoolPalette.Exterior.WoodDoor,
-		PALETTE.WallWhite,
-		signText,
-		Enum.NormalId.Front,
-		Enum.Font.GothamBold
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"FrameTop",
+		sx - boardW / 2 - framePad,
+		sz - 0.12,
+		sx + boardW / 2 + framePad,
+		sz + 0.14,
+		boardBottomY + boardH,
+		framePad,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"FrameBottom",
+		sx - boardW / 2 - framePad,
+		sz - 0.12,
+		sx + boardW / 2 + framePad,
+		sz + 0.14,
+		boardBottomY - framePad,
+		framePad,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"FrameLeft",
+		sx - boardW / 2 - framePad,
+		sz - 0.12,
+		sx - boardW / 2,
+		sz + 0.14,
+		boardBottomY,
+		boardH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makeBoxM(
+		model,
+		"FrameRight",
+		sx + boardW / 2,
+		sz - 0.12,
+		sx + boardW / 2 + framePad,
+		sz + 0.14,
+		boardBottomY,
+		boardH,
+		SchoolPalette.Exterior.WoodFrame,
+		SchoolPalette.Materials.Wood,
+		true
 	)
 
-	-- Mirror sign on the back side for players approaching from the south
-	MapUtils.makeSign(
+	-- Project notice board facing South (+Z, Enum.NormalId.Back) toward Jl. Samas Kretek
+	local signBoard = MapUtils.makeSign(
 		model,
-		"SignBoardBack",
-		boardSize,
-		boardCf * CFrame.new(0, 0, 0.18 * STUDS) * CFrame.Angles(0, math.rad(180), 0),
-		SchoolPalette.Exterior.WoodDoor,
-		PALETTE.WallWhite,
-		signText,
-		Enum.NormalId.Front,
+		"ProjectSignBoard",
+		Vector3.new(boardW * STUDS, boardH * STUDS, 0.1 * STUDS),
+		CFrame.new(sx * STUDS, boardCenterY * STUDS, (sz + 0.08) * STUDS),
+		Color3.fromRGB(248, 244, 228),
+		Color3.fromRGB(28, 36, 48),
+		"TOKO MBAK SATI\nSEDANG DALAM PEMBANGUNAN (SEGERA HADIR)",
+		Enum.NormalId.Back,
 		Enum.Font.GothamBold
 	)
+	signBoard:SetAttribute("LandmarkInfo", landmarkInfo)
 end
 
 function ExpansionLandmarks.build(parent: Folder, expandedDenah: any): ()
@@ -951,12 +701,7 @@ function ExpansionLandmarks.build(parent: Folder, expandedDenah: any): ()
 		buildNanaPancing(folder, nanaZone)
 	end
 
-	local posRondaZone = MapUtils.getZoneById(expandedDenah, "pos_ronda_cimpon")
-	if posRondaZone then
-		buildPosRonda(folder, posRondaZone)
-	end
-
-	buildDirectionalSignpost(folder)
+	buildTokoMbakSatiSignboard(folder)
 end
 
 return ExpansionLandmarks
