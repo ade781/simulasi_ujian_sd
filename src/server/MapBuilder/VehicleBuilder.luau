@@ -1457,6 +1457,83 @@ local function buildBicycle(parent: Instance, spec: BikeSpec): Model
 	return model
 end
 
+local function buildExpansionMotorbikes(vehiclesFolder: Folder)
+	local specs: { MotorSpec } = {}
+
+	if Config.MOSQUE_ENABLED then
+		-- Matches ExpansionMosque anchor & Rotation so bikes sit squarely inside P1_Slab bays
+		local mosqueCF = CFrame.new(55.55, 0, 44.05) * CFrame.Angles(0, -math.rad(7.5), 0)
+		local mosqueBayY = 0.04 -- P1_Slab top surface (groundY 0.0 + 0.04 m)
+		local bayYaw = -math.rad(7.5) + math.pi -- Facing south toward courtyard gate
+		local bay1 = mosqueCF:PointToWorldSpace(Vector3.new(6.1, 0, 11.65))
+		local bay2 = mosqueCF:PointToWorldSpace(Vector3.new(7.5, 0, 11.65))
+
+		table.insert(specs, {
+			name = "Masjid_Beat_PutihBiru",
+			label = "Motor Jamaah Putih-Biru",
+			style = "beat",
+			posX = bay1.X,
+			posZ = bay1.Z,
+			baseY = mosqueBayY,
+			yawRad = bayYaw,
+			primary = Color3.fromRGB(232, 236, 240),
+			secondary = Color3.fromRGB(36, 86, 152),
+			accent = Color3.fromRGB(64, 148, 212),
+			seatColor = BLACK_LEATHER,
+			plate = "AB 5218 J",
+		})
+		table.insert(specs, {
+			name = "Masjid_Bebek_Hitam",
+			label = "Motor Jamaah Hitam-Perak",
+			style = "bebek",
+			posX = bay2.X,
+			posZ = bay2.Z,
+			baseY = mosqueBayY,
+			yawRad = bayYaw,
+			primary = Color3.fromRGB(34, 38, 42),
+			secondary = Color3.fromRGB(182, 188, 194),
+			accent = Color3.fromRGB(196, 162, 62),
+			seatColor = BLACK_LEATHER,
+			plate = "AB 3904 S",
+		})
+	end
+
+	-- Jl. Samas Kretek north shoulder (Z = 95.05..95.50, SHOULDER_Y = ROAD_Y - 0.04)
+	local shoulderY = (Config.ROAD_ELEVATION_M or 0.40) - 0.04
+	table.insert(specs, {
+		name = "NanaPancing_Scoopy_Krem",
+		label = "Motor Pembeli Nana Pancing",
+		style = "scoopy",
+		posX = 97.0,
+		posZ = 95.28,
+		baseY = shoulderY,
+		yawRad = -math.pi / 2,
+		primary = Color3.fromRGB(232, 224, 206),
+		secondary = Color3.fromRGB(72, 118, 156),
+		accent = Color3.fromRGB(196, 156, 84),
+		seatColor = BROWN_LEATHER,
+		plate = "AB 4617 L",
+	})
+	table.insert(specs, {
+		name = "MieAyam_Maxi_Merah",
+		label = "Motor Pembeli Mie Ayam",
+		style = "maxi",
+		posX = 44.0,
+		posZ = 95.28,
+		baseY = shoulderY,
+		yawRad = math.pi / 2,
+		primary = Color3.fromRGB(154, 36, 40),
+		secondary = Color3.fromRGB(38, 40, 44),
+		accent = Color3.fromRGB(218, 178, 72),
+		seatColor = BLACK_LEATHER,
+		plate = "AB 6342 W",
+	})
+
+	for _, spec in ipairs(specs) do
+		buildMotorbike(vehiclesFolder, spec)
+	end
+end
+
 function VehicleBuilder.build(vehiclesFolder: Folder, denah: any)
 	local selasar = requireZone(denah, "selasar_tengah")
 	local parkiran = requireZone(denah, "parkiran_sepeda")
@@ -1710,6 +1787,11 @@ function VehicleBuilder.build(vehiclesFolder: Folder, denah: any)
 		local t = if #studentBikeSpecs > 1 then (i - 1) / (#studentBikeSpecs - 1) else 0.5
 		spec.posX = bikeSpanStart + (bikeSpanEnd - bikeSpanStart) * t
 		buildBicycle(vehiclesFolder, spec)
+	end
+
+	-- 4. Parked motorbikes near Masjid Darussalam SE parking, Nana Pancing & Mie Ayam Merapi 2
+	if Config.EXPANSION_ENABLED then
+		buildExpansionMotorbikes(vehiclesFolder)
 	end
 end
 

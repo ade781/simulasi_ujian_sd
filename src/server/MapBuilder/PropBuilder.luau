@@ -1457,6 +1457,175 @@ local function buildBikeParking(parent: Instance, parkiran: MapUtils.ZoneDef): M
 	return model
 end
 
+-- Build directional wooden signpost at J1 x Jl. Samas Kretek junction (v6)
+local function buildJunctionSignpost(
+	parent: Instance,
+	posX: number,
+	posZ: number,
+	baseY: number
+): Model
+	local model = Instance.new("Model")
+	model.Name = "JunctionSignpost_J1_Samas"
+	model.Parent = parent
+
+	local origin = CFrame.new(posX * STUDS, baseY * STUDS, posZ * STUDS)
+		* CFrame.Angles(0, math.rad(145), 0)
+	local woodCol = SchoolPalette.Exterior.WoodFrame
+	local boardBg = Color3.fromRGB(36, 62, 46)
+	local textCol = Color3.fromRGB(246, 242, 224)
+	local signText = "← SDN Cimpon / Utara | → Toko Mbak Sati (Proyek) / Nana Pancing"
+
+	MapUtils.makePart(
+		model,
+		"PostFoot",
+		Vector3.new(0.28 * STUDS, 0.14 * STUDS, 0.28 * STUDS),
+		localCF(origin, 0, 0.07, 0),
+		SchoolPalette.Exterior.DarkCharcoalPlinth,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	MapUtils.makePart(
+		model,
+		"Post",
+		Vector3.new(0.12 * STUDS, 2.55 * STUDS, 0.12 * STUDS),
+		localCF(origin, 0, 1.38, 0),
+		woodCol,
+		SchoolPalette.Materials.Wood,
+		true
+	)
+	MapUtils.makePart(
+		model,
+		"BoardBacking",
+		Vector3.new(2.06 * STUDS, 0.62 * STUDS, 0.07 * STUDS),
+		localCF(origin, 0, 2.24, 0),
+		woodCol,
+		SchoolPalette.Materials.WoodPlanks,
+		true
+	)
+	MapUtils.makePart(
+		model,
+		"BoardCap",
+		Vector3.new(2.14 * STUDS, 0.06 * STUDS, 0.12 * STUDS),
+		localCF(origin, 0, 2.58, 0),
+		woodCol,
+		SchoolPalette.Materials.Wood,
+		false
+	)
+	MapUtils.makeSign(
+		model,
+		"SignFace_Front",
+		Vector3.new(1.94 * STUDS, 0.50 * STUDS, 0.03 * STUDS),
+		localCF(origin, 0, 2.24, -0.045),
+		boardBg,
+		textCol,
+		signText,
+		Enum.NormalId.Front,
+		Enum.Font.GothamBold
+	)
+	MapUtils.makeSign(
+		model,
+		"SignFace_Back",
+		Vector3.new(1.94 * STUDS, 0.50 * STUDS, 0.03 * STUDS),
+		localCF(origin, 0, 2.24, 0.045),
+		boardBg,
+		textCol,
+		signText,
+		Enum.NormalId.Back,
+		Enum.Font.GothamBold
+	)
+
+	return model
+end
+
+-- Build slender streetlamp pole at Gang Masjid x Jl. Samas Kretek corner (v6)
+local function buildStreetlampPole(
+	parent: Instance,
+	posX: number,
+	posZ: number,
+	baseY: number
+): Model
+	local model = Instance.new("Model")
+	model.Name = "Streetlamp_GangMasjid_Samas"
+	model.Parent = parent
+
+	local poleCol = SchoolPalette.Mushola.TowerSteel
+	local plinthCol = SchoolPalette.Exterior.DarkCharcoalPlinth
+
+	MapUtils.makeBoxM(
+		model,
+		"BasePlinth",
+		posX - 0.16,
+		posZ - 0.16,
+		posX + 0.16,
+		posZ + 0.16,
+		baseY,
+		0.24,
+		plinthCol,
+		SchoolPalette.Materials.Plinth,
+		true
+	)
+	makeVerticalCylinderM(
+		model,
+		"PoleLower",
+		posX,
+		baseY + 0.24,
+		posZ,
+		0.11,
+		2.20,
+		poleCol,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	makeVerticalCylinderM(
+		model,
+		"PoleUpper",
+		posX,
+		baseY + 2.44,
+		posZ,
+		0.075,
+		2.75,
+		poleCol,
+		SchoolPalette.Materials.Iron,
+		true
+	)
+	MapUtils.makePart(
+		model,
+		"LampArm",
+		Vector3.new(0.06 * STUDS, 0.06 * STUDS, 0.90 * STUDS),
+		CFrame.new(posX * STUDS, (baseY + 5.16) * STUDS, (posZ + 0.42) * STUDS)
+			* CFrame.Angles(math.rad(-8), 0, 0),
+		poleCol,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	MapUtils.makePart(
+		model,
+		"LampHousing",
+		Vector3.new(0.24 * STUDS, 0.09 * STUDS, 0.42 * STUDS),
+		CFrame.new(posX * STUDS, (baseY + 5.12) * STUDS, (posZ + 0.86) * STUDS),
+		poleCol,
+		SchoolPalette.Materials.Iron,
+		false
+	)
+	local lens = MapUtils.makePart(
+		model,
+		"LampLens",
+		Vector3.new(0.18 * STUDS, 0.04 * STUDS, 0.30 * STUDS),
+		CFrame.new(posX * STUDS, (baseY + 5.06) * STUDS, (posZ + 0.86) * STUDS),
+		Color3.fromRGB(255, 236, 186),
+		Enum.Material.Neon,
+		false
+	)
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 232, 178)
+	light.Brightness = 1.2
+	light.Range = 26
+	light.Shadows = false
+	light.Parent = lens
+
+	return model
+end
+
 function PropBuilder.build(parent: Folder, denah: any)
 	local selasar = requireZone(denah, "selasar_tengah")
 	local ruangGuru = requireZone(denah, "ruang_guru")
@@ -1581,6 +1750,12 @@ function PropBuilder.build(parent: Folder, denah: any)
 		gerbang.meters.z_max + 1.80,
 		roadY
 	)
+
+	-- 6. v6 Samas Kretek street props (guarded by EXPANSION_ENABLED)
+	if Config.EXPANSION_ENABLED then
+		buildJunctionSignpost(streetFolder, 6.0, 94.6, roadY)
+		buildStreetlampPole(streetFolder, 59.6, 94.6, roadY)
+	end
 end
 
 return PropBuilder
