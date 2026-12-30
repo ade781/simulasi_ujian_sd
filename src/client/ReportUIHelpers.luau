@@ -200,6 +200,46 @@ ReportUIHelpers.DEFAULT_EXPLORATION_BADGES = {
 		progress = 0,
 		target = 3,
 	},
+	{
+		id = "sahabat_cimpon",
+		title = "Sahabat Cimpon",
+		description = "Menjadi akrab dengan 3 warga Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
+	{
+		id = "pembaca_koran",
+		title = "Pembaca Koran",
+		description = "Membaca edisi Koran Dusun Cimpon secara rutin.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
+	{
+		id = "pahlawan_dusun",
+		title = "Pahlawan Dusun",
+		description = "Membantu menyelesaikan drama harian warga Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 2,
+	},
+	{
+		id = "pengirim_surat",
+		title = "Pengirim Surat",
+		description = "Mengirim atau menerima surat melalui Balai Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
+	{
+		id = "master_rahasia_26",
+		title = "Detektif Legenda",
+		description = "Mengungkap seluruh 26 misi rahasia di Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 26,
+	},
 } :: { Types.BadgeProgress }
 
 local Colors = {

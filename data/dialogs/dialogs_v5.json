@@ -1,6 +1,6 @@
 {
-  "schema_version": 5,
-  "title": "Dialog Bercabang Lengkap 38 NPC SD Negeri Cimpon & Dusun Cimpon (Batch v5)",
+  "schema_version": 7,
+  "title": "Dialog Bercabang Lengkap 54 NPC SD Negeri Cimpon & Dusun Cimpon (Batch v7)",
   "start_nodes": {
     "kepala_sekolah": "kepsek_root",
     "bu_endang": "endang_root",
@@ -39,7 +39,23 @@
     "tari_k4": "tari_root",
     "pembina_pramuka": "pramuka_root",
     "guru_olahraga": "pjok_root",
-    "penjaga_sekolah": "penjaga_root"
+    "penjaga_sekolah": "penjaga_root",
+    "petani_senior": "kartono_root",
+    "bu_marni": "marni_root",
+    "sinta_k4": "sinta_root",
+    "dika_k2": "dika_root",
+    "kades_gunawan": "gunawan_root",
+    "bu_wulan": "wulan_root",
+    "nando_k6": "nando_root",
+    "pelatih_voli": "danu_root",
+    "mbak_lilis": "lilis_root",
+    "rere_k3": "rere_root",
+    "penjaga_koperasi": "yanti_root",
+    "pak_eko": "eko_root",
+    "gilang_k5": "gilang_root",
+    "wartawan_raka": "raka_root",
+    "mbak_dewi": "dewi_root",
+    "tio_k1": "tio_root"
   },
   "nodes": [
     {
@@ -121,7 +137,7 @@
       "npcId": "kepala_sekolah",
       "speaker": "Pak Darmawan (Kepala Sekolah)",
       "javaGreeting": "Alhamdulillah rukun selalu!",
-      "text": "Keluarga {keluarga} tinggal di utara Gang 3. Bu Endang sibuk kegiatan PKK dan mengantar Nadia ke sekolah, sementara Dimas selalu semangat bersiap ujian bersama saya.",
+      "text": "Keluarga {keluarga} tinggal di utara Gang 3. Bu Endang sibuk kegiatan PKK dan mengantar Nadia ke sekolah, sementara Dimas selalu semangat bersiap ujian bersama saya. Hubungan kita saat ini {status_akrab}; bapak masih ingat kenangan terakhir kita: {kenangan_terakhir}.",
       "choices": [
         {
           "id": "kepsek_f1",
@@ -147,6 +163,13 @@
           "text": "Matur nuwun ceritanya, Pak Darmawan.",
           "nextNodeId": "kepsek_tutup",
           "action": "none"
+        },
+        {
+          "id": "kepsek_gift_v7",
+          "text": "Pak Darmawan, saya bawa bingkisan wedang uwuh untuk Bapak.",
+          "nextNodeId": "kepsek_tutup",
+          "action": "gift_prompt",
+          "actionArg": "kepala_sekolah"
         }
       ]
     },
@@ -362,7 +385,7 @@
       "npcId": "bu_endang",
       "speaker": "Bu Endang",
       "javaGreeting": "Anak baik dan sopan!",
-      "text": "Jangan lupa sarapan sebelum berangkat dan rajin minum air putih saat cuaca {cuaca}. Semoga belajarmu selalu lancar di SDN Cimpon!",
+      "text": "Jangan lupa sarapan sebelum berangkat dan rajin minum air putih saat cuaca {cuaca}. Semoga belajarmu selalu lancar di SDN Cimpon! Kita sudah {status_akrab}, nak. Ibu senang mengingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "endang_ps1",
@@ -375,6 +398,13 @@
           "text": "Saya tanya soal kebun PKK tadi lagi.",
           "nextNodeId": "endang_pkk",
           "action": "none"
+        },
+        {
+          "id": "endang_gift_v7",
+          "text": "Bu Endang, boleh saya titip hadiah kecil buat Ibu?",
+          "nextNodeId": "endang_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_endang"
         }
       ]
     },
@@ -770,7 +800,7 @@
       "npcId": "ibu_kantin",
       "speaker": "Bu Sari (Ibu Kantin)",
       "javaGreeting": "Pinter njaga kesehatan!",
-      "text": "Pilih makanan yang bersih, tertutup rapi, cuci tangan dengan sabun, dan buang bungkus jajanan ke tempat sampah, nggih. Pak Joko selalu memilihkan sayur segar setiap pagi.",
+      "text": "Pilih makanan yang bersih, tertutup rapi, cuci tangan dengan sabun, dan buang bungkus jajanan ke tempat sampah, nggih. Pak Joko selalu memilihkan sayur segar setiap pagi. Wah, kita ini {status_akrab} ya! Ibu masih ingat betul {kenangan_terakhir}.",
       "choices": [
         {
           "id": "kantin_s1",
@@ -783,6 +813,13 @@
           "text": "Nggih, matur nuwun pesannya, Bu!",
           "nextNodeId": "kantin_tutup",
           "action": "none"
+        },
+        {
+          "id": "kantin_gift_v7",
+          "text": "Bu Sari, saya ingin memberi kenang-kenangan kecil buat Ibu!",
+          "nextNodeId": "kantin_tutup",
+          "action": "gift_prompt",
+          "actionArg": "ibu_kantin"
         }
       ]
     },
@@ -951,7 +988,7 @@
       "npcId": "pak_joko",
       "speaker": "Pak Joko",
       "javaGreeting": "Rahasianya sederhana!",
-      "text": "Makan sayur, cukup minum air terutama saat cuaca {cuaca}, dan bantu orang tua di rumah. Badan sehat bikin belajar di kelas lebih fokus!",
+      "text": "Makan sayur, cukup minum air terutama saat cuaca {cuaca}, dan bantu orang tua di rumah. Badan sehat bikin belajar di kelas lebih fokus! Rasanya kita makin {status_akrab}. Bapak masih ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "joko_t1",
@@ -964,6 +1001,13 @@
           "text": "Saya mau tanya soal pasokan kantin tadi.",
           "nextNodeId": "joko_pasok",
           "action": "none"
+        },
+        {
+          "id": "joko_gift_v7",
+          "text": "Pak Joko, ada oleh-oleh kecil untuk Bapak di rumah.",
+          "nextNodeId": "joko_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pak_joko"
         }
       ]
     },
@@ -1291,7 +1335,7 @@
       "npcId": "pemilik_nana_pancing",
       "speaker": "Pak Nana (Nana Pancing)",
       "javaGreeting": "Sabar itu kuncine, Le/Nduk!",
-      "text": "Memancing mirip belajar ujian: butuh tenang, fokus, dan tidak terburu-buru. Di sebelah barat terlihat pagar seng proyek Toko Mbak Sati yang masih dalam pembangunan dan belum selesai.",
+      "text": "Memancing mirip belajar ujian: butuh tenang, fokus, dan tidak terburu-buru. Di sebelah barat terlihat pagar seng proyek Toko Mbak Sati yang masih dalam pembangunan dan belum selesai. Kita sekarang {status_akrab}, Le/Nduk; kenangan terakhir kita masih hangat: {kenangan_terakhir}.",
       "choices": [
         {
           "id": "nana_s1",
@@ -1310,6 +1354,13 @@
           "text": "Matur nuwun ceritanya yang seru!",
           "nextNodeId": "nana_tutup",
           "action": "none"
+        },
+        {
+          "id": "nana_gift_v7",
+          "text": "Pak Nana, saya mau titip hadiah kecil untuk kios Nana Pancing.",
+          "nextNodeId": "nana_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pemilik_nana_pancing"
         }
       ]
     },
@@ -1506,7 +1557,7 @@
       "npcId": "bu_wati",
       "speaker": "Bu Wati",
       "javaGreeting": "Hati-hati selalu!",
-      "text": "Saat melintas dari timur ke barat dekat pagar seng proyek Toko Mbak Sati yang sedang dalam pembangunan, berjalan rapi di tepi jalan dan tengok kanan kiri ya.",
+      "text": "Saat melintas dari timur ke barat dekat pagar seng proyek Toko Mbak Sati yang sedang dalam pembangunan, berjalan rapi di tepi jalan dan tengok kanan kiri ya. Karena kita sudah {status_akrab}, ibu senang mengingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "wati_a1",
@@ -1519,6 +1570,13 @@
           "text": "Tanya soal alat pancing pemula lagi ah.",
           "nextNodeId": "wati_toko",
           "action": "none"
+        },
+        {
+          "id": "wati_gift_v7",
+          "text": "Bu Wati, boleh saya kasih bingkisan kecil buat Ibu?",
+          "nextNodeId": "wati_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_wati"
         }
       ]
     },
@@ -1846,7 +1904,7 @@
       "npcId": "penjaga_masjid",
       "speaker": "H. Ahmad (Takmir Masjid Darussalam)",
       "javaGreeting": "Nggih, kebersihan itu penting!",
-      "text": "Berwudhulah dengan hemat air, rapikan sandal di halaman, dan jaga suara tetap tenang supaya semua jamaah bisa beribadah dengan khusyuk.",
+      "text": "Berwudhulah dengan hemat air, rapikan sandal di halaman, dan jaga suara tetap tenang supaya semua jamaah bisa beribadah dengan khusyuk. Alhamdulillah kita {status_akrab}, kakek selalu ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "masjid_a1",
@@ -1859,6 +1917,13 @@
           "text": "Nggih, matur nuwun nasihat baiknya!",
           "nextNodeId": "masjid_tutup",
           "action": "none"
+        },
+        {
+          "id": "masjid_gift_v7",
+          "text": "Pak Ahmad, saya punya titipan kecil untuk Kakek.",
+          "nextNodeId": "masjid_tutup",
+          "action": "gift_prompt",
+          "actionArg": "penjaga_masjid"
         }
       ]
     },
@@ -2055,7 +2120,7 @@
       "npcId": "nyai_hasanah",
       "speaker": "Nyai Hasanah",
       "javaGreeting": "Insya Allah dimudahkan!",
-      "text": "Awali setiap pelajaran dengan basmalah, hormati orang tua, dan sabar meski cuaca {cuaca}. Ilmu yang diamalkan akan menjadi cahaya bagi dirimu.",
+      "text": "Awali setiap pelajaran dengan basmalah, hormati orang tua, dan sabar meski cuaca {cuaca}. Ilmu yang diamalkan akan menjadi cahaya bagi dirimu. Hati nenek adem karena kita {status_akrab} dan teringat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "hasanah_d1",
@@ -2068,6 +2133,13 @@
           "text": "Tanya jadwal ngaji tadi lagi.",
           "nextNodeId": "hasanah_ngaji",
           "action": "none"
+        },
+        {
+          "id": "hasanah_gift_v7",
+          "text": "Nyai Hasanah, boleh saya haturkan buah tangan kecil?",
+          "nextNodeId": "hasanah_tutup",
+          "action": "gift_prompt",
+          "actionArg": "nyai_hasanah"
         }
       ]
     },
@@ -2395,7 +2467,7 @@
       "npcId": "guru_kelas",
       "speaker": "Bu Rini (Guru Kelas)",
       "javaGreeting": "Sregep sinau, ya!",
-      "text": "Baca soal pelan-pelan sampai habis, kerjakan yang mudah dulu, lalu periksa kembali. Pak Arif dan Citra di rumah {keluarga} juga biasa berdiskusi santai saat sore.",
+      "text": "Baca soal pelan-pelan sampai habis, kerjakan yang mudah dulu, lalu periksa kembali. Pak Arif dan Citra di rumah {keluarga} juga biasa berdiskusi santai saat sore. Hubungan kita sudah {status_akrab}; ibu masih tersenyum mengingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "guru_s1",
@@ -2421,6 +2493,13 @@
               "arg": "guru_kelas"
             }
           ]
+        },
+        {
+          "id": "guru_gift_v7",
+          "text": "Bu Rini, saya mau memberi tanda terima kasih buat Ibu.",
+          "nextNodeId": "guru_tutup",
+          "action": "gift_prompt",
+          "actionArg": "guru_kelas"
         }
       ]
     },
@@ -3455,7 +3534,7 @@
       "npcId": "petugas_perpus",
       "speaker": "Bu Lestari (Petugas Perpustakaan)",
       "javaGreeting": "Matur nuwun perhatiannya!",
-      "text": "Rumah keluarga {keluarga} di utara Gang 3 penuh buku cerita anak Bantul. Pak Hendro bekerja di percetakan, Kirana rajin membantu membawa buku, dan si kecil Rafi suka gambar berwarna.",
+      "text": "Rumah keluarga {keluarga} di utara Gang 3 penuh buku cerita anak Bantul. Pak Hendro bekerja di percetakan, Kirana rajin membantu membawa buku, dan si kecil Rafi suka gambar berwarna. Perpustakaan makin hidup karena kita {status_akrab}. Ibu ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "perpus_f1",
@@ -3475,6 +3554,13 @@
           "text": "Kembali ke obrolan awal, Bu.",
           "nextNodeId": "perpus_root",
           "action": "none"
+        },
+        {
+          "id": "perpus_gift_v7",
+          "text": "Bu Lestari, saya mau titip hadiah kecil buat perpustakaan.",
+          "nextNodeId": "perpus_tutup",
+          "action": "gift_prompt",
+          "actionArg": "petugas_perpus"
         }
       ]
     },
@@ -4032,7 +4118,7 @@
       "npcId": "pak_budi",
       "speaker": "Pak Budi (Mie Ayam Merapi 2)",
       "javaGreeting": "Rajin belajar dan jujur!",
-      "text": "Seperti meracik mie ayam, belajar juga butuh takaran usaha yang pas dan konsisten setiap hari. Semangat terus ya di SDN Cimpon!",
+      "text": "Seperti meracik mie ayam, belajar juga butuh takaran usaha yang pas dan konsisten setiap hari. Semangat terus ya di SDN Cimpon! Pelanggan seperti kamu bikin kita {status_akrab}! Masih teringat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "budi_p1",
@@ -4045,6 +4131,13 @@
           "text": "Tanya soal langganan warung tadi lagi.",
           "nextNodeId": "budi_warung",
           "action": "none"
+        },
+        {
+          "id": "budi_gift_v7",
+          "text": "Pak Budi, saya ingin memberi hadiah kecil buat warung Bapak.",
+          "nextNodeId": "budi_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pak_budi"
         }
       ]
     },
@@ -4157,7 +4250,7 @@
       "npcId": "bu_ratih",
       "speaker": "Bu Ratih (Mie Ayam Merapi 2)",
       "javaGreeting": "Sehat itu berkah!",
-      "text": "Cuci tangan sebelum makan, tutup makanan supaya bebas debu jalan raya, dan buang sisa sampah di tempatnya. Itu kunci hidup sehat!",
+      "text": "Cuci tangan sebelum makan, tutup makanan supaya bebas debu jalan raya, dan buang sisa sampah di tempatnya. Itu kunci hidup sehat! Ibu senang sekali kita {status_akrab} dan masih ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "ratih_b1",
@@ -4170,6 +4263,13 @@
           "text": "Mau mampir kantin sekolah juga nanti.",
           "nextNodeId": "ratih_tutup",
           "action": "open_canteen"
+        },
+        {
+          "id": "ratih_gift_v7",
+          "text": "Bu Ratih, ini ada bingkisan sederhana untuk Ibu.",
+          "nextNodeId": "ratih_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_ratih"
         }
       ]
     },
@@ -4836,7 +4936,7 @@
       "npcId": "messi_k6",
       "speaker": "Messi (Kelas 6 & Kapten Sepak Bola)",
       "javaGreeting": "Belajar dan olahraga seimbang!",
-      "text": "Kelas 6 itu sibuk persiapan ujian, tapi kalau waktu olahraga tetap harus semangat bergerak supaya pikiran nggak penat!",
+      "text": "Kelas 6 itu sibuk persiapan ujian, tapi kalau waktu olahraga tetap harus semangat bergerak supaya pikiran nggak penat! Kita sudah {status_akrab} nih! Aku masih ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "messi_p1",
@@ -4849,6 +4949,13 @@
           "text": "Matur nuwun, Messi!",
           "nextNodeId": "messi_tutup",
           "action": "none"
+        },
+        {
+          "id": "messi_gift_v7",
+          "text": "Messi, aku punya hadiah kecil biar makin semangat latihan!",
+          "nextNodeId": "messi_tutup",
+          "action": "gift_prompt",
+          "actionArg": "messi_k6"
         }
       ]
     },
@@ -5140,7 +5247,7 @@
       "npcId": "pembina_pramuka",
       "speaker": "Kak Hendra (Pembina Pramuka)",
       "javaGreeting": "Salam Pramuka!",
-      "text": "Kalau melihat sampah di sekitar lapangan atau Gang 2, langsung ambil dan buang ke tempatnya. Itu contoh nyata pengamalan Dasa Darma!",
+      "text": "Kalau melihat sampah di sekitar lapangan atau Gang 2, langsung ambil dan buang ke tempatnya. Itu contoh nyata pengamalan Dasa Darma! Regu kita makin solid karena sudah {status_akrab}; kakak ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "pramuka_p1",
@@ -5153,6 +5260,13 @@
           "text": "Kembali ke obrolan awal, Kak.",
           "nextNodeId": "pramuka_root",
           "action": "none"
+        },
+        {
+          "id": "pramuka_gift_v7",
+          "text": "Kak Pembina, boleh saya serahkan hadiah kecil tanda hormat?",
+          "nextNodeId": "pramuka_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pembina_pramuka"
         }
       ]
     },
@@ -5312,7 +5426,7 @@
       "npcId": "guru_olahraga",
       "speaker": "Pak Yoga (Guru PJOK / Olahraga)",
       "javaGreeting": "Istirahat juga penting!",
-      "text": "Selain rajin gerak, jangan begadang dan makan makanan bergizi. Sampai jumpa di sesi senam pagi berikutnya!",
+      "text": "Selain rajin gerak, jangan begadang dan makan makanan bergizi. Sampai jumpa di sesi senam pagi berikutnya! Semangatmu keren, kita sudah {status_akrab}! Pak guru ingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "pjok_ps1",
@@ -5325,6 +5439,13 @@
           "text": "Kembali ke obrolan awal, Pak.",
           "nextNodeId": "pjok_root",
           "action": "none"
+        },
+        {
+          "id": "pjok_gift_v7",
+          "text": "Pak Guru, saya bawa hadiah kecil buat semangat olahraga!",
+          "nextNodeId": "pjok_tutup",
+          "action": "gift_prompt",
+          "actionArg": "guru_olahraga"
         }
       ]
     },
@@ -5443,7 +5564,7 @@
       "npcId": "penjaga_sekolah",
       "speaker": "Pak Tono (Penjaga SDN Cimpon)",
       "javaGreeting": "Rukun selalu di Gang 2!",
-      "text": "Kami rekan {keluarga} berbagi hunian dekat Bengkel Las di Gang 2. Kalau cuaca {cuaca}, kami saling bantu mengecek gerbang, loker, dan alat olahraga sekolah.",
+      "text": "Kami rekan {keluarga} berbagi hunian dekat Bengkel Las di Gang 2. Kalau cuaca {cuaca}, kami saling bantu mengecek gerbang, loker, dan alat olahraga sekolah. Kita ini sudah {status_akrab}, nak; bapak senang mengingat {kenangan_terakhir}.",
       "choices": [
         {
           "id": "penjaga_r1",
@@ -5463,6 +5584,13 @@
           "text": "Kembali ke obrolan awal, Pak.",
           "nextNodeId": "penjaga_root",
           "action": "none"
+        },
+        {
+          "id": "penjaga_gift_v7",
+          "text": "Pak Tono, ada bingkisan kecil untuk menemani jaga sekolah.",
+          "nextNodeId": "penjaga_tutup",
+          "action": "gift_prompt",
+          "actionArg": "penjaga_sekolah"
         }
       ]
     },
@@ -5476,6 +5604,2432 @@
         {
           "id": "penjaga_x1",
           "text": "Nggih, matur nuwun, Pak! Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_root",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Sugeng enjang, Le/Nduk!",
+      "text": "Monggo mampir di dekat gubuk Sawah Besar pada waktu {waktu} yang {cuaca}. Saya {nama_npc} dari keluarga {keluarga}, sedang {aktivitas} bersama Bu Marni, Sinta, dan Dika. Rasanya kita sudah {status_akrab} ya!",
+      "choices": [
+        {
+          "id": "kartono_c1",
+          "text": "Pak Kartono, bagaimana cara merawat padi biar subur?",
+          "nextNodeId": "kartono_sawah",
+          "action": "quest_talk",
+          "actionArg": "petani_senior"
+        },
+        {
+          "id": "kartono_c2",
+          "text": "Bagaimana kabar Bu Marni, Sinta, dan Dika hari ini?",
+          "nextNodeId": "kartono_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "petani_senior",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "petani_senior"
+            }
+          ]
+        },
+        {
+          "id": "kartono_c3",
+          "text": "Ada kabar apa untuk kebun sekolah atau surat warga?",
+          "nextNodeId": "kartono_kabar",
+          "action": "none"
+        },
+        {
+          "id": "kartono_c4",
+          "text": "Saya boleh bantu persiapan drama panen dusun?",
+          "nextNodeId": "kartono_gotong",
+          "action": "none"
+        },
+        {
+          "id": "kartono_c5",
+          "text": "Matur nuwun, Pak. Saya lanjut jalan dulu.",
+          "nextNodeId": "kartono_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_sawah",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Sabar kaya nandur pari!",
+      "text": "Merawat padi itu butuh air jernih, sinar matahari, dan ketekunan tiap pagi. Meski cuaca {cuaca}, saluran air di timur dusun harus dijaga bersih supaya panen melimpah untuk keluarga dan warga Bantul.",
+      "choices": [
+        {
+          "id": "kartono_sw1",
+          "text": "Pak Kartono, saya mau bawa hadiah hasil panen padi atau oleh-oleh!",
+          "nextNodeId": "kartono_tutup",
+          "action": "gift_prompt",
+          "actionArg": "petani_senior"
+        },
+        {
+          "id": "kartono_sw2",
+          "text": "Cerita tentang keluarga Bapak juga dong.",
+          "nextNodeId": "kartono_keluarga",
+          "action": "none"
+        },
+        {
+          "id": "kartono_sw3",
+          "text": "Matur nuwun ilmunya, Pak Kartono!",
+          "nextNodeId": "kartono_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_keluarga",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Alhamdulillah guyub selalu!",
+      "text": "Keluarga {keluarga} tinggal dekat gubuk Sawah Besar. Bu Marni telaten mengurus kebun sekolah, Sinta rajin mencatat tanaman di kelas 4, dan si kecil Dika kelas 2 ceria berangkat tiap pagi. Bapak masih ingat {kenangan_terakhir}.",
+      "choices": [
+        {
+          "id": "kartono_f1",
+          "text": "Salam hangat untuk Bu Marni, Sinta, dan Dika ya, Pak!",
+          "nextNodeId": "kartono_gotong",
+          "action": "npc_affinity",
+          "actionArg": "petani_senior",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "petani_senior"
+            }
+          ]
+        },
+        {
+          "id": "kartono_f2",
+          "text": "Boleh saya kasih buah tangan kecil buat Bapak?",
+          "nextNodeId": "kartono_tutup",
+          "action": "gift_prompt",
+          "actionArg": "petani_senior"
+        },
+        {
+          "id": "kartono_f3",
+          "text": "Kembali ke sapaan awal, Pak.",
+          "nextNodeId": "kartono_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_kabar",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Monggo kirim kabar apik!",
+      "text": "Kalau kamu lewat kotak pos dusun, jangan lupa sapa kawan lama lewat surat singkat! Pak Kartono suka sekali baca kabar baik soal hasil panen dan semangat belajar anak-anak SD Negeri Cimpon.",
+      "choices": [
+        {
+          "id": "kartono_kb1",
+          "text": "Siap, Pak! Saya minta petunjuk kirim surat warga.",
+          "nextNodeId": "kartono_tutup",
+          "action": "mail_hint",
+          "actionArg": "petani_senior"
+        },
+        {
+          "id": "kartono_kb2",
+          "text": "Ada kegiatan drama panen yang perlu dibantu?",
+          "nextNodeId": "kartono_gotong",
+          "action": "none"
+        },
+        {
+          "id": "kartono_kb3",
+          "text": "Kembali ngobrol yang lain, Pak.",
+          "nextNodeId": "kartono_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_gotong",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Wah, anak sregep tenan!",
+      "text": "Bapak mau meminjamkan topi caping dan ikatan padi untuk properti pementasan drama anak di dusun. Dengan status kita yang {status_akrab}, Bapak senang sekali kamu mau ikut gotong royong!",
+      "choices": [
+        {
+          "id": "kartono_g1",
+          "text": "Ayo saya bantu siapkan properti drama panennya!",
+          "nextNodeId": "kartono_tutup",
+          "action": "drama_help",
+          "actionArg": "petani_senior"
+        },
+        {
+          "id": "kartono_g2",
+          "text": "Saya mau tanya soal cara bertani tadi.",
+          "nextNodeId": "kartono_sawah",
+          "action": "none"
+        },
+        {
+          "id": "kartono_g3",
+          "text": "Matur nuwun, Pak Kartono!",
+          "nextNodeId": "kartono_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kartono_tutup",
+      "npcId": "petani_senior",
+      "speaker": "Pak Kartono (Petani Sawah Besar)",
+      "javaGreeting": "Matur nuwun sampun mampir!",
+      "text": "Jangan lupa makan nasi dan sayur sehat biar kuat belajar di SDN Cimpon. Hati-hati di pematang sawah pada waktu {waktu} ini, nggih!",
+      "choices": [
+        {
+          "id": "kartono_x1",
+          "text": "Nggih, matur nuwun Pak Kartono! Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "marni_root",
+      "npcId": "bu_marni",
+      "speaker": "Bu Marni (Kebun Sekolah)",
+      "javaGreeting": "Sugeng enjang, Monggo pinarak!",
+      "text": "Halo Nak, saya {nama_npc} dari keluarga {keluarga}. Pada waktu {waktu} yang {cuaca} ini saya sedang {aktivitas} bersama suami Pak Kartono serta anak-anak Sinta dan Dika. Kita sekarang sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "marni_c1",
+          "text": "Bu Marni, sayur apa saja yang ditanam di kebun sekolah?",
+          "nextNodeId": "marni_kebun",
+          "action": "none"
+        },
+        {
+          "id": "marni_c2",
+          "text": "Bagaimana kabar Pak Kartono, Sinta, dan Dika?",
+          "nextNodeId": "marni_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "bu_marni",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "bu_marni"
+            }
+          ]
+        },
+        {
+          "id": "marni_c3",
+          "text": "Ada titipan surat atau bantuan drama kebun?",
+          "nextNodeId": "marni_bantu",
+          "action": "none"
+        },
+        {
+          "id": "marni_c4",
+          "text": "Matur nuwun, Bu Marni. Saya pamit dulu.",
+          "nextNodeId": "marni_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "marni_kebun",
+      "npcId": "bu_marni",
+      "speaker": "Bu Marni (Kebun Sekolah)",
+      "javaGreeting": "Segar lan sehat!",
+      "text": "Di bedeng sekolah ada kangkung, bayam, dan cabai yang disiram tiap pagi sebelum bel masuk. Hasil panennya Ibu titipkan ke kantin agar semua siswa bisa makan masakan segar meski cuaca {cuaca}.",
+      "choices": [
+        {
+          "id": "marni_k1",
+          "text": "Bu Marni, saya mau kasih hadiah sayur segar atau bingkisan buat Ibu!",
+          "nextNodeId": "marni_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_marni"
+        },
+        {
+          "id": "marni_k2",
+          "text": "Buka info kantin sehat juga boleh?",
+          "nextNodeId": "marni_tutup",
+          "action": "open_canteen"
+        },
+        {
+          "id": "marni_k3",
+          "text": "Kembali ke awal, Bu.",
+          "nextNodeId": "marni_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "marni_keluarga",
+      "npcId": "bu_marni",
+      "speaker": "Bu Marni (Kebun Sekolah)",
+      "javaGreeting": "Nggih, alhamdulillah sehat!",
+      "text": "Setiap pagi Pak Kartono mengantar Sinta, sedangkan Ibu menggandeng Dika sampai gerbang. Ibu masih tersenyum mengingat {kenangan_terakhir} bersama kamu di sekitar gubuk keluarga {keluarga}.",
+      "choices": [
+        {
+          "id": "marni_f1",
+          "text": "Keluarga Ibu rukun dan rajin sekali!",
+          "nextNodeId": "marni_bantu",
+          "action": "npc_affinity",
+          "actionArg": "bu_marni",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "bu_marni"
+            }
+          ]
+        },
+        {
+          "id": "marni_f2",
+          "text": "Ada hadiah kecil untuk Bu Marni nih.",
+          "nextNodeId": "marni_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_marni"
+        },
+        {
+          "id": "marni_f3",
+          "text": "Kembali ngobrol yang lain, Bu.",
+          "nextNodeId": "marni_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "marni_bantu",
+      "npcId": "bu_marni",
+      "speaker": "Bu Marni (Kebun Sekolah)",
+      "javaGreeting": "Matur nuwun banget, Nak!",
+      "text": "Boleh sekali kalau mau kirim surat ucapan terima kasih ke warga dusun atau bantu merangkai dekorasi daun hijau untuk drama pentas anak. Ibu senang hubungan kita makin {status_akrab}!",
+      "choices": [
+        {
+          "id": "marni_b1",
+          "text": "Saya mau tanya petunjuk kirim surat lewat kotak pos!",
+          "nextNodeId": "marni_tutup",
+          "action": "mail_hint",
+          "actionArg": "bu_marni"
+        },
+        {
+          "id": "marni_b2",
+          "text": "Saya siap bantu properti daun buat drama dusun!",
+          "nextNodeId": "marni_tutup",
+          "action": "drama_help",
+          "actionArg": "bu_marni"
+        },
+        {
+          "id": "marni_b3",
+          "text": "Matur nuwun infonya, Bu Marni.",
+          "nextNodeId": "marni_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "marni_tutup",
+      "npcId": "bu_marni",
+      "speaker": "Bu Marni (Kebun Sekolah)",
+      "javaGreeting": "Matur nuwun, ati-ati nggih!",
+      "text": "Jangan lupa makan sayur setiap hari dan bantu siram tanaman kalau lewat kebun sekolah pada waktu {waktu} ini.",
+      "choices": [
+        {
+          "id": "marni_x1",
+          "text": "Nggih, matur nuwun Bu Marni!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "sinta_root",
+      "npcId": "sinta_k4",
+      "speaker": "Sinta (Kelas 4)",
+      "javaGreeting": "Sugeng enjang, teman!",
+      "text": "Hai! Aku {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} begini aku sedang {aktivitas}. Tadi aku berangkat bareng Ayah Pak Kartono, sementara Ibu Bu Marni mengantar adikku Dika! Kita kan sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "sinta_c1",
+          "text": "Catatan IPAS tentang tanamanmu seru nggak?",
+          "nextNodeId": "sinta_ipas",
+          "action": "none"
+        },
+        {
+          "id": "sinta_c2",
+          "text": "Enak ya bisa belajar langsung di kebun bareng Dika?",
+          "nextNodeId": "sinta_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "sinta_k4",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "sinta_k4"
+            }
+          ]
+        },
+        {
+          "id": "sinta_c3",
+          "text": "Kamu mau ikut bantu pentas drama atau kirim surat?",
+          "nextNodeId": "sinta_kegiatan",
+          "action": "none"
+        },
+        {
+          "id": "sinta_c4",
+          "text": "Dadah Sinta, semangat belajar!",
+          "nextNodeId": "sinta_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "sinta_ipas",
+      "npcId": "sinta_k4",
+      "speaker": "Sinta (Kelas 4)",
+      "javaGreeting": "Seru banget lho!",
+      "text": "Aku mencatat tinggi batang bayam dan jumlah daun kangkung setiap minggu. Nanti datanya dipakai untuk tugas IPAS kelas 4 biar belajar tidak cuma dari papan tulis!",
+      "choices": [
+        {
+          "id": "sinta_i1",
+          "text": "Nih, aku bawa hadiah kecil biar kamu makin semangat mencatat!",
+          "nextNodeId": "sinta_tutup",
+          "action": "gift_prompt",
+          "actionArg": "sinta_k4"
+        },
+        {
+          "id": "sinta_i2",
+          "text": "Ayo ke perpustakaan buat baca buku tanaman!",
+          "nextNodeId": "sinta_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "sinta_i3",
+          "text": "Kembali ngobrol yang lain yuk.",
+          "nextNodeId": "sinta_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "sinta_keluarga",
+      "npcId": "sinta_k4",
+      "speaker": "Sinta (Kelas 4)",
+      "javaGreeting": "Nggih, seru banget!",
+      "text": "Pak Kartono sering cerita soal aliran irigasi sawah, Bu Marni ngajarin cara menyiram yang hemat air, dan Dika suka ikut menyapu daun kering. Aku ingat betul {kenangan_terakhir} kemarin!",
+      "choices": [
+        {
+          "id": "sinta_f1",
+          "text": "Salam buat Pak Kartono, Bu Marni, dan Dika ya!",
+          "nextNodeId": "sinta_kegiatan",
+          "action": "npc_affinity",
+          "actionArg": "sinta_k4",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "sinta_k4"
+            }
+          ]
+        },
+        {
+          "id": "sinta_f2",
+          "text": "Kembali ke awal yuk.",
+          "nextNodeId": "sinta_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "sinta_kegiatan",
+      "npcId": "sinta_k4",
+      "speaker": "Sinta (Kelas 4)",
+      "javaGreeting": "Ayo bareng-bareng!",
+      "text": "Aku lagi latihan peran gadis petani buat drama dusun dan pengen kirim surat semangat ke teman kelas lain. Bantu aku yuk karena kita sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "sinta_g1",
+          "text": "Siap! Aku bantu latihan drama petani!",
+          "nextNodeId": "sinta_tutup",
+          "action": "drama_help",
+          "actionArg": "sinta_k4"
+        },
+        {
+          "id": "sinta_g2",
+          "text": "Kasih tahu dong ide isi surat buat teman.",
+          "nextNodeId": "sinta_tutup",
+          "action": "mail_hint",
+          "actionArg": "sinta_k4"
+        },
+        {
+          "id": "sinta_g3",
+          "text": "Matur nuwun ajakannya, Sinta!",
+          "nextNodeId": "sinta_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "sinta_tutup",
+      "npcId": "sinta_k4",
+      "speaker": "Sinta (Kelas 4)",
+      "javaGreeting": "Matur nuwun, teman!",
+      "text": "Sampai ketemu lagi di kebun sekolah saat istirahat waktu {waktu}. Jangan lupa jaga tanaman jangan diinjak, ya!",
+      "choices": [
+        {
+          "id": "sinta_x1",
+          "text": "Nggih, dadah Sinta!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dika_root",
+      "npcId": "dika_k2",
+      "speaker": "Dika (Kelas 2)",
+      "javaGreeting": "Sugeng enjang! Hai Kak!",
+      "text": "Halo! Namaku {nama_npc} dari keluarga {keluarga}! Sekarang waktu {waktu} dan cuacanya {cuaca}. Aku lagi {aktivitas}, tadi digandeng Ibu Bu Marni sementara Kak Sinta jalan sama Ayah Pak Kartono. Status kita {status_akrab} nih!",
+      "choices": [
+        {
+          "id": "dika_c1",
+          "text": "Dika suka main apa di lapangan selatan?",
+          "nextNodeId": "dika_main",
+          "action": "none"
+        },
+        {
+          "id": "dika_c2",
+          "text": "Seru nggak tinggal di gubuk sawah?",
+          "nextNodeId": "dika_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "dika_k2",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "dika_k2"
+            }
+          ]
+        },
+        {
+          "id": "dika_c3",
+          "text": "Mau kirim kartu surat atau main drama bareng?",
+          "nextNodeId": "dika_seru",
+          "action": "none"
+        },
+        {
+          "id": "dika_c4",
+          "text": "Dadah Dika, rajin belajar ya!",
+          "nextNodeId": "dika_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dika_main",
+      "npcId": "dika_k2",
+      "speaker": "Dika (Kelas 2)",
+      "javaGreeting": "Asyik banget!",
+      "text": "Aku suka lari kejar-kejaran dan hitung lompatan di lapangan selatan. Habis main aku rapikan sepatu di loker lalu jajan bakwan atau es teh biar nggak kepanasan pas cuaca {cuaca}.",
+      "choices": [
+        {
+          "id": "dika_m1",
+          "text": "Dika, mau aku kasih hadiah kecil kesukaanmu?",
+          "nextNodeId": "dika_tutup",
+          "action": "gift_prompt",
+          "actionArg": "dika_k2"
+        },
+        {
+          "id": "dika_m2",
+          "text": "Kembali ngobrol yuk.",
+          "nextNodeId": "dika_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dika_keluarga",
+      "npcId": "dika_k2",
+      "speaker": "Dika (Kelas 2)",
+      "javaGreeting": "Hehe, rame terus!",
+      "text": "Di rumah Sawah Besar, Pak Kartono suka bikin suling dari batang padi, Bu Marni masak sayur hangat, dan Kak Sinta nemenin aku belajar baca. Aku masih ingat {kenangan_terakhir}!",
+      "choices": [
+        {
+          "id": "dika_f1",
+          "text": "Hebat! Salam untuk seluruh keluarga {keluarga}!",
+          "nextNodeId": "dika_seru",
+          "action": "npc_affinity",
+          "actionArg": "dika_k2",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "dika_k2"
+            }
+          ]
+        },
+        {
+          "id": "dika_f2",
+          "text": "Dadah dulu ya, Dika.",
+          "nextNodeId": "dika_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dika_seru",
+      "npcId": "dika_k2",
+      "speaker": "Dika (Kelas 2)",
+      "javaGreeting": "Nggih, aku mau ikut!",
+      "text": "Nanti aku kebagian jadi anak ayam lucu di drama dusun, terus pengen belajar kirim surat pakai perangko buat teman. Bantu Dika ya karena kita sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "dika_s1",
+          "text": "Ayo aku bantu latihan kostum drama!",
+          "nextNodeId": "dika_tutup",
+          "action": "drama_help",
+          "actionArg": "dika_k2"
+        },
+        {
+          "id": "dika_s2",
+          "text": "Yuk cari tahu cara kirim surat ramah!",
+          "nextNodeId": "dika_tutup",
+          "action": "mail_hint",
+          "actionArg": "dika_k2"
+        },
+        {
+          "id": "dika_s3",
+          "text": "Matur nuwun ceritanya, Dika!",
+          "nextNodeId": "dika_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dika_tutup",
+      "npcId": "dika_k2",
+      "speaker": "Dika (Kelas 2)",
+      "javaGreeting": "Matur nuwun, Kak!",
+      "text": "Dadah! Kalau lewat dekat sawah waktu {waktu}, sapa aku sama Pak Kartono dan Bu Marni ya!",
+      "choices": [
+        {
+          "id": "dika_x1",
+          "text": "Nggih, dadah Dika!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_root",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Sugeng enjang, Monggo!",
+      "text": "Selamat datang di kawasan Balai Dusun pada waktu {waktu} yang {cuaca}. Saya {nama_npc} dari keluarga {keluarga}, sedang {aktivitas} bersama Bu Wulan dan Nando. Hubungan kita sekarang {status_akrab}!",
+      "choices": [
+        {
+          "id": "gunawan_c1",
+          "text": "Apa saja kegiatan warga di Balai Dusun Cimpon, Pak?",
+          "nextNodeId": "gunawan_balai",
+          "action": "quest_talk",
+          "actionArg": "kades_gunawan"
+        },
+        {
+          "id": "gunawan_c2",
+          "text": "Bagaimana kabar Bu Wulan dan Nando hari ini?",
+          "nextNodeId": "gunawan_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "kades_gunawan",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "kades_gunawan"
+            }
+          ]
+        },
+        {
+          "id": "gunawan_c3",
+          "text": "Ada pesan surat resmi atau info kotak pos warga?",
+          "nextNodeId": "gunawan_surat",
+          "action": "none"
+        },
+        {
+          "id": "gunawan_c4",
+          "text": "Bagaimana persiapan drama pentas dusun?",
+          "nextNodeId": "gunawan_drama",
+          "action": "none"
+        },
+        {
+          "id": "gunawan_c5",
+          "text": "Matur nuwun, Pak. Saya pamit dulu.",
+          "nextNodeId": "gunawan_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_balai",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Guyub rukun membangun dusun!",
+      "text": "Balai Dusun jadi pusat musyawarah warga, ronda malam, dan pengumuman kerja bakti. Sebagai pelajar SDN Cimpon, rajin belajar dan tertib di jalan raya adalah bukti cinta pada Dusun Cimpon meski cuaca {cuaca}.",
+      "choices": [
+        {
+          "id": "gunawan_b1",
+          "text": "Pak Gunawan, saya ingin memberi buah tangan kecil buat Bapak!",
+          "nextNodeId": "gunawan_tutup",
+          "action": "gift_prompt",
+          "actionArg": "kades_gunawan"
+        },
+        {
+          "id": "gunawan_b2",
+          "text": "Saya mau tanya kegiatan drama warga.",
+          "nextNodeId": "gunawan_drama",
+          "action": "none"
+        },
+        {
+          "id": "gunawan_b3",
+          "text": "Matur nuwun wejangannya, Pak!",
+          "nextNodeId": "gunawan_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_keluarga",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Alhamdulillah sehat lan rukun!",
+      "text": "Bu Wulan rajin mengelola administrasi PKK dan papan pengumuman di Balai Dusun, sementara Nando fokus belajar TKA/ASPD kelas 6. Bapak masih ingat kenangan terakhir kita: {kenangan_terakhir}.",
+      "choices": [
+        {
+          "id": "gunawan_f1",
+          "text": "Salam hormat untuk Bu Wulan dan semangat untuk Nando, Pak!",
+          "nextNodeId": "gunawan_balai",
+          "action": "npc_affinity",
+          "actionArg": "kades_gunawan",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "kades_gunawan"
+            }
+          ]
+        },
+        {
+          "id": "gunawan_f2",
+          "text": "Boleh saya titip hadiah kecil tanda terima kasih?",
+          "nextNodeId": "gunawan_tutup",
+          "action": "gift_prompt",
+          "actionArg": "kades_gunawan"
+        },
+        {
+          "id": "gunawan_f3",
+          "text": "Kembali ke awal, Pak.",
+          "nextNodeId": "gunawan_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_surat",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Surat sopan bikin seneng!",
+      "text": "Warga Cimpon terbiasa bertukar kabar lewat papan pengumuman dan kotak pos balai. Kirimlah pesan yang ramah dan jelas supaya penerima ikut tersenyum di waktu {waktu} ini.",
+      "choices": [
+        {
+          "id": "gunawan_s1",
+          "text": "Mohon petunjuk mengirim surat yang baik, Pak!",
+          "nextNodeId": "gunawan_tutup",
+          "action": "mail_hint",
+          "actionArg": "kades_gunawan"
+        },
+        {
+          "id": "gunawan_s2",
+          "text": "Kembali ngobrol yang lain, Pak.",
+          "nextNodeId": "gunawan_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_drama",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Semangat gotong royong!",
+      "text": "Pendopo Balai Dusun disiapkan untuk pentas drama anak dan warga. Karena kita sudah {status_akrab}, Bapak senang kalau kamu ikut membantu menyiapkan acara bersama Nando dan Bu Wulan!",
+      "choices": [
+        {
+          "id": "gunawan_d1",
+          "text": "Siap, Pak! Saya bantu persiapan drama di Balai Dusun!",
+          "nextNodeId": "gunawan_tutup",
+          "action": "drama_help",
+          "actionArg": "kades_gunawan"
+        },
+        {
+          "id": "gunawan_d2",
+          "text": "Saya mau tanya kegiatan warga lainnya.",
+          "nextNodeId": "gunawan_balai",
+          "action": "none"
+        },
+        {
+          "id": "gunawan_d3",
+          "text": "Matur nuwun, Pak Gunawan!",
+          "nextNodeId": "gunawan_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gunawan_tutup",
+      "npcId": "kades_gunawan",
+      "speaker": "Pak Gunawan (Kepala Dusun)",
+      "javaGreeting": "Matur nuwun sampun sapa!",
+      "text": "Jaga kebersihan jalan Jl. Samas Selatan dan hormati sesama warga, nggih. Semoga sukses ujianmu di SDN Cimpon!",
+      "choices": [
+        {
+          "id": "gunawan_x1",
+          "text": "Nggih, matur nuwun Pak Gunawan!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "wulan_root",
+      "npcId": "bu_wulan",
+      "speaker": "Bu Wulan (Sekretaris PKK)",
+      "javaGreeting": "Sugeng enjang, Monggo mampir!",
+      "text": "Halo Nak, saya {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} begini saya sedang {aktivitas} bersama Pak Gunawan dan Nando. Senang sekali kita sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "wulan_c1",
+          "text": "Apa pengumuman terbaru di papan Balai Dusun, Bu?",
+          "nextNodeId": "wulan_papan",
+          "action": "none"
+        },
+        {
+          "id": "wulan_c2",
+          "text": "Bagaimana kabar Pak Gunawan dan Nando?",
+          "nextNodeId": "wulan_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "bu_wulan",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "bu_wulan"
+            }
+          ]
+        },
+        {
+          "id": "wulan_c3",
+          "text": "Ada yang bisa saya bantu soal surat atau drama dusun?",
+          "nextNodeId": "wulan_bantu",
+          "action": "none"
+        },
+        {
+          "id": "wulan_c4",
+          "text": "Matur nuwun, Bu Wulan. Pamit dulu!",
+          "nextNodeId": "wulan_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "wulan_papan",
+      "npcId": "bu_wulan",
+      "speaker": "Bu Wulan (Sekretaris PKK)",
+      "javaGreeting": "Monggo dibaca pelan-pelan!",
+      "text": "Ibu baru menempel jadwal arisan PKK, kerja bakti lingkungan, dan lomba baca anak. Pastikan selalu membaca papan info dusun supaya tidak ketinggalan kabar positif saat cuaca {cuaca}.",
+      "choices": [
+        {
+          "id": "wulan_p1",
+          "text": "Bu Wulan, saya bawa bingkisan wedang uwuh hangat buat Ibu!",
+          "nextNodeId": "wulan_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_wulan"
+        },
+        {
+          "id": "wulan_p2",
+          "text": "Ada pesan soal drama warga juga?",
+          "nextNodeId": "wulan_bantu",
+          "action": "none"
+        },
+        {
+          "id": "wulan_p3",
+          "text": "Kembali ke awal, Bu.",
+          "nextNodeId": "wulan_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "wulan_keluarga",
+      "npcId": "bu_wulan",
+      "speaker": "Bu Wulan (Sekretaris PKK)",
+      "javaGreeting": "Alhamdulillah guyub!",
+      "text": "Pak Gunawan sibuk keliling menyapa warga Jl. Samas Selatan, sedangkan Nando giat latihan soal di teras utara. Ibu masih ingat betul {kenangan_terakhir} kemarin di dekat pendopo keluarga {keluarga}.",
+      "choices": [
+        {
+          "id": "wulan_f1",
+          "text": "Hebat sekali kekompakan keluarga Bu Wulan!",
+          "nextNodeId": "wulan_bantu",
+          "action": "npc_affinity",
+          "actionArg": "bu_wulan",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "bu_wulan"
+            }
+          ]
+        },
+        {
+          "id": "wulan_f2",
+          "text": "Boleh saya kasih hadiah kecil buat Ibu?",
+          "nextNodeId": "wulan_tutup",
+          "action": "gift_prompt",
+          "actionArg": "bu_wulan"
+        },
+        {
+          "id": "wulan_f3",
+          "text": "Kembali ke sapaan awal, Bu.",
+          "nextNodeId": "wulan_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "wulan_bantu",
+      "npcId": "bu_wulan",
+      "speaker": "Bu Wulan (Sekretaris PKK)",
+      "javaGreeting": "Matur nuwun bantuannya!",
+      "text": "Kalau kamu sempat, yuk belajar mengirim surat sopan lewat kotak pos atau bantu Ibu merapikan undangan drama pentas warga. Status kita yang {status_akrab} bikin semuanya terasa ringan!",
+      "choices": [
+        {
+          "id": "wulan_b1",
+          "text": "Saya minta petunjuk kirim surat undangan warga, Bu!",
+          "nextNodeId": "wulan_tutup",
+          "action": "mail_hint",
+          "actionArg": "bu_wulan"
+        },
+        {
+          "id": "wulan_b2",
+          "text": "Saya siap bantu persiapan panggung drama dusun!",
+          "nextNodeId": "wulan_tutup",
+          "action": "drama_help",
+          "actionArg": "bu_wulan"
+        },
+        {
+          "id": "wulan_b3",
+          "text": "Matur nuwun, Bu Wulan!",
+          "nextNodeId": "wulan_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "wulan_tutup",
+      "npcId": "bu_wulan",
+      "speaker": "Bu Wulan (Sekretaris PKK)",
+      "javaGreeting": "Matur nuwun sampun sapa!",
+      "text": "Salam hangat buat keluargamu di rumah. Hati-hati menyeberang di depan Balai Dusun pada waktu {waktu} ini, nggih!",
+      "choices": [
+        {
+          "id": "wulan_x1",
+          "text": "Nggih, matur nuwun Bu Wulan!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nando_root",
+      "npcId": "nando_k6",
+      "speaker": "Nando (Kelas 6)",
+      "javaGreeting": "Sugeng enjang, kawan!",
+      "text": "Hai! Aku {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} ini aku lagi {aktivitas}, tadi berangkat bareng Ayah Pak Gunawan dan pamit Ibu Bu Wulan. Kita kan sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "nando_c1",
+          "text": "Gimana persiapan TKA/ASPD kelas 6-mu?",
+          "nextNodeId": "nando_belajar",
+          "action": "none"
+        },
+        {
+          "id": "nando_c2",
+          "text": "Seru nggak jadi anak Kepala Dusun Cimpon?",
+          "nextNodeId": "nando_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "nando_k6",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "nando_k6"
+            }
+          ]
+        },
+        {
+          "id": "nando_c3",
+          "text": "Ada rencana kirim surat atau ikut drama dusun?",
+          "nextNodeId": "nando_aksi",
+          "action": "none"
+        },
+        {
+          "id": "nando_c4",
+          "text": "Aku lanjut dulu ya, semangat Nando!",
+          "nextNodeId": "nando_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nando_belajar",
+      "npcId": "nando_k6",
+      "speaker": "Nando (Kelas 6)",
+      "javaGreeting": "Gas latihan bareng!",
+      "text": "Aku suka latihan soal di papan turnamen dan duel kuis supaya terbiasa berpikir cepat tapi tenang. Habis belajar biasanya aku makan soto hangat di kantin.",
+      "choices": [
+        {
+          "id": "nando_b1",
+          "text": "Ayo buka menu Duel Kuis sekarang!",
+          "nextNodeId": "nando_tutup",
+          "action": "open_duel"
+        },
+        {
+          "id": "nando_b2",
+          "text": "Nando, aku punya hadiah kecil buat penyemangat ujianmu!",
+          "nextNodeId": "nando_tutup",
+          "action": "gift_prompt",
+          "actionArg": "nando_k6"
+        },
+        {
+          "id": "nando_b3",
+          "text": "Kembali ngobrol yuk.",
+          "nextNodeId": "nando_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nando_keluarga",
+      "npcId": "nando_k6",
+      "speaker": "Nando (Kelas 6)",
+      "javaGreeting": "Bangga tapi tetap rendah hati!",
+      "text": "Pak Gunawan selalu pesan biar aku ramah ke semua teman tanpa pilih-pilih, dan Bu Wulan rajin mengingatkan jadwal belajar serta doa. Aku ingat {kenangan_terakhir} kemarin bareng kamu!",
+      "choices": [
+        {
+          "id": "nando_f1",
+          "text": "Keren banget nasihat Pak Gunawan dan Bu Wulan!",
+          "nextNodeId": "nando_aksi",
+          "action": "npc_affinity",
+          "actionArg": "nando_k6",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "nando_k6"
+            }
+          ]
+        },
+        {
+          "id": "nando_f2",
+          "text": "Kembali ke awal yuk.",
+          "nextNodeId": "nando_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nando_aksi",
+      "npcId": "nando_k6",
+      "speaker": "Nando (Kelas 6)",
+      "javaGreeting": "Ayo kita kerjakan bareng!",
+      "text": "Karena kita sudah {status_akrab}, aku mau ajak kamu bantu jadi narator drama dusun dan kirim surat penyemangat buat teman kelas 6 lainnya!",
+      "choices": [
+        {
+          "id": "nando_a1",
+          "text": "Siap! Aku bantu latihan drama di pendopo!",
+          "nextNodeId": "nando_tutup",
+          "action": "drama_help",
+          "actionArg": "nando_k6"
+        },
+        {
+          "id": "nando_a2",
+          "text": "Oke, kasih petunjuk kirim surat semangatnya!",
+          "nextNodeId": "nando_tutup",
+          "action": "mail_hint",
+          "actionArg": "nando_k6"
+        },
+        {
+          "id": "nando_a3",
+          "text": "Matur nuwun, Nando!",
+          "nextNodeId": "nando_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nando_tutup",
+      "npcId": "nando_k6",
+      "speaker": "Nando (Kelas 6)",
+      "javaGreeting": "Matur nuwun, sukses ya!",
+      "text": "Sampai jumpa lagi di papan turnamen pada waktu {waktu} ini. Ayo sama-sama lulus dengan nilai terbaik!",
+      "choices": [
+        {
+          "id": "nando_x1",
+          "text": "Nggih, dadah Nando!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_root",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Sugeng enjang, semangat!",
+      "text": "Halo jagoan! Saya {nama_npc} dari keluarga {keluarga}. Waktu {waktu} saat cuaca {cuaca} begini saya sedang {aktivitas} bareng keluarga bersama Mbak Lilis dan Rere. Status kita {status_akrab} nih!",
+      "choices": [
+        {
+          "id": "danu_c1",
+          "text": "Tips main voli dan olahraga di taman apa, Kak?",
+          "nextNodeId": "danu_voli",
+          "action": "quest_talk",
+          "actionArg": "pelatih_voli"
+        },
+        {
+          "id": "danu_c2",
+          "text": "Bagaimana kabar Mbak Lilis dan Rere?",
+          "nextNodeId": "danu_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "pelatih_voli",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "pelatih_voli"
+            }
+          ]
+        },
+        {
+          "id": "danu_c3",
+          "text": "Ada undangan pertandingan atau surat warga?",
+          "nextNodeId": "danu_kabar",
+          "action": "none"
+        },
+        {
+          "id": "danu_c4",
+          "text": "Saya boleh bantu drama olahraga dusun?",
+          "nextNodeId": "danu_drama",
+          "action": "none"
+        },
+        {
+          "id": "danu_c5",
+          "text": "Matur nuwun, Kak Danu. Pamit dulu!",
+          "nextNodeId": "danu_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_voli",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Pemanasan dulu, nggih!",
+      "text": "Sebelum main voli atau ayunan, peregangan tangan dan kaki wajib biar tidak kram. Cek juga rantai ayunan dan selalu antre tertib saat cuaca {cuaca} ramai pengunjung.",
+      "choices": [
+        {
+          "id": "danu_v1",
+          "text": "Kak Danu, saya bawa camilan bakwan sayur kesukaan Kakak!",
+          "nextNodeId": "danu_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pelatih_voli"
+        },
+        {
+          "id": "danu_v2",
+          "text": "Saya mau lihat Turnamen Kuis sekolah juga!",
+          "nextNodeId": "danu_tutup",
+          "action": "open_tournament"
+        },
+        {
+          "id": "danu_v3",
+          "text": "Matur nuwun tips olahraganya, Kak!",
+          "nextNodeId": "danu_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_keluarga",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Kompak selalu!",
+      "text": "Pagi hari saya antar Rere ke gerbang SDN Cimpon, sementara Mbak Lilis membuka lapak jajanan sehat di dekat taman. Kakak masih ingat kenangan terakhir kita: {kenangan_terakhir}.",
+      "choices": [
+        {
+          "id": "danu_f1",
+          "text": "Salam sehat untuk Mbak Lilis dan Rere ya, Kak!",
+          "nextNodeId": "danu_drama",
+          "action": "npc_affinity",
+          "actionArg": "pelatih_voli",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "pelatih_voli"
+            }
+          ]
+        },
+        {
+          "id": "danu_f2",
+          "text": "Ada hadiah kecil buat Kak Danu nih.",
+          "nextNodeId": "danu_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pelatih_voli"
+        },
+        {
+          "id": "danu_f3",
+          "text": "Kembali ke sapaan awal, Kak.",
+          "nextNodeId": "danu_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_kabar",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Monggo sebarkan kabar sehat!",
+      "text": "Biar warga makin semangat berolahraga sore, kamu bisa kirim surat ajakan main voli ramah di papan informasi dusun pada waktu {waktu} ini.",
+      "choices": [
+        {
+          "id": "danu_k1",
+          "text": "Siap! Minta petunjuk kirim surat ajakan olahraga!",
+          "nextNodeId": "danu_tutup",
+          "action": "mail_hint",
+          "actionArg": "pelatih_voli"
+        },
+        {
+          "id": "danu_k2",
+          "text": "Kembali ngobrol yang lain, Kak.",
+          "nextNodeId": "danu_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_drama",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Mantap jiwa sportivitas!",
+      "text": "Di drama dusun nanti ada adegan persahabatan tim olahraga! Karena kita sudah {status_akrab}, bantu Kak Danu siapkan peluit dan bola buat latihan, yuk!",
+      "choices": [
+        {
+          "id": "danu_d1",
+          "text": "Ayo saya bantu adegan drama tim olahraga!",
+          "nextNodeId": "danu_tutup",
+          "action": "drama_help",
+          "actionArg": "pelatih_voli"
+        },
+        {
+          "id": "danu_d2",
+          "text": "Saya tanya tips voli tadi lagi.",
+          "nextNodeId": "danu_voli",
+          "action": "none"
+        },
+        {
+          "id": "danu_d3",
+          "text": "Matur nuwun, Kak Danu!",
+          "nextNodeId": "danu_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "danu_tutup",
+      "npcId": "pelatih_voli",
+      "speaker": "Kak Danu (Pelatih Voli)",
+      "javaGreeting": "Matur nuwun, tetap bugar!",
+      "text": "Jangan lupa minum air putih setelah bermain di Taman Bermain. Sampai ketemu sore nanti, nggih!",
+      "choices": [
+        {
+          "id": "danu_x1",
+          "text": "Nggih, matur nuwun Kak Danu!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "lilis_root",
+      "npcId": "mbak_lilis",
+      "speaker": "Mbak Lilis (Jajanan Taman)",
+      "javaGreeting": "Sugeng rawuh, monggo jajan!",
+      "text": "Halo Nak, saya {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} begini saya sedang {aktivitas} bersama keluarga Kak Danu dan Rere. Rasanya kita makin {status_akrab}!",
+      "choices": [
+        {
+          "id": "lilis_c1",
+          "text": "Minuman segar apa yang cocok pas cuaca begini, Mbak?",
+          "nextNodeId": "lilis_lapak",
+          "action": "none"
+        },
+        {
+          "id": "lilis_c2",
+          "text": "Bagaimana kabar Kak Danu dan Rere?",
+          "nextNodeId": "lilis_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "mbak_lilis",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "mbak_lilis"
+            }
+          ]
+        },
+        {
+          "id": "lilis_c3",
+          "text": "Ada yang perlu dibantu untuk surat atau drama taman?",
+          "nextNodeId": "lilis_bantu",
+          "action": "none"
+        },
+        {
+          "id": "lilis_c4",
+          "text": "Matur nuwun, Mbak Lilis. Pamit dulu!",
+          "nextNodeId": "lilis_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "lilis_lapak",
+      "npcId": "mbak_lilis",
+      "speaker": "Mbak Lilis (Jajanan Taman)",
+      "javaGreeting": "Segar lan higienis!",
+      "text": "Es dawet gula jawa dan air mineral bersih selalu laris habis olahraga. Jangan lupa buang gelasnya ke tempat sampah biar Taman Bermain tetap asri saat cuaca {cuaca}!",
+      "choices": [
+        {
+          "id": "lilis_l1",
+          "text": "Mbak Lilis, saya bawa hadiah kecil buat Mbak di lapak!",
+          "nextNodeId": "lilis_tutup",
+          "action": "gift_prompt",
+          "actionArg": "mbak_lilis"
+        },
+        {
+          "id": "lilis_l2",
+          "text": "Kembali ke awal, Mbak.",
+          "nextNodeId": "lilis_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "lilis_keluarga",
+      "npcId": "mbak_lilis",
+      "speaker": "Mbak Lilis (Jajanan Taman)",
+      "javaGreeting": "Alhamdulillah ceria selalu!",
+      "text": "Kak Danu hobi merapikan net voli sejak pagi, sedangkan Rere selalu ceria bercerita soal pelajaran tematiknya. Mbak masih ingat {kenangan_terakhir} bersama kamu kemarin!",
+      "choices": [
+        {
+          "id": "lilis_f1",
+          "text": "Senangnya lihat keluarga {keluarga} selalu hangat!",
+          "nextNodeId": "lilis_bantu",
+          "action": "npc_affinity",
+          "actionArg": "mbak_lilis",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "mbak_lilis"
+            }
+          ]
+        },
+        {
+          "id": "lilis_f2",
+          "text": "Ada buah tangan sederhana buat Mbak Lilis!",
+          "nextNodeId": "lilis_tutup",
+          "action": "gift_prompt",
+          "actionArg": "mbak_lilis"
+        },
+        {
+          "id": "lilis_f3",
+          "text": "Kembali ngobrol yang lain, Mbak.",
+          "nextNodeId": "lilis_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "lilis_bantu",
+      "npcId": "mbak_lilis",
+      "speaker": "Mbak Lilis (Jajanan Taman)",
+      "javaGreeting": "Matur nuwun ya, Nak!",
+      "text": "Karena kita sudah {status_akrab}, Mbak mau ajak kamu bantu bagikan pesan undangan lewat surat dusun atau bantu siapkan minuman pemain drama pentas anak!",
+      "choices": [
+        {
+          "id": "lilis_b1",
+          "text": "Saya mau minta petunjuk kirim surat undangan!",
+          "nextNodeId": "lilis_tutup",
+          "action": "mail_hint",
+          "actionArg": "mbak_lilis"
+        },
+        {
+          "id": "lilis_b2",
+          "text": "Siap! Saya bantu bagian konsumsi drama dusun!",
+          "nextNodeId": "lilis_tutup",
+          "action": "drama_help",
+          "actionArg": "mbak_lilis"
+        },
+        {
+          "id": "lilis_b3",
+          "text": "Matur nuwun, Mbak Lilis!",
+          "nextNodeId": "lilis_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "lilis_tutup",
+      "npcId": "mbak_lilis",
+      "speaker": "Mbak Lilis (Jajanan Taman)",
+      "javaGreeting": "Matur nuwun sampun mampir!",
+      "text": "Kalau main di dekat Taman Bermain waktu {waktu} nanti, mampir menyapa ya. Jaga kesehatan selalu!",
+      "choices": [
+        {
+          "id": "lilis_x1",
+          "text": "Nggih, matur nuwun Mbak Lilis!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "rere_root",
+      "npcId": "rere_k3",
+      "speaker": "Rere (Kelas 3)",
+      "javaGreeting": "Sugeng enjang! Hai!",
+      "text": "Hai teman! Namaku {nama_npc} dari keluarga {keluarga}. Waktu {waktu} saat cuaca {cuaca} ini aku lagi {aktivitas}, tadi berangkat bareng Ayah Kak Danu dan pamit Ibu Mbak Lilis! Kita sudah {status_akrab} ya!",
+      "choices": [
+        {
+          "id": "rere_c1",
+          "text": "Permainan lempar tangkapmu seru nggak?",
+          "nextNodeId": "rere_main",
+          "action": "none"
+        },
+        {
+          "id": "rere_c2",
+          "text": "Enak ya punya rumah dekat Taman Bermain?",
+          "nextNodeId": "rere_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "rere_k3",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "rere_k3"
+            }
+          ]
+        },
+        {
+          "id": "rere_c3",
+          "text": "Aku boleh bantu drama atau kirim surat buat kamu?",
+          "nextNodeId": "rere_seru",
+          "action": "none"
+        },
+        {
+          "id": "rere_c4",
+          "text": "Dadah Rere, aku lanjut dulu!",
+          "nextNodeId": "rere_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "rere_main",
+      "npcId": "rere_k3",
+      "speaker": "Rere (Kelas 3)",
+      "javaGreeting": "Seru sekali!",
+      "text": "Latihan lempar tangkap melatih fokus mata dan tangan! Habis olahraga aku suka jajan cilok dan susu di kantin Bu Sari sebelum belajar tematik lagi.",
+      "choices": [
+        {
+          "id": "rere_m1",
+          "text": "Rere, aku punya geplak atau hadiah kecil buat kamu!",
+          "nextNodeId": "rere_tutup",
+          "action": "gift_prompt",
+          "actionArg": "rere_k3"
+        },
+        {
+          "id": "rere_m2",
+          "text": "Kembali ngobrol yuk.",
+          "nextNodeId": "rere_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "rere_keluarga",
+      "npcId": "rere_k3",
+      "speaker": "Rere (Kelas 3)",
+      "javaGreeting": "Nggih, seru banget!",
+      "text": "Kak Danu selalu ngajarin cara main sportif, dan Mbak Lilis suka bikin es dawet enak pas panas. Aku masih ingat banget {kenangan_terakhir} kemarin!",
+      "choices": [
+        {
+          "id": "rere_f1",
+          "text": "Salam manis buat Kak Danu dan Mbak Lilis ya!",
+          "nextNodeId": "rere_seru",
+          "action": "npc_affinity",
+          "actionArg": "rere_k3",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "rere_k3"
+            }
+          ]
+        },
+        {
+          "id": "rere_f2",
+          "text": "Kembali ke awal yuk.",
+          "nextNodeId": "rere_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "rere_seru",
+      "npcId": "rere_k3",
+      "speaker": "Rere (Kelas 3)",
+      "javaGreeting": "Hore! Ayo main bareng!",
+      "text": "Kita sudah {status_akrab}, jadi aku mau ajak kamu latihan dialog drama taman dan kirim surat persahabatan lewat kotak pos sekolah!",
+      "choices": [
+        {
+          "id": "rere_s1",
+          "text": "Ayo aku bantu latihan dialog drama!",
+          "nextNodeId": "rere_tutup",
+          "action": "drama_help",
+          "actionArg": "rere_k3"
+        },
+        {
+          "id": "rere_s2",
+          "text": "Yuk cari ide surat persahabatan!",
+          "nextNodeId": "rere_tutup",
+          "action": "mail_hint",
+          "actionArg": "rere_k3"
+        },
+        {
+          "id": "rere_s3",
+          "text": "Matur nuwun, Rere!",
+          "nextNodeId": "rere_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "rere_tutup",
+      "npcId": "rere_k3",
+      "speaker": "Rere (Kelas 3)",
+      "javaGreeting": "Matur nuwun, dadah!",
+      "text": "Sampai jumpa di ayunan Taman Bermain sore nanti waktu {waktu}, ya!",
+      "choices": [
+        {
+          "id": "rere_x1",
+          "text": "Nggih, dadah Rere!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_root",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Sugeng enjang, monggo!",
+      "text": "Selamat datang di Koperasi Sekolah pada waktu {waktu} yang {cuaca}. Saya {nama_npc} dari keluarga {keluarga}, sedang {aktivitas} bersama Pak Eko dan Gilang. Hubungan kita sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "yanti_c1",
+          "text": "Alat tulis apa yang tersedia di koperasi, Bu?",
+          "nextNodeId": "yanti_toko",
+          "action": "quest_talk",
+          "actionArg": "penjaga_koperasi"
+        },
+        {
+          "id": "yanti_c2",
+          "text": "Bagaimana kabar Pak Eko dan Gilang hari ini?",
+          "nextNodeId": "yanti_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "penjaga_koperasi",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "penjaga_koperasi"
+            }
+          ]
+        },
+        {
+          "id": "yanti_c3",
+          "text": "Ada amplop surat atau info kotak pos dusun?",
+          "nextNodeId": "yanti_surat",
+          "action": "none"
+        },
+        {
+          "id": "yanti_c4",
+          "text": "Boleh saya bantu perlengkapan drama dusun?",
+          "nextNodeId": "yanti_drama",
+          "action": "none"
+        },
+        {
+          "id": "yanti_c5",
+          "text": "Matur nuwun, Bu Yanti. Pamit dulu!",
+          "nextNodeId": "yanti_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_toko",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Lengkap dan rapi, Nak!",
+      "text": "Koperasi menyediakan pensil, pulpen gel, penggaris, dan buku catatan batik hasil pasokan Pak Eko. Belajar jujur membayar dan antre tertib itu kebiasaan hebat meski cuaca {cuaca}.",
+      "choices": [
+        {
+          "id": "yanti_tk1",
+          "text": "Bu Yanti, saya mau kasih hadiah kecil buat Ibu di koperasi!",
+          "nextNodeId": "yanti_tutup",
+          "action": "gift_prompt",
+          "actionArg": "penjaga_koperasi"
+        },
+        {
+          "id": "yanti_tk2",
+          "text": "Saya mau mampir ke rak buku perpustakaan juga!",
+          "nextNodeId": "yanti_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "yanti_tk3",
+          "text": "Matur nuwun infonya, Bu!",
+          "nextNodeId": "yanti_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_keluarga",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Alhamdulillah lancar semua!",
+      "text": "Pak Eko telaten mengambil stok buku tambahan, sedangkan Gilang kelas 5 rajin membantu membawa kotak pensil sebelum masuk kelas. Ibu masih ingat {kenangan_terakhir} kemarin di depan gerbang.",
+      "choices": [
+        {
+          "id": "yanti_f1",
+          "text": "Rajin sekali Pak Eko dan Gilang ya, Bu!",
+          "nextNodeId": "yanti_drama",
+          "action": "npc_affinity",
+          "actionArg": "penjaga_koperasi",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "penjaga_koperasi"
+            }
+          ]
+        },
+        {
+          "id": "yanti_f2",
+          "text": "Ada buah tangan kecil untuk Bu Yanti!",
+          "nextNodeId": "yanti_tutup",
+          "action": "gift_prompt",
+          "actionArg": "penjaga_koperasi"
+        },
+        {
+          "id": "yanti_f3",
+          "text": "Kembali ke awal, Bu.",
+          "nextNodeId": "yanti_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_surat",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Nggih, amplop tersedia!",
+      "text": "Banyak siswa suka menulis surat ucapan terima kasih untuk guru dan teman pakai kertas rapi dari koperasi. Jangan lupa tulis nama pengirim dengan jelas pada waktu {waktu} ini, ya.",
+      "choices": [
+        {
+          "id": "yanti_s1",
+          "text": "Mohon petunjuk kirim surat lewat kotak pos, Bu!",
+          "nextNodeId": "yanti_tutup",
+          "action": "mail_hint",
+          "actionArg": "penjaga_koperasi"
+        },
+        {
+          "id": "yanti_s2",
+          "text": "Kembali ngobrol yang lain, Bu.",
+          "nextNodeId": "yanti_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_drama",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Kreatif lan kompak!",
+      "text": "Koperasi siap meminjamkan kertas karton warna dan spidol buat papan judul drama dusun. Karena kita sudah {status_akrab}, ayo bantu Ibu rapikan perlengkapannya!",
+      "choices": [
+        {
+          "id": "yanti_d1",
+          "text": "Siap! Saya bantu buat papan properti drama!",
+          "nextNodeId": "yanti_tutup",
+          "action": "drama_help",
+          "actionArg": "penjaga_koperasi"
+        },
+        {
+          "id": "yanti_d2",
+          "text": "Saya tanya alat tulis koperasi tadi.",
+          "nextNodeId": "yanti_toko",
+          "action": "none"
+        },
+        {
+          "id": "yanti_d3",
+          "text": "Matur nuwun, Bu Yanti!",
+          "nextNodeId": "yanti_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "yanti_tutup",
+      "npcId": "penjaga_koperasi",
+      "speaker": "Bu Yanti (Koperasi Sekolah)",
+      "javaGreeting": "Matur nuwun sampun mampir!",
+      "text": "Jaga baik-baik pensil dan buku catatanmu supaya awet dipakai sampai ujian. Selamat belajar!",
+      "choices": [
+        {
+          "id": "yanti_x1",
+          "text": "Nggih, matur nuwun Bu Yanti!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "eko_root",
+      "npcId": "pak_eko",
+      "speaker": "Pak Eko (Pemasok Koperasi)",
+      "javaGreeting": "Sugeng enjang, Monggo!",
+      "text": "Halo Nak, saya {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} ini saya sedang {aktivitas} agar booth koperasi Bu Yanti dan kebutuhan belajar Gilang selalu lengkap. Status kita {status_akrab}!",
+      "choices": [
+        {
+          "id": "eko_c1",
+          "text": "Pak Eko membawa kiriman buku dari mana saja?",
+          "nextNodeId": "eko_pasok",
+          "action": "none"
+        },
+        {
+          "id": "eko_c2",
+          "text": "Bagaimana kabar Bu Yanti dan Gilang?",
+          "nextNodeId": "eko_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "pak_eko",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "pak_eko"
+            }
+          ]
+        },
+        {
+          "id": "eko_c3",
+          "text": "Ada yang bisa dibantu soal surat atau drama sekolah?",
+          "nextNodeId": "eko_bantu",
+          "action": "none"
+        },
+        {
+          "id": "eko_c4",
+          "text": "Matur nuwun, Pak Eko. Selamat bekerja!",
+          "nextNodeId": "eko_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "eko_pasok",
+      "npcId": "pak_eko",
+      "speaker": "Pak Eko (Pemasok Koperasi)",
+      "javaGreeting": "Selalu tepat waktu!",
+      "text": "Bapak mengambil pesanan buku dan kamus Jawa mini di Toko Putra lalu mengantarnya ke gerbang depan SD. Kalau cuaca {cuaca}, kardus buku selalu Bapak bungkus rapi supaya tidak lembap.",
+      "choices": [
+        {
+          "id": "eko_p1",
+          "text": "Pak Eko, saya mau beri hadiah kecil buat Bapak!",
+          "nextNodeId": "eko_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pak_eko"
+        },
+        {
+          "id": "eko_p2",
+          "text": "Kembali ke awal, Pak.",
+          "nextNodeId": "eko_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "eko_keluarga",
+      "npcId": "pak_eko",
+      "speaker": "Pak Eko (Pemasok Koperasi)",
+      "javaGreeting": "Alhamdulillah guyub!",
+      "text": "Bu Yanti sabar melayani antrean istirahat siswa di koperasi, sedangkan Gilang senang membantu perpustakaan dan belajar matematika. Bapak masih ingat {kenangan_terakhir} bersama kamu!",
+      "choices": [
+        {
+          "id": "eko_f1",
+          "text": "Hebat sekali kerja sama keluarga {keluarga}!",
+          "nextNodeId": "eko_bantu",
+          "action": "npc_affinity",
+          "actionArg": "pak_eko",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "pak_eko"
+            }
+          ]
+        },
+        {
+          "id": "eko_f2",
+          "text": "Nih, ada oleh-oleh sederhana untuk Pak Eko.",
+          "nextNodeId": "eko_tutup",
+          "action": "gift_prompt",
+          "actionArg": "pak_eko"
+        },
+        {
+          "id": "eko_f3",
+          "text": "Kembali ngobrol yang lain, Pak.",
+          "nextNodeId": "eko_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "eko_bantu",
+      "npcId": "pak_eko",
+      "speaker": "Pak Eko (Pemasok Koperasi)",
+      "javaGreeting": "Wah, matur nuwun!",
+      "text": "Karena kita sudah {status_akrab}, Bapak senang kalau kamu mau belajar kirim pesan ramah ke teman lewat surat atau membantu memindahkan kotak properti drama dusun!",
+      "choices": [
+        {
+          "id": "eko_b1",
+          "text": "Boleh minta petunjuk kirim surat warga, Pak?",
+          "nextNodeId": "eko_tutup",
+          "action": "mail_hint",
+          "actionArg": "pak_eko"
+        },
+        {
+          "id": "eko_b2",
+          "text": "Siap, saya bantu angkat properti drama ringan!",
+          "nextNodeId": "eko_tutup",
+          "action": "drama_help",
+          "actionArg": "pak_eko"
+        },
+        {
+          "id": "eko_b3",
+          "text": "Matur nuwun, Pak Eko!",
+          "nextNodeId": "eko_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "eko_tutup",
+      "npcId": "pak_eko",
+      "speaker": "Pak Eko (Pemasok Koperasi)",
+      "javaGreeting": "Matur nuwun, ati-ati!",
+      "text": "Rajin membaca dan mencatat ya, supaya ilmu makin menempel. Hati-hati di jalan depan SD pada waktu {waktu} ini!",
+      "choices": [
+        {
+          "id": "eko_x1",
+          "text": "Nggih, matur nuwun Pak Eko!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gilang_root",
+      "npcId": "gilang_k5",
+      "speaker": "Gilang (Kelas 5)",
+      "javaGreeting": "Sugeng enjang, teman!",
+      "text": "Hai! Aku {nama_npc} dari keluarga {keluarga}. Waktu {waktu} saat cuaca {cuaca} begini aku lagi {aktivitas}, habis bantu Ibu Bu Yanti dan lihat Ayah Pak Eko menata kiriman buku. Kita kan sudah {status_akrab}!",
+      "choices": [
+        {
+          "id": "gilang_c1",
+          "text": "Asyik nggak bantu mencatat peminjaman buku perpus?",
+          "nextNodeId": "gilang_perpus",
+          "action": "none"
+        },
+        {
+          "id": "gilang_c2",
+          "text": "Enak ya bisa bantu orang tua di koperasi?",
+          "nextNodeId": "gilang_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "gilang_k5",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "gilang_k5"
+            }
+          ]
+        },
+        {
+          "id": "gilang_c3",
+          "text": "Ayo bantu persiapan drama atau kirim surat!",
+          "nextNodeId": "gilang_aksi",
+          "action": "none"
+        },
+        {
+          "id": "gilang_c4",
+          "text": "Aku pamit dulu ya, Gilang!",
+          "nextNodeId": "gilang_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gilang_perpus",
+      "npcId": "gilang_k5",
+      "speaker": "Gilang (Kelas 5)",
+      "javaGreeting": "Seru banget!",
+      "text": "Aku belajar rapi menulis tanggal pinjam dan menjaga buku agar tidak terlipat. Pelajaran favoritku Matematika dan Bahasa Inggris, terus habis itu jajan susu cokelat di kantin.",
+      "choices": [
+        {
+          "id": "gilang_p1",
+          "text": "Yuk buka rak buku Perpustakaan Tunas Ilmu!",
+          "nextNodeId": "gilang_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "gilang_p2",
+          "text": "Gilang, aku bawa pulpen gel atau hadiah kecil buat kamu!",
+          "nextNodeId": "gilang_tutup",
+          "action": "gift_prompt",
+          "actionArg": "gilang_k5"
+        },
+        {
+          "id": "gilang_p3",
+          "text": "Kembali ngobrol yuk.",
+          "nextNodeId": "gilang_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gilang_keluarga",
+      "npcId": "gilang_k5",
+      "speaker": "Gilang (Kelas 5)",
+      "javaGreeting": "Nggih, senang bisa bantu!",
+      "text": "Pak Eko selalu cerita soal toko buku di luar desa, dan Bu Yanti ngajarin cara menghitung kembalian dengan jujur. Aku masih ingat banget {kenangan_terakhir} kemarin!",
+      "choices": [
+        {
+          "id": "gilang_f1",
+          "text": "Salam hangat untuk Pak Eko dan Bu Yanti ya!",
+          "nextNodeId": "gilang_aksi",
+          "action": "npc_affinity",
+          "actionArg": "gilang_k5",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "gilang_k5"
+            }
+          ]
+        },
+        {
+          "id": "gilang_f2",
+          "text": "Kembali ke awal yuk.",
+          "nextNodeId": "gilang_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gilang_aksi",
+      "npcId": "gilang_k5",
+      "speaker": "Gilang (Kelas 5)",
+      "javaGreeting": "Gas, seru banget!",
+      "text": "Kita sudah {status_akrab}! Mau bantu jadi penulis naskah kecil drama dusun atau belajar kirim surat pakai amplop rapi?",
+      "choices": [
+        {
+          "id": "gilang_a1",
+          "text": "Siap! Aku bantu naskah drama dusun!",
+          "nextNodeId": "gilang_tutup",
+          "action": "drama_help",
+          "actionArg": "gilang_k5"
+        },
+        {
+          "id": "gilang_a2",
+          "text": "Kasih petunjuk kirim surat yang rapi dong!",
+          "nextNodeId": "gilang_tutup",
+          "action": "mail_hint",
+          "actionArg": "gilang_k5"
+        },
+        {
+          "id": "gilang_a3",
+          "text": "Matur nuwun, Gilang!",
+          "nextNodeId": "gilang_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "gilang_tutup",
+      "npcId": "gilang_k5",
+      "speaker": "Gilang (Kelas 5)",
+      "javaGreeting": "Matur nuwun, kawan!",
+      "text": "Jangan lupa kembalikan buku perpustakaan tepat waktu ya. Sampai jumpa di waktu {waktu} nanti!",
+      "choices": [
+        {
+          "id": "gilang_x1",
+          "text": "Nggih, dadah Gilang!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_root",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Sugeng enjang, salam literasi!",
+      "text": "Halo pembaca cilik! Saya {nama_npc} dari keluarga {keluarga}, sedang {aktivitas} pada waktu {waktu} yang {cuaca} bersama Mbak Dewi dan Tio. Status pertemanan kita sekarang {status_akrab}!",
+      "choices": [
+        {
+          "id": "raka_c1",
+          "text": "Berita apa yang sedang diliput Warta Cimpon hari ini?",
+          "nextNodeId": "raka_berita",
+          "action": "quest_talk",
+          "actionArg": "wartawan_raka"
+        },
+        {
+          "id": "raka_c2",
+          "text": "Bagaimana kabar Mbak Dewi dan Tio?",
+          "nextNodeId": "raka_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "wartawan_raka",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "wartawan_raka"
+            }
+          ]
+        },
+        {
+          "id": "raka_c3",
+          "text": "Bagaimana cara mengirim surat pembaca ke buletin?",
+          "nextNodeId": "raka_surat",
+          "action": "none"
+        },
+        {
+          "id": "raka_c4",
+          "text": "Ada liputan khusus drama dusun?",
+          "nextNodeId": "raka_drama",
+          "action": "none"
+        },
+        {
+          "id": "raka_c5",
+          "text": "Matur nuwun, Mas Raka. Pamit dulu!",
+          "nextNodeId": "raka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_berita",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Kabar jujur lan positif!",
+      "text": "Hari ini Mas meliput semangat warga di Jl. Samas, suasana turnamen SDN Cimpon, dan antusiasme pembaca muda. Ingat, berita yang baik itu santun, jelas, dan sudah dicek kebenarannya meski cuaca {cuaca} berubah-ubah.",
+      "choices": [
+        {
+          "id": "raka_b1",
+          "text": "Mas Raka, saya bawa mie lethek atau bingkisan kecil buat Mas!",
+          "nextNodeId": "raka_tutup",
+          "action": "gift_prompt",
+          "actionArg": "wartawan_raka"
+        },
+        {
+          "id": "raka_b2",
+          "text": "Saya mau lihat info papan Turnamen Kuis sekolah!",
+          "nextNodeId": "raka_tutup",
+          "action": "open_tournament"
+        },
+        {
+          "id": "raka_b3",
+          "text": "Matur nuwun tips menulisnya, Mas!",
+          "nextNodeId": "raka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_keluarga",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Alhamdulillah kompak selalu!",
+      "text": "Mbak Dewi jago memotret momen hangat dusun dan menata mading, sementara Tio kelas 1 makin pintar membaca huruf dan komik anak. Mas masih ingat {kenangan_terakhir} kemarin di dekat papan Warta Cimpon!",
+      "choices": [
+        {
+          "id": "raka_f1",
+          "text": "Salam semangat buat Mbak Dewi dan Tio ya, Mas!",
+          "nextNodeId": "raka_drama",
+          "action": "npc_affinity",
+          "actionArg": "wartawan_raka",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "wartawan_raka"
+            }
+          ]
+        },
+        {
+          "id": "raka_f2",
+          "text": "Ada hadiah kecil tanda terima kasih untuk Mas Raka!",
+          "nextNodeId": "raka_tutup",
+          "action": "gift_prompt",
+          "actionArg": "wartawan_raka"
+        },
+        {
+          "id": "raka_f3",
+          "text": "Kembali ke awal, Mas.",
+          "nextNodeId": "raka_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_surat",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Monggo kirim tulisanmu!",
+      "text": "Redaksi Warta Cimpon senang menerima surat pembaca dari siswa SDN Cimpon! Tulis cerita baik tentang dusun atau ucapan semangat belajar pada waktu {waktu} ini.",
+      "choices": [
+        {
+          "id": "raka_s1",
+          "text": "Minta petunjuk mengirim surat pembaca ke kotak pos!",
+          "nextNodeId": "raka_tutup",
+          "action": "mail_hint",
+          "actionArg": "wartawan_raka"
+        },
+        {
+          "id": "raka_s2",
+          "text": "Kembali ngobrol yang lain, Mas.",
+          "nextNodeId": "raka_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_drama",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Ayo kita liput bareng!",
+      "text": "Karena kita sudah {status_akrab}, Mas mau ajak kamu membantu liputan dan latihan drama panggung dusun. Pasti seru jadi cerita halaman utama Warta Cimpon!",
+      "choices": [
+        {
+          "id": "raka_d1",
+          "text": "Siap, Mas! Saya bantu acara drama dusun!",
+          "nextNodeId": "raka_tutup",
+          "action": "drama_help",
+          "actionArg": "wartawan_raka"
+        },
+        {
+          "id": "raka_d2",
+          "text": "Saya mau tanya berita hari ini lagi.",
+          "nextNodeId": "raka_berita",
+          "action": "none"
+        },
+        {
+          "id": "raka_d3",
+          "text": "Matur nuwun, Mas Raka!",
+          "nextNodeId": "raka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "raka_tutup",
+      "npcId": "wartawan_raka",
+      "speaker": "Mas Raka (Warta Cimpon)",
+      "javaGreeting": "Matur nuwun sampun sapa!",
+      "text": "Jangan lupa baca papan Warta Cimpon di Balai Dusun biar makin tahu kabar kampung kita. Salam literasi!",
+      "choices": [
+        {
+          "id": "raka_x1",
+          "text": "Nggih, matur nuwun Mas Raka!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dewi_root",
+      "npcId": "mbak_dewi",
+      "speaker": "Mbak Dewi (Editor Mading)",
+      "javaGreeting": "Sugeng enjang, Monggo mampir!",
+      "text": "Halo Nak, saya {nama_npc} dari keluarga {keluarga}. Waktu {waktu} dengan cuaca {cuaca} begini saya sedang {aktivitas} bersama Mas Raka dan Tio. Wah, kita sudah {status_akrab} nih!",
+      "choices": [
+        {
+          "id": "dewi_c1",
+          "text": "Foto apa yang paling bagus buat edisi mading pagi ini?",
+          "nextNodeId": "dewi_mading",
+          "action": "none"
+        },
+        {
+          "id": "dewi_c2",
+          "text": "Bagaimana kabar Mas Raka dan Tio?",
+          "nextNodeId": "dewi_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "mbak_dewi",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "mbak_dewi"
+            }
+          ]
+        },
+        {
+          "id": "dewi_c3",
+          "text": "Ada yang bisa dibantu soal surat atau drama dusun?",
+          "nextNodeId": "dewi_bantu",
+          "action": "none"
+        },
+        {
+          "id": "dewi_c4",
+          "text": "Matur nuwun, Mbak Dewi. Pamit dulu!",
+          "nextNodeId": "dewi_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dewi_mading",
+      "npcId": "mbak_dewi",
+      "speaker": "Mbak Dewi (Editor Mading)",
+      "javaGreeting": "Estetik lan informatif!",
+      "text": "Mbak suka memotret kegiatan warga di Jl. Samas Selatan dan senyum pemancing di kolam selatan. Saat cuaca {cuaca}, cahaya pagi bikin warna papan mading terlihat ceria dan mudah dibaca.",
+      "choices": [
+        {
+          "id": "dewi_m1",
+          "text": "Mbak Dewi, saya bawa melati atau hadiah kecil buat Mbak!",
+          "nextNodeId": "dewi_tutup",
+          "action": "gift_prompt",
+          "actionArg": "mbak_dewi"
+        },
+        {
+          "id": "dewi_m2",
+          "text": "Kembali ke awal, Mbak.",
+          "nextNodeId": "dewi_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dewi_keluarga",
+      "npcId": "mbak_dewi",
+      "speaker": "Mbak Dewi (Editor Mading)",
+      "javaGreeting": "Alhamdulillah saling dukung!",
+      "text": "Mas Raka semangat mewawancarai warga sampai sekolah, sedangkan Tio selalu senang melihat foto baru yang ditempel di papan. Mbak masih ingat {kenangan_terakhir} kemarin bersama kamu!",
+      "choices": [
+        {
+          "id": "dewi_f1",
+          "text": "Seru sekali keluarga jurnalis {keluarga}!",
+          "nextNodeId": "dewi_bantu",
+          "action": "npc_affinity",
+          "actionArg": "mbak_dewi",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "mbak_dewi"
+            }
+          ]
+        },
+        {
+          "id": "dewi_f2",
+          "text": "Ada buah tangan sederhana buat Mbak Dewi!",
+          "nextNodeId": "dewi_tutup",
+          "action": "gift_prompt",
+          "actionArg": "mbak_dewi"
+        },
+        {
+          "id": "dewi_f3",
+          "text": "Kembali ngobrol yang lain, Mbak.",
+          "nextNodeId": "dewi_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dewi_bantu",
+      "npcId": "mbak_dewi",
+      "speaker": "Mbak Dewi (Editor Mading)",
+      "javaGreeting": "Wah, matur nuwun ya!",
+      "text": "Karena kita sudah {status_akrab}, yuk kirim surat cerita pendek buat rubrik mading atau bantu Mbak menata foto dokumentasi drama pentas anak!",
+      "choices": [
+        {
+          "id": "dewi_b1",
+          "text": "Saya mau petunjuk kirim surat cerita ke mading!",
+          "nextNodeId": "dewi_tutup",
+          "action": "mail_hint",
+          "actionArg": "mbak_dewi"
+        },
+        {
+          "id": "dewi_b2",
+          "text": "Siap! Saya bantu penataan foto drama dusun!",
+          "nextNodeId": "dewi_tutup",
+          "action": "drama_help",
+          "actionArg": "mbak_dewi"
+        },
+        {
+          "id": "dewi_b3",
+          "text": "Matur nuwun, Mbak Dewi!",
+          "nextNodeId": "dewi_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "dewi_tutup",
+      "npcId": "mbak_dewi",
+      "speaker": "Mbak Dewi (Editor Mading)",
+      "javaGreeting": "Matur nuwun sampun sapa!",
+      "text": "Terus berkarya dan gemar membaca ya, Nak. Sampai jumpa di papan Warta Cimpon pada waktu {waktu} nanti!",
+      "choices": [
+        {
+          "id": "dewi_x1",
+          "text": "Nggih, matur nuwun Mbak Dewi!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "tio_root",
+      "npcId": "tio_k1",
+      "speaker": "Tio (Kelas 1)",
+      "javaGreeting": "Sugeng enjang! Hai Kak!",
+      "text": "Halo! Namaku {nama_npc} dari keluarga {keluarga}! Sekarang waktu {waktu} dan cuacanya {cuaca}. Aku lagi {aktivitas}, tadi digandeng Mas Raka berangkat dari papan Warta Cimpon dan pamit Mbak Dewi! Status kita {status_akrab} nih!",
+      "choices": [
+        {
+          "id": "tio_c1",
+          "text": "Komik anak apa yang lagi Tio baca hari ini?",
+          "nextNodeId": "tio_baca",
+          "action": "none"
+        },
+        {
+          "id": "tio_c2",
+          "text": "Seru nggak punya ayah-ibu wartawan dusun?",
+          "nextNodeId": "tio_keluarga",
+          "action": "npc_affinity",
+          "actionArg": "tio_k1",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "tio_k1"
+            }
+          ]
+        },
+        {
+          "id": "tio_c3",
+          "text": "Tio mau kirim surat gambar atau ikut drama?",
+          "nextNodeId": "tio_seru",
+          "action": "none"
+        },
+        {
+          "id": "tio_c4",
+          "text": "Dadah Tio, rajin belajar ya!",
+          "nextNodeId": "tio_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "tio_baca",
+      "npcId": "tio_k1",
+      "speaker": "Tio (Kelas 1)",
+      "javaGreeting": "Gambarnya lucu banget!",
+      "text": "Aku suka membaca huruf besar di komik anak depan perpustakaan. Habis itu aku jajan roti dan susu di kantin lalu rapikan tas di dekat loker depan.",
+      "choices": [
+        {
+          "id": "tio_b1",
+          "text": "Tio, aku punya pensil kayu atau hadiah kecil buat kamu!",
+          "nextNodeId": "tio_tutup",
+          "action": "gift_prompt",
+          "actionArg": "tio_k1"
+        },
+        {
+          "id": "tio_b2",
+          "text": "Ayo buka rak buku Perpustakaan Tunas Ilmu!",
+          "nextNodeId": "tio_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "tio_b3",
+          "text": "Kembali ngobrol yuk.",
+          "nextNodeId": "tio_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "tio_keluarga",
+      "npcId": "tio_k1",
+      "speaker": "Tio (Kelas 1)",
+      "javaGreeting": "Hehe, bangga dong!",
+      "text": "Mas Raka suka ngajarin aku menulis huruf pakai pensil kayu, dan Mbak Dewi bikin papan berita warna-warni! Aku masih ingat banget {kenangan_terakhir} kemarin!",
+      "choices": [
+        {
+          "id": "tio_f1",
+          "text": "Hebat! Salam buat Mas Raka dan Mbak Dewi ya!",
+          "nextNodeId": "tio_seru",
+          "action": "npc_affinity",
+          "actionArg": "tio_k1",
+          "actions": [
+            {
+              "type": "npc_affinity",
+              "arg": "tio_k1"
+            }
+          ]
+        },
+        {
+          "id": "tio_f2",
+          "text": "Dadah dulu ya, Tio.",
+          "nextNodeId": "tio_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "tio_seru",
+      "npcId": "tio_k1",
+      "speaker": "Tio (Kelas 1)",
+      "javaGreeting": "Nggih, aku suka banget!",
+      "text": "Kita sudah {status_akrab}! Nanti aku mau kirim surat bergambar bintang buat teman dan ikut tepuk tangan di panggung drama dusun bareng kamu!",
+      "choices": [
+        {
+          "id": "tio_s1",
+          "text": "Ayo kita cari tahu cara kirim surat gambar!",
+          "nextNodeId": "tio_tutup",
+          "action": "mail_hint",
+          "actionArg": "tio_k1"
+        },
+        {
+          "id": "tio_s2",
+          "text": "Siap! Aku bantu Tio di drama dusun!",
+          "nextNodeId": "tio_tutup",
+          "action": "drama_help",
+          "actionArg": "tio_k1"
+        },
+        {
+          "id": "tio_s3",
+          "text": "Matur nuwun, Tio!",
+          "nextNodeId": "tio_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "tio_tutup",
+      "npcId": "tio_k1",
+      "speaker": "Tio (Kelas 1)",
+      "javaGreeting": "Matur nuwun, Kak!",
+      "text": "Sampai ketemu lagi di depan papan Warta Cimpon pada waktu {waktu} nanti. Dadah!",
+      "choices": [
+        {
+          "id": "tio_x1",
+          "text": "Nggih, dadah Tio!",
           "nextNodeId": null,
           "action": "none"
         }

@@ -129,6 +129,18 @@ export type KitchenRecipeDef = {
 	speedBuff: number,
 }
 
+export type NpcAffinityTierDef = {
+	id: Types.NpcAffinityTier,
+	minAffinity: number,
+	discountRate: number,
+}
+
+export type VillageMailPresetDef = {
+	id: string,
+	label: string,
+	body: string,
+}
+
 local EMPTY_MONETIZATION_PLACEHOLDER: MonetizationPlaceholderDef = table.freeze({
 	gamePassId = 0,
 	devProductId = 0,
@@ -475,6 +487,26 @@ local Config = {
 			id = "juara_taman",
 			label = "Juara Taman",
 			description = "Aktif dan sportif bermain di Taman Bermain Dusun Cimpon.",
+		}),
+		table.freeze({
+			id = "sahabat_dusun",
+			label = "Sahabat Dusun",
+			description = "Menjalin keakraban dengan warga dan keluarga Dusun Cimpon.",
+		}),
+		table.freeze({
+			id = "pewarta_cimpon",
+			label = "Pewarta Cimpon",
+			description = "Rajin membaca Warta Cimpon dan mengikuti kabar dusun.",
+		}),
+		table.freeze({
+			id = "penjaga_dusun_pro",
+			label = "Penjaga Dusun Pro",
+			description = "Sigap membantu warga saat peristiwa mendadak di dusun.",
+		}),
+		table.freeze({
+			id = "detektif_legenda_cimpon",
+			label = "Detektif Legenda Cimpon",
+			description = "Menuntaskan seluruh 26 misi rahasia di Dusun Cimpon.",
 		}),
 	}) :: { StudentTitleDef },
 
@@ -1296,6 +1328,101 @@ local Config = {
 		rewardCoins = 10,
 		rewardXp = 15,
 		clubPoints = 10,
+	}),
+
+	-- Batch v7: expanded NPC life, memory, newspaper, village drama, safe mail, secrets.
+	NPC_TOTAL_TARGET = 54,
+	NPC_FAMILY_TARGET = 15,
+
+	NPC_MEMORY_CONFIG = table.freeze({
+		maxAffinity = 100,
+		favoriteGiftGain = 18,
+		normalGiftGain = 6,
+		talkGain = 3,
+		birthdayGiftCoins = 25,
+		birthdayGiftXp = 35,
+		birthdayCycleDays = 14,
+		maxDiscountRate = 0.15,
+		tiers = table.freeze({
+			table.freeze({ id = "kenal", minAffinity = 0, discountRate = 0 }),
+			table.freeze({ id = "akrab", minAffinity = 25, discountRate = 0.05 }),
+			table.freeze({ id = "sahabat", minAffinity = 55, discountRate = 0.10 }),
+			table.freeze({ id = "keluarga", minAffinity = 85, discountRate = 0.15 }),
+		}) :: { NpcAffinityTierDef },
+	}),
+
+	NEWSPAPER_CONFIG = table.freeze({
+		articlesPerEdition = 4,
+		readRewardCoins = 10,
+		readRewardXp = 15,
+		clueRewardCoins = 20,
+		clueRewardXp = 25,
+	}),
+
+	RANDOM_EVENT_CONFIG = table.freeze({
+		maxProps = 6,
+		durationSec = 180,
+		cooldownSec = 240,
+		goalActions = 10,
+		rewardCoins = 25,
+		rewardStars = 2,
+		rewardXp = 40,
+		rewardClubPoints = 12,
+		rewardAffinity = 8,
+		scenarios = table.freeze({
+			"kucing_hilang",
+			"gerobak_mogok",
+			"pohon_tumbang_kecil",
+			"lomba_layangan",
+			"arisan_balai",
+			"hujan_dadakan",
+		}) :: { string },
+	}),
+
+	VILLAGE_MAIL_CONFIG = table.freeze({
+		maxInbox = 20,
+		sendCooldownSec = 15,
+		rewardCoins = 15,
+		rewardXp = 20,
+		presets = table.freeze({
+			table.freeze({
+				id = "sapa_pagi",
+				label = "Sapa Pagi",
+				body = "Sugeng enjang, semangat sinau lan sehat terus ya!",
+			}),
+			table.freeze({
+				id = "terima_kasih",
+				label = "Terima Kasih",
+				body = "Matur nuwun sanget wis gelem nulungi dina iki.",
+			}),
+			table.freeze({
+				id = "semangat_ujian",
+				label = "Semangat Ujian",
+				body = "Aja lali sinau lan donga, muga-muga bijine apik!",
+			}),
+			table.freeze({
+				id = "ajak_main",
+				label = "Ajak Main",
+				body = "Yuk ketemu ning Taman Bermain utawa Balai Dusun!",
+			}),
+			table.freeze({
+				id = "salam_kangen",
+				label = "Salam Kangen",
+				body = "Salam kangen saka kanca SD Negeri Cimpon.",
+			}),
+			table.freeze({
+				id = "selamat_hari_ini",
+				label = "Ucapan Selamat",
+				body = "Sugeng dina iki, muga-muga tansah pinaringan berkah!",
+			}),
+		}) :: { VillageMailPresetDef },
+	}),
+
+	SECRET_V7_CONFIG = table.freeze({
+		totalMissions = 26,
+		maxCluesActive = 12,
+		badgeId = "master_rahasia_26",
+		title = "Detektif Legenda Cimpon",
 	}),
 }
 

@@ -20,11 +20,19 @@ export type NpcMeta = {
 	isSheltering: boolean,
 }
 
+export type MemoryMeta = {
+	tier: Types.NpcAffinityTier,
+	affinity: number,
+	favoriteGiftId: string?,
+	isBirthdayToday: boolean,
+}
+
 export type DialogStartResult = {
 	ok: boolean,
 	message: string,
 	node: Types.DialogNode?,
 	npcMeta: NpcMeta?,
+	memoryMeta: MemoryMeta?,
 }
 
 export type DialogChooseResult = {
@@ -35,7 +43,9 @@ export type DialogChooseResult = {
 	uiHint: string?,
 	secretTriggered: string?,
 	clubHintId: string?,
+	giftNpcId: string?,
 	npcMeta: NpcMeta?,
+	memoryMeta: MemoryMeta?,
 }
 
 type ActiveSession = {
@@ -62,7 +72,25 @@ local VALID_UI_HINTS: { [string]: boolean } = {
 	duel = true,
 	tournament = true,
 	club = true,
+	npc_memory = true,
+	village_mail = true,
+	village_drama = true,
 }
+
+local VALID_V5_SCHEMA_VERSIONS: { [number]: boolean } = {
+	[5] = true,
+	[7] = true,
+}
+
+local TIER_LABELS: { [string]: string } = {
+	kenal = "Kenal",
+	akrab = "Akrab",
+	sahabat = "Sahabat",
+	keluarga = "Keluarga",
+}
+
+local DEFAULT_TOPIC_SUMMARY = "obrolan pertama kita"
+local DEFAULT_TIER_LABEL = "Kenal"
 
 local ACTION_UI_HINT_MAP: { [string]: string } = {
 	open_canteen = "canteen",
@@ -1128,6 +1156,7 @@ local affinityCooldowns: { [number]: { [string]: number } } = {}
 local serviceCache: { [string]: any } = {}
 local serviceLookupFailed: { [string]: boolean } = {}
 local injectedNpcLifeService: any? = nil
+local injectedNpcMemoryService: any? = nil
 local injectedSecretMissionService: any? = nil
 local injectedPersistenceService: any? = nil
 
@@ -1182,6 +1211,13 @@ local function getNpcLifeService(): any?
 	return getSiblingService("NpcLifeService")
 end
 
+local function getNpcMemoryService(): any?
+	if injectedNpcMemoryService ~= nil then
+		return injectedNpcMemoryService
+	end
+	return getSiblingService("NpcMemoryService")
+end
+
 local function getSecretMissionService(): any?
 	if injectedSecretMissionService ~= nil then
 		return injectedSecretMissionService
@@ -1224,11 +1260,46 @@ local function nonEmptyString(value: any, fallback: string): string
 	return fallback
 end
 
-local function interpolateDialogText(text: string, ctx: any?, fallbackName: string?): string
+local function resolveTierId(rawTier: any, affinity: number): Types.NpcAffinityTier
+	if type(rawTier) == "string" then
+		local lowered = string.lower(rawTier)
+		if TIER_LABELS[lowered] ~= nil then
+			return lowered :: Types.NpcAffinityTier
+		end
+	end
+	local resolved: Types.NpcAffinityTier = "kenal"
+	local highestMin = -1
+	for _, tierDef in ipairs(Config.NPC_MEMORY_CONFIG.tiers) do
+		if affinity >= tierDef.minAffinity and tierDef.minAffinity > highestMin then
+			highestMin = tierDef.minAffinity
+			resolved = tierDef.id
+		end
+	end
+	return resolved
+end
+
+local function resolveTierLabel(memory: any?): string
+	if type(memory) ~= "table" then
+		return DEFAULT_TIER_LABEL
+	end
+	local affinity = if isFiniteNumber(memory.affinity)
+		then math.clamp(math.floor(memory.affinity), 0, Config.NPC_MEMORY_CONFIG.maxAffinity)
+		else 0
+	local tierId = resolveTierId(memory.tier, affinity)
+	return TIER_LABELS[tierId] or DEFAULT_TIER_LABEL
+end
+
+local function interpolateDialogText(
+	text: string,
+	ctx: any?,
+	fallbackName: string?,
+	memory: any?
+): string
 	if string.find(text, "{", 1, true) == nil then
 		return text
 	end
 	local hasCtx = type(ctx) == "table"
+	local hasMem = type(memory) == "table"
 	local safeName = nonEmptyString(
 		if hasCtx then ctx.name else nil,
 		nonEmptyString(fallbackName, "Warga Cimpon")
@@ -1240,6 +1311,11 @@ local function interpolateDialogText(text: string, ctx: any?, fallbackName: stri
 	local safeActivity = nonEmptyString(if hasCtx then ctx.activity else nil, "beraktivitas")
 	local safeWeather = if hasCtx then getWeatherLabel(ctx.weatherId) else "Cerah"
 	local safeTime = if hasCtx then formatDialogHour(ctx.hour) else "pagi ini"
+	local safeStatusAkrab = resolveTierLabel(memory)
+	local safeLastTopic = nonEmptyString(
+		if hasMem then memory.lastTopic else nil,
+		DEFAULT_TOPIC_SUMMARY
+	)
 
 	local tokens: { [string]: string } = {
 		nama_npc = safeName,
@@ -1247,6 +1323,8 @@ local function interpolateDialogText(text: string, ctx: any?, fallbackName: stri
 		aktivitas = safeActivity,
 		cuaca = safeWeather,
 		waktu = safeTime,
+		status_akrab = safeStatusAkrab,
+		kenangan_terakhir = safeLastTopic,
 	}
 
 	local result = string.gsub(text, "{([%a_]+)}", function(key: string): string
@@ -1269,6 +1347,63 @@ local function getNpcContextSafe(npcId: string): any?
 		return ctx
 	end
 	return nil
+end
+
+local function getNpcMemorySafe(userId: number, npcId: string): any?
+	local npcMemory = getNpcMemoryService()
+	if npcMemory == nil or type(npcMemory.getMemory) ~= "function" then
+		return nil
+	end
+	local ok, mem = pcall(npcMemory.getMemory, userId, npcId)
+	if ok and type(mem) == "table" then
+		return mem
+	end
+	return nil
+end
+
+local function isNpcBirthdayToday(memory: any?, ctx: any?): boolean
+	if type(memory) == "table" and type(memory.isBirthdayToday) == "boolean" then
+		return memory.isBirthdayToday
+	end
+	if type(ctx) ~= "table" or not isFiniteNumber(ctx.birthdayDay) or ctx.birthdayDay < 1 then
+		return false
+	end
+	local schedule = getSiblingService("SchoolScheduleService")
+	if schedule == nil or type(schedule.getState) ~= "function" then
+		return false
+	end
+	local ok, state = pcall(schedule.getState)
+	if not ok or type(state) ~= "table" or not isFiniteNumber(state.dayNumber) then
+		return false
+	end
+	local cycle = math.max(1, math.floor(Config.NPC_MEMORY_CONFIG.birthdayCycleDays))
+	local dayMod = ((math.floor(state.dayNumber) - 1) % cycle) + 1
+	local bdayMod = ((math.floor(ctx.birthdayDay) - 1) % cycle) + 1
+	return dayMod == bdayMod
+end
+
+local function buildMemoryMeta(memory: any?, ctx: any?): MemoryMeta?
+	local hasMem = type(memory) == "table"
+	local hasCtx = type(ctx) == "table"
+	local favoriteGiftId: string? = nil
+	if hasMem and type(memory.favoriteGiftId) == "string" and #memory.favoriteGiftId > 0 then
+		favoriteGiftId = memory.favoriteGiftId
+	elseif hasCtx and type(ctx.favoriteGiftId) == "string" and #ctx.favoriteGiftId > 0 then
+		favoriteGiftId = ctx.favoriteGiftId
+	end
+	local hasBirthday = hasCtx and isFiniteNumber(ctx.birthdayDay) and ctx.birthdayDay >= 1
+	if not hasMem and favoriteGiftId == nil and not hasBirthday then
+		return nil
+	end
+	local affinity = if hasMem and isFiniteNumber(memory.affinity)
+		then math.clamp(math.floor(memory.affinity), 0, Config.NPC_MEMORY_CONFIG.maxAffinity)
+		else 0
+	return {
+		tier = resolveTierId(if hasMem then memory.tier else nil, affinity),
+		affinity = affinity,
+		favoriteGiftId = favoriteGiftId,
+		isBirthdayToday = isNpcBirthdayToday(memory, ctx),
+	}
 end
 
 local function buildNpcMeta(ctx: any?): NpcMeta?
@@ -1505,13 +1640,31 @@ local function loadDialogs(): ()
 	local candidateNodes: { Types.DialogNode }? = nil
 	local startNodesOverride: { [string]: string }? = nil
 	local dialogsData = ServerStorage:FindFirstChild("DialogsData")
-	local target: Instance? = dialogsData
+	local decoded: any? = nil
 	if dialogsData ~= nil and dialogsData:IsA("Folder") then
-		target = dialogsData:FindFirstChild("dialogs_v5")
-			or dialogsData:FindFirstChild("dialogs_v4")
+		local v5Inst = dialogsData:FindFirstChild("dialogs_v5")
+		if v5Inst ~= nil then
+			local v5Decoded = decodeDataInstance(v5Inst)
+			if type(v5Decoded) == "table" then
+				local ver = v5Decoded.schema_version
+				if ver == nil or (type(ver) == "number" and VALID_V5_SCHEMA_VERSIONS[ver]) then
+					decoded = v5Decoded
+				else
+					warn(
+						string.format(
+							"[DialogService] schema_version dialogs_v5 tidak didukung: %s",
+							tostring(ver)
+						)
+					)
+				end
+			end
+		end
+		if decoded == nil then
+			decoded = decodeDataInstance(dialogsData:FindFirstChild("dialogs_v4"))
+		end
+	else
+		decoded = decodeDataInstance(dialogsData)
 	end
-
-	local decoded = decodeDataInstance(target)
 	if type(decoded) == "table" then
 		if type(decoded.start_nodes) == "table" then
 			local map: { [string]: string } = {}
@@ -1711,27 +1864,28 @@ end
 local function buildClientNode(
 	userId: number,
 	node: Types.DialogNode,
-	ctx: any?
+	ctx: any?,
+	memory: any?
 ): Types.DialogNode
 	local visibleChoices: { Types.DialogChoice } = {}
 	for _, choice in ipairs(node.choices) do
 		if isChoiceVisible(userId, choice) then
 			local cloned = cloneChoice(choice)
-			cloned.text = interpolateDialogText(cloned.text, ctx, node.speaker)
+			cloned.text = interpolateDialogText(cloned.text, ctx, node.speaker, memory)
 			table.insert(visibleChoices, cloned)
 		end
 	end
 
 	local greeting: string? = nil
 	if node.javaGreeting ~= nil then
-		greeting = interpolateDialogText(node.javaGreeting, ctx, node.speaker)
+		greeting = interpolateDialogText(node.javaGreeting, ctx, node.speaker, memory)
 	end
 
 	return {
 		id = node.id,
 		npcId = node.npcId,
 		speaker = node.speaker,
-		text = interpolateDialogText(node.text, ctx, node.speaker),
+		text = interpolateDialogText(node.text, ctx, node.speaker, memory),
 		javaGreeting = greeting,
 		choices = visibleChoices,
 	}
@@ -1803,6 +1957,9 @@ function DialogService.start(deps: any?): ()
 	if type(deps) == "table" then
 		if deps.npcLifeService ~= nil then
 			injectedNpcLifeService = deps.npcLifeService
+		end
+		if deps.npcMemoryService ~= nil then
+			injectedNpcMemoryService = deps.npcMemoryService
 		end
 		if deps.secretMissionService ~= nil then
 			injectedSecretMissionService = deps.secretMissionService
@@ -1892,13 +2049,20 @@ function DialogService.startDialog(player: Player, npcId: string): DialogStartRe
 		pcall(quest.recordEvent, userId, "npc_talk", npcId, 1)
 	end
 
+	local npcMemory = getNpcMemoryService()
+	if npcMemory ~= nil and type(npcMemory.recordTalk) == "function" then
+		pcall(npcMemory.recordTalk, userId, npcId, rootNode.id)
+	end
+
 	local ctx = getNpcContextSafe(npcId)
+	local memory = getNpcMemorySafe(userId, npcId)
 
 	return {
 		ok = true,
 		message = "Dialog dimulai.",
-		node = buildClientNode(userId, rootNode, ctx),
+		node = buildClientNode(userId, rootNode, ctx, memory),
 		npcMeta = buildNpcMeta(ctx),
+		memoryMeta = buildMemoryMeta(memory, ctx),
 	}
 end
 
@@ -1968,15 +2132,17 @@ function DialogService.chooseOption(
 
 	local ctx = getNpcContextSafe(session.npcId)
 	local npcMeta = buildNpcMeta(ctx)
+	local memory = getNpcMemorySafe(userId, session.npcId)
 
 	if selectedChoice == nil or not isChoiceVisible(userId, selectedChoice) then
 		return {
 			ok = false,
 			message = "Pilihan dialog tidak tersedia.",
-			node = buildClientNode(userId, currentNode, ctx),
+			node = buildClientNode(userId, currentNode, ctx, memory),
 			rewardGranted = nil,
 			uiHint = nil,
 			npcMeta = npcMeta,
+			memoryMeta = buildMemoryMeta(memory, ctx),
 		}
 	end
 
@@ -1984,6 +2150,7 @@ function DialogService.chooseOption(
 	local uiHint: string? = nil
 	local secretTriggered: string? = nil
 	local clubHintId: string? = nil
+	local giftNpcId: string? = nil
 	local message = "OK."
 
 	if selectedChoice.action == "trivia_reward" then
@@ -2026,10 +2193,21 @@ function DialogService.chooseOption(
 	elseif selectedChoice.action == "npc_affinity" then
 		local _, _, affinityMsg = tryIncrementAffinity(userId, session.npcId)
 		message = affinityMsg
+		memory = getNpcMemorySafe(userId, session.npcId)
 	elseif selectedChoice.action == "club_info" then
 		uiHint = "club"
 		clubHintId = selectedChoice.actionArg
 		message = "Membuka info ekstrakurikuler."
+	elseif selectedChoice.action == "gift_prompt" then
+		uiHint = "npc_memory"
+		giftNpcId = session.npcId
+		message = "Membuka pilihan hadiah NPC."
+	elseif selectedChoice.action == "mail_hint" then
+		uiHint = "village_mail"
+		message = "Membuka kotak surat dusun."
+	elseif selectedChoice.action == "drama_help" then
+		uiHint = "village_drama"
+		message = "Membuka kegiatan warga dusun."
 	elseif selectedChoice.action ~= nil and ACTION_UI_HINT_MAP[selectedChoice.action] ~= nil then
 		uiHint = ACTION_UI_HINT_MAP[selectedChoice.action]
 		message = "Membuka panel."
@@ -2043,7 +2221,7 @@ function DialogService.chooseOption(
 				npcId = session.npcId,
 				nodeId = candidate.id,
 			}
-			nextNode = buildClientNode(userId, candidate, ctx)
+			nextNode = buildClientNode(userId, candidate, ctx, memory)
 		else
 			activeSessions[userId] = nil
 		end
@@ -2059,7 +2237,9 @@ function DialogService.chooseOption(
 		uiHint = uiHint,
 		secretTriggered = secretTriggered,
 		clubHintId = clubHintId,
+		giftNpcId = giftNpcId,
 		npcMeta = npcMeta,
+		memoryMeta = buildMemoryMeta(memory, ctx),
 	}
 end
 

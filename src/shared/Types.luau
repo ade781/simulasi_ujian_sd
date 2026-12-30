@@ -397,6 +397,10 @@ export type QuestEventType =
 	| "kitchen_cook"
 	| "delivery_complete"
 	| "playground_play"
+	| "mail_sent"
+	| "newspaper_read"
+	| "drama_help"
+	| "npc_gift"
 
 export type QuestReward = {
 	coins: number,
@@ -539,6 +543,9 @@ export type SecretMissionTriggerType =
 	| "clue_inspect"
 	| "weather_talk"
 	| "time_talk"
+	| "newspaper_clue"
+	| "affinity_talk"
+	| "cook_gift"
 
 export type SecretMissionDef = {
 	id: string,
@@ -552,6 +559,8 @@ export type SecretMissionDef = {
 	requiredHourMin: number?,
 	requiredHourMax: number?,
 	clueId: string?,
+	requiredAffinity: number?,
+	recipeId: string?,
 	rewardCoins: number,
 	rewardStars: number,
 	rewardXp: number,
@@ -895,6 +904,152 @@ export type ProfileV4 = {
 		combo: number,
 		lastCompletedAt: number,
 	},
+}
+
+export type NpcAffinityTier = "kenal" | "akrab" | "sahabat" | "keluarga"
+
+export type NpcMemoryEntry = {
+	affinity: number,
+	tier: NpcAffinityTier,
+	talkCount: number,
+	lastTalkDay: number,
+	lastTopic: string,
+	lastGiftDay: number,
+	giftsGiven: number,
+	birthdayClaimedCycle: number,
+}
+
+export type NewspaperArticle = {
+	id: string,
+	category: string,
+	headline: string,
+	body: string,
+	relatedNpcId: string?,
+	secretClueId: string?,
+}
+
+export type NewspaperEdition = {
+	dayNumber: number,
+	editionTitle: string,
+	weatherSummary: string,
+	marketNote: string,
+	articles: { NewspaperArticle },
+	readToday: boolean,
+	clueClaimedToday: boolean,
+}
+
+export type VillageDramaEvent = {
+	active: boolean,
+	scenarioId: string,
+	title: string,
+	description: string,
+	nodeId: string,
+	progress: number,
+	goal: number,
+	participants: number,
+	playerContributed: number,
+	endsAt: number,
+}
+
+export type MailMessage = {
+	id: string,
+	fromName: string,
+	fromNpcId: string?,
+	presetId: string,
+	body: string,
+	rewardCoins: number,
+	rewardXp: number,
+	sentAt: number,
+	claimed: boolean,
+}
+
+export type ProfileV5 = {
+	schemaVersion: number,
+	xp: number,
+	level: number,
+	title: string,
+	loginStreak: number,
+	lastLoginDay: string,
+	ownedCosmetics: { [string]: boolean },
+	equippedCosmetics: { [string]: string },
+	duelWins: number,
+	duelLosses: number,
+	duelStreak: number,
+	tournamentWins: number,
+	totalTournaments: number,
+	unlockedTitles: { [string]: boolean },
+	trophyIds: { string },
+	lockerTheme: string,
+	lockerDecor: { [string]: string },
+	uniformPresets: { [string]: { uniformId: string, cosmetics: { [string]: string } } },
+	storyChapter: number,
+	completedQuests: { [string]: boolean },
+	updatedAt: number,
+	secretMissions: {
+		[string]: {
+			status: SecretMissionStatus,
+			progress: number,
+			discoveredAt: number?,
+			completedAt: number?,
+		},
+	},
+	fishing: {
+		rodTier: number,
+		ownedRods: { string },
+		totalCaught: number,
+		fishBag: { [string]: number },
+		bestSpeciesId: string?,
+	},
+	club: {
+		clubId: ClubId?,
+		joinedAt: number,
+		lastSwitchAt: number,
+		totalPoints: number,
+		weeklyPoints: number,
+		weekId: string,
+		rank: ClubRankId,
+		unlockedPins: { string },
+	},
+	miniGames: { [string]: MiniGameStatsEntry },
+	gotongRoyong: {
+		totalActions: number,
+		eventsCompleted: number,
+	},
+	npcAffinity: { [string]: number },
+	farm: {
+		plots: {
+			{
+				cropId: string?,
+				plantedAt: number?,
+				watered: boolean,
+				readyAt: number?,
+			}
+		},
+		cropBag: { [string]: number },
+		totalHarvested: number,
+	},
+	koperasi: {
+		ownedIds: { string },
+		equippedId: string?,
+	},
+	kitchen: {
+		dishBag: { [string]: number },
+		totalCooked: number,
+	},
+	delivery: {
+		completedCount: number,
+		combo: number,
+		lastCompletedAt: number,
+	},
+	npcMemory: { [string]: NpcMemoryEntry },
+	newspaperReadDays: { [string]: boolean },
+	newspaperClueDays: { [string]: boolean },
+	dramaParticipation: {
+		helpedCount: number,
+		eventsCompleted: number,
+	},
+	mailInbox: { MailMessage },
+	birthdayClaims: { [string]: number },
 }
 
 local Types = {}

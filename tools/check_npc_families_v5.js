@@ -9,9 +9,10 @@ const NPC_FAMILIES_PATH = path.join(ROOT_DIR, "data", "npcs", "npc_families_v5.j
 const GRAPH_PATH = path.join(ROOT_DIR, "src", "server", "Services", "VillageWaypointGraph.luau");
 const EXPANSION_SHOPS_PATH = path.join(ROOT_DIR, "src", "server", "MapBuilder", "ExpansionShops.luau");
 
-const EXPECTED_FAMILIES = 10;
-const EXPECTED_NPCS = 38;
-const MIN_ESCORT_PAIRS = 10;
+const EXPECTED_FAMILIES = 15;
+const EXPECTED_NPCS = 54;
+const MIN_GRAPH_NODES = 56;
+const MIN_ESCORT_PAIRS = 21;
 const DAY_START = 7.0;
 const DAY_END = 13.5;
 const EPS = 1e-6;
@@ -204,9 +205,13 @@ function main() {
     }
   }
 
+  if (graph.nodes.size < MIN_GRAPH_NODES) {
+    errors.push(`Expected >= ${MIN_GRAPH_NODES} graph nodes, got ${graph.nodes.size}`);
+  }
+
   // 2. Validate npc_families_v5.json schema & totals.
-  if (data.schema_version !== 5) {
-    errors.push(`schema_version must be 5, got ${JSON.stringify(data.schema_version)}`);
+  if (data.schema_version !== 5 && data.schema_version !== 7) {
+    errors.push(`schema_version must be 5 or 7, got ${JSON.stringify(data.schema_version)}`);
   }
   const families = Array.isArray(data.families) ? data.families : [];
   const npcs = Array.isArray(data.npcs) ? data.npcs : [];
@@ -293,6 +298,8 @@ function main() {
   let fenceViolations = 0;
   let scheduleIssues = 0;
   let missingGraphNodes = 0;
+  let favoriteGiftCount = 0;
+  let birthdayCount = 0;
 
   const checkNode = (npcId, label, nodeId) => {
     if (!isNonEmptyStr(nodeId) || !graph.nodes.has(nodeId)) {
@@ -315,6 +322,21 @@ function main() {
   for (const [npcId, npc] of npcMap.entries()) {
     checkNode(npcId, "homeNode", npc.homeNode);
     checkNode(npcId, "rainOverrideNode", npc.rainOverrideNode);
+
+    if (npc.favoriteGiftId !== undefined && npc.favoriteGiftId !== null) {
+      if (!isNonEmptyStr(npc.favoriteGiftId)) {
+        errors.push(`NPC '${npcId}' favoriteGiftId must be a non-empty string, got ${JSON.stringify(npc.favoriteGiftId)}`);
+      } else {
+        favoriteGiftCount++;
+      }
+    }
+    if (npc.birthdayDay !== undefined && npc.birthdayDay !== null) {
+      if (!Number.isInteger(npc.birthdayDay) || npc.birthdayDay < 1 || npc.birthdayDay > 14) {
+        errors.push(`NPC '${npcId}' birthdayDay must be an integer in 1..14, got ${JSON.stringify(npc.birthdayDay)}`);
+      } else {
+        birthdayCount++;
+      }
+    }
 
     if (npc.escortTargetId !== null && npc.escortTargetId !== undefined) {
       if (!isNonEmptyStr(npc.escortTargetId) || !npcMap.has(npc.escortTargetId)) {
@@ -396,8 +418,9 @@ function main() {
   console.log(
     `Summary: families=${families.length}/${EXPECTED_FAMILIES} npcs=${npcMap.size}/${EXPECTED_NPCS} ` +
       `escortPairs=${escortPairs.size} (refs=${escortSlotRefs}) scheduleIssues=${scheduleIssues} ` +
+      `favoriteGifts=${favoriteGiftCount} birthdays=${birthdayCount} ` +
       `missingNodes=${missingGraphNodes} fenceChecks=${restrictedNodeChecks} fenceViolations=${fenceViolations} | ` +
-      `graphNodes=${graph.nodes.size} reachableFromGerbang=${visited.size}/${graph.nodes.size} (${reachPct}%) ` +
+      `graphNodes=${graph.nodes.size}/${MIN_GRAPH_NODES}+ reachableFromGerbang=${visited.size}/${graph.nodes.size} (${reachPct}%) ` +
       `asymmetricEdges=${asymmetricEdges} invalidEdgeTargets=${invalidEdgeTargets} ` +
       `selfLoops=${selfLoops} dupEdges=${duplicateEdges} | ` +
       `errors=${errors.length} warnings=${warnings.length}`

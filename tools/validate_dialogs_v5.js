@@ -10,10 +10,11 @@ const NPC_FAMILIES_PATH = path.join(ROOT_DIR, "data", "npcs", "npc_families_v5.j
 const SECRETS_PATH = path.join(ROOT_DIR, "data", "quests", "secret_missions_v5.json");
 const CONFIG_PATH = path.join(ROOT_DIR, "src", "shared", "Config.luau");
 
-const EXPECTED_SCHEMA_VERSION = 5;
-const EXPECTED_NPCS = 38;
-const MIN_NODES = 190;
+const VALID_SCHEMA_VERSIONS = new Set([5, 7]);
+const EXPECTED_NPCS = 54;
+const MIN_NODES = 275;
 const EXPECTED_DIALOG_SECRETS = 9;
+const DIALOG_TRIGGER_TYPES = new Set(["dialog_choice", "weather_talk", "time_talk"]);
 const EXPECTED_CLUBS = 4;
 
 const VALID_ACTIONS = new Set([
@@ -42,6 +43,9 @@ const VALID_ACTIONS = new Set([
   "trigger_secret",
   "npc_affinity",
   "club_info",
+  "gift_prompt",
+  "mail_hint",
+  "drama_help",
 ]);
 
 const REQUIRED_PLACEHOLDERS = [
@@ -170,7 +174,7 @@ function main() {
   const dialogTriggerableSecrets = new Set();
   for (const mission of secretsData.missions || []) {
     secretById.set(mission.id, mission);
-    if (mission.triggerType !== "clue_inspect") {
+    if (DIALOG_TRIGGER_TYPES.has(mission.triggerType)) {
       dialogTriggerableSecrets.add(mission.id);
     }
   }
@@ -181,8 +185,8 @@ function main() {
   }
 
   // Schema & node count checks.
-  if (dialogs.schema_version !== EXPECTED_SCHEMA_VERSION) {
-    errors.push(`schema_version must be ${EXPECTED_SCHEMA_VERSION}, got ${JSON.stringify(dialogs.schema_version)}`);
+  if (!VALID_SCHEMA_VERSIONS.has(dialogs.schema_version)) {
+    errors.push(`schema_version must be 5 or 7, got ${JSON.stringify(dialogs.schema_version)}`);
   }
 
   const startNodes = dialogs.start_nodes && typeof dialogs.start_nodes === "object" ? dialogs.start_nodes : {};
@@ -221,8 +225,8 @@ function main() {
         if (!secret) {
           errors.push(`${clabel} trigger_secret references unknown secret '${actionArg}'`);
         } else {
-          if (secret.triggerType === "clue_inspect") {
-            errors.push(`${clabel} trigger_secret '${actionArg}' is clue_inspect, not dialog-triggered`);
+          if (!DIALOG_TRIGGER_TYPES.has(secret.triggerType)) {
+            errors.push(`${clabel} trigger_secret '${actionArg}' has triggerType '${secret.triggerType}', not dialog-triggered`);
           }
           if (secret.npcId && secret.npcId !== npcId) {
             warnings.push(
@@ -338,7 +342,7 @@ function main() {
     }
   }
 
-  // Pass 2: validate start_nodes against all 38 NPCs from npc_families_v5.json.
+  // Pass 2: validate start_nodes against all 54 NPCs from npc_families_v5.json.
   const validStarts = [];
   const startKeys = Object.keys(startNodes);
   for (const npcId of npcById.keys()) {
@@ -454,7 +458,7 @@ function main() {
     }
   }
 
-  // Verify all 38 NPCs reference required placeholders (and note family name coverage).
+  // Verify all 54 NPCs reference required placeholders (and note family name coverage).
   let fullPlaceholderNpcs = 0;
   let familyNameRefNpcs = 0;
   for (const [npcId, npc] of npcById.entries()) {

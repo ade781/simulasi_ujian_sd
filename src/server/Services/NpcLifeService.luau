@@ -12,6 +12,25 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
+export type NpcLifeDef = {
+	id: string,
+	name: string,
+	familyId: string,
+	relation: string,
+	role: string,
+	homeNode: string,
+	rainOverrideNode: string,
+	walkSpeed: number,
+	escortTargetId: string?,
+	schedule: { Types.NpcRoutineSlot },
+	shirtColor: string?,
+	pantsColor: string?,
+	skinColor: string?,
+	isChild: boolean?,
+	favoriteGiftId: string?,
+	birthdayDay: number?,
+}
+
 export type NpcContext = {
 	id: string,
 	name: string,
@@ -26,6 +45,8 @@ export type NpcContext = {
 	isSheltering: boolean,
 	hour: number,
 	escortName: string?,
+	favoriteGiftId: string?,
+	birthdayDay: number?,
 }
 
 export type NpcLifeDeps = {
@@ -37,7 +58,7 @@ export type NpcLifeDeps = {
 }
 
 type SimState = {
-	def: Types.NpcLifeDef,
+	def: NpcLifeDef,
 	pos: Vector3,
 	yaw: number,
 	currentNode: string,
@@ -247,7 +268,7 @@ local function makeSlot(
 	}
 end
 
-local FALLBACK_NPCS: { Types.NpcLifeDef } = {
+local FALLBACK_NPCS: { NpcLifeDef } = {
 	{
 		id = "kepala_sekolah",
 		name = "Bapak Kepala Sekolah",
@@ -267,6 +288,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#88724E",
 		skinColor = "#E0B692",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "guru_kelas",
@@ -287,6 +310,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#88724E",
 		skinColor = "#D1A37D",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "ibu_kantin",
@@ -305,6 +330,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#3A383E",
 		skinColor = "#D1A37D",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "petugas_perpus",
@@ -323,6 +350,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#3A383E",
 		skinColor = "#E8C2A0",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "pembina_pramuka",
@@ -342,6 +371,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#5C3A21",
 		skinColor = "#C2916C",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "guru_olahraga",
@@ -362,6 +393,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#1E2E4E",
 		skinColor = "#D1A37D",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "penjaga_masjid",
@@ -380,6 +413,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#2C4E76",
 		skinColor = "#D1A37D",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "penjaga_sekolah",
@@ -400,6 +435,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#3A383E",
 		skinColor = "#C2916C",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "mandor_proyek",
@@ -418,6 +455,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#3A383E",
 		skinColor = "#C2916C",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 	{
 		id = "pemilik_nana_pancing",
@@ -436,6 +475,8 @@ local FALLBACK_NPCS: { Types.NpcLifeDef } = {
 		pantsColor = "#D6C6AC",
 		skinColor = "#E8C2A0",
 		isChild = false,
+		favoriteGiftId = nil,
+		birthdayDay = nil,
 	},
 }
 
@@ -449,6 +490,7 @@ local waypointGraph: WaypointGraphLike? = nil
 
 local simStates: { SimState } = {}
 local simById: { [string]: SimState } = {}
+local dramaFocusSet: { [string]: boolean } = {}
 local families: { Types.NpcFamilyDef } = {}
 local familyById: { [string]: Types.NpcFamilyDef } = {}
 
@@ -710,7 +752,7 @@ local function sanitizeFamily(raw: any): Types.NpcFamilyDef?
 	}
 end
 
-local function sanitizeNpc(raw: any): Types.NpcLifeDef?
+local function sanitizeNpc(raw: any): NpcLifeDef?
 	if type(raw) ~= "table" or type(raw.id) ~= "string" or #raw.id == 0 then
 		return nil
 	end
@@ -749,6 +791,19 @@ local function sanitizeNpc(raw: any): Types.NpcLifeDef?
 		elseif type(raw.escort_target_id) == "string" and #raw.escort_target_id > 0
 			then raw.escort_target_id
 		else nil
+	local favoriteGiftId = if type(raw.favoriteGiftId) == "string"
+			and #raw.favoriteGiftId > 0
+		then raw.favoriteGiftId
+		elseif type(raw.favorite_gift_id) == "string" and #raw.favorite_gift_id > 0
+			then raw.favorite_gift_id
+		else nil
+	local rawBirthday = if isFiniteNumber(raw.birthdayDay)
+		then raw.birthdayDay
+		elseif isFiniteNumber(raw.birthday_day) then raw.birthday_day
+		else nil
+	local birthdayDay = if rawBirthday ~= nil and rawBirthday >= 1
+		then math.floor(rawBirthday)
+		else nil
 	return {
 		id = raw.id,
 		name = if type(raw.name) == "string" and #raw.name > 0 then raw.name else raw.id,
@@ -773,10 +828,12 @@ local function sanitizeNpc(raw: any): Types.NpcLifeDef?
 			elseif type(raw.skin_color) == "string" then raw.skin_color
 			else nil,
 		isChild = raw.isChild == true or raw.is_child == true,
+		favoriteGiftId = favoriteGiftId,
+		birthdayDay = birthdayDay,
 	}
 end
 
-local function loadNpcData(): ({ Types.NpcFamilyDef }, { Types.NpcLifeDef })
+local function loadNpcData(): ({ Types.NpcFamilyDef }, { NpcLifeDef })
 	local container = ServerStorage:FindFirstChild(DATA_FOLDER_NAME)
 	local target: Instance? = container
 	if container ~= nil and container:IsA("Folder") then
@@ -786,7 +843,7 @@ local function loadNpcData(): ({ Types.NpcFamilyDef }, { Types.NpcLifeDef })
 	local decoded = decodeDataInstance(target)
 	if type(decoded) == "table" then
 		local loadedFamilies: { Types.NpcFamilyDef } = {}
-		local loadedNpcs: { Types.NpcLifeDef } = {}
+		local loadedNpcs: { NpcLifeDef } = {}
 		if type(decoded.families) == "table" then
 			for _, rawFam in ipairs(decoded.families) do
 				local fam = sanitizeFamily(rawFam)
@@ -811,7 +868,7 @@ local function loadNpcData(): ({ Types.NpcFamilyDef }, { Types.NpcLifeDef })
 	return FALLBACK_FAMILIES, FALLBACK_NPCS
 end
 
-local function getActiveSlot(def: Types.NpcLifeDef, hour: number): Types.NpcRoutineSlot
+local function getActiveSlot(def: NpcLifeDef, hour: number): Types.NpcRoutineSlot
 	for _, slot in ipairs(def.schedule) do
 		if slot.startHour <= slot.endHour then
 			if hour >= slot.startHour and hour < slot.endHour then
@@ -1007,7 +1064,7 @@ end
 local function getMaxActiveRigs(): number
 	local cfg = (Config :: any).MAX_ACTIVE_NPC_RIGS
 	if isFiniteNumber(cfg) and cfg > 0 then
-		return math.floor(cfg)
+		return math.min(math.floor(cfg), DEFAULT_MAX_RIGS)
 	end
 	return DEFAULT_MAX_RIGS
 end
@@ -1066,9 +1123,17 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 
 	local activeCount = 0
 	for _, slot in ipairs(rigPool) do
-		if slot.npcId ~= nil then
-			local state = simById[slot.npcId]
-			if state == nil or nearestDistanceTo(state.pos, playerPositions) > despawnRadius then
+		local npcId = slot.npcId
+		if npcId ~= nil then
+			local state = simById[npcId]
+			local isFocus = dramaFocusSet[npcId] == true
+			if
+				state == nil
+				or (
+					not isFocus
+					and nearestDistanceTo(state.pos, playerPositions) > despawnRadius
+				)
+			then
 				unbindRig(slot)
 			else
 				activeCount += 1
@@ -1076,43 +1141,74 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 		end
 	end
 
-	if activeCount < maxRigs then
-		local candidates: { { state: SimState, dist: number } } = {}
-		for _, state in ipairs(simStates) do
-			if state.rigIndex == nil then
-				local dist = nearestDistanceTo(state.pos, playerPositions)
-				if dist <= spawnRadius then
-					table.insert(candidates, { state = state, dist = dist })
-				end
+	local candidates: { { state: SimState, dist: number, isFocus: boolean } } = {}
+	for _, state in ipairs(simStates) do
+		if state.rigIndex == nil then
+			local isFocus = dramaFocusSet[state.def.id] == true
+			local dist = nearestDistanceTo(state.pos, playerPositions)
+			if isFocus or dist <= spawnRadius then
+				table.insert(candidates, {
+					state = state,
+					dist = dist,
+					isFocus = isFocus,
+				})
 			end
 		end
+	end
 
-		if #candidates > 1 then
-			table.sort(candidates, function(a, b)
-				return a.dist < b.dist
-			end)
-		end
+	if #candidates > 1 then
+		table.sort(candidates, function(a, b)
+			if a.isFocus ~= b.isFocus then
+				return a.isFocus
+			end
+			return a.dist < b.dist
+		end)
+	end
 
-		local candidateIdx = 1
-		while activeCount < maxRigs and candidateIdx <= #candidates do
-			local freeSlot: RigSlot? = nil
-			for _, slot in ipairs(rigPool) do
-				if slot.npcId == nil then
-					freeSlot = slot
-					break
-				end
+	local candidateIdx = 1
+	while activeCount < maxRigs and candidateIdx <= #candidates do
+		local freeSlot: RigSlot? = nil
+		for _, slot in ipairs(rigPool) do
+			if slot.npcId == nil then
+				freeSlot = slot
+				break
 			end
-			if freeSlot == nil then
-				if #rigPool >= maxRigs then
-					break
-				end
-				freeSlot = createRigSlot(#rigPool + 1)
-				table.insert(rigPool, freeSlot)
-			end
-			bindRigToNpc(freeSlot, candidates[candidateIdx].state)
-			activeCount += 1
-			candidateIdx += 1
 		end
+		if freeSlot == nil then
+			if #rigPool >= maxRigs then
+				break
+			end
+			freeSlot = createRigSlot(#rigPool + 1)
+			table.insert(rigPool, freeSlot)
+		end
+		bindRigToNpc(freeSlot, candidates[candidateIdx].state)
+		activeCount += 1
+		candidateIdx += 1
+	end
+
+	-- Evict farthest non-focus rigs so active drama NPCs get priority inside cap.
+	while candidateIdx <= #candidates and candidates[candidateIdx].isFocus do
+		local evictSlot: RigSlot? = nil
+		local farthestDist = -1
+		for _, slot in ipairs(rigPool) do
+			local npcId = slot.npcId
+			if npcId ~= nil and dramaFocusSet[npcId] ~= true then
+				local state = simById[npcId]
+				local dist = if state ~= nil
+					then nearestDistanceTo(state.pos, playerPositions)
+					else math.huge
+				if dist > farthestDist then
+					farthestDist = dist
+					evictSlot = slot
+				end
+			end
+		end
+		if evictSlot == nil then
+			break
+		end
+		unbindRig(evictSlot)
+		bindRigToNpc(evictSlot, candidates[candidateIdx].state)
+		candidateIdx += 1
 	end
 
 	activeRigCount = activeCount
@@ -1322,6 +1418,29 @@ function NpcLifeService.setWeather(weatherId: Types.WeatherId, raining: boolean)
 	end
 end
 
+function NpcLifeService.setDramaFocusNpcIds(npcIds: { string }): ()
+	table.clear(dramaFocusSet)
+	if type(npcIds) == "table" then
+		for _, npcId in ipairs(npcIds) do
+			if type(npcId) == "string" and #npcId > 0 then
+				dramaFocusSet[npcId] = true
+			end
+		end
+	end
+	if started then
+		updateLodPool(collectPlayerPositions())
+		flushRigTransforms()
+	end
+end
+
+function NpcLifeService.getNpcDef(npcId: string): NpcLifeDef?
+	local state = simById[npcId]
+	if state == nil then
+		return nil
+	end
+	return state.def
+end
+
 function NpcLifeService.getNpcContext(npcId: string): NpcContext?
 	local state = simById[npcId]
 	if state == nil then
@@ -1349,6 +1468,8 @@ function NpcLifeService.getNpcContext(npcId: string): NpcContext?
 		isSheltering = state.isSheltering,
 		hour = currentHour,
 		escortName = escortName,
+		favoriteGiftId = state.def.favoriteGiftId,
+		birthdayDay = state.def.birthdayDay,
 	}
 end
 
@@ -1443,6 +1564,7 @@ function NpcLifeService.stop(): ()
 	end
 	table.clear(simStates)
 	table.clear(simById)
+	table.clear(dramaFocusSet)
 	table.clear(families)
 	table.clear(familyById)
 	table.clear(moveParts)

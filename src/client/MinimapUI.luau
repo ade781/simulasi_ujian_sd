@@ -206,16 +206,27 @@ local LANDMARKS: { LandmarkPin } = {
 	},
 }
 
+local DRAMA_NODE_COORDS: { [string]: Vector2 } = table.freeze({
+	taman_ayunan = Vector2.new(141.50, 122.00),
+	j2_pertigaan = Vector2.new(2.85, 99.00),
+	kebun_sekolah = Vector2.new(12.50, 28.00),
+	sawah_jalan_masuk = Vector2.new(150.00, 92.50),
+	balai_dusun_depan = Vector2.new(48.00, 116.50),
+	sd_gate_road = Vector2.new(2.85, -0.30),
+})
+
 local screenGui: ScreenGui? = nil
 local panelFrame: Frame? = nil
 local toggleBtn: TextButton? = nil
 local playerDot: Frame? = nil
+local dramaDot: TextLabel? = nil
 local weatherBadgeFrame: Frame? = nil
 local weatherBadgeDot: Frame? = nil
 local weatherBadgeLabel: TextLabel? = nil
 local weatherText = "Cerah"
 local weatherIsRaining = false
 local heartbeatConn: RBXScriptConnection? = nil
+local dramaConn: RBXScriptConnection? = nil
 local isExpanded = false
 local isHudVisible = true
 
@@ -352,6 +363,25 @@ local function applyWeatherBadgeVisual()
 	end
 end
 
+local function updateDramaMarker(payload: any)
+	if not dramaDot then
+		return
+	end
+	if type(payload) ~= "table" or payload.active ~= true then
+		dramaDot.Visible = false
+		return
+	end
+	local nodeId = if type(payload.nodeId) == "string" then payload.nodeId else ""
+	local coords = DRAMA_NODE_COORDS[nodeId]
+	if not coords then
+		dramaDot.Visible = false
+		return
+	end
+	local pos = worldMetersToPixel(coords.X, coords.Y)
+	dramaDot.Position = UDim2.fromOffset(pos.X, pos.Y)
+	dramaDot.Visible = true
+end
+
 function MinimapUI.setWeatherBadge(label: string, isRaining: boolean?)
 	weatherText = if label ~= "" then label else "Cerah"
 	weatherIsRaining = isRaining == true
@@ -368,7 +398,7 @@ function MinimapUI.setVisible(visible: boolean)
 	end
 end
 
-function MinimapUI.init()
+function MinimapUI.init(remotes: any?)
 	if screenGui and screenGui.Parent then
 		return
 	end
@@ -525,6 +555,23 @@ function MinimapUI.init()
 		addLandmarkPin(canvas, pin)
 	end
 
+	local dramaMarker = Instance.new("TextLabel")
+	dramaMarker.Name = "DramaMarker"
+	dramaMarker.AnchorPoint = Vector2.new(0.5, 0.5)
+	dramaMarker.Size = UDim2.fromOffset(16, 16)
+	dramaMarker.BackgroundColor3 = SchoolPalette.UIv7.DramaOrange
+	dramaMarker.BorderSizePixel = 0
+	dramaMarker.Text = "!"
+	dramaMarker.TextColor3 = Colors.PlayerStroke
+	dramaMarker.TextSize = 11
+	dramaMarker.Font = Enum.Font.GothamBold
+	dramaMarker.Visible = false
+	dramaMarker.ZIndex = 9
+	addCorner(dramaMarker, 99)
+	addStroke(dramaMarker, Colors.PlayerStroke, 1.5, 0)
+	dramaMarker.Parent = canvas
+	dramaDot = dramaMarker
+
 	local dot = Instance.new("Frame")
 	dot.Name = "PlayerDot"
 	dot.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -558,15 +605,34 @@ function MinimapUI.init()
 		updatePlayerDot()
 	end)
 
+	local dramaRemote: any = if type(remotes) == "table"
+		then remotes.VillageDramaUpdated
+		else nil
+	if dramaRemote == nil then
+		-- Fallback when init() is called without remotes (after Remotes.waitForAll).
+		local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+		if remotesFolder then
+			dramaRemote = remotesFolder:FindFirstChild("VillageDramaUpdated")
+		end
+	end
+	if dramaRemote and dramaRemote:IsA("RemoteEvent") then
+		dramaConn = dramaRemote.OnClientEvent:Connect(updateDramaMarker)
+	end
+
 	gui.Destroying:Connect(function()
 		if heartbeatConn then
 			heartbeatConn:Disconnect()
 			heartbeatConn = nil
 		end
+		if dramaConn then
+			dramaConn:Disconnect()
+			dramaConn = nil
+		end
 		screenGui = nil
 		panelFrame = nil
 		toggleBtn = nil
 		playerDot = nil
+		dramaDot = nil
 		weatherBadgeFrame = nil
 		weatherBadgeDot = nil
 		weatherBadgeLabel = nil

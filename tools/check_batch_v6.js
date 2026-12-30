@@ -414,7 +414,7 @@ record(
   uiErrors
 );
 
-// 7. ReportUIHelpers.luau has 21 badges (+5 v6)
+// 7. ReportUIHelpers.luau has >= 21 badges (incl. 5 v6)
 const reportCode = readCode('src/client/ReportUIHelpers.luau');
 const badgeErrors = [];
 let badgeCount = 0;
@@ -424,8 +424,8 @@ if (reportCode === null) {
   const badgeBlock = extractTableBlock(reportCode, 'DEFAULT_EXPLORATION_BADGES') || '';
   const ids = [...badgeBlock.matchAll(/\bid\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
   badgeCount = ids.length;
-  if (badgeCount !== 21) {
-    badgeErrors.push(`Expected 21 badges in DEFAULT_EXPLORATION_BADGES, got ${badgeCount}`);
+  if (badgeCount < 21) {
+    badgeErrors.push(`Expected >= 21 badges in DEFAULT_EXPLORATION_BADGES, got ${badgeCount}`);
   }
   const idSet = new Set(ids);
   for (const v6Id of V6_BADGE_IDS) {
@@ -436,7 +436,7 @@ if (reportCode === null) {
 }
 record(
   badgeErrors.length === 0,
-  `ReportUIHelpers.luau has ${badgeCount}/21 badges (incl. 5 v6 badges)`,
+  `ReportUIHelpers.luau has ${badgeCount} badges (>= 21, incl. 5 v6 badges)`,
   badgeErrors
 );
 

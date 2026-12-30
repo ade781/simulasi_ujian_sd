@@ -1026,6 +1026,11 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 	local kurirTeladanUnlocked = false
 	local kolektorKoperasiUnlocked = false
 	local atletTamanUnlocked = false
+	local sahabatCimponUnlocked = false
+	local pembacaKoranUnlocked = false
+	local pahlawanDusunUnlocked = false
+	local pengirimSuratUnlocked = false
+	local masterRahasia26Unlocked = false
 	local duelWins = 0
 
 	if state ~= nil then
@@ -1058,6 +1063,11 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 		kurirTeladanUnlocked = state.activityBadges.kurir_teladan == true
 		kolektorKoperasiUnlocked = state.activityBadges.kolektor_koperasi == true
 		atletTamanUnlocked = state.activityBadges.atlet_taman == true
+		sahabatCimponUnlocked = state.activityBadges.sahabat_cimpon == true
+		pembacaKoranUnlocked = state.activityBadges.pembaca_koran == true
+		pahlawanDusunUnlocked = state.activityBadges.pahlawan_dusun == true
+		pengirimSuratUnlocked = state.activityBadges.pengirim_surat == true
+		masterRahasia26Unlocked = state.activityBadges.master_rahasia_26 == true
 	end
 
 	if not dailyUnlocked then
@@ -1231,6 +1241,46 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = if atletTamanUnlocked then 3 else 0,
 			target = 3,
 			unlocked = atletTamanUnlocked,
+		},
+		{
+			id = "sahabat_cimpon",
+			title = "Sahabat Cimpon",
+			description = "Menjadi akrab dengan 3 warga Dusun Cimpon.",
+			progress = if sahabatCimponUnlocked then 3 else 0,
+			target = 3,
+			unlocked = sahabatCimponUnlocked,
+		},
+		{
+			id = "pembaca_koran",
+			title = "Pembaca Koran",
+			description = "Membaca edisi Koran Dusun Cimpon secara rutin.",
+			progress = if pembacaKoranUnlocked then 3 else 0,
+			target = 3,
+			unlocked = pembacaKoranUnlocked,
+		},
+		{
+			id = "pahlawan_dusun",
+			title = "Pahlawan Dusun",
+			description = "Membantu menyelesaikan drama harian warga Dusun Cimpon.",
+			progress = if pahlawanDusunUnlocked then 2 else 0,
+			target = 2,
+			unlocked = pahlawanDusunUnlocked,
+		},
+		{
+			id = "pengirim_surat",
+			title = "Pengirim Surat",
+			description = "Mengirim atau menerima surat melalui Balai Dusun Cimpon.",
+			progress = if pengirimSuratUnlocked then 3 else 0,
+			target = 3,
+			unlocked = pengirimSuratUnlocked,
+		},
+		{
+			id = "master_rahasia_26",
+			title = "Detektif Legenda",
+			description = "Mengungkap seluruh 26 misi rahasia di Dusun Cimpon.",
+			progress = if masterRahasia26Unlocked then 26 else 0,
+			target = 26,
+			unlocked = masterRahasia26Unlocked,
 		},
 	}
 end

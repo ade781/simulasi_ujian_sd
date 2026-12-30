@@ -7,6 +7,16 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
+export type KoperasiCatalogItem = {
+	id: string,
+	name: string,
+	coinPrice: number,
+	effectivePrice: number,
+	xpBonus: number,
+	coinBonus: number,
+	category: string,
+}
+
 export type KoperasiServiceDeps = {
 	remotes: any?,
 	mapRoot: Instance?,
@@ -325,10 +335,23 @@ function KoperasiService.start(deps: KoperasiServiceDeps?): ()
 	end
 end
 
+local function applyDiscountToPrice(basePrice: number, discount: number): number
+	if basePrice <= 0 or discount <= 0 then
+		return basePrice
+	end
+	local multiplier = math.clamp(1.0 - discount, 1.0 - MAX_DISCOUNT_RATE, 1.0)
+	return math.max(1, math.floor(basePrice * multiplier + 0.5))
+end
+
+local function normalizeBasePrice(rawPrice: any): number
+	if isFiniteNumber(rawPrice) and rawPrice > 0 then
+		return math.floor(rawPrice)
+	end
+	return 0
+end
+
 function KoperasiService.getEffectivePrice(userId: number, item: Types.KoperasiItemDef): number
-	local basePrice = if isFiniteNumber(item.coinPrice) and item.coinPrice > 0
-		then math.floor(item.coinPrice)
-		else 0
+	local basePrice = normalizeBasePrice(item.coinPrice)
 	if basePrice == 0 then
 		return 0
 	end
@@ -336,22 +359,27 @@ function KoperasiService.getEffectivePrice(userId: number, item: Types.KoperasiI
 	if safeUserId == nil then
 		return basePrice
 	end
-	local discount = getNpcDiscount(safeUserId)
-	if discount <= 0 then
-		return basePrice
-	end
-	local multiplier = math.clamp(1.0 - discount, 1.0 - MAX_DISCOUNT_RATE, 1.0)
-	return math.max(1, math.floor(basePrice * multiplier + 0.5))
+	return applyDiscountToPrice(basePrice, getNpcDiscount(safeUserId))
 end
 
 function KoperasiService.getCatalog(
 	userId: number
-): { items: { Types.KoperasiItemDef }, state: Types.KoperasiState }
-	local items: { Types.KoperasiItemDef } = {}
-	for _, item in ipairs(KOPERASI_CONFIG.items) do
-		table.insert(items, item)
-	end
+): { items: { KoperasiCatalogItem }, state: Types.KoperasiState }
 	local safeUserId = sanitizeUserId(userId)
+	local discount = if safeUserId ~= nil then getNpcDiscount(safeUserId) else 0
+	local items: { KoperasiCatalogItem } = {}
+	for _, item in ipairs(KOPERASI_CONFIG.items) do
+		local basePrice = normalizeBasePrice(item.coinPrice)
+		table.insert(items, {
+			id = item.id,
+			name = item.name,
+			coinPrice = item.coinPrice,
+			effectivePrice = applyDiscountToPrice(basePrice, discount),
+			xpBonus = item.xpBonus,
+			coinBonus = item.coinBonus,
+			category = item.category,
+		})
+	end
 	local profile = if safeUserId ~= nil
 		then fetchProfileV4(getDataPersistence(), safeUserId)
 		else nil

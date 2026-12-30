@@ -159,6 +159,60 @@ local FALLBACK_TEMPLATES: { DeliveryTemplate } = table.freeze({
 	}),
 }) :: { DeliveryTemplate }
 
+-- Extra Batch v7 routes covering the 5 new Dusun Cimpon families.
+local BATCH_V7_EXTRA_TEMPLATES: { DeliveryTemplate } = table.freeze({
+	table.freeze({
+		id = "del_v7_01",
+		category = "bekal",
+		itemLabel = "Rantang Makan Siang Sawah",
+		description = "Antarkan bekal makan siang dari kantin ke gubuk sawah untuk Pak Kartono.",
+		pickupNode = "kantin",
+		dropoffNode = "sawah_gubuk",
+		recipientName = "Pak Kartono",
+		recipientNpcId = "petani_senior",
+	}),
+	table.freeze({
+		id = "del_v7_02",
+		category = "surat",
+		itemLabel = "Map Laporan Kerja Bakti",
+		description = "Kirimkan map laporan kerja bakti dari gerbang sekolah ke balai dusun.",
+		pickupNode = "sd_gate_road",
+		dropoffNode = "balai_dusun_depan",
+		recipientName = "Pak Gunawan",
+		recipientNpcId = "kades_gunawan",
+	}),
+	table.freeze({
+		id = "del_v7_03",
+		category = "parcel",
+		itemLabel = "Tas Bola Voli & Peluit",
+		description = "Bawakan tas bola voli dari lapangan tengah ke gerbang taman bermain.",
+		pickupNode = "lapangan_tengah",
+		dropoffNode = "taman_gerbang",
+		recipientName = "Kak Danu",
+		recipientNpcId = "pelatih_voli",
+	}),
+	table.freeze({
+		id = "del_v7_04",
+		category = "buku",
+		itemLabel = "Paket Buku Tulis Koperasi",
+		description = "Antarkan paket buku tulis dari Gang 4 menuju jalan koperasi sekolah.",
+		pickupNode = "g4_east_end",
+		dropoffNode = "jalan_koperasi",
+		recipientName = "Bu Yanti",
+		recipientNpcId = "penjaga_koperasi",
+	}),
+	table.freeze({
+		id = "del_v7_05",
+		category = "surat",
+		itemLabel = "Poster Pengumuman Dusun",
+		description = "Antarkan poster informasi dari papan turnamen ke papan balai dusun.",
+		pickupNode = "papan_turnamen",
+		dropoffNode = "balai_dusun_papan",
+		recipientName = "Mas Raka",
+		recipientNpcId = "wartawan_raka",
+	}),
+}) :: { DeliveryTemplate }
+
 local started = false
 local removingConn: RBXScriptConnection? = nil
 local depsRef: DeliveryServiceDeps = {}
@@ -783,6 +837,7 @@ function DeliveryService.start(deps: DeliveryServiceDeps?): ()
 	end
 	started = true
 	loadBaseTemplates()
+	DeliveryService.registerExtraTemplates(BATCH_V7_EXTRA_TEMPLATES)
 	if removingConn == nil then
 		removingConn = Players.PlayerRemoving:Connect(function(player: Player)
 			local userId = player.UserId

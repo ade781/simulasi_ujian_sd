@@ -132,6 +132,22 @@ local playgroundService = startOptionalService("PlaygroundService", {
 	remotes = remotes,
 	mapRoot = mapRoot,
 })
+local npcMemoryService = startOptionalService("NpcMemoryService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local newspaperService = startOptionalService("NewspaperService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local villageDramaService = startOptionalService("VillageDramaService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local villageMailService = startOptionalService("VillageMailService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
 startOptionalService("FarmVisualService", {
 	mapRoot = mapRoot,
 })
@@ -1443,6 +1459,233 @@ remotes.PlaygroundAction.OnServerInvoke = function(
 	end
 	local ok, payload = playgroundService.performAction(player, gameType, timingQuality)
 	return unwrapOkPayload(ok, payload)
+end
+
+-- 4t. Wire Batch v7 Fase 4 remotes (NPC Memory)
+remotes.GetNpcMemory.OnServerInvoke = function(player: Player, npcId: any)
+	if npcId ~= nil and (type(npcId) ~= "string" or #npcId > 48) then
+		return nil
+	end
+	if not allowBatchV4Invoke(player.UserId, "GetNpcMemory", 0.5) then
+		return nil
+	end
+	if npcMemoryService == nil then
+		return nil
+	end
+	if npcId ~= nil and npcId ~= "" then
+		if type(npcMemoryService.getMemory) ~= "function" then
+			return nil
+		end
+		return npcMemoryService.getMemory(player.UserId, npcId)
+	end
+	if type(npcMemoryService.getAllMemories) ~= "function" then
+		return nil
+	end
+	return npcMemoryService.getAllMemories(player.UserId)
+end
+
+remotes.GiftNpcItem.OnServerInvoke = function(
+	player: Player,
+	npcId: any,
+	itemType: any,
+	itemId: any
+)
+	if type(npcId) ~= "string" or #npcId == 0 or #npcId > 48 then
+		return { ok = false, message = "ID NPC tidak valid." }
+	end
+	if itemType ~= "crop" and itemType ~= "dish" and itemType ~= "fish" then
+		return { ok = false, message = "Jenis barang hadiah tidak valid." }
+	end
+	if type(itemId) ~= "string" or #itemId == 0 or #itemId > 48 then
+		return { ok = false, message = "ID barang hadiah tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "GiftNpcItem", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum memberi hadiah lagi." }
+	end
+	if npcMemoryService == nil or type(npcMemoryService.giveGift) ~= "function" then
+		return { ok = false, message = "Layanan memori NPC belum tersedia." }
+	end
+	local ok, payload = npcMemoryService.giveGift(player, npcId, itemType, itemId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.NpcBirthdayClaim.OnServerInvoke = function(player: Player, npcId: any)
+	if type(npcId) ~= "string" or #npcId == 0 or #npcId > 48 then
+		return { ok = false, message = "ID NPC tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "NpcBirthdayClaim", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum mengklaim ulang tahun lagi." }
+	end
+	if npcMemoryService == nil or type(npcMemoryService.claimBirthday) ~= "function" then
+		return { ok = false, message = "Layanan memori NPC belum tersedia." }
+	end
+	local ok, payload = npcMemoryService.claimBirthday(player, npcId)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4u. Wire Batch v7 Fase 5 remotes (Village Newspaper)
+remotes.GetNewspaper.OnServerInvoke = function(player: Player, markRead: any)
+	if markRead ~= nil and type(markRead) ~= "boolean" then
+		return { ok = false, message = "Parameter koran tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "GetNewspaper", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum membuka koran lagi." }
+	end
+	if newspaperService == nil then
+		return { ok = false, message = "Layanan koran dusun belum tersedia." }
+	end
+	if markRead == true and type(newspaperService.readEdition) == "function" then
+		local ok, payload = newspaperService.readEdition(player)
+		return unwrapOkPayload(ok, payload)
+	end
+	if type(newspaperService.getCurrentEdition) == "function" then
+		return { ok = true, edition = newspaperService.getCurrentEdition(player.UserId) }
+	end
+	return { ok = false, message = "Layanan koran dusun belum tersedia." }
+end
+
+remotes.ClaimNewspaperClue.OnServerInvoke = function(player: Player, articleId: any)
+	if type(articleId) ~= "string" or #articleId == 0 or #articleId > 64 then
+		return { ok = false, message = "ID artikel tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "ClaimNewspaperClue", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum mengklaim petunjuk lagi." }
+	end
+	if newspaperService == nil or type(newspaperService.claimClue) ~= "function" then
+		return { ok = false, message = "Layanan koran dusun belum tersedia." }
+	end
+	local ok, payload = newspaperService.claimClue(player, articleId)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4v. Wire Batch v7 Fase 6 remotes (Village Drama)
+remotes.GetVillageDrama.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetVillageDrama", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum memuat kegiatan warga lagi." }
+	end
+	if villageDramaService == nil or type(villageDramaService.getState) ~= "function" then
+		return { ok = false, message = "Layanan kegiatan warga belum tersedia." }
+	end
+	return { ok = true, event = villageDramaService.getState(player.UserId) }
+end
+
+remotes.JoinVillageDrama.OnServerInvoke = function(player: Player, propId: any)
+	if propId ~= nil and (type(propId) ~= "string" or #propId > 48) then
+		return { ok = false, message = "ID objek kegiatan tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "JoinVillageDrama", 0.8) then
+		return { ok = false, message = "Tunggu sebentar sebelum bergabung kegiatan lagi." }
+	end
+	if villageDramaService == nil or type(villageDramaService.joinDrama) ~= "function" then
+		return { ok = false, message = "Layanan kegiatan warga belum tersedia." }
+	end
+	local ok, payload = villageDramaService.joinDrama(player, propId)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4w. Wire Batch v7 Fase 7 remotes (Village Mail, Village Hall State, Secret v7 Sync)
+remotes.GetVillageMail.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetVillageMail", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum membuka kotak surat lagi." }
+	end
+	if villageMailService == nil or type(villageMailService.getInbox) ~= "function" then
+		return { ok = false, message = "Layanan surat dusun belum tersedia." }
+	end
+	return { ok = true, data = villageMailService.getInbox(player.UserId) }
+end
+
+remotes.SendVillageMail.OnServerInvoke = function(
+	player: Player,
+	targetType: any,
+	targetId: any,
+	presetId: any
+)
+	if targetType ~= "npc" and targetType ~= "player" then
+		return { ok = false, message = "Jenis penerima surat tidak valid." }
+	end
+	if type(targetId) ~= "string" or #targetId == 0 or #targetId > 48 then
+		return { ok = false, message = "ID penerima surat tidak valid." }
+	end
+	if type(presetId) ~= "string" or #presetId == 0 or #presetId > 48 then
+		return { ok = false, message = "Preset pesan surat tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "SendVillageMail", 1.0) then
+		return { ok = false, message = "Tunggu sebentar sebelum mengirim surat lagi." }
+	end
+	if villageMailService == nil or type(villageMailService.sendMail) ~= "function" then
+		return { ok = false, message = "Layanan surat dusun belum tersedia." }
+	end
+	local ok, payload = villageMailService.sendMail(player, targetType, targetId, presetId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.ClaimMailReward.OnServerInvoke = function(player: Player, mailId: any)
+	if type(mailId) ~= "string" or #mailId == 0 or #mailId > 64 then
+		return { ok = false, message = "ID surat tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "ClaimMailReward", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum mengklaim hadiah lagi." }
+	end
+	if
+		villageMailService == nil
+		or type(villageMailService.claimMailReward) ~= "function"
+	then
+		return { ok = false, message = "Layanan surat dusun belum tersedia." }
+	end
+	local ok, payload = villageMailService.claimMailReward(player, mailId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.GetVillageHallState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetVillageHallState", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum memuat balai dusun lagi." }
+	end
+	local newspaper = if newspaperService ~= nil
+			and type(newspaperService.getEditionSummary) == "function"
+		then newspaperService.getEditionSummary()
+		else nil
+	local drama = if villageDramaService ~= nil
+			and type(villageDramaService.getSummary) == "function"
+		then villageDramaService.getSummary()
+		else nil
+	local mail = if villageMailService ~= nil
+			and type(villageMailService.getSummary) == "function"
+		then villageMailService.getSummary(player.UserId)
+		else nil
+	local secret = if secretMissionService ~= nil
+			and type(secretMissionService.syncV7Progress) == "function"
+		then secretMissionService.syncV7Progress(player.UserId)
+		else nil
+	return {
+		ok = true,
+		newspaper = newspaper,
+		drama = drama,
+		mail = mail,
+		secret = secret,
+	}
+end
+
+remotes.SecretV7Sync.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "SecretV7Sync", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum menyinkronkan misi lagi." }
+	end
+	local progress = if secretMissionService ~= nil
+			and type(secretMissionService.syncV7Progress) == "function"
+		then secretMissionService.syncV7Progress(player.UserId)
+		else nil
+	local missions = nil
+	if secretMissionService ~= nil then
+		if type(secretMissionService.getClientMissions) == "function" then
+			missions = secretMissionService.getClientMissions(player.UserId)
+		elseif type(secretMissionService.getMissions) == "function" then
+			missions = secretMissionService.getMissions(player.UserId)
+		end
+	end
+	return {
+		ok = true,
+		progress = progress,
+		missions = missions,
+	}
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

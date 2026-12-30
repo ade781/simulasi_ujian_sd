@@ -131,6 +131,28 @@ local function notifyAtmosphere(brightnessDelta: number, fogEndFactor: number): 
 	end
 end
 
+local function notifyNewspaperWeather(weatherId: string): ()
+	local svc = resolveSibling("NewspaperService")
+	if svc ~= nil and type(svc.onWeatherChanged) == "function" then
+		local ok, err = pcall(svc.onWeatherChanged, weatherId)
+		if not ok then
+			warn(`[WeatherService] NewspaperService.onWeatherChanged failed: {tostring(err)}`)
+		end
+	end
+end
+
+local function notifyVillageDramaWeather(weatherId: string): ()
+	local svc = resolveSibling("VillageDramaService")
+	if svc ~= nil and type(svc.onWeatherChanged) == "function" then
+		local ok, err = pcall(svc.onWeatherChanged, weatherId)
+		if not ok then
+			warn(
+				`[WeatherService] VillageDramaService.onWeatherChanged failed: {tostring(err)}`
+			)
+		end
+	end
+end
+
 local function buildStateSnapshot(): Types.WeatherState
 	local weatherId = CYCLE[currentCycleIndex]
 	local cfg = STATES[weatherId]
@@ -173,6 +195,8 @@ local function applyWeatherEffects(state: Types.WeatherState, fireListeners: boo
 	notifyNpcLife(state.id, state.isRaining)
 	notifyAtmosphere(cfg.brightnessDelta, cfg.fogEndFactor)
 	if fireListeners then
+		notifyNewspaperWeather(state.id)
+		notifyVillageDramaWeather(state.id)
 		notifyListeners(state)
 	end
 	broadcastState(state)

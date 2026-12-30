@@ -63,6 +63,10 @@ local VALID_EVENT_TYPES: { [string]: boolean } = {
 	kitchen_cook = true,
 	delivery_complete = true,
 	playground_play = true,
+	mail_sent = true,
+	newspaper_read = true,
+	drama_help = true,
+	npc_gift = true,
 }
 
 -- Canonical fallback definitions (12 daily, 6 weekly, 14 story across chapters 1-5).

@@ -436,3 +436,48 @@ Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playte
 - [ ] **Kurir Dusun (`DeliveryService`)**: ambil, antar, dan selesaikan misi dari **20** template; pastikan validasi anti-teleport (`12.0 m/s`) menolak penyelesaian instan, event `DeliveryUpdated` sinkron, dan lencana `kurir_teladan` tercatat.
 - [ ] **Taman Bermain (`PlaygroundService`)**: uji `voli_rally` dan `ayunan_santai` di **Taman Bermain & Voli**; cek lencana `atlet_taman`.
 - [ ] **Regresi & Keamanan**: pastikan `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** pembelian Robux live, **0** `MemoryStoreService`/`MessagingService`, **56** simpul `VillageWaypointGraph` tanpa NPC tersangkut, dan Output Studio bebas error merah.
+
+---
+
+## 12. Batch v7 — Relasi NPC, Koran Dusun, Drama Warga & Surat Aman
+
+Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v7**.
+
+### 12.1 Ringkasan Metrik Terverifikasi & Status Layanan
+
+- **Kode, Remotes & Rojo:** **128** file `.luau` `--!strict` ber-LF di `src/` (`client=35`, `server=88`, `shared=5`; **128.566** baris); **100** total remotes di `src/shared/Remotes.luau` (**83** RF + **17** RE; **+14** Batch v7: 12 RF + 2 RE `NewspaperUpdated` & `VillageDramaUpdated`); `default.project.json` memetakan `NewspaperData` (`data/newspaper`) ke `ServerStorage`.
+- **54 NPC / 15 Keluarga & Dialog:** **54** NPC / **15** keluarga (`data/npcs/npc_families_v5.json`), pool LOD **`MAX_ACTIVE_NPC_RIGS = 18`**, serta **288** node dialog / **726** pilihan (**54/54** NPC di `data/dialogs/dialogs_v5.json`).
+- **4 Layanan Sosial Baru:**
+  - `NpcMemoryService` (`NpcMemoryUI`): **4** tier (`kenal`/`akrab`/`sahabat`/`keluarga`), hadiah crop/dish/fish, siklus ulang tahun **14** hari (`birthdayCycleDays = 14`), diskon dibatasi **`[0, 0.15]`** (`maxDiscountRate = 0.15`).
+  - `NewspaperService` (`NewspaperUI`): **36** template artikel (`data/newspaper/templates_v7.json`), **9** petunjuk (`clueId`), edisi harian **4** artikel (`articlesPerEdition = 4`), dan sinkronisasi live **`HeadlineLabel`** (`VillageHallBuilder`).
+  - `VillageDramaService` (`VillageDramaUI`): **6** skenario kooperatif di luar area WIP Toko Mbak Sati (`kucing_hilang`, `gerobak_mogok`, `pohon_tumbang_kecil`, `lomba_layangan`, `arisan_balai`, `hujan_dadakan`), **`<= 6` prop** (`maxProps = 6`), target **10** aksi bersama (`goalActions = 10`).
+  - `VillageMailService` (`VillageMailUI`): **6** preset aman **SAJA** (`sapa_pagi`, `terima_kasih`, `semangat_ujian`, `ajak_main`, `salam_kangen`, `selamat_hari_ini`), **0 `TextBox` free-text**, `maxInbox = 20`.
+- **26 Misi Rahasia Anti-Spoiler:** `data/quests/secret_missions_v5.json` memuat **26** misi (`7/12` `clue_inspect`), lencana **`master_rahasia_26`**, dan gelar `Detektif Legenda Cimpon` (`detektif_legenda_cimpon`).
+- **26 Lencana, +4 Gelar & +5 Alias SFX:**
+  - **26** lencana di `ReportUIHelpers` (**+5** Batch v7: `sahabat_cimpon`, `pembaca_koran`, `pahlawan_dusun`, `pengirim_surat`, `master_rahasia_26`).
+  - **+4** gelar v7 di `Config.STUDENT_TITLES`: `sahabat_dusun`, `pewarta_cimpon`, `penjaga_dusun_pro`, `detektif_legenda_cimpon`.
+  - **+5** alias SFX v7 di `AudioController.luau`: `paper_rustle` (`pencil_tick`), `gift_sparkle` (`landmark_ping`), `drama_alert` (`scout_whistle`), `mail_chime` (`landmark_ping`), `birthday_tune` (`submit_success`).
+- **Validasi & Status Layanan:** **19** gerbang validasi Node.js (`check_batch_v7.js`, `simulate_v7_logic.js`, dll.). `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`** (`Config.TOKO_SATI_UNDER_CONSTRUCTION = true`); **0** Robux live; **0** `MemoryStoreService`/`MessagingService`.
+
+### 12.2 CLI Quality Gates (Wajib Dijalankan di VPS Linux / CI)
+
+> [!NOTE]
+> `stylua`, `selene`, `rojo build`, dan **Python 3.7+** belum terpasang pada host Windows ini, sehingga seluruh gerbang CLI tersebut tetap wajib dijalankan di **VPS Linux / CI** sebelum rilis final (lihat perintah lengkap pada Bagian 10.2).
+
+- [ ] Jalankan seluruh **19** gerbang validasi Node.js (termasuk `check_batch_v7.js` dan `simulate_v7_logic.js`):
+  ```bash
+  node tools/check_batch_v7.js
+  node tools/simulate_v7_logic.js
+  ```
+- [ ] Jalankan `stylua --check src`, `selene src`, validasi Python 3.7+, dan `rojo build` di VPS Linux / CI.
+
+### 12.3 Playtest Manual Roblox Studio Windows (Batch v7)
+
+Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playtest berjalan di Roblox Studio:
+
+- [ ] **54 NPC / 15 Keluarga & Dialog**: pastikan pool LOD **`MAX_ACTIVE_NPC_RIGS = 18`** menjaga performa tetap halus serta seluruh **54/54** NPC membuka percakapan dari **288** node / **726** pilihan tanpa tag mentah atau error.
+- [ ] **Memori & Hadiah NPC (`NpcMemoryService`)**: uji pemberian hadiah crop/dish/fish, kenaikan **4** tier (`kenal`/`akrab`/`sahabat`/`keluarga`), klaim ulang tahun siklus **14** hari, batas diskon **`[0, 0.15]`**, lencana `sahabat_cimpon`, dan gelar `sahabat_dusun`.
+- [ ] **Koran Dusun (`NewspaperService`)**: cek edisi harian **4** artikel dari **36** template, sinkronisasi live **`HeadlineLabel`** di Balai Dusun, klaim petunjuk (**9** clue), lencana `pembaca_koran`, dan gelar `pewarta_cimpon`.
+- [ ] **Drama Warga (`VillageDramaService`)**: uji salah satu dari **6** skenario kooperatif di luar area WIP Toko Mbak Sati (`<= 6` prop, target **10** aksi bersama), verifikasi event `VillageDramaUpdated`, lencana `pahlawan_dusun`, dan gelar `penjaga_dusun_pro`.
+- [ ] **Surat Aman (`VillageMailService`)**: pastikan hanya **6** preset aman yang tersedia (**0** `TextBox` free-text), uji kirim & klaim hadiah surat, serta verifikasi lencana `pengirim_surat`.
+- [ ] **26 Misi Rahasia & Regresi**: verifikasi misi anti-spoiler (`7/12` `clue_inspect`), lencana **`master_rahasia_26`**, gelar `detektif_legenda_cimpon`, **+5** alias SFX v7, **100** remotes (`83` RF + `17` RE), `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** Robux live, **0** `MemoryStoreService`/`MessagingService`, dan Output Studio bebas error merah.

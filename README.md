@@ -100,6 +100,20 @@ Hasil pengecekan & setup:
 
 ---
 
+## Status Batch v7 — Relasi NPC, Koran Dusun, Drama Warga & Surat Aman
+
+- **Basis Kode, Remotes & Rojo:** **128** file `.luau` `--!strict` ber-LF di `src/` (`client=35`, `server=88`, `shared=5`; **128.566** baris); **100** total remotes di `src/shared/Remotes.luau` (**83** RF + **17** RE; **+14** v7: 12 RF + 2 RE `NewspaperUpdated` & `VillageDramaUpdated`); `default.project.json` memetakan `NewspaperData` (`data/newspaper`) ke `ServerStorage`.
+- **54 NPC / 15 Keluarga & Dialog:** **54** NPC / **15** keluarga (`data/npcs/npc_families_v5.json`), pool LOD `MAX_ACTIVE_NPC_RIGS = 18`, serta **288** node dialog / **726** pilihan (**54/54** NPC di `data/dialogs/dialogs_v5.json`).
+- **4 Sistem Sosial Baru (`NpcMemoryService`, `NewspaperService`, `VillageDramaService`, `VillageMailService`):**
+  - `NpcMemoryService` + `NpcMemoryUI`: **4** tier kedekatan (`kenal`/`akrab`/`sahabat`/`keluarga`), hadiah crop/dish/fish, siklus ulang tahun **14** hari, dan diskon dibatasi **`[0, 0.15]`**.
+  - `NewspaperService` + `NewspaperUI`: **36** template artikel (`data/newspaper/templates_v7.json`), **9** petunjuk (`clueId`), edisi harian **4** artikel, dan sinkronisasi live **`HeadlineLabel`** di Balai Dusun (`VillageHallBuilder`).
+  - `VillageDramaService` + `VillageDramaUI`: **6** skenario kooperatif di luar area WIP Toko Mbak Sati (`kucing_hilang`, `gerobak_mogok`, `pohon_tumbang_kecil`, `lomba_layangan`, `arisan_balai`, `hujan_dadakan`), **`<= 6` prop**, target **10** aksi bersama.
+  - `VillageMailService` + `VillageMailUI`: **6** preset aman **SAJA** (`sapa_pagi`, `terima_kasih`, `semangat_ujian`, `ajak_main`, `salam_kangen`, `selamat_hari_ini`), **0 `TextBox` free-text**.
+- **26 Misi Rahasia, Lencana, Gelar & Audio:** **26** misi rahasia anti-spoiler (`7/12` `clue_inspect`, lencana **`master_rahasia_26`**, gelar `Detektif Legenda Cimpon`), **26** lencana di `ReportUIHelpers` (**+5** v7: `sahabat_cimpon`, `pembaca_koran`, `pahlawan_dusun`, `pengirim_surat`, `master_rahasia_26`), **+4** gelar v7 (`sahabat_dusun`, `pewarta_cimpon`, `penjaga_dusun_pro`, `detektif_legenda_cimpon`), dan **+5** alias SFX v7 (`paper_rustle`, `gift_sparkle`, `drama_alert`, `mail_chime`, `birthday_tune`).
+- **Validasi & Status Layanan (Jujur):** **19** gerbang validasi Node.js (`check_batch_v7.js`, `simulate_v7_logic.js`, dll.); `stylua`, `selene`, `rojo build`, dan Python 3.7+ masih wajib dijalankan di **VPS Linux / CI** (tidak terpasang di host Windows ini). `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`** (`TOKO_SATI_UNDER_CONSTRUCTION = true`); **0** Robux live; **0** `MemoryStoreService`/`MessagingService`.
+
+---
+
 ## Peta Dokumen
 
 | Dokumen | Isi |

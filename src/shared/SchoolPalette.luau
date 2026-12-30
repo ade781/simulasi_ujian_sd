@@ -238,6 +238,23 @@ local UIv6 = table.freeze({
 	HallCream = Color3.fromRGB(250, 243, 224),
 })
 
+local UIv7 = table.freeze({
+	TierKenal = Color3.fromRGB(148, 163, 184),
+	TierAkrab = Color3.fromRGB(56, 189, 248),
+	TierSahabat = Color3.fromRGB(34, 197, 94),
+	TierKeluarga = Color3.fromRGB(245, 158, 11),
+	NewsPaperBg = Color3.fromRGB(245, 239, 224),
+	NewsInk = Color3.fromRGB(34, 30, 26),
+	NewsBorder = Color3.fromRGB(140, 126, 104),
+	NewsAccent = Color3.fromRGB(156, 42, 36),
+	DramaOrange = Color3.fromRGB(234, 88, 12),
+	DramaBg = Color3.fromRGB(42, 26, 20),
+	MailTeal = Color3.fromRGB(15, 118, 110),
+	MailCream = Color3.fromRGB(252, 248, 235),
+	BirthdayPink = Color3.fromRGB(236, 72, 153),
+	SecretLegendGold = Color3.fromRGB(250, 204, 21),
+})
+
 export type SurfaceStyle = {
 	color: Color3,
 	material: Enum.Material,
@@ -292,6 +309,7 @@ local SchoolPalette = {
 	UIv4 = UIv4,
 	UIv5 = UIv5,
 	UIv6 = UIv6,
+	UIv7 = UIv7,
 	Materials = Materials,
 	applyStyle = applyStyle,
 	makeStyle = makeStyle,

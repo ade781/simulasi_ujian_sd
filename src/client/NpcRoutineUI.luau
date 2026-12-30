@@ -6,6 +6,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
 local CompetitionUIHelpers = require(script.Parent:WaitForChild("CompetitionUIHelpers"))
@@ -16,6 +17,7 @@ export type RoutineTab = "warga" | "rahasia"
 export type NpcRoutineUIOpts = {
 	playSfx: ((sfxId: string) -> ())?,
 	onSfx: ((sfxId: string) -> ())?,
+	onOpenMemory: ((npcId: string) -> ())?,
 }
 
 type SnapshotPayload = {
@@ -37,12 +39,23 @@ type SecretEntry = {
 
 type SecretPayload = {
 	missions: { SecretEntry },
-	undiscoveredCount: number,
-	totalCount: number,
+	undiscoveredCount: number?,
+	totalCount: number?,
 }
 
 local GUI_NAME = "NpcRoutineGui"
 local MAX_ACTIVE_RIGS = 18
+local configData: any = Config
+local NPC_TOTAL_TARGET = if type(configData.NPC_TOTAL_TARGET) == "number"
+	then configData.NPC_TOTAL_TARGET
+	else 54
+local NPC_FAMILY_TARGET = if type(configData.NPC_FAMILY_TARGET) == "number"
+	then configData.NPC_FAMILY_TARGET
+	else 15
+local SECRET_TOTAL_FALLBACK = if type(configData.SECRET_V7_CONFIG) == "table"
+		and type(configData.SECRET_V7_CONFIG.totalMissions) == "number"
+	then configData.SECRET_V7_CONFIG.totalMissions
+	else 26
 local TOAST_DURATION_SEC = 4.2
 local FETCH_TIMEOUT_SEC = 8
 local NPC_LIFE_REFRESH_INTERVAL_SEC = 2.0
@@ -87,6 +100,7 @@ local isFetchingSecret = false
 local lastNpcLifeRefreshAt = 0
 local remotesRef: any = nil
 local playSfxRef: ((sfxId: string) -> ())? = nil
+local onOpenMemoryRef: ((npcId: string) -> ())? = nil
 local toastToken = 0
 local activeFadeTween: Tween? = nil
 
@@ -244,6 +258,15 @@ local function updateTabStyles(): ()
 			stroke.Thickness = if active then 1.5 else 1
 		end
 	end
+end
+
+local function defaultWargaSummary(): string
+	return string.format(
+		"0/%d Warga • Rig 0/%d • 0/%d Kel",
+		NPC_TOTAL_TARGET,
+		MAX_ACTIVE_RIGS,
+		NPC_FAMILY_TARGET
+	)
 end
 
 local function setSummary(text: string, isSecretStyle: boolean): ()
@@ -425,6 +448,34 @@ local function buildNpcRow(
 	if npc.isRigActive then
 		makeBadge(badges, "RigBadge", "Aktif", SOFT_TEAL, HColors.PrimaryTeal, 4)
 	end
+
+	if onOpenMemoryRef ~= nil then
+		local actionRow = Instance.new("Frame")
+		actionRow.Name = "ActionRow"
+		actionRow.LayoutOrder = 4
+		actionRow.Size = UDim2.new(1, 0, 0, 44)
+		actionRow.BackgroundTransparency = 1
+		actionRow.Parent = row
+
+		local memBtn = CompetitionUIHelpers.createButton(actionRow, {
+			name = "MemoryButton",
+			anchorPoint = Vector2.new(1, 0.5),
+			position = UDim2.fromScale(1, 0.5),
+			size = UDim2.fromOffset(92, 44),
+			bgColor = HColors.PrimaryIndigo,
+			text = "Memori",
+			textColor = HColors.White,
+			textSize = 12,
+			cornerRadius = 8,
+		})
+		local npcId = npc.id
+		memBtn.Activated:Connect(function()
+			local handler = onOpenMemoryRef
+			if handler ~= nil then
+				handler(npcId)
+			end
+		end)
+	end
 end
 
 local function renderWargaList(payload: SnapshotPayload): ()
@@ -441,11 +492,13 @@ local function renderWargaList(payload: SnapshotPayload): ()
 
 	setSummary(
 		string.format(
-			"%d Keluarga • %d Warga • Rig %d/%d",
+			"%d/%d Warga • Rig %d/%d • %d/%d Kel",
+			math.max(0, math.floor(totalNpcs)),
+			NPC_TOTAL_TARGET,
+			math.max(0, math.floor(activeRigs)),
+			MAX_ACTIVE_RIGS,
 			#families,
-			totalNpcs,
-			activeRigs,
-			MAX_ACTIVE_RIGS
+			NPC_FAMILY_TARGET
 		),
 		false
 	)
@@ -584,10 +637,22 @@ local function renderSecretList(payload: SecretPayload): ()
 		end
 	end
 
-	local undiscovered = if type(payload.undiscoveredCount) == "number"
-		then math.max(0, math.floor(payload.undiscoveredCount))
-		else 0
-	setSummary(string.format("%d misteri belum ditemukan", undiscovered), true)
+	local rawTotal = payload.totalCount
+	local totalCount = SECRET_TOTAL_FALLBACK
+	local hasServerTotal = false
+	if type(rawTotal) == "number" and rawTotal > 0 then
+		hasServerTotal = true
+		totalCount = math.floor(rawTotal)
+	end
+	totalCount = math.max(#visible, totalCount)
+	local rawUndiscovered = payload.undiscoveredCount
+	local undiscovered = if hasServerTotal and type(rawUndiscovered) == "number"
+		then math.max(0, math.floor(rawUndiscovered))
+		else math.max(0, totalCount - #visible)
+	setSummary(
+		string.format("%d/%d terungkap • %d belum", #visible, totalCount, undiscovered),
+		true
+	)
 
 	if #visible == 0 then
 		showEmptyMessage(
@@ -595,8 +660,9 @@ local function renderSecretList(payload: SecretPayload): ()
 			string.format(
 				"Belum ada misi rahasia yang terungkap.\n"
 					.. "Ajak warga berbicara atau periksa petunjuk berkilau di Dusun Cimpon.\n"
-					.. "(%d misteri belum ditemukan)",
-				undiscovered
+					.. "(%d/%d misteri belum ditemukan)",
+				undiscovered,
+				totalCount
 			),
 			true
 		)
@@ -705,7 +771,7 @@ local function fetchAndRenderWarga(): ()
 	end
 	if remotesRef == nil or remotesRef.GetNpcLifeSnapshot == nil then
 		CompetitionUIHelpers.clearGuiChildren(scrollFrame)
-		setSummary(string.format("Rig 0/%d", MAX_ACTIVE_RIGS), false)
+		setSummary(defaultWargaSummary(), false)
 		showEmptyMessage(scrollFrame, "Layanan kehidupan NPC belum tersedia.", false)
 		return
 	end
@@ -726,7 +792,7 @@ local function fetchAndRenderWarga(): ()
 			CompetitionUIHelpers.clearGuiChildren(scrollFrame)
 			showEmptyMessage(scrollFrame, "Gagal memuat data warga. Ketuk Muat Ulang.", false)
 		end
-		setSummary(string.format("Rig 0/%d", MAX_ACTIVE_RIGS), false)
+		setSummary(defaultWargaSummary(), false)
 		return
 	end
 
@@ -739,7 +805,14 @@ local function fetchAndRenderSecret(): ()
 	end
 	if remotesRef == nil or remotesRef.GetSecretMissions == nil then
 		CompetitionUIHelpers.clearGuiChildren(scrollFrame)
-		setSummary("0 misteri belum ditemukan", true)
+		setSummary(
+			string.format(
+				"0/%d terungkap • %d belum",
+				SECRET_TOTAL_FALLBACK,
+				SECRET_TOTAL_FALLBACK
+			),
+			true
+		)
 		showEmptyMessage(scrollFrame, "Layanan misi rahasia belum tersedia.", true)
 		return
 	end
@@ -991,8 +1064,8 @@ local function buildGui(): ScreenGui
 
 	local sLbl = CompetitionUIHelpers.createLabel(
 		sChip,
-		string.format("Rig 0/%d", MAX_ACTIVE_RIGS),
-		12,
+		defaultWargaSummary(),
+		11,
 		HColors.PrimaryTeal,
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
@@ -1110,8 +1183,12 @@ function NpcRoutineUI.init(remotes: any, opts: NpcRoutineUIOpts?): ()
 			then opts.playSfx
 			elseif type(opts.onSfx) == "function" then opts.onSfx
 			else nil
+		onOpenMemoryRef = if type(opts.onOpenMemory) == "function"
+			then opts.onOpenMemory
+			else nil
 	else
 		playSfxRef = nil
+		onOpenMemoryRef = nil
 	end
 
 	initialized = true

@@ -110,6 +110,24 @@ local NAMES = table.freeze({
 	-- Batch v6: Village Hall & Playground (RF C->S)
 	VillageHallGetInfo = "VillageHallGetInfo",
 	PlaygroundAction = "PlaygroundAction",
+	-- Batch v7: NPC Memory (RF C->S)
+	GetNpcMemory = "GetNpcMemory",
+	GiftNpcItem = "GiftNpcItem",
+	NpcBirthdayClaim = "NpcBirthdayClaim",
+	-- Batch v7: Newspaper (RF C->S, NewspaperUpdated RE S->C)
+	GetNewspaper = "GetNewspaper",
+	ClaimNewspaperClue = "ClaimNewspaperClue",
+	NewspaperUpdated = "NewspaperUpdated",
+	-- Batch v7: Drama (RF C->S, VillageDramaUpdated RE S->C)
+	GetVillageDrama = "GetVillageDrama",
+	JoinVillageDrama = "JoinVillageDrama",
+	VillageDramaUpdated = "VillageDramaUpdated",
+	-- Batch v7: Mail & Hall & Secret (RF C->S)
+	GetVillageMail = "GetVillageMail",
+	SendVillageMail = "SendVillageMail",
+	ClaimMailReward = "ClaimMailReward",
+	GetVillageHallState = "GetVillageHallState",
+	SecretV7Sync = "SecretV7Sync",
 })
 
 export type RemoteSet = {
@@ -216,6 +234,24 @@ export type RemoteSet = {
 	-- Village Hall & Playground (Batch v6)
 	VillageHallGetInfo: RemoteFunction,
 	PlaygroundAction: RemoteFunction,
+	-- NPC Memory (Batch v7)
+	GetNpcMemory: RemoteFunction,
+	GiftNpcItem: RemoteFunction,
+	NpcBirthdayClaim: RemoteFunction,
+	-- Newspaper (Batch v7)
+	GetNewspaper: RemoteFunction,
+	ClaimNewspaperClue: RemoteFunction,
+	NewspaperUpdated: RemoteEvent,
+	-- Drama (Batch v7)
+	GetVillageDrama: RemoteFunction,
+	JoinVillageDrama: RemoteFunction,
+	VillageDramaUpdated: RemoteEvent,
+	-- Mail & Hall & Secret (Batch v7)
+	GetVillageMail: RemoteFunction,
+	SendVillageMail: RemoteFunction,
+	ClaimMailReward: RemoteFunction,
+	GetVillageHallState: RemoteFunction,
+	SecretV7Sync: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -379,6 +415,24 @@ local function ensureAll(): RemoteSet
 		-- Village Hall & Playground (Batch v6)
 		VillageHallGetInfo = ensureRemoteFunction(folder, NAMES.VillageHallGetInfo),
 		PlaygroundAction = ensureRemoteFunction(folder, NAMES.PlaygroundAction),
+		-- NPC Memory (Batch v7)
+		GetNpcMemory = ensureRemoteFunction(folder, NAMES.GetNpcMemory),
+		GiftNpcItem = ensureRemoteFunction(folder, NAMES.GiftNpcItem),
+		NpcBirthdayClaim = ensureRemoteFunction(folder, NAMES.NpcBirthdayClaim),
+		-- Newspaper (Batch v7)
+		GetNewspaper = ensureRemoteFunction(folder, NAMES.GetNewspaper),
+		ClaimNewspaperClue = ensureRemoteFunction(folder, NAMES.ClaimNewspaperClue),
+		NewspaperUpdated = ensureRemoteEvent(folder, NAMES.NewspaperUpdated),
+		-- Drama (Batch v7)
+		GetVillageDrama = ensureRemoteFunction(folder, NAMES.GetVillageDrama),
+		JoinVillageDrama = ensureRemoteFunction(folder, NAMES.JoinVillageDrama),
+		VillageDramaUpdated = ensureRemoteEvent(folder, NAMES.VillageDramaUpdated),
+		-- Mail & Hall & Secret (Batch v7)
+		GetVillageMail = ensureRemoteFunction(folder, NAMES.GetVillageMail),
+		SendVillageMail = ensureRemoteFunction(folder, NAMES.SendVillageMail),
+		ClaimMailReward = ensureRemoteFunction(folder, NAMES.ClaimMailReward),
+		GetVillageHallState = ensureRemoteFunction(folder, NAMES.GetVillageHallState),
+		SecretV7Sync = ensureRemoteFunction(folder, NAMES.SecretV7Sync),
 	}
 end
 
@@ -522,6 +576,32 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		-- Village Hall & Playground (Batch v6)
 		VillageHallGetInfo = waitForRemoteFunction(folderInst, NAMES.VillageHallGetInfo, timeout),
 		PlaygroundAction = waitForRemoteFunction(folderInst, NAMES.PlaygroundAction, timeout),
+		-- NPC Memory (Batch v7)
+		GetNpcMemory = waitForRemoteFunction(folderInst, NAMES.GetNpcMemory, timeout),
+		GiftNpcItem = waitForRemoteFunction(folderInst, NAMES.GiftNpcItem, timeout),
+		NpcBirthdayClaim = waitForRemoteFunction(folderInst, NAMES.NpcBirthdayClaim, timeout),
+		-- Newspaper (Batch v7)
+		GetNewspaper = waitForRemoteFunction(folderInst, NAMES.GetNewspaper, timeout),
+		ClaimNewspaperClue = waitForRemoteFunction(
+			folderInst,
+			NAMES.ClaimNewspaperClue,
+			timeout
+		),
+		NewspaperUpdated = waitForRemoteEvent(folderInst, NAMES.NewspaperUpdated, timeout),
+		-- Drama (Batch v7)
+		GetVillageDrama = waitForRemoteFunction(folderInst, NAMES.GetVillageDrama, timeout),
+		JoinVillageDrama = waitForRemoteFunction(folderInst, NAMES.JoinVillageDrama, timeout),
+		VillageDramaUpdated = waitForRemoteEvent(folderInst, NAMES.VillageDramaUpdated, timeout),
+		-- Mail & Hall & Secret (Batch v7)
+		GetVillageMail = waitForRemoteFunction(folderInst, NAMES.GetVillageMail, timeout),
+		SendVillageMail = waitForRemoteFunction(folderInst, NAMES.SendVillageMail, timeout),
+		ClaimMailReward = waitForRemoteFunction(folderInst, NAMES.ClaimMailReward, timeout),
+		GetVillageHallState = waitForRemoteFunction(
+			folderInst,
+			NAMES.GetVillageHallState,
+			timeout
+		),
+		SecretV7Sync = waitForRemoteFunction(folderInst, NAMES.SecretV7Sync, timeout),
 	}
 end
 

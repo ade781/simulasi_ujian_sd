@@ -20,8 +20,16 @@ export type NpcMetaPayload = {
 	isSheltering: boolean?,
 }
 
+export type MemoryMetaPayload = {
+	tier: string?,
+	affinity: number?,
+	favoriteGiftId: string?,
+	isBirthdayToday: boolean?,
+	lastTopicSummary: string?,
+}
+
 export type DialogUIOpts = {
-	onUiHint: ((uiHint: string, clubHintId: string?) -> ())?,
+	onUiHint: ((uiHint: string, arg: string?) -> ())?,
 	onSfx: ((sfxId: string) -> ())?,
 }
 
@@ -43,6 +51,9 @@ local VALID_UI_HINTS: { [string]: boolean } = {
 	duel = true,
 	tournament = true,
 	club = true,
+	npc_memory = true,
+	village_mail = true,
+	village_drama = true,
 }
 
 local function v4Color(key: string, fallback: Color3): Color3
@@ -66,6 +77,37 @@ local function v5Color(key: string, fallback: Color3): Color3
 	end
 	return fallback
 end
+
+local function v7Color(key: string, fallback: Color3): Color3
+	local palette: any = SchoolPalette
+	if type(palette) == "table" and type(palette.UIv7) == "table" then
+		local value = palette.UIv7[key]
+		if typeof(value) == "Color3" then
+			return value
+		end
+	end
+	return fallback
+end
+
+local TIER_DISPLAY: { [string]: { label: string, color: Color3 } } = table.freeze({
+	kenal = table.freeze({
+		label = "Kenal",
+		color = v7Color("TierKenal", Color3.fromRGB(148, 163, 184)),
+	}),
+	akrab = table.freeze({
+		label = "Akrab",
+		color = v7Color("TierAkrab", Color3.fromRGB(56, 189, 248)),
+	}),
+	sahabat = table.freeze({
+		label = "Sahabat",
+		color = v7Color("TierSahabat", Color3.fromRGB(34, 197, 94)),
+	}),
+	keluarga = table.freeze({
+		label = "Keluarga",
+		color = v7Color("TierKeluarga", Color3.fromRGB(245, 158, 11)),
+	}),
+})
+local BIRTHDAY_PINK = v7Color("BirthdayPink", Color3.fromRGB(236, 72, 153))
 
 local SecretColors = table.freeze({
 	Gold = v5Color("SecretGold", Color3.fromRGB(250, 204, 21)),
@@ -95,9 +137,11 @@ local initialized = false
 local isOpen = false
 local isBusy = false
 local remotesRef: any = nil
-local onUiHintRef: ((uiHint: string, clubHintId: string?) -> ())? = nil
+local onUiHintRef: ((uiHint: string, arg: string?) -> ())? = nil
 local onSfxRef: ((sfxId: string) -> ())? = nil
+local currentNpcId: string? = nil
 local currentNpcMeta: NpcMetaPayload? = nil
+local currentMemoryMeta: MemoryMetaPayload? = nil
 local currentSecretBanner: string? = nil
 local toastToken = 0
 
@@ -106,6 +150,7 @@ local dialogBox: Frame? = nil
 local speakerLabel: TextLabel? = nil
 local greetingBadge: Frame? = nil
 local greetingLabel: TextLabel? = nil
+local memoryRowFrame: Frame? = nil
 local metaRowFrame: Frame? = nil
 local secretBannerFrame: Frame? = nil
 local secretBannerLabel: TextLabel? = nil
@@ -253,6 +298,82 @@ local function makeMetaChip(
 	lbl.Parent = chip
 end
 
+local function shortenText(text: string, maxLen: number): string
+	if #text <= maxLen then
+		return text
+	end
+	return string.sub(text, 1, maxLen - 3) .. "..."
+end
+
+local function renderMemoryMeta(meta: MemoryMetaPayload?): ()
+	local row = memoryRowFrame
+	if row == nil then
+		return
+	end
+	for _, child in ipairs(row:GetChildren()) do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+	if type(meta) ~= "table" then
+		row.Visible = false
+		return
+	end
+
+	local count = 0
+	local tierInfo = if type(meta.tier) == "string" then TIER_DISPLAY[meta.tier] else nil
+	if tierInfo ~= nil then
+		count += 1
+		makeMetaChip(
+			row,
+			"TierChip",
+			tierInfo.label,
+			tierInfo.color,
+			Colors.SlateText,
+			tierInfo.color,
+			count
+		)
+	end
+	if meta.isBirthdayToday == true then
+		count += 1
+		makeMetaChip(
+			row,
+			"BirthdayChip",
+			"Ulang Tahun!",
+			BIRTHDAY_PINK,
+			Colors.SlateText,
+			BIRTHDAY_PINK,
+			count
+		)
+	end
+	if type(meta.favoriteGiftId) == "string" and meta.favoriteGiftId ~= "" then
+		count += 1
+		local giftLabel = string.gsub(meta.favoriteGiftId, "_", " ")
+		makeMetaChip(
+			row,
+			"FavoriteGiftChip",
+			"Suka: " .. shortenText(giftLabel, 16),
+			SOFT_SLATE,
+			Colors.SlateText,
+			Colors.CreamBorder,
+			count
+		)
+	elseif type(meta.lastTopicSummary) == "string" and meta.lastTopicSummary ~= "" then
+		count += 1
+		makeMetaChip(
+			row,
+			"LastTopicChip",
+			"Topik: " .. shortenText(meta.lastTopicSummary, 18),
+			SOFT_SLATE,
+			Colors.SlateText,
+			Colors.CreamBorder,
+			count
+		)
+	end
+
+	row.Visible = count > 0
+end
+
 local function renderMetaChips(meta: NpcMetaPayload?): ()
 	local row = metaRowFrame
 	if row == nil then
@@ -367,6 +488,9 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 	if type(res.npcMeta) == "table" then
 		currentNpcMeta = res.npcMeta :: NpcMetaPayload
 	end
+	if type(res.memoryMeta) == "table" then
+		currentMemoryMeta = res.memoryMeta :: MemoryMetaPayload
+	end
 
 	local secretMsg = if type(res.secretTriggered) == "string" and res.secretTriggered ~= ""
 		then res.secretTriggered
@@ -388,6 +512,10 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 	local clubHint = if type(res.clubHintId) == "string" and res.clubHintId ~= ""
 		then res.clubHintId
 		else nil
+	local giftNpcId = if type(res.giftNpcId) == "string" and res.giftNpcId ~= ""
+		then res.giftNpcId
+		else currentNpcId
+	local activeNpcId = currentNpcId
 
 	if hasHint and onUiHintRef ~= nil then
 		local hintStr = uiHint :: string
@@ -397,6 +525,10 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 		DialogUI.close()
 		if hintStr == "club" and clubHint ~= nil then
 			pcall(onUiHintRef :: any, hintStr, clubHint)
+		elseif hintStr == "npc_memory" and giftNpcId ~= nil then
+			pcall(onUiHintRef :: any, hintStr, giftNpcId)
+		elseif hintStr == "village_mail" and activeNpcId ~= nil then
+			pcall(onUiHintRef :: any, hintStr, activeNpcId)
 		else
 			pcall(onUiHintRef :: any, hintStr)
 		end
@@ -432,6 +564,7 @@ renderNode = function(node: Types.DialogNode)
 		greetingLabel.Text = node.javaGreeting :: string
 	end
 
+	renderMemoryMeta(currentMemoryMeta)
 	renderMetaChips(currentNpcMeta)
 	renderSecretBanner(currentSecretBanner)
 
@@ -574,28 +707,41 @@ local function buildGui(): ScreenGui
 	boxLayout.Padding = UDim.new(0, 8)
 	boxLayout.Parent = box
 
-	-- Top header row: Speaker chip + Javanese greeting badge + Close button
+	-- Top header row: Speaker chip + greeting + v7 memory pills + Close button
 	local headerRow = Instance.new("Frame")
 	headerRow.Name = "HeaderRow"
 	headerRow.LayoutOrder = 1
-	headerRow.Size = UDim2.new(1, 0, 0, 44)
+	headerRow.Size = UDim2.new(1, 0, 0, 0)
+	headerRow.AutomaticSize = Enum.AutomaticSize.Y
 	headerRow.BackgroundTransparency = 1
 	headerRow.Parent = box
 
+	local headerConstraint = Instance.new("UISizeConstraint")
+	headerConstraint.MinSize = Vector2.new(0, 44)
+	headerConstraint.Parent = headerRow
+
 	local chipsWrap = Instance.new("Frame")
 	chipsWrap.Name = "Chips"
-	chipsWrap.Size = UDim2.new(1, -52, 1, 0)
+	chipsWrap.Size = UDim2.new(1, -52, 0, 0)
+	chipsWrap.AutomaticSize = Enum.AutomaticSize.Y
 	chipsWrap.BackgroundTransparency = 1
 	chipsWrap.Parent = headerRow
+
+	local chipsMinConstraint = Instance.new("UISizeConstraint")
+	chipsMinConstraint.MinSize = Vector2.new(0, 44)
+	chipsMinConstraint.Parent = chipsWrap
 
 	local chipsLayout = Instance.new("UIListLayout")
 	chipsLayout.FillDirection = Enum.FillDirection.Horizontal
 	chipsLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	chipsLayout.Padding = UDim.new(0, 8)
+	chipsLayout.Wraps = true
+	chipsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	chipsLayout.Padding = UDim.new(0, 6)
 	chipsLayout.Parent = chipsWrap
 
 	local speakerChip = Instance.new("Frame")
 	speakerChip.Name = "SpeakerChip"
+	speakerChip.LayoutOrder = 1
 	speakerChip.AutomaticSize = Enum.AutomaticSize.X
 	speakerChip.Size = UDim2.fromOffset(0, 30)
 	speakerChip.BackgroundColor3 = Colors.Indigo
@@ -618,6 +764,7 @@ local function buildGui(): ScreenGui
 
 	local javaBadge = Instance.new("Frame")
 	javaBadge.Name = "JavaGreetingBadge"
+	javaBadge.LayoutOrder = 2
 	javaBadge.AutomaticSize = Enum.AutomaticSize.X
 	javaBadge.Size = UDim2.fromOffset(0, 26)
 	javaBadge.BackgroundColor3 = SOFT_TEAL
@@ -641,10 +788,27 @@ local function buildGui(): ScreenGui
 	jLabel.Parent = javaBadge
 	greetingLabel = jLabel
 
+	local memoryRow = Instance.new("Frame")
+	memoryRow.Name = "MemoryMetaRow"
+	memoryRow.LayoutOrder = 3
+	memoryRow.Size = UDim2.new(1, 0, 0, 0)
+	memoryRow.AutomaticSize = Enum.AutomaticSize.Y
+	memoryRow.BackgroundTransparency = 1
+	memoryRow.Visible = false
+	memoryRow.Parent = chipsWrap
+	memoryRowFrame = memoryRow
+
+	local memoryLayout = Instance.new("UIListLayout")
+	memoryLayout.FillDirection = Enum.FillDirection.Horizontal
+	memoryLayout.Wraps = true
+	memoryLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	memoryLayout.Padding = UDim.new(0, 4)
+	memoryLayout.Parent = memoryRow
+
 	local closeBtn = Instance.new("TextButton")
 	closeBtn.Name = "CloseButton"
-	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
-	closeBtn.Position = UDim2.fromScale(1, 0.5)
+	closeBtn.AnchorPoint = Vector2.new(1, 0)
+	closeBtn.Position = UDim2.fromScale(1, 0)
 	closeBtn.Size = UDim2.fromOffset(44, 44)
 	closeBtn.BackgroundColor3 = Colors.CreamBorder
 	closeBtn.Font = Enum.Font.GothamBold
@@ -663,7 +827,7 @@ local function buildGui(): ScreenGui
 	local contentScroll = Instance.new("ScrollingFrame")
 	contentScroll.Name = "ContentScroll"
 	contentScroll.LayoutOrder = 2
-	contentScroll.Size = UDim2.new(1, 0, 1, -52)
+	contentScroll.Size = UDim2.new(1, 0, 0, 0)
 	contentScroll.BackgroundTransparency = 1
 	contentScroll.BorderSizePixel = 0
 	contentScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -672,6 +836,10 @@ local function buildGui(): ScreenGui
 	contentScroll.ScrollBarImageColor3 = Colors.CreamBorder
 	contentScroll.Parent = box
 	dialogContentScroll = contentScroll
+
+	local contentFlex = Instance.new("UIFlexItem")
+	contentFlex.FlexMode = Enum.UIFlexMode.Fill
+	contentFlex.Parent = contentScroll
 
 	local contentLayout = Instance.new("UIListLayout")
 	contentLayout.FillDirection = Enum.FillDirection.Vertical
@@ -773,6 +941,7 @@ local function buildGui(): ScreenGui
 		speakerLabel = nil
 		greetingBadge = nil
 		greetingLabel = nil
+		memoryRowFrame = nil
 		metaRowFrame = nil
 		secretBannerFrame = nil
 		secretBannerLabel = nil
@@ -781,7 +950,9 @@ local function buildGui(): ScreenGui
 		dialogContentScroll = nil
 		rewardToast = nil
 		rewardToastLabel = nil
+		currentNpcId = nil
 		currentNpcMeta = nil
+		currentMemoryMeta = nil
 		currentSecretBanner = nil
 		initialized = false
 		isOpen = false
@@ -826,8 +997,12 @@ function DialogUI.open(npcId: string): ()
 		return
 	end
 
+	currentNpcId = npcId
 	currentNpcMeta = if type(res.npcMeta) == "table"
 		then res.npcMeta :: NpcMetaPayload
+		else nil
+	currentMemoryMeta = if type(res.memoryMeta) == "table"
+		then res.memoryMeta :: MemoryMetaPayload
 		else nil
 	currentSecretBanner = nil
 	fireSfx("dialog_blip")
@@ -836,8 +1011,11 @@ end
 
 function DialogUI.close(): ()
 	isOpen = false
+	currentNpcId = nil
 	currentNpcMeta = nil
+	currentMemoryMeta = nil
 	currentSecretBanner = nil
+	renderMemoryMeta(nil)
 	renderMetaChips(nil)
 	renderSecretBanner(nil)
 	if dialogContentScroll ~= nil then

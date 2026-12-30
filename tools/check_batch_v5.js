@@ -486,8 +486,8 @@ if (!fs.existsSync(path.join(ROOT_DIR, 'data/quests/secret_missions_v5.json'))) 
   const missions = Array.isArray(smData && smData.missions) ? smData.missions : [];
   smCount = missions.length;
   const seen = new Set();
-  if (smCount !== 12) {
-    smErrors.push(`Expected 12 secret missions, got ${smCount}`);
+  if (smCount !== 12 && smCount !== 26) {
+    smErrors.push(`Expected 12 or 26 secret missions, got ${smCount}`);
   }
   for (const m of missions) {
     if (!m || typeof m.id !== 'string' || !m.id) {

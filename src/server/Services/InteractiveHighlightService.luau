@@ -39,10 +39,21 @@ local KNOWN_NPC_NAMES: { [string]: boolean } = table.freeze({
 	Guru_Kelas = true,
 	Penjaga_Sekolah = true,
 	Pak_Kartono = true,
+	Bu_Marni = true,
+	Sinta_K4 = true,
+	Dika_K2 = true,
 	Pak_Gunawan = true,
+	Bu_Wulan = true,
+	Nando_K6 = true,
 	Kak_Danu = true,
+	Mbak_Lilis = true,
+	Rere_K3 = true,
 	Bu_Yanti = true,
+	Pak_Eko = true,
+	Gilang_K5 = true,
 	Mas_Raka = true,
+	Mbak_Dewi = true,
+	Tio_K1 = true,
 })
 
 local INTERACTIVE_PROMPT_NAMES: { [string]: boolean } = table.freeze({
@@ -69,10 +80,21 @@ local MODEL_NAME_TO_DIALOG_NPC_ID: { [string]: string } = table.freeze({
 	Guru_Kelas = "guru_kelas",
 	Penjaga_Sekolah = "penjaga_sekolah",
 	Pak_Kartono = "petani_senior",
+	Bu_Marni = "bu_marni",
+	Sinta_K4 = "sinta_k4",
+	Dika_K2 = "dika_k2",
 	Pak_Gunawan = "kades_gunawan",
+	Bu_Wulan = "bu_wulan",
+	Nando_K6 = "nando_k6",
 	Kak_Danu = "pelatih_voli",
+	Mbak_Lilis = "mbak_lilis",
+	Rere_K3 = "rere_k3",
 	Bu_Yanti = "penjaga_koperasi",
+	Pak_Eko = "pak_eko",
+	Gilang_K5 = "gilang_k5",
 	Mas_Raka = "wartawan_raka",
+	Mbak_Dewi = "mbak_dewi",
+	Tio_K1 = "tio_k1",
 })
 
 export type TaggedCount = {

@@ -40,6 +40,9 @@
       },
       "EconomyV6Data": {
         "$path": "data/economy"
+      },
+      "NewspaperData": {
+        "$path": "data/newspaper"
       }
     },
     "ServerScriptService": {

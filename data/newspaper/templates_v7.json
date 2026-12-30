@@ -1,0 +1,327 @@
+{
+  "schema_version": 7,
+  "weatherSummaries": {
+    "cerah": [
+      "Langit Cimpon cerah berangin lembut, cocok untuk upacara, olahraga, dan menjemur hasil panen.",
+      "Mentari pagi bersinar terang di atas sawah Bantul; jalanan dusun kering dan nyaman dilalui."
+    ],
+    "berawan": [
+      "Awan tipis memayungi Cimpon sehingga udara terasa sejuk sepanjang jam belajar dan bermain.",
+      "Cuaca teduh berawan menyelimuti dusun; waktu pas untuk kerja bakti dan merawat kebun sekolah."
+    ],
+    "gerimis": [
+      "Gerimis turun perlahan membasahi halaman SDN Cimpon; siswa diimbau memakai jas hujan atau payung.",
+      "Rintik gerimis membawa udara dingin di sepanjang Jl. Samas; ikan di kolam pancing mulai aktif."
+    ],
+    "hujan_ringan": [
+      "Hujan ringan mengguyur sawah dan atap dusun; hidangan hangat di kantin dan warung paling pas dinikmati.",
+      "Jalanan dusun sedikit licin akibat hujan ringan; warga berteduh di teras sambil menjaga keamanan."
+    ],
+    "pelangi": [
+      "Pelangi cerah melengkung indah di langit timur Cimpon setelah hujan reda; warga ramai mengagumi.",
+      "Usai rintik hujan, sinar matahari memunculkan pelangi segar di atas taman bermain dan sawah."
+    ]
+  },
+  "marketNotes": [
+    "Harga gabah kering panen di Sawah Besar stabil minggu ini berkat cuaca pagi yang bersahabat.",
+    "Koperasi Sekolah menambah stok buku tulis, pensil kayu, dan penggaris untuk latihan ujian kelas 6.",
+    "Pasokan sayur bayam, kangkung, dan cabai dari Pak Joko tiba segar sebelum bel masuk berbunyi.",
+    "Warung Mie Ayam Merapi 2 melaporkan antrean makan siang ramai terutama saat gerimis mulai turun.",
+    "Kolam Nana Pancing mencatat tangkapan ikan mas meningkat pada sesi cuaca berawan hingga hujan ringan.",
+    "Jajanan pasar tradisional buatan Bu Sumi laku cepat sejak pagi di sekitar jalur menuju sekolah.",
+    "Kantin sehat SDN Cimpon menyiapkan menu kuah hangat dan wedang ringan selama musim berawan.",
+    "Permintaan seragam pramuka dan perbaikan jahitan di tempat Bu Maya naik menjelang kegiatan akhir pekan.",
+    "Bibit tomat dan cabai rawit di kebun sekolah siap disemai ulang setelah tanah lembap tersiram hujan.",
+    "Warga diingatkan berbelanja dengan tenang di koperasi dan warung resmi sambil menjaga area pagar proyek tetap aman."
+  ],
+  "articles": [
+    {
+      "id": "news_bd_01",
+      "category": "berita_dusun",
+      "headline": "Balai Dusun Siapkan Jadwal Kerja Bakti Akhir Pekan",
+      "body": "Pak Gunawan mengajak warga membersihkan selokan dan merapikan papan pengumuman di Balai Dusun. Peralatan sapu dan karung disediakan bersama sejak pagi hari.",
+      "relatedNpcId": "kades_gunawan",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_02",
+      "category": "berita_dusun",
+      "headline": "Pagar Seng Proyek Toko Mbak Sati Diperiksa Rutin",
+      "body": "Pak Slamet memastikan proyek renovasi Toko Mbak Sati tetap tertutup pagar seng demi keselamatan warga. Anak-anak diminta tidak bermain di dekat area bangunan.",
+      "relatedNpcId": "mandor_proyek",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_03",
+      "category": "berita_dusun",
+      "headline": "Pengajian Anak Masjid Darussalam Bertambah Ramai",
+      "body": "Nyai Hasanah membuka kelas membaca doa harian tambahan untuk siswa kelas 1 hingga kelas 3. Suasana sore di serambi masjid berlangsung tertib dan hangat.",
+      "relatedNpcId": "nyai_hasanah",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_04",
+      "category": "berita_dusun",
+      "headline": "Bu Endang Bagikan Tips Dapur Hemat untuk Warga PKK",
+      "body": "Melalui pertemuan PKK di halaman Gang 3, Bu Endang mencontohkan cara mengolah sayur lokal agar tetap segar dan bergizi. Warga menyambut antusias ide bekal sehat.",
+      "relatedNpcId": "bu_endang",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_05",
+      "category": "berita_dusun",
+      "headline": "Lampu Halaman Masjid Darussalam Kini Lebih Terang",
+      "body": "H. Ahmad dibantu remaja dusun mengganti dua bohlam redup di jalur masuk masjid. Langkah ini membuat warga lebih aman saat melintas pada waktu sore dan petang.",
+      "relatedNpcId": "penjaga_masjid",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_06",
+      "category": "berita_dusun",
+      "headline": "Pengrajin Bambu Gang 3 Bikin Keranjang Sampah Pilah",
+      "body": "Pak Arif menyelesaikan tiga pasang keranjang anyaman bambu untuk sudut taman dan balai warga. Warga diajak memilah sampah daun dari kemasan plastik.",
+      "relatedNpcId": "pak_arif",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_07",
+      "category": "berita_dusun",
+      "headline": "Redaksi Warta Cimpon Buka Pojok Kirim Cerita Warga",
+      "body": "Mas Raka mengundang siswa dan orang tua menuliskan kabar baik dusun di kotak saran Balai Dusun. Cerita terbaik akan dimuat pada edisi minggu berikutnya.",
+      "relatedNpcId": "wartawan_raka",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_08",
+      "category": "berita_dusun",
+      "headline": "Pengiriman Bata Proyek Mbak Sati Diatur Jam Tenang",
+      "body": "Pak Parjo menjadwalkan bongkar muat material renovasi Toko Mbak Sati di luar jam ramai sekolah. Seluruh pekerja tetap bekerja aman di balik pagar seng proyek.",
+      "relatedNpcId": "tukang_parjo",
+      "secretClueId": null
+    },
+    {
+      "id": "news_bd_09",
+      "category": "berita_dusun",
+      "headline": "Pelatihan Dasar Voli Sore Ramaikan Taman Bermain",
+      "body": "Kak Danu mengajak anak-anak dan pemuda dusun berlatih passing bawah setiap sore cerah. Kegiatan ini melatih kekompakan serta menjaga kebugaran warga.",
+      "relatedNpcId": "pelatih_voli",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_01",
+      "category": "pasar_koperasi",
+      "headline": "Koperasi Sekolah Lengkapi Paket Alat Tulis Ujian",
+      "body": "Bu Yanti menata paket pensil, penghapus, dan map rapi di rak depan Koperasi Sekolah. Harga tetap terjangkau agar semua siswa siap menghadapi latihan ASPD.",
+      "relatedNpcId": "penjaga_koperasi",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_02",
+      "category": "pasar_koperasi",
+      "headline": "Pasokan Buku Cerita Baru Tiba Bersama Pak Eko",
+      "body": "Pak Eko mengirim buku bacaan bergambar dan buku latihan tematik ke gerbang sekolah. Koleksi tersebut langsung dibagi untuk koperasi dan pojok baca.",
+      "relatedNpcId": "pak_eko",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_03",
+      "category": "pasar_koperasi",
+      "headline": "Panen Cabai dan Padi Sawah Besar Mulai Menguning",
+      "body": "Pak Kartono memperkirakan panen kecil cabai rawit siap dipetik dalam beberapa hari mendatang. Warga diharapkan ikut menjaga saluran irigasi tetap lancar.",
+      "relatedNpcId": "petani_senior",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_04",
+      "category": "pasar_koperasi",
+      "headline": "Bu Sari Tambah Menu Soto Hangat di Kantin Sehat",
+      "body": "Menghadapi cuaca gerimis, Bu Sari menyajikan porsi soto ayam hangat dan teh manis secukupnya. Siswa tetap diimbau antre rapi saat jam istirahat.",
+      "relatedNpcId": "ibu_kantin",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_05",
+      "category": "pasar_koperasi",
+      "headline": "Jajanan Tradisional Bu Sumi Habis Sebelum Siang",
+      "body": "Kue klepon dan lemper hangat buatan Bu Sumi kembali jadi favorit warga di jalur selatan dusun. Bahan baku diambil langsung dari petani sekitar Cimpon.",
+      "relatedNpcId": "bu_sumi",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_06",
+      "category": "pasar_koperasi",
+      "headline": "Umpan Racikan Baru Laris di Toko Nana Pancing",
+      "body": "Bu Wati menyebut pengunjung kolam banyak mencari umpan alami saat langit berawan. Suasana tepi kolam tetap dijaga bersih tanpa sampah bungkus.",
+      "relatedNpcId": "bu_wati",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_07",
+      "category": "pasar_koperasi",
+      "headline": "Warung Mie Ayam Merapi 2 Siapkan Kursi Tambahan",
+      "body": "Pak Budi dan keluarga merapikan teras warung agar guru serta warga yang mampir siang bisa duduk nyaman. Kaldu hangat dimasak segar setiap pagi.",
+      "relatedNpcId": "pak_budi",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_08",
+      "category": "pasar_koperasi",
+      "headline": "Sayur Segar Kiriman Pak Joko Jaga Kualitas Kantin",
+      "body": "Pak Joko mengantar wortel, tomat, dan daun sawi hasil panen pagi ke kantin sekolah. Pengiriman awal memastikan masakan siap tepat saat istirahat pertama.",
+      "relatedNpcId": "pak_joko",
+      "secretClueId": null
+    },
+    {
+      "id": "news_pk_09",
+      "category": "pasar_koperasi",
+      "headline": "Bu Maya Buka Layanan Tambal Cepat Seragam SD",
+      "body": "Orang tua yang membutuhkan jahitan kancing atau saku seragam dapat mampir ke rumah Bu Maya di sore hari. Layanan ini membantu seragam siswa tetap rapi.",
+      "relatedNpcId": "bu_maya",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_01",
+      "category": "kegiatan_sekolah",
+      "headline": "Upacara Pagi SDN Cimpon Berlangsung Tertib dan Cerah",
+      "body": "Pak Darmawan mengapresiasi kedisiplinan siswa yang tiba tepat waktu di lapangan tengah. Pesan utama pagi ini adalah jujur, rajin belajar, dan saling membantu.",
+      "relatedNpcId": "kepala_sekolah",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_02",
+      "category": "kegiatan_sekolah",
+      "headline": "Bu Rini Ajak Kelas 4 Bikin Poster Hemat Air",
+      "body": "Siswa berkreasi dengan pensil warna dan kertas bekas untuk menghias teras selatan. Poster terbaik segera dipajang di dekat papan pengumuman sekolah.",
+      "relatedNpcId": "guru_kelas",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_03",
+      "category": "kegiatan_sekolah",
+      "headline": "Perpustakaan Sekolah Gelar Pekan Baca Lima Belas Menit",
+      "body": "Bu Lestari menyiapkan sudut bantal baca yang tenang agar siswa betah mengenal cerita daerah Bantul. Pengembalian buku tepat waktu juga diberi stiker bintang.",
+      "relatedNpcId": "petugas_perpus",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_04",
+      "category": "kegiatan_sekolah",
+      "headline": "Latihan Pramuka Siapkan Simpul dan Permainan Jejak",
+      "body": "Kak Hendra melatih regu belajar kerja sama membuat ikatan tali sederhana di halaman sekolah. Kegiatan diakhiri yel-yel ceria sebelum jam pulang.",
+      "relatedNpcId": "pembina_pramuka",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_05",
+      "category": "kegiatan_sekolah",
+      "headline": "Pak Yoga Gelar Senam Pagi dan Estafet Bola Ringan",
+      "body": "Seluruh siswa mengikuti pemanasan bersama agar tubuh bugar sebelum masuk jam pelajaran. Lapangan sekolah dipastikan kering dan aman digunakan.",
+      "relatedNpcId": "guru_olahraga",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_06",
+      "category": "kegiatan_sekolah",
+      "headline": "Tim Sepak Bola Sekolah Latihan Operan Bersama Messi",
+      "body": "Messi memimpin teman-teman kelas atas berlatih operan pendek selepas jam belajar. Pak Antoni turut mengingatkan agar siswa selalu menjunjung sportivitas.",
+      "relatedNpcId": "messi_k6",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_07",
+      "category": "kegiatan_sekolah",
+      "headline": "Dimas dan Kawan Kelas 6 Bentuk Kelompok Kuis ASPD",
+      "body": "Setiap usai istirahat, kelompok ini berdiskusi soal matematika dan bacaan di papan turnamen. Siswa kelas lain juga dipersilakan ikut mencoba tebak cepat.",
+      "relatedNpcId": "dimas_k6",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_08",
+      "category": "kegiatan_sekolah",
+      "headline": "Halaman SDN Cimpon Kinclong Berkat Regu Piket Pagi",
+      "body": "Pak Tono memuji semangat siswa yang menyapu daun kering sebelum bel masuk. Tempat sampah terpilah di depan kelas kini terisi sesuai jenisnya.",
+      "relatedNpcId": "penjaga_sekolah",
+      "secretClueId": null
+    },
+    {
+      "id": "news_ks_09",
+      "category": "kegiatan_sekolah",
+      "headline": "Mading Sekolah Diperbarui Foto Kegiatan dari Mbak Dewi",
+      "body": "Mbak Dewi menempelkan dokumentasi senam pagi dan kebun sekolah bersama anggota klub mading. Papan tampak berwarna dan mudah dibaca dari teras tengah.",
+      "relatedNpcId": "mbak_dewi",
+      "secretClueId": null
+    },
+    {
+      "id": "news_rp_01",
+      "category": "rahasia_petunjuk",
+      "headline": "Arsip Tua Balai Dusun Simpan Peta Jalur Air Lama",
+      "body": "Bu Wulan menemukan catatan lama di balik laci papan pengumuman Balai Dusun. Kabarnya ada tanda panah kecil menuju sudut penyimpanan peta desa.",
+      "relatedNpcId": "bu_wulan",
+      "secretClueId": "clue_v7_balai_arsip"
+    },
+    {
+      "id": "news_rp_02",
+      "category": "rahasia_petunjuk",
+      "headline": "Embun Fajar di Sawah Besar Munculkan Tanda Batu",
+      "body": "Saat memeriksa pematang pagi sekali, Pak Kartono melihat batu datar bertuliskan angka samar dekat gubuk sawah. Hanya pengamat teliti yang menyadarinya.",
+      "relatedNpcId": "petani_senior",
+      "secretClueId": "clue_v7_sawah_fajar"
+    },
+    {
+      "id": "news_rp_03",
+      "category": "rahasia_petunjuk",
+      "headline": "Buku Bon Koperasi Selipkan Pesan Terima Kasih Misteri",
+      "body": "Bu Yanti menemukan secarik kertas terlipat rapi di sela sampul buku catatan koperasi. Penulisnya memuji siswa jujur yang mengembalikan alat tulis temuan.",
+      "relatedNpcId": "penjaga_koperasi",
+      "secretClueId": "clue_v7_koperasi_bon"
+    },
+    {
+      "id": "news_rp_04",
+      "category": "rahasia_petunjuk",
+      "headline": "Bola Voli Lama di Taman Bermain Punya Inisial Unik",
+      "body": "Kak Danu menyadari jahitan pada sudut net menyimpan pita warna biru bekas lomba dusun dulu. Warga tua menyebut pita itu penanda tim juara persahabatan.",
+      "relatedNpcId": "pelatih_voli",
+      "secretClueId": "clue_v7_taman_voli"
+    },
+    {
+      "id": "news_rp_05",
+      "category": "rahasia_petunjuk",
+      "headline": "Catatan Redaksi Warta Cimpon Bahas Halaman Hilang",
+      "body": "Mas Raka menyimpan kliping edisi perdana dengan satu kolom teka-teki yang belum terjawab. Petunjuk awalnya mengarah pada tokoh yang rajin mencatat berita pagi.",
+      "relatedNpcId": "wartawan_raka",
+      "secretClueId": "clue_v7_wartawan_catatan"
+    },
+    {
+      "id": "news_rp_06",
+      "category": "rahasia_petunjuk",
+      "headline": "Label Kayu di Kebun Bibit Sekolah Tunjukkan Kode Musim",
+      "body": "Bu Marni memperlihatkan tiga pasak bambu bertanda garis di dekat bedengan tomat. Garis itu mencatat jadwal siram dan jenis benih rahasia yang cepat tumbuh.",
+      "relatedNpcId": "bu_marni",
+      "secretClueId": "clue_v7_kebun_bibit"
+    },
+    {
+      "id": "news_rp_07",
+      "category": "rahasia_petunjuk",
+      "headline": "Resep Bumbu Kuah Hangat Warung Selipkan Catatan Lawas",
+      "body": "Bu Ratih menyebut satu rempah rahasia keluarga ditulis di balik kalender tua dekat dapur warung. Aromanya paling terasa ketika hujan ringan turun di dusun.",
+      "relatedNpcId": "bu_ratih",
+      "secretClueId": "clue_v7_dapur_bumbu"
+    },
+    {
+      "id": "news_rp_08",
+      "category": "rahasia_petunjuk",
+      "headline": "Tiang Lampu Masjid Simpan Cerita Lampion Kerja Bakti",
+      "body": "H. Ahmad bercerita dulu warga menggantung lentera kertas di tiang teras sebagai tanda kumpul bersama. Sisa kawat kecilnya masih terawat rapi hingga kini.",
+      "relatedNpcId": "penjaga_masjid",
+      "secretClueId": "clue_v7_masjid_lampu"
+    },
+    {
+      "id": "news_rp_09",
+      "category": "rahasia_petunjuk",
+      "headline": "Kisah Sumur Lama di Tepi Kolam Pancing Masih Terkenang",
+      "body": "Pak Nana mengingat sumur batu jernih yang dulu membantu pengairan sekitar kolam sebelum pipa modern dipasang. Batu tepiannya sering dikira penanda arah timur.",
+      "relatedNpcId": "pemilik_nana_pancing",
+      "secretClueId": "clue_v7_sumur_lama"
+    }
+  ]
+}

@@ -153,6 +153,7 @@ local cachedAtmosphereModule: any = nil
 local atmosphereLookupDone = false
 local cachedTournamentModule: any = nil
 local tournamentLookupDone = false
+local cachedNewspaperModule: any = nil
 
 local function formatClockText(clockHour: number): string
 	local totalMinutes = math.floor(clockHour * 60 + 0.0001)
@@ -298,6 +299,31 @@ local function triggerTournamentLobbyIfIdle(): ()
 	end
 end
 
+local function notifyNewspaperDayChanged(newDay: number): ()
+	if cachedNewspaperModule == nil then
+		local servicesFolder = script.Parent
+		local modInst = if servicesFolder ~= nil
+			then servicesFolder:FindFirstChild("NewspaperService")
+			else nil
+		if modInst ~= nil and modInst:IsA("ModuleScript") then
+			local ok, mod = pcall(require, modInst)
+			if ok and type(mod) == "table" and type(mod.refreshForDay) == "function" then
+				cachedNewspaperModule = mod
+			end
+		end
+	end
+
+	local svc = cachedNewspaperModule
+	if svc ~= nil and type(svc.refreshForDay) == "function" then
+		local ok, err = pcall(svc.refreshForDay, newDay)
+		if not ok then
+			warn(
+				`[SchoolScheduleService] NewspaperService.refreshForDay failed: {tostring(err)}`
+			)
+		end
+	end
+end
+
 local function applyClockState(forceSlotNotify: boolean): (Types.ScheduleState, boolean)
 	local dayFraction = math.clamp(elapsedInDay / DAY_CYCLE_SECONDS, 0, 1)
 	currentClockHour = START_HOUR + dayFraction * DAY_SPAN_HOURS
@@ -386,6 +412,7 @@ function SchoolScheduleService.advanceSlot(): Types.ScheduleState
 	if nextIndex > #SLOTS then
 		nextIndex = 1
 		dayNumber += 1
+		notifyNewspaperDayChanged(dayNumber)
 	end
 
 	local targetSlot = SLOTS[nextIndex]
@@ -429,6 +456,9 @@ function SchoolScheduleService.start(remotesArg: Remotes.RemoteSet?): ()
 			local wrappedDays = math.floor(elapsedInDay / DAY_CYCLE_SECONDS)
 			dayNumber += wrappedDays
 			elapsedInDay = elapsedInDay % DAY_CYCLE_SECONDS
+			if wrappedDays > 0 then
+				notifyNewspaperDayChanged(dayNumber)
+			end
 		end
 
 		local state, slotChanged = applyClockState(false)

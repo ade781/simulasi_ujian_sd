@@ -43,6 +43,11 @@ local KEY_ALIASES: { [string]: string } = {
 	cook_sizzle = "pencil_tick",
 	bell_bike = "bell_start",
 	delivery_done = "submit_success",
+	paper_rustle = "pencil_tick",
+	gift_sparkle = "landmark_ping",
+	drama_alert = "scout_whistle",
+	mail_chime = "landmark_ping",
+	birthday_tune = "submit_success",
 }
 
 local LEGACY_FALLBACK_KEYS: { [string]: string } = {
@@ -110,6 +115,11 @@ local SFX_VOLUMES: { [string]: number } = {
 	cook_sizzle = 0.45,
 	bell_bike = 0.60,
 	delivery_done = 0.75,
+	paper_rustle = 0.45,
+	gift_sparkle = 0.65,
+	drama_alert = 0.65,
+	mail_chime = 0.55,
+	birthday_tune = 0.75,
 }
 
 local SFX_KEYS: { string } = {

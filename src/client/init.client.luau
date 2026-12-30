@@ -242,6 +242,10 @@ local koperasiUI: any = nil
 local kitchenUI: any = nil
 local deliveryUI: any = nil
 local playgroundUI: any = nil
+local npcMemoryUI: any = nil
+local newspaperUI: any = nil
+local villageDramaUI: any = nil
+local villageMailUI: any = nil
 
 local function closeV5Modals(): ()
 	for _, mod in ipairs({
@@ -254,6 +258,10 @@ local function closeV5Modals(): ()
 		kitchenUI,
 		deliveryUI,
 		playgroundUI,
+		npcMemoryUI,
+		newspaperUI,
+		villageDramaUI,
+		villageMailUI,
 	}) do
 		if type(mod) == "table" and type(mod.close) == "function" then
 			pcall(mod.close)
@@ -355,6 +363,10 @@ end
 local v4UiOptions = {
 	onSfx = AudioController.playSfx,
 	playSfx = AudioController.playSfx,
+	onOpenMemory = function(npcId: string?)
+		closeCompetingModals()
+		openOptionalModule(npcMemoryUI, npcId)
+	end,
 	onUiHint = function(hint: string, arg: any?)
 		if hint == "duel" then
 			openOptionalModule(duelUI)
@@ -364,6 +376,17 @@ local v4UiOptions = {
 			closeCompetingModals()
 			local clubId = if type(arg) == "string" and arg ~= "" then arg else nil
 			openOptionalModule(clubUI, clubId)
+		elseif hint == "npc_memory" then
+			closeCompetingModals()
+			local npcId = if type(arg) == "string" and arg ~= "" then arg else nil
+			openOptionalModule(npcMemoryUI, npcId)
+		elseif hint == "village_mail" then
+			closeCompetingModals()
+			local npcId = if type(arg) == "string" and arg ~= "" then arg else nil
+			openOptionalModule(villageMailUI, npcId)
+		elseif hint == "village_drama" then
+			closeCompetingModals()
+			openOptionalModule(villageDramaUI)
 		elseif hint == "wardrobe" then
 			closeOptionalModule(dialogUI)
 			ReportUI.close()
@@ -467,6 +490,12 @@ koperasiUI = loadOptionalModule("KoperasiUI", v4UiOptions)
 kitchenUI = loadOptionalModule("KitchenUI", v4UiOptions)
 deliveryUI = loadOptionalModule("DeliveryUI", v4UiOptions)
 playgroundUI = loadOptionalModule("PlaygroundUI", v4UiOptions)
+
+-- Batch v7 client modules (Phase 9)
+npcMemoryUI = loadOptionalModule("NpcMemoryUI", v4UiOptions)
+newspaperUI = loadOptionalModule("NewspaperUI", v4UiOptions)
+villageDramaUI = loadOptionalModule("VillageDramaUI", v4UiOptions)
+villageMailUI = loadOptionalModule("VillageMailUI", v4UiOptions)
 
 -- Compact mobile-friendly bottom-center quick-action bar (Batch v4)
 local function buildBatchV4HudBar(): ()
@@ -601,7 +630,7 @@ local function buildBatchV4HudBar(): ()
 		end)
 	end
 
-	-- Slim secondary row above QuickActionBar for Batch v5/v6 quick actions
+	-- Slim secondary row above QuickActionBar for Batch v5/v6/v7 quick actions
 	local v5Bar = Instance.new("Frame")
 	v5Bar.Name = "QuickActionBarV5"
 	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
@@ -614,7 +643,7 @@ local function buildBatchV4HudBar(): ()
 
 	local v5SizeConstraint = Instance.new("UISizeConstraint")
 	v5SizeConstraint.MinSize = Vector2.new(300, 44)
-	v5SizeConstraint.MaxSize = Vector2.new(520, 44)
+	v5SizeConstraint.MaxSize = Vector2.new(560, 44)
 	v5SizeConstraint.Parent = v5Bar
 
 	local v5Corner = Instance.new("UICorner")
@@ -628,18 +657,33 @@ local function buildBatchV4HudBar(): ()
 	v5Stroke.Parent = v5Bar
 
 	local v5Pad = Instance.new("UIPadding")
-	v5Pad.PaddingTop = UDim.new(0.08, 0)
-	v5Pad.PaddingBottom = UDim.new(0.08, 0)
-	v5Pad.PaddingLeft = UDim.new(0.012, 0)
-	v5Pad.PaddingRight = UDim.new(0.012, 0)
+	v5Pad.PaddingTop = UDim.new(0, 4)
+	v5Pad.PaddingBottom = UDim.new(0, 4)
+	v5Pad.PaddingLeft = UDim.new(0, 12)
+	v5Pad.PaddingRight = UDim.new(0, 12)
 	v5Pad.Parent = v5Bar
+
+	local v5Scroll = Instance.new("ScrollingFrame")
+	v5Scroll.Name = "ActionsScroll"
+	v5Scroll.Size = UDim2.fromScale(1, 1)
+	v5Scroll.BackgroundTransparency = 1
+	v5Scroll.BorderSizePixel = 0
+	v5Scroll.ClipsDescendants = true
+	v5Scroll.ScrollingDirection = Enum.ScrollingDirection.X
+	v5Scroll.AutomaticCanvasSize = Enum.AutomaticSize.X
+	v5Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	v5Scroll.ScrollBarThickness = 2
+	v5Scroll.ScrollBarImageColor3 = SchoolPalette.UIv4.SlateMuted
+	v5Scroll.ScrollBarImageTransparency = 0.4
+	v5Scroll.Parent = v5Bar
 
 	local v5Layout = Instance.new("UIListLayout")
 	v5Layout.FillDirection = Enum.FillDirection.Horizontal
-	v5Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	v5Layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
 	v5Layout.VerticalAlignment = Enum.VerticalAlignment.Center
-	v5Layout.Padding = UDim.new(0.01, 0)
-	v5Layout.Parent = v5Bar
+	v5Layout.SortOrder = Enum.SortOrder.LayoutOrder
+	v5Layout.Padding = UDim.new(0, 6)
+	v5Layout.Parent = v5Scroll
 
 	local v5Actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
 		{
@@ -698,13 +742,45 @@ local function buildBatchV4HudBar(): ()
 				openOptionalModule(deliveryUI)
 			end,
 		},
+		{
+			name = "KoranBtn",
+			label = "Koran",
+			color = SchoolPalette.UIv7.NewsAccent,
+			onClick = function()
+				openOptionalModule(newspaperUI)
+			end,
+		},
+		{
+			name = "SuratBtn",
+			label = "Surat",
+			color = SchoolPalette.UIv7.MailTeal,
+			onClick = function()
+				openOptionalModule(villageMailUI)
+			end,
+		},
+		{
+			name = "DramaBtn",
+			label = "Drama",
+			color = SchoolPalette.UIv7.DramaOrange,
+			onClick = function()
+				openOptionalModule(villageDramaUI)
+			end,
+		},
+		{
+			name = "MemoriBtn",
+			label = "Memori",
+			color = SchoolPalette.UIv7.BirthdayPink,
+			onClick = function()
+				openOptionalModule(npcMemoryUI)
+			end,
+		},
 	}
 
 	for index, action in ipairs(v5Actions) do
 		local btn = Instance.new("TextButton")
 		btn.Name = action.name
 		btn.LayoutOrder = index
-		btn.Size = UDim2.fromScale(0.134, 1)
+		btn.Size = UDim2.new(0, 64, 1, 0)
 		btn.BackgroundColor3 = action.color
 		btn.BorderSizePixel = 0
 		btn.AutoButtonColor = true
@@ -714,7 +790,7 @@ local function buildBatchV4HudBar(): ()
 			then SchoolPalette.UIv4.SlateText
 			else Color3.fromRGB(255, 255, 255)
 		btn.TextScaled = true
-		btn.Parent = v5Bar
+		btn.Parent = v5Scroll
 
 		local btnCorner = Instance.new("UICorner")
 		btnCorner.CornerRadius = UDim.new(1, 0)
@@ -1139,11 +1215,20 @@ ProximityPromptService.PromptTriggered:Connect(
 			return
 		end
 
-		if prompt.Name == "VillageHallPrompt" or prompt.Name == "MailboxPrompt" then
+		if prompt.Name == "VillageHallPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
 				closeCompetingModals()
-				openOptionalModule(deliveryUI)
+				openOptionalModule(newspaperUI)
+			end
+			return
+		end
+
+		if prompt.Name == "MailboxPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(villageMailUI)
 			end
 			return
 		end

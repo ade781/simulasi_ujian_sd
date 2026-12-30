@@ -12,6 +12,40 @@ local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Types = require(Shared:WaitForChild("Types"))
 
+type SecretMissionTriggerType =
+	Types.SecretMissionTriggerType
+	| "newspaper_clue"
+	| "affinity_talk"
+	| "cook_gift"
+
+type SecretMissionDef = {
+	id: string,
+	title: string,
+	hint: string,
+	description: string,
+	triggerType: SecretMissionTriggerType,
+	npcId: string?,
+	nodeId: string?,
+	requiredWeather: Types.WeatherId?,
+	requiredHourMin: number?,
+	requiredHourMax: number?,
+	clueId: string?,
+	requiredAffinity: number?,
+	recipeId: string?,
+	rewardCoins: number,
+	rewardStars: number,
+	rewardXp: number,
+	badgeId: string?,
+}
+
+export type V7ProgressSummary = {
+	total: number,
+	discovered: number,
+	claimed: number,
+	unlocked26Badge: boolean,
+	unlocked26Title: boolean,
+}
+
 export type ServiceDeps = {
 	remotes: any?,
 	dataPersistence: any?,
@@ -60,8 +94,14 @@ local CLUE_PROXIMITY_METERS = 10
 local CLUE_PROXIMITY_STUDS = CLUE_PROXIMITY_METERS * STUDS_PER_METER
 local CLUE_PROMPT_DISTANCE_STUDS = 12
 local CLUE_COOLDOWN_SEC = 0.5
-local MAX_CLUE_ALLOWLIST = 12
-local MAX_CLUE_PARTS = 6
+local V7_CONFIG = Config.SECRET_V7_CONFIG
+local V7_TOTAL_MISSIONS = V7_CONFIG.totalMissions
+local V7_BADGE_ID = V7_CONFIG.badgeId
+local V7_TITLE_ID = "detektif_legenda_cimpon"
+local V7_TITLE_LABEL = V7_CONFIG.title
+
+local MAX_CLUE_ALLOWLIST = V7_CONFIG.maxCluesActive
+local MAX_CLUE_PARTS = V7_CONFIG.maxCluesActive
 local CLUE_FOLDER_NAME = "SecretMissionClues"
 local CLUE_TAG = "CimponQuestTarget"
 local CLUE_MARKER_COLOR = Color3.fromRGB(238, 194, 68)
@@ -79,6 +119,9 @@ local VALID_TRIGGER_TYPES: { [string]: boolean } = {
 	clue_inspect = true,
 	weather_talk = true,
 	time_talk = true,
+	newspaper_clue = true,
+	affinity_talk = true,
+	cook_gift = true,
 }
 
 local VALID_WEATHER_IDS: { [string]: boolean } = {
@@ -90,7 +133,7 @@ local VALID_WEATHER_IDS: { [string]: boolean } = {
 }
 
 -- Canonical fallback definitions matching secret_missions_v5.json (12 IDs).
-local DEFAULT_MISSIONS: { Types.SecretMissionDef } = {
+local DEFAULT_MISSIONS: { SecretMissionDef } = {
 	{
 		id = "sec_bekal_bu_sari",
 		title = "Bekal Pagi Bu Sari",
@@ -247,9 +290,9 @@ local SecretMissionService = {}
 
 local started = false
 local definitionsLoaded = false
-local missionDefs: { Types.SecretMissionDef } = {}
-local missionById: { [string]: Types.SecretMissionDef } = {}
-local clueMissionById: { [string]: Types.SecretMissionDef } = {}
+local missionDefs: { SecretMissionDef } = {}
+local missionById: { [string]: SecretMissionDef } = {}
+local clueMissionById: { [string]: SecretMissionDef } = {}
 local cluePartsById: { [string]: BasePart } = {}
 
 local depsRef: ServiceDeps = {}
@@ -352,7 +395,7 @@ local function decodeDataInstance(inst: Instance?): any?
 	return nil
 end
 
-local function sanitizeMissionDef(raw: any): Types.SecretMissionDef?
+local function sanitizeMissionDef(raw: any): SecretMissionDef?
 	if type(raw) ~= "table" then
 		return nil
 	end
@@ -384,18 +427,24 @@ local function sanitizeMissionDef(raw: any): Types.SecretMissionDef?
 		then math.clamp(raw.requiredHourMax, 0, 24)
 		else nil
 
+	local requiredAffinity: number? = if isFiniteNumber(raw.requiredAffinity)
+		then math.max(0, math.floor(raw.requiredAffinity))
+		else nil
+
 	return {
 		id = id,
 		title = title,
 		hint = hint,
 		description = description,
-		triggerType = triggerType :: Types.SecretMissionTriggerType,
+		triggerType = triggerType :: SecretMissionTriggerType,
 		npcId = sanitizeNonEmptyString(raw.npcId),
 		nodeId = sanitizeNonEmptyString(raw.nodeId),
 		requiredWeather = requiredWeather,
 		requiredHourMin = hourMin,
 		requiredHourMax = hourMax,
 		clueId = sanitizeNonEmptyString(raw.clueId),
+		requiredAffinity = requiredAffinity,
+		recipeId = sanitizeNonEmptyString(raw.recipeId),
 		rewardCoins = sanitizeNonNegativeInt(raw.rewardCoins, 0),
 		rewardStars = sanitizeNonNegativeInt(raw.rewardStars, 0),
 		rewardXp = sanitizeNonNegativeInt(raw.rewardXp, 0),
@@ -403,7 +452,7 @@ local function sanitizeMissionDef(raw: any): Types.SecretMissionDef?
 	}
 end
 
-local function cloneMissionDef(def: Types.SecretMissionDef): Types.SecretMissionDef
+local function cloneMissionDef(def: SecretMissionDef): SecretMissionDef
 	return {
 		id = def.id,
 		title = def.title,
@@ -416,6 +465,8 @@ local function cloneMissionDef(def: Types.SecretMissionDef): Types.SecretMission
 		requiredHourMin = def.requiredHourMin,
 		requiredHourMax = def.requiredHourMax,
 		clueId = def.clueId,
+		requiredAffinity = def.requiredAffinity,
+		recipeId = def.recipeId,
 		rewardCoins = def.rewardCoins,
 		rewardStars = def.rewardStars,
 		rewardXp = def.rewardXp,
@@ -424,11 +475,12 @@ local function cloneMissionDef(def: Types.SecretMissionDef): Types.SecretMission
 end
 
 local function loadMissionDefinitions(): ()
-	local candidateDefs: { Types.SecretMissionDef }? = nil
+	local candidateDefs: { SecretMissionDef }? = nil
 	local questsData = ServerStorage:FindFirstChild("QuestsData")
 	local target: Instance? = nil
 	if questsData ~= nil and questsData:IsA("Folder") then
-		target = questsData:FindFirstChild("secret_missions_v5")
+		target = questsData:FindFirstChild("secret_missions_v7")
+			or questsData:FindFirstChild("secret_missions_v5")
 	elseif questsData ~= nil then
 		target = questsData
 	end
@@ -436,7 +488,7 @@ local function loadMissionDefinitions(): ()
 	local decoded = decodeDataInstance(target)
 	if type(decoded) == "table" then
 		local list = if type(decoded.missions) == "table" then decoded.missions else decoded
-		local parsed: { Types.SecretMissionDef } = {}
+		local parsed: { SecretMissionDef } = {}
 		local seen: { [string]: boolean } = {}
 		for _, raw in ipairs(list) do
 			local def = sanitizeMissionDef(raw)
@@ -655,8 +707,31 @@ local function spawnClueProps(): ()
 	end
 end
 
-local function claimMissionAtomic(player: Player, def: Types.SecretMissionDef): TriggerResult
-	local userId = player.UserId
+local function unlockV7Milestone(userId: number): (boolean, boolean)
+	local badgeAwarded = false
+	local titleUnlocked = false
+	local report = getSiblingService("ReportService", depsRef.reportService)
+	if report ~= nil and type(report.recordSchoolActivityBadge) == "function" then
+		local ok, awarded = pcall(report.recordSchoolActivityBadge, userId, V7_BADGE_ID)
+		if ok then
+			badgeAwarded = awarded == true
+		end
+	end
+	local progression = getSiblingService("ProgressionService", depsRef.progressionService)
+	if progression ~= nil and type(progression.unlockTitle) == "function" then
+		local ok, unlocked = pcall(progression.unlockTitle, userId, V7_TITLE_ID)
+		if ok then
+			titleUnlocked = unlocked == true
+		end
+	end
+	return badgeAwarded, titleUnlocked
+end
+
+local function claimMissionForUserId(
+	userId: number,
+	player: Player?,
+	def: SecretMissionDef
+): TriggerResult
 	if inFlightUsers[userId] then
 		return {
 			ok = false,
@@ -785,11 +860,25 @@ local function claimMissionAtomic(player: Player, def: Types.SecretMissionDef): 
 		end
 	end
 
+	if claimedCount >= V7_TOTAL_MISSIONS then
+		local badge26, title26 = unlockV7Milestone(userId)
+		if badge26 or title26 then
+			milestoneUnlocked = true
+		end
+		if badge26 then
+			awardedBadgeId = V7_BADGE_ID
+		end
+		if title26 then
+			awardedTitle = V7_TITLE_LABEL
+		end
+	end
+
 	inFlightUsers[userId] = nil
 
+	local targetPlayer = player or Players:GetPlayerByUserId(userId)
 	local evt = getSecretMissionEvent()
-	if evt ~= nil and player.Parent ~= nil then
-		pcall(evt.FireClient, evt, player, {
+	if evt ~= nil and targetPlayer ~= nil and targetPlayer.Parent ~= nil then
+		pcall(evt.FireClient, evt, targetPlayer, {
 			id = def.id,
 			status = "claimed",
 			title = def.title,
@@ -818,6 +907,43 @@ local function claimMissionAtomic(player: Player, def: Types.SecretMissionDef): 
 		title = awardedTitle,
 		message = string.format('Misi rahasia "%s" selesai!', def.title),
 	}
+end
+
+local function claimMissionAtomic(player: Player, def: SecretMissionDef): TriggerResult
+	return claimMissionForUserId(player.UserId, player, def)
+end
+
+local function recordMatchingMissions(
+	userId: number,
+	predicate: (def: SecretMissionDef) -> boolean
+): boolean
+	ensureDefinitionsLoaded()
+	if not isFiniteNumber(userId) or userId <= 0 then
+		return false
+	end
+	local safeUserId = math.floor(userId)
+	local stored = readStoredMissions(safeUserId)
+	local progressed = false
+	for _, def in ipairs(missionDefs) do
+		if not predicate(def) then
+			continue
+		end
+		local existing = stored[def.id]
+		if type(existing) == "table" and existing.status == "claimed" then
+			continue
+		end
+		if
+			not matchesWeather(def.requiredWeather)
+			or not matchesTimeWindow(def.requiredHourMin, def.requiredHourMax)
+		then
+			continue
+		end
+		local result = claimMissionForUserId(safeUserId, nil, def)
+		if result.ok and result.alreadyClaimed ~= true then
+			progressed = true
+		end
+	end
+	return progressed
 end
 
 function SecretMissionService.start(deps: ServiceDeps?): ()
@@ -921,12 +1047,17 @@ function SecretMissionService.tryTriggerByDialog(
 			message = "Misi rahasia tidak ditemukan.",
 		}
 	end
-	if def.triggerType == "clue_inspect" then
+	if
+		def.triggerType == "clue_inspect"
+		or def.triggerType == "newspaper_clue"
+		or def.triggerType == "affinity_talk"
+		or def.triggerType == "cook_gift"
+	then
 		return {
 			ok = false,
 			reason = "wrong_trigger_type",
 			missionId = def.id,
-			message = "Misi ini hanya bisa ditemukan dengan memeriksa petunjuk.",
+			message = "Misi ini memiliki syarat penemuan khusus.",
 		}
 	end
 	if def.npcId ~= nil and def.npcId ~= cleanNpcId then
@@ -1021,6 +1152,86 @@ function SecretMissionService.inspectClue(player: Player, clueId: string): Trigg
 	end
 
 	return claimMissionAtomic(player, def)
+end
+
+function SecretMissionService.recordClue(userId: number, clueId: string): boolean
+	local cleanClueId = sanitizeNonEmptyString(clueId)
+	if cleanClueId == nil then
+		return false
+	end
+	return recordMatchingMissions(userId, function(def: SecretMissionDef): boolean
+		return (def.triggerType == "clue_inspect" or def.triggerType == "newspaper_clue")
+			and (def.clueId or def.id) == cleanClueId
+	end)
+end
+
+function SecretMissionService.recordAffinityTalk(
+	userId: number,
+	npcId: string,
+	affinity: number
+): boolean
+	local cleanNpcId = sanitizeNonEmptyString(npcId)
+	if cleanNpcId == nil or not isFiniteNumber(affinity) then
+		return false
+	end
+	return recordMatchingMissions(userId, function(def: SecretMissionDef): boolean
+		return def.triggerType == "affinity_talk"
+			and def.npcId == cleanNpcId
+			and affinity >= (def.requiredAffinity or 0)
+	end)
+end
+
+function SecretMissionService.recordCookGift(userId: number, npcId: string): boolean
+	local cleanNpcId = sanitizeNonEmptyString(npcId)
+	if cleanNpcId == nil then
+		return false
+	end
+	return recordMatchingMissions(userId, function(def: SecretMissionDef): boolean
+		return def.triggerType == "cook_gift" and def.npcId == cleanNpcId
+	end)
+end
+
+function SecretMissionService.syncV7Progress(userId: number): V7ProgressSummary
+	ensureDefinitionsLoaded()
+	local total = #missionDefs
+	if not isFiniteNumber(userId) or userId <= 0 then
+		return {
+			total = total,
+			discovered = 0,
+			claimed = 0,
+			unlocked26Badge = false,
+			unlocked26Title = false,
+		}
+	end
+
+	local safeUserId = math.floor(userId)
+	local stored = readStoredMissions(safeUserId)
+	local discovered = 0
+	local claimed = 0
+
+	for _, def in ipairs(missionDefs) do
+		local entry = stored[def.id]
+		if type(entry) == "table" and entry.status ~= nil and entry.status ~= "undiscovered" then
+			discovered += 1
+			if entry.status == "claimed" then
+				claimed += 1
+			end
+		end
+	end
+
+	local unlocked26Badge = false
+	local unlocked26Title = false
+	if claimed >= V7_TOTAL_MISSIONS then
+		unlocked26Badge, unlocked26Title = unlockV7Milestone(safeUserId)
+	end
+
+	return {
+		total = total,
+		discovered = discovered,
+		claimed = claimed,
+		unlocked26Badge = unlocked26Badge,
+		unlocked26Title = unlocked26Title,
+	}
 end
 
 function SecretMissionService.stop(): ()

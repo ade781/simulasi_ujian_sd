@@ -366,6 +366,9 @@ const CFG = {
   CLUB_CONFIG: extractConfigValue(configCode, 'CLUB_CONFIG'),
   MINIGAME_CONFIG: extractConfigValue(configCode, 'MINIGAME_CONFIG'),
   SECRET_MISSION_CONFIG: extractConfigValue(configCode, 'SECRET_MISSION_CONFIG'),
+  SECRET_V7_CONFIG: /\bSECRET_V7_CONFIG\s*=/.test(configCode)
+    ? extractConfigValue(configCode, 'SECRET_V7_CONFIG')
+    : null,
 };
 
 const GRAPH = parseVillageWaypointGraph(waypointCode);
@@ -484,7 +487,7 @@ runSuite('2. NPC LOD pool hysteresis & cap', () => {
   assert(DESPAWN_R > SPAWN_R, 'Despawn radius must exceed spawn radius for hysteresis');
 
   const npcs = NPC_DATA.npcs;
-  assert.strictEqual(npcs.length, 38, `Expected 38 NPCs in npc_families_v5.json, got ${npcs.length}`);
+  assert.strictEqual(npcs.length, 54, `Expected 54 NPCs in npc_families_v5.json, got ${npcs.length}`);
   const nodeCount = Object.keys(GRAPH.nodesM).length;
   assert(nodeCount >= 40, `Expected >=40 nodes in VillageWaypointGraph, got ${nodeCount}`);
 
@@ -561,7 +564,7 @@ runSuite('2. NPC LOD pool hysteresis & cap', () => {
   assert.strictEqual(hystSim.step(origin, dummyState(58)), 0, 'Should stay despawned at 58m (>52m)');
   assert.strictEqual(hystSim.step(origin, dummyState(52)), 1, 'Should spawn at exact 52m boundary');
 
-  // 20-step movement tour across Dusun Cimpon with all 38 NPCs.
+  // 20-step movement tour across Dusun Cimpon with all 54 NPCs.
   const routeNodes = [
     'gerbang', 'lapangan_tengah', 'lapangan_utara', 'mushola_depan', 'teras_utara',
     'teras_tengah', 'kantin', 'teras_selatan', 'perpus_depan', 'loker_depan',
@@ -609,7 +612,7 @@ runSuite('2. NPC LOD pool hysteresis & cap', () => {
   assert(rainStepChecked, 'Rain override steps were not executed');
   assert(peakActive === MAX_RIGS, `Expected simulation to actually saturate cap ${MAX_RIGS}, got peak=${peakActive}`);
 
-  return `npcs=${npcs.length}, graphNodes=${nodeCount}, cap=${MAX_RIGS}, spawn=${SPAWN_R}m, despawn=${DESPAWN_R}m, 20-step active=[${minActive}..${peakActive}], rainShelter=38/38 valid & reachable`;
+  return `npcs=${npcs.length}, graphNodes=${nodeCount}, cap=${MAX_RIGS}, spawn=${SPAWN_R}m, despawn=${DESPAWN_R}m, 20-step active=[${minActive}..${peakActive}], rainShelter=${npcs.length}/${npcs.length} valid & reachable`;
 });
 
 // ---------------------------------------------------------------------------
@@ -618,7 +621,11 @@ runSuite('2. NPC LOD pool hysteresis & cap', () => {
 
 runSuite('3. SecretMission anti-spoiler & idempotency', () => {
   const missions = SECRET_DATA.missions;
-  assert.strictEqual(missions.length, CFG.SECRET_MISSION_CONFIG.totalMissions, 'Mission count mismatch vs Config');
+  const expectedTotalMissions =
+    CFG.SECRET_V7_CONFIG && Number.isFinite(CFG.SECRET_V7_CONFIG.totalMissions)
+      ? CFG.SECRET_V7_CONFIG.totalMissions
+      : CFG.SECRET_MISSION_CONFIG.totalMissions;
+  assert.strictEqual(missions.length, expectedTotalMissions, 'Mission count mismatch vs Config');
   assert(/status\s*~=\s*"undiscovered"/.test(secretCode), 'Missing anti-spoiler filter in SecretMissionService.luau');
   assert(/profile\.secretMissions\[def\.id\]\s*=\s*\{\s*status\s*=\s*"claimed"/.test(secretCode), 'Missing claim-before-reward ordering');
 
@@ -699,7 +706,7 @@ runSuite('3. SecretMission anti-spoiler & idempotency', () => {
   // All undiscovered -> zero leaks.
   const emptyPayload = getClientMissions(uid);
   assert.strictEqual(emptyPayload.missions.length, 0, 'Expected 0 visible missions when all undiscovered');
-  assert.strictEqual(emptyPayload.undiscoveredCount, 12, 'Expected undiscoveredCount=12');
+  assert.strictEqual(emptyPayload.undiscoveredCount, expectedTotalMissions, `Expected undiscoveredCount=${expectedTotalMissions}`);
   const emptyJson = JSON.stringify(emptyPayload);
   for (const m of missions) {
     assert(!emptyJson.includes(m.title), `Spoiler leak: title "${m.title}"`);
@@ -722,10 +729,10 @@ runSuite('3. SecretMission anti-spoiler & idempotency', () => {
   assert.strictEqual(second.rewardCoins, 0);
   assert.strictEqual(rewardsLedger.length, 1, `Expected strictly 1 payout, got ${rewardsLedger.length}`);
 
-  // After claiming 1 mission, the other 11 remain completely unspoiled.
+  // After claiming 1 mission, the remaining missions stay completely unspoiled.
   const partialPayload = getClientMissions(uid);
   assert.strictEqual(partialPayload.missions.length, 1);
-  assert.strictEqual(partialPayload.undiscoveredCount, 11);
+  assert.strictEqual(partialPayload.undiscoveredCount, expectedTotalMissions - 1);
   const partialJson = JSON.stringify(partialPayload);
   for (const m of missions) {
     if (m.id === 'sec_bekal_bu_sari') continue;

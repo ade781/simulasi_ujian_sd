@@ -12,6 +12,7 @@ local Types = require(Shared:WaitForChild("Types"))
 local PROFILE_V2_NAMESPACE = "profile_v2"
 local PROFILE_V3_SCHEMA_VERSION = 3
 local PROFILE_V4_SCHEMA_VERSION = 4
+local PROFILE_V5_SCHEMA_VERSION = 5
 local DEFAULT_SCHEMA_VERSION = 1
 
 local LOCK_TTL_SECONDS = 120
@@ -25,14 +26,14 @@ local MAX_PROFILE_STRING_LENGTH = 64
 local MAX_LOCKER_DECOR_ENTRIES = 6
 local MAX_TROPHY_IDS = 24
 local MAX_UNIFORM_PRESETS = 4
-local MAX_SECRET_MISSIONS = 24
+local MAX_SECRET_MISSIONS = 32
 local MAX_OWNED_RODS = 8
 local MAX_FISH_BAG_ENTRIES = 24
 local MAX_FISH_BAG_QTY = 100
 local MAX_ROD_TIER = 3
 local MAX_CLUB_PINS = 16
 local MAX_MINI_GAMES = 16
-local MAX_NPC_AFFINITY = 48
+local MAX_NPC_AFFINITY = 60
 local MAX_NPC_AFFINITY_VALUE = 100
 local MAX_FARM_PLOTS = 6
 local MAX_CROP_BAG_ENTRIES = 16
@@ -41,6 +42,11 @@ local MAX_KOPERASI_OWNED = 32
 local MAX_DISH_BAG_ENTRIES = 20
 local MAX_DISH_BAG_QTY = 200
 local MAX_DELIVERY_COMBO = 5
+local MAX_NPC_MEMORY_ENTRIES = 60
+local MAX_NEWSPAPER_DAY_KEYS = 30
+local MAX_MAIL_INBOX_ENTRIES = 20
+local MAX_MAIL_STRING_LENGTH = 160
+local MAX_BIRTHDAY_CLAIMS = 60
 
 local DEFAULT_TITLE_ID = "siswa_baru"
 local DEFAULT_UNIFORM_ID = "merah_putih"
@@ -263,6 +269,46 @@ local function sanitizeClubRank(value: any): Types.ClubRankId
 		return value
 	end
 	return "anggota"
+end
+
+local function sanitizeNpcAffinityTier(value: any): Types.NpcAffinityTier
+	if value == "kenal" or value == "akrab" or value == "sahabat" or value == "keluarga" then
+		return value
+	end
+	return "kenal"
+end
+
+local function sanitizeBoundedString(value: any, maxLength: number): string
+	if type(value) ~= "string" then
+		return ""
+	end
+	if #value <= maxLength then
+		return value
+	end
+	local cut = maxLength
+	-- Step back past UTF-8 continuation bytes (10xxxxxx) so truncation stays valid UTF-8.
+	while cut > 0 and bit32.band(string.byte(value, cut + 1), 0xC0) == 0x80 do
+		cut -= 1
+	end
+	return string.sub(value, 1, cut)
+end
+
+local function sanitizeDayFlagMap(raw: any, maxEntries: number): { [string]: boolean }
+	local out: { [string]: boolean } = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	local count = 0
+	for dayKey, flag in pairs(raw) do
+		if count >= maxEntries then
+			break
+		end
+		if isValidProfileKey(dayKey) and flag == true then
+			out[dayKey] = true
+			count += 1
+		end
+	end
+	return out
 end
 
 local function deepClone(value: any, seen: { [any]: any }?): any
@@ -534,8 +580,8 @@ local function extractDataWithMigration(
 	if isEnvelope(raw) then
 		local data = deepClone(raw.data)
 		local version = sanitizePositiveInt(raw.schemaVersion, DEFAULT_SCHEMA_VERSION)
-		-- Upgrade v1/v2/v3 envelopes to v4 on load so cache & DataStore share the new schema.
-		if migrateFn ~= nil and version < PROFILE_V4_SCHEMA_VERSION then
+		-- Upgrade v1-v4 envelopes to v5 on load so cache & DataStore share the new schema.
+		if migrateFn ~= nil and version < PROFILE_V5_SCHEMA_VERSION then
 			local ok, migrated = pcall(migrateFn, data)
 			if ok and migrated ~= nil then
 				return migrated, inferSchemaVersion(migrated, version)
@@ -556,7 +602,7 @@ local function extractDataWithMigration(
 	if migrateFn ~= nil then
 		local ok, migrated = pcall(migrateFn, legacyData)
 		if ok and migrated ~= nil then
-			return migrated, inferSchemaVersion(migrated, PROFILE_V4_SCHEMA_VERSION)
+			return migrated, inferSchemaVersion(migrated, PROFILE_V5_SCHEMA_VERSION)
 		end
 		warn(
 			string.format(
@@ -1175,12 +1221,99 @@ function DataPersistenceService.getDefaultProfileV4(): Types.ProfileV4
 	}
 end
 
-function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
-	return DataPersistenceService.getDefaultProfileV4()
+function DataPersistenceService.getDefaultProfileV5(): Types.ProfileV5
+	return {
+		schemaVersion = PROFILE_V5_SCHEMA_VERSION,
+		xp = 0,
+		level = 1,
+		title = DEFAULT_TITLE_ID,
+		loginStreak = 0,
+		lastLoginDay = "",
+		ownedCosmetics = {
+			[DEFAULT_BAG_ID] = true,
+			[DEFAULT_SHOES_ID] = true,
+			[DEFAULT_THEME_ID] = true,
+		},
+		equippedCosmetics = {
+			bag = DEFAULT_BAG_ID,
+			shoes = DEFAULT_SHOES_ID,
+			theme = DEFAULT_THEME_ID,
+		},
+		duelWins = 0,
+		duelLosses = 0,
+		duelStreak = 0,
+		tournamentWins = 0,
+		totalTournaments = 0,
+		unlockedTitles = {
+			[DEFAULT_TITLE_ID] = true,
+		},
+		trophyIds = {},
+		lockerTheme = DEFAULT_THEME_ID,
+		lockerDecor = {},
+		uniformPresets = {},
+		storyChapter = 1,
+		completedQuests = {},
+		updatedAt = os.time(),
+		secretMissions = {},
+		fishing = {
+			rodTier = 1,
+			ownedRods = {},
+			totalCaught = 0,
+			fishBag = {},
+			bestSpeciesId = nil,
+		},
+		club = {
+			clubId = nil,
+			joinedAt = 0,
+			lastSwitchAt = 0,
+			totalPoints = 0,
+			weeklyPoints = 0,
+			weekId = "",
+			rank = "anggota",
+			unlockedPins = {},
+		},
+		miniGames = {},
+		gotongRoyong = {
+			totalActions = 0,
+			eventsCompleted = 0,
+		},
+		npcAffinity = {},
+		farm = {
+			plots = makeDefaultFarmPlots(),
+			cropBag = {},
+			totalHarvested = 0,
+		},
+		koperasi = {
+			ownedIds = {},
+			equippedId = nil,
+		},
+		kitchen = {
+			dishBag = {},
+			totalCooked = 0,
+		},
+		delivery = {
+			completedCount = 0,
+			combo = 0,
+			lastCompletedAt = 0,
+		},
+		npcMemory = {},
+		newspaperReadDays = {},
+		newspaperClueDays = {},
+		dramaParticipation = {
+			helpedCount = 0,
+			eventsCompleted = 0,
+		},
+		mailInbox = {},
+		birthdayClaims = {},
+	}
 end
 
-function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV4
-	local defaults = DataPersistenceService.getDefaultProfileV4()
+function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
+	return DataPersistenceService.getDefaultProfileV5()
+end
+
+function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
+	local defaults = DataPersistenceService.getDefaultProfileV5()
 	if type(raw) ~= "table" then
 		return defaults
 	end
@@ -1451,8 +1584,89 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV4
 
 	local rawDelivery = if type(raw.delivery) == "table" then raw.delivery else {}
 
+	local npcMemory: { [string]: Types.NpcMemoryEntry } = {}
+	local npcMemoryCount = 0
+	if type(raw.npcMemory) == "table" then
+		for npcId, entry in pairs(raw.npcMemory) do
+			if npcMemoryCount >= MAX_NPC_MEMORY_ENTRIES then
+				break
+			end
+			if isValidProfileKey(npcId) and type(entry) == "table" then
+				npcMemory[npcId] = {
+					affinity = sanitizeClampedInt(entry.affinity, 0, MAX_NPC_AFFINITY_VALUE, 0),
+					tier = sanitizeNpcAffinityTier(entry.tier),
+					talkCount = sanitizeNonNegativeInt(entry.talkCount, 0),
+					lastTalkDay = sanitizeNonNegativeInt(entry.lastTalkDay, 0),
+					lastTopic = sanitizeBoundedString(entry.lastTopic, MAX_PROFILE_STRING_LENGTH),
+					lastGiftDay = sanitizeNonNegativeInt(entry.lastGiftDay, 0),
+					giftsGiven = sanitizeNonNegativeInt(entry.giftsGiven, 0),
+					birthdayClaimedCycle = sanitizeNonNegativeInt(entry.birthdayClaimedCycle, 0),
+				}
+				npcMemoryCount += 1
+			end
+		end
+	end
+
+	local newspaperReadDays = sanitizeDayFlagMap(raw.newspaperReadDays, MAX_NEWSPAPER_DAY_KEYS)
+	local newspaperClueDays = sanitizeDayFlagMap(raw.newspaperClueDays, MAX_NEWSPAPER_DAY_KEYS)
+
+	local rawDrama = if type(raw.dramaParticipation) == "table"
+		then raw.dramaParticipation
+		else {}
+
+	local mailInbox: { Types.MailMessage } = {}
+	local seenMailIds: { [string]: boolean } = {}
+	if type(raw.mailInbox) == "table" then
+		for _, entry in ipairs(raw.mailInbox) do
+			if #mailInbox >= MAX_MAIL_INBOX_ENTRIES then
+				break
+			end
+			if type(entry) == "table" then
+				local msgId = entry.id
+				if
+					type(msgId) == "string"
+					and msgId ~= ""
+					and #msgId <= MAX_MAIL_STRING_LENGTH
+					and not seenMailIds[msgId]
+				then
+					seenMailIds[msgId] = true
+					local fromNpcId: string? = if type(entry.fromNpcId) == "string"
+							and entry.fromNpcId ~= ""
+							and #entry.fromNpcId <= MAX_MAIL_STRING_LENGTH
+						then entry.fromNpcId
+						else nil
+					table.insert(mailInbox, {
+						id = msgId,
+						fromName = sanitizeBoundedString(entry.fromName, MAX_MAIL_STRING_LENGTH),
+						fromNpcId = fromNpcId,
+						presetId = sanitizeBoundedString(entry.presetId, MAX_MAIL_STRING_LENGTH),
+						body = sanitizeBoundedString(entry.body, MAX_MAIL_STRING_LENGTH),
+						rewardCoins = sanitizeNonNegativeInt(entry.rewardCoins, 0),
+						rewardXp = sanitizeNonNegativeInt(entry.rewardXp, 0),
+						sentAt = sanitizeNonNegativeInt(entry.sentAt, 0),
+						claimed = entry.claimed == true,
+					})
+				end
+			end
+		end
+	end
+
+	local birthdayClaims: { [string]: number } = {}
+	local birthdayClaimCount = 0
+	if type(raw.birthdayClaims) == "table" then
+		for npcId, cycle in pairs(raw.birthdayClaims) do
+			if birthdayClaimCount >= MAX_BIRTHDAY_CLAIMS then
+				break
+			end
+			if isValidProfileKey(npcId) then
+				birthdayClaims[npcId] = sanitizeNonNegativeInt(cycle, 0)
+				birthdayClaimCount += 1
+			end
+		end
+	end
+
 	return {
-		schemaVersion = PROFILE_V4_SCHEMA_VERSION,
+		schemaVersion = PROFILE_V5_SCHEMA_VERSION,
 		xp = sanitizeNonNegativeInt(raw.xp, 0),
 		level = level,
 		title = title,
@@ -1515,13 +1729,22 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV4
 			combo = sanitizeClampedInt(rawDelivery.combo, 0, MAX_DELIVERY_COMBO, 0),
 			lastCompletedAt = sanitizeNonNegativeInt(rawDelivery.lastCompletedAt, 0),
 		},
+		npcMemory = npcMemory,
+		newspaperReadDays = newspaperReadDays,
+		newspaperClueDays = newspaperClueDays,
+		dramaParticipation = {
+			helpedCount = sanitizeNonNegativeInt(rawDrama.helpedCount, 0),
+			eventsCompleted = sanitizeNonNegativeInt(rawDrama.eventsCompleted, 0),
+		},
+		mailInbox = mailInbox,
+		birthdayClaims = birthdayClaims,
 	}
 end
 
 local function updateProfileRecord(
 	userId: number,
-	transformFn: (Types.ProfileV4) -> any
-): (boolean, Types.ProfileV4)
+	transformFn: (Types.ProfileV5) -> any
+): (boolean, Types.ProfileV5)
 	local ok, updated = DataPersistenceService.update(
 		PROFILE_V2_NAMESPACE,
 		userId,
@@ -1541,7 +1764,7 @@ function DataPersistenceService.getProfileV2(userId: number): Types.ProfileV2
 		PROFILE_V2_NAMESPACE,
 		userId,
 		function()
-			return DataPersistenceService.getDefaultProfileV4()
+			return DataPersistenceService.getDefaultProfileV5()
 		end,
 		function(legacy: any)
 			return DataPersistenceService.sanitizeProfileV2(legacy)
@@ -1554,7 +1777,7 @@ function DataPersistenceService.updateProfileV2(
 	userId: number,
 	transformFn: (Types.ProfileV2) -> Types.ProfileV2
 ): (boolean, Types.ProfileV2)
-	return updateProfileRecord(userId, function(draft: Types.ProfileV4)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV5)
 		return transformFn(draft)
 	end)
 end
@@ -1563,7 +1786,7 @@ function DataPersistenceService.updateProfileV3(
 	userId: number,
 	transformFn: (Types.ProfileV3) -> Types.ProfileV3
 ): (boolean, Types.ProfileV3)
-	return updateProfileRecord(userId, function(draft: Types.ProfileV4)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV5)
 		return transformFn(draft)
 	end)
 end
@@ -1572,6 +1795,15 @@ function DataPersistenceService.updateProfileV4(
 	userId: number,
 	transformFn: (Types.ProfileV4) -> Types.ProfileV4
 ): (boolean, Types.ProfileV4)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV5)
+		return transformFn(draft)
+	end)
+end
+
+function DataPersistenceService.updateProfileV5(
+	userId: number,
+	transformFn: (Types.ProfileV5) -> Types.ProfileV5
+): (boolean, Types.ProfileV5)
 	return updateProfileRecord(userId, transformFn)
 end
 

@@ -21,6 +21,10 @@ type DataPersistenceServiceLike = {
 	registerPreReleaseFlush: ((fn: (userId: number) -> ()) -> ())?,
 }
 
+type CanteenServiceLike = {
+	getEffectivePrice: (userId: number, itemId: string) -> number?,
+}
+
 local PERSISTENCE_NAMESPACE = "economy"
 local STARTING_COINS = 20
 local DEFAULT_UNIFORM: Types.UniformId = "merah_putih"
@@ -44,6 +48,8 @@ local warnedFallback = false
 local dataStore: DataStore? = nil
 local persistenceService: DataPersistenceServiceLike? = nil
 local persistenceLookupFailed = false
+local canteenService: CanteenServiceLike? = nil
+local canteenLookupFailed = false
 
 local profiles: { [number]: Types.EconomyProfile } = {}
 local loadedUsers: { [number]: boolean } = {}
@@ -104,6 +110,38 @@ local function getPersistenceService(): DataPersistenceServiceLike?
 	end
 
 	persistenceLookupFailed = true
+	return nil
+end
+
+local function getCanteenService(): CanteenServiceLike?
+	if canteenService ~= nil then
+		return canteenService
+	end
+	if canteenLookupFailed then
+		return nil
+	end
+
+	local parent = script.Parent
+	if parent == nil then
+		return nil
+	end
+
+	local moduleScript = parent:FindFirstChild("CanteenService")
+	if moduleScript == nil or not moduleScript:IsA("ModuleScript") then
+		return nil
+	end
+
+	local ok, loaded = pcall(require, moduleScript)
+	if
+		ok
+		and type(loaded) == "table"
+		and type((loaded :: any).getEffectivePrice) == "function"
+	then
+		canteenService = loaded :: CanteenServiceLike
+		return canteenService
+	end
+
+	canteenLookupFailed = true
 	return nil
 end
 
@@ -728,11 +766,20 @@ function EconomyService.purchaseCanteenItem(
 		return false, "Menu kantin tidak ditemukan.", cloneProfile(profile), nil
 	end
 
+	local effectivePrice = item.price
+	local canteen = getCanteenService()
+	if canteen ~= nil then
+		local ok, rawPrice = pcall(canteen.getEffectivePrice, safeUserId, itemId)
+		if ok and type(rawPrice) == "number" and isFiniteNumber(rawPrice) and rawPrice >= 0 then
+			effectivePrice = math.floor(rawPrice)
+		end
+	end
+
 	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
-		if working.coins < item.price then
+		if working.coins < effectivePrice then
 			return false
 		end
-		working.coins -= item.price
+		working.coins -= effectivePrice
 		working.snacksBought += 1
 		return true
 	end)
@@ -742,7 +789,7 @@ function EconomyService.purchaseCanteenItem(
 			string.format(
 				"Koin tidak cukup untuk membeli %s (butuh %d koin).",
 				item.label,
-				item.price
+				effectivePrice
 			),
 			cloneProfile(updated),
 			nil
