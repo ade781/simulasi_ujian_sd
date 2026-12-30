@@ -57,6 +57,15 @@ Hasil pengecekan & setup:
 
 ---
 
+## Status Kehidupan Sekolah & NPC Dinamis (Batch v3)
+
+- **Siklus Hari Sekolah:** Durasi **6 menit** (`07:00–13:30 WIB`) dengan **6 slot eksklusif lapangan anti-tabrakan** (`SchoolScheduleService` + `ActivityPropsBuilder` yang otomatis menukar `OlahragaProps` ↔ `PramukaProps`).
+- **NPC Dinamis Terjadwal:** **18 NPC dinamis** berjalan mengikuti `NpcWaypointGraph` (11 simpul) melalui `DynamicNpcScheduleService` (`BulkMoveTo` 20 Hz, `CanCollide=false`).
+- **Roleplay Harian Hybrid:** Bisa dipicu kapan saja lewat prompt lokasi atau panel **`Kegiatan`** — mencakup Upacara Bendera (+ pengibaran Merah Putih 10 detik), Kantin SD Bantul (6 jajanan 3D bisa dimakan + boost `WalkSpeed`), Wudhu & Shalat (Mushola & Masjid Darussalam), Perpustakaan *Tunas Ilmu*, serta Olahraga & Pramuka (Sandi Morse).
+- **Ekonomi & Seragam:** Koin Uang Saku + Bintang Disiplin (`EconomyService`), 4 seragam SD (`UniformService`), dan **8 lencana** di tab **`Jelajah`**.
+
+---
+
 ## Peta Dokumen
 
 | Dokumen | Isi |

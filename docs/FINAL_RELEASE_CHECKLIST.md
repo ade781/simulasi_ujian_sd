@@ -242,3 +242,37 @@ Rujuk arsip lengkap denah 6 kios, `R1/R2`, dan latar belakang `L1` di [TOKO_MBAK
   ```
 - [ ] Pastikan `buildTokoMbakSati` di `src/server/MapBuilder/ExpansionShops.luau` menonaktifkan pagar seng *under construction* dan merender versi final 6 kios.
 - [ ] Rebuild peta (`MapBuilder.buildAll(true)`), verifikasi visual tidak ada overlap/celah di `Z = 67.4..95.5 m`, lalu perbarui status pada `docs/references/TOKO_MBAK_SATI_WIP_NOTES.md`.
+
+---
+
+## 8. Batch v3 — Kehidupan Sekolah & NPC Dinamis Terjadwal
+
+Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v3 — Kehidupan Sekolah & NPC Dinamis Terjadwal**.
+
+### 8.1 CLI Quality Gates (Batch v3)
+
+Pastikan **semua** perintah audit Batch v3 di bawah keluar dengan exit code `0`:
+
+- [ ] Audit konfigurasi ekonomi, waypoint NPC, slot lapangan, dan kontrak Batch v3 (Python):
+  ```powershell
+  python3 tools/audit_economy_config.py
+  python3 tools/check_npc_waypoints.py
+  python3 tools/check_courtyard_slots.py
+  python3 tools/audit_batch_v3.py
+  ```
+- [ ] Verifikasi integrasi Batch v3 (Node.js):
+  ```powershell
+  node tools/check_batch_v3.js
+  ```
+
+### 8.2 Studio Playtest Checklist (Batch v3)
+
+Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan di Roblox Studio:
+
+- [ ] **1. Siklus hari 6 menit (`07:00 → 13:30`)**: indikator jam & jadwal di `SchoolScheduleUI` (atas-tengah) berjalan akurat dan tersinkronisasi dengan `Lighting` dari `AtmosphereService`.
+- [ ] **2. Anti-tabrakan lapangan**: cek pergantian slot `upacara` → `olahraga` (`OlahragaProps` muncul) → `pramuka` (`PramukaProps` muncul, `OlahragaProps` masuk stash) tanpa bentrok/overlap.
+- [ ] **3. 18 NPC dinamis**: berjalan halus (`BulkMoveTo`) antar kelas, lapangan, kantin, mushola, dan perpustakaan tanpa macet atau menembus objek.
+- [ ] **4. Upacara Bendera**: pengibaran bendera berlangsung 10 detik dengan mulus tanpa berebut `CFrame` (`IsFlagRaising`).
+- [ ] **5. Kantin & 4 Seragam SD**: beli jajanan (`WardrobeCanteenUI` / `CanteenShopPrompt`), pegang & makan 3× gigit (+boost `WalkSpeed`), serta beli/ganti 4 seragam via `UniformService`.
+- [ ] **6. Aktivitas Sekolah & 8 Lencana**: uji **Wudhu, Shalat (Mushola & Masjid Darussalam), Perpustakaan, Pramuka (Sandi Morse) & Olahraga** via `ProximityPrompt` maupun panel hybrid **`Kegiatan`** (`ActivityMiniUI`), serta pastikan progres **8 lencana** tercatat dengan benar di tab `Jelajah`.
+- [ ] **7. `Toko Mbak Sati` tetap `UNDER CONSTRUCTION`**: pastikan pagar seng depan + belakang masih utuh dan belum beralih ke build final.

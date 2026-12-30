@@ -226,15 +226,13 @@ function NpcWaypointGraph.getFormationTarget(
 		local ringCap = PRAMUKA_RING_CAPS[1]
 		local consumedBefore = 0
 
-		while true do
+		while remaining >= (PRAMUKA_RING_CAPS[ringIndex] or 12) do
 			ringCap = PRAMUKA_RING_CAPS[ringIndex] or 12
-			if remaining < ringCap then
-				break
-			end
 			remaining -= ringCap
 			consumedBefore += ringCap
 			ringIndex += 1
 		end
+		ringCap = PRAMUKA_RING_CAPS[ringIndex] or 12
 
 		local ringCount = math.max(1, math.min(ringCap, count - consumedBefore))
 		local radiusM = 3.6 + (ringIndex - 1) * 1.8
