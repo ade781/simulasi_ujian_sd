@@ -14,6 +14,36 @@ export type ExamTypeDef = {
 	onlyGrade: number?,
 }
 
+export type RgbColor = {
+	r: number,
+	g: number,
+	b: number,
+}
+
+export type ScheduleSlotDef = {
+	id: string,
+	label: string,
+	startHour: number,
+	endHour: number,
+	courtyardOwner: "none" | "upacara" | "olahraga" | "pramuka",
+}
+
+export type CanteenItemDef = {
+	id: string,
+	label: string,
+	price: number,
+	description: string,
+}
+
+export type UniformDef = {
+	id: string,
+	label: string,
+	price: number,
+	top: RgbColor,
+	bottom: RgbColor,
+	accent: RgbColor,
+}
+
 local Config = {
 	GAME_TITLE = "Simulasi Ujian SD (Bantul, DIY)",
 	SCHOOL_NAME = "SD Negeri Cimpon",
@@ -43,6 +73,129 @@ local Config = {
 	MAP_VERSION = "v6",
 	STREAMING_MIN_RADIUS_M = 48,
 	STREAMING_TARGET_RADIUS_M = 110,
+
+	DAY_CYCLE_SECONDS = 360,
+	SCHOOL_DAY_START_HOUR = 7.0,
+	SCHOOL_DAY_END_HOUR = 13.5,
+
+	SCHOOL_SCHEDULE_SLOTS = table.freeze({
+		table.freeze({
+			id = "upacara",
+			label = "Upacara Bendera",
+			startHour = 7.0,
+			endHour = 7.5,
+			courtyardOwner = "upacara",
+		}),
+		table.freeze({
+			id = "pelajaran_1",
+			label = "Jam Pelajaran 1",
+			startHour = 7.5,
+			endHour = 9.5,
+			courtyardOwner = "none",
+		}),
+		table.freeze({
+			id = "istirahat",
+			label = "Istirahat & Kantin",
+			startHour = 9.5,
+			endHour = 10.0,
+			courtyardOwner = "none",
+		}),
+		table.freeze({
+			id = "olahraga",
+			label = "Jam Pelajaran 2 & Olahraga",
+			startHour = 10.0,
+			endHour = 11.5,
+			courtyardOwner = "olahraga",
+		}),
+		table.freeze({
+			id = "shalat_dzuhur",
+			label = "Wudhu & Shalat Dzuhur",
+			startHour = 11.5,
+			endHour = 12.25,
+			courtyardOwner = "none",
+		}),
+		table.freeze({
+			id = "pramuka",
+			label = "Ekstrakurikuler Pramuka",
+			startHour = 12.25,
+			endHour = 13.5,
+			courtyardOwner = "pramuka",
+		}),
+	}) :: { ScheduleSlotDef },
+
+	CANTEEN_MENU = table.freeze({
+		table.freeze({
+			id = "es_teh",
+			label = "Es Teh Manis",
+			price = 5,
+			description = "Teh manis dingin segar khas kantin SD.",
+		}),
+		table.freeze({
+			id = "cilok_bumbu",
+			label = "Cilok Bumbu Kacang",
+			price = 8,
+			description = "Cilok kenyal dengan siraman bumbu kacang gurih.",
+		}),
+		table.freeze({
+			id = "bakwan_hangat",
+			label = "Bakwan Hangat",
+			price = 6,
+			description = "Gorengan sayur renyah baru diangkat dari wajan.",
+		}),
+		table.freeze({
+			id = "soto_ayam",
+			label = "Soto Ayam",
+			price = 15,
+			description = "Soto ayam kuah bening hangat khas Bantul.",
+		}),
+		table.freeze({
+			id = "nasi_kucing",
+			label = "Nasi Kucing",
+			price = 12,
+			description = "Nasi bungkus porsi pelajar dengan sambal teri.",
+		}),
+		table.freeze({
+			id = "susu_cokelat",
+			label = "Susu Cokelat",
+			price = 10,
+			description = "Susu cokelat dingin untuk tambahan energi belajar.",
+		}),
+	}) :: { CanteenItemDef },
+
+	UNIFORMS = table.freeze({
+		table.freeze({
+			id = "merah_putih",
+			label = "Seragam Merah Putih",
+			price = 0,
+			top = table.freeze({ r = 245, g = 245, b = 245 }),
+			bottom = table.freeze({ r = 178, g = 34, b = 34 }),
+			accent = table.freeze({ r = 200, g = 40, b = 40 }),
+		}),
+		table.freeze({
+			id = "olahraga",
+			label = "Seragam Olahraga",
+			price = 25,
+			top = table.freeze({ r = 34, g = 139, b = 200 }),
+			bottom = table.freeze({ r = 30, g = 46, b = 78 }),
+			accent = table.freeze({ r = 245, g = 196, b = 48 }),
+		}),
+		table.freeze({
+			id = "batik_bantul",
+			label = "Seragam Batik Bantul",
+			price = 40,
+			top = table.freeze({ r = 122, g = 74, b = 44 }),
+			bottom = table.freeze({ r = 178, g = 34, b = 34 }),
+			accent = table.freeze({ r = 218, g = 165, b = 72 }),
+		}),
+		table.freeze({
+			id = "pramuka",
+			label = "Seragam Pramuka",
+			price = 50,
+			top = table.freeze({ r = 206, g = 168, b = 114 }),
+			bottom = table.freeze({ r = 92, g = 58, b = 33 }),
+			accent = table.freeze({ r = 196, g = 32, b = 32 }),
+		}),
+	}) :: { UniformDef },
 
 	SEMESTERS = table.freeze({ 1, 2 }),
 

@@ -4,7 +4,7 @@ local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
 
 local MIN_CLOCK_TIME = 7.0 -- 07:00 WIB
-local MAX_CLOCK_TIME = 11.5 -- 11:30 WIB
+local MAX_CLOCK_TIME = 13.5 -- 13:30 WIB
 local LOCKED_CLOCK_TIME = 7.5 -- 07:30 WIB warm bright morning
 local CYCLE_DURATION_SECONDS = 900 -- 1 full morning cycle ~= 15 minutes real time
 local UPDATE_INTERVAL_SECONDS = 1.0
@@ -19,6 +19,7 @@ local DEFAULT_FLOODLIGHT_BRIGHTNESS = 2.0
 local DEFAULT_MOSQUE_LIGHT_BRIGHTNESS = 1.2
 
 type LightingKeyframe = {
+	clockTime: number,
 	brightness: number,
 	ambient: Color3,
 	outdoorAmbient: Color3,
@@ -32,38 +33,52 @@ type CachedLight = {
 	targetBrightness: number,
 }
 
--- Bantul morning progression: golden sunrise -> warm bright morning -> clear late morning
-local KEY_EARLY: LightingKeyframe = {
-	brightness = 1.75,
-	ambient = Color3.fromRGB(108, 118, 126),
-	outdoorAmbient = Color3.fromRGB(134, 148, 162),
-	density = 0.34,
-	offset = 0.14,
-	haze = 1.85,
-}
-
-local KEY_MID: LightingKeyframe = {
-	brightness = 1.95,
-	ambient = Color3.fromRGB(116, 126, 134),
-	outdoorAmbient = Color3.fromRGB(146, 160, 172),
-	density = 0.31,
-	offset = 0.12,
-	haze = 1.65,
-}
-
-local KEY_LATE: LightingKeyframe = {
-	brightness = 2.15,
-	ambient = Color3.fromRGB(122, 132, 140),
-	outdoorAmbient = Color3.fromRGB(156, 168, 180),
-	density = 0.29,
-	offset = 0.1,
-	haze = 1.45,
+-- Bantul progression: sunrise -> warm morning -> late morning -> crisp tropical noon
+local KEYFRAMES: { LightingKeyframe } = {
+	{
+		clockTime = 7.0,
+		brightness = 1.75,
+		ambient = Color3.fromRGB(108, 118, 126),
+		outdoorAmbient = Color3.fromRGB(134, 148, 162),
+		density = 0.34,
+		offset = 0.14,
+		haze = 1.85,
+	},
+	{
+		clockTime = 9.25,
+		brightness = 1.95,
+		ambient = Color3.fromRGB(116, 126, 134),
+		outdoorAmbient = Color3.fromRGB(146, 160, 172),
+		density = 0.31,
+		offset = 0.12,
+		haze = 1.65,
+	},
+	{
+		clockTime = 11.5,
+		brightness = 2.15,
+		ambient = Color3.fromRGB(122, 132, 140),
+		outdoorAmbient = Color3.fromRGB(156, 168, 180),
+		density = 0.29,
+		offset = 0.1,
+		haze = 1.45,
+	},
+	{
+		clockTime = 13.5,
+		brightness = 2.2,
+		ambient = Color3.fromRGB(128, 134, 136),
+		outdoorAmbient = Color3.fromRGB(164, 172, 176),
+		density = 0.27,
+		offset = 0.08,
+		haze = 1.25,
+	},
 }
 
 local AtmosphereService = {}
 
 local heartbeatConn: RBXScriptConnection? = nil
 local isLockedMorning = false
+local isExternalClockActive = false
+local lastSyncedClockHour: number? = nil
 local elapsedInCycle = 0
 local accumulatedDt = 0
 local currentClockTime = LOCKED_CLOCK_TIME
@@ -163,22 +178,26 @@ local function getOrCreateAtmosphere(): Atmosphere
 	return atm
 end
 
+local function sampleKeyframeSegment(hour: number): (LightingKeyframe, LightingKeyframe, number)
+	local count = #KEYFRAMES
+	for i = 1, count - 1 do
+		local fromKey = KEYFRAMES[i]
+		local toKey = KEYFRAMES[i + 1]
+		if hour <= toKey.clockTime or i == count - 1 then
+			local span = toKey.clockTime - fromKey.clockTime
+			local alpha = if span > 0
+				then math.clamp((hour - fromKey.clockTime) / span, 0, 1)
+				else 0
+			return fromKey, toKey, alpha
+		end
+	end
+	local last = KEYFRAMES[count]
+	return last, last, 0
+end
+
 local function applyLightingForClockTime(clockTime: number): ()
 	local clamped = math.clamp(clockTime, MIN_CLOCK_TIME, MAX_CLOCK_TIME)
-	local t = (clamped - MIN_CLOCK_TIME) / (MAX_CLOCK_TIME - MIN_CLOCK_TIME)
-
-	local fromKey: LightingKeyframe
-	local toKey: LightingKeyframe
-	local localAlpha: number
-	if t <= 0.5 then
-		fromKey = KEY_EARLY
-		toKey = KEY_MID
-		localAlpha = t * 2
-	else
-		fromKey = KEY_MID
-		toKey = KEY_LATE
-		localAlpha = (t - 0.5) * 2
-	end
+	local fromKey, toKey, localAlpha = sampleKeyframeSegment(clamped)
 
 	currentClockTime = clamped
 	Lighting.ClockTime = clamped
@@ -195,7 +214,7 @@ local function applyLightingForClockTime(clockTime: number): ()
 end
 
 local function clockTimeFromCycleElapsed(elapsed: number): number
-	-- Cosine wave gently sweeps 7.0 -> 11.5 -> 7.0 with no jarring jump at the wrap point.
+	-- Cosine wave gently sweeps 7.0 -> 13.5 -> 7.0 with no jarring jump at the wrap point.
 	local angle = (elapsed / CYCLE_DURATION_SECONDS) * 2 * math.pi
 	local wave = (1 - math.cos(angle)) * 0.5
 	return MIN_CLOCK_TIME + (MAX_CLOCK_TIME - MIN_CLOCK_TIME) * wave
@@ -209,10 +228,27 @@ function AtmosphereService.setLockedMorning(locked: boolean): ()
 	isLockedMorning = locked
 	if locked then
 		applyLightingForClockTime(LOCKED_CLOCK_TIME)
+	elseif isExternalClockActive and lastSyncedClockHour ~= nil then
+		applyLightingForClockTime(lastSyncedClockHour)
 	else
 		elapsedInCycle = computeCyclePhaseForClockTime(currentClockTime)
 		accumulatedDt = 0
 	end
+end
+
+function AtmosphereService.syncSchoolClock(clockHour: number): ()
+	if clockHour ~= clockHour then
+		return
+	end
+	isExternalClockActive = true
+	lastSyncedClockHour = clockHour
+	if isLockedMorning then
+		applyLightingForClockTime(LOCKED_CLOCK_TIME)
+		return
+	end
+	applyLightingForClockTime(clockHour)
+	elapsedInCycle = computeCyclePhaseForClockTime(currentClockTime)
+	accumulatedDt = 0
 end
 
 function AtmosphereService.start(mapRoot: Folder?): ()
@@ -226,13 +262,15 @@ function AtmosphereService.start(mapRoot: Folder?): ()
 	accumulatedDt = 0
 	if isLockedMorning then
 		applyLightingForClockTime(LOCKED_CLOCK_TIME)
+	elseif isExternalClockActive and lastSyncedClockHour ~= nil then
+		applyLightingForClockTime(lastSyncedClockHour)
 	else
 		elapsedInCycle = computeCyclePhaseForClockTime(currentClockTime)
 		applyLightingForClockTime(currentClockTime)
 	end
 
 	heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
-		if isLockedMorning then
+		if isLockedMorning or isExternalClockActive then
 			return
 		end
 		accumulatedDt += dt
@@ -251,6 +289,8 @@ function AtmosphereService.stop(): ()
 		heartbeatConn = nil
 	end
 	accumulatedDt = 0
+	isExternalClockActive = false
+	lastSyncedClockHour = nil
 end
 
 return AtmosphereService

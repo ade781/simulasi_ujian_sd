@@ -21,6 +21,12 @@ local NAMES = table.freeze({
 	GetDailyChallenge = "GetDailyChallenge",
 	RecordLandmarkVisit = "RecordLandmarkVisit",
 	GetExplorationBadges = "GetExplorationBadges",
+	GetSchoolSchedule = "GetSchoolSchedule",
+	ScheduleChanged = "ScheduleChanged",
+	GetEconomyProfile = "GetEconomyProfile",
+	BuyCanteenItem = "BuyCanteenItem",
+	EquipUniform = "EquipUniform",
+	TriggerSchoolActivity = "TriggerSchoolActivity",
 })
 
 export type RemoteSet = {
@@ -39,6 +45,12 @@ export type RemoteSet = {
 	GetDailyChallenge: RemoteFunction,
 	RecordLandmarkVisit: RemoteEvent,
 	GetExplorationBadges: RemoteFunction,
+	GetSchoolSchedule: RemoteFunction,
+	ScheduleChanged: RemoteEvent,
+	GetEconomyProfile: RemoteFunction,
+	BuyCanteenItem: RemoteFunction,
+	EquipUniform: RemoteFunction,
+	TriggerSchoolActivity: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -114,6 +126,12 @@ local function ensureAll(): RemoteSet
 		GetDailyChallenge = ensureRemoteFunction(folder, NAMES.GetDailyChallenge),
 		RecordLandmarkVisit = ensureRemoteEvent(folder, NAMES.RecordLandmarkVisit),
 		GetExplorationBadges = ensureRemoteFunction(folder, NAMES.GetExplorationBadges),
+		GetSchoolSchedule = ensureRemoteFunction(folder, NAMES.GetSchoolSchedule),
+		ScheduleChanged = ensureRemoteEvent(folder, NAMES.ScheduleChanged),
+		GetEconomyProfile = ensureRemoteFunction(folder, NAMES.GetEconomyProfile),
+		BuyCanteenItem = ensureRemoteFunction(folder, NAMES.BuyCanteenItem),
+		EquipUniform = ensureRemoteFunction(folder, NAMES.EquipUniform),
+		TriggerSchoolActivity = ensureRemoteFunction(folder, NAMES.TriggerSchoolActivity),
 	}
 end
 
@@ -141,6 +159,12 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		GetDailyChallenge = waitForRemoteFunction(folderInst, NAMES.GetDailyChallenge, timeout),
 		RecordLandmarkVisit = waitForRemoteEvent(folderInst, NAMES.RecordLandmarkVisit, timeout),
 		GetExplorationBadges = waitForRemoteFunction(folderInst, NAMES.GetExplorationBadges, timeout),
+		GetSchoolSchedule = waitForRemoteFunction(folderInst, NAMES.GetSchoolSchedule, timeout),
+		ScheduleChanged = waitForRemoteEvent(folderInst, NAMES.ScheduleChanged, timeout),
+		GetEconomyProfile = waitForRemoteFunction(folderInst, NAMES.GetEconomyProfile, timeout),
+		BuyCanteenItem = waitForRemoteFunction(folderInst, NAMES.BuyCanteenItem, timeout),
+		EquipUniform = waitForRemoteFunction(folderInst, NAMES.EquipUniform, timeout),
+		TriggerSchoolActivity = waitForRemoteFunction(folderInst, NAMES.TriggerSchoolActivity, timeout),
 	}
 end
 

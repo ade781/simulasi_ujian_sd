@@ -101,6 +101,7 @@ export type ExamResultPayload = {
 	elapsedSeconds: number,
 	submittedAt: number,
 	passed: boolean,
+	timedOut: boolean?,
 	isNewBest: boolean,
 	unlockedAchievements: { string },
 	review: { ExamReviewItem },
@@ -196,6 +197,71 @@ export type MinimapPin = {
 	zM: number,
 	colorHex: string,
 	kind: string,
+}
+
+export type ScheduleSlotId =
+	"upacara"
+	| "pelajaran_1"
+	| "istirahat"
+	| "olahraga"
+	| "shalat_dzuhur"
+	| "pramuka"
+
+export type CourtyardOwner = "none" | "upacara" | "olahraga" | "pramuka"
+
+export type ScheduleSlotDef = {
+	id: ScheduleSlotId,
+	label: string,
+	startHour: number,
+	endHour: number,
+	courtyardOwner: CourtyardOwner,
+	description: string,
+}
+
+export type ScheduleState = {
+	slotId: ScheduleSlotId,
+	slotLabel: string,
+	courtyardOwner: CourtyardOwner,
+	clockHour: number,
+	clockText: string,
+	slotProgress: number,
+	dayNumber: number,
+}
+
+export type UniformId = "merah_putih" | "pramuka" | "batik_bantul" | "olahraga"
+
+export type CanteenItemDef = {
+	id: string,
+	label: string,
+	price: number,
+	description: string,
+	energyBoost: number,
+}
+
+export type UniformDef = {
+	id: UniformId,
+	label: string,
+	price: number,
+	topColor: { number },
+	bottomColor: { number },
+	accentColor: { number },
+}
+
+export type EconomyProfile = {
+	coins: number,
+	disciplineStars: number,
+	ownedUniforms: { [string]: boolean },
+	equippedUniform: UniformId,
+	snacksBought: number,
+}
+
+export type ActivityRewardResult = {
+	ok: boolean,
+	message: string,
+	coinsAdded: number,
+	starsAdded: number,
+	totalCoins: number,
+	totalStars: number,
 }
 
 local Types = {}
