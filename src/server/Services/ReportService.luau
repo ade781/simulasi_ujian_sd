@@ -41,6 +41,7 @@ export type WeakTopicEntry = {
 export type ExplorationBadge = {
 	id: string,
 	title: string,
+	description: string?,
 	progress: number,
 	target: number,
 	unlocked: boolean,
@@ -49,6 +50,7 @@ export type ExplorationBadge = {
 type ExplorationState = {
 	visitedLandmarks: { [string]: boolean },
 	dailyCompleted: boolean,
+	activityBadges: { [string]: boolean },
 }
 
 local SAVE_VERSION = 1
@@ -365,6 +367,7 @@ local function sanitizeExploration(raw: any): ExplorationState
 	local state: ExplorationState = {
 		visitedLandmarks = {},
 		dailyCompleted = false,
+		activityBadges = {},
 	}
 	if type(raw) ~= "table" then
 		return state
@@ -382,6 +385,14 @@ local function sanitizeExploration(raw: any): ExplorationState
 		state.dailyCompleted = true
 	end
 
+	if type(raw.activityBadges) == "table" then
+		for badgeKey, unlocked in pairs(raw.activityBadges) do
+			if type(badgeKey) == "string" and #badgeKey > 0 and unlocked == true then
+				state.activityBadges[badgeKey] = true
+			end
+		end
+	end
+
 	return state
 end
 
@@ -389,6 +400,7 @@ local function copyExploration(state: ExplorationState?): ExplorationState
 	local copy: ExplorationState = {
 		visitedLandmarks = {},
 		dailyCompleted = false,
+		activityBadges = {},
 	}
 	if state == nil then
 		return copy
@@ -400,6 +412,11 @@ local function copyExploration(state: ExplorationState?): ExplorationState
 		end
 	end
 	copy.dailyCompleted = state.dailyCompleted == true
+	for badgeKey, unlocked in pairs(state.activityBadges) do
+		if unlocked == true then
+			copy.activityBadges[badgeKey] = true
+		end
+	end
 	return copy
 end
 
@@ -415,12 +432,19 @@ local function mergeExploration(existingRaw: any, snapshot: ExplorationState): E
 	if existing.dailyCompleted then
 		merged.dailyCompleted = true
 	end
+	for badgeKey, unlocked in pairs(existing.activityBadges) do
+		if unlocked == true then
+			merged.activityBadges[badgeKey] = true
+		end
+	end
 
 	return merged
 end
 
 local function hasExplorationData(state: ExplorationState): boolean
-	return state.dailyCompleted or next(state.visitedLandmarks) ~= nil
+	return state.dailyCompleted
+		or next(state.visitedLandmarks) ~= nil
+		or next(state.activityBadges) ~= nil
 end
 
 local function ensureExploration(userId: number): ExplorationState
@@ -432,6 +456,7 @@ local function ensureExploration(userId: number): ExplorationState
 	local fresh: ExplorationState = {
 		visitedLandmarks = {},
 		dailyCompleted = false,
+		activityBadges = {},
 	}
 	explorationCache[userId] = fresh
 	return fresh
@@ -858,12 +883,32 @@ function ReportService.recordDailyBadge(userId: number): boolean
 	return true
 end
 
+function ReportService.recordSchoolActivityBadge(userId: number, badgeKey: string): boolean
+	if not isFiniteNumber(userId) or type(badgeKey) ~= "string" or #badgeKey == 0 then
+		return false
+	end
+
+	local state = ensureExploration(userId)
+	if state.activityBadges[badgeKey] == true then
+		return false
+	end
+
+	state.activityBadges[badgeKey] = true
+	if cache[userId] ~= nil then
+		dirty[userId] = true
+		task.spawn(persistUser, userId, false)
+	end
+	return true
+end
+
 function ReportService.getExplorationBadges(userId: number): { ExplorationBadge }
 	local state = explorationCache[userId]
 	local visitedCount = 0
 	local visitedMasjid = false
 	local visitedToko = false
 	local dailyUnlocked = false
+	local rajinIbadahUnlocked = false
+	local kutuBukuUnlocked = false
 
 	if state ~= nil then
 		for landmarkId, visited in pairs(state.visitedLandmarks) do
@@ -877,6 +922,8 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			end
 		end
 		dailyUnlocked = state.dailyCompleted
+		rajinIbadahUnlocked = state.activityBadges.rajin_ibadah == true
+		kutuBukuUnlocked = state.activityBadges.kutu_buku == true
 	end
 
 	if not dailyUnlocked then
@@ -914,6 +961,22 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = if dailyUnlocked then 1 else 0,
 			target = 1,
 			unlocked = dailyUnlocked,
+		},
+		{
+			id = "rajin_ibadah",
+			title = "Rajin Ibadah",
+			description = "Melaksanakan wudhu & shalat di Mushola atau Masjid Darussalam.",
+			progress = if rajinIbadahUnlocked then 1 else 0,
+			target = 1,
+			unlocked = rajinIbadahUnlocked,
+		},
+		{
+			id = "kutu_buku",
+			title = "Sahabat Perpustakaan",
+			description = "Meminjam dan membaca buku di Perpustakaan Tunas Ilmu.",
+			progress = if kutuBukuUnlocked then 1 else 0,
+			target = 1,
+			unlocked = kutuBukuUnlocked,
 		},
 	}
 end

@@ -4483,7 +4483,7 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 	local deskZ2 = zInnerMin + 1.25
 	local deskCX = (deskX1 + deskX2) / 2
 	local deskCZ = (deskZ1 + deskZ2) / 2
-	MapUtils.makeBoxM(
+	local circulationDesk = MapUtils.makeBoxM(
 		model,
 		"CirculationDesk",
 		deskX1,
@@ -4496,6 +4496,15 @@ local function buildPerpustakaan(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Wood,
 		true
 	)
+	local libraryDeskPrompt = Instance.new("ProximityPrompt")
+	libraryDeskPrompt.Name = "LibraryDeskPrompt"
+	libraryDeskPrompt.ActionText = "Pinjam & Baca Buku"
+	libraryDeskPrompt.ObjectText = "Perpustakaan Tunas Ilmu"
+	libraryDeskPrompt.RequiresLineOfSight = false
+	libraryDeskPrompt.MaxActivationDistance = 12
+	libraryDeskPrompt.HoldDuration = 0
+	libraryDeskPrompt:SetAttribute("ActivityId", "perpustakaan")
+	libraryDeskPrompt.Parent = circulationDesk
 	buildGuestbookProps(model, deskCX, deskCZ, floorY + 0.90)
 	MapUtils.makeSign(
 		model,
@@ -4547,7 +4556,7 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 	makeWainscoting(model, "WainscotSouth", x1, z2 - 0.035, x2, z2, floorY, 0.92, musholaWain)
 
 	-- Full red prayer carpet
-	MapUtils.makeBoxM(
+	local prayerCarpet = MapUtils.makeBoxM(
 		model,
 		"PrayerCarpet",
 		x1 + 0.18,
@@ -4560,6 +4569,24 @@ local function buildMushola(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Carpet,
 		false
 	)
+	prayerCarpet:SetAttribute("WorshipPromptType", "shalat")
+
+	-- Non-intrusive wudhu water tap anchor on Mushola East veranda (North-East wall)
+	local wudhuWallX = mt.x_max - MUSHOLA_EAST_VERANDA_M
+	local wudhuTap = MapUtils.makeBoxM(
+		model,
+		"WudhuFaucetAnchor",
+		wudhuWallX + 0.08,
+		z1 + 0.25,
+		wudhuWallX + 0.32,
+		z1 + 0.45,
+		floorY + 0.68,
+		0.14,
+		SchoolPalette.Mushola.MustakaSilver,
+		SchoolPalette.Materials.Silver,
+		false
+	)
+	wudhuTap:SetAttribute("WorshipPromptType", "wudhu")
 
 	-- Gold-cream shaf (prayer row) stripes running North-South facing West (Qibla)
 	local rowX = x1 + 1.10

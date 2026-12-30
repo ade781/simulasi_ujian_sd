@@ -188,12 +188,12 @@ local function buildWindowWithVents(
 end
 
 -- Exterior door header trim, gold handles (on ExpansionMosque leaves), and arched transom accent
-local function buildMainDoor(parent: Instance, name: string, S: number, cf: CFrame): ()
+local function buildMainDoor(parent: Instance, name: string, S: number, cf: CFrame): Part
 	local doorW = 1.66 * S
 	local doorH = 2.38 * S
 
 	-- Exterior header jamb trim proud of wall (no duplicate leaves; ExpansionMosque builds them)
-	makePart(
+	local header = makePart(
 		parent,
 		name .. "_Header",
 		Vector3.new(doorW + 0.24 * S, 0.14 * S, 0.08 * S),
@@ -252,6 +252,7 @@ local function buildMainDoor(parent: Instance, name: string, S: number, cf: CFra
 		false,
 		false
 	)
+	return header
 end
 
 -- White X-cross iron fence bay between two points (3 parts: top rail + 2 X-cross bars)
@@ -471,7 +472,7 @@ local function buildWudhuAndWC(
 		false
 	)
 	-- Wudhu curb/drain trough
-	makeBoxM(
+	local wudhuTrough = makeBoxM(
 		parent,
 		"W1_WudhuTrough",
 		S,
@@ -486,6 +487,7 @@ local function buildWudhuAndWC(
 		true,
 		false
 	)
+	wudhuTrough:SetAttribute("WorshipPromptType", "wudhu")
 	-- Wudhu light canopy
 	makeBoxM(
 		parent,
@@ -840,12 +842,13 @@ function ExpansionMosqueProps.build(parent: Instance, ctx: any): ()
 
 	-- 2. Main door exterior trim, handles & green-gold arch transom (east & south)
 	local doorY = floorY + 1.19
-	buildMainDoor(
+	local eastDoorHeader = buildMainDoor(
 		folder,
 		"Door_East",
 		S,
 		CFrame.new((halfW + trimOffsetM) * S, doorY * S, 0) * CFrame.Angles(0, math.rad(-90), 0)
 	)
+	eastDoorHeader:SetAttribute("WorshipPromptType", "shalat")
 	buildMainDoor(
 		folder,
 		"Door_South",

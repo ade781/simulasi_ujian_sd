@@ -6,8 +6,23 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetIds = require(Shared:WaitForChild("AssetIds"))
+local Types = require(Shared:WaitForChild("Types"))
 
 local LibraryService = {}
+
+type EconomyServiceLike = {
+	awardActivity: (
+		userId: number,
+		activityId: string,
+		coins: number,
+		stars: number,
+		cooldownSeconds: number?
+	) -> Types.ActivityRewardResult,
+}
+
+type ReportServiceLike = {
+	recordSchoolActivityBadge: ((userId: number, badgeId: string) -> any)?,
+}
 
 type BookMeta = {
 	id: string,
@@ -44,6 +59,21 @@ export type LibraryStatePayload = {
 local REMOTES_FOLDER_NAME = "Remotes"
 local REMOTE_WAIT_TIMEOUT = 10
 local MAX_RECENT_GUESTS = 12
+local ACTIVITY_ID = "perpustakaan"
+local REWARD_COINS = 10
+local REWARD_STARS = 1
+local REWARD_COOLDOWN_SECONDS = 45
+local BADGE_ID = "kutu_buku"
+local DESK_PROMPT_NAME = "LibraryDeskPrompt"
+
+local READING_TIPS: { string } = {
+	"Rekomendasi: 'Legenda Roro Jonggrang & Candi Prambanan' — serunya kisah budaya DIY!",
+	"Rekomendasi: 'Kriya Gerabah Kasongan Bantul' — yuk kenali kerajinan khas Bantul!",
+	"Tips Membaca: Catat 3 kata baru dari buku favoritmu supaya kosakata makin kaya.",
+	"Rekomendasi: 'Kisah Pangeran Diponegoro' — belajar semangat pantang menyerah dari pahlawan Yogyakarta.",
+	"Tips Membaca: Baca 15 menit setiap hari di perpustakaan agar makin siap menghadapi ujian SD.",
+	"Rekomendasi: 'Mengenal Batik Parang & Kawung' — warisan budaya Nusantara kebanggaan Bantul.",
+}
 
 local REMOTE_NAMES = table.freeze({
 	PickupBook = "PickupBook",
@@ -79,6 +109,88 @@ local guestCount = 0
 local guestSignedByUserId: { [number]: boolean } = {}
 local recentGuests: { GuestEntry } = {}
 local wiredPrompts: { [Instance]: boolean } = {}
+local wiredDeskRoots: { [Instance]: boolean } = {}
+local cachedEconomyService: EconomyServiceLike? = nil
+local cachedReportService: ReportServiceLike? = nil
+
+local function safeRequireSibling(moduleName: string): any
+	local parent = script.Parent
+	if parent == nil then
+		return nil
+	end
+
+	local moduleInst = parent:FindFirstChild(moduleName)
+	if moduleInst == nil or not moduleInst:IsA("ModuleScript") then
+		return nil
+	end
+
+	local ok, loaded = pcall(require, moduleInst)
+	if not ok or type(loaded) ~= "table" then
+		warn(
+			string.format(
+				"[LibraryService] Failed to require %s: %s",
+				moduleName,
+				tostring(loaded)
+			)
+		)
+		return nil
+	end
+
+	return loaded
+end
+
+local function getEconomyService(): EconomyServiceLike?
+	if cachedEconomyService ~= nil then
+		return cachedEconomyService
+	end
+
+	local loaded = safeRequireSibling("EconomyService")
+	if loaded ~= nil and type(loaded.awardActivity) == "function" then
+		cachedEconomyService = loaded :: EconomyServiceLike
+		return cachedEconomyService
+	end
+
+	return nil
+end
+
+local function getReportService(): ReportServiceLike?
+	if cachedReportService ~= nil then
+		return cachedReportService
+	end
+
+	local loaded = safeRequireSibling("ReportService")
+	if loaded ~= nil then
+		cachedReportService = loaded :: ReportServiceLike
+		return cachedReportService
+	end
+
+	return nil
+end
+
+local function sanitizeTopic(bookTopic: any): string?
+	if type(bookTopic) ~= "string" then
+		return nil
+	end
+	local trimmed = string.gsub(bookTopic, "^%s*(.-)%s*$", "%1")
+	if #trimmed == 0 then
+		return nil
+	end
+	if #trimmed > 64 then
+		trimmed = string.sub(trimmed, 1, 64)
+	end
+	return trimmed
+end
+
+local function pickReadingTip(bookTopic: any): string
+	local topic = sanitizeTopic(bookTopic)
+	if topic ~= nil then
+		return string.format(
+			"Rekomendasi bacaan topik '%s': catat poin penting dan ceritakan kembali dengan bahasamu sendiri!",
+			topic
+		)
+	end
+	return READING_TIPS[math.random(1, #READING_TIPS)]
+end
 
 local function parseColor(raw: any, fallbackIndex: number): Color3
 	if typeof(raw) == "Color3" then
@@ -810,6 +922,111 @@ function LibraryService.init(remotesArg: any?, mapRoot: Instance?)
 	end)
 
 	wireLibrarySeats(mapRoot or workspace)
+end
+
+local function wireDeskPrompt(prompt: Instance)
+	if wiredPrompts[prompt] then
+		return
+	end
+	if not prompt:IsA("ProximityPrompt") or prompt.Name ~= DESK_PROMPT_NAME then
+		return
+	end
+
+	wiredPrompts[prompt] = true
+	prompt.Triggered:Connect(function(player: Player)
+		LibraryService.borrowOrRead(player, nil)
+	end)
+end
+
+function LibraryService.borrowOrRead(player: Player, bookTopic: any): Types.ActivityRewardResult
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		return {
+			ok = false,
+			message = "Pemain tidak valid.",
+			coinsAdded = 0,
+			starsAdded = 0,
+			totalCoins = 0,
+			totalStars = 0,
+		}
+	end
+
+	local tip = pickReadingTip(bookTopic)
+	local economy = getEconomyService()
+	if economy == nil then
+		return {
+			ok = false,
+			message = "Layanan ekonomi belum tersedia.",
+			coinsAdded = 0,
+			starsAdded = 0,
+			totalCoins = 0,
+			totalStars = 0,
+		}
+	end
+
+	local ok, rawResult = pcall(
+		economy.awardActivity,
+		player.UserId,
+		ACTIVITY_ID,
+		REWARD_COINS,
+		REWARD_STARS,
+		REWARD_COOLDOWN_SECONDS
+	)
+	if not ok or type(rawResult) ~= "table" then
+		warn(string.format("[LibraryService] awardActivity failed: %s", tostring(rawResult)))
+		return {
+			ok = false,
+			message = "Gagal mencatat aktivitas perpustakaan.",
+			coinsAdded = 0,
+			starsAdded = 0,
+			totalCoins = 0,
+			totalStars = 0,
+		}
+	end
+
+	local rewardResult = rawResult :: Types.ActivityRewardResult
+	if rewardResult.ok then
+		local report = getReportService()
+		if report ~= nil and type(report.recordSchoolActivityBadge) == "function" then
+			pcall(report.recordSchoolActivityBadge, player.UserId, BADGE_ID)
+		end
+
+		return {
+			ok = true,
+			message = string.format(
+				"%s (+%d Koin, +%d Bintang Disiplin)",
+				tip,
+				rewardResult.coinsAdded,
+				rewardResult.starsAdded
+			),
+			coinsAdded = rewardResult.coinsAdded,
+			starsAdded = rewardResult.starsAdded,
+			totalCoins = rewardResult.totalCoins,
+			totalStars = rewardResult.totalStars,
+		}
+	end
+
+	return rewardResult
+end
+
+function LibraryService.start(mapRoot: Folder?)
+	if typeof(mapRoot) ~= "Instance" then
+		return
+	end
+
+	for _, desc in ipairs(mapRoot:GetDescendants()) do
+		if desc:IsA("ProximityPrompt") and desc.Name == DESK_PROMPT_NAME then
+			wireDeskPrompt(desc)
+		end
+	end
+
+	if not wiredDeskRoots[mapRoot] then
+		wiredDeskRoots[mapRoot] = true
+		mapRoot.DescendantAdded:Connect(function(desc: Instance)
+			if desc:IsA("ProximityPrompt") and desc.Name == DESK_PROMPT_NAME then
+				wireDeskPrompt(desc)
+			end
+		end)
+	end
 end
 
 return LibraryService
