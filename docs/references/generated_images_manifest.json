@@ -373,6 +373,66 @@
       "asset_id": "",
       "description": "Denah lokasi SDN Cimpon",
       "question_ids": []
+    },
+    {
+      "image_ref": "papan_proyek_toko_sati",
+      "category": "banners_dan_papan_v6",
+      "file_path": "assets/generated_2d/banners_dan_papan_v6/papan_proyek_toko_sati.png",
+      "resolution": "1024x384",
+      "format": "png_indexed_64",
+      "generator_script": "tools/generate_signboards_v6.py",
+      "status": "pending_render_and_upload",
+      "asset_id": "",
+      "description": "TOKO MBAK SATI — SEDANG DALAM PEMBANGUNAN (SEGERA HADIR)",
+      "question_ids": []
+    },
+    {
+      "image_ref": "papan_masjid_darussalam",
+      "category": "banners_dan_papan_v6",
+      "file_path": "assets/generated_2d/banners_dan_papan_v6/papan_masjid_darussalam.png",
+      "resolution": "1024x320",
+      "format": "png_indexed_64",
+      "generator_script": "tools/generate_signboards_v6.py",
+      "status": "pending_render_and_upload",
+      "asset_id": "",
+      "description": "MASJID DARUSSALAM — Dusun Cimpon",
+      "question_ids": []
+    },
+    {
+      "image_ref": "papan_mie_ayam_merapi",
+      "category": "banners_dan_papan_v6",
+      "file_path": "assets/generated_2d/banners_dan_papan_v6/papan_mie_ayam_merapi.png",
+      "resolution": "1024x320",
+      "format": "png_indexed_64",
+      "generator_script": "tools/generate_signboards_v6.py",
+      "status": "pending_render_and_upload",
+      "asset_id": "",
+      "description": "MIE AYAM & BAKSO MERAPI 2",
+      "question_ids": []
+    },
+    {
+      "image_ref": "papan_toko_putra_cell",
+      "category": "banners_dan_papan_v6",
+      "file_path": "assets/generated_2d/banners_dan_papan_v6/papan_toko_putra_cell.png",
+      "resolution": "1024x320",
+      "format": "png_indexed_64",
+      "generator_script": "tools/generate_signboards_v6.py",
+      "status": "pending_render_and_upload",
+      "asset_id": "",
+      "description": "TOKO PUTRA CELL — Pulsa & Aksesoris",
+      "question_ids": []
+    },
+    {
+      "image_ref": "rambu_jl_samas_kretek",
+      "category": "banners_dan_papan_v6",
+      "file_path": "assets/generated_2d/banners_dan_papan_v6/rambu_jl_samas_kretek.png",
+      "resolution": "1024x320",
+      "format": "png_indexed_64",
+      "generator_script": "tools/generate_signboards_v6.py",
+      "status": "pending_render_and_upload",
+      "asset_id": "",
+      "description": "← SDN Cimpon / Utara | → Toko Mbak Sati (Proyek) / Nana Pancing",
+      "question_ids": []
     }
   ]
 }

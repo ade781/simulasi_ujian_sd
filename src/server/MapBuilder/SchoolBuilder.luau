@@ -2708,6 +2708,239 @@ local function buildSayapBarat(parent: Folder, denah: any)
 		SchoolPalette.Materials.Wall,
 		false
 	)
+
+	-- Lightweight rain-gutter, fascia drip trim, and corner downspouts along Sayap Barat eaves (29 parts, no collide/shadow)
+	local gutterOverhang = 0.50
+	local gZ1 = zStart - gutterOverhang
+	local gZ2 = zEnd + gutterOverhang
+	local gMidZ = (gZ1 + gZ2) / 2
+	local gLenZ = gZ2 - gZ1
+	local gutterX = xMax + gutterOverhang + 0.09
+	local gutterY = eaveY - 0.15
+	local gutterD = 0.15
+	local pvcCol = SchoolPalette.Exterior.PvcWhite
+	local pvcMat = SchoolPalette.Materials.Wall
+	local bracketCol = SchoolPalette.Exterior.DarkCharcoalPlinth
+	local bracketMat = SchoolPalette.Materials.Iron
+	local fasciaTrimCol = SchoolPalette.Exterior.WoodFrame
+	local fasciaTrimMat = SchoolPalette.Materials.Wood
+
+	local function noShadow(p: BasePart): BasePart
+		p.CastShadow = false
+		return p
+	end
+
+	local gutterFolder = MapUtils.ensureFolder(roofFolder, "SayapBaratGutterTrim")
+
+	-- East horizontal PVC rain gutter + drip fascia lip + end caps
+	noShadow(
+		makeCylinderM(
+			gutterFolder,
+			"GutterEast",
+			Vector3.new(gutterX, gutterY, gMidZ),
+			gLenZ,
+			gutterD,
+			CFrame.Angles(0, math.rad(90), 0),
+			pvcCol,
+			pvcMat,
+			false
+		)
+	)
+	noShadow(
+		MapUtils.makeBoxM(
+			gutterFolder,
+			"FasciaDripLipEast",
+			xMax + gutterOverhang + 0.02,
+			gZ1,
+			xMax + gutterOverhang + 0.13,
+			gZ2,
+			eaveY - 0.06,
+			0.05,
+			fasciaTrimCol,
+			fasciaTrimMat,
+			false
+		)
+	)
+	for _, cap in ipairs({ { tag = "N", z = gZ1 }, { tag = "S", z = gZ2 } }) do
+		noShadow(
+			MapUtils.makeBoxM(
+				gutterFolder,
+				"GutterCapEast_" .. cap.tag,
+				gutterX - gutterD / 2,
+				cap.z - 0.02,
+				gutterX + gutterD / 2,
+				cap.z + 0.02,
+				gutterY - gutterD / 2,
+				gutterD,
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+	end
+
+	-- 8 evenly spaced gutter hanger brackets tying gutter to East fascia
+	local bracketCount = 8
+	for b = 1, bracketCount do
+		local bz = gZ1 + (b - 0.5) * (gLenZ / bracketCount)
+		noShadow(
+			MapUtils.makeBoxM(
+				gutterFolder,
+				"GutterBracket_" .. tostring(b),
+				xMax + gutterOverhang + 0.02,
+				bz - 0.025,
+				gutterX + gutterD / 2 + 0.01,
+				bz + 0.025,
+				gutterY - gutterD / 2 - 0.015,
+				gutterD + 0.03,
+				bracketCol,
+				bracketMat,
+				false
+			)
+		)
+	end
+
+	-- Subtle West eave bottom drip trim rail
+	noShadow(
+		MapUtils.makeBoxM(
+			gutterFolder,
+			"FasciaDripRailWest",
+			xMin - gutterOverhang - 0.06,
+			gZ1,
+			xMin - gutterOverhang + 0.02,
+			gZ2,
+			eaveY - 0.22,
+			0.05,
+			fasciaTrimCol,
+			fasciaTrimMat,
+			false
+		)
+	)
+
+	-- Two corner downspouts tucked just outside North & South gable faces (clear of doors, signs, stairs, seats)
+	local pipeX = xMax - 0.16
+	local pipeD = 0.11
+	for _, endSpec in ipairs({
+		{ tag = "North", z = zStart - 0.08 },
+		{ tag = "South", z = zEnd + 0.08 },
+	}) do
+		local dz = endSpec.z
+		local armLen = gutterX - pipeX
+		local armY = gutterY - 0.04
+		local downBaseY = 0.08
+		local downH = armY - downBaseY
+
+		local elbowTop = noShadow(
+			MapUtils.makePart(
+				gutterFolder,
+				"DownspoutElbowTop_" .. endSpec.tag,
+				Vector3.new(
+					(gutterD + 0.02) * STUDS,
+					(gutterD + 0.02) * STUDS,
+					(gutterD + 0.02) * STUDS
+				),
+				CFrame.new(gutterX * STUDS, gutterY * STUDS, dz * STUDS),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+		elbowTop.Shape = Enum.PartType.Ball
+
+		noShadow(
+			makeCylinderM(
+				gutterFolder,
+				"DownspoutArm_" .. endSpec.tag,
+				Vector3.new((gutterX + pipeX) / 2, armY, dz),
+				armLen,
+				pipeD,
+				CFrame.new(),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+
+		local elbowIn = noShadow(
+			MapUtils.makePart(
+				gutterFolder,
+				"DownspoutElbowIn_" .. endSpec.tag,
+				Vector3.new(
+					(pipeD + 0.02) * STUDS,
+					(pipeD + 0.02) * STUDS,
+					(pipeD + 0.02) * STUDS
+				),
+				CFrame.new(pipeX * STUDS, armY * STUDS, dz * STUDS),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+		elbowIn.Shape = Enum.PartType.Ball
+
+		noShadow(
+			makeCylinderM(
+				gutterFolder,
+				"DownspoutPipe_" .. endSpec.tag,
+				Vector3.new(pipeX, downBaseY + downH / 2, dz),
+				downH,
+				pipeD,
+				CFrame.Angles(0, 0, math.rad(90)),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+
+		for sIdx, sy in ipairs({ elev + 0.90, elev + 2.35 }) do
+			noShadow(
+				MapUtils.makeBoxM(
+					gutterFolder,
+					"DownspoutStrap_" .. endSpec.tag .. "_" .. tostring(sIdx),
+					pipeX - pipeD / 2 - 0.02,
+					dz - pipeD / 2 - 0.02,
+					pipeX + pipeD / 2 + 0.02,
+					dz + pipeD / 2 + 0.02,
+					sy - 0.03,
+					0.06,
+					bracketCol,
+					bracketMat,
+					false
+				)
+			)
+		end
+
+		local elbowBot = noShadow(
+			MapUtils.makePart(
+				gutterFolder,
+				"DownspoutElbowBot_" .. endSpec.tag,
+				Vector3.new(
+					(pipeD + 0.02) * STUDS,
+					(pipeD + 0.02) * STUDS,
+					(pipeD + 0.02) * STUDS
+				),
+				CFrame.new(pipeX * STUDS, downBaseY * STUDS, dz * STUDS),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+		elbowBot.Shape = Enum.PartType.Ball
+
+		noShadow(
+			makeCylinderM(
+				gutterFolder,
+				"DownspoutSpout_" .. endSpec.tag,
+				Vector3.new(pipeX + 0.11, downBaseY, dz),
+				0.22,
+				pipeD,
+				CFrame.new(),
+				pvcCol,
+				pvcMat,
+				false
+			)
+		)
+	end
 end
 
 -- Back service wing (v6: 6.50 m deep, floor_elevation_m = 0.45 m):

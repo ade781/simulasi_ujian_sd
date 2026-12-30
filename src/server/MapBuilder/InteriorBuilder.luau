@@ -1694,6 +1694,81 @@ local function makeStudentDoubleDesk(
 	end
 end
 
+-- Lightweight classroom micro-details (6 parts/room, CanCollide=false, CastShadow=false)
+local function addClassroomMicroDetails(
+	model: Model,
+	deskX2: number,
+	deskMidZ: number,
+	cornerX: number,
+	cornerZ: number,
+	floorY: number,
+	grade: number
+)
+	-- Ceramic corner potted plant (3 parts)
+	local pot = makeCylinderM(
+		model,
+		"CornerPlantPot",
+		Vector3.new(cornerX, floorY + 0.12, cornerZ),
+		0.24,
+		0.22,
+		CFrame.Angles(0, 0, math.rad(90)),
+		SchoolPalette.Exterior.CoralSand,
+		SchoolPalette.Materials.Ceramic,
+		false
+	)
+	pot.CastShadow = false
+
+	local soil = makeCylinderM(
+		model,
+		"CornerPlantSoil",
+		Vector3.new(cornerX, floorY + 0.235, cornerZ),
+		0.03,
+		0.185,
+		CFrame.Angles(0, 0, math.rad(90)),
+		SchoolPalette.Surroundings.SawahEarthBrown,
+		SchoolPalette.Materials.Earth,
+		false
+	)
+	soil.CastShadow = false
+
+	local foliage = MapUtils.makePart(
+		model,
+		"CornerPlantFoliage",
+		Vector3.new(0.28 * STUDS, 0.28 * STUDS, 0.28 * STUDS),
+		CFrame.new(cornerX * STUDS, (floorY + 0.36) * STUDS, cornerZ * STUDS),
+		SchoolPalette.Courtyard.TreeFoliage,
+		SchoolPalette.Materials.Grass,
+		false
+	)
+	foliage.Shape = Enum.PartType.Ball
+	foliage.CastShadow = false
+
+	-- Neat stacked textbook bundle on the empty east corner of MejaGuru (3 parts)
+	local stackX = deskX2 - 0.20
+	local baseY = floorY + 0.74
+	local bookSpecs = {
+		{ size = Vector3.new(0.22, 0.032, 0.16), yaw = -4 },
+		{ size = Vector3.new(0.20, 0.028, 0.15), yaw = 5 },
+		{ size = Vector3.new(0.18, 0.026, 0.14), yaw = -2 },
+	}
+	for i, spec in ipairs(bookSpecs) do
+		local h = spec.size.Y
+		local color = BOOK_COLORS[((grade + i - 1) % #BOOK_COLORS) + 1]
+		local book = MapUtils.makePart(
+			model,
+			"DeskTextbook_" .. tostring(i),
+			spec.size * STUDS,
+			CFrame.new(stackX * STUDS, (baseY + h / 2) * STUDS, deskMidZ * STUDS)
+				* CFrame.Angles(0, math.rad(spec.yaw), 0),
+			color,
+			SchoolPalette.Materials.Ceramic,
+			false
+		)
+		book.CastShadow = false
+		baseY += h
+	end
+end
+
 local function buildClassroom(parent: Folder, z: ZoneDef)
 	local grade = z.grade or 1
 	local model = makeRoomModel(parent, z.id)
@@ -2057,6 +2132,17 @@ local function buildClassroom(parent: Folder, z: ZoneDef)
 	addCeilingFan(model, cx, cz, ceilingY - 0.08)
 	addCeilingLamp(model, "CeilingLamp_W", cx - 1.85, cz, ceilingY - 0.08, 0.45, 28)
 	addCeilingLamp(model, "CeilingLamp_E", cx + 1.85, cz, ceilingY - 0.08, 0.45, 28)
+
+	-- Tiny NE corner potted plant & teacher desk textbook bundle (6 parts/room, 36 total)
+	addClassroomMicroDetails(
+		model,
+		xInnerMin + 1.66,
+		zInnerMax - 0.83,
+		xInnerMaxWall - 0.24,
+		zInnerMin + 0.24,
+		floorY,
+		grade
+	)
 end
 
 local function buildRuangGuru(parent: Folder, z: ZoneDef)

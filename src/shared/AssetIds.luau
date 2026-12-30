@@ -203,6 +203,14 @@ local AssetIds = {
 		rambu_kawasan_sekolah = "rbxassetid://115333940931056",
 	}) :: { [string]: string },
 
+	BannersDanPapanV6 = table.freeze({
+		papan_proyek_toko_sati = "",
+		papan_masjid_darussalam = "",
+		papan_mie_ayam_merapi = "",
+		papan_toko_putra_cell = "",
+		rambu_jl_samas_kretek = "",
+	}) :: { [string]: string },
+
 	IlustrasiBuku = table.freeze({
 		ilus_cerita_rawa_pening = "rbxassetid://70429483263072",
 		ilus_cerita_kancil_buaya = "rbxassetid://114856863462178",

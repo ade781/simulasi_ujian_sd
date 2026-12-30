@@ -1043,7 +1043,8 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 		z1: number,
 		x2: number,
 		z2: number,
-		lush: boolean
+		lush: boolean,
+		faceWest: boolean
 	)
 		if x2 - x1 < 0.35 or z2 - z1 < 0.35 then
 			return
@@ -1099,6 +1100,60 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 			true
 		)
 
+		-- Crisp courtyard-facing curb coping, base skirt & flush drainage border (non-colliding, shadow-free)
+		local dir = if faceWest then -1 else 1
+		local edgeX = if faceWest then x1 else x2
+		local capX1 = if faceWest then edgeX - 0.025 else edgeX - curbT - 0.015
+		local capX2 = if faceWest then edgeX + curbT + 0.015 else edgeX + 0.025
+		local capPart = MapUtils.makeBoxM(
+			pModel,
+			"CurbCopingLip",
+			capX1,
+			z1 - 0.02,
+			capX2,
+			z2 + 0.02,
+			curbH,
+			0.03,
+			curbCol,
+			curbMat,
+			false
+		)
+		capPart.CastShadow = false
+
+		local skirtX1 = math.min(edgeX, edgeX + dir * 0.022)
+		local skirtX2 = math.max(edgeX, edgeX + dir * 0.022)
+		local skirtPart = MapUtils.makeBoxM(
+			pModel,
+			"CurbBaseAccent",
+			skirtX1,
+			z1,
+			skirtX2,
+			z2,
+			0.008,
+			0.048,
+			SchoolPalette.Exterior.DarkCharcoalPlinth,
+			curbMat,
+			false
+		)
+		skirtPart.CastShadow = false
+
+		local drainX1 = math.min(edgeX + dir * 0.022, edgeX + dir * 0.145)
+		local drainX2 = math.max(edgeX + dir * 0.022, edgeX + dir * 0.145)
+		local drainPart = MapUtils.makeBoxM(
+			pModel,
+			"DrainageBorder",
+			drainX1,
+			z1 - 0.04,
+			drainX2,
+			z2 + 0.04,
+			0.001,
+			0.011,
+			SchoolPalette.Courtyard.HexPavingBorder,
+			curbMat,
+			false
+		)
+		drainPart.CastShadow = false
+
 		local lenX = (x2 - x1) - curbT * 2
 		local lenZ = (z2 - z1) - curbT * 2
 		local spacing = if lush then 0.68 else 0.58
@@ -1150,6 +1205,7 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 		layout.gateZMin - 8.20,
 		eastPlX2,
 		layout.gateZMin - 2.10,
+		true,
 		true
 	)
 	makePlanter(
@@ -1158,6 +1214,7 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 		hal.z_min + 1.20,
 		eastPlX2,
 		layout.gateZMin - 9.00,
+		true,
 		true
 	)
 	makePlanter(
@@ -1166,6 +1223,7 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 		layout.gateZMax + 2.10,
 		eastPlX2,
 		layout.sayapSelatan.meters.z_min - 2.90,
+		true,
 		true
 	)
 
@@ -1177,6 +1235,7 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 			layout.kelas4.meters.z_min + 0.10,
 			hal.x_min + 0.88,
 			layout.kelas4.meters.z_min + 1.35,
+			false,
 			false
 		)
 	end
@@ -1187,6 +1246,7 @@ local function buildCompoundGround(parent: Folder, layout: LayoutMetrics)
 			layout.ruangGuru.meters.z_max + 0.20,
 			hal.x_min + 0.88,
 			layout.kelas6.meters.center_z_m - 1.45,
+			false,
 			false
 		)
 	end
