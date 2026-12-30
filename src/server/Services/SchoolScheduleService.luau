@@ -75,6 +75,32 @@ end
 
 local SLOTS: { SlotEntry } = buildSlots()
 
+local TOURNAMENT_WINDOW: { slotId: string, startHour: number, endHour: number } = table.freeze({
+	slotId = "istirahat",
+	startHour = 9.55,
+	endHour = 9.95,
+})
+
+local function validateTournamentWindow(): ()
+	for _, slot in ipairs(SLOTS) do
+		if slot.id == TOURNAMENT_WINDOW.slotId then
+			assert(
+				slot.courtyardOwner == "none",
+				`Tournament window slot "{slot.id}" must not own the courtyard`
+			)
+			assert(
+				TOURNAMENT_WINDOW.startHour >= slot.startHour
+					and TOURNAMENT_WINDOW.endHour <= slot.endHour,
+				`Tournament window must fit inside "{slot.id}"`
+			)
+			return
+		end
+	end
+	error(`Tournament window slot "{TOURNAMENT_WINDOW.slotId}" not found`)
+end
+
+validateTournamentWindow()
+
 -- Strict mutual-exclusion manager for the school courtyard (upacara / olahraga / pramuka)
 local CourtyardSlotManager = {}
 do
@@ -125,6 +151,8 @@ local slotListeners: { [number]: SlotChangedCallback } = {}
 local cachedScheduleRemote: RemoteEvent? = nil
 local cachedAtmosphereModule: any = nil
 local atmosphereLookupDone = false
+local cachedTournamentModule: any = nil
+local tournamentLookupDone = false
 
 local function formatClockText(clockHour: number): string
 	local totalMinutes = math.floor(clockHour * 60 + 0.0001)
@@ -236,6 +264,40 @@ local function notifySlotChanged(state: Types.ScheduleState): ()
 	end
 end
 
+local function triggerTournamentLobbyIfIdle(): ()
+	if not tournamentLookupDone then
+		tournamentLookupDone = true
+		local servicesFolder = script.Parent
+		local modInst = if servicesFolder ~= nil
+			then servicesFolder:FindFirstChild("TournamentService")
+			else nil
+		if modInst ~= nil and modInst:IsA("ModuleScript") then
+			local ok, mod = pcall(require, modInst)
+			if ok and type(mod) == "table" then
+				cachedTournamentModule = mod
+			end
+		end
+	end
+
+	if
+		cachedTournamentModule == nil
+		or type(cachedTournamentModule.getState) ~= "function"
+		or type(cachedTournamentModule.startLobby) ~= "function"
+	then
+		return
+	end
+
+	local stateOk, tState = pcall(cachedTournamentModule.getState)
+	if not stateOk or type(tState) ~= "table" or tState.status ~= "idle" then
+		return
+	end
+
+	local startOk, err = pcall(cachedTournamentModule.startLobby)
+	if not startOk then
+		warn(`[SchoolScheduleService] TournamentService.startLobby failed: {tostring(err)}`)
+	end
+end
+
 local function applyClockState(forceSlotNotify: boolean): (Types.ScheduleState, boolean)
 	local dayFraction = math.clamp(elapsedInDay / DAY_CYCLE_SECONDS, 0, 1)
 	currentClockHour = START_HOUR + dayFraction * DAY_SPAN_HOURS
@@ -253,6 +315,9 @@ local function applyClockState(forceSlotNotify: boolean): (Types.ScheduleState, 
 	if slotChanged or forceSlotNotify then
 		notifySlotChanged(state)
 	end
+	if slotChanged and slot.id == TOURNAMENT_WINDOW.slotId then
+		triggerTournamentLobbyIfIdle()
+	end
 	return state, slotChanged
 end
 
@@ -269,6 +334,21 @@ end
 
 function SchoolScheduleService.canUseCourtyard(owner: Types.CourtyardOwner): boolean
 	return CourtyardSlotManager.canUse(owner)
+end
+
+function SchoolScheduleService.isTournamentWindowOpen(): boolean
+	local slot = SLOTS[currentSlotIndex]
+	return slot.id == TOURNAMENT_WINDOW.slotId
+		and currentClockHour >= TOURNAMENT_WINDOW.startHour
+		and currentClockHour < TOURNAMENT_WINDOW.endHour
+end
+
+function SchoolScheduleService.getTournamentWindow(): {
+	slotId: string,
+	startHour: number,
+	endHour: number,
+}
+	return TOURNAMENT_WINDOW
 end
 
 function SchoolScheduleService.onSlotChanged(callback: SlotChangedCallback): () -> ()

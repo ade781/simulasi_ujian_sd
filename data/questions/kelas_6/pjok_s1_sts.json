@@ -20,10 +20,16 @@
     {
       "id": "k6_pjok_s1_sts_001",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "medium",
       "prompt": "Teknik menggiring bola sambil berlari melewati lawan dalam permainan sepak bola disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Dribbling", "Shooting", "Heading", "Throw-in"],
+      "options": [
+        "Dribbling",
+        "Shooting",
+        "Heading",
+        "Throw-in"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Dribbling adalah teknik membawa dan mengontrol bola menggunakan kaki saat bergerak maju.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_pjok_s1_sts_002",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "hard",
       "prompt": "Bagian kaki yang paling sering digunakan untuk mengoper bola jarak pendek agar arahnya akurat adalah kaki bagian ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tumit", "Dalam", "Ujung jari", "Telapak luar belakang"],
+      "options": [
+        "Tumit",
+        "Dalam",
+        "Ujung jari",
+        "Telapak luar belakang"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kaki bagian dalam memiliki bidang sentuh lebar sehingga memudahkan operan jarak pendek yang tepat.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_pjok_s1_sts_003",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "easy",
       "prompt": "Menendang bola dengan keras ke arah gawang lawan untuk mencetak gol disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Passing", "Stopping", "Shooting", "Juggling"],
+      "options": [
+        "Passing",
+        "Stopping",
+        "Shooting",
+        "Juggling"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Shooting adalah tembakan ke arah gawang dengan tujuan menghasilkan poin atau gol.",
@@ -56,10 +74,16 @@
     {
       "id": "k6_pjok_s1_sts_004",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "medium",
       "prompt": "Dalam sepak bola, pemain yang diperbolehkan menangkap bola dengan tangan di dalam area kotak penalti adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Penyerang", "Gelandang", "Bek tengah", "Penjaga gawang (kiper)"],
+      "options": [
+        "Penyerang",
+        "Gelandang",
+        "Bek tengah",
+        "Penjaga gawang (kiper)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Hanya kiper yang boleh menggunakan tangan di dalam area penaltinya sendiri.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_pjok_s1_sts_005",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Teknik memantul-mantulkan bola ke lantai menggunakan satu tangan sambil berjalan atau berlari dalam bola basket disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Dribbling", "Chest pass", "Rebound", "Pivot"],
+      "options": [
+        "Dribbling",
+        "Chest pass",
+        "Rebound",
+        "Pivot"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Dribbling menjaga penguasaan bola saat pemain berpindah tempat di lapangan basket.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_pjok_s1_sts_006",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Operan dua tangan yang dilepaskan lurus dari depan dada menuju dada teman setim disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bounce pass", "Chest pass", "Overhead pass", "Lay-up"],
+      "options": [
+        "Bounce pass",
+        "Chest pass",
+        "Overhead pass",
+        "Lay-up"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Chest pass adalah operan setinggi dada yang cepat dan akurat untuk jarak pendek hingga menengah.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_pjok_s1_sts_007",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Operan dalam permainan bola basket yang dilakukan dengan cara memantulkan bola terlebih dahulu ke lantai disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Chest pass", "Overhead pass", "Bounce pass", "Jump shot"],
+      "options": [
+        "Chest pass",
+        "Overhead pass",
+        "Bounce pass",
+        "Jump shot"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Bounce pass efektif digunakan untuk melewati penjagaan lawan yang berdiri rapat di depan.",
@@ -104,10 +146,16 @@
     {
       "id": "k6_pjok_s1_sts_008",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Gerakan memutar badan dengan satu kaki tetap menjadi tumpuan poros dalam permainan bola basket disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Smash", "Servis", "Volley", "Pivot"],
+      "options": [
+        "Smash",
+        "Servis",
+        "Volley",
+        "Pivot"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pivot melindungi bola dari sergapan lawan tanpa melakukan pelanggaran langkah (traveling).",
@@ -116,10 +164,16 @@
     {
       "id": "k6_pjok_s1_sts_009",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Pukulan pertama untuk memulai permainan bola voli dari belakang garis lapangan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Servis", "Passing bawah", "Blocking", "Smash"],
+      "options": [
+        "Servis",
+        "Passing bawah",
+        "Blocking",
+        "Smash"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Servis mengawali setiap reli dalam permainan bola voli.",
@@ -128,10 +182,16 @@
     {
       "id": "k6_pjok_s1_sts_010",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Teknik menerima bola datar atau rendah dalam bola voli dengan kedua lengan dirapatkan lurus di depan tubuh disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Passing atas", "Passing bawah", "Smash", "Servis atas"],
+      "options": [
+        "Passing atas",
+        "Passing bawah",
+        "Smash",
+        "Servis atas"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Passing bawah efektif untuk menerima bola servis dan mengumpan ke pengumpan (tosser).",
@@ -140,10 +200,16 @@
     {
       "id": "k6_pjok_s1_sts_011",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Pukulan keras dan menukik tajam ke arah bidang lapangan lawan dalam bola voli disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Passing bawah", "Servis bawah", "Smash (spike)", "Drop shot"],
+      "options": [
+        "Passing bawah",
+        "Servis bawah",
+        "Smash (spike)",
+        "Drop shot"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Smash adalah teknik serangan utama untuk menyulitkan pertahanan lawan dan meraih poin.",
@@ -152,10 +218,16 @@
     {
       "id": "k6_pjok_s1_sts_012",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "hard",
       "prompt": "Upaya membendung serangan smash lawan di dekat net dengan melompat dan menjulurkan kedua tangan ke atas disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Servis", "Passing", "Dribbling", "Blocking"],
+      "options": [
+        "Servis",
+        "Passing",
+        "Dribbling",
+        "Blocking"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Blocking bertujuan menutup arah bola smash agar tidak masuk ke area lapangan sendiri.",
@@ -164,10 +236,16 @@
     {
       "id": "k6_pjok_s1_sts_013",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Operan dua tangan dari atas kepala yang sering digunakan untuk melewati lawan tinggi disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Overhead pass", "Bounce pass", "Chest pass", "Dribbling"],
+      "options": [
+        "Overhead pass",
+        "Bounce pass",
+        "Chest pass",
+        "Dribbling"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Overhead pass dimulai dari atas kepala sehingga bola melambung lebih tinggi dan jauh.",
@@ -176,10 +254,16 @@
     {
       "id": "k6_pjok_s1_sts_014",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "easy",
       "prompt": "Jumlah pemain inti dalam satu regu permainan bola voli di atas lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["5 orang", "6 orang", "9 orang", "11 orang"],
+      "options": [
+        "5 orang",
+        "6 orang",
+        "9 orang",
+        "11 orang"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Satu tim bola voli menurunkan 6 pemain inti di lapangan secara bersamaan.",
@@ -188,10 +272,16 @@
     {
       "id": "k6_pjok_s1_sts_015",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "easy",
       "prompt": "Jumlah pemain inti dalam satu regu sepak bola termasuk penjaga gawang adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["6 orang", "7 orang", "11 orang", "15 orang"],
+      "options": [
+        "6 orang",
+        "7 orang",
+        "11 orang",
+        "15 orang"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Sepak bola dimainkan oleh dua tim yang masing-masing terdiri atas 11 pemain.",
@@ -200,10 +290,16 @@
     {
       "id": "k6_pjok_s1_sts_016",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "easy",
       "prompt": "Jumlah pemain inti dalam satu regu bola basket yang bermain di lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["11 orang", "9 orang", "6 orang", "5 orang"],
+      "options": [
+        "11 orang",
+        "9 orang",
+        "6 orang",
+        "5 orang"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Setiap tim bola basket memainkan 5 orang pemain di dalam lapangan.",
@@ -212,6 +308,7 @@
     {
       "id": "k6_pjok_s1_sts_017",
       "topic": "Sportivitas dan Kerja Sama",
+      "difficulty": "hard",
       "prompt": "Sikap yang mencerminkan sportivitas (fair play) saat tim kita kalah dalam pertandingan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -229,6 +326,7 @@
     {
       "id": "k6_pjok_s1_sts_018",
       "topic": "Gerak Dasar - Variasi dan Kombinasi",
+      "difficulty": "hard",
       "prompt": "Berlari menuju bola, kemudian menghentikan bola, lalu mengoper bola kepada teman termasuk kombinasi gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -246,10 +344,16 @@
     {
       "id": "k6_pjok_s1_sts_019",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "hard",
       "prompt": "Lemparan ke dalam (throw-in) dilakukan apabila bola keluar melewati garis ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gawang", "Tengah lapangan", "Samping lapangan", "Titik penalti"],
+      "options": [
+        "Gawang",
+        "Tengah lapangan",
+        "Samping lapangan",
+        "Titik penalti"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Throw-in dilakukan menggunakan dua tangan dari atas kepala ketika bola melintasi garis samping.",
@@ -258,10 +362,16 @@
     {
       "id": "k6_pjok_s1_sts_020",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Bagian tangan yang bersentuhan dengan bola saat melakukan passing atas bola voli adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Siku bagian luar", "Kepalan tinju", "Punggung tangan", "Ujung jari-jari tangan"],
+      "options": [
+        "Siku bagian luar",
+        "Kepalan tinju",
+        "Punggung tangan",
+        "Ujung jari-jari tangan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Passing atas menggunakan ujung jari-jari tangan yang lentur untuk mendorong bola ke atas.",
@@ -270,10 +380,16 @@
     {
       "id": "k6_pjok_s1_sts_021",
       "topic": "Pemanasan",
+      "difficulty": "hard",
       "prompt": "Tujuan utama melakukan pemanasan sebelum berolahraga permainan bola besar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menyiapkan otot dan sendi serta mengurangi risiko cedera", "Membuat tubuh langsung lelah", "Menurunkan suhu tubuh", "Menggantikan latihan inti"],
+      "options": [
+        "Menyiapkan otot dan sendi serta mengurangi risiko cedera",
+        "Membuat tubuh langsung lelah",
+        "Menurunkan suhu tubuh",
+        "Menggantikan latihan inti"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pemanasan meningkatkan aliran darah ke otot dan kelenturan sendi agar siap bergerak cepat.",
@@ -282,10 +398,16 @@
     {
       "id": "k6_pjok_s1_sts_022",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "easy",
       "prompt": "Tembakan melayang ke arah ring basket yang diawali dua langkah lari disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Passing", "Lay-up shoot", "Pivot", "Rebound"],
+      "options": [
+        "Passing",
+        "Lay-up shoot",
+        "Pivot",
+        "Rebound"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Lay-up dilakukan dari jarak sangat dekat dengan ring setelah melangkah cepat.",
@@ -294,10 +416,16 @@
     {
       "id": "k6_pjok_s1_sts_023",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "hard",
       "prompt": "Menghentikan laju bola menggunakan kaki atau dada dalam sepak bola bertujuan untuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membuat bola keluar lapangan", "Menyerahkan bola kepada lawan", "Menguasai bola agar mudah dioper atau ditendang", "Menghentikan waktu pertandingan"],
+      "options": [
+        "Membuat bola keluar lapangan",
+        "Menyerahkan bola kepada lawan",
+        "Menguasai bola agar mudah dioper atau ditendang",
+        "Menghentikan waktu pertandingan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kontrol bola (stopping) membuat pemain siap mengambil keputusan operan atau tembakan berikutnya.",
@@ -306,10 +434,16 @@
     {
       "id": "k6_pjok_s1_sts_024",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "hard",
       "prompt": "Satu set permainan bola voli berakhir apabila salah satu tim mencapai poin ... (dengan selisih minimal 2 poin).",
       "image_ref": null,
       "image_alt": null,
-      "options": ["11 poin", "15 poin", "21 poin", "25 poin"],
+      "options": [
+        "11 poin",
+        "15 poin",
+        "21 poin",
+        "25 poin"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Dalam sistem reli poin resmi, set reguler bola voli dimenangkan oleh tim pertama yang meraih 25 poin.",
@@ -318,10 +452,16 @@
     {
       "id": "k6_pjok_s1_sts_025",
       "topic": "Pendinginan",
+      "difficulty": "easy",
       "prompt": "Gerakan peregangan ringan setelah selesai berolahraga disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pendinginan (cooling down)", "Pemanasan awal", "Lari cepat", "Latihan beban"],
+      "options": [
+        "Pendinginan (cooling down)",
+        "Pemanasan awal",
+        "Lari cepat",
+        "Latihan beban"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pendinginan membantu menurunkan denyut jantung secara bertahap dan merilekskan otot.",

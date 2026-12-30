@@ -20,6 +20,7 @@
     {
       "id": "k2_ppkn_s2_sas_001",
       "topic": "Bagian-bagian Rumah",
+      "difficulty": "easy",
       "prompt": "Ruangan di rumah yang berfungsi sebagai tempat menyambut tamu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ppkn_s2_sas_002",
       "topic": "Bagian-bagian Rumah",
+      "difficulty": "easy",
       "prompt": "Tempat ibu memasak makanan untuk keluarga adalah di ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ppkn_s2_sas_003",
       "topic": "Lingkungan Tetangga",
+      "difficulty": "easy",
       "prompt": "Orang-orang yang tinggal di sekitar rumah kita disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ppkn_s2_sas_004",
       "topic": "Hidup Bertetangga",
+      "difficulty": "medium",
       "prompt": "Sikap yang baik ketika bertemu tetangga di jalan depan rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ppkn_s2_sas_005",
       "topic": "Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Bekerja bersama-sama membersihkan lingkungan agar pekerjaan cepat selesai disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ppkn_s2_sas_006",
       "topic": "Manfaat Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Pekerjaan yang berat akan terasa ... jika dikerjakan secara gotong royong.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ppkn_s2_sas_007",
       "topic": "Gotong Royong di Sekolah",
+      "difficulty": "medium",
       "prompt": "Contoh kegiatan gotong royong di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ppkn_s2_sas_008",
       "topic": "Menjaga Kebersihan",
+      "difficulty": "medium",
       "prompt": "Di sekolah dan lingkungan rumah, tempat yang benar untuk membuang sampah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ppkn_s2_sas_009",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Tindakan merusak fasilitas umum yang tidak boleh dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ppkn_s2_sas_010",
       "topic": "Hemat Energi",
+      "difficulty": "medium",
       "prompt": "Setelah selesai menonton televisi di rumah, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ppkn_s2_sas_011",
       "topic": "Hemat Air",
+      "difficulty": "medium",
       "prompt": "Salah satu cara menjaga ketersediaan air bersih di lingkungan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ppkn_s2_sas_012",
       "topic": "Merawat Tanaman",
+      "difficulty": "medium",
       "prompt": "Agar tanaman di halaman rumah tumbuh subur dan tidak layu, kita perlu ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ppkn_s2_sas_013",
       "topic": "Identitas Nasional",
+      "difficulty": "easy",
       "prompt": "Warna bendera kebangsaan negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ppkn_s2_sas_014",
       "topic": "Lagu Kebangsaan",
+      "difficulty": "medium",
       "prompt": "Judul lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ppkn_s2_sas_015",
       "topic": "Arti Warna Bendera",
+      "difficulty": "easy",
       "prompt": "Pada bendera Merah Putih, warna merah memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ppkn_s2_sas_016",
       "topic": "Cinta Tanah Air",
+      "difficulty": "medium",
       "prompt": "Contoh sikap cinta tanah air bagi seorang siswa kelas 2 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ppkn_s2_sas_017",
       "topic": "RT dan RW",
+      "difficulty": "easy",
       "prompt": "Kepanjangan dari RT di lingkungan masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ppkn_s2_sas_018",
       "topic": "Peduli Tetangga",
+      "difficulty": "hard",
       "prompt": "Jika rumah tetangga sedang kebanjiran atau tertimpa musibah, sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ppkn_s2_sas_019",
       "topic": "Lingkungan Sehat",
+      "difficulty": "medium",
       "prompt": "Ciri lingkungan tempat tinggal yang sehat dan nyaman adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ppkn_s2_sas_020",
       "topic": "Budaya Gotong Royong DIY",
+      "difficulty": "hard",
       "prompt": "Tradisi gotong royong membersihkan kampung secara bersama-sama di masyarakat dikenal juga dengan istilah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ppkn_s2_sas_021",
       "topic": "Keberagaman Budaya",
+      "difficulty": "medium",
       "prompt": "Salah satu tempat wisata budaya dan alam yang terkenal di Kabupaten Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ppkn_s2_sas_022",
       "topic": "Tanggung Jawab Lingkungan",
+      "difficulty": "medium",
       "prompt": "Menjaga kebersihan lingkungan sekitar adalah tanggung jawab ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ppkn_s2_sas_023",
       "topic": "Hari Kemerdekaan",
+      "difficulty": "medium",
       "prompt": "Bangsa Indonesia merayakan Hari Kemerdekaan setiap tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ppkn_s2_sas_024",
       "topic": "Sikap Hormat",
+      "difficulty": "medium",
       "prompt": "Saat bendera Merah Putih dikibarkan dalam upacara, kita harus memberikan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ppkn_s2_sas_025",
       "topic": "Hidup Rukun",
+      "difficulty": "hard",
       "prompt": "Meskipun di lingkungan rumah ada banyak perbedaan pekerjaan dan asal daerah, kita harus tetap ...",
       "image_ref": null,
       "image_alt": null,

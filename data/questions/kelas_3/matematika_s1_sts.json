@@ -20,6 +20,7 @@
     {
       "id": "k3_mtk_s1_sts_001",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Pada bilangan 748, angka 4 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_mtk_s1_sts_002",
       "topic": "Bilangan Cacah sampai 1.000",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan dari \"enam ratus tiga belas\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_mtk_s1_sts_003",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 452, 425, 542, dan 245 dari yang terkecil ke yang terbesar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_mtk_s1_sts_004",
       "topic": "Penjumlahan Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Hasil dari 347 + 285 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_mtk_s1_sts_005",
       "topic": "Pengurangan Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Hasil dari 720 - 356 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_mtk_s1_sts_006",
       "topic": "Soal Cerita Penjumlahan dan Pengurangan",
+      "difficulty": "hard",
       "prompt": "Di perpustakaan sekolah di Bantul terdapat 245 buku cerita. Bu Guru menambahkan 128 buku baru, lalu 63 buku dipinjam siswa. Banyak buku cerita di perpustakaan sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_mtk_s1_sts_007",
       "topic": "Perkalian Dasar",
+      "difficulty": "medium",
       "prompt": "Hasil dari 8 × 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_mtk_s1_sts_008",
       "topic": "Pembagian Dasar",
+      "difficulty": "hard",
       "prompt": "Rani membawa 42 kue bakpia untuk dibagikan sama rata kepada 6 temannya. Banyak kue bakpia yang diterima setiap teman adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_mtk_s1_sts_009",
       "topic": "Kalimat Matematika",
+      "difficulty": "hard",
       "prompt": "Bilangan yang tepat untuk mengisi titik-titik pada kalimat ... + 135 = 400 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_mtk_s1_sts_010",
       "topic": "Soal Cerita Perkalian",
+      "difficulty": "hard",
       "prompt": "Di kios Pasar Bantul terdapat 5 keranjang salak pondoh. Setiap keranjang berisi 14 buah salak. Jumlah seluruh salak pondoh tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_mtk_s1_sts_011",
       "topic": "Membaca Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan dari lambang 508 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_mtk_s1_sts_012",
       "topic": "Nilai Angka",
+      "difficulty": "hard",
       "prompt": "Pada bilangan 936, selisih nilai angka 9 dan nilai angka 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_mtk_s1_sts_013",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Tanda perbandingan yang tepat untuk mengisi 674 ... 647 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_mtk_s1_sts_014",
       "topic": "Dekomposisi Bilangan",
+      "difficulty": "medium",
       "prompt": "Bentuk panjang dari bilangan 825 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_mtk_s1_sts_015",
       "topic": "Penjumlahan Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Hasil dari 486 + 179 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_mtk_s1_sts_016",
       "topic": "Pengurangan Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Hasil dari 805 - 438 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_mtk_s1_sts_017",
       "topic": "Kalimat Matematika",
+      "difficulty": "medium",
       "prompt": "Nilai kotak yang tepat pada kalimat 512 - ☐ = 248 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_mtk_s1_sts_018",
       "topic": "Perkalian sebagai Penjumlahan Berulang",
+      "difficulty": "hard",
       "prompt": "Bentuk perkalian yang sesuai dengan penjumlahan berulang 9 + 9 + 9 + 9 + 9 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_mtk_s1_sts_019",
       "topic": "Perkalian Bilangan Dua Angka",
+      "difficulty": "medium",
       "prompt": "Hasil dari 16 × 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_mtk_s1_sts_020",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "hard",
       "prompt": "Hasil dari 72 ÷ 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -354,12 +374,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "72 ÷ 8 = 9 karena 8 × 9 = 72.",
+      "explanation": "Karena 8 × 9 = 72, maka hasil pembagian dari 72 ÷ 8 adalah 9.",
       "source_note": "Pengembangan soal Matematika Kelas 3 Semester 1 Kurikulum Merdeka"
     },
     {
       "id": "k3_mtk_s1_sts_021",
       "topic": "Pembagian sebagai Pengurangan Berulang",
+      "difficulty": "hard",
       "prompt": "Pak Tono memanen 54 buah mangga dan memasukkannya ke dalam 9 kantong sama banyak. Isi setiap kantong adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_mtk_s1_sts_022",
       "topic": "Soal Cerita HOTS Ringan",
+      "difficulty": "hard",
       "prompt": "Sebuah perajin gerabah di Kasongan membuat 125 pot pada hari Senin dan 140 pot pada hari Selasa. Jika 85 pot sudah dikirim ke pembeli, banyak pot yang tersisa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_mtk_s1_sts_023",
       "topic": "Pola Bilangan Sederhana",
+      "difficulty": "hard",
       "prompt": "Bilangan selanjutnya dari pola 120, 145, 170, 195, ... adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_mtk_s1_sts_024",
       "topic": "Soal Cerita Pembagian dan Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Edo memiliki 36 kelereng, lalu membeli lagi 12 kelereng. Semua kelereng itu dibagikan sama rata ke dalam 6 kotak. Banyak kelereng di setiap kotak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_mtk_s1_sts_025",
       "topic": "Kalimat Matematika",
+      "difficulty": "hard",
       "prompt": "Tiga buah bilangan ganjil berurutan dimulai dari 317. Jumlah bilangan pertama dan ketiga adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,10 +20,16 @@
     {
       "id": "k6_sbdp_s1_sas_001",
       "topic": "Seni Tali - Makrame",
+      "difficulty": "medium",
       "prompt": "Seni merangkai dan menyimpul tali secara dekoratif maupun fungsional seperti gantungan pot dan tas disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Makrame", "Mozaik", "Kolase", "Montase"],
+      "options": [
+        "Makrame",
+        "Mozaik",
+        "Kolase",
+        "Montase"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Makrame adalah kerajinan tangan yang memanfaatkan berbagai simpul tali untuk membuat karya hias atau pakai.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_sbdp_s1_sas_002",
       "topic": "Seni Tali - Simpul",
+      "difficulty": "hard",
       "prompt": "Simpul dasar yang sering digunakan untuk mengakhiri ikatan agar kuat dan tidak mudah terlepas adalah simpul ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lilin", "Mati", "Bunga", "Kipas"],
+      "options": [
+        "Lilin",
+        "Mati",
+        "Bunga",
+        "Kipas"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Simpul mati sangat kuat dan stabil sehingga sering dipakai untuk menyambung atau mengakhiri ikatan tali.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_sbdp_s1_sas_003",
       "topic": "Karya Anyaman",
+      "difficulty": "medium",
       "prompt": "Contoh bahan alam yang sering digunakan untuk membuat kerajinan anyaman tradisional di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sedotan plastik", "Pita satin", "Bambu dan daun pandan", "Kabel bekas"],
+      "options": [
+        "Sedotan plastik",
+        "Pita satin",
+        "Bambu dan daun pandan",
+        "Kabel bekas"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Bambu, rotan, dan daun pandan adalah bahan alam lentur yang banyak dipakai dalam kerajinan anyaman.",
@@ -56,10 +74,16 @@
     {
       "id": "k6_sbdp_s1_sas_004",
       "topic": "Karya Anyaman",
+      "difficulty": "medium",
       "prompt": "Teknik menganyam dengan menyilangkan satu helai lungsi dan satu helai pakan secara bergantian disebut anyaman ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tiga dimensi", "Ganda", "Bintang", "Tunggal"],
+      "options": [
+        "Tiga dimensi",
+        "Ganda",
+        "Bintang",
+        "Tunggal"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Anyaman tunggal adalah pola paling sederhana yang menyilangkan satu pita lungsi dan satu pita pakan.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_sbdp_s1_sas_005",
       "topic": "Reklame dan Poster",
+      "difficulty": "hard",
       "prompt": "Media visual yang memuat gambar dan pesan singkat untuk mengajak, menawarkan, atau menginformasikan sesuatu kepada masyarakat disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Reklame", "Biografi", "Dongeng", "Puisi"],
+      "options": [
+        "Reklame",
+        "Biografi",
+        "Dongeng",
+        "Puisi"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Reklame berfungsi menyampaikan informasi, promosi, atau ajakan secara menarik kepada khalayak.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_sbdp_s1_sas_006",
       "topic": "Reklame dan Poster",
+      "difficulty": "hard",
       "prompt": "Reklame berupa kain memanjang yang dipasang melintang di tepi jalan atau depan gedung untuk mengumumkan kegiatan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Embalase", "Spanduk", "Buklet", "Kartu nama"],
+      "options": [
+        "Embalase",
+        "Spanduk",
+        "Buklet",
+        "Kartu nama"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Spanduk berbentuk kain panjang dengan tulisan mencolok yang dipasang di tempat umum.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_sbdp_s1_sas_007",
       "topic": "Reklame dan Poster",
+      "difficulty": "easy",
       "prompt": "Jenis reklame yang dicetak langsung pada kemasan suatu produk disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Baliho", "Poster", "Embalase", "Brosur"],
+      "options": [
+        "Baliho",
+        "Poster",
+        "Embalase",
+        "Brosur"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Embalase adalah reklame yang melekat pada bungkus atau kemasan barang sebagai informasi sekaligus daya tarik.",
@@ -104,6 +146,7 @@
     {
       "id": "k6_sbdp_s1_sas_008",
       "topic": "Reklame dan Poster",
+      "difficulty": "hard",
       "prompt": "Salah satu ciri poster yang baik agar mudah dipahami pembaca adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -121,10 +164,16 @@
     {
       "id": "k6_sbdp_s1_sas_009",
       "topic": "Seni Musik - Interval Nada",
+      "difficulty": "medium",
       "prompt": "Jarak antara satu nada ke nada lain dalam sebuah tangga nada disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Interval nada", "Tempo", "Dinamika", "Birama"],
+      "options": [
+        "Interval nada",
+        "Tempo",
+        "Dinamika",
+        "Birama"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Interval nada mengukur jarak frekuensi atau langkah antara dua nada.",
@@ -133,10 +182,16 @@
     {
       "id": "k6_sbdp_s1_sas_010",
       "topic": "Seni Musik - Tangga Nada",
+      "difficulty": "medium",
       "prompt": "Urutan interval pada tangga nada diatonis mayor adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["1 - 1/2 - 1 - 1 - 1/2 - 1 - 1", "1 - 1 - 1/2 - 1 - 1 - 1 - 1/2", "1 - 1 - 1 - 1 - 1 - 1 - 1", "1/2 - 1 - 1 - 1 - 1/2 - 1 - 1"],
+      "options": [
+        "1 - 1/2 - 1 - 1 - 1/2 - 1 - 1",
+        "1 - 1 - 1/2 - 1 - 1 - 1 - 1/2",
+        "1 - 1 - 1 - 1 - 1 - 1 - 1",
+        "1/2 - 1 - 1 - 1 - 1/2 - 1 - 1"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tangga nada diatonis mayor memiliki susunan jarak 1 - 1 - 1/2 - 1 - 1 - 1 - 1/2.",
@@ -145,10 +200,16 @@
     {
       "id": "k6_sbdp_s1_sas_011",
       "topic": "Seni Musik - Tangga Nada",
+      "difficulty": "medium",
       "prompt": "Lagu yang dinyanyikan dengan tangga nada diatonis mayor umumnya bersifat ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sedih dan sendu", "Lambat dan murung", "Riang gembira dan bersemangat", "Pelan dan berbisik"],
+      "options": [
+        "Sedih dan sendu",
+        "Lambat dan murung",
+        "Riang gembira dan bersemangat",
+        "Pelan dan berbisik"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Tangga nada mayor memberikan kesan ceria, optimis, dan penuh semangat.",
@@ -157,10 +218,16 @@
     {
       "id": "k6_sbdp_s1_sas_012",
       "topic": "Seni Musik - Tangga Nada",
+      "difficulty": "easy",
       "prompt": "Berikut ini contoh lagu nasional yang menggunakan tangga nada diatonis minor adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Maju Tak Gentar", "Garuda Pancasila", "Halo-Halo Bandung", "Mengheningkan Cipta"],
+      "options": [
+        "Maju Tak Gentar",
+        "Garuda Pancasila",
+        "Halo-Halo Bandung",
+        "Mengheningkan Cipta"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Mengheningkan Cipta dinyanyikan dengan khidmat dan sendu karena bertangga nada minor.",
@@ -169,10 +236,16 @@
     {
       "id": "k6_sbdp_s1_sas_013",
       "topic": "Seni Musik - Alat Musik",
+      "difficulty": "hard",
       "prompt": "Alat musik yang berfungsi mengatur irama dan tidak memiliki nada pasti disebut alat musik ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ritmis", "Melodis", "Harmonis", "Gesek"],
+      "options": [
+        "Ritmis",
+        "Melodis",
+        "Harmonis",
+        "Gesek"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Alat musik ritmis seperti kendang, rebana, dan tamborin berfungsi menjaga ketukan dan irama.",
@@ -181,10 +254,16 @@
     {
       "id": "k6_sbdp_s1_sas_014",
       "topic": "Seni Musik - Alat Musik",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang termasuk alat musik melodis adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kendang dan tamborin", "Rekorder dan pianika", "Triangel dan marakas", "Simbal dan bedug"],
+      "options": [
+        "Kendang dan tamborin",
+        "Rekorder dan pianika",
+        "Triangel dan marakas",
+        "Simbal dan bedug"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Rekorder dan pianika dapat membunyikan nada-nada melodi secara lengkap.",
@@ -193,10 +272,16 @@
     {
       "id": "k6_sbdp_s1_sas_015",
       "topic": "Reklame dan Poster",
+      "difficulty": "medium",
       "prompt": "Reklame berbentuk lembaran kertas kecil yang dibagikan kepada orang-orang di tempat umum disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Baliho", "Spanduk", "Brosur/selebaran", "Papan reklame"],
+      "options": [
+        "Baliho",
+        "Spanduk",
+        "Brosur/selebaran",
+        "Papan reklame"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Brosur atau selebaran berukuran kecil dan mudah dibagikan langsung kepada calon pembaca.",
@@ -205,10 +290,16 @@
     {
       "id": "k6_sbdp_s1_sas_016",
       "topic": "Seni Rupa - Karya Pakai",
+      "difficulty": "hard",
       "prompt": "Berikut ini yang merupakan contoh karya anyaman yang berfungsi sebagai benda pakai sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Hiasan dinding abstrak", "Lukisan pemandangan", "Patung mini di lemari", "Tampah dan keranjang belanja"],
+      "options": [
+        "Hiasan dinding abstrak",
+        "Lukisan pemandangan",
+        "Patung mini di lemari",
+        "Tampah dan keranjang belanja"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tampah dan keranjang belanja adalah benda pakai yang dimanfaatkan langsung dalam aktivitas rumah tangga.",
@@ -217,10 +308,16 @@
     {
       "id": "k6_sbdp_s1_sas_017",
       "topic": "Seni Musik - Interval Nada",
+      "difficulty": "medium",
       "prompt": "Interval nada dari nada C (do) ke nada D (re) dalam tangga nada C mayor berjarak ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["1 nada", "1/2 nada", "2 nada", "3 nada"],
+      "options": [
+        "1 nada",
+        "1/2 nada",
+        "2 nada",
+        "3 nada"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Dalam tangga nada C mayor (C-D-E-F-G-A-B-C'), jarak C ke D adalah 1 nada.",
@@ -229,10 +326,16 @@
     {
       "id": "k6_sbdp_s1_sas_018",
       "topic": "Seni Musik - Interval Nada",
+      "difficulty": "hard",
       "prompt": "Dua pasangan nada pada tangga nada C mayor yang hanya berjarak 1/2 nada adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["C - D dan F - G", "E - F dan B - C'", "G - A dan A - B", "D - E dan C - D"],
+      "options": [
+        "C - D dan F - G",
+        "E - F dan B - C'",
+        "G - A dan A - B",
+        "D - E dan C - D"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Jarak setengah nada pada tangga nada C mayor terletak antara mi–fa (E–F) dan si–do' (B–C').",
@@ -241,10 +344,16 @@
     {
       "id": "k6_sbdp_s1_sas_019",
       "topic": "Seni Tali - Makrame",
+      "difficulty": "medium",
       "prompt": "Jenis tali yang paling nyaman dan sering digunakan siswa untuk berlatih membuat simpul makrame adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kawat berduri", "Rantai besi", "Tali katun/kur", "Benang jahit tipis"],
+      "options": [
+        "Kawat berduri",
+        "Rantai besi",
+        "Tali katun/kur",
+        "Benang jahit tipis"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Tali katun dan tali kur lembut, tidak melukai tangan, serta mudah dibentuk menjadi simpul rapi.",
@@ -253,10 +362,16 @@
     {
       "id": "k6_sbdp_s1_sas_020",
       "topic": "Reklame dan Poster",
+      "difficulty": "medium",
       "prompt": "Poster 'Ayo Hemat Energi Listrik!' termasuk jenis reklame ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Komersial", "Jual beli", "Iklan produk", "Nonkomersial (layanan masyarakat)"],
+      "options": [
+        "Komersial",
+        "Jual beli",
+        "Iklan produk",
+        "Nonkomersial (layanan masyarakat)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Poster ajakan menghemat listrik bertujuan memberi edukasi bagi masyarakat, bukan mencari keuntungan dagang.",
@@ -265,10 +380,16 @@
     {
       "id": "k6_sbdp_s1_sas_021",
       "topic": "Seni Musik - Tempo",
+      "difficulty": "easy",
       "prompt": "Cepat atau lambatnya suatu lagu dinyanyikan atau dimainkan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tempo", "Akor", "Notasi", "Timbre"],
+      "options": [
+        "Tempo",
+        "Akor",
+        "Notasi",
+        "Timbre"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Tempo menunjukkan ukuran kecepatan dalam membawakan sebuah lagu.",
@@ -277,10 +398,16 @@
     {
       "id": "k6_sbdp_s1_sas_022",
       "topic": "Karya Anyaman",
+      "difficulty": "medium",
       "prompt": "Pita atau helaian bambu yang disusun sejajar dan memanjang (vertikal) pada proses menganyam disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pakan", "Lungsi", "Simpul", "Bingkai"],
+      "options": [
+        "Pakan",
+        "Lungsi",
+        "Simpul",
+        "Bingkai"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Lungsi adalah helaian dasar yang dipasang vertikal, sedangkan pakan disisipkan secara horizontal.",
@@ -289,10 +416,16 @@
     {
       "id": "k6_sbdp_s1_sas_023",
       "topic": "Seni Musik - Dinamika",
+      "difficulty": "easy",
       "prompt": "Tanda keras atau lembutnya suara saat menyanyikan lagu disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Birama", "Interval", "Dinamika", "Harmoni"],
+      "options": [
+        "Birama",
+        "Interval",
+        "Dinamika",
+        "Harmoni"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Dinamika mengatur perubahan volume suara agar lagu terasa lebih hidup dan ekspresif.",
@@ -301,6 +434,7 @@
     {
       "id": "k6_sbdp_s1_sas_024",
       "topic": "Seni Rupa - Apresiasi",
+      "difficulty": "hard",
       "prompt": "Sebelum membuat karya anyaman dari kertas warna, langkah pertama yang sebaiknya dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -318,10 +452,16 @@
     {
       "id": "k6_sbdp_s1_sas_025",
       "topic": "Seni Musik - Notasi",
+      "difficulty": "easy",
       "prompt": "Tangga nada diatonis terdiri atas ... nada dalam satu oktaf.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["7 nada", "5 nada", "3 nada", "12 nada"],
+      "options": [
+        "7 nada",
+        "5 nada",
+        "3 nada",
+        "12 nada"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Tangga nada diatonis terdiri atas 7 nada utama (do, re, mi, fa, sol, la, si).",

@@ -20,6 +20,7 @@
     {
       "id": "k2_bind_s2_sas_001",
       "topic": "Kata Ulang",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang merupakan contoh kata ulang?",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bind_s2_sas_002",
       "topic": "Arti Kata Ulang",
+      "difficulty": "medium",
       "prompt": "Arti kata ulang 'sampah-sampah' pada kalimat 'Kami memunguti sampah-sampah di taman' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bind_s2_sas_003",
       "topic": "Kalimat Imbauan",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat imbauan yang tepat untuk menjaga kebersihan sekolah?",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bind_s2_sas_004",
       "topic": "Daur Ulang",
+      "difficulty": "medium",
       "prompt": "Botol plastik bekas air mineral dapat dimanfaatkan kembali menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bind_s2_sas_005",
       "topic": "Sayang Lingkungan",
+      "difficulty": "medium",
       "prompt": "Cara sederhana menghemat air bersih di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bind_s2_sas_006",
       "topic": "Memahami Fabel",
+      "difficulty": "hard",
       "prompt": "Bacalah fabel: 'Semut rajin mengumpulkan makanan saat musim panas. Belalang hanya bermain. Saat musim hujan tiba, Semut punya cukup makanan, sedangkan Belalang kelaparan.' Apa pesan cerita itu?",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bind_s2_sas_007",
       "topic": "Memahami Fabel",
+      "difficulty": "medium",
       "prompt": "Tokoh yang bersifat rajin dalam cerita Semut dan Belalang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bind_s2_sas_008",
       "topic": "Kata Hubung dan",
+      "difficulty": "medium",
       "prompt": "Kata hubung yang tepat untuk kalimat 'Dina suka membaca buku ... menggambar' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bind_s2_sas_009",
       "topic": "Kata Hubung tetapi",
+      "difficulty": "easy",
       "prompt": "Budi ingin bermain bola di lapangan, ... hari sedang hujan deras.",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bind_s2_sas_010",
       "topic": "Kata Hubung karena",
+      "difficulty": "easy",
       "prompt": "Rani tidak masuk sekolah ... ia sedang demam.",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bind_s2_sas_011",
       "topic": "Teks Prosedur Sederhana",
+      "difficulty": "medium",
       "prompt": "Langkah pertama sebelum makan buah apel adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bind_s2_sas_012",
       "topic": "Teks Prosedur Sederhana",
+      "difficulty": "hard",
       "prompt": "Urutan yang benar saat mencuci tangan pakai sabun adalah:\n1. Bilas dengan air bersih\n2. Basahi tangan dengan air\n3. Gosok tangan dengan sabun\n4. Keringkan dengan handuk",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bind_s2_sas_013",
       "topic": "Kosakata Hobi",
+      "difficulty": "medium",
       "prompt": "Kegiatan yang sangat disukai dan sering dilakukan saat waktu luang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bind_s2_sas_014",
       "topic": "Hobi dan Prestasi",
+      "difficulty": "hard",
       "prompt": "Lani hobi melukis. Agar hobinya bisa menjadi prestasi, Lani sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bind_s2_sas_015",
       "topic": "Sinonim (Persamaan Kata)",
+      "difficulty": "easy",
       "prompt": "Persamaan kata (sinonim) dari 'senang' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bind_s2_sas_016",
       "topic": "Sinonim (Persamaan Kata)",
+      "difficulty": "easy",
       "prompt": "Persamaan kata dari 'pandai' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bind_s2_sas_017",
       "topic": "Membaca Pengumuman",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Diumumkan kepada seluruh siswa kelas 2, besok hari Jumat akan diadakan kerja bakti membersihkan kebun sekolah. Harap membawa sapu lidi.' Apa yang harus dibawa siswa?",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bind_s2_sas_018",
       "topic": "Membaca Pengumuman",
+      "difficulty": "easy",
       "prompt": "Kapan kerja bakti membersihkan kebun sekolah dilaksanakan?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bind_s2_sas_019",
       "topic": "Kalimat Imbauan",
+      "difficulty": "hard",
       "prompt": "Saat meninggalkan kamar tidur pada siang hari, kita sebaiknya mematikan lampu agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bind_s2_sas_020",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Tanda baca yang tepat untuk mengakhiri kalimat 'Ayo kita menanam bunga di halaman...' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bind_s2_sas_021",
       "topic": "Kata Ulang",
+      "difficulty": "easy",
       "prompt": "Kalimat yang menggunakan kata ulang dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bind_s2_sas_022",
       "topic": "Memahami Teks",
+      "difficulty": "medium",
       "prompt": "Bacalah: 'Edo membuat origami berbentuk katak dari kertas warna. Ia mengikuti petunjuk dari buku kerajinan.' Apa yang dibuat Edo?",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bind_s2_sas_023",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat yang benar di bawah ini adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bind_s2_sas_024",
       "topic": "Kata Sifat",
+      "difficulty": "easy",
       "prompt": "Taman sekolah yang selalu disapu dan dirawat akan terlihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bind_s2_sas_025",
       "topic": "Tanda Koma",
+      "difficulty": "easy",
       "prompt": "Penulisan daftar bahan yang benar dengan tanda koma adalah ...",
       "image_ref": null,
       "image_alt": null,

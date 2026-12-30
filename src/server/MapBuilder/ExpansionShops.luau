@@ -25,6 +25,23 @@ local FRONT_Z2 = LOT_Z2
 local BACK_Z1 = LOT_Z1
 local BACK_Z2 = FRONT_Z1
 
+-- Post-fix Gang Masjid diagonal east edge: (63.4, 95.5) south -> (66.65, 55.0) north
+local GANG_Z_SOUTH = 95.5
+local GANG_Z_NORTH = 55.0
+local GANG_EAST_SOUTH = 63.4
+local GANG_EAST_NORTH = 66.65
+-- Centerline offset east of gang_masjid east edge (0.60 m => >= 0.54 m outer post clearance)
+local GANG_FENCE_OFFSET = 0.60
+
+local function gangEastX(z: number): number
+	local t = (GANG_Z_SOUTH - z) / (GANG_Z_SOUTH - GANG_Z_NORTH)
+	return GANG_EAST_SOUTH + (GANG_EAST_NORTH - GANG_EAST_SOUTH) * t
+end
+
+local function westFenceX(z: number): number
+	return math.max(LOT_X1, gangEastX(z) + GANG_FENCE_OFFSET)
+end
+
 local FENCE_H = 2.0
 local FENCE_THICK = 0.08
 local SLAB_BOTTOM_Y = 0.40
@@ -161,20 +178,97 @@ local function buildFenceSegment(
 	end
 end
 
+local function buildDiagonalFenceSegment(
+	parent: Instance,
+	name: string,
+	x1: number,
+	z1: number,
+	x2: number,
+	z2: number
+)
+	local zinc = SchoolPalette.Construction.ConstructionZinc
+	local frame = SchoolPalette.Exterior.FenceBlackTrim
+	local p1 = Vector3.new(x1, 0, z1)
+	local p2 = Vector3.new(x2, 0, z2)
+	local totalLen = (p2 - p1).Magnitude
+	local maxPanel = 4.6
+	local count = math.max(1, math.ceil(totalLen / maxPanel))
+	local stepLen = totalLen / count
+	local panelY = GROUND_BASE_Y + FENCE_H / 2
+	local postR = 0.06
+
+	for i = 0, count - 1 do
+		local a = p1:Lerp(p2, i / count)
+		local b = p1:Lerp(p2, (i + 1) / count)
+		local mid = (a + b) / 2
+		local cf = CFrame.lookAt(
+			Vector3.new(mid.X * STUDS, panelY * STUDS, mid.Z * STUDS),
+			Vector3.new(b.X * STUDS, panelY * STUDS, b.Z * STUDS)
+		)
+		MapUtils.makePart(
+			parent,
+			name .. "_Panel_" .. tostring(i + 1),
+			Vector3.new(FENCE_THICK * STUDS, FENCE_H * STUDS, stepLen * STUDS),
+			cf,
+			zinc,
+			Enum.Material.Metal,
+			true
+		)
+	end
+
+	for i = 0, count do
+		local p = p1:Lerp(p2, i / count)
+		MapUtils.makeBoxM(
+			parent,
+			name .. "_Post_" .. tostring(i + 1),
+			p.X - postR,
+			p.Z - postR,
+			p.X + postR,
+			p.Z + postR,
+			GROUND_BASE_Y,
+			FENCE_H + 0.08,
+			frame,
+			Enum.Material.Metal,
+			true
+		)
+	end
+
+	local mid = (p1 + p2) / 2
+	local railY = GROUND_BASE_Y + FENCE_H - 0.01
+	local railCf = CFrame.lookAt(
+		Vector3.new(mid.X * STUDS, railY * STUDS, mid.Z * STUDS),
+		Vector3.new(p2.X * STUDS, railY * STUDS, p2.Z * STUDS)
+	)
+	MapUtils.makePart(
+		parent,
+		name .. "_TopRail",
+		Vector3.new(0.12 * STUDS, 0.06 * STUDS, totalLen * STUDS),
+		railCf,
+		frame,
+		Enum.Material.Metal,
+		false
+	)
+end
+
 local function buildProjectFence(parent: Instance)
 	local fence = Instance.new("Model")
 	fence.Name = "ProjectZincFence"
 	fence.Parent = parent
 
-	-- North edge (enclosing backyard Z = 67.4)
-	buildFenceSegment(fence, "North", LOT_X1, LOT_Z1, LOT_X2, LOT_Z1, true)
+	local nwX = westFenceX(LOT_Z1)
+	local gapZ1X = westFenceX(SIDE_GAP_Z1)
+	local gapZ2X = westFenceX(SIDE_GAP_Z2)
+	local swX = westFenceX(LOT_Z2)
+
+	-- North edge (enclosing backyard Z = 67.4, flush with angled NW corner)
+	buildFenceSegment(fence, "North", nwX, LOT_Z1, LOT_X2, LOT_Z1, true)
 	-- East edge (full length Z = 67.4..95.5)
 	buildFenceSegment(fence, "East", LOT_X2, LOT_Z1, LOT_X2, LOT_Z2, false)
-	-- West edge (Gang Masjid side) with 2.2 m side access gap
-	buildFenceSegment(fence, "WestNorth", LOT_X1, LOT_Z1, LOT_X1, SIDE_GAP_Z1, false)
-	buildFenceSegment(fence, "WestSouth", LOT_X1, SIDE_GAP_Z2, LOT_X1, LOT_Z2, false)
+	-- West edge angled parallel to Gang Masjid with 2.2 m side access gap
+	buildDiagonalFenceSegment(fence, "WestNorth", nwX, LOT_Z1, gapZ1X, SIDE_GAP_Z1)
+	buildDiagonalFenceSegment(fence, "WestSouth", gapZ2X, SIDE_GAP_Z2, swX, LOT_Z2)
 	-- South edge (Jl. Samas Kretek) with 4.4 m project gate opening
-	buildFenceSegment(fence, "SouthWest", LOT_X1, LOT_Z2, GATE_X1, LOT_Z2, true)
+	buildFenceSegment(fence, "SouthWest", swX, LOT_Z2, GATE_X1, LOT_Z2, true)
 	buildFenceSegment(fence, "SouthEast", GATE_X2, LOT_Z2, LOT_X2, LOT_Z2, true)
 
 	-- Partially open hinged project gate leaves on South edge
@@ -240,11 +334,14 @@ local function buildFrontFoundation(parent: Instance): { number }
 	local rebarColor = Color3.fromRGB(92, 62, 48)
 	local woodColor = SchoolPalette.Exterior.WoodFrame
 
+	-- Keep west slab edge inside the angled zinc fence at its northernmost point
+	local foundationX1 = westFenceX(FRONT_Z1) + 0.12
+
 	-- Compacted sub-base (Y = 0.00..0.40) + poured concrete foundation slab (Y = 0.40..0.55)
 	MapUtils.makeBoxM(
 		foundation,
 		"SubBase",
-		LOT_X1 + 0.2,
+		foundationX1,
 		FRONT_Z1,
 		LOT_X2 - 0.2,
 		FRONT_Z2 - 0.2,
@@ -257,7 +354,7 @@ local function buildFrontFoundation(parent: Instance): { number }
 	MapUtils.makeBoxM(
 		foundation,
 		"ConcreteSlab",
-		LOT_X1 + 0.2,
+		foundationX1,
 		FRONT_Z1,
 		LOT_X2 - 0.2,
 		FRONT_Z2 - 0.2,
@@ -275,12 +372,12 @@ local function buildFrontFoundation(parent: Instance): { number }
 		cursor += w
 		table.insert(colX, cursor)
 	end
-	-- Keep outer column faces neatly inside the zinc fence
+	local rowZ = { 78.6, 84.8, 91.0 }
+	-- Keep outer column faces neatly inside the angled west and east zinc fences
 	local renderColX: { number } = table.clone(colX)
-	renderColX[1] = LOT_X1 + 0.45
+	renderColX[1] = westFenceX(rowZ[1]) + 0.50
 	renderColX[#renderColX] = LOT_X2 - 0.45
 
-	local rowZ = { 78.6, 84.8, 91.0 }
 	local sloofH = 0.26
 	local sloofW = 0.28
 
@@ -549,11 +646,11 @@ local function buildBackyardPrep(parent: Instance)
 	local earthColor = SchoolPalette.Surroundings.SawahEarthBrown
 	local dirtY = 0.08
 
-	-- Cleared earth surface inside backyard fence
+	-- Cleared earth surface inside backyard fence (clipped to angled NW edge)
 	MapUtils.makeBoxM(
 		back,
 		"BackyardDirt",
-		LOT_X1 + 0.1,
+		westFenceX(BACK_Z1) + 0.1,
 		BACK_Z1 + 0.1,
 		LOT_X2 - 0.1,
 		BACK_Z2,
@@ -564,8 +661,8 @@ local function buildBackyardPrep(parent: Instance)
 		true
 	)
 
-	-- Planned gazebo batter boards (patok galian) & string lines
-	buildBatterBoardOutline(back, "PlannedGazebo", 66.2, 69.2, 71.0, 73.6, dirtY)
+	-- Planned gazebo batter boards (patok galian) & string lines (cleared inside west fence)
+	buildBatterBoardOutline(back, "PlannedGazebo", 67.0, 69.2, 71.0, 73.6, dirtY)
 	-- Planned chicken coop batter boards & string lines
 	buildBatterBoardOutline(back, "PlannedChickenCoop", 75.2, 69.0, 80.6, 73.2, dirtY)
 
@@ -610,13 +707,13 @@ local function buildBackyardPrep(parent: Instance)
 		false
 	)
 
-	-- Excavated soil mound near north-west backyard corner
+	-- Excavated soil mound near north-west backyard corner (shifted inside angled west fence)
 	MapUtils.makeBoxM(
 		back,
 		"SoilMoundBase",
-		65.0,
+		66.1,
 		73.4,
-		69.2,
+		70.3,
 		75.4,
 		dirtY,
 		0.42,
@@ -627,9 +724,9 @@ local function buildBackyardPrep(parent: Instance)
 	MapUtils.makeBoxM(
 		back,
 		"SoilMoundMid",
-		65.6,
+		66.7,
 		73.7,
-		68.6,
+		69.7,
 		75.1,
 		dirtY + 0.42,
 		0.36,
@@ -640,9 +737,9 @@ local function buildBackyardPrep(parent: Instance)
 	MapUtils.makeBoxM(
 		back,
 		"SoilMoundTop",
-		66.2,
+		67.3,
 		74.0,
-		67.9,
+		69.0,
 		74.8,
 		dirtY + 0.78,
 		0.24,
@@ -724,6 +821,11 @@ local function buildTokoMbakSati(parent: Folder, zone: ZoneDef)
 					gateX2 = GATE_X2,
 					sideGapZ1 = SIDE_GAP_Z1,
 					sideGapZ2 = SIDE_GAP_Z2,
+					gangZSouth = GANG_Z_SOUTH,
+					gangZNorth = GANG_Z_NORTH,
+					gangEastSouth = GANG_EAST_SOUTH,
+					gangEastNorth = GANG_EAST_NORTH,
+					westFenceOffset = GANG_FENCE_OFFSET,
 				},
 				zone = zone,
 				bayWidths = BAY_WIDTHS,

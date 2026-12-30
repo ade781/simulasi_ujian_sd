@@ -20,6 +20,7 @@
     {
       "id": "k6_mtk_s1_sas_001",
       "topic": "Perkalian Pecahan",
+      "difficulty": "medium",
       "prompt": "Setiap pagi siswa kelas 6 berjalan sejauh 3/5 km untuk senam bersama. Dalam 5 hari sekolah, total jarak tempuh siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -31,12 +32,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "5 × 3/5 = 15/5 = 3 km.",
+      "explanation": "Kalikan jarak per hari dengan 5 hari sekolah: 5 × 3/5 km = 15/5 km = 3 km.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     },
     {
       "id": "k6_mtk_s1_sas_002",
       "topic": "Perkalian Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 7/8 × 4/21 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_mtk_s1_sas_003",
       "topic": "Perkalian Pecahan Campuran",
+      "difficulty": "medium",
       "prompt": "Luas sebuah meja belajar berbentuk persegi panjang dengan panjang 1 1/2 meter dan lebar 4/5 meter adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_mtk_s1_sas_004",
       "topic": "Pembagian Pecahan",
+      "difficulty": "medium",
       "prompt": "Kawat sepanjang 9/10 meter dibagi sama panjang menjadi 3 potong untuk membuat kerajinan. Panjang setiap potong kawat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_mtk_s1_sas_005",
       "topic": "Pembagian Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 12 ÷ 3/5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_mtk_s1_sas_006",
       "topic": "Pembagian Pecahan",
+      "difficulty": "medium",
       "prompt": "Di rumah terdapat 3 3/4 kg gula pasir. Gula itu akan dikemas dalam plastik kecil masing-masing 1/4 kg. Banyak plastik yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_mtk_s1_sas_007",
       "topic": "Soal Cerita Pecahan",
+      "difficulty": "hard",
       "prompt": "Pak Eko mempunyai tali sepanjang 10 meter. Sebanyak 2/5 bagian digunakan untuk mengikat kayu, lalu sisanya dipotong masing-masing 3/4 meter. Banyak potongan tali yang diperoleh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_mtk_s1_sas_008",
       "topic": "Pecahan ke Desimal",
+      "difficulty": "easy",
       "prompt": "Bentuk desimal dari 5/8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_mtk_s1_sas_009",
       "topic": "Desimal ke Pecahan",
+      "difficulty": "easy",
       "prompt": "Bilangan 1,25 jika diubah menjadi pecahan campuran paling sederhana adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_mtk_s1_sas_010",
       "topic": "Mengurutkan Pecahan dan Desimal",
+      "difficulty": "medium",
       "prompt": "Urutan bilangan berikut dari yang terkecil ke terbesar yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_mtk_s1_sas_011",
       "topic": "Operasi Desimal",
+      "difficulty": "easy",
       "prompt": "Hasil dari 15,6 − 7,85 + 2,4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_mtk_s1_sas_012",
       "topic": "Perkalian Desimal",
+      "difficulty": "easy",
       "prompt": "Sebuah ubin berbentuk persegi memiliki panjang sisi 0,4 meter. Luas permukaan ubin tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_mtk_s1_sas_013",
       "topic": "Pembagian Desimal",
+      "difficulty": "medium",
       "prompt": "Sebanyak 4,5 liter jus jeruk akan dituangkan ke dalam botol berukuran 0,5 liter. Banyak botol yang terisi penuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -235,12 +248,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "4,5 ÷ 0,5 = 45 ÷ 5 = 9 botol.",
+      "explanation": "Bagi total jus dengan isi tiap botol: 4,5 ÷ 0,5 = 45 ÷ 5 = 9 botol penuh.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     },
     {
       "id": "k6_mtk_s1_sas_014",
       "topic": "Persen dan Pecahan",
+      "difficulty": "medium",
       "prompt": "Sebuah perpustakaan sekolah memiliki 200 buku cerita. Sebanyak 35% buku adalah cerita rakyat Nusantara. Banyak buku cerita rakyat Nusantara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_mtk_s1_sas_015",
       "topic": "Persen Diskon",
+      "difficulty": "hard",
       "prompt": "Harga sebuah tas sekolah di toko Bantul adalah Rp120.000,00. Saat promo tahun ajaran baru, toko memberi diskon 25%. Harga tas yang harus dibayar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_mtk_s1_sas_016",
       "topic": "Rasio Bagian ke Keseluruhan",
+      "difficulty": "medium",
       "prompt": "Dalam keranjang terdapat 14 buah mangga dan 21 buah jeruk. Rasio banyak jeruk terhadap seluruh buah di keranjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_mtk_s1_sas_017",
       "topic": "Rasio Senilai",
+      "difficulty": "medium",
       "prompt": "Untuk membuat 8 loyang bakpia dibutuhkan 240 gram kacang hijau. Untuk membuat 15 loyang bakpia dengan resep yang sama dibutuhkan kacang hijau sebanyak ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_mtk_s1_sas_018",
       "topic": "Rasio Tiga Besaran",
+      "difficulty": "medium",
       "prompt": "Rasio banyak buku Andi, Budi, dan Candra adalah 2 : 3 : 5. Jika jumlah seluruh buku mereka 50 buah, banyak buku Budi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_mtk_s1_sas_019",
       "topic": "Perbandingan Jumlah",
+      "difficulty": "medium",
       "prompt": "Rasio uang saku Dito dan Eka adalah 3 : 5. Jika uang saku Dito Rp18.000,00, jumlah uang saku mereka berdua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_mtk_s1_sas_020",
       "topic": "Perbandingan Selisih",
+      "difficulty": "hard",
       "prompt": "Selisih tinggi pohon mangga dan pohon jambu di kebun sekolah adalah 2,4 meter. Jika rasio tinggi pohon mangga terhadap pohon jambu adalah 5 : 2, tinggi pohon mangga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_mtk_s1_sas_021",
       "topic": "Rasio Harga Satuan",
+      "difficulty": "hard",
       "prompt": "Di pasar Imogiri, kemasan X berisi 4 bungkus mie sagu seharga Rp22.000,00 dan kemasan Y berisi 6 bungkus seharga Rp30.000,00. Selisih harga per bungkus kedua kemasan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_mtk_s1_sas_022",
       "topic": "Skala Sederhana",
+      "difficulty": "hard",
       "prompt": "Jarak antara rumah Fajar dan sekolah pada denah adalah 4 cm. Jika skala denah 1 : 25.000, jarak sebenarnya rumah Fajar ke sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_mtk_s1_sas_023",
       "topic": "Rasio Waktu dan Pekerjaan",
+      "difficulty": "medium",
       "prompt": "Sebuah keran air dapat mengisi bak sebesar 18 liter dalam 3 menit. Dengan laju aliran yang sama, volume air yang mengalir selama 10 menit adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_mtk_s1_sas_024",
       "topic": "Rasio Campuran",
+      "difficulty": "hard",
       "prompt": "Campuran minuman jeruk dibuat dari sirup dan air dengan rasio 1 : 4. Jika tersedia 250 ml sirup, total volume minuman yang terbentuk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_mtk_s1_sas_025",
       "topic": "Operasi Hitung Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 3/4 ÷ 1/2 × 2/3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_mtk_s1_sas_026",
       "topic": "Desimal dan Satuan Berat",
+      "difficulty": "easy",
       "prompt": "Ani membeli 1,75 kg apel, 2,5 kg jeruk, dan 0,75 kg anggur. Berat seluruh buah yang dibeli Ani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_mtk_s1_sas_027",
       "topic": "Pembagian Bilangan Asli oleh Pecahan",
+      "difficulty": "medium",
       "prompt": "Sebuah panci berisi 6 liter soto. Jika setiap mangkuk diisi 2/5 liter soto, banyak mangkuk soto yang dapat disajikan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_mtk_s1_sas_028",
       "topic": "Rasio Jarak dan Waktu",
+      "difficulty": "hard",
       "prompt": "Rendi bersepeda menempuh jarak 6 km dalam waktu 20 menit. Jika kecepatannya tetap, waktu yang diperlukan untuk menempuh jarak 15 km adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_mtk_s1_sas_029",
       "topic": "Pecahan ke Persen",
+      "difficulty": "hard",
       "prompt": "Dari 40 siswa kelas 6, sebanyak 32 siswa sudah selesai mengumpulkan tugas proyek. Persentase siswa yang sudah mengumpulkan tugas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -507,12 +536,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "32/40 = 4/5 = 80/100 = 80%.",
+      "explanation": "Ubah pecahan ke bentuk persen: 32/40 disederhanakan menjadi 4/5 = 80/100 = 80%.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     },
     {
       "id": "k6_mtk_s1_sas_030",
       "topic": "Soal Cerita Rasio",
+      "difficulty": "hard",
       "prompt": "Di halaman sekolah ditanam bibit bunga melati dan mawar dengan rasio 4 : 7. Jika terdapat 33 bibit bunga seluruhnya, banyak bibit bunga mawar yang ditanam adalah ...",
       "image_ref": null,
       "image_alt": null,

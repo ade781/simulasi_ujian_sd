@@ -20,6 +20,7 @@
     {
       "id": "k2_ipas_s1_sts_001",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Bagian tubuh yang kita gunakan untuk mendengar suara bel sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ipas_s1_sts_002",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Saat mencium wangi bunga melati di halaman, kita menggunakan indra ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ipas_s1_sts_003",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Indra yang dapat merasakan rasa manis pada buah mangga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ipas_s1_sts_004",
       "topic": "Merawat Tubuh",
+      "difficulty": "medium",
       "prompt": "Agar mata tetap sehat, saat membaca buku kita sebaiknya duduk di tempat yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ipas_s1_sts_005",
       "topic": "Makhluk Hidup",
+      "difficulty": "easy",
       "prompt": "Hewan berikut yang berkembang biak dengan cara bertelur adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ipas_s1_sts_006",
       "topic": "Bagian Tumbuhan",
+      "difficulty": "easy",
       "prompt": "Bagian tumbuhan yang biasanya berada di dalam tanah dan menyerap air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ipas_s1_sts_007",
       "topic": "Merawat Tumbuhan",
+      "difficulty": "medium",
       "prompt": "Supaya tanaman di halaman rumah tumbuh subur dan tidak layu, kita harus rajin ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ipas_s1_sts_008",
       "topic": "Tempat Hidup Hewan",
+      "difficulty": "easy",
       "prompt": "Hewan yang biasa hidup di dalam air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ipas_s1_sts_009",
       "topic": "Benda di Sekitar",
+      "difficulty": "easy",
       "prompt": "Benda berikut yang memiliki wujud padat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ipas_s1_sts_010",
       "topic": "Benda di Sekitar",
+      "difficulty": "medium",
       "prompt": "Jika air dituangkan ke dalam gelas, maka bentuk air akan menyerupai ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ipas_s1_sts_011",
       "topic": "Anggota Keluarga",
+      "difficulty": "easy",
       "prompt": "Adik perempuan dari ayah atau ibu kita biasa dipanggil ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ipas_s1_sts_012",
       "topic": "Lingkungan Rumah",
+      "difficulty": "medium",
       "prompt": "Ruangan di rumah yang biasa digunakan bersama keluarga untuk memasak makanan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ipas_s1_sts_013",
       "topic": "Lingkungan Rumah",
+      "difficulty": "easy",
       "prompt": "Rumah yang bersih dan rapi membuat penghuninya merasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ipas_s1_sts_014",
       "topic": "Lingkungan Sekolah",
+      "difficulty": "easy",
       "prompt": "Tempat di sekolah untuk meminjam dan membaca buku adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ipas_s1_sts_015",
       "topic": "Kebersihan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Sampah bekas bungkus jajan sebaiknya dibuang ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ipas_s1_sts_016",
       "topic": "Arah Mata Angin",
+      "difficulty": "easy",
       "prompt": "Matahari terbit di sebelah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ipas_s1_sts_017",
       "topic": "Cuaca dan Perlengkapan",
+      "difficulty": "hard",
       "prompt": "Saat langit mendung dan mulai turun hujan, barang yang sebaiknya kita bawa ketika berjalan kaki adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ipas_s1_sts_018",
       "topic": "Waktu dan Kegiatan",
+      "difficulty": "medium",
       "prompt": "Kegiatan yang biasa dilakukan pada pagi hari sebelum berangkat ke sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ipas_s1_sts_019",
       "topic": "Hewan Peliharaan",
+      "difficulty": "medium",
       "prompt": "Hewan berikut yang sering dipelihara di rumah dan bersuara 'meong' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ipas_s1_sts_020",
       "topic": "Benda Berbahaya",
+      "difficulty": "medium",
       "prompt": "Saat ingin memotong kertas, benda tajam yang harus digunakan dengan hati-hati adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ipas_s1_sts_021",
       "topic": "Sumber Air",
+      "difficulty": "easy",
       "prompt": "Contoh kegunaan air bersih di rumah adalah untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ipas_s1_sts_022",
       "topic": "Cahaya dan Energi",
+      "difficulty": "medium",
       "prompt": "Pada siang hari, bumi menjadi terang karena mendapat cahaya dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ipas_s1_sts_023",
       "topic": "Lingkungan Sekitar Bantul",
+      "difficulty": "medium",
       "prompt": "Di daerah pedesaan seperti di Bantul, hamparan sawah biasanya ditanami ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ipas_s1_sts_024",
       "topic": "Manfaat Hewan",
+      "difficulty": "medium",
       "prompt": "Selain dagingnya, hewan ayam juga menghasilkan bahan makanan berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ipas_s1_sts_025",
       "topic": "Hemat Energi",
+      "difficulty": "medium",
       "prompt": "Jika kita sudah selesai menonton televisi di rumah, sebaiknya televisi ...",
       "image_ref": null,
       "image_alt": null,

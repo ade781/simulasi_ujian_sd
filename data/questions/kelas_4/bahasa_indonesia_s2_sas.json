@@ -20,6 +20,7 @@
     {
       "id": "k4_bind_s2_sas_001",
       "topic": "Membedakan Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang merupakan FAKTA adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bind_s2_sas_002",
       "topic": "Membedakan Fakta dan Opini",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang merupakan OPINI (pendapat) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bind_s2_sas_003",
       "topic": "Surat Pribadi",
+      "difficulty": "medium",
       "prompt": "Bagian pembuka yang tepat untuk surat pribadi kepada sahabat yang tinggal di luar kota adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bind_s2_sas_004",
       "topic": "Teks Sejarah Daerah",
+      "difficulty": "medium",
       "prompt": "Nenek moyang kita sering menuliskan kisah masa lalu daerahnya secara turun-temurun agar generasi muda dapat mengenal ... bangsa. Kata yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bind_s2_sas_005",
       "topic": "Paragraf Deduktif",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Air putih sangat penting bagi kesehatan tubuh kita. Air membantu melancarkan pencernaan dan menjaga suhu tubuh tetap stabil. Kurang minum air putih dapat membuat kita cepat lelah dan sulit berkonsentrasi.\"\n\nBerdasarkan letak kalimat utamanya, paragraf tersebut termasuk paragraf ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bind_s2_sas_006",
       "topic": "Teks Kesehatan Tubuh",
+      "difficulty": "easy",
       "prompt": "Gejala ketika tubuh kehilangan terlalu banyak cairan sehingga terasa lemas dan haus disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bind_s2_sas_007",
       "topic": "Swasunting Kalimat",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Kemarin hari Minggu Budi dan keluarganya pergi jalan-jalan ke Kebun Buah Mangunan.\" dapat dipersingkat menjadi kalimat efektif yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bind_s2_sas_008",
       "topic": "Majas Personifikasi",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Ombak di Pantai Kuwaru berlari-lari mengejar kakiku.\" bermakna ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bind_s2_sas_009",
       "topic": "Diksi Puisi",
+      "difficulty": "medium",
       "prompt": "Lengkapi baris puisi berikut agar berima akhir \"-a\":\n\"Mentari bersinar di pagi ceria,\nMenyambut senyum seluruh ...\"",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bind_s2_sas_010",
       "topic": "Konjungsi Antarkalimat",
+      "difficulty": "hard",
       "prompt": "Masyarakat Yogyakarta hidup dari beragam suku dan agama. ..., kerukunan antarwarga tetap terjaga dengan baik. Konjungsi yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bind_s2_sas_011",
       "topic": "Menentukan Topik Teks",
+      "difficulty": "medium",
       "prompt": "Teks yang menjelaskan ciri-ciri candi, lokasi berdirinya, dan peninggalan kerajaan masa lalu membahas topik ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bind_s2_sas_012",
       "topic": "Penulisan Daftar Barang",
+      "difficulty": "medium",
       "prompt": "Penggunaan tanda koma yang tepat dalam perincian adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bind_s2_sas_013",
       "topic": "Penggunaan Awalan ke- dan di-",
+      "difficulty": "easy",
       "prompt": "Penulisan awalan \"di-\" pada kata kerja pasif yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bind_s2_sas_014",
       "topic": "Menanggapi Isi Teks",
+      "difficulty": "medium",
       "prompt": "Dalam sebuah teks diceritakan bahwa banyak anak membuang sampah ke selokan sehingga terjadi banjir saat hujan deras. Tanggapan yang paling bijak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bind_s2_sas_015",
       "topic": "Bagian Surat Undangan",
+      "difficulty": "hard",
       "prompt": "Informasi penting yang WAJIB ada pada surat undangan ulang tahun atau kegiatan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bind_s2_sas_016",
       "topic": "Simpulan Cerita",
+      "difficulty": "hard",
       "prompt": "Meski berasal dari keluarga sederhana, Sari tidak pernah malu. Ia rajin belajar di rumah dan membantu ibunya sepulang sekolah. Akhirnya Sari meraih peringkat pertama di kelasnya. Simpulan yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bind_s2_sas_017",
       "topic": "Makna Kata Serapan",
+      "difficulty": "easy",
       "prompt": "Kata \"transmigrasi\" dalam teks sejarah perpindahan penduduk memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bind_s2_sas_018",
       "topic": "Kalimat Langsung ke Tidak Langsung",
+      "difficulty": "medium",
       "prompt": "Bentuk kalimat tidak langsung dari \"Ayah berkata, 'Jangan lupa mengunci pintu!'\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bind_s2_sas_019",
       "topic": "Akronim/Singkatan",
+      "difficulty": "easy",
       "prompt": "Kepanjangan dari singkatan \"DIY\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bind_s2_sas_020",
       "topic": "Penggunaan Tanda Titik",
+      "difficulty": "easy",
       "prompt": "Penulisan tanda titik (.) yang benar terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bind_s2_sas_021",
       "topic": "Teks Deskripsi Tempat",
+      "difficulty": "hard",
       "prompt": "Bacalah kutipan: \"Pagi itu kabut tipis menyelimuti puncak perbukitan. Dari kejauhan tampak hamparan sawah hijau berpetak-petak.\" Indra yang paling dominan digunakan penulis adalah indra ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bind_s2_sas_022",
       "topic": "Majas Hiperbola Sederhana",
+      "difficulty": "hard",
       "prompt": "Kalimat \"Suara teriakan penonton itu menggelegar membelah angkasa.\" merupakan ungkapan berlebihan yang menunjukkan bahwa ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bind_s2_sas_023",
       "topic": "Paragraf Padu",
+      "difficulty": "medium",
       "prompt": "Kalimat yang TIDAK padu pada paragraf tentang kebersihan kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bind_s2_sas_024",
       "topic": "Kosa Kata Baku",
+      "difficulty": "easy",
       "prompt": "Pasangan kata yang keduanya merupakan kata baku adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bind_s2_sas_025",
       "topic": "Menentukan Judul Bacaan",
+      "difficulty": "medium",
       "prompt": "Sebuah teks menjelaskan cara mencuci tangan dengan sabun, menggosok sela jari, membilas air mengalir, dan mengeringkannya. Judul yang paling sesuai adalah ...",
       "image_ref": null,
       "image_alt": null,

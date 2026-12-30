@@ -20,6 +20,7 @@
     {
       "id": "k4_bing_s2_sas_001",
       "topic": "Telling Time",
+      "difficulty": "medium",
       "prompt": "It is 07.00 in the morning. In English we say: \"It is ...\"",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bing_s2_sas_002",
       "topic": "Telling Time",
+      "difficulty": "medium",
       "prompt": "It is 09.30. In English we say: \"It is ...\"",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bing_s2_sas_003",
       "topic": "Telling Time",
+      "difficulty": "medium",
       "prompt": "Sinta: \"... is it now?\" Dewi: \"It is eight o'clock.\"",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bing_s2_sas_004",
       "topic": "Telling Time",
+      "difficulty": "easy",
       "prompt": "What time is 'half past six'?",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bing_s2_sas_005",
       "topic": "Daily Activities",
+      "difficulty": "medium",
       "prompt": "I usually ... at five o'clock in the morning.",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bing_s2_sas_006",
       "topic": "Daily Activities",
+      "difficulty": "hard",
       "prompt": "Before going to school, Ani eats her meal in the morning. That meal is called ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bing_s2_sas_007",
       "topic": "Daily Activities",
+      "difficulty": "medium",
       "prompt": "Budi always ... his teeth twice a day to keep them healthy.",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bing_s2_sas_008",
       "topic": "Daily Activities",
+      "difficulty": "medium",
       "prompt": "He ... to school at half past six every morning.",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bing_s2_sas_009",
       "topic": "Daily Activities",
+      "difficulty": "medium",
       "prompt": "They ... football every Sunday afternoon.",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bing_s2_sas_010",
       "topic": "Transportation",
+      "difficulty": "medium",
       "prompt": "My house is near the school. I go to school ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bing_s2_sas_011",
       "topic": "Transportation",
+      "difficulty": "easy",
       "prompt": "A vehicle that flies in the sky is a ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bing_s2_sas_012",
       "topic": "Transportation",
+      "difficulty": "hard",
       "prompt": "Rama: \"... do you go to Yogyakarta?\" Tika: \"I go there by bus.\"",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bing_s2_sas_013",
       "topic": "Transportation",
+      "difficulty": "easy",
       "prompt": "Which of the following is water transportation?",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bing_s2_sas_014",
       "topic": "Transportation",
+      "difficulty": "hard",
       "prompt": "A 'pedicab' is a traditional three-wheeled vehicle in Yogyakarta called ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bing_s2_sas_015",
       "topic": "Abilities (can/cannot)",
+      "difficulty": "easy",
       "prompt": "A bird has wings, so it ... fly in the sky.",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bing_s2_sas_016",
       "topic": "Abilities (can/cannot)",
+      "difficulty": "easy",
       "prompt": "A fish lives in the water. It ... walk on the road.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bing_s2_sas_017",
       "topic": "Activities in Rooms",
+      "difficulty": "medium",
       "prompt": "In the living room, my father usually ... the newspaper.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bing_s2_sas_018",
       "topic": "Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Text: \"Dito gets up at 05.00. He takes a bath at 05.30 and goes to school by bike at 06.30.\" How does Dito go to school?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bing_s2_sas_019",
       "topic": "Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Text: \"My name is Laila. I have lunch at 12.30. In the evening, I study at 07.00 and sleep at 09.00.\" What time does Laila study?",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bing_s2_sas_020",
       "topic": "Frequency Adverbs",
+      "difficulty": "medium",
       "prompt": "If you brush your teeth every single day without missing, you ... brush your teeth.",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bing_s2_sas_021",
       "topic": "Parts of the Day",
+      "difficulty": "easy",
       "prompt": "We have dinner and go to sleep at ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bing_s2_sas_022",
       "topic": "Ordering Sentence",
+      "difficulty": "hard",
       "prompt": "Arrange the words into a good sentence: 'goes - to - She - school - bus - by'.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bing_s2_sas_023",
       "topic": "Abilities",
+      "difficulty": "easy",
       "prompt": "Raka: \"Can you swim?\" Edo: \"Yes, ...\"",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bing_s2_sas_024",
       "topic": "Places in Town",
+      "difficulty": "easy",
       "prompt": "People wait for a train at the ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bing_s2_sas_025",
       "topic": "Places in Town",
+      "difficulty": "medium",
       "prompt": "Planes take off and land at the ...",
       "image_ref": null,
       "image_alt": null,

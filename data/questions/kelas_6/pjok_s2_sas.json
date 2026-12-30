@@ -20,6 +20,7 @@
     {
       "id": "k6_pjok_s2_sas_001",
       "topic": "Kesehatan - Kebersihan Diri",
+      "difficulty": "hard",
       "prompt": "Salah satu cara menjaga kebersihan dan kesehatan tubuh saat memasuki masa pubertas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,10 +38,16 @@
     {
       "id": "k6_pjok_s2_sas_002",
       "topic": "Kesehatan - Gizi Seimbang",
+      "difficulty": "medium",
       "prompt": "Zat gizi utama yang berfungsi sebagai sumber tenaga terbesar bagi aktivitas fisik tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Vitamin saja", "Karbohidrat", "Air mineral", "Serat saja"],
+      "options": [
+        "Vitamin saja",
+        "Karbohidrat",
+        "Air mineral",
+        "Serat saja"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Karbohidrat seperti nasi, jagung, kentang, dan roti menjadi sumber energi utama tubuh.",
@@ -49,10 +56,16 @@
     {
       "id": "k6_pjok_s2_sas_003",
       "topic": "Kesehatan - Gizi Seimbang",
+      "difficulty": "easy",
       "prompt": "Makanan sumber protein seperti telur, ikan, tempe, dan tahu terutama berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mewarnai kulit", "Membuat cepat mengantuk", "Pertumbuhan dan memperbaiki sel tubuh yang rusak", "Menggantikan oksigen"],
+      "options": [
+        "Mewarnai kulit",
+        "Membuat cepat mengantuk",
+        "Pertumbuhan dan memperbaiki sel tubuh yang rusak",
+        "Menggantikan oksigen"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Protein adalah zat pembangun yang sangat penting bagi pertumbuhan anak usia sekolah.",
@@ -61,10 +74,16 @@
     {
       "id": "k6_pjok_s2_sas_004",
       "topic": "Kesehatan - Bahaya Rokok",
+      "difficulty": "hard",
       "prompt": "Organ tubuh utama yang paling berisiko mengalami kerusakan berat akibat kebiasaan merokok adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Telinga", "Kuku", "Rambut", "Paru-paru"],
+      "options": [
+        "Telinga",
+        "Kuku",
+        "Rambut",
+        "Paru-paru"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Asap rokok mengandung zat berbahaya seperti nikotin dan tar yang merusak jaringan paru-paru.",
@@ -73,10 +92,16 @@
     {
       "id": "k6_pjok_s2_sas_005",
       "topic": "Kesehatan - Perokok Pasif",
+      "difficulty": "medium",
       "prompt": "Seseorang yang tidak merokok tetapi ikut menghirup asap rokok dari orang di sekitarnya disebut perokok ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pasif", "Aktif", "Mandiri", "Sehat"],
+      "options": [
+        "Pasif",
+        "Aktif",
+        "Mandiri",
+        "Sehat"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Perokok pasif tetap menanggung risiko gangguan kesehatan akibat paparan asap rokok.",
@@ -85,10 +110,16 @@
     {
       "id": "k6_pjok_s2_sas_006",
       "topic": "Kesehatan - Istirahat",
+      "difficulty": "medium",
       "prompt": "Durasi tidur malam yang ideal untuk anak usia sekolah dasar (kelas 6) agar tubuh bugar keesokan harinya adalah sekitar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["3–4 jam", "8–10 jam", "1–2 jam", "16 jam"],
+      "options": [
+        "3–4 jam",
+        "8–10 jam",
+        "1–2 jam",
+        "16 jam"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tidur cukup 8–10 jam membantu pemulihan otot, pertumbuhan, dan konsentrasi belajar.",
@@ -97,6 +128,7 @@
     {
       "id": "k6_pjok_s2_sas_007",
       "topic": "Pencegahan Cedera dan P3K",
+      "difficulty": "hard",
       "prompt": "Langkah pertama yang tepat dilakukan saat mengalami luka gores kecil akibat terjatuh di lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -114,10 +146,16 @@
     {
       "id": "k6_pjok_s2_sas_008",
       "topic": "Pencegahan Cedera dan P3K",
+      "difficulty": "medium",
       "prompt": "Penanganan awal untuk cedera terkilir (keseleo) dengan prinsip RICE, huruf 'I' (Ice) berarti ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Memijat sekuat tenaga", "Merendam air panas mendidih", "Mengikat sangat kencang", "Mengompres bagian cedera dengan es"],
+      "options": [
+        "Memijat sekuat tenaga",
+        "Merendam air panas mendidih",
+        "Mengikat sangat kencang",
+        "Mengompres bagian cedera dengan es"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kompres dingin (es terbungkus kain) membantu mengurangi nyeri dan pembengkakan awal.",
@@ -126,6 +164,7 @@
     {
       "id": "k6_pjok_s2_sas_009",
       "topic": "Pencegahan Cedera dan P3K",
+      "difficulty": "hard",
       "prompt": "Ketika teman mengalami mimisan (keluar darah dari hidung), posisi duduk yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -143,6 +182,7 @@
     {
       "id": "k6_pjok_s2_sas_010",
       "topic": "Pencegahan Cedera dan P3K",
+      "difficulty": "easy",
       "prompt": "Singkatan P3K adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -160,10 +200,16 @@
     {
       "id": "k6_pjok_s2_sas_011",
       "topic": "Kesehatan - Air Minum",
+      "difficulty": "hard",
       "prompt": "Agar tubuh tidak kekurangan cairan (dehidrasi) saat berolahraga, kita perlu cukup minum ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Minuman bersoda dingin", "Kopi pekat", "Air putih bersih", "Sirup sangat manis"],
+      "options": [
+        "Minuman bersoda dingin",
+        "Kopi pekat",
+        "Air putih bersih",
+        "Sirup sangat manis"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Air putih adalah pilihan terbaik untuk menggantikan cairan tubuh yang hilang melalui keringat.",
@@ -172,10 +218,16 @@
     {
       "id": "k6_pjok_s2_sas_012",
       "topic": "Kebugaran Jasmani - Review",
+      "difficulty": "medium",
       "prompt": "Tes kebugaran jasmani siswa SD biasanya mencakup lari cepat, angkat tubuh, baring duduk, loncat tegak, dan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Main gim daring", "Tidur siang", "Menonton televisi", "Lari sedang (daya tahan)"],
+      "options": [
+        "Main gim daring",
+        "Tidur siang",
+        "Menonton televisi",
+        "Lari sedang (daya tahan)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Lari sedang mengukur daya tahan jantung dan paru-paru peserta tes.",
@@ -184,10 +236,16 @@
     {
       "id": "k6_pjok_s2_sas_013",
       "topic": "Permainan Invasi - Review",
+      "difficulty": "medium",
       "prompt": "Kombinasi passing, dribbling, dan shooting ke gawang merupakan ciri khas permainan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sepak bola", "Bulu tangkis", "Tenis meja", "Lompat jauh"],
+      "options": [
+        "Sepak bola",
+        "Bulu tangkis",
+        "Tenis meja",
+        "Lompat jauh"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sepak bola memadukan kontrol bola dengan kaki, operan, menggiring, dan menendang ke gawang.",
@@ -196,6 +254,7 @@
     {
       "id": "k6_pjok_s2_sas_014",
       "topic": "Permainan Net - Review",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang seluruhnya termasuk kelompok permainan net adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -213,10 +272,16 @@
     {
       "id": "k6_pjok_s2_sas_015",
       "topic": "Atletik - Review",
+      "difficulty": "easy",
       "prompt": "Nomor lari, lompat, dan lempar merupakan bagian dari cabang olahraga ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Senam irama", "Akuatik", "Atletik", "Bela diri"],
+      "options": [
+        "Senam irama",
+        "Akuatik",
+        "Atletik",
+        "Bela diri"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Atletik dikenal sebagai induk dari banyak cabang olahraga karena mencakup jalan, lari, lompat, dan lempar.",
@@ -225,10 +290,16 @@
     {
       "id": "k6_pjok_s2_sas_016",
       "topic": "Senam Lantai - Review",
+      "difficulty": "easy",
       "prompt": "Saat melakukan guling depan, dagu harus menempel pada dada agar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kaki menjadi lurus", "Tangan tidak menyentuh matras", "Bisa melompat jauh", "Leher terlindung dan tumpuan tepat pada tengkuk"],
+      "options": [
+        "Kaki menjadi lurus",
+        "Tangan tidak menyentuh matras",
+        "Bisa melompat jauh",
+        "Leher terlindung dan tumpuan tepat pada tengkuk"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Menempelkan dagu ke dada menjaga keselamatan tulang leher saat berguling.",
@@ -237,6 +308,7 @@
     {
       "id": "k6_pjok_s2_sas_017",
       "topic": "Kesehatan - Napza",
+      "difficulty": "hard",
       "prompt": "Sikap tegas yang harus dimiliki pelajar ketika ditawari rokok atau zat berbahaya (napza) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -254,10 +326,16 @@
     {
       "id": "k6_pjok_s2_sas_018",
       "topic": "Kesehatan - Kebersihan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Membiasakan mencuci tangan dengan sabun dan air mengalir sebelum makan berguna untuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membuat tangan kasar", "Mencegah kuman penyebab penyakit masuk ke tubuh", "Menghabiskan air", "Mengotori pakaian"],
+      "options": [
+        "Membuat tangan kasar",
+        "Mencegah kuman penyebab penyakit masuk ke tubuh",
+        "Menghabiskan air",
+        "Mengotori pakaian"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mencuci tangan pakai sabun efektif memutus penularan kuman penyebab diare dan flu.",
@@ -266,6 +344,7 @@
     {
       "id": "k6_pjok_s2_sas_019",
       "topic": "Aktivitas Air - Review",
+      "difficulty": "medium",
       "prompt": "Teknik mengambil napas yang benar ketika berenang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -283,10 +362,16 @@
     {
       "id": "k6_pjok_s2_sas_020",
       "topic": "Bela Diri - Review",
+      "difficulty": "easy",
       "prompt": "Gerakan menyerang menggunakan kaki dalam pencak silat disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tangkisan", "Pukulan", "Kuda-kuda", "Tendangan"],
+      "options": [
+        "Tangkisan",
+        "Pukulan",
+        "Kuda-kuda",
+        "Tendangan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tendangan (seperti tendangan lurus atau sabit) memanfaatkan jangkauan dan kekuatan kaki.",
@@ -295,10 +380,16 @@
     {
       "id": "k6_pjok_s2_sas_021",
       "topic": "Pencegahan Cedera",
+      "difficulty": "medium",
       "prompt": "Mengalami kekejangan otot secara tiba-tiba yang terasa nyeri saat berolahraga berat disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kram otot", "Mimisan", "Demam", "Sakit gigi"],
+      "options": [
+        "Kram otot",
+        "Mimisan",
+        "Demam",
+        "Sakit gigi"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Kram otot sering dipicu kurang pemanasan, kelelahan, atau kekurangan cairan dan elektrolit.",
@@ -307,10 +398,16 @@
     {
       "id": "k6_pjok_s2_sas_022",
       "topic": "Kesehatan - Gizi Seimbang",
+      "difficulty": "medium",
       "prompt": "Buah-buahan dan sayuran segar banyak mengandung ... yang membantu menjaga daya tahan tubuh.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lemak jenuh tinggi", "Vitamin, mineral, dan serat", "Gula buatan", "Pewarna sintetis"],
+      "options": [
+        "Lemak jenuh tinggi",
+        "Vitamin, mineral, dan serat",
+        "Gula buatan",
+        "Pewarna sintetis"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Konsumsi sayur dan buah setiap hari menjaga sistem imun serta kesehatan pencernaan.",
@@ -319,10 +416,16 @@
     {
       "id": "k6_pjok_s2_sas_023",
       "topic": "Gerak Berirama - Review",
+      "difficulty": "medium",
       "prompt": "Tahapan gerakan ringan di akhir senam irama untuk mengembalikan denyut jantung ke kondisi normal disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pemanasan", "Gerakan inti", "Pendinginan", "Lompatan awal"],
+      "options": [
+        "Pemanasan",
+        "Gerakan inti",
+        "Pendinginan",
+        "Lompatan awal"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pendinginan menurunkan ketegangan otot setelah mengikuti rangkaian gerak inti.",
@@ -331,6 +434,7 @@
     {
       "id": "k6_pjok_s2_sas_024",
       "topic": "Kesehatan - Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Kebiasaan berikut ini yang termasuk pola hidup sehat sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -348,10 +452,16 @@
     {
       "id": "k6_pjok_s2_sas_025",
       "topic": "Permainan Invasi - Review",
+      "difficulty": "hard",
       "prompt": "Sikap saling menghormati antar pemain dan tidak bermain kasar saat bertanding disebut menjunjung tinggi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sportivitas", "Keegoisan", "Kecurangan", "Emosi berlebihan"],
+      "options": [
+        "Sportivitas",
+        "Keegoisan",
+        "Kecurangan",
+        "Emosi berlebihan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sportivitas membuat pertandingan berlangsung aman, adil, dan menyenangkan bagi semua peserta.",

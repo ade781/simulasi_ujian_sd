@@ -20,6 +20,7 @@
     {
       "id": "k5_mtk_s2_sts_001",
       "topic": "Jenis-Jenis Sudut",
+      "difficulty": "easy",
       "prompt": "Sudut yang besarnya kurang dari 90° disebut sudut ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_mtk_s2_sts_002",
       "topic": "Jenis-Jenis Sudut",
+      "difficulty": "medium",
       "prompt": "Sebuah sudut memiliki besar 125°. Jenis sudut tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_mtk_s2_sts_003",
       "topic": "Besar Sudut",
+      "difficulty": "easy",
       "prompt": "Besar sudut lurus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_mtk_s2_sts_004",
       "topic": "Besar Sudut",
+      "difficulty": "easy",
       "prompt": "Satu putaran penuh membentuk sudut sebesar ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_mtk_s2_sts_005",
       "topic": "Jumlah Sudut pada Segitiga",
+      "difficulty": "hard",
       "prompt": "Sebuah segitiga memiliki dua sudut masing-masing 65° dan 45°. Besar sudut ketiga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_mtk_s2_sts_006",
       "topic": "Jumlah Sudut pada Segi Empat",
+      "difficulty": "hard",
       "prompt": "Jumlah keempat sudut dalam sebuah segi empat adalah 360°. Jika tiga sudutnya 90°, 90°, dan 110°, besar sudut keempat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_mtk_s2_sts_007",
       "topic": "Sudut Berpelurus",
+      "difficulty": "hard",
       "prompt": "Dua sudut saling berpelurus membentuk sudut 180°. Jika salah satu sudut besarnya 115°, sudut pasangannya sebesar ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_mtk_s2_sts_008",
       "topic": "Sudut Berpenyiku",
+      "difficulty": "medium",
       "prompt": "Sebuah sudut siku-siku (90°) dibagi menjadi dua sudut. Jika salah satu sudutnya 35°, besar sudut lainnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_mtk_s2_sts_009",
       "topic": "Sudut pada Jam",
+      "difficulty": "medium",
       "prompt": "Pada pukul 03.00, jarum pendek dan jarum panjang jam membentuk sudut terkecil sebesar ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_mtk_s2_sts_010",
       "topic": "Sudut pada Jam",
+      "difficulty": "medium",
       "prompt": "Pada pukul 04.00, sudut terkecil yang dibentuk oleh jarum pendek dan jarum panjang jam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_mtk_s2_sts_011",
       "topic": "Ciri-Ciri Segitiga",
+      "difficulty": "hard",
       "prompt": "Segitiga yang ketiga sisinya sama panjang dan ketiga sudutnya masing-masing 60° adalah segitiga ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_mtk_s2_sts_012",
       "topic": "Ciri-Ciri Segitiga",
+      "difficulty": "medium",
       "prompt": "Banyak simetri lipat pada segitiga sama kaki adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_mtk_s2_sts_013",
       "topic": "Ciri-Ciri Segitiga",
+      "difficulty": "medium",
       "prompt": "Segitiga yang memiliki satu sudut sebesar 90° disebut segitiga ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_mtk_s2_sts_014",
       "topic": "Ciri-Ciri Persegi",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang BUKAN merupakan sifat bangun datar persegi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_mtk_s2_sts_015",
       "topic": "Ciri-Ciri Persegi Panjang",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang memiliki dua pasang sisi berhadapan sama panjang, keempat sudutnya 90°, dan mempunyai 2 simetri lipat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_mtk_s2_sts_016",
       "topic": "Ciri-Ciri Jajar Genjang",
+      "difficulty": "hard",
       "prompt": "Bangun datar yang sisi-sisi berhadapannya sejajar dan sama panjang, serta sudut-sudut berhadapannya sama besar (bukan 90°) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_mtk_s2_sts_017",
       "topic": "Ciri-Ciri Belah Ketupat",
+      "difficulty": "easy",
       "prompt": "Perbedaan utama antara persegi dan belah ketupat terletak pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_mtk_s2_sts_018",
       "topic": "Ciri-Ciri Trapesium",
+      "difficulty": "easy",
       "prompt": "Bangun segi empat yang memiliki tepat sepasang sisi yang sejajar disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_mtk_s2_sts_019",
       "topic": "Ciri-Ciri Layang-Layang",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang memiliki dua pasang sisi berdekatan sama panjang dan kedua diagonalnya berpotongan tegak lurus (tidak sama panjang) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_mtk_s2_sts_020",
       "topic": "Simetri Lipat",
+      "difficulty": "easy",
       "prompt": "Bangun datar berikut yang memiliki 4 sumbu simetri lipat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_mtk_s2_sts_021",
       "topic": "Simetri Lipat",
+      "difficulty": "easy",
       "prompt": "Bangun jajar genjang memiliki simetri lipat sebanyak ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_mtk_s2_sts_022",
       "topic": "Membandingkan Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun trapesium sama kaki memiliki ... pasang sudut yang sama besar.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_mtk_s2_sts_023",
       "topic": "Sudut Segitiga Sama Kaki",
+      "difficulty": "hard",
       "prompt": "Sebuah segitiga sama kaki memiliki sudut puncak sebesar 80°. Besar masing-masing sudut alasnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_mtk_s2_sts_024",
       "topic": "Sudut pada Persegi",
+      "difficulty": "easy",
       "prompt": "Jika keempat sudut sebuah persegi dijumlahkan lalu dibagi 4, hasilnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_mtk_s2_sts_025",
       "topic": "Alat Ukur Sudut",
+      "difficulty": "medium",
       "prompt": "Alat matematika yang digunakan untuk mengukur besar suatu sudut secara tepat dalam satuan derajat adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k4_ipas_s2_sts_001",
       "topic": "Kenampakan Alam Bantul/DIY",
+      "difficulty": "easy",
       "prompt": "Bagian selatan Kabupaten Bantul berbatasan langsung dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ipas_s2_sts_002",
       "topic": "Sungai di Bantul",
+      "difficulty": "medium",
       "prompt": "Dua sungai besar yang mengalir melintasi wilayah Kabupaten Bantul dan bermuara di pantai selatan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ipas_s2_sts_003",
       "topic": "Bentang Alam dan Mata Pencaharian",
+      "difficulty": "medium",
       "prompt": "Mata pencaharian yang paling banyak dilakukan masyarakat di daerah pesisir pantai selatan Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ipas_s2_sts_004",
       "topic": "Bentang Alam Dataran Tinggi",
+      "difficulty": "medium",
       "prompt": "Tanaman yang sangat cocok dibudidayakan di daerah perbukitan dan dataran tinggi berudara sejuk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ipas_s2_sts_005",
       "topic": "Kerajaan Hindu Tertua",
+      "difficulty": "easy",
       "prompt": "Kerajaan Hindu tertua di Indonesia yang terletak di Kalimantan Timur adalah Kerajaan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ipas_s2_sts_006",
       "topic": "Kerajaan Buddha Maritim",
+      "difficulty": "medium",
       "prompt": "Kerajaan bercorak Buddha di Sumatra yang terkenal sebagai kerajaan maritim dan pusat pendidikan agama Buddha adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ipas_s2_sts_007",
       "topic": "Kerajaan Majapahit",
+      "difficulty": "medium",
       "prompt": "Mahapatih terkenal dari Kerajaan Majapahit yang mengucapkan Sumpah Palapa untuk menyatukan Nusantara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ipas_s2_sts_008",
       "topic": "Sejarah Mataram di DIY",
+      "difficulty": "medium",
       "prompt": "Kawasan Kotagede dan Imogiri di DIY menyimpan banyak peninggalan sejarah penting dari Kerajaan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ipas_s2_sts_009",
       "topic": "Peninggalan Sejarah",
+      "difficulty": "medium",
       "prompt": "Bangunan candi bercorak Buddha terbesar di Indonesia yang berada di Jawa Tengah (dekat Yogyakarta) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ipas_s2_sts_010",
       "topic": "Candi Hindu di DIY",
+      "difficulty": "hard",
       "prompt": "Candi Prambanan yang berdiri megah di perbatasan Yogyakarta dan Jawa Tengah merupakan peninggalan kerajaan bercorak ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ipas_s2_sts_011",
       "topic": "Asimilasi dan Kearifan Lokal",
+      "difficulty": "hard",
       "prompt": "Berikut yang merupakan contoh kearifan lokal masyarakat di Bantul dan Yogyakarta adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ipas_s2_sts_012",
       "topic": "Potensi Ekonomi Bantul",
+      "difficulty": "easy",
       "prompt": "Desa Kasongan di Kabupaten Bantul sangat terkenal sebagai sentra kerajinan ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ipas_s2_sts_013",
       "topic": "Bentuk Wilayah Indonesia",
+      "difficulty": "medium",
       "prompt": "Indonesia dijuluki sebagai negara kepulauan dan negara maritim karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ipas_s2_sts_014",
       "topic": "Dampak Perubahan Bentang Alam",
+      "difficulty": "hard",
       "prompt": "Alih fungsi lahan sawah dan bukit hijau menjadi perumahan tanpa daerah resapan air dapat menyebabkan masalah saat musim hujan, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ipas_s2_sts_015",
       "topic": "Sumber Daya Alam Dapat Diperbarui",
+      "difficulty": "easy",
       "prompt": "Contoh sumber daya alam yang dapat diperbarui adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ipas_s2_sts_016",
       "topic": "Sikap Melestarikan Sejarah",
+      "difficulty": "medium",
       "prompt": "Sikap yang benar saat berkunjung ke candi atau museum peninggalan sejarah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ipas_s2_sts_017",
       "topic": "Keragaman Budaya (Rumah Adat)",
+      "difficulty": "medium",
       "prompt": "Rumah adat tradisional khas daerah Istimewa Yogyakarta dan Jawa Tengah disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ipas_s2_sts_018",
       "topic": "Keragaman Budaya (Bahasa Daerah)",
+      "difficulty": "hard",
       "prompt": "Untuk menghormati orang yang lebih tua dalam pergaulan sehari-hari di Yogyakarta, masyarakat menggunakan bahasa Jawa tingkat halus yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ipas_s2_sts_019",
       "topic": "Semboyan Bangsa",
+      "difficulty": "medium",
       "prompt": "Semboyan bangsa Indonesia yang bermakna \"Berbeda-beda tetapi tetap satu jua\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ipas_s2_sts_020",
       "topic": "Manfaat Keberagaman",
+      "difficulty": "hard",
       "prompt": "Sikap saling menghargai perbedaan suku, agama, dan budaya antarwarga dapat mewujudkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ipas_s2_sts_021",
       "topic": "Membaca Peta (Legenda)",
+      "difficulty": "easy",
       "prompt": "Bagian pada peta yang berisi keterangan arti simbol-simbol seperti gunung, sungai, dan jalan raya disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ipas_s2_sts_022",
       "topic": "Pengaruh Iklim Terhadap Aktivitas",
+      "difficulty": "easy",
       "prompt": "Indonesia terletak di daerah beriklim tropis yang memiliki dua musim utama, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ipas_s2_sts_023",
       "topic": "Peninggalan Kerajaan Islam",
+      "difficulty": "easy",
       "prompt": "Kerajaan Islam pertama di Indonesia yang terletak di Aceh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ipas_s2_sts_024",
       "topic": "Cagar Budaya",
+      "difficulty": "hard",
       "prompt": "Benda kuno seperti arca, keris pusaka, atau prasasti kuno paling tepat disimpan dan dirawat di ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ipas_s2_sts_025",
       "topic": "Toleransi Beragama",
+      "difficulty": "medium",
       "prompt": "Ketika teman yang berbeda agama sedang beribadah, sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,

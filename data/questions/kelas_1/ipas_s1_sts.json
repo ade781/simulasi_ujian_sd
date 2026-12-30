@@ -20,6 +20,7 @@
     {
       "id": "k1_ipas_s1_sts_001",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Bagian tubuh yang kita gunakan untuk melihat buku cerita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ipas_s1_sts_002",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Saat ibu memanggil nama kita, bagian tubuh yang menangkap suara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ipas_s1_sts_003",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Wangi bunga melati di halaman rumah dapat kita cium menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ipas_s1_sts_004",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Rasa manis pada buah mangga dapat kita rasakan dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ipas_s1_sts_005",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Halus atau kasarnya permukaan batu dapat dirasakan oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ipas_s1_sts_006",
       "topic": "Bagian Tubuh",
+      "difficulty": "easy",
       "prompt": "Jumlah jari pada kedua tangan kita jika digabung adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ipas_s1_sts_007",
       "topic": "Merawat Tubuh",
+      "difficulty": "hard",
       "prompt": "Agar gigi tetap bersih dan tidak berlubang, kita sebaiknya menggosok gigi secara teratur menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ipas_s1_sts_008",
       "topic": "Merawat Tubuh",
+      "difficulty": "easy",
       "prompt": "Sebelum makan, kita harus mencuci tangan dengan air mengalir dan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ipas_s1_sts_009",
       "topic": "Merawat Tubuh",
+      "difficulty": "easy",
       "prompt": "Untuk membersihkan rambut yang kotor dan berkeringat, kita menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ipas_s1_sts_010",
       "topic": "Merawat Tubuh",
+      "difficulty": "medium",
       "prompt": "Kebiasaan membaca sambil tiduran di tempat yang gelap dapat membuat ... cepat lelah dan sakit.",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ipas_s1_sts_011",
       "topic": "Identitas Diri",
+      "difficulty": "medium",
       "prompt": "Saat berkenalan dengan teman baru di sekolah, hal pertama yang sopan kita sebutkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ipas_s1_sts_012",
       "topic": "Keluarga",
+      "difficulty": "easy",
       "prompt": "Ayah, ibu, kakak, dan adik tinggal bersama di dalam satu ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ipas_s1_sts_013",
       "topic": "Keluarga",
+      "difficulty": "easy",
       "prompt": "Ibu dari ayah atau ibu kita biasa kita panggil ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ipas_s1_sts_014",
       "topic": "Keluarga",
+      "difficulty": "hard",
       "prompt": "Jika ibu sedang kerepotan membereskan mainan di ruang tamu, sikap kita yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ipas_s1_sts_015",
       "topic": "Lingkungan Rumah",
+      "difficulty": "easy",
       "prompt": "Bagian rumah yang digunakan untuk memasak makanan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ipas_s1_sts_016",
       "topic": "Lingkungan Rumah",
+      "difficulty": "hard",
       "prompt": "Rumah yang sehat memiliki ... agar udara segar dan cahaya matahari dapat masuk.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ipas_s1_sts_017",
       "topic": "Lingkungan Sekolah",
+      "difficulty": "medium",
       "prompt": "Tempat kita meminjam dan membaca berbagai buku cerita di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ipas_s1_sts_018",
       "topic": "Lingkungan Sekolah",
+      "difficulty": "medium",
       "prompt": "Saat melihat sampah bungkus jajan tergeletak di lantai kelas, kita harus membuangnya ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ipas_s1_sts_019",
       "topic": "Benda Hidup dan Tak Hidup",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk benda hidup (makhluk hidup)?",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ipas_s1_sts_020",
       "topic": "Benda Hidup dan Tak Hidup",
+      "difficulty": "easy",
       "prompt": "Benda berikut yang termasuk benda tak hidup adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ipas_s1_sts_021",
       "topic": "Hewan di Sekitar",
+      "difficulty": "easy",
       "prompt": "Hewan yang biasa dipelihara di rumah dan bersuara 'meong' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ipas_s1_sts_022",
       "topic": "Tumbuhan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Agar tanaman di pot depan rumah tidak layu, kita harus rutin ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ipas_s1_sts_023",
       "topic": "Waktu Siang dan Malam",
+      "difficulty": "medium",
       "prompt": "Benda langit yang bersinar terang pada siang hari sehingga bumi terasa hangat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ipas_s1_sts_024",
       "topic": "Waktu Siang dan Malam",
+      "difficulty": "medium",
       "prompt": "Kegiatan yang biasanya kita lakukan pada malam hari sebelum tidur adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ipas_s1_sts_025",
       "topic": "Cuaca",
+      "difficulty": "hard",
       "prompt": "Jika kita harus keluar rumah saat turun hujan, benda yang kita bawa agar tidak basah adalah ...",
       "image_ref": null,
       "image_alt": null,

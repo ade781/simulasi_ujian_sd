@@ -20,6 +20,7 @@
     {
       "id": "k2_bjw_s2_sas_001",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Nalika ketemu pakdhe ing wayah wengi, salam sing trep diucapake yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bjw_s2_sas_002",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen arep budhal sekolah, kita kudu pamitan lan ... marang wong tuwa.",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bjw_s2_sas_003",
       "topic": "Tembung Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Kosok balene (lawan kata) tembung 'gedhe' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bjw_s2_sas_004",
       "topic": "Tembung Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Kosok balene tembung 'resik' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bjw_s2_sas_005",
       "topic": "Tembung Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Wayah awan rasane panas, nanging wayah wengi rasane ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bjw_s2_sas_006",
       "topic": "Basa Krama",
+      "difficulty": "easy",
       "prompt": "Simbah nembe ... sekul soto ing meja makan.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bjw_s2_sas_007",
       "topic": "Basa Krama",
+      "difficulty": "easy",
       "prompt": "Bapak ... dhateng kantor numpak sepedha motor.",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bjw_s2_sas_008",
       "topic": "Tembang Dolanan",
+      "difficulty": "easy",
       "prompt": "Tembang dolanan 'Cublak-cublak Suweng' biasane ditembangake sinambi ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bjw_s2_sas_009",
       "topic": "Dolanan Tradisional",
+      "difficulty": "medium",
       "prompt": "Dolanan tradisional sing nganggo watu cilik utawa wiji sawo lan dicungkil nganggo tangan diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bjw_s2_sas_010",
       "topic": "Dongeng Fabel",
+      "difficulty": "easy",
       "prompt": "Ing dongeng 'Semut lan Manuk Dara', semut nulungi manuk dara kanthi cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bjw_s2_sas_011",
       "topic": "Aran Wit-witan",
+      "difficulty": "easy",
       "prompt": "Woh gedhang sing wis mateng rasane ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bjw_s2_sas_012",
       "topic": "Aran Kembang",
+      "difficulty": "easy",
       "prompt": "Kembang melathi wernane putih lan ambune ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bjw_s2_sas_013",
       "topic": "Panganan Khas DIY/Bantul",
+      "difficulty": "easy",
       "prompt": "Panganan khas Yogyakarta sing digawe saka nangka enom lan rasane legi gurih yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bjw_s2_sas_014",
       "topic": "Panganan Khas Bantul",
+      "difficulty": "medium",
       "prompt": "Panganan tradisional khas Bantul sing digawe saka glepung beras ketan lan gula jawa diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bjw_s2_sas_015",
       "topic": "Kosakata Alam",
+      "difficulty": "easy",
       "prompt": "Ing wayah esuk, srengenge mlethek (terbit) saka arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bjw_s2_sas_016",
       "topic": "Kosakata Alam",
+      "difficulty": "easy",
       "prompt": "Yen langit mendhung ireng, biasane bakal mudhun ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bjw_s2_sas_017",
       "topic": "Kewan lan Panggonane",
+      "difficulty": "easy",
       "prompt": "Iwak iku urip ing ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bjw_s2_sas_018",
       "topic": "Pekerjaan",
+      "difficulty": "easy",
       "prompt": "Wong sing pegaweyane nandur pari ing sawah diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bjw_s2_sas_019",
       "topic": "Alat Transportasi",
+      "difficulty": "easy",
       "prompt": "Kendaraan tradisional ing Yogyakarta sing ditarik dening jaran yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bjw_s2_sas_020",
       "topic": "Tembung Padha Tegese",
+      "difficulty": "easy",
       "prompt": "Tembung 'bungah' padha tegese karo ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bjw_s2_sas_021",
       "topic": "Kegiatan ing Sekolah",
+      "difficulty": "easy",
       "prompt": "Dina Senin ing sekolah dianakake upacara ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bjw_s2_sas_022",
       "topic": "Aran Dina",
+      "difficulty": "easy",
       "prompt": "Sawise dina Rebo yaiku dina ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bjw_s2_sas_023",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen arep nyilih potlot marang kanca, becike kita ngomong kanthi ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bjw_s2_sas_024",
       "topic": "Pitutur Becik",
+      "difficulty": "easy",
       "prompt": "Dadi bocah kelas loro, kita kudu rukun karo sedulur lan ora oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bjw_s2_sas_025",
       "topic": "Kosakata Umum",
+      "difficulty": "easy",
       "prompt": "Basa Indonesiane tembung 'banyu' yaiku ...",
       "image_ref": null,
       "image_alt": null,

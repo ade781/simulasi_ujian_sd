@@ -20,6 +20,7 @@
     {
       "id": "k4_ipas_s1_sts_001",
       "topic": "Bagian Tubuh Tumbuhan",
+      "difficulty": "easy",
       "prompt": "Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ipas_s1_sts_002",
       "topic": "Fotosintesis",
+      "difficulty": "easy",
       "prompt": "Dalam proses fotosintesis, tumbuhan hijau menghasilkan karbohidrat (makanan) dan gas ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ipas_s1_sts_003",
       "topic": "Perkembangbiakan Tumbuhan",
+      "difficulty": "medium",
       "prompt": "Bagian bunga yang berfungsi sebagai alat perkembangbiakan jantan (menghasilkan serbuk sari) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ipas_s1_sts_004",
       "topic": "Zat dan Sifatnya",
+      "difficulty": "medium",
       "prompt": "Benda berikut yang bentuknya selalu mengikuti wadahnya tetapi volumenya tetap adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ipas_s1_sts_005",
       "topic": "Perubahan Wujud Zat",
+      "difficulty": "medium",
       "prompt": "Es batu yang dibiarkan di atas meja lama-kelamaan berubah menjadi air. Perubahan wujud zat tersebut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ipas_s1_sts_006",
       "topic": "Perubahan Wujud Zat",
+      "difficulty": "hard",
       "prompt": "Di pagi hari, kita sering melihat titik-titik air di permukaan daun meskipun malamnya tidak turun hujan. Peristiwa tersebut dinamakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ipas_s1_sts_007",
       "topic": "Perubahan Wujud Zat",
+      "difficulty": "medium",
       "prompt": "Kapur barus (kamper) yang diletakkan di dalam lemari pakaian lama-kelamaan mengecil dan habis. Perubahan wujud padat menjadi gas ini disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ipas_s1_sts_008",
       "topic": "Massa dan Volume",
+      "difficulty": "medium",
       "prompt": "Alat yang biasa digunakan untuk mengukur massa suatu benda (seperti beras atau buah) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ipas_s1_sts_009",
       "topic": "Gaya Gesek",
+      "difficulty": "hard",
       "prompt": "Bagian bawah sepatu olahraga dibuat beralur kasar agar tidak mudah terpeleset saat berlari. Hal ini bertujuan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ipas_s1_sts_010",
       "topic": "Gaya Gravitasi",
+      "difficulty": "medium",
       "prompt": "Buah mangga yang sudah matang jatuh ke tanah dari pohonnya. Peristiwa tersebut disebabkan oleh adanya ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ipas_s1_sts_011",
       "topic": "Bagian Tubuh Tumbuhan (Batang)",
+      "difficulty": "easy",
       "prompt": "Fungsi utama batang pada tumbuhan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ipas_s1_sts_012",
       "topic": "Jenis Akar Tumbuhan",
+      "difficulty": "hard",
       "prompt": "Tumbuhan yang memiliki akar tunggang biasanya memiliki ciri ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ipas_s1_sts_013",
       "topic": "Fotosintesis",
+      "difficulty": "medium",
       "prompt": "Zat hijau daun yang berfungsi menyerap cahaya matahari saat proses fotosintesis disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ipas_s1_sts_014",
       "topic": "Penyerbukan",
+      "difficulty": "easy",
       "prompt": "Lebah dan kupu-kupu yang hinggap di bunga untuk menghisap nektar sebenarnya sangat membantu tumbuhan dalam proses ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ipas_s1_sts_015",
       "topic": "Penyebaran Biji",
+      "difficulty": "easy",
       "prompt": "Buah kelapa dapat mengapung dan terbawa jauh ke tepi pantai lain. Penyebaran biji kelapa dibantu oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ipas_s1_sts_016",
       "topic": "Sifat Zat Gas",
+      "difficulty": "hard",
       "prompt": "Saat balon ditiup, udara masuk dan mengisi seluruh bagian dalam balon. Hal ini menunjukkan bahwa zat gas memiliki sifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ipas_s1_sts_017",
       "topic": "Perubahan Wujud (Menguap)",
+      "difficulty": "medium",
       "prompt": "Pakaian basah yang dijemur di bawah sinar matahari lama-kelamaan menjadi kering. Perubahan wujud air pada pakaian tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ipas_s1_sts_018",
       "topic": "Perubahan Wujud (Membeku)",
+      "difficulty": "hard",
       "prompt": "Contoh perubahan wujud zat cair menjadi padat akibat pelepasan panas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ipas_s1_sts_019",
       "topic": "Perubahan Wujud (Deposisi/Mengkristal)",
+      "difficulty": "medium",
       "prompt": "Proses pembuatan garam di pantai selatan menggunakan penguapan air laut oleh panas matahari sehingga terbentuk butiran garam padat. Perubahan wujud uap/larutan menjadi kristal padat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ipas_s1_sts_020",
       "topic": "Volume Zat",
+      "difficulty": "hard",
       "prompt": "Jika sebuah gelas berisi 200 mL air lalu dituangkan seluruhnya ke dalam mangkuk yang lebar, maka volume air di dalam mangkuk tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ipas_s1_sts_021",
       "topic": "Gaya Otot",
+      "difficulty": "easy",
       "prompt": "Kegiatan sehari-hari berikut yang memanfaatkan gaya otot adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ipas_s1_sts_022",
       "topic": "Memperkecil Gaya Gesek",
+      "difficulty": "medium",
       "prompt": "Pemberian pelumas (oli) pada rantai sepeda bertujuan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ipas_s1_sts_023",
       "topic": "Gaya Magnet",
+      "difficulty": "easy",
       "prompt": "Di antara kelompok benda berikut, benda yang dapat ditarik kuat oleh magnet adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ipas_s1_sts_024",
       "topic": "Gaya Pegas",
+      "difficulty": "medium",
       "prompt": "Bola karet yang diremas dapat kembali ke bentuk semula setelah dilepaskan karena adanya sifat elastis yang menghasilkan gaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ipas_s1_sts_025",
       "topic": "Kutub Magnet",
+      "difficulty": "medium",
       "prompt": "Jika kutub utara sebuah magnet didekatkan dengan kutub utara magnet lain, peristiwa yang terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,

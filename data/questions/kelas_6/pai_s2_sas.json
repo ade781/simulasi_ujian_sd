@@ -20,6 +20,7 @@
     {
       "id": "k6_pai_s2_sas_001",
       "topic": "Q.S. Al-A'la",
+      "difficulty": "medium",
       "prompt": "Pesan utama dalam Q.S. Al-A'la yang menganjurkan kita menyucikan diri, berzikir, dan salat terdapat pada ayat ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_pai_s2_sas_002",
       "topic": "Q.S. Al-A'la",
+      "difficulty": "hard",
       "prompt": "Perumpamaan dalam Q.S. Al-A'la ayat 4-5 bahwa Allah menumbuhkan rumput yang hijau lalu menjadikannya kering kehitam-hitaman mengajarkan bahwa kehidupan dunia bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_pai_s2_sas_003",
       "topic": "Q.S. Al-A'la",
+      "difficulty": "medium",
       "prompt": "Hukum bacaan apabila huruf nun sukun (نْ) bertemu dengan huruf mim (م) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_pai_s2_sas_004",
       "topic": "Iman kepada Qada dan Qadar",
+      "difficulty": "hard",
       "prompt": "Perbedaan utama antara takdir muallaq dan takdir mubram adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_pai_s2_sas_005",
       "topic": "Iman kepada Qada dan Qadar",
+      "difficulty": "medium",
       "prompt": "Seseorang yang sakit lalu berobat ke dokter dan berdoa memohon kesembuhan kepada Allah Swt. sedang mengamalkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_pai_s2_sas_006",
       "topic": "Iman kepada Qada dan Qadar",
+      "difficulty": "hard",
       "prompt": "Sikap yang paling tepat ketika teman memenangkan lomba sementara kita belum berhasil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_pai_s2_sas_007",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Gerakan 3R yang sangat membantu menjaga kebersihan lingkungan sekolah dan rumah terdiri dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_pai_s2_sas_008",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Mematikan lampu dan kipas angin kelas saat jam pelajaran berakhir merupakan wujud kepedulian lingkungan dalam hal ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_pai_s2_sas_009",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Sampah organik seperti daun kering dan sisa sayuran dapat dimanfaatkan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_pai_s2_sas_010",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "easy",
       "prompt": "Hukum melaksanakan puasa sunah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_pai_s2_sas_011",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "medium",
       "prompt": "Puasa sunah yang dikerjakan setiap tanggal 9 Zulhijah (ketika jemaah haji wukuf di Padang Arafah) disebut puasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_pai_s2_sas_012",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "medium",
       "prompt": "Puasa sunah selama 6 hari yang dianjurkan dikerjakan setelah Hari Raya Idulfitri adalah puasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_pai_s2_sas_013",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "easy",
       "prompt": "Puasa sunah Ayyamul Bidh dilaksanakan pada setiap bulan Hijriah tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_pai_s2_sas_014",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "easy",
       "prompt": "Puasa sunah Asyura dikerjakan pada bulan Muharam tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_pai_s2_sas_015",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "medium",
       "prompt": "Berikut ini adalah hari yang diharamkan untuk berpuasa dalam Islam, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_pai_s2_sas_016",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "medium",
       "prompt": "Puasa sunah yang dikerjakan secara selang-seling (sehari puasa, sehari tidak) disebut puasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_pai_s2_sas_017",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "easy",
       "prompt": "Salah satu hikmah membiasakan diri berpuasa sunah sejak kecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_pai_s2_sas_018",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "medium",
       "prompt": "Sahabat yang menjabat sebagai Khalifah ketiga dalam urutan Khulafaurrasyidin adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_pai_s2_sas_019",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "medium",
       "prompt": "Gelar \"Dzun Nurain\" yang diberikan kepada Utsman bin Affan memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_pai_s2_sas_020",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "hard",
       "prompt": "Jasa besar Khalifah Utsman bin Affan yang manfaatnya terus dirasakan umat Islam hingga hari ini adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_pai_s2_sas_021",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "easy",
       "prompt": "Sifat terpuji Utsman bin Affan yang sangat terkenal hingga ia menyumbangkan sumur Raumah untuk warga Madinah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_pai_s2_sas_022",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "hard",
       "prompt": "Pada masa pemerintahan Khalifah Utsman bin Affan, juga dibentuk armada pertahanan laut Islam yang pertama karena wilayah Islam sudah meluas hingga ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_pai_s2_sas_023",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "easy",
       "prompt": "Khalifah keempat dalam Khulafaurrasyidin yang sekaligus menjadi sepupu dan menantu Nabi Muhammad saw. adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_pai_s2_sas_024",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "easy",
       "prompt": "Julukan \"Babul Ilmi\" yang disematkan kepada Ali bin Abi Thalib berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_pai_s2_sas_025",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "hard",
       "prompt": "Keberanian Ali bin Abi Thalib saat peristiwa hijrah Nabi Muhammad saw. ke Madinah ditunjukkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_pai_s2_sas_026",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "hard",
       "prompt": "Pada masa Khalifah Ali bin Abi Thalib, perkembangan ilmu tata bahasa Arab (Nahwu) mulai dirintis melalui perintah beliau kepada ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_pai_s2_sas_027",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "hard",
       "prompt": "Teladan yang paling tepat diterapkan seorang pelajar dari kisah Ali bin Abi Thalib adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_pai_s2_sas_028",
       "topic": "Mengamalkan Puasa Sunah",
+      "difficulty": "medium",
       "prompt": "Puasa sunah yang rutin dikerjakan Rasulullah saw. dua kali dalam seminggu karena pada hari tersebut amal manusia diangkat adalah puasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_pai_s2_sas_029",
       "topic": "Meneladani Utsman bin Affan dan Ali bin Abi Thalib",
+      "difficulty": "medium",
       "prompt": "Wujud keteladanan siswa SD terhadap sifat dermawan Utsman bin Affan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_pai_s2_sas_030",
       "topic": "Peduli Lingkungan",
+      "difficulty": "hard",
       "prompt": "Mengucapkan syukur atas keindahan alam Kabupaten Bantul dan DIY serta ikut menjaganya agar tetap lestari merupakan cerminan sikap ...",
       "image_ref": null,
       "image_alt": null,

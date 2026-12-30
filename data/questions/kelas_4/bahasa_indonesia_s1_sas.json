@@ -20,6 +20,7 @@
     {
       "id": "k4_bind_s1_sas_001",
       "topic": "Majas Personifikasi",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang mengandung majas personifikasi (benda mati seolah-olah hidup) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bind_s1_sas_002",
       "topic": "Kalimat Efektif",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Para siswa-siswa sedang berkumpul di lapangan upacara.\" tidak efektif. Perbaikan yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bind_s1_sas_003",
       "topic": "Wawancara Sederhana",
+      "difficulty": "easy",
       "prompt": "Orang yang bertugas mengajukan pertanyaan dalam sebuah kegiatan wawancara disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bind_s1_sas_004",
       "topic": "Pertanyaan Wawancara (ADIKSIMBA)",
+      "difficulty": "easy",
       "prompt": "Kata tanya yang tepat untuk menanyakan cara atau proses pembuatan gerabah di Kasongan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bind_s1_sas_005",
       "topic": "Arah Mata Angin",
+      "difficulty": "medium",
       "prompt": "Jika pada pagi hari kamu berdiri menghadap ke arah matahari terbit (timur), maka arah di sebelah kananmu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bind_s1_sas_006",
       "topic": "Teks Petunjuk Arah",
+      "difficulty": "medium",
       "prompt": "Dari rumah, Rani berjalan lurus ke utara melewati toko buku. Di pertigaan, ia belok ke kiri menuju sekolah. Jika arah utara ada di depan Rani, maka sekolah terletak di sebelah ... pertigaan.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bind_s1_sas_007",
       "topic": "Awalan me-",
+      "difficulty": "easy",
       "prompt": "Bentuk yang benar dari penggabungan awalan \"me-\" dengan kata dasar \"kunci\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bind_s1_sas_008",
       "topic": "Kalimat Majemuk Sebab-Akibat",
+      "difficulty": "hard",
       "prompt": "Doni tidak masuk sekolah hari ini ... badannya sedang demam. Konjungsi yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bind_s1_sas_009",
       "topic": "Tanda Baca Tanya dan Seru",
+      "difficulty": "easy",
       "prompt": "Kalimat perintah yang menggunakan tanda baca dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bind_s1_sas_010",
       "topic": "Menentukan Ide Pokok",
+      "difficulty": "hard",
       "prompt": "Bacalah teks berikut!\n\"Olahraga teratur membuat tubuh menjadi bugar dan tidak mudah sakit. Berjalan kaki, bersepeda, atau bermain bulu tangkis dapat melancarkan peredaran darah. Selain itu, olahraga juga membuat pikiran menjadi lebih segar.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bind_s1_sas_011",
       "topic": "Teks Narasi",
+      "difficulty": "medium",
       "prompt": "Tokoh utama dalam cerita yang memiliki sifat baik hati dan sering menolong disebut tokoh ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bind_s1_sas_012",
       "topic": "Homonim",
+      "difficulty": "hard",
       "prompt": "Kalimat \"Paman menyimpan uangnya di bank.\" dan \"Raka duduk di bangku taman.\" tidak memakai homonim. Pasangan kata di bawah ini yang merupakan homonim adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bind_s1_sas_013",
       "topic": "Kalimat Transitif",
+      "difficulty": "medium",
       "prompt": "Ubahlah kalimat aktif \"Ibu memasak sayur bayam.\" — kata \"memasak\" pada kalimat tersebut membutuhkan objek karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bind_s1_sas_014",
       "topic": "Menuliskan Laporan Hasil Wawancara",
+      "difficulty": "easy",
       "prompt": "Bagian dalam laporan hasil wawancara yang berisi daftar pertanyaan beserta jawaban narasumber disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bind_s1_sas_015",
       "topic": "Kalimat Persuasif",
+      "difficulty": "medium",
       "prompt": "Kalimat yang bertujuan mengajak pembaca untuk melakukan sesuatu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bind_s1_sas_016",
       "topic": "Awalan ber- dan Peluluhan",
+      "difficulty": "easy",
       "prompt": "Penggabungan awalan \"ber-\" dengan kata dasar \"ajar\" yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bind_s1_sas_017",
       "topic": "Penggunaan Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan gelar atau sapaan dalam kalimat berikut yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bind_s1_sas_018",
       "topic": "Makna Kosakata",
+      "difficulty": "medium",
       "prompt": "Kain tradisional khas Yogyakarta yang dibuat dengan cara menuliskan malam (lilin) menggunakan canting disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bind_s1_sas_019",
       "topic": "Kalimat Utama di Akhir",
+      "difficulty": "medium",
       "prompt": "Paragraf yang kalimat utamanya terletak di bagian akhir paragraf disebut paragraf ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bind_s1_sas_020",
       "topic": "Tanda Hubung",
+      "difficulty": "easy",
       "prompt": "Penggunaan tanda hubung (-) yang tepat terdapat pada kata ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bind_s1_sas_021",
       "topic": "Menyimpulkan Isi Poster",
+      "difficulty": "hard",
       "prompt": "Sebuah poster bertuliskan \"Hemat Air, Selamatkan Masa Depan\" disertai gambar keran air yang ditutup rapat. Tujuan utama poster tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bind_s1_sas_022",
       "topic": "Etika Wawancara",
+      "difficulty": "medium",
       "prompt": "Sikap yang baik ketika narasumber sedang menjawab pertanyaan wawancara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bind_s1_sas_023",
       "topic": "Latar Cerita",
+      "difficulty": "hard",
       "prompt": "\"Pagi itu, embun masih menempel di ujung daun teh. Udara terasa sejuk sekali di lereng bukit.\" Kutipan cerita tersebut menggambarkan latar ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bind_s1_sas_024",
       "topic": "Preposisi di",
+      "difficulty": "medium",
       "prompt": "Penulisan kata depan \"di\" yang BENAR terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bind_s1_sas_025",
       "topic": "Kalimat Rumpang",
+      "difficulty": "hard",
       "prompt": "Sebelum menyeberang jalan raya, sebaiknya kita menoleh ke kanan dan ke kiri untuk ... kendaraan yang melaju. Kata yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -1,0 +1,1048 @@
+{
+  "schema_version": 4,
+  "title": "Dialog Bercabang NPC SD Negeri Cimpon & Dusun Cimpon",
+  "start_nodes": {
+    "kepala_sekolah": "kepsek_root",
+    "guru_kelas": "guru_root",
+    "ibu_kantin": "kantin_root",
+    "petugas_perpus": "perpus_root",
+    "pembina_pramuka": "pramuka_root",
+    "guru_olahraga": "pjok_root",
+    "penjaga_masjid": "masjid_root",
+    "mandor_proyek": "mandor_root",
+    "pemilik_nana_pancing": "nana_root",
+    "penjaga_sekolah": "penjaga_root"
+  },
+  "nodes": [
+    {
+      "id": "kepsek_root",
+      "npcId": "kepala_sekolah",
+      "speaker": "Kepala Sekolah",
+      "javaGreeting": "Sugeng enjang, Le/Nduk!",
+      "text": "Selamat datang di SD Negeri Cimpon. Apa yang ingin kamu lakukan hari ini?",
+      "choices": [
+        {
+          "id": "kepsek_c1",
+          "text": "Saya siap mengikuti upacara dan belajar dengan rajin!",
+          "nextNodeId": "kepsek_semangat",
+          "action": "quest_talk",
+          "actionArg": "kepala_sekolah"
+        },
+        {
+          "id": "kepsek_c2",
+          "text": "Boleh ceritakan tentang Duel Kuis dan Turnamen sekolah?",
+          "nextNodeId": "kepsek_kompetisi",
+          "action": "none"
+        },
+        {
+          "id": "kepsek_c3",
+          "text": "Saya mau coba kuis kecil tentang SDN Cimpon!",
+          "nextNodeId": "kepsek_trivia",
+          "action": "none"
+        },
+        {
+          "id": "kepsek_c4",
+          "text": "Matur nuwun, saya pamit menuju ruang kelas dulu.",
+          "nextNodeId": "kepsek_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kepsek_semangat",
+      "npcId": "kepala_sekolah",
+      "speaker": "Kepala Sekolah",
+      "javaGreeting": "Bagus tenan, Nduk/Le!",
+      "text": "Baris yang rapi saat upacara di halaman depan, ya. Jangan lupa seragam Merah Putih bersih dan sapa bapak ibu guru dengan sopan.",
+      "choices": [
+        {
+          "id": "kepsek_s1",
+          "text": "Saya mau rapikan seragam di lemari dulu.",
+          "nextNodeId": "kepsek_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "kepsek_s2",
+          "text": "Sekalian saya coba tebak-tebakan SDN Cimpon!",
+          "nextNodeId": "kepsek_trivia",
+          "action": "none"
+        },
+        {
+          "id": "kepsek_s3",
+          "text": "Nggeh, siap melaksanakan pesan Bapak/Ibu!",
+          "nextNodeId": "kepsek_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kepsek_kompetisi",
+      "npcId": "kepala_sekolah",
+      "speaker": "Kepala Sekolah",
+      "javaGreeting": "Semangat sportivitas, ya!",
+      "text": "Di SDN Cimpon ada Duel Kuis bersama teman dan Turnamen Kuis sekolah. Kalah atau menang tetap tersenyum dan saling menghargai.",
+      "choices": [
+        {
+          "id": "kepsek_k1",
+          "text": "Monggo buka menu Duel Kuis!",
+          "nextNodeId": "kepsek_tutup",
+          "action": "open_duel"
+        },
+        {
+          "id": "kepsek_k2",
+          "text": "Saya ingin lihat Turnamen Kuis sekolah!",
+          "nextNodeId": "kepsek_tutup",
+          "action": "open_tournament"
+        },
+        {
+          "id": "kepsek_k3",
+          "text": "Nanti saja, saya mau tanya hal lain dulu.",
+          "nextNodeId": "kepsek_root",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kepsek_trivia",
+      "npcId": "kepala_sekolah",
+      "speaker": "Kepala Sekolah",
+      "javaGreeting": "Coba jawab dengan teliti!",
+      "text": "Tebak-tebakan ringan: berapa nomor NPSN SD Negeri Cimpon kita?",
+      "choices": [
+        {
+          "id": "kepsek_t1",
+          "text": "20400659",
+          "nextNodeId": "kepsek_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_cimpon_1"
+        },
+        {
+          "id": "kepsek_t2",
+          "text": "10203040",
+          "nextNodeId": "kepsek_semangat",
+          "action": "none"
+        },
+        {
+          "id": "kepsek_t3",
+          "text": "Saya kembali dulu untuk belajar lagi.",
+          "nextNodeId": "kepsek_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kepsek_tutup",
+      "npcId": "kepala_sekolah",
+      "speaker": "Kepala Sekolah",
+      "javaGreeting": "Matur nuwun, Le/Nduk!",
+      "text": "Semoga harimu menyenangkan dan ilmu yang dipelajari membawa kebaikan. Selamat belajar di SD Negeri Cimpon!",
+      "choices": [
+        {
+          "id": "kepsek_x1",
+          "text": "Nggeh, matur nuwun. Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "guru_root",
+      "npcId": "guru_kelas",
+      "speaker": "Guru Kelas",
+      "javaGreeting": "Sugeng enjang, anak-anak!",
+      "text": "Sudah siap belajar hari ini? Mau berlatih soal STS, SAS, atau mengulang materi pelajaran?",
+      "choices": [
+        {
+          "id": "guru_c1",
+          "text": "Nggeh, minta tips belajar agar nilai ujian bagus!",
+          "nextNodeId": "guru_tips",
+          "action": "quest_talk",
+          "actionArg": "guru_kelas"
+        },
+        {
+          "id": "guru_c2",
+          "text": "Saya mau coba tebak-tebakan Bahasa Jawa, Bu/Pak!",
+          "nextNodeId": "guru_trivia",
+          "action": "none"
+        },
+        {
+          "id": "guru_c3",
+          "text": "Saya mau uji kecepatan lewat Duel Kuis!",
+          "nextNodeId": "guru_tutup",
+          "action": "open_duel"
+        },
+        {
+          "id": "guru_c4",
+          "text": "Pamit dulu, mau baca buku sebentar.",
+          "nextNodeId": "guru_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "guru_tips",
+      "npcId": "guru_kelas",
+      "speaker": "Guru Kelas",
+      "javaGreeting": "Sregep sinau, ya!",
+      "text": "Baca soal pelan-pelan sampai habis, kerjakan yang mudah dulu, lalu periksa kembali jawabanmu. Latihan rutin lebih baik daripada belajar terburu-buru.",
+      "choices": [
+        {
+          "id": "guru_s1",
+          "text": "Siap! Saya mau coba Duel Kuis bersama teman.",
+          "nextNodeId": "guru_tutup",
+          "action": "open_duel"
+        },
+        {
+          "id": "guru_s2",
+          "text": "Saya mau mampir Perpustakaan Tunas Ilmu dulu.",
+          "nextNodeId": "guru_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "guru_s3",
+          "text": "Matur nuwun atas tipsnya, Bu/Pak!",
+          "nextNodeId": "guru_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "guru_trivia",
+      "npcId": "guru_kelas",
+      "speaker": "Guru Kelas",
+      "javaGreeting": "Ayo belajar unggah-ungguh!",
+      "text": "Apa arti sapaan sopan 'Sugeng enjang' dalam Bahasa Jawa?",
+      "choices": [
+        {
+          "id": "guru_t1",
+          "text": "Selamat pagi",
+          "nextNodeId": "guru_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_jawa_2"
+        },
+        {
+          "id": "guru_t2",
+          "text": "Selamat malam",
+          "nextNodeId": "guru_tips",
+          "action": "none"
+        },
+        {
+          "id": "guru_t3",
+          "text": "Saya pelajari lagi nanti, ya.",
+          "nextNodeId": "guru_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "guru_tutup",
+      "npcId": "guru_kelas",
+      "speaker": "Guru Kelas",
+      "javaGreeting": "Tetap semangat, ya!",
+      "text": "Jangan takut bertanya kalau ada pelajaran yang belum jelas. Semoga sukses di setiap simulasi ujian!",
+      "choices": [
+        {
+          "id": "guru_x1",
+          "text": "Nggeh, matur nuwun, Bu/Pak Guru!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kantin_root",
+      "npcId": "ibu_kantin",
+      "speaker": "Ibu Kantin",
+      "javaGreeting": "Sugeng siang, monggo pinarak!",
+      "text": "Sudah jam istirahat, ya? Monggo pilih jajanan sehat untuk mengisi tenaga sebelum belajar lagi.",
+      "choices": [
+        {
+          "id": "kantin_c1",
+          "text": "Sugeng siang, Bu, badhe tumbas jajanan sehat!",
+          "nextNodeId": "kantin_menu",
+          "action": "quest_talk",
+          "actionArg": "ibu_kantin"
+        },
+        {
+          "id": "kantin_c2",
+          "text": "Langsung buka daftar menu kantin, Bu!",
+          "nextNodeId": "kantin_tutup",
+          "action": "open_canteen"
+        },
+        {
+          "id": "kantin_c3",
+          "text": "Bu, bagaimana cara memilih jajan yang sehat?",
+          "nextNodeId": "kantin_sehat",
+          "action": "none"
+        },
+        {
+          "id": "kantin_c4",
+          "text": "Matur nuwun, Bu, saya masih kenyang.",
+          "nextNodeId": "kantin_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kantin_menu",
+      "npcId": "ibu_kantin",
+      "speaker": "Ibu Kantin",
+      "javaGreeting": "Alus tenan basamu, Le/Nduk!",
+      "text": "Ibu senang sekali kalau siswa menyapa dengan sopan. Di sini semua jajanan dihitung dengan koin belajarmu, dan jangan lupa antre dengan tertib.",
+      "choices": [
+        {
+          "id": "kantin_m1",
+          "text": "Monggo buka menu kantin sekarang!",
+          "nextNodeId": "kantin_tutup",
+          "action": "open_canteen"
+        },
+        {
+          "id": "kantin_m2",
+          "text": "Saya mau dengar tips jajanan sehat dulu.",
+          "nextNodeId": "kantin_sehat",
+          "action": "none"
+        },
+        {
+          "id": "kantin_m3",
+          "text": "Matur nuwun, Bu, nanti saya mampir lagi.",
+          "nextNodeId": "kantin_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kantin_sehat",
+      "npcId": "ibu_kantin",
+      "speaker": "Ibu Kantin",
+      "javaGreeting": "Pinter njaga kesehatan!",
+      "text": "Pilih makanan yang bersih, tertutup rapi, dan jangan lupa minum air putih. Bungkus jajanan langsung dibuang ke tempat sampah, nggeh.",
+      "choices": [
+        {
+          "id": "kantin_s1",
+          "text": "Siap, Bu! Sekarang saya mau lihat menu kantin.",
+          "nextNodeId": "kantin_tutup",
+          "action": "open_canteen"
+        },
+        {
+          "id": "kantin_s2",
+          "text": "Nggeh, matur nuwun pesannya, Bu!",
+          "nextNodeId": "kantin_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "kantin_tutup",
+      "npcId": "ibu_kantin",
+      "speaker": "Ibu Kantin",
+      "javaGreeting": "Matur nuwun sampun mampir!",
+      "text": "Selamat menikmati istirahatnya. Kalau bel masuk berbunyi, segera kembali ke kelas dengan tertib, ya!",
+      "choices": [
+        {
+          "id": "kantin_x1",
+          "text": "Nggeh, Bu. Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "perpus_root",
+      "npcId": "petugas_perpus",
+      "speaker": "Petugas Perpustakaan Tunas Ilmu",
+      "javaGreeting": "Sugeng rawuh di Perpustakaan Tunas Ilmu!",
+      "text": "Di sini banyak cerita rakyat, buku pelajaran, dan bacaan alam. Mau membaca buku apa hari ini?",
+      "choices": [
+        {
+          "id": "perpus_c1",
+          "text": "Boleh kenalkan koleksi buku di sini?",
+          "nextNodeId": "perpus_koleksi",
+          "action": "quest_talk",
+          "actionArg": "petugas_perpus"
+        },
+        {
+          "id": "perpus_c2",
+          "text": "Monggo buka rak buku perpustakaan!",
+          "nextNodeId": "perpus_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "perpus_c3",
+          "text": "Ada kuis literasi kecil untuk saya?",
+          "nextNodeId": "perpus_trivia",
+          "action": "none"
+        },
+        {
+          "id": "perpus_c4",
+          "text": "Matur nuwun, saya pamit dulu.",
+          "nextNodeId": "perpus_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "perpus_koleksi",
+      "npcId": "petugas_perpus",
+      "speaker": "Petugas Perpustakaan Tunas Ilmu",
+      "javaGreeting": "Ilmu itu cahayane urip!",
+      "text": "Ada buku Matematika, IPAS, Bahasa Indonesia, Bahasa Jawa, PAI, hingga dongeng Nusantara. Bicara pelan di ruang baca dan kembalikan buku ke raknya, ya.",
+      "choices": [
+        {
+          "id": "perpus_k1",
+          "text": "Saya mau langsung pilih buku untuk dibaca!",
+          "nextNodeId": "perpus_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "perpus_k2",
+          "text": "Coba kuis literasinya sekarang, ah!",
+          "nextNodeId": "perpus_trivia",
+          "action": "none"
+        },
+        {
+          "id": "perpus_k3",
+          "text": "Nggeh, matur nuwun informasinya.",
+          "nextNodeId": "perpus_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "perpus_trivia",
+      "npcId": "petugas_perpus",
+      "speaker": "Petugas Perpustakaan Tunas Ilmu",
+      "javaGreeting": "Yuk tes daya ingatmu!",
+      "text": "Apa nama perpustakaan di SD Negeri Cimpon kita?",
+      "choices": [
+        {
+          "id": "perpus_t1",
+          "text": "Perpustakaan Tunas Ilmu",
+          "nextNodeId": "perpus_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_literasi_3"
+        },
+        {
+          "id": "perpus_t2",
+          "text": "Perpustakaan Bintang Laut",
+          "nextNodeId": "perpus_koleksi",
+          "action": "none"
+        },
+        {
+          "id": "perpus_t3",
+          "text": "Saya baca rak buku dulu saja.",
+          "nextNodeId": "perpus_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "perpus_tutup",
+      "npcId": "petugas_perpus",
+      "speaker": "Petugas Perpustakaan Tunas Ilmu",
+      "javaGreeting": "Matur nuwun sampun tindak mriki!",
+      "text": "Satu buku setiap hari membuat wawasanmu makin luas. Monggo pinarak lagi kapan saja saat waktu istirahat!",
+      "choices": [
+        {
+          "id": "perpus_x1",
+          "text": "Siap, matur nuwun. Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pramuka_root",
+      "npcId": "pembina_pramuka",
+      "speaker": "Pembina Pramuka",
+      "javaGreeting": "Salam Pramuka! Sugeng sonten!",
+      "text": "Halaman SDN Cimpon siap dipakai latihan Pramuka. Latihan ini melatih kekompakan, kemandirian, dan gotong royong.",
+      "choices": [
+        {
+          "id": "pramuka_c1",
+          "text": "Salam Pramuka! Apa saja nilai yang kita latih hari ini?",
+          "nextNodeId": "pramuka_latihan",
+          "action": "quest_talk",
+          "actionArg": "pembina_pramuka"
+        },
+        {
+          "id": "pramuka_c2",
+          "text": "Saya mau ganti ke seragam Pramuka dulu!",
+          "nextNodeId": "pramuka_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "pramuka_c3",
+          "text": "Tantang saya dengan tebak-tebakan Pramuka!",
+          "nextNodeId": "pramuka_trivia",
+          "action": "none"
+        },
+        {
+          "id": "pramuka_c4",
+          "text": "Matur nuwun, saya pamit sebentar.",
+          "nextNodeId": "pramuka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pramuka_latihan",
+      "npcId": "pembina_pramuka",
+      "speaker": "Pembina Pramuka",
+      "javaGreeting": "Mantap, calon pemimpin bangsa!",
+      "text": "Anggota Pramuka selalu jujur, disiplin, saling menolong, dan menjaga kebersihan Dusun Cimpon. Jangan lupa kenakan seragam Pramuka saat jadwal latihan!",
+      "choices": [
+        {
+          "id": "pramuka_l1",
+          "text": "Siap baris dengan seragam Pramuka lengkap!",
+          "nextNodeId": "pramuka_trivia",
+          "action": "none",
+          "requireUniformId": "pramuka"
+        },
+        {
+          "id": "pramuka_l2",
+          "text": "Buka lemari untuk memilih seragam Pramuka.",
+          "nextNodeId": "pramuka_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "pramuka_l3",
+          "text": "Saya coba kuis Pramuka sekarang!",
+          "nextNodeId": "pramuka_trivia",
+          "action": "none"
+        },
+        {
+          "id": "pramuka_l4",
+          "text": "Nggeh, matur nuwun arahannya, Kak!",
+          "nextNodeId": "pramuka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pramuka_trivia",
+      "npcId": "pembina_pramuka",
+      "speaker": "Pembina Pramuka",
+      "javaGreeting": "Siap sedia menjawab!",
+      "text": "Berapa jumlah butir kode kehormatan Dasa Darma Pramuka?",
+      "choices": [
+        {
+          "id": "pramuka_t1",
+          "text": "10 butir",
+          "nextNodeId": "pramuka_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_pramuka_4"
+        },
+        {
+          "id": "pramuka_t2",
+          "text": "5 butir",
+          "nextNodeId": "pramuka_latihan",
+          "action": "none"
+        },
+        {
+          "id": "pramuka_t3",
+          "text": "Nanti saya pelajari lagi di buku saku.",
+          "nextNodeId": "pramuka_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pramuka_tutup",
+      "npcId": "pembina_pramuka",
+      "speaker": "Pembina Pramuka",
+      "javaGreeting": "Matur nuwun, Salam Pramuka!",
+      "text": "Tetap jadi anak yang tangguh, ramah, dan rajin belajar. Sampai bertemu di lapangan latihan berikutnya!",
+      "choices": [
+        {
+          "id": "pramuka_x1",
+          "text": "Salam Pramuka! Sampai jumpa, Kak!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pjok_root",
+      "npcId": "guru_olahraga",
+      "speaker": "Guru PJOK / Olahraga",
+      "javaGreeting": "Sugeng enjang, tetap bugar!",
+      "text": "Sebelum olahraga di halaman sekolah, tubuh harus pemanasan dulu supaya tidak kram atau cedera.",
+      "choices": [
+        {
+          "id": "pjok_c1",
+          "text": "Apa tips pemanasan yang benar, Pak/Bu?",
+          "nextNodeId": "pjok_pemanasan",
+          "action": "quest_talk",
+          "actionArg": "guru_olahraga"
+        },
+        {
+          "id": "pjok_c2",
+          "text": "Buka lemari untuk pakai seragam olahraga!",
+          "nextNodeId": "pjok_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "pjok_c3",
+          "text": "Apa hubungannya olahraga dengan Turnamen Kuis?",
+          "nextNodeId": "pjok_turnamen",
+          "action": "none"
+        },
+        {
+          "id": "pjok_c4",
+          "text": "Matur nuwun, saya pamit dulu.",
+          "nextNodeId": "pjok_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pjok_pemanasan",
+      "npcId": "guru_olahraga",
+      "speaker": "Guru PJOK / Olahraga",
+      "javaGreeting": "Gerak pelan dulu, ya!",
+      "text": "Mulai dari peregangan kepala, bahu, tangan, pinggang, sampai kaki selama beberapa menit. Jangan lupa minum air setelah berkeringat.",
+      "choices": [
+        {
+          "id": "pjok_p1",
+          "text": "Saya sudah pakai seragam olahraga, siap lari kecil!",
+          "nextNodeId": "pjok_turnamen",
+          "action": "none",
+          "requireUniformId": "olahraga"
+        },
+        {
+          "id": "pjok_p2",
+          "text": "Saya mau ganti seragam olahraga dulu.",
+          "nextNodeId": "pjok_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "pjok_p3",
+          "text": "Nggeh, matur nuwun tipsnya!",
+          "nextNodeId": "pjok_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pjok_turnamen",
+      "npcId": "guru_olahraga",
+      "speaker": "Guru PJOK / Olahraga",
+      "javaGreeting": "Badan sehat, pikiran kuat!",
+      "text": "Tubuh yang bugar bikin kamu lebih fokus saat menjawab Duel Kuis maupun Turnamen Kuis sekolah. Yang penting tetap sportif!",
+      "choices": [
+        {
+          "id": "pjok_r1",
+          "text": "Ayo ikut Turnamen Kuis sekolah!",
+          "nextNodeId": "pjok_tutup",
+          "action": "open_tournament"
+        },
+        {
+          "id": "pjok_r2",
+          "text": "Saya coba Duel Kuis pemanasan dulu.",
+          "nextNodeId": "pjok_tutup",
+          "action": "open_duel"
+        },
+        {
+          "id": "pjok_r3",
+          "text": "Matur nuwun, saya siap latihan!",
+          "nextNodeId": "pjok_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "pjok_tutup",
+      "npcId": "guru_olahraga",
+      "speaker": "Guru PJOK / Olahraga",
+      "javaGreeting": "Jaga kesehatan selalu!",
+      "text": "Rajin bergerak, makan bergizi, dan tidur cukup. Selamat beraktivitas di SD Negeri Cimpon!",
+      "choices": [
+        {
+          "id": "pjok_x1",
+          "text": "Nggeh, matur nuwun, Pak/Bu!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "masjid_root",
+      "npcId": "penjaga_masjid",
+      "speaker": "Penjaga Masjid Darussalam",
+      "javaGreeting": "Assalamu'alaikum, sugeng rawuh!",
+      "text": "Selamat datang di Masjid Darussalam, Dusun Cimpon. Alhamdulillah kamu sudah berjalan sopan melewati Gang Masjid.",
+      "choices": [
+        {
+          "id": "masjid_c1",
+          "text": "Wa'alaikumussalam, apa pesan menjaga kebersihan masjid?",
+          "nextNodeId": "masjid_adab",
+          "action": "quest_talk",
+          "actionArg": "penjaga_masjid"
+        },
+        {
+          "id": "masjid_c2",
+          "text": "Saya mau coba kuis tentang daerah Dusun Cimpon!",
+          "nextNodeId": "masjid_trivia",
+          "action": "none"
+        },
+        {
+          "id": "masjid_c3",
+          "text": "Matur nuwun, saya pamit melanjutkan perjalanan.",
+          "nextNodeId": "masjid_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "masjid_adab",
+      "npcId": "penjaga_masjid",
+      "speaker": "Penjaga Masjid Darussalam",
+      "javaGreeting": "Nggeh, kebersihan itu penting!",
+      "text": "Sebelum shalat, berwudhulah dengan hemat air, rapikan sandal di halaman, dan jaga suara tetap tenang supaya semua jamaah bisa beribadah dengan khusyuk.",
+      "choices": [
+        {
+          "id": "masjid_a1",
+          "text": "Boleh lanjut tebak-tebakan tentang kabupaten kita?",
+          "nextNodeId": "masjid_trivia",
+          "action": "none"
+        },
+        {
+          "id": "masjid_a2",
+          "text": "Nggeh, matur nuwun nasihat baiknya!",
+          "nextNodeId": "masjid_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "masjid_trivia",
+      "npcId": "penjaga_masjid",
+      "speaker": "Penjaga Masjid Darussalam",
+      "javaGreeting": "Monggo ditebak pelan-pelan!",
+      "text": "Di kabupaten manakah SD Negeri Cimpon dan Dusun Cimpon berada?",
+      "choices": [
+        {
+          "id": "masjid_t1",
+          "text": "Kabupaten Bantul",
+          "nextNodeId": "masjid_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_bantul_5"
+        },
+        {
+          "id": "masjid_t2",
+          "text": "Kabupaten Bandung",
+          "nextNodeId": "masjid_adab",
+          "action": "none"
+        },
+        {
+          "id": "masjid_t3",
+          "text": "Saya tanya warga lagi nanti, ya.",
+          "nextNodeId": "masjid_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "masjid_tutup",
+      "npcId": "penjaga_masjid",
+      "speaker": "Penjaga Masjid Darussalam",
+      "javaGreeting": "Matur nuwun, ati-ati di jalan!",
+      "text": "Semoga ilmumu berkah dan hatimu selalu tenteram. Kalau lewat Jl. Samas Kretek, tetap berhati-hati melihat kiri dan kanan.",
+      "choices": [
+        {
+          "id": "masjid_x1",
+          "text": "Wa'alaikumussalam, matur nuwun!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "mandor_root",
+      "npcId": "mandor_proyek",
+      "speaker": "Mandor Proyek Toko Mbak Sati",
+      "javaGreeting": "Sugeng siang, Le/Nduk! Hati-hati, ya!",
+      "text": "Area Toko Mbak Sati ini masih sedang dalam pembangunan. Pagar seng proyek sengaja dipasang utuh karena 6 kios belum selesai dan segera hadir.",
+      "choices": [
+        {
+          "id": "mandor_c1",
+          "text": "Nggeh, Pak! Sampai mana pembangunan Toko Mbak Sati sekarang?",
+          "nextNodeId": "mandor_status",
+          "action": "quest_talk",
+          "actionArg": "mandor_proyek"
+        },
+        {
+          "id": "mandor_c2",
+          "text": "Apa aturan keselamatan di sekitar pagar seng proyek?",
+          "nextNodeId": "mandor_aman",
+          "action": "none"
+        },
+        {
+          "id": "mandor_c3",
+          "text": "Matur nuwun, saya hanya melihat dari luar pagar.",
+          "nextNodeId": "mandor_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "mandor_status",
+      "npcId": "mandor_proyek",
+      "speaker": "Mandor Proyek Toko Mbak Sati",
+      "javaGreeting": "Terima kasih sudah tertib!",
+      "text": "Sekarang baru tahap fondasi dan kolom beton setengah jadi. Semua 6 kios Toko Mbak Sati belum selesai dibangun dan masih dipagari seng proyek utuh, jadi belum buka untuk umum.",
+      "choices": [
+        {
+          "id": "mandor_s1",
+          "text": "Saya sudah meninjau area proyek dari luar pagar seng!",
+          "nextNodeId": "mandor_aman",
+          "action": "none",
+          "requireQuestId": "story_ch4_tinjau_toko_mbak_sati"
+        },
+        {
+          "id": "mandor_s2",
+          "text": "Boleh ingatkan aturan keselamatan di tepi jalan sini?",
+          "nextNodeId": "mandor_aman",
+          "action": "none"
+        },
+        {
+          "id": "mandor_s3",
+          "text": "Wah, semoga lancar pembangunannya! Pamit dulu, Pak.",
+          "nextNodeId": "mandor_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "mandor_aman",
+      "npcId": "mandor_proyek",
+      "speaker": "Mandor Proyek Toko Mbak Sati",
+      "javaGreeting": "Keselamatan nomor satu!",
+      "text": "Anak-anak wajib tetap di luar pagar seng proyek karena banyak material bangunan di dalam. Kalau menuju Nana Pancing di sebelah timur, berjalan rapi di tepi Jl. Samas Kretek.",
+      "choices": [
+        {
+          "id": "mandor_a1",
+          "text": "Saya mau tanya lagi soal status 6 kiosnya.",
+          "nextNodeId": "mandor_status",
+          "action": "none"
+        },
+        {
+          "id": "mandor_a2",
+          "text": "Nggeh, Pak! Saya akan patuh dan hati-hati.",
+          "nextNodeId": "mandor_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "mandor_tutup",
+      "npcId": "mandor_proyek",
+      "speaker": "Mandor Proyek Toko Mbak Sati",
+      "javaGreeting": "Matur nuwun, Le/Nduk!",
+      "text": "Nanti kalau 6 kios Toko Mbak Sati sudah selesai dibangun, warga pasti dikabari. Sekarang tetap jaga jarak aman dari pagar seng proyek, nggeh!",
+      "choices": [
+        {
+          "id": "mandor_x1",
+          "text": "Siap, Pak Mandor. Matur nuwun!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nana_root",
+      "npcId": "pemilik_nana_pancing",
+      "speaker": "Pemilik Nana Pancing",
+      "javaGreeting": "Sugeng rawuh, monggo pinarak!",
+      "text": "Ini kios Nana Pancing di tepi utara Jl. Samas Kretek. Kamu sedang jalan-jalan keliling Dusun Cimpon, ya?",
+      "choices": [
+        {
+          "id": "nana_c1",
+          "text": "Nggeh! Boleh cerita soal memancing dan kesabaran?",
+          "nextNodeId": "nana_cerita",
+          "action": "quest_talk",
+          "actionArg": "pemilik_nana_pancing"
+        },
+        {
+          "id": "nana_c2",
+          "text": "Ada tebak-tebakan tentang jalan di depan kios ini?",
+          "nextNodeId": "nana_trivia",
+          "action": "none"
+        },
+        {
+          "id": "nana_c3",
+          "text": "Matur nuwun, saya pamit pulang ke arah sekolah.",
+          "nextNodeId": "nana_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nana_cerita",
+      "npcId": "pemilik_nana_pancing",
+      "speaker": "Pemilik Nana Pancing",
+      "javaGreeting": "Sabar itu kuncine, Le/Nduk!",
+      "text": "Memancing itu mirip belajar untuk ujian: butuh tenang, fokus, dan tidak terburu-buru. Di sebelah barat kita juga terlihat pagar seng proyek Toko Mbak Sati yang masih dalam pembangunan dan belum selesai.",
+      "choices": [
+        {
+          "id": "nana_s1",
+          "text": "Saya coba kuis nama jalan di depan Nana Pancing!",
+          "nextNodeId": "nana_trivia",
+          "action": "none"
+        },
+        {
+          "id": "nana_s2",
+          "text": "Sekarang saya siap ikut Turnamen Kuis sekolah!",
+          "nextNodeId": "nana_tutup",
+          "action": "open_tournament"
+        },
+        {
+          "id": "nana_s3",
+          "text": "Matur nuwun ceritanya yang seru!",
+          "nextNodeId": "nana_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nana_trivia",
+      "npcId": "pemilik_nana_pancing",
+      "speaker": "Pemilik Nana Pancing",
+      "javaGreeting": "Ayo tebak dengan benar!",
+      "text": "Apa nama jalan raya 2 lajur di depan Nana Pancing dan proyek Toko Mbak Sati?",
+      "choices": [
+        {
+          "id": "nana_t1",
+          "text": "Jl. Samas Kretek",
+          "nextNodeId": "nana_tutup",
+          "action": "trivia_reward",
+          "actionArg": "trivia_samas_6"
+        },
+        {
+          "id": "nana_t2",
+          "text": "Jl. Malioboro Barat",
+          "nextNodeId": "nana_cerita",
+          "action": "none"
+        },
+        {
+          "id": "nana_t3",
+          "text": "Saya lihat papan namanya dulu, ya.",
+          "nextNodeId": "nana_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "nana_tutup",
+      "npcId": "pemilik_nana_pancing",
+      "speaker": "Pemilik Nana Pancing",
+      "javaGreeting": "Matur nuwun sampun mampir!",
+      "text": "Hati-hati menyusuri jalan pulang ke SD Negeri Cimpon. Semoga kamu berhasil menjadi kebanggaan Dusun Cimpon!",
+      "choices": [
+        {
+          "id": "nana_x1",
+          "text": "Nggeh, matur nuwun. Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_root",
+      "npcId": "penjaga_sekolah",
+      "speaker": "Pak Penjaga SDN Cimpon",
+      "javaGreeting": "Sugeng enjang, Le/Nduk!",
+      "text": "Halaman dan taman sekolah baru saja disapu bersih. Monggo tetap jaga kebersihan SD Negeri Cimpon bersama-sama, ya!",
+      "choices": [
+        {
+          "id": "penjaga_c1",
+          "text": "Siap, Pak! Apa yang bisa saya bantu untuk menjaga sekolah?",
+          "nextNodeId": "penjaga_kebersihan",
+          "action": "quest_talk",
+          "actionArg": "penjaga_sekolah"
+        },
+        {
+          "id": "penjaga_c2",
+          "text": "Pak, ada tips merawat seragam agar selalu rapi?",
+          "nextNodeId": "penjaga_tips",
+          "action": "none"
+        },
+        {
+          "id": "penjaga_c3",
+          "text": "Matur nuwun, Pak. Saya mau lanjut kegiatan dulu.",
+          "nextNodeId": "penjaga_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_kebersihan",
+      "npcId": "penjaga_sekolah",
+      "speaker": "Pak Penjaga SDN Cimpon",
+      "javaGreeting": "Warga sekolah yang rukun!",
+      "text": "Cukup buang sampah pada tempatnya, jangan menginjak tanaman di tepi halaman, dan rapikan bangku setelah selesai ujian. Sekolah bersih bikin belajar makin nyaman.",
+      "choices": [
+        {
+          "id": "penjaga_k1",
+          "text": "Boleh sekalian tips merawat seragam sekolah, Pak?",
+          "nextNodeId": "penjaga_tips",
+          "action": "none"
+        },
+        {
+          "id": "penjaga_k2",
+          "text": "Saya mau istirahat sebentar di kantin sekolah.",
+          "nextNodeId": "penjaga_tutup",
+          "action": "open_canteen"
+        },
+        {
+          "id": "penjaga_k3",
+          "text": "Nggeh, Pak! Siap menjaga kebersihan.",
+          "nextNodeId": "penjaga_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_tips",
+      "npcId": "penjaga_sekolah",
+      "speaker": "Pak Penjaga SDN Cimpon",
+      "javaGreeting": "Rapi itu tanda disiplin!",
+      "text": "Gantung seragam Merah Putih, Pramuka, Batik Bantul, dan Olahraga dengan rapi di lemari supaya tidak kusut saat upacara atau pelajaran.",
+      "choices": [
+        {
+          "id": "penjaga_t1",
+          "text": "Monggo buka lemari seragam saya!",
+          "nextNodeId": "penjaga_tutup",
+          "action": "open_wardrobe"
+        },
+        {
+          "id": "penjaga_t2",
+          "text": "Sekalian saya mau mampir Perpustakaan Tunas Ilmu.",
+          "nextNodeId": "penjaga_tutup",
+          "action": "open_library"
+        },
+        {
+          "id": "penjaga_t3",
+          "text": "Matur nuwun pesannya, Pak Penjaga!",
+          "nextNodeId": "penjaga_tutup",
+          "action": "none"
+        }
+      ]
+    },
+    {
+      "id": "penjaga_tutup",
+      "npcId": "penjaga_sekolah",
+      "speaker": "Pak Penjaga SDN Cimpon",
+      "javaGreeting": "Matur nuwun, selamat belajar!",
+      "text": "Kalau ada lampu padam atau pintu gerbang yang perlu dicek, langsung kabari Bapak, nggeh. Tetap semangat belajar!",
+      "choices": [
+        {
+          "id": "penjaga_x1",
+          "text": "Nggeh, matur nuwun, Pak! Sampai jumpa!",
+          "nextNodeId": null,
+          "action": "none"
+        }
+      ]
+    }
+  ]
+}

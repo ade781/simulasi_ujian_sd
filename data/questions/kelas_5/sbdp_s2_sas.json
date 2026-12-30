@@ -20,10 +20,16 @@
     {
       "id": "k5_sbdp_s2_sas_001",
       "topic": "Seni Rupa - Menggambar Ekspresif",
+      "difficulty": "hard",
       "prompt": "Teknik menggambar yang menggunakan bahan basah seperti cat air atau cat poster disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Basah", "Kering", "Arsir pensil", "Gosok krayon"],
+      "options": [
+        "Basah",
+        "Kering",
+        "Arsir pensil",
+        "Gosok krayon"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Teknik basah memanfaatkan pengencer air atau minyak, seperti cat air, cat akrilik, atau tinta.",
@@ -32,10 +38,16 @@
     {
       "id": "k5_sbdp_s2_sas_002",
       "topic": "Seni Rupa - Menggambar Ekspresif",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang merupakan alat pewarna untuk teknik kering adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Cat air", "Pensil warna dan krayon", "Cat minyak", "Tinta bak cair"],
+      "options": [
+        "Cat air",
+        "Pensil warna dan krayon",
+        "Cat minyak",
+        "Tinta bak cair"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pensil warna, krayon, spidol, dan pastel digunakan tanpa pengencer sehingga termasuk teknik kering.",
@@ -44,10 +56,16 @@
     {
       "id": "k5_sbdp_s2_sas_003",
       "topic": "Seni Rupa - Daur Ulang",
+      "difficulty": "medium",
       "prompt": "Memanfaatkan botol plastik bekas menjadi pot tanaman hias adalah contoh penerapan prinsip ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Reduce", "Replace", "Reuse / Recycle (daur ulang kreatif)", "Burn"],
+      "options": [
+        "Reduce",
+        "Replace",
+        "Reuse / Recycle (daur ulang kreatif)",
+        "Burn"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Mengolah barang bekas menjadi benda baru yang bernilai guna dan seni disebut recycle (daur ulang).",
@@ -56,10 +74,16 @@
     {
       "id": "k5_sbdp_s2_sas_004",
       "topic": "Seni Rupa - Seni Kriya Nusantara",
+      "difficulty": "hard",
       "prompt": "Kerajinan tanah liat yang dibakar sehingga menjadi vas bunga, guci, atau celengan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ukiran kayu", "Tenun ikat", "Batik cap", "Gerabah (keramik)"],
+      "options": [
+        "Ukiran kayu",
+        "Tenun ikat",
+        "Batik cap",
+        "Gerabah (keramik)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Gerabah merupakan kerajinan tanah liat yang dibentuk dan dibakar, sangat terkenal di Kasongan, Bantul.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_sbdp_s2_sas_005",
       "topic": "Seni Rupa - Reklame / Poster",
+      "difficulty": "hard",
       "prompt": "Gambar dan tulisan singkat yang ditempel di tempat umum untuk mengajak masyarakat menjaga kebersihan lingkungan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Poster", "Novel", "Ensiklopedia", "Raport"],
+      "options": [
+        "Poster",
+        "Novel",
+        "Ensiklopedia",
+        "Raport"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Poster berfungsi menyampaikan pesan ajakan atau informasi dengan kalimat singkat dan gambar menarik.",
@@ -80,10 +110,16 @@
     {
       "id": "k5_sbdp_s2_sas_006",
       "topic": "Seni Rupa - Reklame / Poster",
+      "difficulty": "hard",
       "prompt": "Bahasa yang digunakan pada sebuah poster layanan masyarakat sebaiknya bersifat ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bertele-tele dan sangat panjang", "Singkat, padat, jelas, dan mudah diingat", "Sulit dipahami", "Penuh singkatan rahasia"],
+      "options": [
+        "Bertele-tele dan sangat panjang",
+        "Singkat, padat, jelas, dan mudah diingat",
+        "Sulit dipahami",
+        "Penuh singkatan rahasia"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pembaca biasanya melihat poster sekilas, sehingga teksnya harus singkat, padat, dan menarik.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_sbdp_s2_sas_007",
       "topic": "Seni Rupa - Batik",
+      "difficulty": "hard",
       "prompt": "Motif batik klasik khas Yogyakarta yang memiliki pola garis miring sejajar seperti ombak adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mega Mendung", "Cendrawasih", "Parang", "Ulos"],
+      "options": [
+        "Mega Mendung",
+        "Cendrawasih",
+        "Parang",
+        "Ulos"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Motif Parang merupakan salah satu motif batik klasik terkenal dari Yogyakarta dan Surakarta.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_sbdp_s2_sas_008",
       "topic": "Seni Musik - Tangga Nada Pentatonis",
+      "difficulty": "medium",
       "prompt": "Tangga nada pentatonis yang umum digunakan dalam musik gamelan Jawa terdiri atas ... nada pokok.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tujuh", "Delapan", "Empat", "Lima"],
+      "options": [
+        "Tujuh",
+        "Delapan",
+        "Empat",
+        "Lima"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Penta berarti lima; tangga nada pentatonis terdiri dari lima nada pokok dalam satu oktaf (pelog dan slendro).",
@@ -116,10 +164,16 @@
     {
       "id": "k5_sbdp_s2_sas_009",
       "topic": "Seni Musik - Tangga Nada Pentatonis",
+      "difficulty": "easy",
       "prompt": "Dua jenis tangga nada pentatonis dalam karawitan atau gamelan Jawa adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pelog dan slendro", "Mayor dan minor", "Kromatis dan diatonis", "Cepat dan lambat"],
+      "options": [
+        "Pelog dan slendro",
+        "Mayor dan minor",
+        "Kromatis dan diatonis",
+        "Cepat dan lambat"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Gamelan Jawa mengenal laras pelog (bernuansa tenang/sakral) dan slendro (bernuansa gembira/lincah).",
@@ -128,10 +182,16 @@
     {
       "id": "k5_sbdp_s2_sas_010",
       "topic": "Seni Musik - Lagu Daerah",
+      "difficulty": "easy",
       "prompt": "Lagu daerah \"Suwe Ora Jamu\" dan \"Gundhul-Gundhul Pacul\" berasal dari daerah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bali", "DIY dan Jawa Tengah", "Sulawesi Selatan", "Aceh"],
+      "options": [
+        "Bali",
+        "DIY dan Jawa Tengah",
+        "Sulawesi Selatan",
+        "Aceh"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "'Suwe Ora Jamu' berasal dari DIY, dan 'Gundhul-Gundhul Pacul' populer di Jawa Tengah/DIY.",
@@ -140,10 +200,16 @@
     {
       "id": "k5_sbdp_s2_sas_011",
       "topic": "Seni Musik - Alat Musik Nusantara",
+      "difficulty": "medium",
       "prompt": "Alat musik tradisional dari Jawa Barat yang terbuat dari tabung bambu dan dimainkan dengan cara digoyangkan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kolintang", "Tifa", "Angklung", "Suling"],
+      "options": [
+        "Kolintang",
+        "Tifa",
+        "Angklung",
+        "Suling"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Angklung adalah alat musik bambu khas Jawa Barat yang diakui UNESCO sebagai warisan budaya dunia.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_sbdp_s2_sas_012",
       "topic": "Seni Musik - Alat Musik Nusantara",
+      "difficulty": "medium",
       "prompt": "Alat musik pukul tradisional berbentuk tabung dari Papua yang bagian atasnya ditutup kulit binatang adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Rebab", "Sasando", "Kecapi", "Tifa"],
+      "options": [
+        "Rebab",
+        "Sasando",
+        "Kecapi",
+        "Tifa"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tifa adalah alat musik ritmis tradisional dari Papua dan Maluku.",
@@ -164,10 +236,16 @@
     {
       "id": "k5_sbdp_s2_sas_013",
       "topic": "Seni Musik - Notasi",
+      "difficulty": "medium",
       "prompt": "Simbol garis vertikal yang membagi rangkaian not menjadi satuan ketukan yang sama dalam partitur lagu disebut garis ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Birama", "Lirik", "Tempo", "Judul"],
+      "options": [
+        "Birama",
+        "Lirik",
+        "Tempo",
+        "Judul"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Garis birama membatasi setiap birama, misalnya 2/4, 3/4, atau 4/4.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_sbdp_s2_sas_014",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "medium",
       "prompt": "Pola lantai yang memberikan kesan dinamis, lembut, dan akrab seperti pada Tari Kecak di Bali berbentuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Garis lurus tunggal", "Lingkaran (lengkung)", "Sudut siku-siku kaku", "Baris diam"],
+      "options": [
+        "Garis lurus tunggal",
+        "Lingkaran (lengkung)",
+        "Sudut siku-siku kaku",
+        "Baris diam"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tari Kecak menampilkan penari duduk melingkar membentuk pola lantai lengkung/lingkaran.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_sbdp_s2_sas_015",
       "topic": "Seni Tari - Unsur Tari",
+      "difficulty": "hard",
       "prompt": "Tiga unsur utama dalam seni tari yang dikenal dengan wiraga, wirama, dan wirasa secara berurutan berarti ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Musik, kostum, panggung", "Lampu, rias, penonton", "Gerak tubuh, irama, dan penghayatan rasa", "Judul, waktu, tempat"],
+      "options": [
+        "Musik, kostum, panggung",
+        "Lampu, rias, penonton",
+        "Gerak tubuh, irama, dan penghayatan rasa",
+        "Judul, waktu, tempat"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Wiraga = olah gerak tubuh, wirama = keselarasan irama musik, wirasa = penjiwaan/ekspresi tari.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_sbdp_s2_sas_016",
       "topic": "Seni Tari - Daerah Nusantara",
+      "difficulty": "easy",
       "prompt": "Tari Pendet yang awalnya merupakan tari penyambutan tradisional berasal dari Provinsi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Jawa Timur", "Kalimantan Barat", "Sumatra Utara", "Bali"],
+      "options": [
+        "Jawa Timur",
+        "Kalimantan Barat",
+        "Sumatra Utara",
+        "Bali"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tari Pendet adalah tari tradisional terkenal dari Bali.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_sbdp_s2_sas_017",
       "topic": "Seni Rupa - Menggambar Pemandangan",
+      "difficulty": "medium",
       "prompt": "Garis mendatar imajiner tempat bertemunya langit dan permukaan bumi pada gambar pemandangan disebut garis ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Horizon (cakrawala)", "Diagonal", "Vertikal", "Zig-zag"],
+      "options": [
+        "Horizon (cakrawala)",
+        "Diagonal",
+        "Vertikal",
+        "Zig-zag"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Garis horizon membantu menentukan letak objek yang dekat maupun jauh dalam gambar pemandangan.",
@@ -224,10 +326,16 @@
     {
       "id": "k5_sbdp_s2_sas_018",
       "topic": "Seni Rupa - Warna",
+      "difficulty": "easy",
       "prompt": "Mencampur warna biru dan kuning akan menghasilkan warna sekunder ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ungu", "Hijau", "Oranye", "Merah muda"],
+      "options": [
+        "Ungu",
+        "Hijau",
+        "Oranye",
+        "Merah muda"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Biru + kuning = hijau; merah + biru = ungu; merah + kuning = oranye.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_sbdp_s2_sas_019",
       "topic": "Seni Rupa - Apresiasi Seni",
+      "difficulty": "medium",
       "prompt": "Sikap yang baik saat teman mempresentasikan hasil karya gambarnya di depan kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menertawakan kekurangannya", "Mencoret-coret karyanya", "Memberikan pujian dan saran yang membangun", "Membandingkannya secara kasar"],
+      "options": [
+        "Menertawakan kekurangannya",
+        "Mencoret-coret karyanya",
+        "Memberikan pujian dan saran yang membangun",
+        "Membandingkannya secara kasar"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Apresiasi seni yang santun menumbuhkan rasa percaya diri dan kreativitas teman.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_sbdp_s2_sas_020",
       "topic": "Seni Teater / Pertunjukan",
+      "difficulty": "easy",
       "prompt": "Permainan ekspresi wajah tanpa suara untuk memerankan tokoh sedih, marah, atau gembira disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Teriakan", "Dialog panjang", "Dekorasi", "Mimik (pantomim)"],
+      "options": [
+        "Teriakan",
+        "Dialog panjang",
+        "Dekorasi",
+        "Mimik (pantomim)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Mimik adalah ekspresi wajah yang menyampaikan perasaan tokoh dalam seni peran.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_sbdp_s2_sas_021",
       "topic": "Seni Rupa - Seni Kriya",
+      "difficulty": "medium",
       "prompt": "Contoh kerajinan berbahan kertas yang dibentuk menjadi gambar tempel dari potongan kertas warna-warni disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kolase / mozaik", "Patung batu", "Gamelan", "Anyaman kawat"],
+      "options": [
+        "Kolase / mozaik",
+        "Patung batu",
+        "Gamelan",
+        "Anyaman kawat"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Kolase dan mozaik dibuat dengan menempelkan potongan bahan kecil hingga membentuk gambar utuh.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_sbdp_s2_sas_022",
       "topic": "Seni Musik - Bernyanyi",
+      "difficulty": "easy",
       "prompt": "Kejelasan pengucapan kata dan huruf vokal maupun konsonan saat menyanyikan lagu disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ritme", "Artikulasi", "Birama", "Harmoni"],
+      "options": [
+        "Ritme",
+        "Artikulasi",
+        "Birama",
+        "Harmoni"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Artikulasi yang jelas membuat lirik lagu mudah dipahami pendengar.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_sbdp_s2_sas_023",
       "topic": "Seni Tari - Kostum & Tata Rias",
+      "difficulty": "medium",
       "prompt": "Fungsi tata rias wajah pada penari tradisional di atas panggung adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menutupi seluruh gerakan kaki", "Membuat penari kesulitan melihat", "Mempertegas karakter dan ekspresi tokoh tari", "Menggantikan iringan gamelan"],
+      "options": [
+        "Menutupi seluruh gerakan kaki",
+        "Membuat penari kesulitan melihat",
+        "Mempertegas karakter dan ekspresi tokoh tari",
+        "Menggantikan iringan gamelan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Tata rias membantu menonjolkan karakter tokoh (gagah, halus, lucu) agar terlihat jelas oleh penonton.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_sbdp_s2_sas_024",
       "topic": "Seni Rupa - Tekstur",
+      "difficulty": "easy",
       "prompt": "Permukaan kertas amplas yang terasa kasar saat diraba disebut memiliki tekstur ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Semu", "Halus", "Licin", "Nyata"],
+      "options": [
+        "Semu",
+        "Halus",
+        "Licin",
+        "Nyata"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tekstur nyata dapat dirasakan langsung oleh indra peraba (kasar, halus, bergelombang).",
@@ -308,10 +452,16 @@
     {
       "id": "k5_sbdp_s2_sas_025",
       "topic": "Seni Rupa - Karya Pameran",
+      "difficulty": "medium",
       "prompt": "Kegiatan memajang hasil karya seni siswa di aula sekolah agar dapat dilihat dan diapresiasi warga sekolah disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pameran seni", "Ujian tulis", "Upacara bendera", "Kerja bakti"],
+      "options": [
+        "Pameran seni",
+        "Ujian tulis",
+        "Upacara bendera",
+        "Kerja bakti"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pameran seni sekolah menjadi ajang berbagi karya, apresiasi, dan belajar antar siswa.",

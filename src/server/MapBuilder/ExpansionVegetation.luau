@@ -33,17 +33,17 @@ local EXCLUSION_RECTS: { Rect } = table.freeze({
 	-- Masjid Darussalam courtyard & building footprint
 	{ xMin = 45.0, zMin = 36.0, xMax = 65.0, zMax = 58.0 },
 	-- Gang Masjid concrete alley
-	{ xMin = 60.0, zMin = 54.5, xMax = 67.0, zMax = 96.0 },
-	-- Toko Mbak Sati fence & backyard
+	{ xMin = 60.0, zMin = 54.5, xMax = 67.2, zMax = 96.0 },
+	-- Toko Mbak Sati zinc fence & backyard (X=63.6..83.2, Z=66.5..96.0)
 	{ xMin = 63.0, zMin = 66.0, xMax = 84.0, zMax = 96.0 },
-	-- Mie Ayam & Bakso Merapi 2 (front + rear wing)
-	{ xMin = 33.0, zMin = 67.5, xMax = 57.5, zMax = 95.0 },
+	-- Mie Ayam & Bakso Merapi 2 (front + rear wing; >=1.2m margin around 41.0..56.5, 68.5..76.5)
+	{ xMin = 32.8, zMin = 67.0, xMax = 57.8, zMax = 95.0 },
 	-- Bangunan antara Sati & Nana, Nana Pancing, Toko Putra Cell
 	{ xMin = 82.5, zMin = 81.5, xMax = 90.5, zMax = 95.5 },
 	{ xMin = 89.0, zMin = 79.5, xMax = 107.0, zMax = 95.5 },
 	{ xMin = 105.5, zMin = 82.0, xMax = 123.0, zMax = 95.5 },
-	-- Sawah kecil NW Nana Pancing
-	{ xMin = 79.5, zMin = 55.0, xMax = 95.0, zMax = 76.5 },
+	-- Sawah kecil NW Nana Pancing (new bounds X=83.2..94.0, Z=56.0..75.5)
+	{ xMin = 82.2, zMin = 55.0, xMax = 95.0, zMax = 76.5 },
 	-- Rumah Messi
 	{ xMin = -32.0, zMin = 75.5, xMax = -4.0, zMax = 94.5 },
 	-- Jalan depan SDN Cimpon south extension

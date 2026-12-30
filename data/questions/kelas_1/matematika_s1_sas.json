@@ -20,6 +20,7 @@
     {
       "id": "k1_mtk_s1_sas_001",
       "topic": "Membilang 1-20",
+      "difficulty": "easy",
       "prompt": "Bilangan yang terletak tepat sesudah 14 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_mtk_s1_sas_002",
       "topic": "Nama Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan untuk lambang 17 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -48,12 +50,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Angka 17 dibaca tujuh belas.",
+      "explanation": "Lambang bilangan 17 terdiri dari 1 puluhan dan 7 satuan, sehingga dibaca tujuh belas.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s1_sas_003",
       "topic": "Lambang Bilangan",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan untuk 'dua belas' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_mtk_s1_sas_004",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 15, 12, 14, 13 dari yang paling kecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_mtk_s1_sas_005",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Pada bilangan 16, angka 1 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_mtk_s1_sas_006",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "1 puluhan ditambah 8 satuan sama dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_mtk_s1_sas_007",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "medium",
       "prompt": "Bilangan yang paling besar di bawah ini adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_mtk_s1_sas_008",
       "topic": "Penjumlahan sampai 20",
+      "difficulty": "medium",
       "prompt": "Hasil dari 7 + 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_mtk_s1_sas_009",
       "topic": "Penjumlahan sampai 20",
+      "difficulty": "medium",
       "prompt": "Hasil dari 8 + 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_mtk_s1_sas_010",
       "topic": "Pengurangan sampai 20",
+      "difficulty": "medium",
       "prompt": "Hasil dari 15 - 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_mtk_s1_sas_011",
       "topic": "Pengurangan sampai 20",
+      "difficulty": "medium",
       "prompt": "Hasil dari 13 - 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_mtk_s1_sas_012",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Ayah memetik 9 mangga dan 4 jambu di kebun. Berapa banyak buah yang dipetik Ayah seluruhnya?",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_mtk_s1_sas_013",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Di keranjang ada 16 kue geplak khas Bantul. Sebanyak 5 kue dimakan keluarga. Sisa kue di keranjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_mtk_s1_sas_014",
       "topic": "Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Bentuk permukaan roda sepeda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_mtk_s1_sas_015",
       "topic": "Bangun Datar",
+      "difficulty": "hard",
       "prompt": "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_mtk_s1_sas_016",
       "topic": "Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Contoh benda di kelas yang berbentuk segiempat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_mtk_s1_sas_017",
       "topic": "Pola Bentuk",
+      "difficulty": "medium",
       "prompt": "Perhatikan pola: bulat, kotak, bulat, kotak, ... Bentuk selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_mtk_s1_sas_018",
       "topic": "Pola Bilangan",
+      "difficulty": "hard",
       "prompt": "Perhatikan pola: 2, 4, 6, 8, ... Bilangan selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_mtk_s1_sas_019",
       "topic": "Membandingkan Panjang",
+      "difficulty": "hard",
       "prompt": "Pensil Budi lebih panjang dari penghapus. Benda yang lebih pendek adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_mtk_s1_sas_020",
       "topic": "Pengukuran Panjang",
+      "difficulty": "medium",
       "prompt": "Alat tubuh berikut yang sering dipakai untuk mengukur panjang meja dengan satuan tidak baku adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_mtk_s1_sas_021",
       "topic": "Posisi Benda",
+      "difficulty": "easy",
       "prompt": "Lampu kelas biasanya berada di ... meja belajar.",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_mtk_s1_sas_022",
       "topic": "Membilang 1-20",
+      "difficulty": "easy",
       "prompt": "Bilangan yang berada tepat sebelum 20 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_mtk_s1_sas_023",
       "topic": "Penjumlahan sampai 20",
+      "difficulty": "easy",
       "prompt": "Hasil dari 10 + 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -405,12 +428,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "10 ditambah 7 sama dengan 17.",
+      "explanation": "Menghitung maju 7 langkah dari angka 10 menghasilkan 17, jadi 10 + 7 = 17.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s1_sas_024",
       "topic": "Pengurangan sampai 20",
+      "difficulty": "easy",
       "prompt": "Hasil dari 18 - 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_mtk_s1_sas_025",
       "topic": "Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Permukaan uang kertas memiliki 4 sisi dan berbentuk ...",
       "image_ref": null,
       "image_alt": null,

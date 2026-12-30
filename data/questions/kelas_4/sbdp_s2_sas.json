@@ -20,6 +20,7 @@
     {
       "id": "k4_sbdp_s2_sas_001",
       "topic": "Seni Rupa - Cetak Tinggi",
+      "difficulty": "hard",
       "prompt": "Teknik mencetak dengan menggunakan stempel atau permukaan yang menonjol (seperti potongan kentang atau pelepah pisang) disebut cetak ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_sbdp_s2_sas_002",
       "topic": "Seni Rupa - Komik Sederhana",
+      "difficulty": "hard",
       "prompt": "Cerita bergambar yang dilengkapi balon kata untuk menyampaikan dialog antartokoh disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_sbdp_s2_sas_003",
       "topic": "Seni Rupa - Layang-layang",
+      "difficulty": "medium",
       "prompt": "Bahan ringan dan lentur yang umum digunakan untuk membuat rangka layang-layang tradisional adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_sbdp_s2_sas_004",
       "topic": "Seni Rupa - Barang Bekas",
+      "difficulty": "easy",
       "prompt": "Membuat celengan hias dari kaleng atau botol bekas dapat melatih sikap hemat sekaligus peduli terhadap ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_sbdp_s2_sas_005",
       "topic": "Seni Rupa - Shadow Puppet / Wayang",
+      "difficulty": "hard",
       "prompt": "Dalam membuat wayang sederhana (shadow puppet) dari kardus bekas, bagian agar lengan wayang bisa digerakkan disambung menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_sbdp_s2_sas_006",
       "topic": "Seni Rupa - Menggambar Komik",
+      "difficulty": "medium",
       "prompt": "Bentuk balon kata bergerigi tajam di dalam komik biasanya menandakan tokoh sedang berbicara dengan emosi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_sbdp_s2_sas_007",
       "topic": "Seni Rupa - Apresiasi Karya",
+      "difficulty": "easy",
       "prompt": "Menghargai hasil karya gambar teman yang dipajang di dinding kelas disebut kegiatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_sbdp_s2_sas_008",
       "topic": "Seni Rupa - Unsur Rupa",
+      "difficulty": "easy",
       "prompt": "Gabungan beberapa garis yang menutup satu bidang datar disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_sbdp_s2_sas_009",
       "topic": "Seni Tari - Gerak Dasar",
+      "difficulty": "easy",
       "prompt": "Unsur utama dalam sebuah pertunjukan seni tari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_sbdp_s2_sas_010",
       "topic": "Seni Tari - Gerak Maknawi",
+      "difficulty": "medium",
       "prompt": "Gerak tari yang menirukan kegiatan manusia sehari-hari seperti menanam padi atau menyapu disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_sbdp_s2_sas_011",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Formasi penari yang berbaris lurus dari depan ke belakang disebut pola lantai ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_sbdp_s2_sas_012",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Tari Kecak dari Bali terkenal menggunakan pola lantai berbentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_sbdp_s2_sas_013",
       "topic": "Seni Tari - Ekspresi",
+      "difficulty": "medium",
       "prompt": "Dalam tari daerah yang bertema kegembiraan, ekspresi wajah penari sebaiknya terlihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_sbdp_s2_sas_014",
       "topic": "Seni Tari - Properti Tari",
+      "difficulty": "medium",
       "prompt": "Benda pelengkap yang dipegang atau digunakan penari saat menari (seperti selendang, kipas, atau piring) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_sbdp_s2_sas_015",
       "topic": "Seni Tari - Iringan",
+      "difficulty": "hard",
       "prompt": "Tari tradisional di Yogyakarta seperti Tari Serimpi atau Gambyong umumnya diiringi oleh musik ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_sbdp_s2_sas_016",
       "topic": "Seni Teater - Pantomim",
+      "difficulty": "medium",
       "prompt": "Pertunjukan seni teater yang menyampaikan cerita hanya melalui gerak tubuh dan ekspresi wajah tanpa suara disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_sbdp_s2_sas_017",
       "topic": "Seni Teater - Mimik Wajah",
+      "difficulty": "easy",
       "prompt": "Gerakan alis mengkerut, mata melebar, dan mulut terbuka saat bermain teater menunjukkan ekspresi ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_sbdp_s2_sas_018",
       "topic": "Seni Teater - Olah Tubuh",
+      "difficulty": "hard",
       "prompt": "Latihan merenggangkan leher, bahu, pinggang, dan kaki sebelum bermain peran bertujuan agar tubuh ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_sbdp_s2_sas_019",
       "topic": "Seni Rupa - Motif Batik",
+      "difficulty": "medium",
       "prompt": "Kain tradisional khas Yogyakarta yang dihias dengan malam dan canting disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_sbdp_s2_sas_020",
       "topic": "Seni Rupa - Batik Bantul",
+      "difficulty": "medium",
       "prompt": "Kampung wisata batik tulis yang sangat terkenal di wilayah Imogiri, Kabupaten Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_sbdp_s2_sas_021",
       "topic": "Seni Rupa - Cetak Tinggi",
+      "difficulty": "medium",
       "prompt": "Berikut ini bahan alam yang mudah diukir menjadi stempel cetak tinggi sederhana di kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_sbdp_s2_sas_022",
       "topic": "Seni Tari - Level Gerak",
+      "difficulty": "easy",
       "prompt": "Posisi penari yang duduk bersimpuh atau jongkok di lantai termasuk level gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_sbdp_s2_sas_023",
       "topic": "Seni Tari - Kekompakan",
+      "difficulty": "medium",
       "prompt": "Hal terpenting saat menari secara berkelompok agar tarian terlihat indah dan rapi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_sbdp_s2_sas_024",
       "topic": "Seni Teater - Tablo",
+      "difficulty": "medium",
       "prompt": "Saat memerankan karakter seekor kelinci dalam drama anak, ciri gerak tubuh yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_sbdp_s2_sas_025",
       "topic": "Seni Rupa - Pameran Kelas",
+      "difficulty": "hard",
       "prompt": "Tujuan utama mengadakan pameran karya seni rupa sederhana di dalam kelas adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,10 +20,16 @@
     {
       "id": "k6_bing_s2_sts_001",
       "topic": "Simple Future Tense - Will",
+      "difficulty": "medium",
       "prompt": "I ... visit my grandparents next Sunday.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["will", "did", "was", "were"],
+      "options": [
+        "will",
+        "did",
+        "was",
+        "were"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Keterangan waktu 'next Sunday' menunjukkan masa depan, sehingga digunakan 'will'.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_bing_s2_sts_002",
       "topic": "Simple Future Tense - Will + Verb 1",
+      "difficulty": "hard",
       "prompt": "Rani will ... a new storybook tomorrow.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["bought", "buy", "buys", "buying"],
+      "options": [
+        "bought",
+        "buy",
+        "buys",
+        "buying"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Setelah modal 'will', kata kerja harus dalam bentuk dasar (Verb 1), yaitu 'buy'.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_bing_s2_sts_003",
       "topic": "Simple Future Tense - Time Expressions",
+      "difficulty": "medium",
       "prompt": "They will have an English test ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["yesterday", "last week", "tomorrow", "two days ago"],
+      "options": [
+        "yesterday",
+        "last week",
+        "tomorrow",
+        "two days ago"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kalimat dengan 'will' menyatakan masa depan, sehingga cocok dengan 'tomorrow' (besok).",
@@ -56,10 +74,16 @@
     {
       "id": "k6_bing_s2_sts_004",
       "topic": "Simple Future Tense - Going To",
+      "difficulty": "hard",
       "prompt": "She ... going to study hard for the final exam.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["am", "are", "be", "is"],
+      "options": [
+        "am",
+        "are",
+        "be",
+        "is"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Struktur 'be going to' dengan subjek 'She' menggunakan to be 'is'.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_bing_s2_sts_005",
       "topic": "Simple Future Tense - Going To",
+      "difficulty": "hard",
       "prompt": "We ... going to plant trees around our school next Friday.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["are", "is", "am", "was"],
+      "options": [
+        "are",
+        "is",
+        "am",
+        "was"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Subjek 'We' berpasangan dengan to be 'are' dalam pola 'be going to'.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_bing_s2_sts_006",
       "topic": "Simple Future Tense - Negative",
+      "difficulty": "medium",
       "prompt": "It is raining heavily. Budi ... play outside tonight.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["will", "won't", "didn't", "isn't"],
+      "options": [
+        "will",
+        "won't",
+        "didn't",
+        "isn't"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Karena hujan deras, Budi tidak akan bermain di luar. Bentuk negatif dari 'will' adalah 'won't'.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_bing_s2_sts_007",
       "topic": "Simple Future Tense - Interrogative",
+      "difficulty": "medium",
       "prompt": "... you join the camping trip next month?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Did", "Do", "Will", "Were"],
+      "options": [
+        "Did",
+        "Do",
+        "Will",
+        "Were"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pertanyaan tentang rencana masa depan ('next month') diawali dengan 'Will'.",
@@ -104,10 +146,16 @@
     {
       "id": "k6_bing_s2_sts_008",
       "topic": "Simple Future Tense - Short Answers",
+      "difficulty": "medium",
       "prompt": "A: \"Will Sinta come to the party?\" B: \"Yes, ...\"",
       "image_ref": null,
       "image_alt": null,
-      "options": ["she does", "she did", "she is", "she will"],
+      "options": [
+        "she does",
+        "she did",
+        "she is",
+        "she will"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pertanyaan dengan 'Will Sinta ...?' dijawab singkat 'Yes, she will'.",
@@ -116,10 +164,16 @@
     {
       "id": "k6_bing_s2_sts_009",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "easy",
       "prompt": "A person who flies an airplane is called a ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["pilot", "doctor", "chef", "farmer"],
+      "options": [
+        "pilot",
+        "doctor",
+        "chef",
+        "farmer"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Orang yang menerbangkan pesawat terbang disebut 'pilot'.",
@@ -128,10 +182,16 @@
     {
       "id": "k6_bing_s2_sts_010",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "medium",
       "prompt": "A ... works in a hospital and helps sick people get better.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["teacher", "doctor", "carpenter", "driver"],
+      "options": [
+        "teacher",
+        "doctor",
+        "carpenter",
+        "driver"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Dokter ('doctor') bekerja di rumah sakit dan merawat orang sakit.",
@@ -140,10 +200,16 @@
     {
       "id": "k6_bing_s2_sts_011",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "easy",
       "prompt": "Mr. Hasan cooks delicious food in a big restaurant. He is a ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["singer", "farmer", "chef", "nurse"],
+      "options": [
+        "singer",
+        "farmer",
+        "chef",
+        "nurse"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Juru masak di restoran disebut 'chef'.",
@@ -152,10 +218,16 @@
     {
       "id": "k6_bing_s2_sts_012",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "medium",
       "prompt": "A person who puts out fires and rescues people is a ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["postman", "artist", "mechanic", "firefighter"],
+      "options": [
+        "postman",
+        "artist",
+        "mechanic",
+        "firefighter"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Petugas pemadam kebakaran dalam bahasa Inggris disebut 'firefighter'.",
@@ -164,10 +236,16 @@
     {
       "id": "k6_bing_s2_sts_013",
       "topic": "Expressing Aspirations",
+      "difficulty": "medium",
       "prompt": "Rama likes drawing buildings. He wants to be an ... in the future.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["architect", "astronaut", "athlete", "actor"],
+      "options": [
+        "architect",
+        "astronaut",
+        "athlete",
+        "actor"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Seseorang yang merancang bangunan disebut arsitek ('architect').",
@@ -176,10 +254,16 @@
     {
       "id": "k6_bing_s2_sts_014",
       "topic": "Expressing Aspirations",
+      "difficulty": "easy",
       "prompt": "Lina wants to be a ... because she loves teaching children.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["baker", "teacher", "dentist", "sailor"],
+      "options": [
+        "baker",
+        "teacher",
+        "dentist",
+        "sailor"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Profesi yang bertugas mengajar anak-anak adalah guru ('teacher').",
@@ -188,10 +272,16 @@
     {
       "id": "k6_bing_s2_sts_015",
       "topic": "Professions and Workplaces",
+      "difficulty": "easy",
       "prompt": "A farmer usually works in the ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["library", "hospital", "rice field", "airport"],
+      "options": [
+        "library",
+        "hospital",
+        "rice field",
+        "airport"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Petani ('farmer') biasanya bekerja di sawah ('rice field').",
@@ -200,10 +290,16 @@
     {
       "id": "k6_bing_s2_sts_016",
       "topic": "Professions and Workplaces",
+      "difficulty": "easy",
       "prompt": "Where does an astronaut work?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["In a bakery", "At a school", "In a market", "In outer space"],
+      "options": [
+        "In a bakery",
+        "At a school",
+        "In a market",
+        "In outer space"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Astronaut bekerja menjelajahi luar angkasa ('outer space').",
@@ -212,10 +308,16 @@
     {
       "id": "k6_bing_s2_sts_017",
       "topic": "Simple Future Tense - Going To",
+      "difficulty": "hard",
       "prompt": "I ... going to visit the library after school.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["am", "is", "are", "was"],
+      "options": [
+        "am",
+        "is",
+        "are",
+        "was"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Subjek 'I' selalu menggunakan to be 'am' dalam pola 'be going to'.",
@@ -224,10 +326,16 @@
     {
       "id": "k6_bing_s2_sts_018",
       "topic": "Simple Future Tense - Will",
+      "difficulty": "hard",
       "prompt": "My mother will ... me how to bake cookies this weekend.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["taught", "teach", "teaches", "teaching"],
+      "options": [
+        "taught",
+        "teach",
+        "teaches",
+        "teaching"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Setelah 'will', gunakan kata kerja dasar (Verb 1), yaitu 'teach'.",
@@ -236,10 +344,16 @@
     {
       "id": "k6_bing_s2_sts_019",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "easy",
       "prompt": "A ... takes care of people's teeth in a clinic.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["driver", "painter", "dentist", "singer"],
+      "options": [
+        "driver",
+        "painter",
+        "dentist",
+        "singer"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Dokter gigi dalam bahasa Inggris adalah 'dentist'.",
@@ -248,10 +362,16 @@
     {
       "id": "k6_bing_s2_sts_020",
       "topic": "Simple Future Tense - Dialogue",
+      "difficulty": "medium",
       "prompt": "Tia: \"What do you want to be when you grow up?\" Danu: \"I ... to be a programmer.\"",
       "image_ref": null,
       "image_alt": null,
-      "options": ["wanted", "wants", "wanting", "want"],
+      "options": [
+        "wanted",
+        "wants",
+        "wanting",
+        "want"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Subjek 'I' dalam Simple Present Tense menggunakan kata kerja bentuk dasar 'want'.",
@@ -260,10 +380,16 @@
     {
       "id": "k6_bing_s2_sts_021",
       "topic": "Simple Future Tense - Negative",
+      "difficulty": "medium",
       "prompt": "No, they ... come to the meeting tomorrow.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["will not", "did not", "do not", "are not"],
+      "options": [
+        "will not",
+        "did not",
+        "do not",
+        "are not"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Untuk menyatakan tidak akan pada masa depan ('tomorrow'), gunakan 'will not'.",
@@ -272,6 +398,7 @@
     {
       "id": "k6_bing_s2_sts_022",
       "topic": "Simple Future Tense - Word Order",
+      "difficulty": "hard",
       "prompt": "Arrange the words: tomorrow - will - football - play - we.",
       "image_ref": null,
       "image_alt": null,
@@ -289,10 +416,16 @@
     {
       "id": "k6_bing_s2_sts_023",
       "topic": "Professions and Dream Jobs",
+      "difficulty": "medium",
       "prompt": "A person who fixes broken cars and motorcycles is a ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["nurse", "chef", "mechanic", "teacher"],
+      "options": [
+        "nurse",
+        "chef",
+        "mechanic",
+        "teacher"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Orang yang memperbaiki mobil dan sepeda motor disebut montir ('mechanic').",
@@ -301,10 +434,16 @@
     {
       "id": "k6_bing_s2_sts_024",
       "topic": "Simple Future Tense - Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Next week, Maya will go to Jakarta with her family. They will travel by train. How will they travel to Jakarta?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["By plane", "By bus", "By car", "By train"],
+      "options": [
+        "By plane",
+        "By bus",
+        "By car",
+        "By train"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kalimat kedua teks menyebutkan 'They will travel by train.'",
@@ -313,10 +452,16 @@
     {
       "id": "k6_bing_s2_sts_025",
       "topic": "Simple Future Tense - Time Expressions",
+      "difficulty": "hard",
       "prompt": "My older sister will graduate from junior high school ... year.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["next", "last", "ago", "yesterday"],
+      "options": [
+        "next",
+        "last",
+        "ago",
+        "yesterday"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Ungkapan waktu masa depan yang tepat untuk 'year' adalah 'next year' (tahun depan).",

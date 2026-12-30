@@ -20,6 +20,7 @@
     {
       "id": "k3_bind_s2_sts_001",
       "topic": "Kalimat Saran",
+      "difficulty": "medium",
       "prompt": "Temanmu membuang bungkus jajanan di bawah meja kelas. Kalimat saran yang santun adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bind_s2_sts_002",
       "topic": "Kalimat Ajakan",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang termasuk kalimat ajakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bind_s2_sts_003",
       "topic": "Teks Prosedur",
+      "difficulty": "hard",
       "prompt": "Perhatikan petunjuk mencuci tangan yang acak berikut:\n(1) Gosok telapak tangan dan sela jari dengan sabun.\n(2) Keringkan tangan dengan lap bersih.\n(3) Basahi tangan dengan air mengalir.\n(4) Bilas tangan hingga busa sabun hilang.\nUrutan yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bind_s2_sts_004",
       "topic": "Kata Hubung",
+      "difficulty": "medium",
       "prompt": "Kata hubung yang tepat untuk kalimat \"Kamu ingin membaca buku cerita ... menggambar pemandangan?\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bind_s2_sts_005",
       "topic": "Kata Hubung",
+      "difficulty": "medium",
       "prompt": "Kata hubung yang tepat untuk melengkapi kalimat \"Tono membawa payung ... langit terlihat mendung\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bind_s2_sts_006",
       "topic": "Imbuhan me-",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"sapu\" jika diberi imbuhan me- akan berubah menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bind_s2_sts_007",
       "topic": "Imbuhan me-",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"tulis\" jika diberi imbuhan me- akan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bind_s2_sts_008",
       "topic": "Membaca Poster",
+      "difficulty": "medium",
       "prompt": "Pada sebuah poster sekolah tertulis: \"Hemat Air, Matikan Keran Setelah Digunakan!\". Tujuan poster tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bind_s2_sts_009",
       "topic": "Membaca Denah Sederhana",
+      "difficulty": "medium",
       "prompt": "Sekolah berada di sebelah utara lapangan desa. Jika Budi berjalan dari lapangan desa menuju sekolah, Budi harus berjalan ke arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bind_s2_sts_010",
       "topic": "Paragraf Deskripsi",
+      "difficulty": "hard",
       "prompt": "Bacalah teks berikut!\n\"Sepeda baru milik Edo berwarna biru langit. Di bagian depan terdapat keranjang kecil dan bel berbunyi nyaring. Rodanya kokoh dan nyaman dikendarai di jalan desa.\"\n\nBenda yang dideskripsikan pada teks tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bind_s2_sts_011",
       "topic": "Membaca Jadwal",
+      "difficulty": "hard",
       "prompt": "Jadwal piket kelas 3:\nSenin: Andi, Rina\nSelasa: Bima, Sari\nRabu: Edo, Lani\nSiswa yang bertugas menyapu kelas pada hari Selasa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bind_s2_sts_012",
       "topic": "Kata Hubung Pertentangan",
+      "difficulty": "medium",
       "prompt": "\"Adik ingin bermain layang-layang, ... angin di lapangan sedang tidak bertiup.\"\nKata hubung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bind_s2_sts_013",
       "topic": "Kalimat Larangan",
+      "difficulty": "medium",
       "prompt": "Kalimat larangan yang tepat untuk dipasang di perpustakaan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bind_s2_sts_014",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan kalimat yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bind_s2_sts_015",
       "topic": "Makna Kata",
+      "difficulty": "hard",
       "prompt": "\"Saat musim kemarau, petani mengairi sawah menggunakan saluran irigasi.\"\nMakna kata \"irigasi\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bind_s2_sts_016",
       "topic": "Membuat Kalimat Tanya",
+      "difficulty": "medium",
       "prompt": "Jawaban: \"Rina berjualan kue karena ingin membantu ibunya.\"\nKata tanya yang tepat untuk jawaban tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bind_s2_sts_017",
       "topic": "Sinonim",
+      "difficulty": "medium",
       "prompt": "Persamaan kata \"menolong\" dalam kalimat \"Kita wajib menolong teman yang sedang kesulitan\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bind_s2_sts_018",
       "topic": "Teks Pengumuman Pendek",
+      "difficulty": "hard",
       "prompt": "\"Diumumkan kepada seluruh siswa kelas 3 agar membawa bibit tanaman bunga besok hari Jumat untuk kegiatan penghijauan sekolah.\"\n\nApa yang harus dibawa siswa kelas 3 besok?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bind_s2_sts_019",
       "topic": "Menentukan Kalimat Utama",
+      "difficulty": "hard",
       "prompt": "\"Bersepeda adalah kegiatan yang menyehatkan tubuh. Otot kaki menjadi lebih kuat saat mengayuh pedal. Selain itu, bersepeda tidak menghasilkan asap yang mencemari udara.\"\n\nKalimat utama paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bind_s2_sts_020",
       "topic": "Imbuhan ber-",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang menggunakan kata berimbuhan \"ber-\" dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bind_s2_sts_021",
       "topic": "Tanda Baca Dialog",
+      "difficulty": "medium",
       "prompt": "Tanda baca yang digunakan untuk memisahkan nama tokoh dan ucapannya dalam teks percakapan tertulis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bind_s2_sts_022",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari \"ramai\" pada kalimat \"Pasar tradisional itu sangat ramai\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bind_s2_sts_023",
       "topic": "Penggunaan Kata Baku",
+      "difficulty": "easy",
       "prompt": "Kalimat yang menggunakan kata baku dengan benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bind_s2_sts_024",
       "topic": "Menyusun Kalimat",
+      "difficulty": "easy",
       "prompt": "Susunlah kata-kata berikut menjadi kalimat yang baik!\n\"buku - mengembalikan - perpustakaan - Budi - ke\"",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bind_s2_sts_025",
       "topic": "Tanggapan Bacaan",
+      "difficulty": "hard",
       "prompt": "\"Saat melihat temannya terjatuh dari sepeda, Adi segera membantu mengangkat sepeda dan mengobati luka temannya.\"\n\nPendapat yang sesuai tentang perbuatan Adi adalah ...",
       "image_ref": null,
       "image_alt": null,

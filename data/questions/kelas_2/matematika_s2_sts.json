@@ -20,6 +20,7 @@
     {
       "id": "k2_mtk_s2_sts_001",
       "topic": "Arti Perkalian",
+      "difficulty": "hard",
       "prompt": "Bentuk perkalian dari 4 + 4 + 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_mtk_s2_sts_002",
       "topic": "Arti Perkalian",
+      "difficulty": "hard",
       "prompt": "Bentuk penjumlahan berulang dari 2 × 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_mtk_s2_sts_003",
       "topic": "Perkalian Dasar",
+      "difficulty": "hard",
       "prompt": "Hasil dari 3 × 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -65,12 +68,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "3 × 5 = 5 + 5 + 5 = 15.",
+      "explanation": "Perkalian 3 × 5 berarti menjumlahkan angka 5 sebanyak 3 kali: 5 + 5 + 5 = 15.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_004",
       "topic": "Perkalian Dasar",
+      "difficulty": "hard",
       "prompt": "Hasil dari 4 × 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -82,12 +86,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "4 × 3 = 3 + 3 + 3 + 3 = 12.",
+      "explanation": "Perkalian 4 × 3 berarti menjumlahkan angka 3 sebanyak 4 kali: 3 + 3 + 3 + 3 = 12.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_005",
       "topic": "Perkalian dengan 0 dan 1",
+      "difficulty": "medium",
       "prompt": "Hasil dari 7 × 1 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_mtk_s2_sts_006",
       "topic": "Perkalian dengan 0 dan 1",
+      "difficulty": "hard",
       "prompt": "Hasil dari 5 × 0 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_mtk_s2_sts_007",
       "topic": "Sifat Pertukaran Perkalian",
+      "difficulty": "hard",
       "prompt": "Nilai 2 × 5 sama dengan nilai dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_mtk_s2_sts_008",
       "topic": "Perkalian Tabel 2-5",
+      "difficulty": "medium",
       "prompt": "Hasil dari 5 × 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_mtk_s2_sts_009",
       "topic": "Perkalian Tabel 2-5",
+      "difficulty": "medium",
       "prompt": "Hasil dari 2 × 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -167,12 +176,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "2 × 8 = 8 + 8 = 16.",
+      "explanation": "Perkalian 2 × 8 berarti menjumlahkan angka 8 sebanyak 2 kali: 8 + 8 = 16.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_010",
       "topic": "Soal Cerita Perkalian",
+      "difficulty": "hard",
       "prompt": "Ibu membeli 3 kantong jeruk. Setiap kantong berisi 6 jeruk. Jumlah seluruh jeruk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -184,12 +194,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "3 × 6 = 6 + 6 + 6 = 18 jeruk.",
+      "explanation": "Ada 3 kantong berisi masing-masing 6 jeruk, jadi 3 × 6 = 6 + 6 + 6 = 18 jeruk seluruhnya.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_011",
       "topic": "Soal Cerita Perkalian",
+      "difficulty": "hard",
       "prompt": "Ada 4 piring di atas meja. Masing-masing piring berisi 5 kue. Total kue di atas meja adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -201,12 +212,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "4 × 5 = 20 kue.",
+      "explanation": "Ada 4 piring berisi masing-masing 5 kue, jadi 4 × 5 = 5 + 5 + 5 + 5 = 20 kue seluruhnya.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_012",
       "topic": "Arti Pembagian",
+      "difficulty": "hard",
       "prompt": "Pembagian 10 ÷ 2 dapat ditulis dengan pengurangan berulang sampai 0 yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_mtk_s2_sts_013",
       "topic": "Pembagian Dasar",
+      "difficulty": "medium",
       "prompt": "Hasil dari 12 ÷ 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_mtk_s2_sts_014",
       "topic": "Pembagian Dasar",
+      "difficulty": "medium",
       "prompt": "Hasil dari 15 ÷ 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_mtk_s2_sts_015",
       "topic": "Pembagian Dasar",
+      "difficulty": "medium",
       "prompt": "Hasil dari 16 ÷ 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_mtk_s2_sts_016",
       "topic": "Pembagian dengan 1",
+      "difficulty": "medium",
       "prompt": "Hasil dari 9 ÷ 1 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_mtk_s2_sts_017",
       "topic": "Hubungan Perkalian dan Pembagian",
+      "difficulty": "hard",
       "prompt": "Jika 3 × 6 = 18, maka 18 ÷ 6 = ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_mtk_s2_sts_018",
       "topic": "Soal Cerita Pembagian",
+      "difficulty": "hard",
       "prompt": "Siti memiliki 14 permen. Ia membaginya sama banyak kepada 2 adiknya. Setiap adik mendapat ... permen.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_mtk_s2_sts_019",
       "topic": "Soal Cerita Pembagian",
+      "difficulty": "hard",
       "prompt": "Sebanyak 20 buah apel dimasukkan ke dalam 5 keranjang sama banyak. Isi tiap keranjang adalah ... apel.",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_mtk_s2_sts_020",
       "topic": "Pengukuran Berat",
+      "difficulty": "easy",
       "prompt": "Alat yang tepat untuk mengukur berat gula pasir atau buah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_mtk_s2_sts_021",
       "topic": "Satuan Berat",
+      "difficulty": "easy",
       "prompt": "Berat 1 kilogram (kg) sama dengan ... gram (g).",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_mtk_s2_sts_022",
       "topic": "Membandingkan Berat",
+      "difficulty": "medium",
       "prompt": "Benda yang paling berat di antara pilihan berikut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_mtk_s2_sts_023",
       "topic": "Satuan Berat",
+      "difficulty": "medium",
       "prompt": "Ibu membeli 2 kg beras dan 1 kg gula. Jumlah berat belanjaan ibu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -405,12 +428,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "2 kg + 1 kg = 3 kg.",
+      "explanation": "Kita jumlahkan berat beras dan gula ibu: 2 kg + 1 kg = 3 kg belanjaan seluruhnya.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sts_024",
       "topic": "Perkalian dengan 5",
+      "difficulty": "medium",
       "prompt": "Hasil dari 5 × 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_mtk_s2_sts_025",
       "topic": "Pembagian Dasar",
+      "difficulty": "medium",
       "prompt": "Bilangan yang tepat untuk mengisi ... ÷ 2 = 6 adalah ...",
       "image_ref": null,
       "image_alt": null,

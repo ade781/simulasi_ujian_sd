@@ -20,6 +20,7 @@
     {
       "id": "k3_pai_s1_sts_001",
       "topic": "Al-Qur'an dan Surah Pendek",
+      "difficulty": "medium",
       "prompt": "Surah Al-'Alaq adalah surah yang pertama kali diturunkan kepada Nabi Muhammad saw. Ayat pertama diawali dengan perintah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_pai_s1_sts_002",
       "topic": "Al-Qur'an dan Surah Pendek",
+      "difficulty": "medium",
       "prompt": "Surah Al-'Alaq ayat 1 sampai 5 diturunkan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_pai_s1_sts_003",
       "topic": "Al-Qur'an dan Surah Pendek",
+      "difficulty": "easy",
       "prompt": "Arti nama surah Al-'Alaq adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_pai_s1_sts_004",
       "topic": "Al-Qur'an dan Surah Pendek",
+      "difficulty": "easy",
       "prompt": "Lanjutan ayat 'Iqra' bismi rabbikalladzi ...' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_pai_s1_sts_005",
       "topic": "Sifat-sifat Allah Swt.",
+      "difficulty": "easy",
       "prompt": "Allah Swt. memiliki sifat Wujud yang artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_pai_s1_sts_006",
       "topic": "Sifat-sifat Allah Swt.",
+      "difficulty": "easy",
       "prompt": "Sifat wajib bagi Allah Swt. yang artinya 'Kekal' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_pai_s1_sts_007",
       "topic": "Sifat-sifat Allah Swt.",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna 'Al-Wahhab' artinya Allah Swt. Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_pai_s1_sts_008",
       "topic": "Sifat-sifat Allah Swt.",
+      "difficulty": "easy",
       "prompt": "Jumlah sifat wajib bagi Allah Swt. yang dipelajari dalam akidah Islam ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_pai_s1_sts_009",
       "topic": "Akhlak Terpuji",
+      "difficulty": "easy",
       "prompt": "Berbakti dan menghormati kedua orang tua dalam agama Islam disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_pai_s1_sts_010",
       "topic": "Akhlak Terpuji",
+      "difficulty": "medium",
       "prompt": "Contoh sikap berbakti kepada guru di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_pai_s1_sts_011",
       "topic": "Akhlak Terpuji",
+      "difficulty": "medium",
       "prompt": "Menyampaikan pesan atau barang titipan sesuai aslinya disebut sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_pai_s1_sts_012",
       "topic": "Akhlak Terpuji",
+      "difficulty": "medium",
       "prompt": "Ketika temanmu sedang mengalami kesulitan belajar, sikap terpuji yang dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_pai_s1_sts_013",
       "topic": "Fikih Ibadah (Puasa)",
+      "difficulty": "medium",
       "prompt": "Puasa wajib bagi umat Islam yang dilaksanakan pada bulan Ramadan merupakan rukun Islam ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_pai_s1_sts_014",
       "topic": "Fikih Ibadah (Puasa)",
+      "difficulty": "easy",
       "prompt": "Puasa dimulai sejak terbit fajar hingga ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_pai_s1_sts_015",
       "topic": "Fikih Ibadah (Puasa)",
+      "difficulty": "easy",
       "prompt": "Salah satu hal yang membatalkan puasa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_pai_s1_sts_016",
       "topic": "Fikih Ibadah (Puasa)",
+      "difficulty": "medium",
       "prompt": "Makan sebelum waktu subuh saat hendak menjalankan puasa disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_pai_s1_sts_017",
       "topic": "Fikih Ibadah (Puasa)",
+      "difficulty": "medium",
       "prompt": "Salat sunah yang khusus dikerjakan pada malam hari di bulan Ramadan adalah salat ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_pai_s1_sts_018",
       "topic": "Sejarah Kebudayaan Islam",
+      "difficulty": "easy",
       "prompt": "Nabi Muhammad saw. dilahirkan di kota ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_pai_s1_sts_019",
       "topic": "Sejarah Kebudayaan Islam",
+      "difficulty": "medium",
       "prompt": "Karena sangat jujur dan dapat dipercaya, Nabi Muhammad saw. mendapat gelar ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_pai_s1_sts_020",
       "topic": "Sejarah Kebudayaan Islam",
+      "difficulty": "easy",
       "prompt": "Ayah Nabi Muhammad saw. bernama ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_pai_s1_sts_021",
       "topic": "Sejarah Kebudayaan Islam",
+      "difficulty": "easy",
       "prompt": "Saat masih anak-anak, Nabi Muhammad saw. membantu pamannya dengan pekerjaan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_pai_s1_sts_022",
       "topic": "Fikih Ibadah",
+      "difficulty": "easy",
       "prompt": "Jumlah rakaat salat fardu dalam sehari semalam ada ... rakaat.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_pai_s1_sts_023",
       "topic": "Al-Qur'an dan Surah Pendek",
+      "difficulty": "easy",
       "prompt": "Sebelum membaca Al-Qur'an sebaiknya kita membaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_pai_s1_sts_024",
       "topic": "Akhlak Terpuji",
+      "difficulty": "easy",
       "prompt": "Sifat rendah hati dan tidak sombong merupakan ciri anak yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_pai_s1_sts_025",
       "topic": "Akhlak Terpuji",
+      "difficulty": "easy",
       "prompt": "Doa sebelum belajar yang baik diawali dengan memohon tambahan ...",
       "image_ref": null,
       "image_alt": null,

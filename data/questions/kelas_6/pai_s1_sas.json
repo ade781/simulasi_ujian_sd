@@ -20,6 +20,7 @@
     {
       "id": "k6_pai_s1_sas_001",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "hard",
       "prompt": "Dalam Q.S. Ad-Duha ayat 6, Allah Swt. mengingatkan bahwa dahulu Nabi Muhammad saw. dalam keadaan yatim, kemudian Allah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_pai_s1_sas_002",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "easy",
       "prompt": "Lanjutan ayat Q.S. Ad-Duha \"wa wajadaka 'a'ilan fa ...\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_pai_s1_sas_003",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Salah satu keutamaan memberi atau bersedekah menurut ajaran Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_pai_s1_sas_004",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "easy",
       "prompt": "Huruf ra' (ر) yang berharakat kasrah (رِ) dibaca tipis atau disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_pai_s1_sas_005",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "medium",
       "prompt": "Jika seseorang bertobat dengan sungguh-sungguh, Allah akan menghapus dosanya karena Allah bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_pai_s1_sas_006",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Makna kalimat \"Allahu As-Samad\" dalam Q.S. Al-Ikhlas ayat 2 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_pai_s1_sas_007",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "medium",
       "prompt": "Meneladani sifat Al-Wahid dapat diwujudkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_pai_s1_sas_008",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "easy",
       "prompt": "Salah satu penghalang utama seseorang sulit memaafkan orang lain adalah sifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_pai_s1_sas_009",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "hard",
       "prompt": "Jika kita tidak sengaja merusak buku milik teman, tindakan yang paling bertanggung jawab adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_pai_s1_sas_010",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "easy",
       "prompt": "Secara bahasa, kata \"halal\" artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_pai_s1_sas_011",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "hard",
       "prompt": "Sesuatu yang apabila dikerjakan atau dikonsumsi mendapat dosa dan dilarang oleh syariat Islam disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_pai_s1_sas_012",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Sumber hukum utama dalam menetapkan halal dan haram bagi umat Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_pai_s1_sas_013",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh makanan yang haram karena zatnya (haram lizatih) dalam Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_pai_s1_sas_014",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "hard",
       "prompt": "Buah mangga yang sebenarnya halal dapat berubah hukumnya menjadi haram apabila ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_pai_s1_sas_015",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Perintah Allah dalam Al-Qur'an menganjurkan manusia mengonsumsi makanan yang \"halalan tayyiban\", artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_pai_s1_sas_016",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "easy",
       "prompt": "Dua jenis bangkai yang halal dimakan dalam syariat Islam adalah bangkai ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_pai_s1_sas_017",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Saat membeli makanan kemasan di warung atau minimarket, hal pertama yang perlu diperiksa oleh siswa muslim adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_pai_s1_sas_018",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Hikmah mengonsumsi makanan dan minuman yang halal bagi seorang pelajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_pai_s1_sas_019",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan contoh perilaku atau perbuatan yang diharamkan dalam Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_pai_s1_sas_020",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "medium",
       "prompt": "Arti \"Khulafaurrasyidin\" adalah para pemimpin pengganti Rasulullah saw. yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_pai_s1_sas_021",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "easy",
       "prompt": "Sahabat yang menjadi Khalifah pertama setelah wafatnya Nabi Muhammad saw. adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_pai_s1_sas_022",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "medium",
       "prompt": "Gelar \"Ash-Siddiq\" yang diberikan kepada Abu Bakar berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_pai_s1_sas_023",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "hard",
       "prompt": "Salah satu jasa besar Khalifah Abu Bakar Ash-Siddiq bagi umat Islam di seluruh dunia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_pai_s1_sas_024",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "medium",
       "prompt": "Khalifah kedua yang dikenal sangat tegas, adil, dan pemberani serta bergelar Al-Faruq adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_pai_s1_sas_025",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "hard",
       "prompt": "Salah satu jasa besar Khalifah Umar bin Khattab yang masih digunakan oleh umat Islam hingga sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_pai_s1_sas_026",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "medium",
       "prompt": "Lembaga pengelola keuangan negara dan kesejahteraan rakyat yang dikembangkan pada masa Umar bin Khattab disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_pai_s1_sas_027",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "hard",
       "prompt": "Teladan utama yang dapat ditiru seorang siswa dari kepemimpinan Abu Bakar Ash-Siddiq adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_pai_s1_sas_028",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "hard",
       "prompt": "Meskipun menjabat sebagai khalifah yang berkuasa luas, Umar bin Khattab selalu memilih hidup ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_pai_s1_sas_029",
       "topic": "Hukum Halal dan Haram",
+      "difficulty": "hard",
       "prompt": "Tujuan utama Allah Swt. menetapkan aturan halal dan haram dalam Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_pai_s1_sas_030",
       "topic": "Jasa Khulafaurrasyidin untuk Dunia",
+      "difficulty": "medium",
       "prompt": "Sikap ketegasan Umar bin Khattab dalam menegakkan keadilan dapat diteladani siswa di sekolah dengan cara ...",
       "image_ref": null,
       "image_alt": null,

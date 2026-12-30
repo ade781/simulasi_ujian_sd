@@ -20,6 +20,7 @@
     {
       "id": "k3_bjw_s2_sas_001",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Simbah lagi lara untu. Basa krama aluse ukara kasebut yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bjw_s2_sas_002",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Tembung krama alus saka 'mlaku' kanggo wong tuwa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bjw_s2_sas_003",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Yen arep takon jenenge wong tuwa kanthi sopan, ukara sing trep yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bjw_s2_sas_004",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Pakdhe ... kopi ing teras omah. Tembung sing bener yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bjw_s2_sas_005",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Nalika tamu teka ing omah, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bjw_s2_sas_006",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Basa krama inggile 'rambut' lan 'sirah' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bjw_s2_sas_007",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Arane kembang klapa yaiku ..., dene kembang gedhang yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bjw_s2_sas_008",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Godhong klapa sing isih enom lan wernane kuning diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bjw_s2_sas_009",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Kosok balene tembung 'resik' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bjw_s2_sas_010",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Tembung 'tuku' basa kramane yaiku 'tumbas', dene krama inggile yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bjw_s2_sas_011",
       "topic": "Wayang lan Tokoh Jawa",
+      "difficulty": "easy",
       "prompt": "Tokoh Punakawan sing awake lemu, bapake Gareng, Petruk, lan Bagong yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bjw_s2_sas_012",
       "topic": "Wayang lan Tokoh Jawa",
+      "difficulty": "medium",
       "prompt": "Satriya Pandhawa sing nduweni irung mancung ora klebu, nanging tokoh Punakawan sing irunge dawa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bjw_s2_sas_013",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Tari tradisional lan kerajinan batik tulis sing misuwur ing Kabupaten Bantul bisa ditemoni ing daerah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bjw_s2_sas_014",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Alat musik tradisional Jawa sing ditabuh nganggo tabuh lan dadi piranti iringan wayang kulit yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bjw_s2_sas_015",
       "topic": "Tembang Dolanan",
+      "difficulty": "easy",
       "prompt": "Tembang 'Mentok-mentok' iku nyritakake kewan mentok sing mlakune ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bjw_s2_sas_016",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Pitutur becik ing tembang 'Mentok-mentok' yaiku supaya kita ora dadi bocah sing ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bjw_s2_sas_017",
       "topic": "Aksara Jawa",
+      "difficulty": "easy",
       "prompt": "Cacahe aksara Jawa nglegena (dentawyanjana) iku ana ... aksara.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bjw_s2_sas_018",
       "topic": "Aksara Jawa",
+      "difficulty": "easy",
       "prompt": "Urutan baris kapisan aksara Jawa sing bener yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bjw_s2_sas_019",
       "topic": "Wacan lan Pawarta",
+      "difficulty": "easy",
       "prompt": "Wong sing tugasé nglakokake lan nyritakake wayang kulit diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bjw_s2_sas_020",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Wulan Jawa sing dadi mangsa udan biasane disebut mangsa ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bjw_s2_sas_021",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Basa sing digunakake nalika guneman karo kanca sebaya sing wis akrab yaiku basa ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bjw_s2_sas_022",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Basa kramane 'pasar' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bjw_s2_sas_023",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Panganan khas Yogyakarta sing digawe saka nangka enom lan dimasak nganti legi arane ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bjw_s2_sas_024",
       "topic": "Wacan lan Pawarta",
+      "difficulty": "medium",
       "prompt": "Ukara ing ngisor iki sing nuduhake ukara pakon (kalimat perintah) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bjw_s2_sas_025",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Nalika arep pamit budhal sekolah marang wong tuwa, kita ngucap ...",
       "image_ref": null,
       "image_alt": null,

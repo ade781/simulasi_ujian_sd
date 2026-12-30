@@ -20,6 +20,7 @@
     {
       "id": "k4_ppkn_s2_sas_001",
       "topic": "Bhinneka Tunggal Ika",
+      "difficulty": "medium",
       "prompt": "Semboyan negara Indonesia 'Bhinneka Tunggal Ika' memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ppkn_s2_sas_002",
       "topic": "Bhinneka Tunggal Ika",
+      "difficulty": "easy",
       "prompt": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma yang dikarang oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ppkn_s2_sas_003",
       "topic": "Keberagaman Budaya",
+      "difficulty": "medium",
       "prompt": "Rumah adat tradisional masyarakat Daerah Istimewa Yogyakarta dan Jawa Tengah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ppkn_s2_sas_004",
       "topic": "Keberagaman Budaya",
+      "difficulty": "easy",
       "prompt": "Alat musik tradisional sasando berasal dari provinsi ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ppkn_s2_sas_005",
       "topic": "Sikap terhadap Keberagaman",
+      "difficulty": "hard",
       "prompt": "Di kelas terdapat teman baru yang berasal dari suku berbeda dan memiliki logat bahasa unik. Sikap yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ppkn_s2_sas_006",
       "topic": "Keberagaman Agama",
+      "difficulty": "hard",
       "prompt": "Tempat ibadah umat Hindu yang banyak dijumpai di Bali dan juga terdapat di Yogyakarta (Prambanan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ppkn_s2_sas_007",
       "topic": "Bahasa Persatuan",
+      "difficulty": "easy",
       "prompt": "Meskipun Indonesia memiliki ratusan bahasa daerah, bahasa pemersatu yang diikrarkan dalam Sumpah Pemuda 1928 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ppkn_s2_sas_008",
       "topic": "NKRI",
+      "difficulty": "easy",
       "prompt": "Kepanjangan dari NKRI adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ppkn_s2_sas_009",
       "topic": "Wilayah NKRI",
+      "difficulty": "medium",
       "prompt": "Secara geografis, wilayah Indonesia terletak di antara dua samudra yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ppkn_s2_sas_010",
       "topic": "Perangkat Daerah",
+      "difficulty": "easy",
       "prompt": "Pemerintah tingkat kabupaten seperti Kabupaten Bantul dipimpin oleh seorang ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ppkn_s2_sas_011",
       "topic": "Identitas Daerah DIY",
+      "difficulty": "medium",
       "prompt": "Dalam struktur pemerintahan khas DIY, wilayah setingkat kecamatan di Kabupaten Bantul disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ppkn_s2_sas_012",
       "topic": "Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat utama kegiatan gotong royong di lingkungan sekolah maupun desa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ppkn_s2_sas_013",
       "topic": "Gotong Royong di Rumah",
+      "difficulty": "medium",
       "prompt": "Contoh sikap kompak dan gotong royong dalam keluarga di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ppkn_s2_sas_014",
       "topic": "Sikap Cinta Tanah Air",
+      "difficulty": "medium",
       "prompt": "Sikap seorang siswa yang mencerminkan kecintaan terhadap produk dalam negeri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ppkn_s2_sas_015",
       "topic": "Menjaga Keutuhan NKRI",
+      "difficulty": "medium",
       "prompt": "Perilaku berikut yang dapat merusak persatuan dan kesatuan di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ppkn_s2_sas_016",
       "topic": "Tradisi Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Tradisi tolong-menolong membangun rumah atau kerja bakti warga di daerah Yogyakarta dan Jawa dikenal dengan istilah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ppkn_s2_sas_017",
       "topic": "Bela Negara Sederhana",
+      "difficulty": "medium",
       "prompt": "Sebagai pelajar SD, bentuk nyata bela negara yang dapat dilakukan setiap hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ppkn_s2_sas_018",
       "topic": "Keberagaman Makanan",
+      "difficulty": "hard",
       "prompt": "Makanan tradisional khas Yogyakarta yang terbuat dari nangka muda dan dimasak dengan santan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ppkn_s2_sas_019",
       "topic": "Toleransi Berbeda Pendapat",
+      "difficulty": "hard",
       "prompt": "Saat rapat kelas menentukan tujuan karya wisata, pendapat kita tidak terpilih. Sikap bijak yang harus diambil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ppkn_s2_sas_020",
       "topic": "Pelestarian Budaya",
+      "difficulty": "hard",
       "prompt": "Mengapa kebudayaan daerah di Indonesia perlu kita lestarikan?",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ppkn_s2_sas_021",
       "topic": "Simbol Negara",
+      "difficulty": "easy",
       "prompt": "Bendera kebangsaan Negara Kesatuan Republik Indonesia berwarna ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ppkn_s2_sas_022",
       "topic": "Lagu Kebangsaan",
+      "difficulty": "easy",
       "prompt": "Lagu kebangsaan Indonesia 'Indonesia Raya' diciptakan oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ppkn_s2_sas_023",
       "topic": "Peta Wilayah",
+      "difficulty": "medium",
       "prompt": "Pulau yang berada di paling barat negara Indonesia dan menjadi tempat kota Sabang adalah Pulau ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ppkn_s2_sas_024",
       "topic": "Kerukunan Tetangga",
+      "difficulty": "hard",
       "prompt": "Ketika ada tetangga yang terkena musibah banjir atau tanah longsor, wujud solidaritas warga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ppkn_s2_sas_025",
       "topic": "Semangat Persatuan",
+      "difficulty": "medium",
       "prompt": "Peribahasa 'Bersatu kita teguh, bercerai kita runtuh' mengajarkan pentingnya ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k3_ipas_s2_sts_001",
       "topic": "Arah Mata Angin",
+      "difficulty": "easy",
       "prompt": "Jika kamu menghadap ke arah matahari terbit (Timur), maka arah di sebelah belakangmu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ipas_s2_sts_002",
       "topic": "Arah Mata Angin",
+      "difficulty": "easy",
       "prompt": "Arah mata angin yang terletak di antara arah Utara dan Timur adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ipas_s2_sts_003",
       "topic": "Alat Penunjuk Arah",
+      "difficulty": "easy",
       "prompt": "Alat yang selalu memiliki jarum magnet penunjuk arah Utara dan Selatan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ipas_s2_sts_004",
       "topic": "Denah dan Peta",
+      "difficulty": "easy",
       "prompt": "Pada gambar peta atau denah pada umumnya, bagian ATAS menunjukkan arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ipas_s2_sts_005",
       "topic": "Fungsi Denah",
+      "difficulty": "medium",
       "prompt": "Manfaat utama dari sebuah denah lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ipas_s2_sts_006",
       "topic": "Kenampakan Alam DIY",
+      "difficulty": "easy",
       "prompt": "Contoh kenampakan ALAM yang berada di Kabupaten Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ipas_s2_sts_007",
       "topic": "Kenampakan Buatan",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang merupakan kenampakan BUATAN manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ipas_s2_sts_008",
       "topic": "Kenampakan Alam di Bantul",
+      "difficulty": "medium",
       "prompt": "Gumuk Pasir Parangkusumo adalah kenampakan alam unik berupa gundukan pasir yang terletak di dekat wilayah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ipas_s2_sts_009",
       "topic": "Dataran Tinggi dan Rendah",
+      "difficulty": "medium",
       "prompt": "Kegiatan ekonomi masyarakat yang tinggal di daerah dataran rendah seperti wilayah tengah Bantul umumnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ipas_s2_sts_010",
       "topic": "Mata Pencaharian Pesisir",
+      "difficulty": "easy",
       "prompt": "Sebagian besar warga yang tinggal di tepi pantai selatan Bantul bekerja sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ipas_s2_sts_011",
       "topic": "Tata Kelola Masyarakat",
+      "difficulty": "medium",
       "prompt": "Lingkungan tempat tinggal terkecil yang terdiri dari beberapa keluarga dan dipimpin oleh seorang ketua disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ipas_s2_sts_012",
       "topic": "Urutan Wilayah Administrasi",
+      "difficulty": "medium",
       "prompt": "Urutan wilayah pemerintahan dari yang terkecil ke terbesar yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ipas_s2_sts_013",
       "topic": "Pemimpin Daerah",
+      "difficulty": "easy",
       "prompt": "Pemimpin pemerintahan di tingkat Kabupaten seperti Kabupaten Bantul disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ipas_s2_sts_014",
       "topic": "Pemimpin Provinsi DIY",
+      "difficulty": "easy",
       "prompt": "Wilayah Daerah Istimewa Yogyakarta (DIY) setingkat provinsi dipimpin oleh seorang ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ipas_s2_sts_015",
       "topic": "Pemimpin Desa / Kalurahan",
+      "difficulty": "easy",
       "prompt": "Di Kabupaten Bantul, pemimpin tingkat kalurahan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ipas_s2_sts_016",
       "topic": "Kerajinan Lokal Bantul",
+      "difficulty": "easy",
       "prompt": "Desa wisata di Kabupaten Bantul yang terkenal dengan kerajinan gerabah dari tanah liat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ipas_s2_sts_017",
       "topic": "Tugas Pemimpin Lingkungan",
+      "difficulty": "easy",
       "prompt": "Salah satu tugas Ketua RT di lingkungan tempat tinggal adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ipas_s2_sts_018",
       "topic": "Membaca Simbol Peta",
+      "difficulty": "easy",
       "prompt": "Simbol gambar garis berkelok berwarna biru pada sebuah peta biasanya melambangkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ipas_s2_sts_019",
       "topic": "Simbol Peta",
+      "difficulty": "easy",
       "prompt": "Keterangan mengenai arti simbol-simbol pada peta disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ipas_s2_sts_020",
       "topic": "Ragam Profesi",
+      "difficulty": "easy",
       "prompt": "Pekerjaan berikut yang menghasilkan JASA (bukan barang) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ipas_s2_sts_021",
       "topic": "Manfaat Sawah",
+      "difficulty": "easy",
       "prompt": "Peran penting daerah persawahan bagi masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ipas_s2_sts_022",
       "topic": "Wisata Alam Bantul",
+      "difficulty": "easy",
       "prompt": "Kawasan perbukitan di bagian timur Bantul yang sejuk dan sering dikunjungi wisatawan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ipas_s2_sts_023",
       "topic": "Sikap di Lingkungan Umum",
+      "difficulty": "easy",
       "prompt": "Saat berkunjung ke taman kota atau objek wisata, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ipas_s2_sts_024",
       "topic": "Arah Mata Angin (HOTS Ringan)",
+      "difficulty": "medium",
       "prompt": "Dina berjalan dari rumah ke arah Timur menuju sekolah. Saat pulang sekolah, Dina berjalan kembali menuju rumah ke arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ipas_s2_sts_025",
       "topic": "Menghargai Profesi",
+      "difficulty": "easy",
       "prompt": "Mengapa kita harus menghargai semua jenis pekerjaan yang halal di lingkungan sekitar?",
       "image_ref": null,
       "image_alt": null,

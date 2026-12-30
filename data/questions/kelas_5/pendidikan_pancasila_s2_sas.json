@@ -20,10 +20,16 @@
     {
       "id": "k5_ppkn_s2_sas_001",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "medium",
       "prompt": "Semboyan \"Bhinneka Tunggal Ika\" yang terdapat pada pita cengkeraman kaki burung Garuda Pancasila memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berbeda-beda tetapi tetap satu jua", "Bersatu kita runtuh", "Satu bahasa satu pulau", "Semua budaya harus disamakan"],
+      "options": [
+        "Berbeda-beda tetapi tetap satu jua",
+        "Bersatu kita runtuh",
+        "Satu bahasa satu pulau",
+        "Semua budaya harus disamakan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Bhinneka Tunggal Ika berarti walaupun bangsa Indonesia terdiri atas beragam suku, agama, dan budaya, tetap satu kesatuan.",
@@ -32,10 +38,16 @@
     {
       "id": "k5_ppkn_s2_sas_002",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "medium",
       "prompt": "Rumah adat tradisional khas Daerah Istimewa Yogyakarta dan Jawa Tengah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Honai", "Joglo", "Rumah Gadang", "Tongkonan"],
+      "options": [
+        "Honai",
+        "Joglo",
+        "Rumah Gadang",
+        "Tongkonan"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Joglo adalah rumah adat khas Jawa Tengah dan DIY, sedangkan Honai dari Papua, Gadang dari Sumatra Barat, dan Tongkonan dari Sulawesi Selatan.",
@@ -44,10 +56,16 @@
     {
       "id": "k5_ppkn_s2_sas_003",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "hard",
       "prompt": "Sikap yang paling tepat ketika melihat pertunjukan kesenian daerah dari provinsi lain adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mengejek karena tidak mengerti bahasanya", "Acuh tak acuh dan meninggalkan acara", "Menonton dengan tertib dan mengapresiasi keindahannya", "Menganggap hanya daerah sendiri yang paling baik"],
+      "options": [
+        "Mengejek karena tidak mengerti bahasanya",
+        "Acuh tak acuh dan meninggalkan acara",
+        "Menonton dengan tertib dan mengapresiasi keindahannya",
+        "Menganggap hanya daerah sendiri yang paling baik"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Menghargai kesenian daerah lain memperkuat persatuan dan menjaga kekayaan budaya Nusantara.",
@@ -56,10 +74,16 @@
     {
       "id": "k5_ppkn_s2_sas_004",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "easy",
       "prompt": "Bahasa persatuan yang menyatukan seluruh suku bangsa di Indonesia adalah Bahasa ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Jawa", "Sunda", "Melayu kuno", "Indonesia"],
+      "options": [
+        "Jawa",
+        "Sunda",
+        "Melayu kuno",
+        "Indonesia"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Berdasarkan Sumpah Pemuda 28 Oktober 1928 dan UUD 1945, Bahasa Indonesia adalah bahasa persatuan dan bahasa negara.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_ppkn_s2_sas_005",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "easy",
       "prompt": "Salah satu cara siswa SD ikut melestarikan budaya daerah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mempelajari lagu daerah, tari tradisional, dan memakai batik", "Melupakan bahasa daerah sendiri", "Malu menggunakan produk lokal", "Menolak pelajaran muatan lokal"],
+      "options": [
+        "Mempelajari lagu daerah, tari tradisional, dan memakai batik",
+        "Melupakan bahasa daerah sendiri",
+        "Malu menggunakan produk lokal",
+        "Menolak pelajaran muatan lokal"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Mempelajari seni dan bahasa daerah serta bangga memakai batik merupakan bentuk pelestarian budaya.",
@@ -80,10 +110,16 @@
     {
       "id": "k5_ppkn_s2_sas_006",
       "topic": "Negara Kesatuan Republik Indonesia (NKRI)",
+      "difficulty": "hard",
       "prompt": "Bentuk negara Indonesia sebagaimana tercantum dalam Pasal 1 ayat (1) UUD 1945 adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Negara serikat", "Negara kesatuan yang berbentuk republik", "Kerajaan konstitusional", "Federasi pulau-pulau"],
+      "options": [
+        "Negara serikat",
+        "Negara kesatuan yang berbentuk republik",
+        "Kerajaan konstitusional",
+        "Federasi pulau-pulau"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pasal 1 ayat (1) UUD 1945 menyatakan Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_ppkn_s2_sas_007",
       "topic": "Wilayah Administratif",
+      "difficulty": "medium",
       "prompt": "Wilayah administratif di Indonesia yang berada tepat di bawah provinsi adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Dusun", "Kecamatan / Kapanewon", "Kabupaten atau kota", "Rukun Tetangga (RT)"],
+      "options": [
+        "Dusun",
+        "Kecamatan / Kapanewon",
+        "Kabupaten atau kota",
+        "Rukun Tetangga (RT)"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Provinsi membawahi wilayah kabupaten atau kota. Misalnya, Provinsi DIY membawahi Kabupaten Bantul, Sleman, Gunungkidul, Kulon Progo, dan Kota Yogyakarta.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_ppkn_s2_sas_008",
       "topic": "Wilayah Administratif",
+      "difficulty": "easy",
       "prompt": "Di Kabupaten Bantul, DIY, pimpinan pemerintahan tingkat kabupaten disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gubernur", "Lurah", "Camat", "Bupati"],
+      "options": [
+        "Gubernur",
+        "Lurah",
+        "Camat",
+        "Bupati"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kabupaten dipimpin oleh seorang bupati, sedangkan kota dipimpin oleh wali kota dan provinsi oleh gubernur.",
@@ -116,10 +164,16 @@
     {
       "id": "k5_ppkn_s2_sas_009",
       "topic": "Wilayah Administratif",
+      "difficulty": "easy",
       "prompt": "Pimpinan pemerintahan yang mengepalai suatu provinsi disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gubernur", "Wali kota", "Bupati", "Ketua RW"],
+      "options": [
+        "Gubernur",
+        "Wali kota",
+        "Bupati",
+        "Ketua RW"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Gubernur adalah kepala daerah di tingkat provinsi.",
@@ -128,10 +182,16 @@
     {
       "id": "k5_ppkn_s2_sas_010",
       "topic": "Wilayah Administratif",
+      "difficulty": "medium",
       "prompt": "Di Daerah Istimewa Yogyakarta, istilah desa setingkat kelurahan sering disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Nagari", "Kalurahan", "Kampung adat", "Banjar"],
+      "options": [
+        "Nagari",
+        "Kalurahan",
+        "Kampung adat",
+        "Banjar"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Sesuai keistimewaan DIY, desa disebut kalurahan yang dipimpin oleh seorang lurah, dan kecamatan disebut kapanewon.",
@@ -140,10 +200,16 @@
     {
       "id": "k5_ppkn_s2_sas_011",
       "topic": "Persatuan dan Kesatuan",
+      "difficulty": "medium",
       "prompt": "Ancaman yang dapat memecah belah persatuan dan kesatuan di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Belajar kelompok lintas agama", "Mengikuti upacara bendera dengan khidmat", "Memilih-milih teman berdasarkan suku atau kekayaan", "Saling menolong saat teman kesulitan"],
+      "options": [
+        "Belajar kelompok lintas agama",
+        "Mengikuti upacara bendera dengan khidmat",
+        "Memilih-milih teman berdasarkan suku atau kekayaan",
+        "Saling menolong saat teman kesulitan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Sikap diskriminatif seperti memilih teman berdasarkan suku atau status ekonomi merusak kerukunan kelas.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_ppkn_s2_sas_012",
       "topic": "Persatuan dan Kesatuan",
+      "difficulty": "hard",
       "prompt": "Peristiwa bersejarah tanggal 28 Oktober 1928 yang menumbuhkan semangat persatuan pemuda Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Proklamasi Kemerdekaan", "Hari Pahlawan", "Hari Kartini", "Sumpah Pemuda"],
+      "options": [
+        "Proklamasi Kemerdekaan",
+        "Hari Pahlawan",
+        "Hari Kartini",
+        "Sumpah Pemuda"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pada 28 Oktober 1928 para pemuda mengikrarkan Sumpah Pemuda: satu tanah air, satu bangsa, dan menjunjung bahasa persatuan Bahasa Indonesia.",
@@ -164,10 +236,16 @@
     {
       "id": "k5_ppkn_s2_sas_013",
       "topic": "Menjaga Keutuhan NKRI",
+      "difficulty": "hard",
       "prompt": "Berikut ini contoh sikap menjaga keutuhan NKRI dalam kehidupan sehari-hari siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Rukun dengan semua teman, belajar rajin, dan menaati tata tertib", "Menyebarkan berita bohong di media sosial", "Menertawakan logat bicara teman dari daerah lain", "Membuang sampah di sungai"],
+      "options": [
+        "Rukun dengan semua teman, belajar rajin, dan menaati tata tertib",
+        "Menyebarkan berita bohong di media sosial",
+        "Menertawakan logat bicara teman dari daerah lain",
+        "Membuang sampah di sungai"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Menjaga kerukunan, rajin belajar, dan disiplin merupakan bentuk cinta tanah air yang bisa dilakukan siswa.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_ppkn_s2_sas_014",
       "topic": "Gotong Royong dan Kerja Sama",
+      "difficulty": "easy",
       "prompt": "Manfaat utama menjaga kerukunan antarwarga di lingkungan RT/dusun adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menimbulkan kecurigaan antarwarga", "Suasana lingkungan menjadi aman, tentram, dan saling peduli", "Warga menjadi enggan bekerja sama", "Kegiatan sosial menjadi terhenti"],
+      "options": [
+        "Menimbulkan kecurigaan antarwarga",
+        "Suasana lingkungan menjadi aman, tentram, dan saling peduli",
+        "Warga menjadi enggan bekerja sama",
+        "Kegiatan sosial menjadi terhenti"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kerukunan menciptakan rasa aman dan mempererat solidaritas sosial antarwarga.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_ppkn_s2_sas_015",
       "topic": "Gotong Royong dan Kerja Sama",
+      "difficulty": "medium",
       "prompt": "Jika terjadi bencana alam seperti banjir di daerah lain, sikap warga Indonesia yang sesuai nilai persatuan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membiarkannya karena jauh dari rumah", "Menyalahkan penduduk setempat", "Menggalang bantuan dan mendoakan keselamatan mereka", "Hanya menonton beritanya tanpa peduli"],
+      "options": [
+        "Membiarkannya karena jauh dari rumah",
+        "Menyalahkan penduduk setempat",
+        "Menggalang bantuan dan mendoakan keselamatan mereka",
+        "Hanya menonton beritanya tanpa peduli"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Rasa senasib sepenanggungan sebagai satu bangsa diwujudkan dengan saling membantu saat terjadi musibah.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_ppkn_s2_sas_016",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "medium",
       "prompt": "Keberagaman pekerjaan di masyarakat (petani, nelayan, guru, perajin, dokter) hendaknya disikapi dengan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Merendahkan pekerjaan tertentu", "Meniru satu jenis pekerjaan saja", "Saling bersaing secara tidak sehat", "Saling menghargai karena semua saling membutuhkan"],
+      "options": [
+        "Merendahkan pekerjaan tertentu",
+        "Meniru satu jenis pekerjaan saja",
+        "Saling bersaing secara tidak sehat",
+        "Saling menghargai karena semua saling membutuhkan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Setiap pekerjaan yang halal memiliki manfaat penting bagi masyarakat sehingga wajib saling dihargai.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_ppkn_s2_sas_017",
       "topic": "Wilayah Administratif",
+      "difficulty": "easy",
       "prompt": "Wilayah Indonesia merupakan negara kepulauan yang membentang dari Sabang sampai ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Merauke", "Miangas", "Makassar", "Kupang"],
+      "options": [
+        "Merauke",
+        "Miangas",
+        "Makassar",
+        "Kupang"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Indonesia membentang luas dari Sabang (ujung barat di Aceh) sampai Merauke (ujung timur di Papua Selatan).",
@@ -224,10 +326,16 @@
     {
       "id": "k5_ppkn_s2_sas_018",
       "topic": "Wilayah Administratif",
+      "difficulty": "medium",
       "prompt": "Lagu nasional yang menggambarkan semangat persatuan wilayah Indonesia dari Sabang sampai Merauke adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gugur Bunga", "Dari Sabang Sampai Merauke", "Bagimu Negeri", "Hymne Guru"],
+      "options": [
+        "Gugur Bunga",
+        "Dari Sabang Sampai Merauke",
+        "Bagimu Negeri",
+        "Hymne Guru"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Lagu 'Dari Sabang Sampai Merauke' ciptaan R. Soerardjo menegaskan keutuhan kepulauan Indonesia.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_ppkn_s2_sas_019",
       "topic": "Pancasila dan Keteladanan",
+      "difficulty": "hard",
       "prompt": "Seorang pemimpin yang baik saat menghadapi perbedaan pendapat dalam rapat warga sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menghentikan rapat dengan marah", "Memihak anggota keluarganya saja", "Mendengarkan semua pendapat dengan adil dan mencari mufakat", "Membuat keputusan diam-diam"],
+      "options": [
+        "Menghentikan rapat dengan marah",
+        "Memihak anggota keluarganya saja",
+        "Mendengarkan semua pendapat dengan adil dan mencari mufakat",
+        "Membuat keputusan diam-diam"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pemimpin yang adil dan bijaksana selalu mengutamakan musyawarah untuk mufakat sesuai sila keempat Pancasila.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_ppkn_s2_sas_020",
       "topic": "Pancasila dan Keteladanan",
+      "difficulty": "hard",
       "prompt": "Menggunakan bahasa Indonesia yang baik dan santun saat berbicara dengan teman dari luar daerah bertujuan agar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bahasa daerah cepat hilang", "Terlihat sombong", "Komunikasi menjadi membingungkan", "Saling memahami dan mempererat persatuan"],
+      "options": [
+        "Bahasa daerah cepat hilang",
+        "Terlihat sombong",
+        "Komunikasi menjadi membingungkan",
+        "Saling memahami dan mempererat persatuan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Bahasa Indonesia memudahkan komunikasi antarsuku sehingga mencegah salah paham.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_ppkn_s2_sas_021",
       "topic": "Menjaga Keutuhan NKRI",
+      "difficulty": "easy",
       "prompt": "Menghormati jasa para pahlawan kemerdekaan dapat diwujudkan siswa dengan cara ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mengisi kemerdekaan dengan belajar sungguh-sungguh dan berprestasi", "Bermalas-malasan di kelas", "Merusak fasilitas umum", "Membolos saat upacara"],
+      "options": [
+        "Mengisi kemerdekaan dengan belajar sungguh-sungguh dan berprestasi",
+        "Bermalas-malasan di kelas",
+        "Merusak fasilitas umum",
+        "Membolos saat upacara"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pelajar menghargai perjuangan pahlawan dengan giat belajar dan berperilaku terpuji.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_ppkn_s2_sas_022",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "easy",
       "prompt": "Senjata tradisional rencong berasal dari Provinsi ..., sedangkan keris banyak dikenal di Jawa dan Bali.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kalimantan Timur", "Aceh", "Maluku", "Papua"],
+      "options": [
+        "Kalimantan Timur",
+        "Aceh",
+        "Maluku",
+        "Papua"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Rencong adalah senjata tradisional khas Provinsi Aceh.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_ppkn_s2_sas_023",
       "topic": "Keragaman Budaya Indonesia",
+      "difficulty": "medium",
       "prompt": "Upacara adat sekaten dan grebeg syawal merupakan kekayaan tradisi budaya yang terkenal di wilayah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bali", "Minangkabau", "Yogyakarta dan Surakarta", "Toraja"],
+      "options": [
+        "Bali",
+        "Minangkabau",
+        "Yogyakarta dan Surakarta",
+        "Toraja"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Sekaten dan Grebeg merupakan tradisi keraton di Yogyakarta dan Surakarta yang masih lestari.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_ppkn_s2_sas_024",
       "topic": "Persatuan dan Kesatuan",
+      "difficulty": "medium",
       "prompt": "Pepatah \"Bersatu kita teguh, bercerai kita runtuh\" mengajarkan bahwa persatuan akan membuat suatu bangsa menjadi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mudah dipecah belah", "Lemah menghadapi tantangan", "Saling curiga", "Kuat dan sulit dikalahkan"],
+      "options": [
+        "Mudah dipecah belah",
+        "Lemah menghadapi tantangan",
+        "Saling curiga",
+        "Kuat dan sulit dikalahkan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Persatuan membangun kekuatan bersama sehingga bangsa mampu menghadapi berbagai tantangan.",
@@ -308,10 +452,16 @@
     {
       "id": "k5_ppkn_s2_sas_025",
       "topic": "Gotong Royong dan Kerja Sama",
+      "difficulty": "medium",
       "prompt": "Di sekolah, kerja sama membersihkan halaman kelas sebaiknya dilakukan dengan perasaan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ikhlas, gembira, dan penuh tanggung jawab", "Terpaksa dan mengeluh", "Marah kepada ketua kelas", "Berharap diberi uang"],
+      "options": [
+        "Ikhlas, gembira, dan penuh tanggung jawab",
+        "Terpaksa dan mengeluh",
+        "Marah kepada ketua kelas",
+        "Berharap diberi uang"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Kerja sama yang dilakukan dengan ikhlas membuat pekerjaan terasa ringan dan mempererat pertemanan.",

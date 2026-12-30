@@ -20,6 +20,7 @@
     {
       "id": "k4_bjw_s1_sts_001",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen matur marang bapak utawa ibu guru becike migunakake basa ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bjw_s1_sts_002",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Basa krama inggile tembung 'mangan' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bjw_s1_sts_003",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Simbah lagi ... ing kamar amarga gerah. Tembung krama inggil sing trep yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bjw_s1_sts_004",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Yen arep pamit budhal sekolah marang ibu, ukara sing sopan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bjw_s1_sts_005",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Tembung krama 'kula' tegese ing basa Indonesia yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bjw_s1_sts_006",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Tembang 'Gundhul-Gundhul Pacul' lan 'Cublak-Cublak Suweng' kalebu jinise tembang ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bjw_s1_sts_007",
       "topic": "Tembang Dolanan",
+      "difficulty": "hard",
       "prompt": "Pesen becik sing ana ing tembang 'Gundhul-Gundhul Pacul' yaiku wong sing nduweni amanah utawa kalungguhan ora kena ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bjw_s1_sts_008",
       "topic": "Tembang Dolanan",
+      "difficulty": "easy",
       "prompt": "Ing tembang 'Sluku-Sluku Bathok', tembung 'bathok' iku arane cangkang ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bjw_s1_sts_009",
       "topic": "Geguritan",
+      "difficulty": "hard",
       "prompt": "Puisi Jawa gagrag anyar sing ora kaiket aturan guru gatra, guru wilangan, lan guru lagu diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bjw_s1_sts_010",
       "topic": "Geguritan",
+      "difficulty": "hard",
       "prompt": "Nalika maca geguritan ing ngarep kelas, bab sing kudu digatekake yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bjw_s1_sts_011",
       "topic": "Mulok Bantul/DIY",
+      "difficulty": "hard",
       "prompt": "Desa wisata ing Kabupaten Bantul sing misuwur kanthi kerajinan gerabah saka lempung yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bjw_s1_sts_012",
       "topic": "Mulok Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Pantai ing sisih kidul Kabupaten Bantul sing dadi papan wisata kondhang ing DIY yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bjw_s1_sts_013",
       "topic": "Mulok Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Panganan khas saka daerah Bantul sing digawe saka kedele ireng lan dibungkus godhong gedhang yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bjw_s1_sts_014",
       "topic": "Crita Rakyat",
+      "difficulty": "medium",
       "prompt": "Crita rakyat sing asal-usule nyritakake kadadeyan panggonan kaya Rawa Pening utawa Tangkuban Perahu diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bjw_s1_sts_015",
       "topic": "Crita Rakyat",
+      "difficulty": "easy",
       "prompt": "Dongeng sing paragane kewan-kewan kang bisa guneman kaya manungsa diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bjw_s1_sts_016",
       "topic": "Unsur Crita",
+      "difficulty": "easy",
       "prompt": "Wektu lan papan kadadeyan ana ing sawijining crita diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bjw_s1_sts_017",
       "topic": "Jinising Tembung",
+      "difficulty": "medium",
       "prompt": "Tembung 'tulis', 'waca', lan 'mlaku' kalebu jinise tembung ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bjw_s1_sts_018",
       "topic": "Jinising Tembung",
+      "difficulty": "medium",
       "prompt": "Tembung sing nerangake sipat utawa kahanane barang, kayata 'resik', 'dhuwur', lan 'apik', diarani tembung ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bjw_s1_sts_019",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "medium",
       "prompt": "Cacahe aksara Jawa nglegena (carakan) ana ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bjw_s1_sts_020",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Urutan larik kapisan aksara Jawa carakan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bjw_s1_sts_021",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Sandhangan swara ing aksara Jawa kanggo ngowahi swara 'a' dadi 'i' (tuladhane 'sa' dadi 'si') diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bjw_s1_sts_022",
       "topic": "Arane Anak Kewan",
+      "difficulty": "easy",
       "prompt": "Anake pitik iku arane ..., dene anake wedhus arane cempe.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bjw_s1_sts_023",
       "topic": "Tembung Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Kosok balene (antonim) tembung 'resik' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bjw_s1_sts_024",
       "topic": "Tembung Panggandheng",
+      "difficulty": "medium",
       "prompt": "Siti ora mlebu sekolah ... awake lagi panas. Tembung panggandheng sing trep yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bjw_s1_sts_025",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen kanca menehi bantuan, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,

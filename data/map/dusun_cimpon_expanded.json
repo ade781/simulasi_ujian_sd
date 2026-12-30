@@ -81,24 +81,24 @@
       "polygon_m": [
         [60.5, 95.5],
         [63.4, 95.5],
-        [66.5, 55.0],
-        [63.6, 55.0]
+        [66.65, 55.0],
+        [63.75, 55.0]
       ],
       "note": "Gang cor beton (G1) akses dari Jl. Samas Kretek ke samping Toko Mbak Sati dan Masjid Darussalam.",
       "px_rect": [
         1315.5,
         893.0,
-        1357.5,
+        1358.55,
         1176.5
       ],
       "meters": {
         "x_min": 60.5,
         "z_min": 55.0,
-        "x_max": 66.5,
+        "x_max": 66.65,
         "z_max": 95.5,
-        "width_m": 6.0,
+        "width_m": 6.15,
         "depth_m": 40.5,
-        "center_x_m": 63.5,
+        "center_x_m": 63.575,
         "center_z_m": 75.25
       }
     },
@@ -144,7 +144,25 @@
       "build_mode": "exterior_only",
       "status": "under_construction",
       "facing": "S",
-      "note": "Mode UNDER CONSTRUCTION (6 bay fondasi & pagar seng proyek): kolom beton setengah jadi (K1=3.6, K2=3.6, K3..K6=2.9 m) menghadap Jl. Samas Kretek.",
+      "note": "Mode UNDER CONSTRUCTION (6 bay fondasi & pagar seng proyek): kolom beton setengah jadi (K1=3.6, K2=3.6, K3..K6=2.9 m) menghadap Jl. Samas Kretek; tepi barat miring sejajar Gang Masjid (clearance >= 0.54 m).",
+      "polygon_m": [
+        [
+          64.0,
+          95.5
+        ],
+        [
+          82.8,
+          95.5
+        ],
+        [
+          82.8,
+          75.8
+        ],
+        [
+          65.581,
+          75.8
+        ]
+      ],
       "px_rect": [
         1340.0,
         1038.6,
@@ -173,19 +191,19 @@
       "status": "under_construction",
       "note": "Area latar belakang ikut dipagari seng proyek bersama Toko Mbak Sati (calon gazebo + kandang ayam).",
       "px_rect": [
-        1342.8,
+        1355.79,
         979.8,
         1466.0,
         1038.6
       ],
       "meters": {
-        "x_min": 64.4,
+        "x_min": 66.255,
         "z_min": 67.4,
         "x_max": 82.0,
         "z_max": 75.8,
-        "width_m": 17.6,
+        "width_m": 15.745,
         "depth_m": 8.4,
-        "center_x_m": 73.2,
+        "center_x_m": 74.128,
         "center_z_m": 71.6
       }
     },
@@ -413,19 +431,19 @@
       "build_mode": "ground",
       "note": "Bedengan sawah kecil berarah utara-selatan di barat laut Nana Pancing.",
       "px_rect": [
-        1455.5,
+        1474.4,
         900.0,
         1550.0,
         1036.5
       ],
       "meters": {
-        "x_min": 80.5,
+        "x_min": 83.2,
         "z_min": 56.0,
         "x_max": 94.0,
         "z_max": 75.5,
-        "width_m": 13.5,
+        "width_m": 10.8,
         "depth_m": 19.5,
-        "center_x_m": 87.25,
+        "center_x_m": 88.6,
         "center_z_m": 65.75
       }
     }

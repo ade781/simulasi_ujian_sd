@@ -20,6 +20,7 @@
     {
       "id": "k5_mtk_s2_sas_001",
       "topic": "Jenis Sudut",
+      "difficulty": "medium",
       "prompt": "Sudut terkecil yang dibentuk jarum jam pada pukul 05.00 termasuk jenis sudut ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_mtk_s2_sas_002",
       "topic": "Ciri-Ciri Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang memiliki 4 sisi sama panjang dan 2 simetri lipat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_mtk_s2_sas_003",
       "topic": "Sudut Segitiga",
+      "difficulty": "hard",
       "prompt": "Pada sebuah segitiga siku-siku, salah satu sudut lancipnya 38°. Besar sudut lancip lainnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -65,12 +68,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "180° - 90° - 38° = 52°.",
+      "explanation": "Jumlah sudut dalam segitiga selalu 180° dan sudut siku-siku 90°. Jadi sudut lainnya 180° − 90° − 38° = 52°.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 2 DIY"
     },
     {
       "id": "k5_mtk_s2_sas_004",
       "topic": "Ciri-Ciri Segitiga",
+      "difficulty": "medium",
       "prompt": "Segitiga yang ketiga sisinya memiliki panjang berbeda-beda disebut segitiga ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_mtk_s2_sas_005",
       "topic": "Simetri Lipat",
+      "difficulty": "easy",
       "prompt": "Banyak sumbu simetri lipat pada segitiga sama sisi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_mtk_s2_sas_006",
       "topic": "Piktogram",
+      "difficulty": "hard",
       "prompt": "Pada sebuah piktogram, 1 gambar buku mewakili 10 buku. Jika di rak A terdapat 6 gambar buku, maka banyak buku di rak A adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -116,12 +122,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "6 gambar × 10 buku = 60 buku.",
+      "explanation": "Setiap 1 gambar mewakili 10 buku. Untuk 6 gambar buku di rak A, totalnya 6 × 10 = 60 buku.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 2 DIY"
     },
     {
       "id": "k5_mtk_s2_sas_007",
       "topic": "Tabel Frekuensi",
+      "difficulty": "medium",
       "prompt": "Data buah kesukaan siswa: Apel 10 siswa, Jeruk 14 siswa, Mangga 8 siswa, Pisang 12 siswa. Buah yang paling banyak disukai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_mtk_s2_sas_008",
       "topic": "Membaca Data Tabel",
+      "difficulty": "hard",
       "prompt": "Jumlah pengunjung perpustakaan SD pada Senin 12 anak, Selasa 18 anak, Rabu 15 anak, dan Kamis 20 anak. Total pengunjung selama 4 hari tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -150,12 +158,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "12 + 18 + 15 + 20 = 65 anak.",
+      "explanation": "Jumlahkan pengunjung selama 4 hari: 12 + 18 + 15 + 20 = 65 anak.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 2 DIY"
     },
     {
       "id": "k5_mtk_s2_sas_009",
       "topic": "Selisih Data Diagram Batang",
+      "difficulty": "hard",
       "prompt": "Pada diagram batang hasil panen padi Pak Budi: tahun 2024 sebanyak 14 ton dan tahun 2025 sebanyak 30 ton. Kenaikan hasil panen dari tahun 2024 ke 2025 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_mtk_s2_sas_010",
       "topic": "Modus Data",
+      "difficulty": "hard",
       "prompt": "Data nilai ulangan Budi: 8, 7, 9, 8, 10, 8, 7. Nilai yang paling sering muncul (modus) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_mtk_s2_sas_011",
       "topic": "Menghitung Turus",
+      "difficulty": "easy",
       "prompt": "Satu ikat turus (empat garis tegak dan satu garis miring) melambangkan banyaknya data sebesar ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_mtk_s2_sas_012",
       "topic": "Diagram Batang",
+      "difficulty": "hard",
       "prompt": "Jika skala pada sumbu vertikal diagram batang bertambah kelipatan 5 (0, 5, 10, 15, ...), maka tinggi batang yang menunjukkan nilai 25 berhenti tepat di angka ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_mtk_s2_sas_013",
       "topic": "Rata-Rata Sederhana",
+      "difficulty": "hard",
       "prompt": "Nilai ulangan Matematika Rani adalah 7, 8, 9, 8, dan 8. Rata-rata nilai Rani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_mtk_s2_sas_014",
       "topic": "Penyajian Data",
+      "difficulty": "medium",
       "prompt": "Diagram yang menyajikan data dalam bentuk gambar atau simbol yang mewakili jumlah tertentu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_mtk_s2_sas_015",
       "topic": "Nilai Tempat sampai 1.000.000",
+      "difficulty": "easy",
       "prompt": "Pada bilangan 528.419, angka 5 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_mtk_s2_sas_016",
       "topic": "Membaca Bilangan Cacah sampai 1.000.000",
+      "difficulty": "medium",
       "prompt": "Bilangan 407.350 dibaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_mtk_s2_sas_017",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "medium",
       "prompt": "Tanda yang tepat untuk membandingkan 652.100 ... 625.900 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_mtk_s2_sas_018",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "medium",
       "prompt": "Urutan bilangan dari yang terkecil ke terbesar yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_mtk_s2_sas_019",
       "topic": "Dekomposisi Bilangan",
+      "difficulty": "easy",
       "prompt": "Bilangan 740.608 jika diuraikan menurut nilai tempatnya menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_mtk_s2_sas_020",
       "topic": "Penjumlahan sampai 1.000.000",
+      "difficulty": "easy",
       "prompt": "Hasil dari 245.000 + 380.000 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_mtk_s2_sas_021",
       "topic": "Pengurangan sampai 1.000.000",
+      "difficulty": "easy",
       "prompt": "Hasil dari 900.000 - 465.000 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_mtk_s2_sas_022",
       "topic": "Perkalian Bilangan Besar",
+      "difficulty": "medium",
       "prompt": "Harga 1 ikat bibit ikan gurame Rp25.000. Jika Pak Tani membeli 16 ikat, total uang yang harus dibayar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_mtk_s2_sas_023",
       "topic": "Pembagian Bilangan Besar",
+      "difficulty": "medium",
       "prompt": "Dana bantuan Rp720.000 dibagi rata kepada 8 kelompok piket kelas untuk membeli peralatan kebersihan. Setiap kelompok menerima ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_mtk_s2_sas_024",
       "topic": "Soal Cerita Uang",
+      "difficulty": "medium",
       "prompt": "Ayah memiliki tabungan Rp1.000.000. Ia membeli sepeda anak seharga Rp675.000. Sisa tabungan ayah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_mtk_s2_sas_025",
       "topic": "Menulis Bilangan",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan dari \"sembilan ratus dua ribu lima ratus\" adalah ...",
       "image_ref": null,
       "image_alt": null,

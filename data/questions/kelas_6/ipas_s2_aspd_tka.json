@@ -20,6 +20,7 @@
     {
       "id": "k6_ipas_s2_tka_001",
       "topic": "Rantai Makanan dan Ekosistem",
+      "difficulty": "hard",
       "prompt": "Di ekosistem sawah terdapat rantai makanan: padi → tikus → ular → elang. Apabila populasi ular menurun drastis akibat perburuan liar, dampak yang paling mungkin terjadi dalam waktu dekat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ipas_s2_tka_002",
       "topic": "Adaptasi Makhluk Hidup",
+      "difficulty": "medium",
       "prompt": "Pohon jati menggugurkan daunnya pada musim kemarau panjang. Tujuan adaptasi tingkah laku tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ipas_s2_tka_003",
       "topic": "Perubahan Wujud Benda",
+      "difficulty": "hard",
       "prompt": "Di bagian luar gelas kaca yang berisi air es muncul titik-titik air. Peristiwa perubahan wujud tersebut sama dengan proses ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ipas_s2_tka_004",
       "topic": "Perpindahan Kalor",
+      "difficulty": "hard",
       "prompt": "Saat memasak sayur menggunakan sendok logam yang dibiarkan di dalam panci panas, gagang sendok lama-kelamaan ikut terasa panas. Peristiwa perpindahan panas melalui zat padat tanpa disertai perpindahan partikelnya disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ipas_s2_tka_005",
       "topic": "Sifat Cahaya",
+      "difficulty": "hard",
       "prompt": "Sebatang pensil yang dicelupkan miring ke dalam gelas berisi air jernih tampak seperti patah di batas permukaan air. Peristiwa tersebut membuktikan sifat cahaya, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ipas_s2_tka_006",
       "topic": "Gaya dan Gerak",
+      "difficulty": "hard",
       "prompt": "Permukaan ban sepeda motor dan mobil dibuat beralur kasar (bermotif). Tujuan utama pembuatan alur pada ban tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ipas_s2_tka_007",
       "topic": "Rangkaian Listrik",
+      "difficulty": "hard",
       "prompt": "Keunggulan utama penggunaan rangkaian listrik paralel dibandingkan rangkaian seri pada instalasi lampu rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ipas_s2_tka_008",
       "topic": "Rotasi Bumi",
+      "difficulty": "hard",
       "prompt": "Ketika di Kabupaten Bantul (WIB) menunjukkan pukul 07.00 pagi, di Kota Jayapura (WIT) sudah menunjukkan pukul 09.00 pagi. Peristiwa perbedaan waktu tersebut disebabkan oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ipas_s2_tka_009",
       "topic": "Gerhana",
+      "difficulty": "medium",
       "prompt": "Gerhana Matahari terjadi ketika posisi benda langit berada dalam satu garis lurus dengan urutan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ipas_s2_tka_010",
       "topic": "Energi Terbarukan",
+      "difficulty": "hard",
       "prompt": "Di kawasan pesisir selatan seperti Bantul, hembusan angin laut cukup kuat dan berlangsung hampir sepanjang tahun. Energi alternatif paling ramah lingkungan yang dapat dikembangkan dari kondisi tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ipas_s2_tka_011",
       "topic": "Globalisasi dan Budaya Indonesia",
+      "difficulty": "hard",
       "prompt": "Sikap bijak seorang pelajar Indonesia di tengah arus globalisasi agar budaya lokal seperti batik dan kesenian wayang tetap lestari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ipas_s2_tka_012",
       "topic": "Kerja Sama Internasional (ASEAN)",
+      "difficulty": "hard",
       "prompt": "Pertukaran pelajar dan pemberian beasiswa antarnegara anggota ASEAN merupakan contoh bentuk kerja sama ASEAN di bidang ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ipas_s2_tka_013",
       "topic": "Sistem Gerak Manusia",
+      "difficulty": "medium",
       "prompt": "Sendi yang memungkinkan gerakan ke satu arah saja, seperti pada siku dan lutut, disebut sendi ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ipas_s2_tka_014",
       "topic": "Sistem Saraf Manusia",
+      "difficulty": "medium",
       "prompt": "Ketika tangan tanpa sengaja menyentuh panci panas, tangan segera ditarik kembali sebelum otak sempat memikirkannya. Gerakan cepat dan tidak disadari tersebut disebut gerak refleks yang pusat koordinasinya berada di ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ipas_s2_tka_015",
       "topic": "Sistem Pernapasan Manusia",
+      "difficulty": "medium",
       "prompt": "Pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru manusia berlangsung pada bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ipas_s2_tka_016",
       "topic": "Sistem Pencernaan Manusia",
+      "difficulty": "easy",
       "prompt": "Proses penyerapan sari-sari makanan ke dalam aliran darah terutama terjadi di dalam ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ipas_s2_tka_017",
       "topic": "Peredaran Darah Manusia",
+      "difficulty": "easy",
       "prompt": "Bagian jantung yang berfungsi memompa darah kaya oksigen ke seluruh tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ipas_s2_tka_018",
       "topic": "Perkembangbiakan Tumbuhan",
+      "difficulty": "easy",
       "prompt": "Tanaman pisang dan bambu berkembang biak secara vegetatif alami dengan cara membentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ipas_s2_tka_019",
       "topic": "Simbiosis Makhluk Hidup",
+      "difficulty": "medium",
       "prompt": "Hubungan antara kupu-kupu dan bunga merupakan contoh simbiosis mutualisme karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ipas_s2_tka_020",
       "topic": "Daur Air",
+      "difficulty": "medium",
       "prompt": "Kegiatan manusia yang dapat mengganggu proses peresapan air hujan ke dalam tanah (infiltrasi) sehingga memicu banjir adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ipas_s2_tka_021",
       "topic": "Sifat-Sifat Magnet",
+      "difficulty": "hard",
       "prompt": "Apabila kutub utara sebuah magnet didekatkan dengan kutub utara magnet lain, peristiwa yang terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ipas_s2_tka_022",
       "topic": "Perubahan Energi",
+      "difficulty": "easy",
       "prompt": "Alat elektronik yang mengubah energi listrik menjadi energi gerak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ipas_s2_tka_023",
       "topic": "Sifat Bunyi",
+      "difficulty": "medium",
       "prompt": "Dinding studio musik atau bioskop sering dilapisi busa peredam suara dan karpet tebal. Tujuannya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ipas_s2_tka_024",
       "topic": "Tata Surya (Planet)",
+      "difficulty": "medium",
       "prompt": "Urutan planet dalam tata surya mulai dari yang terdekat dengan Matahari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ipas_s2_tka_025",
       "topic": "Revolusi Bumi",
+      "difficulty": "medium",
       "prompt": "Salah satu akibat utama dari revolusi Bumi mengelilingi Matahari dengan sumbu miring 23,5° adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ipas_s2_tka_026",
       "topic": "Pemanasan Global",
+      "difficulty": "easy",
       "prompt": "Tindakan sederhana siswa yang ikut membantu mengurangi laju pemanasan global adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ipas_s2_tka_027",
       "topic": "Kondisi Geografis Indonesia",
+      "difficulty": "easy",
       "prompt": "Indonesia dikenal sebagai negara maritim sekaligus negara agraris karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ipas_s2_tka_028",
       "topic": "Sejarah Kedatangan Bangsa Eropa",
+      "difficulty": "medium",
       "prompt": "Tujuan utama bangsa-bangsa Eropa datang ke kepulauan Nusantara pada abad ke-16 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ipas_s2_tka_029",
       "topic": "Sejarah Perjuangan Kemerdekaan",
+      "difficulty": "hard",
       "prompt": "Pahlawan nasional yang terkenal dengan perang gerilya melawan Belanda saat mempertahankan kemerdekaan, termasuk di wilayah Yogyakarta dan Bantul, adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ipas_s2_tka_030",
       "topic": "Proklamasi Kemerdekaan RI",
+      "difficulty": "medium",
       "prompt": "Tokoh yang menjahit bendera Merah Putih pertama untuk dikibarkan pada Proklamasi 17 Agustus 1945 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -530,6 +560,7 @@
     {
       "id": "k6_ipas_s2_tka_031",
       "topic": "Warisan Budaya Takbenda DIY",
+      "difficulty": "hard",
       "prompt": "Batik tulis dengan corak klasik dan kesenian wayang kulit asal Yogyakarta merupakan contoh warisan budaya yang harus dilestarikan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -547,6 +578,7 @@
     {
       "id": "k6_ipas_s2_tka_032",
       "topic": "Benua dan Samudra",
+      "difficulty": "medium",
       "prompt": "Benua terbesar di dunia berdasarkan luas wilayahnya tempat Indonesia berada adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -564,6 +596,7 @@
     {
       "id": "k6_ipas_s2_tka_033",
       "topic": "Kegiatan Ekonomi",
+      "difficulty": "medium",
       "prompt": "Perajin di Kasongan mengolah tanah liat menjadi pot hias dan guci untuk dijual. Dalam kegiatan ekonomi, tindakan perajin tersebut termasuk kegiatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -581,6 +614,7 @@
     {
       "id": "k6_ipas_s2_tka_034",
       "topic": "Mitigasi Bencana (Gempa Bumi)",
+      "difficulty": "hard",
       "prompt": "Jika terjadi gempa bumi saat sedang belajar di dalam ruang kelas, langkah penyelamatan diri pertama yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -598,6 +632,7 @@
     {
       "id": "k6_ipas_s2_tka_035",
       "topic": "Pemanfaatan Energi Listrik Secara Aman",
+      "difficulty": "medium",
       "prompt": "Salah satu perilaku aman saat menggunakan peralatan listrik di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -615,6 +650,7 @@
     {
       "id": "k6_ipas_s2_tka_036",
       "topic": "Keanekaragaman Flora dan Fauna Indonesia",
+      "difficulty": "medium",
       "prompt": "Burung Cenderawasih dan Komodo merupakan contoh satwa khas yang hanya hidup alami di habitat tertentu di Indonesia. Satwa yang hanya ditemukan di wilayah tertentu disebut satwa ...",
       "image_ref": null,
       "image_alt": null,

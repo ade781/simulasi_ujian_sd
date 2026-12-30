@@ -20,6 +20,7 @@
     {
       "id": "k5_ipas_s1_sts_001",
       "topic": "Sifat-Sifat Cahaya",
+      "difficulty": "hard",
       "prompt": "Ketika kita memasukkan pensil ke dalam gelas bening berisi air, pensil tampak seolah-olah patah. Peristiwa ini membuktikan bahwa cahaya dapat ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_ipas_s1_sts_002",
       "topic": "Sifat-Sifat Cahaya",
+      "difficulty": "medium",
       "prompt": "Kaca bening jendela rumah dapat kita lihat tembus ke halaman luar. Hal tersebut menunjukkan sifat cahaya yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_ipas_s1_sts_003",
       "topic": "Indra Penglihatan",
+      "difficulty": "easy",
       "prompt": "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam mata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_ipas_s1_sts_004",
       "topic": "Sifat-Sifat Bunyi",
+      "difficulty": "hard",
       "prompt": "Bunyi tidak dapat terdengar di ruang angkasa yang hampa udara karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_ipas_s1_sts_005",
       "topic": "Indra Pendengaran",
+      "difficulty": "easy",
       "prompt": "Tiga tulang pendengaran kecil (martil, landasan, dan sanggurdi) terletak di bagian telinga ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_ipas_s1_sts_006",
       "topic": "Rantai Makanan",
+      "difficulty": "hard",
       "prompt": "Perhatikan rantai makanan di sawah berikut:\nPadi → Tikus → Ular → Elang\n\nDalam rantai makanan tersebut, peran ular adalah sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_ipas_s1_sts_007",
       "topic": "Pengurai dalam Ekosistem",
+      "difficulty": "medium",
       "prompt": "Organisme yang berperan menguraikan sisa-sisa makhluk hidup yang telah mati menjadi zat hara bagi tanah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_ipas_s1_sts_008",
       "topic": "Keseimbangan Ekosistem",
+      "difficulty": "hard",
       "prompt": "Pada rantai makanan Padi → Tikus → Ular → Elang, jika populasi ular berkurang drastis akibat diburu, akibat yang paling mungkin terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_ipas_s1_sts_009",
       "topic": "Jaring-Jaring Makanan",
+      "difficulty": "medium",
       "prompt": "Kumpulan dari beberapa rantai makanan yang saling berhubungan dalam satu ekosistem disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_ipas_s1_sts_010",
       "topic": "Piramida Energi",
+      "difficulty": "hard",
       "prompt": "Dalam suatu ekosistem sawah, kelompok makhluk hidup yang seharusnya memiliki jumlah paling banyak agar ekosistem tetap seimbang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_ipas_s1_sts_011",
       "topic": "Sifat-Sifat Cahaya",
+      "difficulty": "medium",
       "prompt": "Sinar matahari yang masuk melalui celah ventilasi kamar terlihat seperti garis lurus. Hal ini membuktikan bahwa cahaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_ipas_s1_sts_012",
       "topic": "Sifat-Sifat Cahaya",
+      "difficulty": "easy",
       "prompt": "Terbentuknya pelangi di langit setelah hujan turun menunjukkan sifat cahaya, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_ipas_s1_sts_013",
       "topic": "Cermin dan Pemanfaatannya",
+      "difficulty": "medium",
       "prompt": "Kaca spion sepeda motor dan mobil menggunakan cermin cembung karena cermin cembung menghasilkan bayangan yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_ipas_s1_sts_014",
       "topic": "Indra Penglihatan",
+      "difficulty": "medium",
       "prompt": "Bagian mata yang berfungsi memfokuskan cahaya agar bayangan jatuh tepat pada retina adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_ipas_s1_sts_015",
       "topic": "Gangguan Penglihatan",
+      "difficulty": "medium",
       "prompt": "Seseorang yang tidak dapat melihat benda-benda jauh dengan jelas (rabun jauh) dapat dibantu menggunakan kacamata berlensa ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_ipas_s1_sts_016",
       "topic": "Menjaga Kesehatan Mata",
+      "difficulty": "easy",
       "prompt": "Kebiasaan berikut yang baik untuk menjaga kesehatan mata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_ipas_s1_sts_017",
       "topic": "Sifat-Sifat Bunyi",
+      "difficulty": "medium",
       "prompt": "Saat kita berteriak di dekat dinding tebing gunung, beberapa saat kemudian suara kita terdengar kembali dengan jelas. Bunyi pantul tersebut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_ipas_s1_sts_018",
       "topic": "Peredam Bunyi",
+      "difficulty": "hard",
       "prompt": "Dinding gedung bioskop biasanya dilapisi busa, karpet, atau wol. Tujuannya adalah untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_ipas_s1_sts_019",
       "topic": "Indra Pendengaran",
+      "difficulty": "medium",
       "prompt": "Bagian telinga dalam yang berbentuk seperti rumah siput dan berfungsi mengubah getaran bunyi menjadi sinyal saraf ke otak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_ipas_s1_sts_020",
       "topic": "Sifat-Sifat Bunyi",
+      "difficulty": "easy",
       "prompt": "Bunyi paling cepat merambat melalui zat ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_ipas_s1_sts_021",
       "topic": "Peran Makhluk Hidup dalam Ekosistem",
+      "difficulty": "easy",
       "prompt": "Tumbuhan hijau disebut produsen dalam ekosistem karena mampu ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_ipas_s1_sts_022",
       "topic": "Konsumen dalam Rantai Makanan",
+      "difficulty": "easy",
       "prompt": "Dalam rantai makanan: Rumput → Belalang → Katak → Ular, hewan yang berperan sebagai konsumen tingkat I adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_ipas_s1_sts_023",
       "topic": "Keseimbangan Ekosistem",
+      "difficulty": "medium",
       "prompt": "Tindakan manusia berikut yang dapat merusak keseimbangan ekosistem sungai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_ipas_s1_sts_024",
       "topic": "Transfer Energi dalam Ekosistem",
+      "difficulty": "easy",
       "prompt": "Sumber energi utama yang menggerakkan hampir seluruh rantai makanan di bumi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_ipas_s1_sts_025",
       "topic": "Rantai Makanan di Kebun",
+      "difficulty": "medium",
       "prompt": "Manakah urutan rantai makanan yang benar di ekosistem kebun?",
       "image_ref": null,
       "image_alt": null,

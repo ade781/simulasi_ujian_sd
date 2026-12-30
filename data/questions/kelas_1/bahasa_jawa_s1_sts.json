@@ -20,6 +20,7 @@
     {
       "id": "k1_bjw_s1_sts_001",
       "topic": "Sapaan dan Unggah-ungguh",
+      "difficulty": "easy",
       "prompt": "Nalika ketemu ibu guru ing wayah esuk, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bjw_s1_sts_002",
       "topic": "Sapaan dan Unggah-ungguh",
+      "difficulty": "easy",
       "prompt": "Yen arep nyuwun tulung marang kanca utawa wong tuwa, becike nganggo tembung ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bjw_s1_sts_003",
       "topic": "Sapaan dan Unggah-ungguh",
+      "difficulty": "easy",
       "prompt": "Sawise diparingi jajan utawa bantuan dening simbah, kita ngaturake ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bjw_s1_sts_004",
       "topic": "Sapaan dan Unggah-ungguh",
+      "difficulty": "medium",
       "prompt": "Nalika liwat ing ngarepe wong tuwa ing Jogja/Bantul, kita mlaku rada mbungkuk lan ngucap ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bjw_s1_sts_005",
       "topic": "Sapaan dan Unggah-ungguh",
+      "difficulty": "easy",
       "prompt": "Yen ora sengaja nyenggol buku kanca nganti tiba, kita becike ngucap ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bjw_s1_sts_006",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Basa kramane 'mripat' (mata) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bjw_s1_sts_007",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Perangane awak sing gunane kanggo ngrungokake swara yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bjw_s1_sts_008",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Tembung 'tangan' ing basa krama alus yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bjw_s1_sts_009",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Tembung 'sikil' (kaki) ing basa krama yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bjw_s1_sts_010",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Kanggo ngambu wangine kembang melathi, kita nggunakake ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bjw_s1_sts_011",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Tembung 'rambut' ing basa Jawa krama yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bjw_s1_sts_012",
       "topic": "Perangane Awak",
+      "difficulty": "easy",
       "prompt": "Bagian awak 'untung' ora ana, sing ana kanggo mamah panganan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bjw_s1_sts_013",
       "topic": "Kulawarga",
+      "difficulty": "easy",
       "prompt": "Welinge 'simbah putri' iku sebutan ing DIY kanggo ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bjw_s1_sts_014",
       "topic": "Kulawarga",
+      "difficulty": "easy",
       "prompt": "Basa kramane 'bapak' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bjw_s1_sts_015",
       "topic": "Kulawarga",
+      "difficulty": "easy",
       "prompt": "Sedulur sing umure luwih enom saka awake dhewe disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bjw_s1_sts_016",
       "topic": "Wilangan (Angka)",
+      "difficulty": "easy",
       "prompt": "Angka 1 ing basa Jawa ngoko yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bjw_s1_sts_017",
       "topic": "Wilangan (Angka)",
+      "difficulty": "easy",
       "prompt": "Tembung 'lima' ing basa kramane yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bjw_s1_sts_018",
       "topic": "Wilangan (Angka)",
+      "difficulty": "easy",
       "prompt": "Cacahe drijine tangan tengen lan kiwa yen digabung ana ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bjw_s1_sts_019",
       "topic": "Werna",
+      "difficulty": "medium",
       "prompt": "Werna godhong ing wit biasane ijo. Werna gendera Indonesia yaiku abang lan ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bjw_s1_sts_020",
       "topic": "Werna",
+      "difficulty": "easy",
       "prompt": "Werna areng lan rambute wong Jawa umume yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bjw_s1_sts_021",
       "topic": "Kewan",
+      "difficulty": "easy",
       "prompt": "Kewan sing swarane 'kukuruyuk' ing wayah esuk yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bjw_s1_sts_022",
       "topic": "Kewan",
+      "difficulty": "easy",
       "prompt": "Anak kucing ing basa Jawa diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bjw_s1_sts_023",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "easy",
       "prompt": "Ibu lagi 'turu'. Tembung alus kanggo ibu yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bjw_s1_sts_024",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "easy",
       "prompt": "Bapak lagi 'mangan' sega. Tembung aluse 'mangan' kanggo bapak yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bjw_s1_sts_025",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Tembang 'Padhang Bulan' ngajak bocah-bocah dolanan ing jaba nalika wayah ...",
       "image_ref": null,
       "image_alt": null,

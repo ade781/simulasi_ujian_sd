@@ -20,6 +20,7 @@
     {
       "id": "k5_ipas_s2_sts_001",
       "topic": "Organ Pernapasan Manusia",
+      "difficulty": "hard",
       "prompt": "Urutan jalannya udara pernapasan saat kita menarik napas (inspirasi) yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_ipas_s2_sts_002",
       "topic": "Fungsi Organ Pernapasan",
+      "difficulty": "medium",
       "prompt": "Rambut-rambut halus dan lendir di dalam rongga hidung berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_ipas_s2_sts_003",
       "topic": "Pertukaran Gas Pernapasan",
+      "difficulty": "easy",
       "prompt": "Pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru terjadi pada bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_ipas_s2_sts_004",
       "topic": "Mekanisme Pernapasan",
+      "difficulty": "medium",
       "prompt": "Saat kita menarik napas (inspirasi), otot diafragma akan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_ipas_s2_sts_005",
       "topic": "Gangguan Pernapasan",
+      "difficulty": "medium",
       "prompt": "Gangguan pernapasan yang ditandai penyempitan saluran napas dan sesak napas, misalnya karena alergi debu atau udara dingin, adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_ipas_s2_sts_006",
       "topic": "Menjaga Kesehatan Pernapasan",
+      "difficulty": "easy",
       "prompt": "Cara tepat menjaga kesehatan sistem pernapasan kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_ipas_s2_sts_007",
       "topic": "Organ Pencernaan Manusia",
+      "difficulty": "hard",
       "prompt": "Urutan sistem pencernaan makanan manusia yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_ipas_s2_sts_008",
       "topic": "Pencernaan di Mulut",
+      "difficulty": "easy",
       "prompt": "Pencernaan mekanis di dalam mulut dilakukan dengan bantuan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_ipas_s2_sts_009",
       "topic": "Gerak Peristaltik",
+      "difficulty": "medium",
       "prompt": "Gerakan meremas-remas dan mendorong makanan dari kerongkongan menuju lambung disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_ipas_s2_sts_010",
       "topic": "Fungsi Lambung",
+      "difficulty": "medium",
       "prompt": "Organ pencernaan yang menghasilkan asam klorida untuk membunuh kuman yang ikut masuk bersama makanan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_ipas_s2_sts_011",
       "topic": "Fungsi Usus Halus",
+      "difficulty": "medium",
       "prompt": "Penyerapan sari-sari makanan (nutrisi) untuk diedarkan ke seluruh tubuh sebagian besar terjadi di ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_ipas_s2_sts_012",
       "topic": "Fungsi Usus Besar",
+      "difficulty": "easy",
       "prompt": "Fungsi utama usus besar dalam sistem pencernaan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_ipas_s2_sts_013",
       "topic": "Zat Gizi Makanan",
+      "difficulty": "easy",
       "prompt": "Nasi, kentang, jagung, dan roti merupakan sumber utama zat gizi ... yang berfungsi sebagai penghasil energi.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_ipas_s2_sts_014",
       "topic": "Zat Gizi Makanan",
+      "difficulty": "medium",
       "prompt": "Makanan yang banyak mengandung protein untuk pertumbuhan dan perbaikan sel tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_ipas_s2_sts_015",
       "topic": "Pola Makan Sehat",
+      "difficulty": "easy",
       "prompt": "Sayur-sayuran dan buah-buahan penting dikonsumsi setiap hari karena kaya akan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_ipas_s2_sts_016",
       "topic": "Gangguan Pencernaan",
+      "difficulty": "hard",
       "prompt": "Penyakit pencernaan yang ditandai dengan feses encer dan sering buang air besar akibat makanan kurang bersih atau bakteri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_ipas_s2_sts_017",
       "topic": "Menjaga Kesehatan Pencernaan",
+      "difficulty": "medium",
       "prompt": "Kebiasaan baik yang mencegah penyakit maag dan sembelit adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_ipas_s2_sts_018",
       "topic": "Tahapan Pertumbuhan Manusia",
+      "difficulty": "hard",
       "prompt": "Urutan tahapan pertumbuhan dan perkembangan manusia yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_ipas_s2_sts_019",
       "topic": "Pertumbuhan dan Perkembangan",
+      "difficulty": "easy",
       "prompt": "Contoh perubahan PERTUMBUHAN fisik pada manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_ipas_s2_sts_020",
       "topic": "Pertumbuhan dan Perkembangan",
+      "difficulty": "hard",
       "prompt": "Perbedaan antara pertumbuhan dan perkembangan adalah perkembangan lebih menekankan pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_ipas_s2_sts_021",
       "topic": "Masa Pubertas",
+      "difficulty": "medium",
       "prompt": "Masa peralihan dari masa anak-anak menuju masa dewasa yang disertai perubahan fisik dan emosional disebut masa ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_ipas_s2_sts_022",
       "topic": "Ciri Pubertas Laki-Laki",
+      "difficulty": "medium",
       "prompt": "Salah satu ciri perubahan fisik sekunder pada laki-laki saat memasuki masa pubertas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_ipas_s2_sts_023",
       "topic": "Ciri Pubertas Perempuan",
+      "difficulty": "medium",
       "prompt": "Salah satu ciri perubahan fisik sekunder pada perempuan saat memasuki masa pubertas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_ipas_s2_sts_024",
       "topic": "Menjaga Kebersihan Saat Pubertas",
+      "difficulty": "hard",
       "prompt": "Saat masa pubertas, kelenjar keringat dan minyak bekerja lebih aktif. Cara menjaga kebersihan diri yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_ipas_s2_sts_025",
       "topic": "Keterkaitan Organ Tubuh",
+      "difficulty": "hard",
       "prompt": "Mengapa saat berlari kencang, napas kita menjadi lebih cepat dan dalam?",
       "image_ref": null,
       "image_alt": null,

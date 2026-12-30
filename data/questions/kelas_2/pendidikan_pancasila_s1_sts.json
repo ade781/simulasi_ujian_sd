@@ -20,6 +20,7 @@
     {
       "id": "k2_ppkn_s1_sts_001",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh aturan di rumah pada malam hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ppkn_s1_sts_002",
       "topic": "Aturan di Sekolah",
+      "difficulty": "hard",
       "prompt": "Saat upacara bendera sedang berlangsung di halaman sekolah, sikap kita seharusnya ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ppkn_s1_sts_003",
       "topic": "Piket Kelas",
+      "difficulty": "medium",
       "prompt": "Tugas piket kelas sebaiknya dikerjakan oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ppkn_s1_sts_004",
       "topic": "Akibat Melanggar Aturan",
+      "difficulty": "hard",
       "prompt": "Jika siswa sering membuang sampah sembarangan di ruang kelas, akibatnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ppkn_s1_sts_005",
       "topic": "Manfaat Aturan",
+      "difficulty": "easy",
       "prompt": "Mengapa aturan dibuat di rumah maupun di sekolah?",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ppkn_s1_sts_006",
       "topic": "Simbol Pancasila",
+      "difficulty": "hard",
       "prompt": "Simbol sila keempat Pancasila (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ppkn_s1_sts_007",
       "topic": "Pengamalan Sila ke-1",
+      "difficulty": "medium",
       "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ppkn_s1_sts_008",
       "topic": "Pengamalan Sila ke-2",
+      "difficulty": "hard",
       "prompt": "Ketika melihat teman terjatuh saat berlari di halaman sekolah, sikap sesuai sila kedua Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ppkn_s1_sts_009",
       "topic": "Pengamalan Sila ke-3",
+      "difficulty": "medium",
       "prompt": "Kerja bakti membersihkan selokan dan halaman sekolah bersama-sama sesuai dengan nilai sila ketiga yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ppkn_s1_sts_010",
       "topic": "Pengamalan Sila ke-4",
+      "difficulty": "medium",
       "prompt": "Cara yang paling tepat untuk memilih ketua kelas bersama teman-teman adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ppkn_s1_sts_011",
       "topic": "Pengamalan Sila ke-5",
+      "difficulty": "medium",
       "prompt": "Sikap adil kepada semua teman tanpa membeda-bedakan sesuai dengan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ppkn_s1_sts_012",
       "topic": "Semboyan Negara",
+      "difficulty": "medium",
       "prompt": "Semboyan 'Bhinneka Tunggal Ika' pada pita di kaki Garuda Pancasila mempunyai arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ppkn_s1_sts_013",
       "topic": "Aturan di Rumah",
+      "difficulty": "hard",
       "prompt": "Setelah bangun tidur di pagi hari, aturan baik yang sebaiknya dilakukan anak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ppkn_s1_sts_014",
       "topic": "Aturan di Rumah",
+      "difficulty": "hard",
       "prompt": "Sebelum berangkat ke sekolah, sikap sopan kepada orang tua yang seharusnya dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ppkn_s1_sts_015",
       "topic": "Aturan di Sekolah",
+      "difficulty": "medium",
       "prompt": "Ketika berada di perpustakaan sekolah, aturan yang harus dipatuhi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ppkn_s1_sts_016",
       "topic": "Aturan di Sekolah",
+      "difficulty": "medium",
       "prompt": "Saat membeli makanan di kantin sekolah, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ppkn_s1_sts_017",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Simbol sila pertama Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ppkn_s1_sts_018",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Simbol sila kedua Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ppkn_s1_sts_019",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Simbol sila ketiga Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ppkn_s1_sts_020",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Simbol sila kelima Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ppkn_s1_sts_021",
       "topic": "Bunyi Sila Pancasila",
+      "difficulty": "easy",
       "prompt": "Bunyi sila ketiga Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ppkn_s1_sts_022",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Contoh kewajiban seorang anak di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ppkn_s1_sts_023",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Contoh hak seorang siswa di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ppkn_s1_sts_024",
       "topic": "Perilaku Patuh Aturan",
+      "difficulty": "medium",
       "prompt": "Jika bel masuk sekolah sudah berbunyi, siswa yang patuh aturan akan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ppkn_s1_sts_025",
       "topic": "Aturan Bermain",
+      "difficulty": "medium",
       "prompt": "Saat bermain bersama teman di halaman rumah, aturan yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,

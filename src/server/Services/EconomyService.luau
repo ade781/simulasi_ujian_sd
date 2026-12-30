@@ -8,6 +8,19 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
+type DataPersistenceServiceLike = {
+	load: (
+		namespace: string,
+		userId: number,
+		defaultFactory: () -> any,
+		migrateFn: ((any) -> any)?
+	) -> any,
+	update: (namespace: string, userId: number, transformFn: (any) -> any) -> (boolean, any),
+	save: ((namespace: string, userId: number, value: any) -> boolean)?,
+	flushUser: ((userId: number) -> ())?,
+}
+
+local PERSISTENCE_NAMESPACE = "economy"
 local STARTING_COINS = 20
 local DEFAULT_UNIFORM: Types.UniformId = "merah_putih"
 
@@ -26,6 +39,8 @@ local bindToCloseRegistered = false
 local useMemoryFallback = false
 local warnedFallback = false
 local dataStore: DataStore? = nil
+local persistenceService: DataPersistenceServiceLike? = nil
+local persistenceLookupFailed = false
 
 local profiles: { [number]: Types.EconomyProfile } = {}
 local loadedUsers: { [number]: boolean } = {}
@@ -49,6 +64,43 @@ local function sanitizeNonNegativeInt(value: any): number
 		return 0
 	end
 	return math.floor(value)
+end
+
+local function isNonNegativeInt(value: any): boolean
+	return isFiniteNumber(value) and value >= 0 and math.floor(value) == value
+end
+
+local function getPersistenceService(): DataPersistenceServiceLike?
+	if persistenceService ~= nil then
+		return persistenceService
+	end
+	if persistenceLookupFailed then
+		return nil
+	end
+
+	local parent = script.Parent
+	if parent == nil then
+		return nil
+	end
+
+	local moduleScript = parent:FindFirstChild("DataPersistenceService")
+	if moduleScript == nil or not moduleScript:IsA("ModuleScript") then
+		return nil
+	end
+
+	local ok, loaded = pcall(require, moduleScript)
+	if
+		ok
+		and type(loaded) == "table"
+		and type((loaded :: any).load) == "function"
+		and type((loaded :: any).update) == "function"
+	then
+		persistenceService = loaded :: DataPersistenceServiceLike
+		return persistenceService
+	end
+
+	persistenceLookupFailed = true
+	return nil
 end
 
 local function isApiAccessDisabledError(errText: string): boolean
@@ -185,25 +237,47 @@ local function ensureProfile(userId: number): Types.EconomyProfile
 	local profile = createDefaultProfile()
 	if not loadedUsers[userId] then
 		loadedUsers[userId] = true
-		local store = getStore()
-		if store ~= nil then
-			local ok, rawOrErr = pcall(function()
-				return store:GetAsync(getProfileKey(userId))
-			end)
+		local persistence = getPersistenceService()
+		if persistence ~= nil then
+			local ok, rawOrErr = pcall(
+				persistence.load,
+				PERSISTENCE_NAMESPACE,
+				userId,
+				createDefaultProfile,
+				sanitizeProfile
+			)
 			if ok then
 				profile = sanitizeProfile(rawOrErr)
 			else
-				local errText = tostring(rawOrErr)
-				if isApiAccessDisabledError(errText) then
-					enableMemoryFallback(errText)
-				else
-					warn(
-						string.format(
-							"[EconomyService] Gagal memuat data userId=%d: %s",
-							userId,
-							errText
-						)
+				warn(
+					string.format(
+						"[EconomyService] Gagal memuat via DataPersistenceService userId=%d: %s",
+						userId,
+						tostring(rawOrErr)
 					)
+				)
+			end
+		else
+			local store = getStore()
+			if store ~= nil then
+				local ok, rawOrErr = pcall(function()
+					return store:GetAsync(getProfileKey(userId))
+				end)
+				if ok then
+					profile = sanitizeProfile(rawOrErr)
+				else
+					local errText = tostring(rawOrErr)
+					if isApiAccessDisabledError(errText) then
+						enableMemoryFallback(errText)
+					else
+						warn(
+							string.format(
+								"[EconomyService] Gagal memuat data userId=%d: %s",
+								userId,
+								errText
+							)
+						)
+					end
 				end
 			end
 		end
@@ -220,13 +294,35 @@ local function persistProfile(userId: number): boolean
 		return true
 	end
 
+	local snapshot = cloneProfile(profile)
+	local persistence = getPersistenceService()
+	if persistence ~= nil then
+		local saveFn = persistence.save
+		if saveFn ~= nil then
+			local ok, savedOrErr = pcall(saveFn, PERSISTENCE_NAMESPACE, userId, snapshot)
+			if ok and savedOrErr ~= false then
+				dirtyUsers[userId] = nil
+				return true
+			end
+			warn(
+				string.format(
+					"[EconomyService] Gagal menyimpan via DataPersistenceService userId=%d: %s",
+					userId,
+					tostring(savedOrErr)
+				)
+			)
+			return false
+		end
+		dirtyUsers[userId] = nil
+		return true
+	end
+
 	local store = getStore()
 	if store == nil then
 		dirtyUsers[userId] = nil
 		return true
 	end
 
-	local snapshot = cloneProfile(profile)
 	local ok, err = pcall(function()
 		store:SetAsync(getProfileKey(userId), snapshot)
 	end)
@@ -251,6 +347,75 @@ local function markDirtyAndPersist(userId: number): ()
 	persistProfile(userId)
 end
 
+local function applyAtomicUpdate(
+	userId: number,
+	mutateFn: (profile: Types.EconomyProfile) -> boolean
+): (boolean, Types.EconomyProfile)
+	local current = ensureProfile(userId)
+	local persistence = getPersistenceService()
+	if persistence ~= nil then
+		local evaluated = false
+		local didMutate = false
+		local pcallOk, updateOk, updatedVal = pcall(
+			persistence.update,
+			PERSISTENCE_NAMESPACE,
+			userId,
+			function(raw: any)
+				local working = if raw ~= nil then sanitizeProfile(raw) else cloneProfile(current)
+				evaluated = true
+				didMutate = mutateFn(working)
+				return working
+			end
+		)
+		if pcallOk and evaluated then
+			local sanitized = sanitizeProfile(updatedVal)
+			if not didMutate then
+				return false, current
+			end
+			if updateOk then
+				profiles[userId] = sanitized
+				dirtyUsers[userId] = nil
+				return true, sanitized
+			end
+			warn(
+				string.format(
+					"[EconomyService] Gagal persist update userId=%d via DataPersistenceService.",
+					userId
+				)
+			)
+			profiles[userId] = sanitized
+			dirtyUsers[userId] = true
+			return true, sanitized
+		end
+
+		warn(
+			string.format(
+				"[EconomyService] Gagal update via DataPersistenceService userId=%d: %s",
+				userId,
+				tostring(if pcallOk then updatedVal else updateOk)
+			)
+		)
+		if evaluated and not didMutate then
+			return false, current
+		end
+		local fallback = cloneProfile(current)
+		if not mutateFn(fallback) then
+			return false, current
+		end
+		profiles[userId] = fallback
+		dirtyUsers[userId] = true
+		return true, fallback
+	end
+
+	local working = cloneProfile(current)
+	if not mutateFn(working) then
+		return false, current
+	end
+	profiles[userId] = working
+	markDirtyAndPersist(userId)
+	return true, working
+end
+
 local function flushDirtyProfiles(): ()
 	for userId, isDirty in pairs(dirtyUsers) do
 		if isDirty then
@@ -267,13 +432,22 @@ function EconomyService.start(): ()
 	end
 	started = true
 
-	getStore()
+	if getPersistenceService() == nil then
+		getStore()
+	end
 
 	if removingConn == nil then
 		removingConn = Players.PlayerRemoving:Connect(function(player: Player)
 			local userId = player.UserId
 			if dirtyUsers[userId] then
 				persistProfile(userId)
+			end
+			local persistence = getPersistenceService()
+			if persistence ~= nil then
+				local flushFn = persistence.flushUser
+				if flushFn ~= nil then
+					pcall(flushFn, userId)
+				end
 			end
 			profiles[userId] = nil
 			loadedUsers[userId] = nil
@@ -350,14 +524,16 @@ function EconomyService.awardActivity(
 	end
 
 	local now = os.clock()
+	local userCooldowns: { [string]: number }? = nil
 	if cooldownSeconds ~= nil and isFiniteNumber(cooldownSeconds) and cooldownSeconds > 0 then
-		local userCooldowns = activityCooldowns[safeUserId]
-		if userCooldowns == nil then
-			userCooldowns = {}
-			activityCooldowns[safeUserId] = userCooldowns
+		local bucket = activityCooldowns[safeUserId]
+		if bucket == nil then
+			bucket = {}
+			activityCooldowns[safeUserId] = bucket
 		end
+		userCooldowns = bucket
 
-		local lastAt = userCooldowns[cleanActivityId]
+		local lastAt = bucket[cleanActivityId]
 		if lastAt ~= nil then
 			local elapsed = now - lastAt
 			if elapsed < cooldownSeconds then
@@ -375,13 +551,26 @@ function EconomyService.awardActivity(
 				}
 			end
 		end
-
-		userCooldowns[cleanActivityId] = now
 	end
 
-	profile.coins += coinsAdded
-	profile.disciplineStars += starsAdded
-	markDirtyAndPersist(safeUserId)
+	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
+		working.coins += coinsAdded
+		working.disciplineStars += starsAdded
+		return true
+	end)
+	if not applied then
+		return {
+			ok = false,
+			message = "Gagal menyimpan hadiah aktivitas.",
+			coinsAdded = 0,
+			starsAdded = 0,
+			totalCoins = updated.coins,
+			totalStars = updated.disciplineStars,
+		}
+	end
+	if userCooldowns ~= nil then
+		userCooldowns[cleanActivityId] = now
+	end
 
 	return {
 		ok = true,
@@ -392,9 +581,74 @@ function EconomyService.awardActivity(
 		),
 		coinsAdded = coinsAdded,
 		starsAdded = starsAdded,
-		totalCoins = profile.coins,
-		totalStars = profile.disciplineStars,
+		totalCoins = updated.coins,
+		totalStars = updated.disciplineStars,
 	}
+end
+
+function EconomyService.spendCurrency(
+	userId: number,
+	coins: number,
+	stars: number,
+	reason: string?
+): (boolean, string, Types.EconomyProfile?)
+	local safeUserId = sanitizeUserId(userId)
+	if safeUserId == nil then
+		return false, "User ID tidak valid.", nil
+	end
+
+	local profile = ensureProfile(safeUserId)
+	if not isNonNegativeInt(coins) or not isNonNegativeInt(stars) then
+		return false, "Jumlah koin atau bintang tidak valid.", cloneProfile(profile)
+	end
+
+	local coinsNeeded = coins
+	local starsNeeded = stars
+	local shortageMessage: string? = nil
+
+	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
+		if working.coins < coinsNeeded then
+			shortageMessage = string.format(
+				"Koin tidak cukup (butuh %d koin, punya %d).",
+				coinsNeeded,
+				working.coins
+			)
+			return false
+		end
+		if working.disciplineStars < starsNeeded then
+			shortageMessage = string.format(
+				"Bintang disiplin tidak cukup (butuh %d bintang, punya %d).",
+				starsNeeded,
+				working.disciplineStars
+			)
+			return false
+		end
+		working.coins -= coinsNeeded
+		working.disciplineStars -= starsNeeded
+		return true
+	end)
+
+	if not applied then
+		return false, shortageMessage or "Gagal memotong koin atau bintang.", cloneProfile(updated)
+	end
+
+	local cleanReason = if type(reason) == "string"
+		then string.gsub(reason, "^%s*(.-)%s*$", "%1")
+		else ""
+	local message = if #cleanReason > 0
+		then string.format(
+			"Berhasil membayar %s (%d koin, %d bintang).",
+			cleanReason,
+			coinsNeeded,
+			starsNeeded
+		)
+		else string.format(
+			"Berhasil menggunakan %d koin dan %d bintang.",
+			coinsNeeded,
+			starsNeeded
+		)
+
+	return true, message, cloneProfile(updated)
 end
 
 function EconomyService.purchaseCanteenItem(
@@ -416,22 +670,27 @@ function EconomyService.purchaseCanteenItem(
 		return false, "Menu kantin tidak ditemukan.", cloneProfile(profile), nil
 	end
 
-	if profile.coins < item.price then
+	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
+		if working.coins < item.price then
+			return false
+		end
+		working.coins -= item.price
+		working.snacksBought += 1
+		return true
+	end)
+
+	if not applied then
 		return false,
 			string.format(
 				"Koin tidak cukup untuk membeli %s (butuh %d koin).",
 				item.label,
 				item.price
 			),
-			cloneProfile(profile),
+			cloneProfile(updated),
 			nil
 	end
 
-	profile.coins -= item.price
-	profile.snacksBought += 1
-	markDirtyAndPersist(safeUserId)
-
-	return true, string.format("Berhasil membeli %s!", item.label), cloneProfile(profile), item
+	return true, string.format("Berhasil membeli %s!", item.label), cloneProfile(updated), item
 end
 
 function EconomyService.unlockOrEquipUniform(
@@ -453,30 +712,39 @@ function EconomyService.unlockOrEquipUniform(
 		return false, "Seragam tidak ditemukan.", cloneProfile(profile)
 	end
 
-	if profile.ownedUniforms[uniform.id] == true then
-		profile.equippedUniform = uniform.id :: Types.UniformId
-		markDirtyAndPersist(safeUserId)
-		return true, string.format("%s berhasil dipakai.", uniform.label), cloneProfile(profile)
-	end
+	local wasOwned = false
+	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
+		if working.ownedUniforms[uniform.id] == true then
+			wasOwned = true
+			working.equippedUniform = uniform.id :: Types.UniformId
+			return true
+		end
+		if working.coins < uniform.price then
+			wasOwned = false
+			return false
+		end
+		wasOwned = false
+		working.coins -= uniform.price
+		working.ownedUniforms[uniform.id] = true
+		working.equippedUniform = uniform.id :: Types.UniformId
+		return true
+	end)
 
-	if profile.coins < uniform.price then
+	if not applied then
 		return false,
 			string.format(
 				"Koin tidak cukup untuk membeli %s (butuh %d koin).",
 				uniform.label,
 				uniform.price
 			),
-			cloneProfile(profile)
+			cloneProfile(updated)
 	end
 
-	profile.coins -= uniform.price
-	profile.ownedUniforms[uniform.id] = true
-	profile.equippedUniform = uniform.id :: Types.UniformId
-	markDirtyAndPersist(safeUserId)
+	local message = if wasOwned
+		then string.format("%s berhasil dipakai.", uniform.label)
+		else string.format("%s berhasil dibeli dan dipakai!", uniform.label)
 
-	return true,
-		string.format("%s berhasil dibeli dan dipakai!", uniform.label),
-		cloneProfile(profile)
+	return true, message, cloneProfile(updated)
 end
 
 return EconomyService

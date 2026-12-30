@@ -20,6 +20,7 @@
     {
       "id": "k4_ipas_s2_sas_001",
       "topic": "Kebutuhan Primer",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan contoh kebutuhan primer (pokok) manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ipas_s2_sas_002",
       "topic": "Kebutuhan Sekunder",
+      "difficulty": "medium",
       "prompt": "Kebutuhan yang dipenuhi setelah kebutuhan primer terpenuhi untuk menunjang kenyamanan hidup, seperti sepeda untuk sekolah atau televisi, disebut kebutuhan ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ipas_s2_sas_003",
       "topic": "Kebutuhan Tersier",
+      "difficulty": "medium",
       "prompt": "Membeli tas bermerek mahal atau perhiasan berlian bagi sebagian besar orang termasuk ke dalam kebutuhan ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ipas_s2_sas_004",
       "topic": "Sistem Barter",
+      "difficulty": "hard",
       "prompt": "Salah satu kesulitan dalam sistem barter (tukar barang dengan barang) di masa lalu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ipas_s2_sas_005",
       "topic": "Fungsi Uang",
+      "difficulty": "easy",
       "prompt": "Fungsi utama uang dalam kegiatan jual beli sehari-hari adalah sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ipas_s2_sas_006",
       "topic": "Kegiatan Ekonomi (Produksi)",
+      "difficulty": "medium",
       "prompt": "Perajin yang membuat gerabah dari tanah liat di Kasongan melakukan kegiatan ekonomi yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ipas_s2_sas_007",
       "topic": "Kegiatan Ekonomi (Distribusi)",
+      "difficulty": "easy",
       "prompt": "Sopir truk yang mengantarkan sayur segar dari petani ke Pasar Bantul berperan sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ipas_s2_sas_008",
       "topic": "Kegiatan Ekonomi (Konsumsi)",
+      "difficulty": "easy",
       "prompt": "Contoh kegiatan konsumsi yang sering dilakukan oleh siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ipas_s2_sas_009",
       "topic": "Norma dan Aturan",
+      "difficulty": "medium",
       "prompt": "Aturan atau kebiasaan yang berlaku di masyarakat sebagai pedoman berperilaku sehari-hari disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ipas_s2_sas_010",
       "topic": "Aturan Tertulis",
+      "difficulty": "medium",
       "prompt": "Contoh aturan tertulis yang wajib ditaati oleh seluruh pengguna jalan raya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ipas_s2_sas_011",
       "topic": "Aturan Tidak Tertulis (Adat Istiadat)",
+      "difficulty": "medium",
       "prompt": "Mengucapkan \"permisi\" atau membungkukkan badan saat berjalan melewati orang yang lebih tua merupakan contoh ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ipas_s2_sas_012",
       "topic": "Akibat Melanggar Aturan",
+      "difficulty": "hard",
       "prompt": "Jika banyak pengendara motor menerobos lampu merah di persimpangan jalan, akibat yang paling mungkin terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ipas_s2_sas_013",
       "topic": "Hak dan Kewajiban Siswa",
+      "difficulty": "medium",
       "prompt": "Contoh kewajiban siswa di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ipas_s2_sas_014",
       "topic": "Keragaman Tarian Daerah",
+      "difficulty": "hard",
       "prompt": "Pasangan tarian tradisional dan daerah asalnya yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ipas_s2_sas_015",
       "topic": "Makanan Khas Daerah",
+      "difficulty": "hard",
       "prompt": "Makanan tradisional berbahan dasar nangka muda yang dimasak lama dengan santan dan rempah khas Yogyakarta adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ipas_s2_sas_016",
       "topic": "Alat Musik Tradisional",
+      "difficulty": "easy",
       "prompt": "Angklung adalah alat musik tradisional dari Jawa Barat yang dimainkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ipas_s2_sas_017",
       "topic": "Alat Tukar Modern",
+      "difficulty": "hard",
       "prompt": "Sebelum berbelanja menggunakan uang kertas dan koin, masyarakat Indonesia juga mengenal pembayaran digital non-tunai melalui ponsel yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ipas_s2_sas_018",
       "topic": "Skala Prioritas",
+      "difficulty": "hard",
       "prompt": "Sinta hanya memiliki uang Rp15.000. Ia harus memilih antara membeli buku tulis untuk ujian besok (Rp10.000) atau membeli mainan gantungan kunci (Rp15.000). Pilihan bijak sesuai kebutuhan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ipas_s2_sas_019",
       "topic": "Ulasan Peta dan Arah",
+      "difficulty": "easy",
       "prompt": "Pada peta konvensional yang dipasang di dinding, bagian atas peta selalu menunjukkan arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ipas_s2_sas_020",
       "topic": "Melestarikan Budaya",
+      "difficulty": "hard",
       "prompt": "Sikap yang dapat dilakukan pelajar untuk ikut melestarikan budaya daerah Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ipas_s2_sas_021",
       "topic": "Ciri Masyarakat Beradab",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang mencerminkan perilaku masyarakat beradab di tempat umum adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ipas_s2_sas_022",
       "topic": "Sanksi Norma Hukum",
+      "difficulty": "medium",
       "prompt": "Di antara jenis norma berikut, norma yang memiliki sanksi paling tegas berupa denda atau hukuman penjara dari negara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ipas_s2_sas_023",
       "topic": "Uang Kartal",
+      "difficulty": "medium",
       "prompt": "Lembaga negara yang berwenang mencetak dan mengedarkan uang rupiah di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ipas_s2_sas_024",
       "topic": "Kerajaan di Jawa (Ulasan)",
+      "difficulty": "easy",
       "prompt": "Salah satu peninggalan penting Kerajaan Tarumanagara di Jawa Barat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ipas_s2_sas_025",
       "topic": "Manfaat Pasar",
+      "difficulty": "easy",
       "prompt": "Tempat bertemunya penjual dan pembeli untuk melakukan transaksi jual beli barang atau jasa disebut ...",
       "image_ref": null,
       "image_alt": null,

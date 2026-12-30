@@ -20,10 +20,16 @@
     {
       "id": "k5_pjok_s2_sas_001",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Peralatan utama yang wajib digunakan sebagai alas saat melakukan senam lantai agar aman dari cedera adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Matras", "Meja kayu", "Lantai keramik keras", "Batu paving"],
+      "options": [
+        "Matras",
+        "Meja kayu",
+        "Lantai keramik keras",
+        "Batu paving"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Matras empuk melindungi kepala, leher, punggung, dan persendian saat berlatih senam lantai.",
@@ -32,10 +38,16 @@
     {
       "id": "k5_pjok_s2_sas_002",
       "topic": "Senam Lantai",
+      "difficulty": "hard",
       "prompt": "Bagian tubuh yang pertama kali menyentuh matras setelah kedua telapak tangan pada gerakan guling depan (roll depan) adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ubun-ubun kepala", "Tengkuk (leher bagian belakang)", "Dagu", "Hidung"],
+      "options": [
+        "Ubun-ubun kepala",
+        "Tengkuk (leher bagian belakang)",
+        "Dagu",
+        "Hidung"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Dagu ditempelkan ke dada sehingga yang menyentuh matras adalah tengkuk, bukan ubun-ubun, agar leher aman.",
@@ -44,10 +56,16 @@
     {
       "id": "k5_pjok_s2_sas_003",
       "topic": "Senam Lantai",
+      "difficulty": "hard",
       "prompt": "Gerakan berguling ke belakang dengan posisi dagu menempel di dada dan kedua tangan mendorong matras di samping telinga disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sikap lilin", "Meroda", "Guling belakang (roll belakang)", "Kayang"],
+      "options": [
+        "Sikap lilin",
+        "Meroda",
+        "Guling belakang (roll belakang)",
+        "Kayang"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Guling belakang dimulai dari posisi jongkok membelakangi matras dengan kedua tangan membantu mendorong tubuh.",
@@ -56,10 +74,16 @@
     {
       "id": "k5_pjok_s2_sas_004",
       "topic": "Senam Lantai",
+      "difficulty": "easy",
       "prompt": "Posisi tidur telentang lalu mengangkat kedua kaki lurus ke atas sambil pinggang ditopang kedua tangan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Headstand", "Roll depan", "Lompat kangkang", "Sikap lilin"],
+      "options": [
+        "Headstand",
+        "Roll depan",
+        "Lompat kangkang",
+        "Sikap lilin"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Sikap lilin melatih keseimbangan serta kekuatan otot perut dan punggung.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_pjok_s2_sas_005",
       "topic": "Senam Lantai",
+      "difficulty": "easy",
       "prompt": "Gerakan melompati peti lompat dengan membuka kedua kaki ke samping disebut lompat ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kangkang", "Jauh", "Tinggi", "Katak"],
+      "options": [
+        "Kangkang",
+        "Jauh",
+        "Tinggi",
+        "Katak"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Lompat kangkang dilakukan dengan menolak kedua tangan di peti lompat sambil membuka kaki ke kiri dan kanan.",
@@ -80,10 +110,16 @@
     {
       "id": "k5_pjok_s2_sas_006",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Aktivitas gerak yang dilakukan secara teratur mengikuti iringan musik atau ketukan hitungan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Atletik", "Senam irama (gerak berirama)", "Renang", "Pencak silat"],
+      "options": [
+        "Atletik",
+        "Senam irama (gerak berirama)",
+        "Renang",
+        "Pencak silat"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Senam irama memadukan langkah kaki, ayunan lengan, dan ketepatan irama.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_pjok_s2_sas_007",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Berikut ini unsur penting yang dinilai dalam gerak berirama adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kecepatan lari saja", "Tinggi lompatan", "Ketepatan irama, keluwesan, dan kontinuitas gerak", "Kekuatan pukulan"],
+      "options": [
+        "Kecepatan lari saja",
+        "Tinggi lompatan",
+        "Ketepatan irama, keluwesan, dan kontinuitas gerak",
+        "Kekuatan pukulan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Senam irama mengutamakan keselarasan dengan irama, keluwesan tubuh, dan gerakan yang berkelanjutan.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_pjok_s2_sas_008",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Melangkah ke samping kiri atau kanan secara bergantian dalam senam irama disebut langkah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Loncat", "Depan", "Silang", "Samping (side step)"],
+      "options": [
+        "Loncat",
+        "Depan",
+        "Silang",
+        "Samping (side step)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Side step adalah gerak langkah dasar ke samping dalam aktivitas gerak berirama.",
@@ -116,10 +164,16 @@
     {
       "id": "k5_pjok_s2_sas_009",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Gaya renang yang dilakukan dengan posisi dada menghadap ke bawah dan kedua lengan mendayung bergantian seperti kincir adalah gaya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bebas", "Punggung", "Dada (katak)", "Kupu-kupu"],
+      "options": [
+        "Bebas",
+        "Punggung",
+        "Dada (katak)",
+        "Kupu-kupu"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Renang gaya bebas menggerakkan lengan secara bergantian dan tungkai naik-turun cepat.",
@@ -128,10 +182,16 @@
     {
       "id": "k5_pjok_s2_sas_010",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "easy",
       "prompt": "Saat berenang gaya dada, gerakan tungkai kaki menyerupai gerakan kaki hewan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kuda", "Katak", "Burung", "Kucing"],
+      "options": [
+        "Kuda",
+        "Katak",
+        "Burung",
+        "Kucing"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Renang gaya dada sering disebut gaya katak karena gerakan kaki membuka dan mendorong seperti katak.",
@@ -140,10 +200,16 @@
     {
       "id": "k5_pjok_s2_sas_011",
       "topic": "Aktivitas Air - Keselamatan",
+      "difficulty": "medium",
       "prompt": "Aturan keselamatan paling penting ketika siswa belajar berenang di kolam adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berlari-lari di tepi kolam yang licin", "Berenang sendirian di kolam dalam", "Selalu dalam pengawasan guru atau orang dewasa", "Bercanda mendorong teman ke air"],
+      "options": [
+        "Berlari-lari di tepi kolam yang licin",
+        "Berenang sendirian di kolam dalam",
+        "Selalu dalam pengawasan guru atau orang dewasa",
+        "Bercanda mendorong teman ke air"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pengawasan guru/orang dewasa mencegah risiko kecelakaan atau tenggelam di kolam renang.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_pjok_s2_sas_012",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Teknik mengambil napas yang benar saat berenang gaya bebas dilakukan ketika ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Wajah menghadap lurus ke dasar kolam", "Kedua mata tertutup di bawah air", "Berhenti mendadak di tengah kolam", "Kepala menoleh ke samping saat satu lengan mengayun ke belakang"],
+      "options": [
+        "Wajah menghadap lurus ke dasar kolam",
+        "Kedua mata tertutup di bawah air",
+        "Berhenti mendadak di tengah kolam",
+        "Kepala menoleh ke samping saat satu lengan mengayun ke belakang"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Napas diambil melalui mulut dengan menolehkan kepala ke samping tanpa mengangkat kepala terlalu tinggi.",
@@ -164,10 +236,16 @@
     {
       "id": "k5_pjok_s2_sas_013",
       "topic": "Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Penyakit yang dapat dicegah dengan membiasakan mencuci tangan pakai sabun dan memakan makanan higienis adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Diare dan cacingan", "Patah tulang", "Rabun jauh", "Keseleo"],
+      "options": [
+        "Diare dan cacingan",
+        "Patah tulang",
+        "Rabun jauh",
+        "Keseleo"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Cuci tangan pakai sabun menghilangkan kuman penyebab penyakit saluran pencernaan seperti diare.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_pjok_s2_sas_014",
       "topic": "Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Waktu tidur malam yang cukup bagi anak usia SD kelas 5 agar tubuh tetap bugar adalah sekitar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["3–4 jam", "8–10 jam", "1–2 jam", "15–16 jam"],
+      "options": [
+        "3–4 jam",
+        "8–10 jam",
+        "1–2 jam",
+        "15–16 jam"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Anak usia sekolah dasar membutuhkan tidur malam sekitar 8–10 jam untuk pertumbuhan dan pemulihan energi.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_pjok_s2_sas_015",
       "topic": "Bahaya Rokok dan Zat Berbahaya",
+      "difficulty": "easy",
       "prompt": "Zat beracun dalam asap rokok yang menyebabkan kecanduan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Vitamin C", "Kalsium", "Nikotin", "Oksigen"],
+      "options": [
+        "Vitamin C",
+        "Kalsium",
+        "Nikotin",
+        "Oksigen"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Nikotin dalam rokok menyebabkan ketergantungan (kecanduan) dan merusak kesehatan jantung serta paru-paru.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_pjok_s2_sas_016",
       "topic": "Bahaya Rokok dan Zat Berbahaya",
+      "difficulty": "medium",
       "prompt": "Organ tubuh utama yang paling cepat rusak akibat sering menghirup asap rokok adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tulang kaki", "Kuku jari", "Daun telinga", "Paru-paru dan jantung"],
+      "options": [
+        "Tulang kaki",
+        "Kuku jari",
+        "Daun telinga",
+        "Paru-paru dan jantung"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Asap rokok mengandung tar dan karbon monoksida yang sangat membahayakan paru-paru dan sistem peredaran darah.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_pjok_s2_sas_017",
       "topic": "Bahaya Rokok dan Zat Berbahaya",
+      "difficulty": "hard",
       "prompt": "Sikap yang paling tepat ketika diajak orang lain mencoba merokok adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menolak dengan tegas dan menjauh demi kesehatan", "Mencoba sedikit agar dianggap hebat", "Menyimpan rokok di dalam tas", "Mengajak teman lain ikut mencoba"],
+      "options": [
+        "Menolak dengan tegas dan menjauh demi kesehatan",
+        "Mencoba sedikit agar dianggap hebat",
+        "Menyimpan rokok di dalam tas",
+        "Mengajak teman lain ikut mencoba"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Menolak ajakan merokok dengan tegas melindungi diri sendiri dari bahaya zat adiktif.",
@@ -224,10 +326,16 @@
     {
       "id": "k5_pjok_s2_sas_018",
       "topic": "Kesehatan Diri - Kebersihan Lingkungan",
+      "difficulty": "hard",
       "prompt": "Gerakan 3M Plus (menguras, menutup, mengubur/mendaur ulang barang bekas) bertujuan untuk mencegah penyakit ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sakit gigi", "Demam Berdarah Dengue (DBD)", "Mata minus", "Kram otot"],
+      "options": [
+        "Sakit gigi",
+        "Demam Berdarah Dengue (DBD)",
+        "Mata minus",
+        "Kram otot"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "3M Plus memutus tempat berkembang biaknya nyamuk Aedes aegypti penyebab DBD.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_pjok_s2_sas_019",
       "topic": "Pertolongan Pertama (P3K)",
+      "difficulty": "hard",
       "prompt": "Langkah pertama yang benar saat teman mengalami luka lecet ringan akibat jatuh di lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menutup luka langsung dengan tanah", "Membiarkannya terkena debu", "Membersihkan luka dengan air bersih mengalir lalu diobati antiseptik", "Menggosok luka dengan batu"],
+      "options": [
+        "Menutup luka langsung dengan tanah",
+        "Membiarkannya terkena debu",
+        "Membersihkan luka dengan air bersih mengalir lalu diobati antiseptik",
+        "Menggosok luka dengan batu"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Membersihkan luka dengan air bersih mencegah infeksi sebelum diberi antiseptik dan ditutup plester steril.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_pjok_s2_sas_020",
       "topic": "Pola Hidup Sehat",
+      "difficulty": "hard",
       "prompt": "Makanan yang mengandung gizi seimbang untuk pertumbuhan tulang dan otot siswa SD sebaiknya terdiri atas ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mie instan setiap hari", "Permen dan minuman bersoda saja", "Makanan berminyak berlebihan", "Karbohidrat, protein, vitamin, mineral, dan air putih"],
+      "options": [
+        "Mie instan setiap hari",
+        "Permen dan minuman bersoda saja",
+        "Makanan berminyak berlebihan",
+        "Karbohidrat, protein, vitamin, mineral, dan air putih"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Isi piringku seimbang mencakup makanan pokok, lauk-pauk berprotein, sayur, buah, serta air putih cukup.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_pjok_s2_sas_021",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "easy",
       "prompt": "Latihan sit-up secara benar bertujuan untuk menguatkan otot ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Perut", "Jari tangan", "Leher", "Mata"],
+      "options": [
+        "Perut",
+        "Jari tangan",
+        "Leher",
+        "Mata"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sit-up melatih kekuatan dan daya tahan otot perut.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_pjok_s2_sas_022",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Kemampuan tubuh untuk melakukan aktivitas sehari-hari tanpa merasa kelelahan yang berarti disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kelaparan", "Kebugaran jasmani", "Kelelahan kronis", "Cedera otot"],
+      "options": [
+        "Kelaparan",
+        "Kebugaran jasmani",
+        "Kelelahan kronis",
+        "Cedera otot"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kebugaran jasmani terjaga melalui olahraga teratur, gizi seimbang, dan istirahat cukup.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_pjok_s2_sas_023",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat rutin mengikuti senam pagi bersama di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membuat kelas menjadi kotor", "Membuat tubuh mengantuk", "Menyegarkan tubuh dan meningkatkan konsentrasi belajar", "Membuat otot kaku"],
+      "options": [
+        "Membuat kelas menjadi kotor",
+        "Membuat tubuh mengantuk",
+        "Menyegarkan tubuh dan meningkatkan konsentrasi belajar",
+        "Membuat otot kaku"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Senam pagi melancarkan peredaran darah sehingga siswa lebih bugar dan fokus belajar.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_pjok_s2_sas_024",
       "topic": "Pertolongan Pertama (P3K)",
+      "difficulty": "medium",
       "prompt": "Jika seseorang mengalami mimisan ringan, tindakan awal yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berlari keliling lapangan", "Menengadahkan kepala sejauh-jauhnya ke belakang", "Menutup hidung dan mulut sekaligus", "Duduk agak membungkuk ke depan dan tekan lembut cuping hidung"],
+      "options": [
+        "Berlari keliling lapangan",
+        "Menengadahkan kepala sejauh-jauhnya ke belakang",
+        "Menutup hidung dan mulut sekaligus",
+        "Duduk agak membungkuk ke depan dan tekan lembut cuping hidung"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Duduk sedikit condong ke depan mencegah darah tertelan ke tenggorokan; tekan cuping hidung selama beberapa menit.",
@@ -308,10 +452,16 @@
     {
       "id": "k5_pjok_s2_sas_025",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Alat bantu pelampung (kickboard) dalam latihan renang pemula berguna untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Keseimbangan dan gerakan tungkai kaki di air", "Menyelam paling dalam", "Berlari di pinggir kolam", "Mengeringkan badan"],
+      "options": [
+        "Keseimbangan dan gerakan tungkai kaki di air",
+        "Menyelam paling dalam",
+        "Berlari di pinggir kolam",
+        "Mengeringkan badan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Papan pelampung membantu pemula menjaga tubuh tetap mengapung sambil fokus melatih tendangan kaki.",

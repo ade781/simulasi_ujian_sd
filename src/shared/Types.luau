@@ -264,6 +264,208 @@ export type ActivityRewardResult = {
 	totalStars: number,
 }
 
+export type MonetizationPlaceholder = {
+	gamePassId: number,
+	devProductId: number,
+	futureRobuxPrice: number,
+}
+
+export type CosmeticCategory = "bag" | "shoes" | "hat" | "theme" | "trail"
+
+export type CosmeticItem = {
+	id: string,
+	label: string,
+	category: CosmeticCategory,
+	priceCoins: number,
+	priceStars: number,
+	colorHex: string,
+	description: string,
+	placeholder: MonetizationPlaceholder?,
+}
+
+export type ProfileV2 = {
+	schemaVersion: number,
+	xp: number,
+	level: number,
+	title: string,
+	loginStreak: number,
+	lastLoginDay: string,
+	ownedCosmetics: { [string]: boolean },
+	equippedCosmetics: { [string]: string },
+	duelWins: number,
+	duelLosses: number,
+	duelStreak: number,
+	tournamentWins: number,
+	totalTournaments: number,
+	unlockedTitles: { [string]: boolean },
+	trophyIds: { string },
+	lockerTheme: string,
+	lockerDecor: { [string]: string },
+	uniformPresets: { [string]: { uniformId: string, cosmetics: { [string]: string } } },
+	storyChapter: number,
+	completedQuests: { [string]: boolean },
+	updatedAt: number,
+}
+
+export type DuelStatus = "idle" | "invited" | "countdown" | "playing" | "sudden_death" | "finished"
+
+export type DuelQuestionClient = {
+	index: number,
+	prompt: string,
+	options: { string },
+	topic: string,
+	grade: number,
+	subject: string,
+	difficulty: string,
+	timeLimitSeconds: number,
+}
+
+export type DuelPlayerState = {
+	userId: number,
+	displayName: string,
+	score: number,
+	answeredCount: number,
+	streak: number,
+	connected: boolean,
+}
+
+export type DuelMatch = {
+	matchId: string,
+	status: DuelStatus,
+	grade: number,
+	subject: string,
+	roundIndex: number,
+	totalRounds: number,
+	players: { DuelPlayerState },
+	currentQuestion: DuelQuestionClient?,
+	roundEndsAt: number,
+	winnerUserId: number?,
+	isSuddenDeath: boolean,
+}
+
+export type TournamentStatus = "idle" | "lobby" | "countdown" | "playing" | "finished"
+
+export type TournamentStanding = {
+	userId: number,
+	displayName: string,
+	score: number,
+	correctCount: number,
+	rank: number,
+}
+
+export type TournamentState = {
+	tournamentId: string,
+	status: TournamentStatus,
+	grade: number,
+	subject: string,
+	roundIndex: number,
+	totalRounds: number,
+	standings: { TournamentStanding },
+	participantCount: number,
+	currentQuestion: DuelQuestionClient?,
+	roundEndsAt: number,
+	nextStartAt: number,
+}
+
+export type WeeklyRankEntry = {
+	userId: number,
+	displayName: string,
+	weekKey: string,
+	points: number,
+	rank: number,
+	updatedAt: number,
+}
+
+export type QuestKind = "daily" | "weekly" | "story"
+
+export type QuestEventType =
+	"exam_done"
+	| "book_read"
+	| "canteen_buy"
+	| "worship"
+	| "scout"
+	| "sport"
+	| "duel_win"
+	| "tournament_join"
+	| "npc_talk"
+	| "landmark_visit"
+	| "upacara"
+	| "adaptive_done"
+
+export type QuestReward = {
+	coins: number,
+	stars: number,
+	xp: number,
+	badgeId: string?,
+	titleId: string?,
+}
+
+export type QuestDef = {
+	id: string,
+	title: string,
+	description: string,
+	kind: QuestKind,
+	eventType: QuestEventType,
+	target: number,
+	targetFilter: string?,
+	chapter: number?,
+	prerequisiteIds: { string }?,
+	reward: QuestReward,
+}
+
+export type QuestState = {
+	questId: string,
+	progress: number,
+	target: number,
+	completed: boolean,
+	claimed: boolean,
+}
+
+export type DialogChoice = {
+	id: string,
+	text: string,
+	nextNodeId: string?,
+	action: string?,
+	actionArg: string?,
+	requireQuestId: string?,
+	requireUniformId: string?,
+	requireMinLevel: number?,
+}
+
+export type DialogNode = {
+	id: string,
+	npcId: string,
+	speaker: string,
+	text: string,
+	javaGreeting: string?,
+	choices: { DialogChoice },
+}
+
+export type LockerConfig = {
+	slotIndex: number,
+	ownerUserId: number?,
+	ownerName: string,
+	theme: string,
+	decor: { [string]: string },
+	trophyIds: { string },
+	equippedUniform: string,
+	equippedCosmetics: { [string]: string },
+}
+
+export type QuestionDifficulty = "easy" | "medium" | "hard"
+
+export type AdaptiveTopicStats = {
+	key: string,
+	grade: number,
+	subject: string,
+	topic: string,
+	difficulty: QuestionDifficulty,
+	correct: number,
+	total: number,
+	accuracy: number,
+	lastSeenAt: number,
+}
+
 local Types = {}
 
 return table.freeze(Types)

@@ -20,6 +20,7 @@
     {
       "id": "k2_bind_s1_sas_001",
       "topic": "Rambu Lalu Lintas",
+      "difficulty": "medium",
       "prompt": "Saat melihat lampu lalu lintas menyala merah, kendaraan yang melaju harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bind_s1_sas_002",
       "topic": "Keselamatan di Jalan",
+      "difficulty": "easy",
       "prompt": "Tempat yang aman untuk menyeberang jalan raya adalah di ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bind_s1_sas_003",
       "topic": "Tanda Seru",
+      "difficulty": "medium",
       "prompt": "Kalimat perintah atau larangan seperti 'Jangan bermain api...' diakhiri dengan tanda baca ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bind_s1_sas_004",
       "topic": "Kata Depan di vs Imbuhan di-",
+      "difficulty": "easy",
       "prompt": "Penulisan kata depan 'di' yang menunjukkan tempat dan benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bind_s1_sas_005",
       "topic": "Kata Depan di vs Imbuhan di-",
+      "difficulty": "easy",
       "prompt": "Penulisan imbuhan 'di-' sebagai kata kerja yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bind_s1_sas_006",
       "topic": "Keselamatan di Rumah",
+      "difficulty": "medium",
       "prompt": "Tindakan yang aman saat menggunakan stopkontak listrik di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bind_s1_sas_007",
       "topic": "Kalimat Aktif dan Pasif",
+      "difficulty": "easy",
       "prompt": "Kalimat pasif dari 'Ayah menyiram tanaman' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bind_s1_sas_008",
       "topic": "Kalimat Aktif dan Pasif",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat di bawah ini yang merupakan kalimat aktif?",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bind_s1_sas_009",
       "topic": "Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat di bawah ini yang merupakan FAKTA (kenyataan yang benar-benar terjadi)?",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bind_s1_sas_010",
       "topic": "Fakta dan Opini",
+      "difficulty": "medium",
       "prompt": "Kalimat 'Menurutku, es krim cokelat rasanya lebih lezat dari vanila' termasuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bind_s1_sas_011",
       "topic": "Teks Informasi Keluarga",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Setiap hari Minggu, keluarga Nina membersihkan rumah bersama. Ayah mengepel lantai, Ibu mengelap kaca, dan Nina menyapu halaman.' Apa tugas Nina?",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bind_s1_sas_012",
       "topic": "Teks Informasi Keluarga",
+      "difficulty": "easy",
       "prompt": "Kapan keluarga Nina membersihkan rumah bersama?",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bind_s1_sas_013",
       "topic": "Kata Sifat",
+      "difficulty": "easy",
       "prompt": "Ibu selalu membantu tetangga yang kesulitan. Sifat Ibu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bind_s1_sas_014",
       "topic": "Kosakata Keluarga",
+      "difficulty": "easy",
       "prompt": "Ayah dari ibu atau ayah kita dipanggil ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bind_s1_sas_015",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan kalimat berikut yang benar sesuai ejaan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bind_s1_sas_016",
       "topic": "Struktur Kalimat S-P-O",
+      "difficulty": "easy",
       "prompt": "Pada kalimat 'Kakek membaca koran', kata yang menjadi predikat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bind_s1_sas_017",
       "topic": "Kosakata Perasaan",
+      "difficulty": "easy",
       "prompt": "Adik tertawa riang saat bermain gelembung sabun. Adik merasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bind_s1_sas_018",
       "topic": "Memahami Tanda Larangan",
+      "difficulty": "medium",
       "prompt": "Di dekat kolam renang tertulis 'Dilarang Berlari!'. Maksud tulisan itu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bind_s1_sas_019",
       "topic": "Menjaga Kesehatan",
+      "difficulty": "medium",
       "prompt": "Saat batuk atau bersin di kelas, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bind_s1_sas_020",
       "topic": "Kata Tanya",
+      "difficulty": "medium",
       "prompt": "Untuk menanyakan siapa yang mengantar adik ke sekolah, kata tanya yang dipakai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bind_s1_sas_021",
       "topic": "Kalimat Perintah",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang merupakan kalimat perintah yang sopan?",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bind_s1_sas_022",
       "topic": "Empati kepada Teman",
+      "difficulty": "hard",
       "prompt": "Jika temanmu sedang sedih karena pensilnya hilang, ucapan yang paling baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bind_s1_sas_023",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Kalimat 'Apakah kamu sudah sarapan pagi' seharusnya diakhiri tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bind_s1_sas_024",
       "topic": "Memahami Teks",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Dodi selalu memakai helm saat dibonceng sepeda motor oleh ayahnya.' Tujuan Dodi memakai helm adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bind_s1_sas_025",
       "topic": "Kata Depan di",
+      "difficulty": "easy",
       "prompt": "Kalimat yang penulisan kata 'di'-nya tepat adalah ...",
       "image_ref": null,
       "image_alt": null,

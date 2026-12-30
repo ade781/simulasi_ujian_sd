@@ -1,0 +1,627 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local Types = require(Shared:WaitForChild("Types"))
+
+export type DialogUIOpts = {
+	onUiHint: ((uiHint: string) -> ())?,
+	onSfx: ((sfxId: string) -> ())?,
+}
+
+local GUI_NAME = "DialogGui"
+local WHITE = Color3.fromRGB(255, 255, 255)
+local SOFT_TEAL = Color3.fromRGB(204, 251, 241)
+local SOFT_GOLD = Color3.fromRGB(254, 243, 199)
+local GOLD_TEXT = Color3.fromRGB(146, 64, 14)
+local CHOICE_BG = Color3.fromRGB(238, 242, 255)
+local CHOICE_BORDER = Color3.fromRGB(165, 180, 252)
+
+local VALID_UI_HINTS: { [string]: boolean } = {
+	canteen = true,
+	library = true,
+	wardrobe = true,
+	duel = true,
+	tournament = true,
+}
+
+local function v4Color(key: string, fallback: Color3): Color3
+	local palette: any = SchoolPalette
+	if type(palette) == "table" and type(palette.UIv4) == "table" then
+		local value = palette.UIv4[key]
+		if typeof(value) == "Color3" then
+			return value
+		end
+	end
+	return fallback
+end
+
+local Colors = table.freeze({
+	Indigo = v4Color("PrimaryIndigo", Color3.fromRGB(67, 56, 202)),
+	IndigoDark = v4Color("PrimaryIndigoDark", Color3.fromRGB(49, 46, 129)),
+	Teal = v4Color("PrimaryTeal", Color3.fromRGB(13, 148, 136)),
+	Gold = v4Color("GoldTrophy", Color3.fromRGB(234, 179, 8)),
+	Emerald = v4Color("EmeraldSuccess", Color3.fromRGB(16, 185, 129)),
+	EmeraldDark = v4Color("EmeraldSuccessDark", Color3.fromRGB(5, 150, 105)),
+	Crimson = v4Color("CrimsonDanger", Color3.fromRGB(220, 38, 38)),
+	Cream = v4Color("CreamCard", Color3.fromRGB(252, 249, 242)),
+	CreamBorder = v4Color("CreamCardBorder", Color3.fromRGB(226, 218, 202)),
+	SlateMuted = v4Color("SlateMuted", Color3.fromRGB(100, 116, 139)),
+	SlateText = v4Color("SlateText", Color3.fromRGB(30, 41, 59)),
+	DarkBackdrop = v4Color("DarkBackdrop", Color3.fromRGB(15, 23, 42)),
+})
+
+local DialogUI = {}
+
+local initialized = false
+local isOpen = false
+local isBusy = false
+local remotesRef: any = nil
+local onUiHintRef: ((uiHint: string) -> ())? = nil
+local onSfxRef: ((sfxId: string) -> ())? = nil
+local currentNode: Types.DialogNode? = nil
+local toastToken = 0
+
+local screenGui: ScreenGui? = nil
+local dialogBox: Frame? = nil
+local speakerLabel: TextLabel? = nil
+local greetingBadge: Frame? = nil
+local greetingLabel: TextLabel? = nil
+local bodyTextLabel: TextLabel? = nil
+local choicesContainer: Frame? = nil
+local dialogContentScroll: ScrollingFrame? = nil
+local rewardToast: Frame? = nil
+local rewardToastLabel: TextLabel? = nil
+
+local connections: { RBXScriptConnection } = {}
+local choiceConnections: { RBXScriptConnection } = {}
+
+local function trackConn(conn: RBXScriptConnection): ()
+	table.insert(connections, conn)
+end
+
+local function trackChoiceConn(conn: RBXScriptConnection): ()
+	table.insert(choiceConnections, conn)
+end
+
+local function clearChoiceConnections(): ()
+	for _, conn in ipairs(choiceConnections) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	table.clear(choiceConnections)
+end
+
+local function clearAllConnections(): ()
+	clearChoiceConnections()
+	for _, conn in ipairs(connections) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	table.clear(connections)
+end
+
+local function addCorner(parent: Instance, radius: number): UICorner
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = parent
+	return corner
+end
+
+local function addStroke(
+	parent: Instance,
+	color: Color3,
+	thickness: number,
+	transparency: number?
+): UIStroke
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color
+	stroke.Thickness = thickness
+	stroke.Transparency = transparency or 0
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = parent
+	return stroke
+end
+
+local function addPadding(
+	parent: Instance,
+	top: number,
+	bottom: number,
+	left: number,
+	right: number
+): UIPadding
+	local padding = Instance.new("UIPadding")
+	padding.PaddingTop = UDim.new(0, top)
+	padding.PaddingBottom = UDim.new(0, bottom)
+	padding.PaddingLeft = UDim.new(0, left)
+	padding.PaddingRight = UDim.new(0, right)
+	padding.Parent = parent
+	return padding
+end
+
+local function fireSfx(sfxId: string): ()
+	if onSfxRef ~= nil then
+		pcall(onSfxRef, sfxId)
+	end
+end
+
+local function showRewardToast(message: string): ()
+	local toast = rewardToast
+	local label = rewardToastLabel
+	if toast == nil or label == nil then
+		return
+	end
+	toastToken += 1
+	local myToken = toastToken
+	label.Text = message
+	toast.Visible = true
+
+	task.delay(3.2, function()
+		if toastToken == myToken and toast.Parent ~= nil then
+			toast.Visible = false
+		end
+	end)
+end
+
+local function clearChoices(): ()
+	clearChoiceConnections()
+	local container = choicesContainer
+	if container == nil then
+		return
+	end
+	for _, child in ipairs(container:GetChildren()) do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+end
+
+local renderNode: (node: Types.DialogNode) -> ()
+
+local function handleChoice(nodeId: string, choiceId: string): ()
+	if isBusy then
+		return
+	end
+	if remotesRef == nil or remotesRef.DialogChoose == nil then
+		DialogUI.close()
+		return
+	end
+
+	isBusy = true
+	local ok, res = pcall(function()
+		return remotesRef.DialogChoose:InvokeServer(nodeId, choiceId)
+	end)
+	isBusy = false
+
+	if screenGui == nil or screenGui.Parent == nil then
+		return
+	end
+
+	if not ok or type(res) ~= "table" then
+		showRewardToast("Gagal memproses dialog. Coba lagi.")
+		return
+	end
+
+	if res.rewardGranted == true then
+		local msg = if type(res.message) == "string" and res.message ~= ""
+			then res.message
+			else "Selamat! Hadiah kuis berhasil diterima."
+		showRewardToast(msg)
+	end
+
+	local uiHint = res.uiHint
+	local hasHint = type(uiHint) == "string" and VALID_UI_HINTS[uiHint] == true
+
+	if type(res.node) == "table" and type(res.node.id) == "string" then
+		fireSfx("dialog_blip")
+		renderNode(res.node :: Types.DialogNode)
+	else
+		DialogUI.close()
+	end
+
+	if hasHint and onUiHintRef ~= nil then
+		pcall(onUiHintRef, uiHint :: string)
+	end
+end
+
+renderNode = function(node: Types.DialogNode)
+	currentNode = node
+	isOpen = true
+
+	if dialogBox ~= nil then
+		dialogBox.Visible = true
+	end
+
+	if speakerLabel ~= nil then
+		speakerLabel.Text = if type(node.speaker) == "string" and node.speaker ~= ""
+			then node.speaker
+			else "Warga Sekolah"
+	end
+
+	local hasGreeting = type(node.javaGreeting) == "string" and node.javaGreeting ~= ""
+	if greetingBadge ~= nil then
+		greetingBadge.Visible = hasGreeting
+	end
+	if greetingLabel ~= nil and hasGreeting then
+		greetingLabel.Text = node.javaGreeting :: string
+	end
+
+	if bodyTextLabel ~= nil then
+		bodyTextLabel.Text = if type(node.text) == "string" then node.text else ""
+	end
+
+	if dialogContentScroll ~= nil then
+		dialogContentScroll.CanvasPosition = Vector2.zero
+	end
+
+	clearChoices()
+	local container = choicesContainer
+	if container == nil then
+		return
+	end
+
+	local choices = if type(node.choices) == "table" then node.choices else {}
+	if #choices == 0 then
+		local closeChoice = Instance.new("TextButton")
+		closeChoice.Name = "Choice_Close"
+		closeChoice.LayoutOrder = 1
+		closeChoice.Size = UDim2.new(1, 0, 0, 40)
+		closeChoice.BackgroundColor3 = Colors.Indigo
+		closeChoice.Font = Enum.Font.GothamBold
+		closeChoice.TextSize = 13
+		closeChoice.TextColor3 = WHITE
+		closeChoice.Text = "Tutup"
+		closeChoice.AutoButtonColor = true
+		closeChoice.Parent = container
+		addCorner(closeChoice, 9)
+		trackChoiceConn(closeChoice.Activated:Connect(function()
+			DialogUI.close()
+		end))
+		return
+	end
+
+	for idx, choice in ipairs(choices) do
+		if type(choice) == "table" and type(choice.id) == "string" then
+			local btn = Instance.new("TextButton")
+			btn.Name = "Choice_" .. choice.id
+			btn.LayoutOrder = idx
+			btn.Size = UDim2.new(1, 0, 0, 40)
+			btn.BackgroundColor3 = CHOICE_BG
+			btn.Font = Enum.Font.GothamMedium
+			btn.TextSize = 13
+			btn.TextColor3 = Colors.IndigoDark
+			btn.TextWrapped = true
+			btn.TextXAlignment = Enum.TextXAlignment.Left
+			btn.Text = if type(choice.text) == "string" then choice.text else "Lanjutkan"
+			btn.AutoButtonColor = true
+			btn.Parent = container
+			addCorner(btn, 9)
+			addStroke(btn, CHOICE_BORDER, 1, 0.2)
+			addPadding(btn, 4, 4, 12, 12)
+
+			local capturedNodeId = node.id
+			local capturedChoiceId = choice.id
+			trackChoiceConn(btn.Activated:Connect(function()
+				handleChoice(capturedNodeId, capturedChoiceId)
+			end))
+		end
+	end
+end
+
+local function buildGui(): ScreenGui
+	local player = Players.LocalPlayer
+	local playerGui = player:WaitForChild("PlayerGui")
+
+	local existing = playerGui:FindFirstChild(GUI_NAME)
+	if existing ~= nil and existing:IsA("ScreenGui") then
+		existing:Destroy()
+	end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = GUI_NAME
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 22
+	gui.IgnoreGuiInset = false
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.Parent = playerGui
+
+	-- Reward toast floating above dialog box (remains visible briefly even after dialog closes)
+	local toast = Instance.new("Frame")
+	toast.Name = "RewardToast"
+	toast.AnchorPoint = Vector2.new(0.5, 1)
+	toast.Position = UDim2.fromScale(0.5, 0.56)
+	toast.Size = UDim2.fromScale(0.46, 0.065)
+	toast.BackgroundColor3 = SOFT_GOLD
+	toast.BorderSizePixel = 0
+	toast.Visible = false
+	toast.Parent = gui
+	addCorner(toast, 10)
+	addStroke(toast, Colors.Gold, 1.5, 0.1)
+	addPadding(toast, 4, 4, 12, 12)
+	rewardToast = toast
+
+	local toastConstraint = Instance.new("UISizeConstraint")
+	toastConstraint.MinSize = Vector2.new(240, 38)
+	toastConstraint.MaxSize = Vector2.new(440, 56)
+	toastConstraint.Parent = toast
+
+	local toastLabel = Instance.new("TextLabel")
+	toastLabel.Name = "Text"
+	toastLabel.Size = UDim2.fromScale(1, 1)
+	toastLabel.BackgroundTransparency = 1
+	toastLabel.Font = Enum.Font.GothamBold
+	toastLabel.TextSize = 13
+	toastLabel.TextColor3 = GOLD_TEXT
+	toastLabel.TextWrapped = true
+	toastLabel.Text = ""
+	toastLabel.Parent = toast
+	rewardToastLabel = toastLabel
+
+	-- Main bottom-center RPG dialog box
+	local box = Instance.new("Frame")
+	box.Name = "DialogBox"
+	box.AnchorPoint = Vector2.new(0.5, 1)
+	box.Position = UDim2.fromScale(0.5, 0.96)
+	box.Size = UDim2.fromScale(0.72, 0.38)
+	box.BackgroundColor3 = Colors.Cream
+	box.BorderSizePixel = 0
+	box.Visible = false
+	box.ClipsDescendants = true
+	box.Active = true
+	box.Parent = gui
+	addCorner(box, 16)
+	addStroke(box, Colors.Indigo, 2, 0.1)
+	addPadding(box, 12, 12, 16, 16)
+	dialogBox = box
+
+	local boxConstraint = Instance.new("UISizeConstraint")
+	boxConstraint.MinSize = Vector2.new(300, 190)
+	boxConstraint.MaxSize = Vector2.new(720, 340)
+	boxConstraint.Parent = box
+
+	local boxLayout = Instance.new("UIListLayout")
+	boxLayout.FillDirection = Enum.FillDirection.Vertical
+	boxLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	boxLayout.Padding = UDim.new(0, 8)
+	boxLayout.Parent = box
+
+	-- Top header row: Speaker chip + Javanese greeting badge + Close button
+	local headerRow = Instance.new("Frame")
+	headerRow.Name = "HeaderRow"
+	headerRow.LayoutOrder = 1
+	headerRow.Size = UDim2.new(1, 0, 0, 36)
+	headerRow.BackgroundTransparency = 1
+	headerRow.Parent = box
+
+	local chipsWrap = Instance.new("Frame")
+	chipsWrap.Name = "Chips"
+	chipsWrap.Size = UDim2.new(1, -46, 1, 0)
+	chipsWrap.BackgroundTransparency = 1
+	chipsWrap.Parent = headerRow
+
+	local chipsLayout = Instance.new("UIListLayout")
+	chipsLayout.FillDirection = Enum.FillDirection.Horizontal
+	chipsLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	chipsLayout.Padding = UDim.new(0, 8)
+	chipsLayout.Parent = chipsWrap
+
+	local speakerChip = Instance.new("Frame")
+	speakerChip.Name = "SpeakerChip"
+	speakerChip.AutomaticSize = Enum.AutomaticSize.X
+	speakerChip.Size = UDim2.fromOffset(0, 30)
+	speakerChip.BackgroundColor3 = Colors.Indigo
+	speakerChip.BorderSizePixel = 0
+	speakerChip.Parent = chipsWrap
+	addCorner(speakerChip, 10)
+	addPadding(speakerChip, 0, 0, 12, 12)
+
+	local spLabel = Instance.new("TextLabel")
+	spLabel.Name = "SpeakerName"
+	spLabel.AutomaticSize = Enum.AutomaticSize.X
+	spLabel.Size = UDim2.fromOffset(0, 30)
+	spLabel.BackgroundTransparency = 1
+	spLabel.Font = Enum.Font.GothamBold
+	spLabel.TextSize = 13
+	spLabel.TextColor3 = WHITE
+	spLabel.Text = "Warga Sekolah"
+	spLabel.Parent = speakerChip
+	speakerLabel = spLabel
+
+	local javaBadge = Instance.new("Frame")
+	javaBadge.Name = "JavaGreetingBadge"
+	javaBadge.AutomaticSize = Enum.AutomaticSize.X
+	javaBadge.Size = UDim2.fromOffset(0, 26)
+	javaBadge.BackgroundColor3 = SOFT_TEAL
+	javaBadge.BorderSizePixel = 0
+	javaBadge.Visible = false
+	javaBadge.Parent = chipsWrap
+	addCorner(javaBadge, 10)
+	addStroke(javaBadge, Colors.Teal, 1, 0.3)
+	addPadding(javaBadge, 0, 0, 10, 10)
+	greetingBadge = javaBadge
+
+	local jLabel = Instance.new("TextLabel")
+	jLabel.Name = "GreetingText"
+	jLabel.AutomaticSize = Enum.AutomaticSize.X
+	jLabel.Size = UDim2.fromOffset(0, 26)
+	jLabel.BackgroundTransparency = 1
+	jLabel.Font = Enum.Font.GothamMedium
+	jLabel.TextSize = 11
+	jLabel.TextColor3 = Colors.Teal
+	jLabel.Text = ""
+	jLabel.Parent = javaBadge
+	greetingLabel = jLabel
+
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.Name = "CloseButton"
+	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
+	closeBtn.Position = UDim2.fromScale(1, 0.5)
+	closeBtn.Size = UDim2.fromOffset(36, 36)
+	closeBtn.BackgroundColor3 = Colors.CreamBorder
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 15
+	closeBtn.TextColor3 = Colors.Crimson
+	closeBtn.Text = "X"
+	closeBtn.AutoButtonColor = true
+	closeBtn.Parent = headerRow
+	addCorner(closeBtn, 9)
+
+	trackConn(closeBtn.Activated:Connect(function()
+		DialogUI.close()
+	end))
+
+	-- Scrollable content area (guarantees reachability on small mobile screens)
+	local contentScroll = Instance.new("ScrollingFrame")
+	contentScroll.Name = "ContentScroll"
+	contentScroll.LayoutOrder = 2
+	contentScroll.Size = UDim2.new(1, 0, 1, -44)
+	contentScroll.BackgroundTransparency = 1
+	contentScroll.BorderSizePixel = 0
+	contentScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	contentScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	contentScroll.ScrollBarThickness = 5
+	contentScroll.ScrollBarImageColor3 = Colors.CreamBorder
+	contentScroll.Parent = box
+	dialogContentScroll = contentScroll
+
+	local contentLayout = Instance.new("UIListLayout")
+	contentLayout.FillDirection = Enum.FillDirection.Vertical
+	contentLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	contentLayout.Padding = UDim.new(0, 8)
+	contentLayout.Parent = contentScroll
+
+	-- Wrapped Indonesian dialog text
+	local textLabel = Instance.new("TextLabel")
+	textLabel.Name = "DialogText"
+	textLabel.LayoutOrder = 1
+	textLabel.Size = UDim2.new(1, 0, 0, 0)
+	textLabel.AutomaticSize = Enum.AutomaticSize.Y
+	textLabel.BackgroundTransparency = 1
+	textLabel.Font = Enum.Font.Gotham
+	textLabel.TextSize = 14
+	textLabel.LineHeight = 1.2
+	textLabel.TextColor3 = Colors.SlateText
+	textLabel.TextWrapped = true
+	textLabel.TextXAlignment = Enum.TextXAlignment.Left
+	textLabel.TextYAlignment = Enum.TextYAlignment.Top
+	textLabel.Text = ""
+	textLabel.Parent = contentScroll
+	bodyTextLabel = textLabel
+
+	-- Dynamic choice buttons container
+	local choices = Instance.new("Frame")
+	choices.Name = "ChoicesContainer"
+	choices.LayoutOrder = 2
+	choices.Size = UDim2.new(1, 0, 0, 0)
+	choices.AutomaticSize = Enum.AutomaticSize.Y
+	choices.BackgroundTransparency = 1
+	choices.Parent = contentScroll
+	choicesContainer = choices
+
+	local choicesLayout = Instance.new("UIListLayout")
+	choicesLayout.FillDirection = Enum.FillDirection.Vertical
+	choicesLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	choicesLayout.Padding = UDim.new(0, 6)
+	choicesLayout.Parent = choices
+
+	trackConn(UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
+		if not processed and isOpen and input.KeyCode == Enum.KeyCode.Escape then
+			DialogUI.close()
+		end
+	end))
+
+	gui.Destroying:Connect(function()
+		clearAllConnections()
+		screenGui = nil
+		dialogBox = nil
+		speakerLabel = nil
+		greetingBadge = nil
+		greetingLabel = nil
+		bodyTextLabel = nil
+		choicesContainer = nil
+		dialogContentScroll = nil
+		rewardToast = nil
+		rewardToastLabel = nil
+		currentNode = nil
+		initialized = false
+		isOpen = false
+		isBusy = false
+	end)
+
+	return gui
+end
+
+function DialogUI.open(npcId: string): ()
+	if type(npcId) ~= "string" or npcId == "" then
+		return
+	end
+	if screenGui == nil or screenGui.Parent == nil then
+		return
+	end
+	if remotesRef == nil or remotesRef.DialogStart == nil then
+		showRewardToast("Layanan dialog belum tersedia.")
+		return
+	end
+	if isBusy then
+		return
+	end
+
+	isBusy = true
+	local ok, res = pcall(function()
+		return remotesRef.DialogStart:InvokeServer(npcId)
+	end)
+	isBusy = false
+
+	if screenGui == nil or screenGui.Parent == nil then
+		return
+	end
+
+	if not ok or type(res) ~= "table" or res.ok ~= true or type(res.node) ~= "table" then
+		local msg = if type(res) == "table" and type(res.message) == "string" and res.message ~= ""
+			then res.message
+			else "Dialog NPC tidak tersedia saat ini."
+		showRewardToast(msg)
+		return
+	end
+
+	fireSfx("dialog_blip")
+	renderNode(res.node :: Types.DialogNode)
+end
+
+function DialogUI.close(): ()
+	isOpen = false
+	currentNode = nil
+	if dialogContentScroll ~= nil then
+		dialogContentScroll.CanvasPosition = Vector2.zero
+	end
+
+	clearChoices()
+	if dialogBox ~= nil then
+		dialogBox.Visible = false
+	end
+end
+
+function DialogUI.init(remotes: any, opts: any?): ()
+	if initialized and screenGui ~= nil and screenGui.Parent ~= nil then
+		return
+	end
+	remotesRef = remotes
+	if type(opts) == "table" then
+		onUiHintRef = if type(opts.onUiHint) == "function" then opts.onUiHint else nil
+		onSfxRef = if type(opts.onSfx) == "function" then opts.onSfx else nil
+	else
+		onUiHintRef = nil
+		onSfxRef = nil
+	end
+
+	initialized = true
+	screenGui = buildGui()
+end
+
+return DialogUI

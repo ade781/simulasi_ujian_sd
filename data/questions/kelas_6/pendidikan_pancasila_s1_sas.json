@@ -20,6 +20,7 @@
     {
       "id": "k6_ppkn_s1_sas_001",
       "topic": "Keterkaitan Nilai-nilai Pancasila",
+      "difficulty": "medium",
       "prompt": "Hubungan yang tepat antara sila ketiga dan sila keempat Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ppkn_s1_sas_002",
       "topic": "Keterkaitan Nilai-nilai Pancasila",
+      "difficulty": "hard",
       "prompt": "Rani menyisihkan uang jajannya untuk menyumbang korban banjir karena ia yakin Tuhan menyukai orang yang suka menolong. Perilaku Rani memadukan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ppkn_s1_sas_003",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "hard",
       "prompt": "Peraturan sekolah yang melarang perundungan dibuat agar seluruh siswa merasa aman. Hal ini sejalan dengan fungsi Pancasila sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ppkn_s1_sas_004",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "medium",
       "prompt": "Sebagai ideologi bangsa, Pancasila menjadi cita-cita bersama bangsa Indonesia untuk mewujudkan masyarakat yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ppkn_s1_sas_005",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "medium",
       "prompt": "Lagu kebangsaan \"Indonesia Raya\" pertama kali diperdengarkan pada peristiwa bersejarah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ppkn_s1_sas_006",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "medium",
       "prompt": "Sila \"Kemanusiaan yang adil dan beradab\" mengajak kita untuk memperlakukan setiap manusia sesuai dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ppkn_s1_sas_007",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "easy",
       "prompt": "Semboyan \"Bhinneka Tunggal Ika\" yang dicengkeram oleh burung Garuda Pancasila diambil dari kitab ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ppkn_s1_sas_008",
       "topic": "Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi",
+      "difficulty": "easy",
       "prompt": "Tanggal 1 Oktober diperingati bangsa Indonesia sebagai Hari ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ppkn_s1_sas_009",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Aturan atau kaidah yang berlaku dalam masyarakat dan bersumber dari wahyu Tuhan disebut norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ppkn_s1_sas_010",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Sanksi bagi pelanggar norma kesusilaan biasanya berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ppkn_s1_sas_011",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Membungkukkan badan sedikit dan mengucapkan \"permisi\" atau \"ndherek langkung\" saat melewati orang tua di jalan termasuk norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ppkn_s1_sas_012",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Norma yang memiliki sifat paling tegas, memaksa, dan sanksi nyata dari lembaga negara adalah norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ppkn_s1_sas_013",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Pengendara sepeda motor wajib memakai helm SNI dan mematuhi lampu lalu lintas. Contoh tersebut merupakan pelaksanaan norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ppkn_s1_sas_014",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Sesuatu yang harus kita lakukan dengan penuh tanggung jawab disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ppkn_s1_sas_015",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang termasuk hak seorang anak di lingkungan rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ppkn_s1_sas_016",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "hard",
       "prompt": "Agar kehidupan berjalan seimbang dan tertib, pelaksanaan hak dan kewajiban sebaiknya dilakukan secara ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ppkn_s1_sas_017",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Contoh kewajiban siswa di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ppkn_s1_sas_018",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Menurut Konvensi Hak Anak, salah satu hak anak di sekolah adalah hak perlindungan dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ppkn_s1_sas_019",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Pasal dalam UUD NRI Tahun 1945 yang menyatakan bahwa setiap warga negara berhak mendapat pendidikan adalah pasal ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ppkn_s1_sas_020",
       "topic": "Norma, Hak, dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Manfaat utama mematuhi norma yang berlaku di masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ppkn_s1_sas_021",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "medium",
       "prompt": "Musyawarah dilakukan dengan tujuan utama untuk mencapai ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ppkn_s1_sas_022",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Jika dalam musyawarah belum tercapai mufakat meskipun sudah berdiskusi panjang, cara demokratis berikutnya yang dapat ditempuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ppkn_s1_sas_023",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "medium",
       "prompt": "Sikap yang harus dijaga ketika teman sedang menyampaikan pendapat dalam rapat kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ppkn_s1_sas_024",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Prinsip musyawarah yang sesuai dengan nilai Pancasila adalah keputusan yang diambil harus dapat dipertanggungjawabkan secara moral kepada ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ppkn_s1_sas_025",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Berikut ini yang bukan merupakan contoh kegiatan musyawarah di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ppkn_s1_sas_026",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Di dalam musyawarah keluarga, setiap anggota keluarga berhak menyampaikan pendapat. Hal ini menunjukkan bahwa musyawarah menjunjung tinggi nilai ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ppkn_s1_sas_027",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Saat ingin mengusulkan ide dalam diskusi kelas, sebaiknya kita menyampaikan pendapat dengan bahasa yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ppkn_s1_sas_028",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "hard",
       "prompt": "Perhatikan langkah berikut: (1) Menyampaikan usul, (2) Melaksanakan hasil keputusan, (3) Membuka rapat dan menjelaskan masalah, (4) Menyepakati hasil mufakat. Urutan musyawarah yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ppkn_s1_sas_029",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "easy",
       "prompt": "Kunci utama agar pelaksanaan hasil keputusan musyawarah berjalan lancar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ppkn_s1_sas_030",
       "topic": "Belajar Bermusyawarah",
+      "difficulty": "easy",
       "prompt": "Contoh sikap pemimpin musyawarah (moderator) yang bijaksana adalah ...",
       "image_ref": null,
       "image_alt": null,

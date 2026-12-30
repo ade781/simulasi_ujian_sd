@@ -20,6 +20,7 @@
     {
       "id": "k6_ipas_s2_sts_001",
       "topic": "Rotasi Bumi",
+      "difficulty": "hard",
       "prompt": "Peristiwa alam yang terjadi akibat rotasi Bumi (perputaran Bumi pada porosnya) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ipas_s2_sts_002",
       "topic": "Perbedaan Waktu di Indonesia",
+      "difficulty": "hard",
       "prompt": "Jika di Bantul (WIB) menunjukkan pukul 08.00 pagi, maka waktu di Denpasar, Bali (WITA) dan Jayapura, Papua (WIT) berturut-turut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ipas_s2_sts_003",
       "topic": "Revolusi Bumi",
+      "difficulty": "medium",
       "prompt": "Waktu yang dibutuhkan Bumi untuk melakukan satu kali revolusi mengelilingi Matahari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ipas_s2_sts_004",
       "topic": "Akibat Revolusi Bumi",
+      "difficulty": "hard",
       "prompt": "Salah satu akibat utama revolusi Bumi disertai kemiringan sumbu Bumi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ipas_s2_sts_005",
       "topic": "Tata Surya",
+      "difficulty": "medium",
       "prompt": "Pusat tata surya yang berupa bintang raksasa dan memancarkan cahaya serta panas sendiri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ipas_s2_sts_006",
       "topic": "Urutan Planet",
+      "difficulty": "hard",
       "prompt": "Urutan empat planet dalam (planet berbatu) yang terdekat dengan Matahari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ipas_s2_sts_007",
       "topic": "Ciri Planet",
+      "difficulty": "easy",
       "prompt": "Planet terbesar di dalam tata surya kita yang termasuk kelompok planet gas raksasa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ipas_s2_sts_008",
       "topic": "Ciri Planet",
+      "difficulty": "easy",
       "prompt": "Planet yang memiliki sistem cincin es dan debu yang sangat indah serta tampak jelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ipas_s2_sts_009",
       "topic": "Ciri Planet",
+      "difficulty": "easy",
       "prompt": "Planet yang dijuluki \"Planet Merah\" karena permukaannya banyak mengandung debu besi oksida adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ipas_s2_sts_010",
       "topic": "Satelit Bumi",
+      "difficulty": "easy",
       "prompt": "Bulan tampak bersinar terang di malam hari karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ipas_s2_sts_011",
       "topic": "Gerhana Matahari",
+      "difficulty": "medium",
       "prompt": "Posisi Matahari, Bulan, dan Bumi saat terjadi gerhana Matahari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ipas_s2_sts_012",
       "topic": "Gerhana Bulan",
+      "difficulty": "medium",
       "prompt": "Gerhana Bulan terjadi pada saat fase Bulan purnama ketika ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ipas_s2_sts_013",
       "topic": "Energi Tak Terbarukan",
+      "difficulty": "hard",
       "prompt": "Kelompok sumber energi fosil yang jumlahnya terbatas dan dapat habis jika digunakan terus-menerus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ipas_s2_sts_014",
       "topic": "Energi Terbarukan",
+      "difficulty": "hard",
       "prompt": "Keunggulan utama energi terbarukan (seperti energi surya, angin, dan air) dibandingkan energi fosil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ipas_s2_sts_015",
       "topic": "PLTS (Panel Surya)",
+      "difficulty": "medium",
       "prompt": "Alat pada Pembangkit Listrik Tenaga Surya (PLTS) yang berfungsi mengubah energi cahaya matahari menjadi energi listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ipas_s2_sts_016",
       "topic": "Energi Angin",
+      "difficulty": "hard",
       "prompt": "Di kawasan pesisir seperti Pantai Samas, Bantul, angin laut yang berembus kencang berpotensi dimanfaatkan sebagai sumber energi terbarukan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ipas_s2_sts_017",
       "topic": "Biogas",
+      "difficulty": "medium",
       "prompt": "Biogas merupakan salah satu energi alternatif ramah lingkungan yang dihasilkan dari pengolahan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ipas_s2_sts_018",
       "topic": "Perubahan Bentuk Energi",
+      "difficulty": "medium",
       "prompt": "Perubahan bentuk energi yang terjadi saat kipas angin listrik dinyalakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ipas_s2_sts_019",
       "topic": "Penghematan Energi",
+      "difficulty": "medium",
       "prompt": "Kebiasaan sederhana di rumah yang paling efektif menghemat energi listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ipas_s2_sts_020",
       "topic": "Gerak Semu Harian Matahari",
+      "difficulty": "medium",
       "prompt": "Matahari tampak seolah-olah bergerak dari timur ke barat setiap hari padahal Bumi yang berputar. Peristiwa tersebut dinamakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ipas_s2_sts_021",
       "topic": "Kalender Masehi dan Hijriah",
+      "difficulty": "easy",
       "prompt": "Perhitungan kalender Hijriah (Komariah) didasarkan pada pergerakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ipas_s2_sts_022",
       "topic": "Planet Terpanas",
+      "difficulty": "easy",
       "prompt": "Planet terpanas di tata surya yang dijuluki \"Bintang Fajar\" atau \"Bintang Kejora\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ipas_s2_sts_023",
       "topic": "Sabuk Asteroid",
+      "difficulty": "medium",
       "prompt": "Sabuk asteroid yang memisahkan planet dalam dan planet luar terletak di antara orbit planet ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ipas_s2_sts_024",
       "topic": "Komet",
+      "difficulty": "medium",
       "prompt": "Benda langit yang tersusun dari es dan debu serta membentuk ekor bercahaya saat mendekati Matahari disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ipas_s2_sts_025",
       "topic": "Energi Panas Bumi",
+      "difficulty": "medium",
       "prompt": "Energi alternatif yang memanfaatkan panas alami dari dalam perut bumi untuk menghasilkan listrik disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ipas_s2_sts_026",
       "topic": "PLTA",
+      "difficulty": "medium",
       "prompt": "Sumber energi utama yang memutar turbin pada Pembangkit Listrik Tenaga Air (PLTA) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ipas_s2_sts_027",
       "topic": "Planet Terjauh",
+      "difficulty": "medium",
       "prompt": "Planet yang memiliki orbit paling jauh dari Matahari sehingga membutuhkan waktu revolusi paling lama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ipas_s2_sts_028",
       "topic": "Menghemat Bahan Bakar Fosil",
+      "difficulty": "hard",
       "prompt": "Cara yang paling tepat bagi siswa yang jarak rumahnya dekat dari sekolah untuk ikut menghemat bahan bakar minyak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ipas_s2_sts_029",
       "topic": "Planet Terkecil",
+      "difficulty": "easy",
       "prompt": "Planet terkecil di tata surya yang posisinya paling dekat dengan Matahari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ipas_s2_sts_030",
       "topic": "Keistimewaan Bumi",
+      "difficulty": "hard",
       "prompt": "Faktor utama yang memungkinkan Bumi menjadi satu-satunya planet yang diketahui mendukung kehidupan manusia adalah ...",
       "image_ref": null,
       "image_alt": null,

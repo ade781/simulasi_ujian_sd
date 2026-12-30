@@ -20,6 +20,7 @@
     {
       "id": "k6_mtk_s2_sts_001",
       "topic": "Unsur Kubus",
+      "difficulty": "medium",
       "prompt": "Banyak sisi, rusuk, dan titik sudut pada sebuah bangun ruang kubus berturut-turut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_mtk_s2_sts_002",
       "topic": "Unsur Balok",
+      "difficulty": "medium",
       "prompt": "Sebuah kotak sepatu berbentuk balok. Pernyataan berikut yang benar tentang sifat-sifat balok adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_mtk_s2_sts_003",
       "topic": "Volume Kubus",
+      "difficulty": "easy",
       "prompt": "Sebuah wadah penyimpanan mainan berbentuk kubus dengan panjang rusuk 8 cm. Volume wadah tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_mtk_s2_sts_004",
       "topic": "Volume Kubus",
+      "difficulty": "medium",
       "prompt": "Panjang rusuk sebuah bak mandi berbentuk kubus adalah 10 dm. Volume air maksimal yang dapat ditampung bak tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_mtk_s2_sts_005",
       "topic": "Mencari Rusuk Kubus",
+      "difficulty": "easy",
       "prompt": "Sebuah kotak kapur berbentuk kubus memiliki volume 343 cm³. Panjang rusuk kotak kapur tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_mtk_s2_sts_006",
       "topic": "Volume Balok",
+      "difficulty": "medium",
       "prompt": "Sebuah akuarium berbentuk balok memiliki panjang 50 cm, lebar 30 cm, dan tinggi 40 cm. Volume akuarium tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_mtk_s2_sts_007",
       "topic": "Volume Balok dan Liter",
+      "difficulty": "hard",
       "prompt": "Bak air di kebun sekolah berukuran panjang 60 cm, lebar 40 cm, dan tinggi 50 cm. Jika diisi penuh, banyak air dalam bak tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_mtk_s2_sts_008",
       "topic": "Mencari Tinggi Balok",
+      "difficulty": "medium",
       "prompt": "Sebuah balok memiliki volume 480 cm³, panjang 12 cm, dan lebar 8 cm. Tinggi balok tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_mtk_s2_sts_009",
       "topic": "Luas Permukaan Kubus",
+      "difficulty": "easy",
       "prompt": "Luas permukaan sebuah dadu besar berbentuk kubus dengan panjang rusuk 5 cm adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_mtk_s2_sts_010",
       "topic": "Luas Permukaan Kubus",
+      "difficulty": "easy",
       "prompt": "Dina ingin membungkus kotak kado berbentuk kubus berusuk 12 cm dengan kertas kado. Luas minimal kertas kado yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_mtk_s2_sts_011",
       "topic": "Luas Permukaan Balok",
+      "difficulty": "medium",
       "prompt": "Sebuah kotak kardus berbentuk balok berukuran panjang 10 cm, lebar 6 cm, dan tinggi 4 cm. Luas permukaan kotak tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_mtk_s2_sts_012",
       "topic": "Luas Permukaan Balok Tanpa Tutup",
+      "difficulty": "medium",
       "prompt": "Sebuah wadah kayu berbentuk balok tanpa tutup memiliki panjang 10 cm, lebar 8 cm, dan tinggi 5 cm. Luas permukaan bagian luar wadah tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_mtk_s2_sts_013",
       "topic": "Panjang Kerangka Kubus",
+      "difficulty": "medium",
       "prompt": "Edo membuat kerangka kubus dari kawat dengan panjang rusuk 15 cm. Panjang kawat minimal yang dibutuhkan untuk satu kerangka kubus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_mtk_s2_sts_014",
       "topic": "Panjang Kerangka Balok",
+      "difficulty": "medium",
       "prompt": "Kerangka balok berukuran panjang 12 cm, lebar 8 cm, dan tinggi 5 cm dibuat dari lidi. Total panjang lidi yang diperlukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_mtk_s2_sts_015",
       "topic": "Jaring-Jaring Kubus",
+      "difficulty": "easy",
       "prompt": "Banyak persegi sama besar yang menyusun sebuah jaring-jaring kubus utuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_mtk_s2_sts_016",
       "topic": "Jaring-Jaring Kubus",
+      "difficulty": "hard",
       "prompt": "Sebuah jaring-jaring kubus berbentuk tanda tambah (+) dengan empat persegi berjajar mendatar bernomor 1, 2, 3, 4. Persegi bernomor 5 menempel di atas persegi 2 dan nomor 6 di bawah persegi 2. Jika persegi 2 menjadi alas, sisi tutup atasnya adalah persegi nomor ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_mtk_s2_sts_017",
       "topic": "Kubus Satuan",
+      "difficulty": "hard",
       "prompt": "Sebuah balok tersusun dari kubus satuan dengan ukuran panjang 4 kubus, lebar 3 kubus, dan tinggi 2 kubus. Banyak seluruh kubus satuan yang digunakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_mtk_s2_sts_018",
       "topic": "Susunan Kubus Satuan",
+      "difficulty": "hard",
       "prompt": "Sebuah tumpukan balok dari kubus satuan terdiri dari 2 lapis. Lapis bawah memiliki 6 kubus satuan (2 × 3), sedangkan lapis atas hanya memiliki 2 kubus satuan di salah satu sisi. Total kubus satuan pada tumpukan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_mtk_s2_sts_019",
       "topic": "Volume Gabungan",
+      "difficulty": "medium",
       "prompt": "Dua buah kubus identik dengan panjang rusuk 4 cm disusun berdampingan sehingga membentuk sebuah balok. Volume gabungan bangun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_mtk_s2_sts_020",
       "topic": "Volume Gabungan",
+      "difficulty": "hard",
       "prompt": "Bangun gabungan terdiri atas kubus berusuk 5 cm di atas balok berukuran 10 cm × 5 cm × 4 cm. Volume total bangun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_mtk_s2_sts_021",
       "topic": "Visualisasi Spasial",
+      "difficulty": "easy",
       "prompt": "Sebuah kubus memiliki 6 sisi. Jika dilihat lurus dari arah tepat depan (sejajar dengan satu sisi), bentuk bangun datar yang tampak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_mtk_s2_sts_022",
       "topic": "Kubus Kecil dalam Kubus Besar",
+      "difficulty": "hard",
       "prompt": "Sebuah kardus berbentuk kubus berusuk 20 cm akan diisi kotak kubus kecil berusuk 5 cm hingga penuh. Banyak kotak kecil yang muat di dalam kardus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_mtk_s2_sts_023",
       "topic": "Sistem Berpetak",
+      "difficulty": "medium",
       "prompt": "Pada bidang berpetak, kolom diberi huruf A–F (kiri ke kanan) dan baris diberi angka 1–6 (bawah ke atas). Jika perpustakaan berada di petak B2, untuk menuju kantin di petak E2, siswa harus bergerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_mtk_s2_sts_024",
       "topic": "Sistem Berpetak",
+      "difficulty": "easy",
       "prompt": "Sebuah pion berdiri di titik (2, 3) pada bidang koordinat. Jika pion digeser 4 satuan ke kanan dan 1 satuan ke bawah, posisi akhir pion adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_mtk_s2_sts_025",
       "topic": "Rute Terpendek Berpetak",
+      "difficulty": "medium",
       "prompt": "Dalam permainan peta sekolah berpetak, posisi taman berada di (1, 1) dan aula berada di (4, 3). Jika hanya boleh bergerak ke kanan atau ke atas sepanjang garis petak, banyak langkah terpendek dari taman ke aula adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_mtk_s2_sts_026",
       "topic": "Volume Air Setengah Penuh",
+      "difficulty": "hard",
       "prompt": "Sebuah bak mandi berbentuk balok memiliki panjang 100 cm, lebar 60 cm, dan tinggi 80 cm. Bak tersebut hanya terisi air setengah bagian. Volume air di dalam bak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_mtk_s2_sts_027",
       "topic": "Mencari Lebar Balok",
+      "difficulty": "hard",
       "prompt": "Volume sebuah kotak pensil berbentuk balok adalah 360 cm³. Jika panjangnya 15 cm dan tingginya 4 cm, lebar kotak pensil tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_mtk_s2_sts_028",
       "topic": "Perubahan Volume Kubus",
+      "difficulty": "hard",
       "prompt": "Jika panjang rusuk sebuah kubus diubah menjadi 2 kali lipat dari semula, maka volume kubus tersebut menjadi ... kali volume semula.",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_mtk_s2_sts_029",
       "topic": "Arah Mata Angin pada Berpetak",
+      "difficulty": "medium",
       "prompt": "Pada peta berpetak dengan arah utara di bagian atas, rumah Bima berada 2 petak di sebelah barat dari sekolah. Jika sekolah berada di petak (5, 4), posisi rumah Bima adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_mtk_s2_sts_030",
       "topic": "Luas Permukaan Kubus",
+      "difficulty": "easy",
       "prompt": "Diketahui luas permukaan sebuah kubus adalah 216 cm². Panjang rusuk kubus tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,

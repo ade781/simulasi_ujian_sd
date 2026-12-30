@@ -20,6 +20,7 @@
     {
       "id": "k4_bind_s1_sts_001",
       "topic": "Kalimat Transitif",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang termasuk kalimat transitif (memerlukan objek) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bind_s1_sts_002",
       "topic": "Kalimat Intransitif",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Nadia tidur dengan nyenyak\" termasuk kalimat intransitif karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bind_s1_sts_003",
       "topic": "Makna Kosakata",
+      "difficulty": "medium",
       "prompt": "Orang yang memiliki rasa takut berlebihan terhadap ketinggian atau tempat sempit disebut mengalami ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bind_s1_sts_004",
       "topic": "Homonim",
+      "difficulty": "hard",
       "prompt": "Perhatikan dua kalimat berikut!\n1) Paman memanen padi di sawah sampai bisa membeli motor baru.\n2) Ular kobra memiliki bisa yang sangat berbahaya.\n\nKata \"bisa\" pada kedua kalimat tersebut merupakan contoh ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bind_s1_sts_005",
       "topic": "Awalan me- dan Peluluhan",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"sapu\" jika diberi awalan \"me-\" akan berubah menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bind_s1_sts_006",
       "topic": "Awalan me- dan Peluluhan",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"potong\" jika diberi awalan \"me-\" menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bind_s1_sts_007",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "medium",
       "prompt": "Kata hubung (konjungsi) yang tepat untuk menggabungkan dua kalimat \"Dito ingin bermain bola.\" dan \"Hujan turun sangat deras.\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bind_s1_sts_008",
       "topic": "Ide Pokok Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Gerabah Kasongan di Bantul terkenal hingga mancanegara. Para perajin membuat berbagai bentuk guci, vas bunga, dan hiasan dinding dari tanah liat. Banyak wisatawan datang untuk melihat langsung proses pembuatannya sekaligus membeli oleh-oleh.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bind_s1_sts_009",
       "topic": "Menemukan Informasi Teks",
+      "difficulty": "hard",
       "prompt": "Untuk menghemat listrik di rumah, kita sebaiknya mematikan lampu saat siang hari dan mencabut pengisi daya ponsel setelah penuh. Berdasarkan kalimat tersebut, cara menghemat listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bind_s1_sts_010",
       "topic": "Tanda Baca Koma",
+      "difficulty": "medium",
       "prompt": "Penggunaan tanda koma (,) yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bind_s1_sts_011",
       "topic": "Unsur Kalimat SPOK",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Siti menyiram bunga mawar di halaman.\", kata \"bunga mawar\" berfungsi sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bind_s1_sts_012",
       "topic": "Awalan me- dan Peluluhan",
+      "difficulty": "medium",
       "prompt": "Penulisan kata berimbuhan me- yang benar dari kata dasar \"tulis\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bind_s1_sts_013",
       "topic": "Awalan me- Tanpa Luluh",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"kritik\" jika diberi awalan me- akan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bind_s1_sts_014",
       "topic": "Homonim",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Kakak menyantap apel merah saat apel pagi di halaman sekolah.\" mengandung kata homonim \"apel\" yang bermakna ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bind_s1_sts_015",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan huruf kapital yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bind_s1_sts_016",
       "topic": "Mencari Kata di Kamus",
+      "difficulty": "easy",
       "prompt": "Jika kamu ingin mencari arti kata \"berlarian\" di dalam KBBI, kata dasar yang harus dicari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bind_s1_sts_017",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Kamu boleh memilih membaca buku cerita ... menggambar pemandangan.\" paling tepat dilengkapi dengan konjungsi ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bind_s1_sts_018",
       "topic": "Makna Imbuhan ber-",
+      "difficulty": "easy",
       "prompt": "Kata \"bersepeda\" pada kalimat \"Beni pergi bersepeda ke taman.\" memiliki makna ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bind_s1_sts_019",
       "topic": "Teks Deskripsi",
+      "difficulty": "hard",
       "prompt": "Paragraf yang menggambarkan suatu benda, tempat, atau suasana secara rinci sehingga pembaca seolah-olah melihat atau merasakannya sendiri disebut paragraf ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bind_s1_sts_020",
       "topic": "Tanda Petik pada Dialog",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat langsung yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bind_s1_sts_021",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Persamaan kata (sinonim) dari kata \"ramah\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bind_s1_sts_022",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Lawan kata (antonim) dari kata \"hemat\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bind_s1_sts_023",
       "topic": "Kalimat Intransitif",
+      "difficulty": "medium",
       "prompt": "Manakah di antara kalimat berikut yang TIDAK memiliki objek?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bind_s1_sts_024",
       "topic": "Menentukan Amanat Cerita",
+      "difficulty": "hard",
       "prompt": "Meski awalnya takut berbicara di depan kelas, Tika terus berlatih setiap sore bersama kakaknya hingga akhirnya lancar berpidato. Pesan yang dapat diambil dari cerita Tika adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bind_s1_sts_025",
       "topic": "Ide Pendukung",
+      "difficulty": "hard",
       "prompt": "Kalimat utama: \"Hutan mangrove di Baros bermanfaat bagi lingkungan pantai.\" Kalimat pendukung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,

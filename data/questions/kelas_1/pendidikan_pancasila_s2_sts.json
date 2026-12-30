@@ -20,6 +20,7 @@
     {
       "id": "k1_ppkn_s2_sts_001",
       "topic": "Bhinneka Tunggal Ika",
+      "difficulty": "easy",
       "prompt": "Semboyan negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ppkn_s2_sts_002",
       "topic": "Keberagaman di Rumah",
+      "difficulty": "hard",
       "prompt": "Kakak suka makan buah pisang dan adik suka makan jeruk. Sikap mereka sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ppkn_s2_sts_003",
       "topic": "Peran Anggota Keluarga",
+      "difficulty": "hard",
       "prompt": "Jika melihat ibu sedang kelelahan menyapu rumah, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ppkn_s2_sts_004",
       "topic": "Menyayangi Saudara",
+      "difficulty": "hard",
       "prompt": "Sikap seorang kakak terhadap adiknya yang lebih kecil seharusnya ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ppkn_s2_sts_005",
       "topic": "Keberagaman Teman",
+      "difficulty": "medium",
       "prompt": "Di sekolah ada teman laki-laki dan perempuan. Kita harus berteman dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ppkn_s2_sts_006",
       "topic": "Batas Lingkungan Rumah",
+      "difficulty": "easy",
       "prompt": "Bagian rumah yang digunakan untuk menerima tamu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ppkn_s2_sts_007",
       "topic": "Lingkungan Rumah",
+      "difficulty": "easy",
       "prompt": "Tempat yang digunakan ibu untuk memasak makanan di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ppkn_s2_sts_008",
       "topic": "Menjaga Kebersihan Rumah",
+      "difficulty": "easy",
       "prompt": "Alat yang digunakan untuk membersihkan lantai dari debu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ppkn_s2_sts_009",
       "topic": "Hidup Rukun dengan Tetangga",
+      "difficulty": "easy",
       "prompt": "Orang yang rumahnya tinggal di dekat rumah kita disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ppkn_s2_sts_010",
       "topic": "Hidup Rukun dengan Tetangga",
+      "difficulty": "medium",
       "prompt": "Contoh sikap rukun dengan tetangga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ppkn_s2_sts_011",
       "topic": "Bekerja Sama",
+      "difficulty": "medium",
       "prompt": "Jika kerja bakti membersihkan selokan dilakukan bersama-sama, pekerjaan akan terasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ppkn_s2_sts_012",
       "topic": "Lingkungan Sekolah",
+      "difficulty": "medium",
       "prompt": "Ruangan di sekolah tempat siswa meminjam dan membaca buku cerita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ppkn_s2_sts_013",
       "topic": "Menjaga Fasilitas Sekolah",
+      "difficulty": "medium",
       "prompt": "Buku yang dipinjam dari perpustakaan sekolah harus dijaga agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ppkn_s2_sts_014",
       "topic": "Aturan di Perpustakaan",
+      "difficulty": "easy",
       "prompt": "Saat membaca buku di perpustakaan, kita tidak boleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ppkn_s2_sts_015",
       "topic": "Keberagaman Budaya",
+      "difficulty": "medium",
       "prompt": "Pakaian tradisional khas Yogyakarta dan Bantul untuk acara adat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ppkn_s2_sts_016",
       "topic": "Cinta Tanah Air",
+      "difficulty": "easy",
       "prompt": "Kita harus bangga menggunakan produk buatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ppkn_s2_sts_017",
       "topic": "Kerja Sama di Rumah",
+      "difficulty": "medium",
       "prompt": "Ayah sedang mencuci sepeda motor di halaman. Sikap baik yang bisa kita lakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ppkn_s2_sts_018",
       "topic": "Batas Lingkungan Rumah",
+      "difficulty": "medium",
       "prompt": "Alamat rumah kita perlu diketahui dan dihafalkan agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ppkn_s2_sts_019",
       "topic": "Lingkungan Sehat",
+      "difficulty": "hard",
       "prompt": "Agar rumah menjadi sejuk dan banyak udara segar, kita sebaiknya membuka ... di pagi hari.",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ppkn_s2_sts_020",
       "topic": "Lingkungan Sehat",
+      "difficulty": "medium",
       "prompt": "Ciri-ciri lingkungan sekolah yang sehat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ppkn_s2_sts_021",
       "topic": "Menghargai Perbedaan",
+      "difficulty": "hard",
       "prompt": "Teman kita berbicara dengan logat daerah yang berbeda. Kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ppkn_s2_sts_022",
       "topic": "Tanggung Jawab",
+      "difficulty": "hard",
       "prompt": "Jika kita tidak sengaja memecahkan gelas di dapur, kita harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ppkn_s2_sts_023",
       "topic": "Penerapan Sila ke-1",
+      "difficulty": "hard",
       "prompt": "Bersyukur kepada Tuhan karena memiliki tubuh yang sehat sesuai dengan sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ppkn_s2_sts_024",
       "topic": "Menjaga Tanaman",
+      "difficulty": "medium",
       "prompt": "Agar bunga di taman sekolah tidak layu, kita harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ppkn_s2_sts_025",
       "topic": "Kerja Sama",
+      "difficulty": "medium",
       "prompt": "Saling membantu saat ada tetangga yang membutuhkan adalah contoh sikap ...",
       "image_ref": null,
       "image_alt": null,

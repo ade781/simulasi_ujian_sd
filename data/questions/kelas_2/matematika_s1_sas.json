@@ -20,6 +20,7 @@
     {
       "id": "k2_mtk_s1_sas_001",
       "topic": "Membaca Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan untuk 76 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_mtk_s1_sas_002",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Bilangan yang angka puluhannya 6 dan angka satuannya 0 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_mtk_s1_sas_003",
       "topic": "Penjumlahan Menyimpan",
+      "difficulty": "medium",
       "prompt": "Hasil dari 27 + 15 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_mtk_s1_sas_004",
       "topic": "Penjumlahan Menyimpan",
+      "difficulty": "medium",
       "prompt": "Hasil dari 38 + 26 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_mtk_s1_sas_005",
       "topic": "Pengurangan Meminjam",
+      "difficulty": "medium",
       "prompt": "Hasil dari 42 - 17 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_mtk_s1_sas_006",
       "topic": "Pengurangan Meminjam",
+      "difficulty": "medium",
       "prompt": "Hasil dari 63 - 28 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_mtk_s1_sas_007",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Raka memiliki 36 kelereng. Paman memberinya 18 kelereng lagi. Banyak kelereng Raka sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_mtk_s1_sas_008",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Sebuah kotak berisi 50 pensil warna. Sebanyak 16 pensil warna sudah dipakai. Sisa pensil di kotak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_mtk_s1_sas_009",
       "topic": "Penjumlahan Tiga Bilangan",
+      "difficulty": "medium",
       "prompt": "Hasil dari 12 + 8 + 15 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_mtk_s1_sas_010",
       "topic": "Operasi Campuran Sederhana",
+      "difficulty": "hard",
       "prompt": "Hasil dari 30 - 12 + 9 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_mtk_s1_sas_011",
       "topic": "Pengukuran Panjang",
+      "difficulty": "medium",
       "prompt": "Alat yang paling tepat digunakan untuk mengukur panjang buku tulis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_mtk_s1_sas_012",
       "topic": "Satuan Panjang",
+      "difficulty": "medium",
       "prompt": "Singkatan dari satuan panjang sentimeter adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_mtk_s1_sas_013",
       "topic": "Satuan Panjang",
+      "difficulty": "medium",
       "prompt": "Panjang 1 meter sama dengan ... sentimeter.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_mtk_s1_sas_014",
       "topic": "Membandingkan Panjang",
+      "difficulty": "hard",
       "prompt": "Pita merah panjangnya 35 cm. Pita biru panjangnya 48 cm. Selisih panjang kedua pita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_mtk_s1_sas_015",
       "topic": "Menjumlahkan Panjang",
+      "difficulty": "hard",
       "prompt": "Tongkat A panjangnya 24 cm dan tongkat B panjangnya 19 cm. Panjang kedua tongkat jika disambung adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -269,12 +284,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "24 cm + 19 cm = 43 cm.",
+      "explanation": "Jika kedua tongkat disambung, panjangnya dijumlahkan: 24 cm + 19 cm = 43 cm.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 1 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s1_sas_016",
       "topic": "Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_mtk_s1_sas_017",
       "topic": "Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Permukaan uang logam dan roda sepeda berbentuk bangun datar ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_mtk_s1_sas_018",
       "topic": "Sisi dan Sudut",
+      "difficulty": "easy",
       "prompt": "Banyak sisi pada bangun persegi panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_mtk_s1_sas_019",
       "topic": "Ciri Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang semua 4 sisinya sama panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_mtk_s1_sas_020",
       "topic": "Ciri Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Papan tulis di kelas biasanya berbentuk bangun datar ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_mtk_s1_sas_021",
       "topic": "Pola Gambar",
+      "difficulty": "medium",
       "prompt": "Perhatikan pola bangun: Lingkaran, Segitiga, Lingkaran, Segitiga, Lingkaran, ... Bangun selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_mtk_s1_sas_022",
       "topic": "Segi Banyak",
+      "difficulty": "easy",
       "prompt": "Bangun datar yang mempunyai 5 sisi disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_mtk_s1_sas_023",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "easy",
       "prompt": "Di antara bilangan berikut, manakah yang nilainya paling besar?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_mtk_s1_sas_024",
       "topic": "Soal Cerita Campuran",
+      "difficulty": "hard",
       "prompt": "Di dalam keranjang ada 25 jeruk. Ibu menambah 15 jeruk lagi, lalu dimakan adik 7 jeruk. Sisa jeruk di keranjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_mtk_s1_sas_025",
       "topic": "Penjumlahan Puluhan",
+      "difficulty": "medium",
       "prompt": "Bilangan yang tepat untuk mengisi ... + 25 = 60 adalah ...",
       "image_ref": null,
       "image_alt": null,

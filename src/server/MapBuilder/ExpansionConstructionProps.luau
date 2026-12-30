@@ -702,8 +702,47 @@ local function buildHazardTapeSpan(
 	end
 end
 
+local DEFAULT_GANG_Z_SOUTH = 95.5
+local DEFAULT_GANG_Z_NORTH = 55.0
+local DEFAULT_GANG_EAST_SOUTH = 63.4
+local DEFAULT_GANG_EAST_NORTH = 66.65
+local DEFAULT_WEST_FENCE_OFFSET = 0.60
+
+type WestEdge = {
+	gangZSouth: number,
+	gangZNorth: number,
+	gangEastSouth: number,
+	gangEastNorth: number,
+	westFenceOffset: number,
+	sideGapZ1: number,
+	sideGapZ2: number,
+}
+
+local function makeWestEdge(ctx: any): WestEdge
+	local lot = ctx and ctx.lot
+	return {
+		gangZSouth = (lot and lot.gangZSouth) or DEFAULT_GANG_Z_SOUTH,
+		gangZNorth = (lot and lot.gangZNorth) or DEFAULT_GANG_Z_NORTH,
+		gangEastSouth = (lot and lot.gangEastSouth) or DEFAULT_GANG_EAST_SOUTH,
+		gangEastNorth = (lot and lot.gangEastNorth) or DEFAULT_GANG_EAST_NORTH,
+		westFenceOffset = (lot and lot.westFenceOffset) or DEFAULT_WEST_FENCE_OFFSET,
+		sideGapZ1 = (lot and lot.sideGapZ1) or 76.2,
+		sideGapZ2 = (lot and lot.sideGapZ2) or 78.4,
+	}
+end
+
+local function gangEastX(edge: WestEdge, z: number): number
+	local t = (edge.gangZSouth - z) / (edge.gangZSouth - edge.gangZNorth)
+	return edge.gangEastSouth + (edge.gangEastNorth - edge.gangEastSouth) * t
+end
+
 -- Traffic cones & yellow-black hazard tape along South (Jl. Samas Kretek) & West (Gang Masjid)
-local function buildPerimeterSafety(parent: Instance, S: number, baseY: number): ()
+local function buildPerimeterSafety(
+	parent: Instance,
+	S: number,
+	baseY: number,
+	edge: WestEdge
+): ()
 	local model = Instance.new("Model")
 	model.Name = "PerimeterSafety"
 	model.Parent = parent
@@ -725,134 +764,132 @@ local function buildPerimeterSafety(parent: Instance, S: number, baseY: number):
 		)
 	end
 
-	-- West edge along Gang Masjid, leaving gap at Z = 82.0..84.4 for the plank bridge
-	local westX = 64.45
-	local westZs = { 73.5, 79.5, 86.5, 92.5 }
+	-- Diagonal west edge inside zinc fence, leaving gap for side gate & plank bridge (76.2..78.4)
+	local westOffset = edge.westFenceOffset + 0.30
+	local westZs = { 71.0, 75.6, 80.5, 92.5 }
+	local westPts: { Vector3 } = {}
 	for i, z in ipairs(westZs) do
-		buildCone(model, "Cone_W_" .. tostring(i), S, westX, z, baseY)
+		local x = gangEastX(edge, z) + westOffset
+		buildCone(model, "Cone_W_" .. tostring(i), S, x, z, baseY)
+		table.insert(westPts, Vector3.new(x, tapeY, z))
 	end
-	buildHazardTapeSpan(
-		model,
-		"HazardTape_W1",
-		S,
-		Vector3.new(westX, tapeY, westZs[1]),
-		Vector3.new(westX, tapeY, westZs[2]),
-		2
-	)
-	buildHazardTapeSpan(
-		model,
-		"HazardTape_W2",
-		S,
-		Vector3.new(westX, tapeY, westZs[3]),
-		Vector3.new(westX, tapeY, westZs[4]),
-		2
-	)
+	buildHazardTapeSpan(model, "HazardTape_W1", S, westPts[1], westPts[2], 2)
+	buildHazardTapeSpan(model, "HazardTape_W2", S, westPts[3], westPts[4], 2)
 end
 
--- West drainage ditch (SL1: X = 63.4..64.0, Z = 71.8..95.5) + temporary concrete plank bridge
-local function buildWestDitchAndBridge(parent: Instance, S: number, baseY: number): ()
+-- West drainage ditch (SL1 parallel to Gang Masjid) + temporary concrete plank bridge at side gap
+local function buildWestDitchAndBridge(
+	parent: Instance,
+	S: number,
+	baseY: number,
+	edge: WestEdge
+): ()
 	local model = Instance.new("Model")
 	model.Name = "WestDrainageDitch"
 	model.Parent = parent
 
-	local xMin, xMax = 63.4, 64.0
+	-- Ditch sits strictly between gang_masjid east edge (+0.08) and fence outer post (+0.54)
+	local ditchOffset = 0.28
+	local ditchW = 0.40
+	local wallT = 0.05
 	local zMin, zMax = 71.8, 95.5
 	local ditchFloorY = 0.02
 
-	makeBoxM(
+	local p1 = Vector3.new(gangEastX(edge, zMin) + ditchOffset, 0, zMin)
+	local p2 = Vector3.new(gangEastX(edge, zMax) + ditchOffset, 0, zMax)
+	local ditchLen = (p2 - p1).Magnitude
+	local mid = (p1 + p2) / 2
+	local baseCf = CFrame.lookAt(
+		Vector3.new(mid.X * S, 0, mid.Z * S),
+		Vector3.new(p1.X * S, 0, p1.Z * S)
+	)
+	local wallOff = (ditchW - wallT) / 2
+	local wallH = baseY - ditchFloorY + 0.06
+
+	makePart(
 		model,
 		"DitchFloor",
-		S,
-		xMin,
-		zMin,
-		xMax,
-		zMax,
-		ditchFloorY,
-		0.08,
+		Vector3.new(ditchW * S, 0.08 * S, ditchLen * S),
+		baseCf * CFrame.new(0, (ditchFloorY + 0.04) * S, 0),
 		COLORS.DitchConcrete,
 		Enum.Material.Concrete,
 		true,
 		false
 	)
-	makeBoxM(
+	makePart(
 		model,
 		"DitchWallWest",
-		S,
-		xMin - 0.08,
-		zMin,
-		xMin + 0.04,
-		zMax,
-		ditchFloorY,
-		baseY - ditchFloorY + 0.06,
+		Vector3.new(wallT * S, wallH * S, ditchLen * S),
+		baseCf * CFrame.new(-wallOff * S, (ditchFloorY + wallH / 2) * S, 0),
 		COLORS.DitchConcrete,
 		Enum.Material.Concrete,
 		true,
 		false
 	)
-	makeBoxM(
+	makePart(
 		model,
 		"DitchWallEast",
-		S,
-		xMax - 0.04,
-		zMin,
-		xMax + 0.08,
-		zMax,
-		ditchFloorY,
-		baseY - ditchFloorY + 0.06,
+		Vector3.new(wallT * S, wallH * S, ditchLen * S),
+		baseCf * CFrame.new(wallOff * S, (ditchFloorY + wallH / 2) * S, 0),
 		COLORS.DitchConcrete,
 		Enum.Material.Concrete,
 		true,
 		false
 	)
-	makeBoxM(
+	makePart(
 		model,
 		"DitchWater",
-		S,
-		xMin + 0.04,
-		zMin + 0.05,
-		xMax - 0.04,
-		zMax - 0.05,
-		ditchFloorY + 0.08,
-		0.12,
+		Vector3.new((ditchW - wallT * 2) * S, 0.12 * S, math.max(0.1, ditchLen - 0.1) * S),
+		baseCf * CFrame.new(0, (ditchFloorY + 0.14) * S, 0),
 		COLORS.DitchWater,
 		Enum.Material.Water,
 		false,
 		false
 	)
 
-	-- Temporary concrete plank bridge crossing into side gate from Gang Masjid
-	local bridgeZ1 = 82.0
-	local plankW = 0.72
+	-- Temporary concrete plank bridge aligned inside west fence side gap (76.2..78.4)
+	local bridgeZ1 = edge.sideGapZ1
+	local bridgeZ2 = edge.sideGapZ2
+	local plankCount = 3
 	local plankGap = 0.08
-	for i = 0, 2 do
-		local pz1 = bridgeZ1 + i * (plankW + plankGap)
-		makeBoxM(
+	local plankW = ((bridgeZ2 - bridgeZ1) - (plankCount - 1) * plankGap) / plankCount
+	local spanM = 0.90 -- From gang east edge (-0.11) over ditch through fence gap (+0.79)
+	local spanCenterOff = -0.11 + spanM / 2
+	local dir = (p2 - p1).Unit
+	local right = Vector3.new(-dir.Z, 0, dir.X) -- Points east perpendicular to gang edge
+	if right.X < 0 then
+		right = -right
+	end
+
+	for i = 0, plankCount - 1 do
+		local pz = bridgeZ1 + plankW / 2 + i * (plankW + plankGap)
+		local origin = Vector3.new(gangEastX(edge, pz), 0, pz) + right * spanCenterOff
+		local cf = CFrame.lookAt(
+			Vector3.new(origin.X * S, (baseY + 0.10) * S, origin.Z * S),
+			Vector3.new((origin.X + dir.X) * S, (baseY + 0.10) * S, (origin.Z + dir.Z) * S)
+		)
+		makePart(
 			model,
 			"BridgePlank_" .. tostring(i + 1),
-			S,
-			62.85,
-			pz1,
-			64.55,
-			pz1 + plankW,
-			baseY + 0.04,
-			0.12,
+			Vector3.new(spanM * S, 0.12 * S, plankW * S),
+			cf,
 			COLORS.BridgeConcrete,
 			Enum.Material.Concrete,
 			true,
 			true
 		)
 	end
-	for i, bz in ipairs({ bridgeZ1, bridgeZ1 + 3 * plankW + 2 * plankGap - 0.12 }) do
-		makeBoxM(
+	for i, bz in ipairs({ bridgeZ1 + 0.06, bridgeZ2 - 0.06 }) do
+		local origin = Vector3.new(gangEastX(edge, bz), 0, bz) + right * spanCenterOff
+		local cf = CFrame.lookAt(
+			Vector3.new(origin.X * S, (baseY + 0.20) * S, origin.Z * S),
+			Vector3.new((origin.X + dir.X) * S, (baseY + 0.20) * S, (origin.Z + dir.Z) * S)
+		)
+		makePart(
 			model,
 			"BridgeCurb_" .. tostring(i),
-			S,
-			62.9,
-			bz,
-			64.5,
-			bz + 0.12,
-			baseY + 0.16,
-			0.08,
+			Vector3.new((spanM - 0.04) * S, 0.08 * S, 0.12 * S),
+			cf,
 			COLORS.PalletWood,
 			Enum.Material.Wood,
 			false,
@@ -980,8 +1017,9 @@ function ExpansionConstructionProps.build(parent: Instance, ctx: any): Model
 	buildCementStack(root, S, baseY)
 	buildWheelbarrow(root, S, baseY)
 	buildConcreteMixer(root, S, baseY)
-	buildPerimeterSafety(root, S, baseY)
-	buildWestDitchAndBridge(root, S, baseY)
+	local westEdge = makeWestEdge(ctx)
+	buildPerimeterSafety(root, S, baseY, westEdge)
+	buildWestDitchAndBridge(root, S, baseY, westEdge)
 	buildFloodlightPole(root, S, baseY)
 
 	return root

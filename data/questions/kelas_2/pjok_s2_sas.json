@@ -20,6 +20,7 @@
     {
       "id": "k2_pjok_s2_sas_001",
       "topic": "Senam Irama",
+      "difficulty": "medium",
       "prompt": "Senam yang dilakukan sambil mengikuti hitungan atau iringan musik disebut senam ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_pjok_s2_sas_002",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Alas yang empuk digunakan saat melakukan senam lantai agar tubuh aman disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_pjok_s2_sas_003",
       "topic": "Keseimbangan",
+      "difficulty": "easy",
       "prompt": "Berjalan pelan di atas garis lurus atau papan titian melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_pjok_s2_sas_004",
       "topic": "Keselamatan di Air",
+      "difficulty": "medium",
       "prompt": "Bagi anak yang belum mahir berenang, alat bantu yang aman dipakai di kolam renang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_pjok_s2_sas_005",
       "topic": "Keselamatan di Air",
+      "difficulty": "medium",
       "prompt": "Saat bermain atau belajar di kolam renang, kita harus mematuhi peraturan yaitu tidak boleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_pjok_s2_sas_006",
       "topic": "Keselamatan di Air",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berenang di kolam, kita sebaiknya segera ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_pjok_s2_sas_007",
       "topic": "Gerak Dasar Renang",
+      "difficulty": "medium",
       "prompt": "Saat berlatih gerak kaki di pinggir kolam renang, kaki digerakkan naik turun secara bergantian di dalam ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_pjok_s2_sas_008",
       "topic": "Kerja Sama Tim",
+      "difficulty": "medium",
       "prompt": "Permainan estafet bola dilakukan bersama teman secara berkelompok untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_pjok_s2_sas_009",
       "topic": "Gerak Memantulkan Bola",
+      "difficulty": "medium",
       "prompt": "Memantulkan bola besar ke lantai dengan tangan sambil berjalan adalah gerak dasar dalam permainan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_pjok_s2_sas_010",
       "topic": "Gerak Berayun",
+      "difficulty": "hard",
       "prompt": "Saat melakukan gerak bergantung sebentar di palang rendah dengan pengawasan guru, kita harus memegang palang dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_pjok_s2_sas_011",
       "topic": "Makanan Bergizi",
+      "difficulty": "hard",
       "prompt": "Makanan berikut yang termasuk makanan sehat dan bergizi untuk anak sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_pjok_s2_sas_012",
       "topic": "Memilih Jajanan",
+      "difficulty": "medium",
       "prompt": "Ciri-ciri jajanan sehat di kantin sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_pjok_s2_sas_013",
       "topic": "Kebersihan Pakaian",
+      "difficulty": "medium",
       "prompt": "Seragam sekolah yang sudah dipakai dan berkeringat sebaiknya segera ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_pjok_s2_sas_014",
       "topic": "Kebersihan Gigi",
+      "difficulty": "hard",
       "prompt": "Waktu yang paling tepat untuk menyikat gigi adalah sesudah makan dan sebelum ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_pjok_s2_sas_015",
       "topic": "Kebersihan Sekolah",
+      "difficulty": "medium",
       "prompt": "Ruang kelas yang bersih dan bebas sampah membantu kita belajar dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_pjok_s2_sas_016",
       "topic": "Lingkungan Sehat",
+      "difficulty": "hard",
       "prompt": "Jendela ruang kelas sebaiknya dibuka pada pagi hari agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_pjok_s2_sas_017",
       "topic": "Gerak Dasar Lempar",
+      "difficulty": "medium",
       "prompt": "Saat melempar bola kecil tepat ke sasaran botol, pandangan mata kita harus fokus melihat ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_pjok_s2_sas_018",
       "topic": "Gerak Katak",
+      "difficulty": "medium",
       "prompt": "Menirukan gerakan katak melompat dilakukan dengan tolakan menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_pjok_s2_sas_019",
       "topic": "Gerak Berputar",
+      "difficulty": "hard",
       "prompt": "Memutar kedua lengan ke depan dan ke belakang secara bergantian berguna untuk melenturkan persendian ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_pjok_s2_sas_020",
       "topic": "Permainan Kucing dan Tikus",
+      "difficulty": "easy",
       "prompt": "Permainan tradisional 'kucing dan tikus' banyak melatih gerakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_pjok_s2_sas_021",
       "topic": "P3K Sederhana",
+      "difficulty": "hard",
       "prompt": "Jika lutut teman lecet kecil karena jatuh saat berlari, kita sebaiknya segera mengajaknya ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_pjok_s2_sas_022",
       "topic": "Manfaat Sarapan",
+      "difficulty": "medium",
       "prompt": "Sebelum mengikuti pelajaran olahraga di pagi hari, sebaiknya kita sudah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_pjok_s2_sas_023",
       "topic": "Posisi Berdiri Tegak",
+      "difficulty": "medium",
       "prompt": "Sikap siap sempurna saat upacara bendera melatih tubuh untuk berdiri dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_pjok_s2_sas_024",
       "topic": "Waktu Olahraga",
+      "difficulty": "medium",
       "prompt": "Waktu yang nyaman dan segar untuk berolahraga di halaman sekolah adalah pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_pjok_s2_sas_025",
       "topic": "Kesehatan Tangan",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berolahraga dan menyentuh tanah atau bola, kita harus ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k6_ipas_s1_sas_001",
       "topic": "Enam Benua di Dunia",
+      "difficulty": "hard",
       "prompt": "Urutan benua dari yang terbesar hingga terkecil di antara pilihan berikut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ipas_s1_sas_002",
       "topic": "Ciri Geografis Benua",
+      "difficulty": "medium",
       "prompt": "Benua yang terkenal dengan gurun terluas di dunia (Gurun Sahara) dan sungai terpanjang (Sungai Nil) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ipas_s1_sas_003",
       "topic": "Benua Australia",
+      "difficulty": "easy",
       "prompt": "Hewan berkantung khas (endemik) yang menjadi ikon Benua Australia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ipas_s1_sas_004",
       "topic": "Globalisasi",
+      "difficulty": "hard",
       "prompt": "Contoh nyata globalisasi yang memudahkan siswa belajar dengan cepat di masa sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ipas_s1_sas_005",
       "topic": "Ekspor dan Impor",
+      "difficulty": "easy",
       "prompt": "Perajin gerabah di Kasongan, Bantul menjual produk vas bunganya kepada pembeli di Jepang dan Eropa. Kegiatan perdagangan tersebut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ipas_s1_sas_006",
       "topic": "Ekspor dan Impor",
+      "difficulty": "medium",
       "prompt": "Indonesia membeli gandum dari Australia dan mesin berteknologi tinggi dari Jerman untuk memenuhi kebutuhan dalam negeri. Kegiatan tersebut dinamakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ipas_s1_sas_007",
       "topic": "ASEAN",
+      "difficulty": "medium",
       "prompt": "Organisasi kerja sama negara-negara di kawasan Asia Tenggara yang didirikan pada 8 Agustus 1967 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ipas_s1_sas_008",
       "topic": "Tokoh Pendiri ASEAN",
+      "difficulty": "medium",
       "prompt": "Perwakilan Indonesia yang turut menandatangani Deklarasi Bangkok sebagai pendiri ASEAN adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ipas_s1_sas_009",
       "topic": "Warisan Budaya Dunia",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan warisan budaya takbenda Indonesia yang diakui oleh UNESCO adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ipas_s1_sas_010",
       "topic": "Cinta Produk Dalam Negeri",
+      "difficulty": "hard",
       "prompt": "Salah satu manfaat membeli dan menggunakan produk lokal seperti batik, gerabah, dan makanan tradisional di era globalisasi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ipas_s1_sas_011",
       "topic": "Sistem Gerak Manusia",
+      "difficulty": "medium",
       "prompt": "Sendi pelana memungkinkan gerakan dua arah (maju-mundur dan ke samping). Contoh letak sendi pelana terdapat pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ipas_s1_sas_012",
       "topic": "Sistem Gerak Manusia",
+      "difficulty": "medium",
       "prompt": "Saat lengan bawah ditekuk ke atas, otot bisep berkontraksi sedangkan otot trisep berelaksasi. Kerja kedua otot tersebut bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ipas_s1_sas_013",
       "topic": "Sejarah Kemerdekaan",
+      "difficulty": "easy",
       "prompt": "Pembacaan teks Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 dilaksanakan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ipas_s1_sas_014",
       "topic": "Adaptasi Geografis",
+      "difficulty": "hard",
       "prompt": "Masyarakat Jepang membangun gedung-gedung modern dengan struktur khusus tahan guncangan karena letak geografis Jepang berada di kawasan ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ipas_s1_sas_015",
       "topic": "Kerja Sama Antarnegara",
+      "difficulty": "medium",
       "prompt": "Contoh kerja sama Indonesia di bidang pendidikan dengan negara lain adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ipas_s1_sas_016",
       "topic": "Benua Eropa",
+      "difficulty": "medium",
       "prompt": "Benua Eropa dikenal sebagai \"Benua Biru\" dan umumnya memiliki empat musim dalam setahun, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ipas_s1_sas_017",
       "topic": "Benua Amerika",
+      "difficulty": "medium",
       "prompt": "Hutan hujan tropis terluas di dunia yang dijuluki \"paru-paru dunia\" terletak di Benua Amerika Selatan, yaitu Hutan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ipas_s1_sas_018",
       "topic": "Dampak Globalisasi",
+      "difficulty": "hard",
       "prompt": "Dampak negatif globalisasi yang perlu dihindari oleh pelajar SD adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ipas_s1_sas_019",
       "topic": "SDGs / Tujuan Pembangunan Berkelanjutan",
+      "difficulty": "hard",
       "prompt": "Salah satu tujuan bersama negara-negara dunia (SDGs) yang dapat dimulai dari lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ipas_s1_sas_020",
       "topic": "Peran Indonesia di Dunia",
+      "difficulty": "easy",
       "prompt": "Pasukan perdamaian Indonesia yang dikirim ke berbagai negara konflik di bawah naungan PBB dikenal dengan sebutan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ipas_s1_sas_021",
       "topic": "Fungsi Saraf",
+      "difficulty": "easy",
       "prompt": "Bagian otak yang berperan penting mengatur keseimbangan tubuh dan koordinasi gerak saat kita bersepeda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ipas_s1_sas_022",
       "topic": "Kelainan Sistem Gerak",
+      "difficulty": "easy",
       "prompt": "Kelainan tulang belakang yang melengkung terlalu ke depan di bagian pinggang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ipas_s1_sas_023",
       "topic": "Sistem Tanam Paksa",
+      "difficulty": "medium",
       "prompt": "Kebijakan penjajah Belanda yang mewajibkan petani menanam komoditas ekspor seperti kopi, tebu, dan nila untuk dijual murah kepada Belanda dikenal sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ipas_s1_sas_024",
       "topic": "Situs Warisan Dunia",
+      "difficulty": "easy",
       "prompt": "Candi Buddha terbesar di dunia yang berada di Jawa Tengah dan masuk daftar warisan dunia UNESCO adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ipas_s1_sas_025",
       "topic": "Perbedaan Kondisi Negara",
+      "difficulty": "hard",
       "prompt": "Selandia Baru memiliki banyak padang rumput luas beriklim sejuk, sehingga salah satu komoditas ekspor utamanya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ipas_s1_sas_026",
       "topic": "Samudra di Dunia",
+      "difficulty": "medium",
       "prompt": "Indonesia terletak di posisi strategis karena diapit oleh dua samudra, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ipas_s1_sas_027",
       "topic": "Kerja Sama Ekonomi",
+      "difficulty": "hard",
       "prompt": "Kegiatan memperkenalkan tarian daerah Indonesia dalam festival budaya di luar negeri membawa manfaat berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ipas_s1_sas_028",
       "topic": "Menjaga Kesehatan Tulang",
+      "difficulty": "medium",
       "prompt": "Mineral utama yang berperan penting menjaga kepadatan tulang agar terhindar dari osteoporosis saat tua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ipas_s1_sas_029",
       "topic": "Makna Kemerdekaan",
+      "difficulty": "medium",
       "prompt": "Cara terbaik seorang siswa SD dalam mengisi dan memaknai kemerdekaan Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ipas_s1_sas_030",
       "topic": "Diplomasi Budaya DIY",
+      "difficulty": "hard",
       "prompt": "Sumbu Filosofi Yogyakarta yang membentang dari Panggung Krapyak, Keraton Yogyakarta, hingga Tugu Golong-Gilig telah diakui UNESCO sebagai ...",
       "image_ref": null,
       "image_alt": null,

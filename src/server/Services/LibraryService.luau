@@ -24,6 +24,15 @@ type ReportServiceLike = {
 	recordSchoolActivityBadge: ((userId: number, badgeId: string) -> any)?,
 }
 
+type QuestServiceLike = {
+	recordEvent: (
+		userId: number,
+		eventType: string,
+		filterValue: string?,
+		amount: number?
+	) -> number,
+}
+
 type BookMeta = {
 	id: string,
 	title: string,
@@ -112,6 +121,7 @@ local wiredPrompts: { [Instance]: boolean } = {}
 local wiredDeskRoots: { [Instance]: boolean } = {}
 local cachedEconomyService: EconomyServiceLike? = nil
 local cachedReportService: ReportServiceLike? = nil
+local cachedQuestService: QuestServiceLike? = nil
 
 local function safeRequireSibling(moduleName: string): any
 	local parent = script.Parent
@@ -161,6 +171,28 @@ local function getReportService(): ReportServiceLike?
 	end
 
 	return nil
+end
+
+local function recordQuestEvent(
+	userId: number,
+	eventType: string,
+	filterValue: string?,
+	amount: number?
+): ()
+	local questService = cachedQuestService
+	if questService == nil then
+		local loaded = safeRequireSibling("QuestService")
+		if loaded == nil or type(loaded.recordEvent) ~= "function" then
+			return
+		end
+		questService = loaded :: QuestServiceLike
+		cachedQuestService = questService
+	end
+
+	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
+	if not ok then
+		warn(string.format("[LibraryService] recordEvent failed: %s", tostring(err)))
+	end
 end
 
 local function sanitizeTopic(bookTopic: any): string?
@@ -839,12 +871,17 @@ function LibraryService.init(remotesArg: any?, mapRoot: Instance?)
 			return
 		end
 		loadBooksMetadata()
-		if not booksById[bookId] then
+		local book = booksById[bookId]
+		if not book then
 			return
 		end
 
+		local wasRead = state.booksRead[bookId] == true
 		state.booksRead[bookId] = true
 		refreshGuestbookSnapshot(player)
+		if not wasRead then
+			recordQuestEvent(player.UserId, "book_read", sanitizeTopic(book.category), 1)
+		end
 	end)
 
 	toggleBookmarkEvent.OnServerEvent:Connect(function(player: Player, bookId: any, pageIndex: any)
@@ -985,6 +1022,7 @@ function LibraryService.borrowOrRead(player: Player, bookTopic: any): Types.Acti
 		if report ~= nil and type(report.recordSchoolActivityBadge) == "function" then
 			pcall(report.recordSchoolActivityBadge, player.UserId, BADGE_ID)
 		end
+		recordQuestEvent(player.UserId, "book_read", sanitizeTopic(bookTopic), 1)
 
 		return {
 			ok = true,

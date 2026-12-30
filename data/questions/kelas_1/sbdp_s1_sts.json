@@ -20,6 +20,7 @@
     {
       "id": "k1_sbdp_s1_sts_001",
       "topic": "Seni Rupa - Garis",
+      "difficulty": "easy",
       "prompt": "Garis yang bentuknya naik turun seperti ombak di laut disebut garis ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_sbdp_s1_sts_002",
       "topic": "Seni Rupa - Garis",
+      "difficulty": "easy",
       "prompt": "Alat yang biasa dipakai di sekolah untuk membantu membuat garis lurus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_sbdp_s1_sts_003",
       "topic": "Seni Rupa - Warna",
+      "difficulty": "easy",
       "prompt": "Warna merah, kuning, dan biru termasuk kelompok warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_sbdp_s1_sts_004",
       "topic": "Seni Rupa - Warna",
+      "difficulty": "hard",
       "prompt": "Jika warna merah dicampur dengan warna kuning, warna baru yang muncul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_sbdp_s1_sts_005",
       "topic": "Seni Rupa - Warna",
+      "difficulty": "medium",
       "prompt": "Campuran warna biru dan kuning menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_sbdp_s1_sts_006",
       "topic": "Alat Menggambar",
+      "difficulty": "medium",
       "prompt": "Alat untuk mewarnai gambar di kertas gambar contohnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_sbdp_s1_sts_007",
       "topic": "Bentuk Dasar",
+      "difficulty": "medium",
       "prompt": "Bentuk dasar uang koin dan jam dinding bundar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_sbdp_s1_sts_008",
       "topic": "Seni Rupa - Menggunting & Menempel",
+      "difficulty": "hard",
       "prompt": "Saat menggunakan gunting untuk membuat karya seni kertas, kita harus berhati-hati agar tidak melukai ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_sbdp_s1_sts_009",
       "topic": "Seni Rupa - Kolase",
+      "difficulty": "medium",
       "prompt": "Untuk menempelkan potongan kertas warna pada buku gambar, kita menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_sbdp_s1_sts_010",
       "topic": "Bahan Alam",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk bahan alam untuk membuat hiasan kolase?",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_sbdp_s1_sts_011",
       "topic": "Seni Musik - Bunyi",
+      "difficulty": "easy",
       "prompt": "Suara kucing mengeong 'meong-meong' termasuk contoh bunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_sbdp_s1_sts_012",
       "topic": "Seni Musik - Bunyi",
+      "difficulty": "easy",
       "prompt": "Suara tepuk tangan 'prok-prok' dan peluit 'prit-prit' termasuk bunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_sbdp_s1_sts_013",
       "topic": "Seni Musik - Lagu Anak",
+      "difficulty": "easy",
       "prompt": "Lagu 'Balonku Ada Lima' memiliki lirik 'meletus balon hijau ...'.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_sbdp_s1_sts_014",
       "topic": "Seni Musik - Lagu Anak",
+      "difficulty": "easy",
       "prompt": "Saat menyanyikan lagu 'Pelangi-Pelangi', perasaan kita biasanya terasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_sbdp_s1_sts_015",
       "topic": "Seni Musik - Tempo",
+      "difficulty": "easy",
       "prompt": "Cepat atau lambatnya sebuah lagu saat dinyanyikan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_sbdp_s1_sts_016",
       "topic": "Seni Musik - Lagu Daerah",
+      "difficulty": "medium",
       "prompt": "Lagu 'Gundhul-Gundhul Pacul' adalah lagu daerah yang berasal dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_sbdp_s1_sts_017",
       "topic": "Seni Musik - Alat Musik",
+      "difficulty": "medium",
       "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_sbdp_s1_sts_018",
       "topic": "Seni Tari - Gerak Tubuh",
+      "difficulty": "medium",
       "prompt": "Menari adalah kegiatan menggerakkan anggota tubuh secara indah mengikuti irama ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_sbdp_s1_sts_019",
       "topic": "Seni Tari - Meniru Gerak Alam",
+      "difficulty": "medium",
       "prompt": "Gerakan tangan direntangkan lalu diayun naik turun menirukan gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_sbdp_s1_sts_020",
       "topic": "Seni Tari - Meniru Gerak Alam",
+      "difficulty": "hard",
       "prompt": "Gerak daun yang tertiup angin sepoi-sepoi dapat ditirukan dengan gerakan tubuh yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_sbdp_s1_sts_021",
       "topic": "Seni Tari - Gerak Cepat/Lambat",
+      "difficulty": "medium",
       "prompt": "Contoh gerakan hewan yang bergerak cepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_sbdp_s1_sts_022",
       "topic": "Kerajinan Tangan",
+      "difficulty": "medium",
       "prompt": "Seni melipat kertas warna menjadi bentuk perahu atau burung disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_sbdp_s1_sts_023",
       "topic": "Seni Rupa - Tekstur",
+      "difficulty": "medium",
       "prompt": "Permukaan kaca dan keramik lantai yang rata terasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_sbdp_s1_sts_024",
       "topic": "Seni Rupa - Karya 2 Dimensi",
+      "difficulty": "medium",
       "prompt": "Hasil gambar yang dibuat pada selembar kertas gambar termasuk karya seni ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_sbdp_s1_sts_025",
       "topic": "Sikap Berkarya",
+      "difficulty": "hard",
       "prompt": "Setelah selesai menggambar dan mewarnai bersama teman, meja kelas sebaiknya ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k2_bing_s2_sas_001",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "The English word for 'ayah' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bing_s2_sas_002",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "My mother's mother is my ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bing_s2_sas_003",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "He is my ..., his name is Doni. He is a boy.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bing_s2_sas_004",
       "topic": "Pronouns",
+      "difficulty": "easy",
       "prompt": "... is my mother. Her name is Mrs. Ani.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bing_s2_sas_005",
       "topic": "Pronouns",
+      "difficulty": "easy",
       "prompt": "... is my father. He is a doctor.",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bing_s2_sas_006",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "A ... can fly in the sky.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bing_s2_sas_007",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "Which animal lives in the water and can swim?",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bing_s2_sas_008",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "An elephant is a very ... animal.",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bing_s2_sas_009",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "The English word for 'kucing' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -167,12 +176,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Cat artinya kucing.",
+      "explanation": "Bahasa Inggris dari kucing adalah 'cat', sedangkan 'dog' anjing, 'duck' bebek, dan 'horse' kuda.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_010",
       "topic": "Prepositions",
+      "difficulty": "easy",
       "prompt": "The book is ... the table. (di atas meja)",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bing_s2_sas_011",
       "topic": "Prepositions",
+      "difficulty": "medium",
       "prompt": "The pencil is ... the pencil case. (di dalam kotak pensil)",
       "image_ref": null,
       "image_alt": null,
@@ -201,12 +212,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'In' artinya di dalam.",
+      "explanation": "Kata depan 'in' artinya di dalam, jadi kalimatnya berarti pensil berada di dalam kotak pensil.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_012",
       "topic": "Prepositions",
+      "difficulty": "easy",
       "prompt": "The cat is sleeping ... the chair. (di bawah kursi)",
       "image_ref": null,
       "image_alt": null,
@@ -218,12 +230,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "'Under' artinya di bawah.",
+      "explanation": "Kata depan 'under' artinya di bawah, jadi kalimatnya berarti kucing tidur di bawah kursi.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_013",
       "topic": "Adjectives",
+      "difficulty": "easy",
       "prompt": "A giraffe has a very ... neck.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bing_s2_sas_014",
       "topic": "Food and Drink",
+      "difficulty": "easy",
       "prompt": "I am thirsty. I want to drink a glass of ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bing_s2_sas_015",
       "topic": "Food and Drink",
+      "difficulty": "easy",
       "prompt": "'Milk' in Indonesian means ...",
       "image_ref": null,
       "image_alt": null,
@@ -269,12 +284,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Milk artinya susu.",
+      "explanation": "Dalam bahasa Inggris, 'milk' artinya susu, yaitu minuman sehat yang sering diminum pagi hari.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_016",
       "topic": "Food and Drink",
+      "difficulty": "medium",
       "prompt": "My favorite breakfast is fried rice. 'Fried rice' means ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bing_s2_sas_017",
       "topic": "Feelings",
+      "difficulty": "easy",
       "prompt": "When I get a gift on my birthday, I feel ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bing_s2_sas_018",
       "topic": "Feelings",
+      "difficulty": "easy",
       "prompt": "I am very ... . I want to go to bed.",
       "image_ref": null,
       "image_alt": null,
@@ -320,12 +338,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "'Sleepy' artinya mengantuk.",
+      "explanation": "Karena ingin pergi tidur, perasaan yang tepat adalah 'sleepy' yang artinya mengantuk.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_019",
       "topic": "Daily Activities",
+      "difficulty": "easy",
       "prompt": "I ... a book in the library.",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bing_s2_sas_020",
       "topic": "Days of the Week",
+      "difficulty": "easy",
       "prompt": "After Monday is ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bing_s2_sas_021",
       "topic": "Days of the Week",
+      "difficulty": "easy",
       "prompt": "We have a holiday on ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bing_s2_sas_022",
       "topic": "Rooms in a House",
+      "difficulty": "easy",
       "prompt": "I sleep at night in my ...",
       "image_ref": null,
       "image_alt": null,
@@ -388,12 +410,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Bedroom artinya kamar tidur.",
+      "explanation": "Tempat untuk tidur pada malam hari adalah kamar tidur, yang dalam bahasa Inggris disebut 'bedroom'.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s2_sas_023",
       "topic": "Rooms in a House",
+      "difficulty": "easy",
       "prompt": "Mother cooks delicious food in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bing_s2_sas_024",
       "topic": "Shapes",
+      "difficulty": "easy",
       "prompt": "A football (bola sepak) has a ... shape.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bing_s2_sas_025",
       "topic": "There is / There are",
+      "difficulty": "easy",
       "prompt": "There ... two cats in the garden.",
       "image_ref": null,
       "image_alt": null,

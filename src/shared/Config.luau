@@ -44,6 +44,44 @@ export type UniformDef = {
 	accent: RgbColor,
 }
 
+export type LoginStreakRewardDef = {
+	day: number,
+	coins: number,
+	stars: number,
+	xp: number,
+}
+
+export type StudentTitleDef = {
+	id: string,
+	label: string,
+	description: string,
+}
+
+export type CosmeticCategory = "bag" | "shoes" | "hat" | "theme" | "trail"
+
+export type MonetizationPlaceholderDef = {
+	gamePassId: number,
+	devProductId: number,
+	futureRobuxPrice: number,
+}
+
+export type CosmeticItemDef = {
+	id: string,
+	label: string,
+	category: CosmeticCategory,
+	coinPrice: number,
+	starPrice: number,
+	color: RgbColor,
+	accent: RgbColor,
+	placeholder: MonetizationPlaceholderDef,
+}
+
+local EMPTY_MONETIZATION_PLACEHOLDER: MonetizationPlaceholderDef = table.freeze({
+	gamePassId = 0,
+	devProductId = 0,
+	futureRobuxPrice = 0,
+})
+
 local Config = {
 	GAME_TITLE = "Simulasi Ujian SD (Bantul, DIY)",
 	SCHOOL_NAME = "SD Negeri Cimpon",
@@ -300,6 +338,252 @@ local Config = {
 			description = "Menyelesaikan Try Out / TKA / TKAD (ASPD) Kelas 6.",
 		},
 	}) :: { Types.AchievementDef },
+
+	-- Explicitly keep cross-server APIs and live Robux disabled in Batch v4.
+	CROSS_SERVER_APIS_ENABLED = false,
+	LIVE_ROBUX_ENABLED = false,
+
+	XP_LEVEL_CONFIG = table.freeze({
+		maxLevel = 50,
+		baseXp = 100,
+		stepXp = 35,
+		examBaseXp = 40,
+		duelWinXp = 50,
+		duelLoseXp = 15,
+		tournamentJoinXp = 30,
+		tournamentWinXp = 120,
+		questDailyXp = 35,
+		questWeeklyXp = 100,
+		questStoryXp = 150,
+	}),
+
+	LOGIN_STREAK_REWARDS = table.freeze({
+		table.freeze({ day = 1, coins = 10, stars = 0, xp = 20 }),
+		table.freeze({ day = 2, coins = 15, stars = 0, xp = 30 }),
+		table.freeze({ day = 3, coins = 20, stars = 1, xp = 40 }),
+		table.freeze({ day = 4, coins = 25, stars = 1, xp = 50 }),
+		table.freeze({ day = 5, coins = 35, stars = 1, xp = 65 }),
+		table.freeze({ day = 6, coins = 45, stars = 2, xp = 80 }),
+		table.freeze({ day = 7, coins = 75, stars = 3, xp = 120 }),
+	}) :: { LoginStreakRewardDef },
+
+	STUDENT_TITLES = table.freeze({
+		table.freeze({
+			id = "siswa_baru",
+			label = "Siswa Baru",
+			description = "Gelar awal bagi setiap pelajar SD Negeri Cimpon.",
+		}),
+		table.freeze({
+			id = "juara_kelas",
+			label = "Juara Kelas",
+			description = "Meraih skor tinggi pada simulasi ujian kelas.",
+		}),
+		table.freeze({
+			id = "penjelajah_cimpon",
+			label = "Penjelajah Cimpon",
+			description = "Menjelajahi berbagai sudut sekolah dan dusun Cimpon.",
+		}),
+		table.freeze({
+			id = "bintang_literasi",
+			label = "Bintang Literasi",
+			description = "Tekun membaca dan belajar di Perpustakaan.",
+		}),
+		table.freeze({
+			id = "duelist_cilik",
+			label = "Duelist Cilik",
+			description = "Berani menguji ketangkasan di mode Duel Kuis.",
+		}),
+		table.freeze({
+			id = "penjaga_dusun_cimpon",
+			label = "Penjaga Dusun Cimpon",
+			description = "Menuntaskan misi cerita dan menjaga lingkungan sekolah.",
+		}),
+	}) :: { StudentTitleDef },
+
+	COSMETIC_CATALOG = table.freeze({
+		table.freeze({
+			id = "bag_kanvas_cimpon",
+			label = "Tas Kanvas Cimpon",
+			category = "bag",
+			coinPrice = 0,
+			starPrice = 0,
+			color = table.freeze({ r = 56, g = 104, b = 78 }),
+			accent = table.freeze({ r = 232, g = 224, b = 202 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "bag_ransel_merah",
+			label = "Ransel Merah SD",
+			category = "bag",
+			coinPrice = 35,
+			starPrice = 0,
+			color = table.freeze({ r = 186, g = 38, b = 42 }),
+			accent = table.freeze({ r = 246, g = 246, b = 244 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "bag_batik_parang",
+			label = "Tas Batik Parang",
+			category = "bag",
+			coinPrice = 60,
+			starPrice = 2,
+			color = table.freeze({ r = 122, g = 74, b = 44 }),
+			accent = table.freeze({ r = 218, g = 165, b = 72 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "shoes_hitam_sekolah",
+			label = "Sepatu Hitam Sekolah",
+			category = "shoes",
+			coinPrice = 0,
+			starPrice = 0,
+			color = table.freeze({ r = 38, g = 40, b = 44 }),
+			accent = table.freeze({ r = 232, g = 234, b = 238 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "shoes_sneakers_putih",
+			label = "Sneakers Putih Sport",
+			category = "shoes",
+			coinPrice = 40,
+			starPrice = 0,
+			color = table.freeze({ r = 244, g = 246, b = 248 }),
+			accent = table.freeze({ r = 37, g = 99, b = 235 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "shoes_merah_bintang",
+			label = "Sepatu Bintang Merah",
+			category = "shoes",
+			coinPrice = 55,
+			starPrice = 2,
+			color = table.freeze({ r = 196, g = 44, b = 44 }),
+			accent = table.freeze({ r = 245, g = 196, b = 48 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "hat_topi_merah_putih",
+			label = "Topi Merah Putih",
+			category = "hat",
+			coinPrice = 20,
+			starPrice = 0,
+			color = table.freeze({ r = 186, g = 34, b = 38 }),
+			accent = table.freeze({ r = 246, g = 246, b = 246 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "hat_baret_pramuka",
+			label = "Baret Pramuka",
+			category = "hat",
+			coinPrice = 45,
+			starPrice = 1,
+			color = table.freeze({ r = 104, g = 66, b = 38 }),
+			accent = table.freeze({ r = 228, g = 182, b = 62 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "hat_caping_bantul",
+			label = "Caping Petani Bantul",
+			category = "hat",
+			coinPrice = 50,
+			starPrice = 2,
+			color = table.freeze({ r = 198, g = 166, b = 104 }),
+			accent = table.freeze({ r = 98, g = 68, b = 42 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "theme_cimpon_klasik",
+			label = "Tema Cimpon Klasik",
+			category = "theme",
+			coinPrice = 0,
+			starPrice = 0,
+			color = table.freeze({ r = 13, g = 148, b = 136 }),
+			accent = table.freeze({ r = 252, g = 249, b = 242 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "theme_indigo_prestasi",
+			label = "Tema Indigo Prestasi",
+			category = "theme",
+			coinPrice = 45,
+			starPrice = 1,
+			color = table.freeze({ r = 67, g = 56, b = 202 }),
+			accent = table.freeze({ r = 45, g = 212, b = 191 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "theme_emas_juara",
+			label = "Tema Emas Juara",
+			category = "theme",
+			coinPrice = 80,
+			starPrice = 3,
+			color = table.freeze({ r = 234, g = 179, b = 8 }),
+			accent = table.freeze({ r = 30, g = 41, b = 59 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "trail_bintang_emas",
+			label = "Jejak Bintang Emas",
+			category = "trail",
+			coinPrice = 50,
+			starPrice = 2,
+			color = table.freeze({ r = 245, g = 196, b = 48 }),
+			accent = table.freeze({ r = 254, g = 240, b = 138 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "trail_daun_sawah",
+			label = "Jejak Daun Sawah",
+			category = "trail",
+			coinPrice = 45,
+			starPrice = 1,
+			color = table.freeze({ r = 74, g = 178, b = 84 }),
+			accent = table.freeze({ r = 186, g = 230, b = 128 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+		table.freeze({
+			id = "trail_pelangi_ceria",
+			label = "Jejak Pelangi Ceria",
+			category = "trail",
+			coinPrice = 75,
+			starPrice = 3,
+			color = table.freeze({ r = 14, g = 165, b = 233 }),
+			accent = table.freeze({ r = 244, g = 114, b = 182 }),
+			placeholder = EMPTY_MONETIZATION_PLACEHOLDER,
+		}),
+	}) :: { CosmeticItemDef },
+
+	MONETIZATION_PLACEHOLDERS = table.freeze({
+		enabled = false,
+		vipGamePassId = 0,
+		starterPackDevProductId = 0,
+		doubleXpGamePassId = 0,
+	}),
+
+	DUEL_CONFIG = table.freeze({
+		totalRounds = 5,
+		roundSeconds = 15,
+		countdownSeconds = 3,
+		inviteTimeoutSeconds = 20,
+		inviteCooldownSeconds = 5,
+		suddenDeathMaxRounds = 3,
+		winCoins = 25,
+		loseCoins = 8,
+		winStars = 1,
+	}),
+
+	TOURNAMENT_CONFIG = table.freeze({
+		totalRounds = 6,
+		roundSeconds = 12,
+		lobbySeconds = 15,
+		minPlayers = 1,
+		maxPlayers = 20,
+		firstPlaceCoins = 60,
+		secondPlaceCoins = 35,
+		thirdPlaceCoins = 20,
+		joinCoins = 10,
+		firstPlaceStars = 3,
+	}),
 }
 
 return table.freeze(Config)

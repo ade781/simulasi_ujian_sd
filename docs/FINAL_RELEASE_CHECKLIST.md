@@ -219,7 +219,7 @@ Pastikan **semua** perintah di bawah keluar dengan exit code `0`:
 Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan:
 
 - [ ] **`Masjid Darussalam` (`+7.5°`)**: orientasi miring `+7.5°` rapi, tidak menabrak bangunan/jalan sekitar, akses masuk & papan nama terbaca jelas.
-- [ ] **`Toko Mbak Sati` (`UNDER CONSTRUCTION`)**: pagar seng perimeter depan + belakang terpasang rapat pada rentang `Z = 67.4..95.5 m` (tidak ada part melayang/celah aneh), papan proyek tampil jelas.
+- [ ] **`Toko Mbak Sati` (`UNDER CONSTRUCTION`)**: pagar seng perimeter depan + belakang terpasang rapat pada rentang `Z = 67.4..95.5 m`, pagar seng barat selaras diagonal terhadap `Gang Masjid` (tidak ada part melayang/celah aneh), papan proyek tampil jelas.
 - [ ] **`Jl. Samas Kretek`**: permukaan aspal, marka, lebar jalur, dan rambu penunjuk arah tersambung mulus tanpa celah atau *z-fighting*.
 - [ ] **`Gang Masjid`**: tersambung rapi dari `Jl. Samas Kretek` menuju `Masjid Darussalam` dan sisi barat area proyek Toko Mbak Sati.
 - [ ] **`Nana Pancing`**: bangunan, papan nama, dan posisi terhadap jalan utama rapi & bebas overlap.
@@ -274,4 +274,60 @@ Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan di Roblox Studio:
 - [ ] **4. Upacara Bendera**: pengibaran bendera berlangsung 10 detik dengan mulus tanpa berebut `CFrame` (`IsFlagRaising`).
 - [ ] **5. Kantin & 4 Seragam SD**: beli jajanan (`WardrobeCanteenUI` / `CanteenShopPrompt`), pegang & makan 3× gigit (+boost `WalkSpeed`), serta beli/ganti 4 seragam via `UniformService`.
 - [ ] **6. Aktivitas Sekolah & 8 Lencana**: uji **Wudhu, Shalat (Mushola & Masjid Darussalam), Perpustakaan, Pramuka (Sandi Morse) & Olahraga** via `ProximityPrompt` maupun panel hybrid **`Kegiatan`** (`ActivityMiniUI`), serta pastikan progres **8 lencana** tercatat dengan benar di tab `Jelajah`.
-- [ ] **7. `Toko Mbak Sati` tetap `UNDER CONSTRUCTION`**: pastikan pagar seng depan + belakang masih utuh dan belum beralih ke build final.
+- [ ] **7. `Toko Mbak Sati` tetap `UNDER CONSTRUCTION`**: pastikan pagar seng depan + belakang masih utuh, pagar seng barat selaras diagonal terhadap `Gang Masjid`, dan belum beralih ke build final.
+
+---
+
+## 9. Batch v4 — Kompetisi, Quest, Kosmetik & Fitur Modern Studio
+
+Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v4**.
+
+### 9.1 Ringkasan Metrik Terverifikasi & Status Layanan
+
+- **Kode & Bank Soal:** **83** file `.luau` `--!strict` di `src/`, **159** paket / **4.128** soal unik (`difficulty`: 1.380 `easy` / 1.798 `medium` / 950 `hard`, **0** pembahasan `< 30` karakter, 159/159 seimbang).
+- **Perpustakaan:** **44** buku unik (**+12 baru** di `ensiklopedia_bantul_dan_sd.json` & `tips_ujian_dan_trik_belajar.json`).
+- **Quest & Dialog:** **32** quest (12 harian, 6 mingguan, 14 cerita dalam 5 bab — DAG terverifikasi, 0 siklus); **10** NPC kunci / **41** node dialog bercabang / **6** hadiah trivia unik (0 *orphan*).
+- **Kosmetik, Progresi & Remotes:** **15** item kosmetik non-Robux (masing-masing 3: tas, sepatu, topi, tema, trail) + XP Level 1–50 + streak login 7 hari + **6** gelar; **28** remote Batch v4 (25 handler C→S + 3 event S→C); **11** lencana (+3 v4: `penantang_ulung`, `juara_duel_5`, `penjaga_dusun_cimpon`).
+- **Prop Fisik Baru:** `TournamentBoard` (10 parts, `(-2.15, 0, -4.35)` m) & `StudentLockers` (20 parts, 6 loker di `(-6.0, 0, 5.85)` m).
+- **Layanan Dinonaktifkan/Dilewati:** `MemoryStoreService`, `MessagingService`, dan transaksi **Robux live** tetap **disabled/skipped** (100% Koin & Bintang Disiplin in-game + placeholder ID `0`).
+- **`Toko Mbak Sati`:** tetap **`UNDER CONSTRUCTION`** (pagar seng depan + belakang utuh; pagar seng barat sudah diselaraskan diagonal terhadap `Gang Masjid`).
+
+### 9.2 CLI Quality Gates (Wajib Dijalankan di VPS/CI)
+
+> [!NOTE]
+> Pada sesi Windows ini toolchain **Python, StyLua, Selene, dan Rojo** tidak tersedia secara lokal, sehingga seluruh gerbang CLI di bawah **wajib** dijalankan ulang di **VPS Linux / CI** sebelum rilis final.
+
+- [ ] Format & lint Luau di VPS/CI:
+  ```bash
+  stylua --check src
+  selene src
+  ```
+- [ ] Validasi Python, bank soal, DAG quest, dialog NPC, dan prop/peta di VPS/CI:
+  ```bash
+  python3 -m py_compile tools/*.py
+  python3 tools/validate_data.py --strict --report
+  python3 tools/check_map_v6_overlaps.py
+  python3 tools/check_road_continuity.py
+  python3 tools/check_scene_budgets.py
+  ```
+- [ ] Uji build Rojo di VPS/CI:
+  ```bash
+  rojo build default.project.json -o build/SimulasiUjianSD.rbxl && rm -rf build
+  ```
+
+### 9.3 Playtest Manual Roblox Studio Windows (Batch v4)
+
+Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan di Roblox Studio:
+
+- [ ] **Pagar seng diagonal barat `Toko Mbak Sati` vs `Gang Masjid`**: pastikan pagar seng depan + belakang tetap utuh (`UNDER CONSTRUCTION`) dan sisi barat sejajar diagonal mengikuti `Gang Masjid` tanpa celah atau overlap.
+- [ ] **Clearance `sawah_kecil_nana`**: pastikan jarak bebas sekitar `sawah_kecil_nana` rapi, tidak menabrak bangunan/jalan/pagar, dan tidak ada part melayang.
+- [ ] **Loker (`StudentLockers`)**: 6 loker (20 parts) di `(-6.0, 0, 5.85)` m tampak proporsional, `ProximityPrompt` + *pooled* maks. 2 `Highlight` responsif, serta kosmetik non-Robux (15 item: tas, sepatu, topi, tema, trail) dapat dipasang/lepas.
+- [ ] **Papan Turnamen (`TournamentBoard`)**: 10 parts di `(-2.15, 0, -4.35)` m terbaca jelas, tidak menghalangi jalur, dan `Highlight`/`ProximityPrompt` bekerja normal.
+- [ ] **Duel & Turnamen**: uji alur tantang/terima duel, pengerjaan soal, pembaruan skor, dan klaim lencana `penantang_ulung` / `juara_duel_5` (tanpa bergantung pada `MemoryStoreService`/`MessagingService`).
+- [ ] **Ranking Mingguan (`OrderedDataStore` `YYYY_WXX`)**: verifikasi tampilan papan peringkat mingguan, reset/penamaan kunci minggu, serta penyimpanan profil via `UpdateAsync` + *backoff* + *lock* tanpa error DataStore.
+- [ ] **Quest & Progresi**: uji daftar **32** quest (12 harian, 6 mingguan, 14 cerita/5 bab), progres klaim hadiah, XP Level 1–50, streak login 7 hari, **6** gelar, dan lencana `penjaga_dusun_cimpon`.
+- [ ] **Dialog NPC Bercabang**: uji percakapan dengan **10** NPC kunci (**41** node dialog bercabang) dan pastikan **6** hadiah trivia unik diterima sekali tanpa duplikasi atau error.
+- [ ] **Perintah `TextChatService`**: uji `/jadwal`, `/misi`, `/seragam`, `/salam`, `/semangat`, `/angkat_tangan`, dan `/emote` — seluruhnya menampilkan respons/aksi yang benar di PC maupun emulator HP.
+- [ ] **Latihan Adaptif & Perpustakaan**: uji pemilihan tingkat kesulitan adaptif (`easy`/`medium`/`hard` dari 4.128 soal, pembahasan `>= 30` karakter) serta baca **44** buku perpustakaan (termasuk 12 buku baru Bantul/SD & trik belajar).
+- [ ] **Undang Teman (`SocialService:PromptGameInvite`)**: pastikan tombol ajak teman memanggil prompt resmi Roblox dengan aman (termasuk fallback rapi di Studio).
+- [ ] **Verifikasi Monetisasi Non-Robux**: pastikan tidak ada pembelian Robux live yang aktif (seluruh kosmetik memakai Koin & Bintang Disiplin in-game, placeholder ID `0`).

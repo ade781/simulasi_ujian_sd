@@ -20,6 +20,7 @@
     {
       "id": "k3_ipas_s1_sas_001",
       "topic": "Komponen Ekosistem",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang merupakan komponen ABIOTIK (benda tak hidup) di ekosistem sawah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ipas_s1_sas_002",
       "topic": "Komponen Ekosistem",
+      "difficulty": "easy",
       "prompt": "Kelompok yang termasuk komponen BIOTIK (makhluk hidup) dalam ekosistem kolam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ipas_s1_sas_003",
       "topic": "Ekosistem Alami dan Buatan",
+      "difficulty": "easy",
       "prompt": "Contoh ekosistem buatan yang banyak ditemui di Kabupaten Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ipas_s1_sas_004",
       "topic": "Hubungan Makhluk Hidup (Simbiosis)",
+      "difficulty": "medium",
       "prompt": "Kupu-kupu menghisap nektar bunga, sedangkan bunga terbantu penyerbukannya. Hubungan yang saling menguntungkan ini disebut simbiosis ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ipas_s1_sas_005",
       "topic": "Simbiosis Parasitisme",
+      "difficulty": "medium",
       "prompt": "Contoh hubungan simbiosis parasitisme (satu untung, satu dirugikan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ipas_s1_sas_006",
       "topic": "Simbiosis Komensalisme",
+      "difficulty": "medium",
       "prompt": "Tumbuhan anggrek menempel di batang pohon untuk mendapat cahaya matahari, namun tidak merugikan pohon tersebut. Hubungan ini disebut simbiosis ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ipas_s1_sas_007",
       "topic": "Sumber Energi Utama",
+      "difficulty": "easy",
       "prompt": "Sumber energi panas dan cahaya terbesar bagi kehidupan di Bumi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ipas_s1_sas_008",
       "topic": "Perubahan Energi",
+      "difficulty": "medium",
       "prompt": "Saat kita menyalakan kipas angin listrik di rumah, terjadi perubahan energi dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ipas_s1_sas_009",
       "topic": "Perubahan Energi",
+      "difficulty": "easy",
       "prompt": "Perubahan energi yang terjadi pada setrika listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ipas_s1_sas_010",
       "topic": "Perubahan Energi",
+      "difficulty": "medium",
       "prompt": "Alat musik angklung dan gitar menghasilkan energi bunyi dari perubahan energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ipas_s1_sas_011",
       "topic": "Energi Kimia",
+      "difficulty": "medium",
       "prompt": "Sumber energi yang disimpan dalam makanan yang kita makan setiap hari adalah energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ipas_s1_sas_012",
       "topic": "Energi Alternatif",
+      "difficulty": "medium",
       "prompt": "Panel surya yang dipasang di atap bangunan mengubah energi cahaya matahari menjadi energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ipas_s1_sas_013",
       "topic": "Energi Gerak Angin",
+      "difficulty": "medium",
       "prompt": "Pemanfaatan energi gerak dari angin dalam kehidupan sehari-hari contohnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ipas_s1_sas_014",
       "topic": "Penghematan Energi",
+      "difficulty": "medium",
       "prompt": "Sikap berikut yang menunjukkan perilaku menghemat energi listrik di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ipas_s1_sas_015",
       "topic": "Peran Tumbuhan dalam Ekosistem",
+      "difficulty": "medium",
       "prompt": "Tumbuhan hijau disebut produsen karena dapat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ipas_s1_sas_016",
       "topic": "Rantai Makanan Sederhana",
+      "difficulty": "medium",
       "prompt": "Pada rantai makanan di sawah: Padi -> Tikus -> Ular -> Elang. Makhluk hidup yang berperan memakan tikus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ipas_s1_sas_017",
       "topic": "Energi Cahaya",
+      "difficulty": "medium",
       "prompt": "Alat yang mengubah energi listrik menjadi energi cahaya dan panas untuk menerangi ruangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ipas_s1_sas_018",
       "topic": "Baterai sebagai Sumber Energi",
+      "difficulty": "medium",
       "prompt": "Pada mainan mobil-mobilan bertenaga baterai, terjadi perubahan energi dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ipas_s1_sas_019",
       "topic": "Energi Air",
+      "difficulty": "medium",
       "prompt": "Aliran air sungai yang deras dapat dimanfaatkan untuk menghasilkan energi listrik melalui alat bernama ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ipas_s1_sas_020",
       "topic": "Energi Bunyi",
+      "difficulty": "medium",
       "prompt": "Televisi yang menyala menghasilkan perubahan energi listrik menjadi energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ipas_s1_sas_021",
       "topic": "Siklus Hidup Hewan",
+      "difficulty": "medium",
       "prompt": "Hewan yang mengalami tahap kepompong (pupa) dalam siklus hidupnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ipas_s1_sas_022",
       "topic": "Pelestarian Ekosistem",
+      "difficulty": "hard",
       "prompt": "Manfaat utama menjaga kelestarian hutan bakau di daerah pesisir pantai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ipas_s1_sas_023",
       "topic": "Sumber Energi Terbarukan",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang termasuk sumber energi terbarukan (tidak cepat habis) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ipas_s1_sas_024",
       "topic": "Pengaruh Cahaya Matahari",
+      "difficulty": "medium",
       "prompt": "Manfaat cahaya matahari bagi petani di Bantul setelah panen padi adalah untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ipas_s1_sas_025",
       "topic": "Keseimbangan Ekosistem (HOTS Ringan)",
+      "difficulty": "hard",
       "prompt": "Jika sebuah sungai tercemar sampah plastik dan limbah pabrik, akibat yang mungkin terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,

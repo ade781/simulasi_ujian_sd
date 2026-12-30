@@ -20,6 +20,7 @@
     {
       "id": "k1_bind_s2_sas_001",
       "topic": "Uang dan Kebutuhan",
+      "difficulty": "medium",
       "prompt": "Barang yang kita perlukan untuk belajar di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bind_s2_sas_002",
       "topic": "Uang dan Kebutuhan",
+      "difficulty": "hard",
       "prompt": "Jika memiliki sisa uang saku, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bind_s2_sas_003",
       "topic": "Arah dan Letak",
+      "difficulty": "easy",
       "prompt": "Lawan arah dari 'kanan' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bind_s2_sas_004",
       "topic": "Arah dan Letak",
+      "difficulty": "easy",
       "prompt": "Matahari terbit di sebelah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bind_s2_sas_005",
       "topic": "Pekerjaan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Orang yang bekerja merawat orang sakit di rumah sakit adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bind_s2_sas_006",
       "topic": "Pekerjaan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Orang yang bertugas mengajar siswa di sekolah disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bind_s2_sas_007",
       "topic": "Pekerjaan di Sekitar",
+      "difficulty": "easy",
       "prompt": "Pak Tani bekerja menanam padi di ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bind_s2_sas_008",
       "topic": "Pekerjaan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Polisi bertugas menjaga keamanan dan mengatur ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bind_s2_sas_009",
       "topic": "Suku Kata",
+      "difficulty": "easy",
       "prompt": "Jumlah suku kata pada kata 'celengan' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bind_s2_sas_010",
       "topic": "Arah dan Letak",
+      "difficulty": "medium",
       "prompt": "Sepatu biasanya diletakkan di ... rak sepatu.",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bind_s2_sas_011",
       "topic": "Keselamatan Jalan",
+      "difficulty": "medium",
       "prompt": "Tempat yang aman untuk menyeberang jalan raya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bind_s2_sas_012",
       "topic": "Keselamatan Jalan",
+      "difficulty": "medium",
       "prompt": "Saat lampu lalu lintas berwarna merah, kendaraan harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bind_s2_sas_013",
       "topic": "Kosakata Uang",
+      "difficulty": "medium",
       "prompt": "Uang yang berbentuk bulat dan terbuat dari logam disebut uang ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bind_s2_sas_014",
       "topic": "Kosakata Lingkungan",
+      "difficulty": "medium",
       "prompt": "Pantai yang terkenal di Kabupaten Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bind_s2_sas_015",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Dina menabung uang di celengan ayam. Ia ingin membeli tas sekolah.' Apa tujuan Dina menabung?",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bind_s2_sas_016",
       "topic": "Kalimat Sederhana",
+      "difficulty": "hard",
       "prompt": "Susunan kata 'ke - sekolah - Budi - berangkat' yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bind_s2_sas_017",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Kalimat 'Berapa harga pensil ini' diakhiri dengan tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bind_s2_sas_018",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'mahal' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bind_s2_sas_019",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'jauh' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bind_s2_sas_020",
       "topic": "Mengeja Kata",
+      "difficulty": "easy",
       "prompt": "Huruf d - o - k - t - e - r dibaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bind_s2_sas_021",
       "topic": "Pekerjaan di Sekitar",
+      "difficulty": "easy",
       "prompt": "Alat yang sering digunakan oleh petani di sawah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bind_s2_sas_022",
       "topic": "Menjaga Lingkungan",
+      "difficulty": "medium",
       "prompt": "Agar halaman sekolah tetap bersih, sampah harus dibuang ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bind_s2_sas_023",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan nama kota yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bind_s2_sas_024",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Siti dan Raka melihat banyak perahu di pantai.' Apa yang dilihat Siti dan Raka?",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bind_s2_sas_025",
       "topic": "Kata Benda",
+      "difficulty": "easy",
       "prompt": "Benda yang melindungi kepala saat hujan atau panas adalah ...",
       "image_ref": null,
       "image_alt": null,

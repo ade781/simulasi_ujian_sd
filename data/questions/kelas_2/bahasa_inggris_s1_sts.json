@@ -20,6 +20,7 @@
     {
       "id": "k2_bing_s1_sts_001",
       "topic": "Greetings",
+      "difficulty": "easy",
       "prompt": "If you meet your teacher in the morning, you say ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bing_s1_sts_002",
       "topic": "Greetings",
+      "difficulty": "easy",
       "prompt": "Rani: \"How are you today?\" Budi: \"I am ..., thank you.\"",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bing_s1_sts_003",
       "topic": "Introduction",
+      "difficulty": "easy",
       "prompt": "Siti: \"What is your name?\" Edo: \"... name is Edo.\"",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bing_s1_sts_004",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "The English word for 'pisang' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bing_s1_sts_005",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "I like eating red ... . It is sweet and crunchy.",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bing_s1_sts_006",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "Do you like watermelon? 'Watermelon' in Indonesian means ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bing_s1_sts_007",
       "topic": "Numbers",
+      "difficulty": "easy",
       "prompt": "Ten plus two equals ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bing_s1_sts_008",
       "topic": "Numbers",
+      "difficulty": "easy",
       "prompt": "The number after fourteen (14) is ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bing_s1_sts_009",
       "topic": "Numbers",
+      "difficulty": "easy",
       "prompt": "'Twenty' in Indonesian is ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bing_s1_sts_010",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "The color of the sky on a sunny day is ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bing_s1_sts_011",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "Leaves on the tree are usually ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bing_s1_sts_012",
       "topic": "Things in the Classroom",
+      "difficulty": "easy",
       "prompt": "We use a ... to write on a notebook.",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bing_s1_sts_013",
       "topic": "Things in the Classroom",
+      "difficulty": "easy",
       "prompt": "I put my books and pencil case inside my ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bing_s1_sts_014",
       "topic": "Things in the Classroom",
+      "difficulty": "easy",
       "prompt": "'Eraser' in Indonesian means ...",
       "image_ref": null,
       "image_alt": null,
@@ -252,12 +266,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Eraser artinya penghapus.",
+      "explanation": "Dalam bahasa Inggris, 'eraser' artinya penghapus yang digunakan untuk menghapus tulisan pensil.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s1_sts_015",
       "topic": "Things in the Classroom",
+      "difficulty": "easy",
       "prompt": "There is a ... on the wall. The teacher writes on it.",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bing_s1_sts_016",
       "topic": "Likes and Dislikes",
+      "difficulty": "easy",
       "prompt": "I ... mango. It is my favorite fruit.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bing_s1_sts_017",
       "topic": "Likes and Dislikes",
+      "difficulty": "easy",
       "prompt": "Teacher: \"Do you like oranges?\" Dita: \"Yes, I ...\"",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bing_s1_sts_018",
       "topic": "Parts of Body",
+      "difficulty": "easy",
       "prompt": "I have two ... to see.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bing_s1_sts_019",
       "topic": "Parts of Body",
+      "difficulty": "easy",
       "prompt": "The English word for 'telinga' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -337,12 +356,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Ear artinya telinga.",
+      "explanation": "Bahasa Inggris dari telinga adalah 'ear', sedangkan 'hand' tangan, 'foot' kaki, dan 'hair' rambut.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 2 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k2_bing_s1_sts_020",
       "topic": "Counting Objects",
+      "difficulty": "hard",
       "prompt": "If there are three pencils and you add four pencils, you have ... pencils.",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bing_s1_sts_021",
       "topic": "Polite Expressions",
+      "difficulty": "easy",
       "prompt": "When your friend lends you a pencil, you say ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bing_s1_sts_022",
       "topic": "Polite Expressions",
+      "difficulty": "easy",
       "prompt": "If you drop your friend's book by mistake, you say ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bing_s1_sts_023",
       "topic": "Classroom Commands",
+      "difficulty": "easy",
       "prompt": "When the teacher says \"Open your book\", you should ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bing_s1_sts_024",
       "topic": "Numbers",
+      "difficulty": "easy",
       "prompt": "How many fingers do you have on both hands?",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bing_s1_sts_025",
       "topic": "Farewell",
+      "difficulty": "medium",
       "prompt": "When school finishes and you go home, you say \"...\" to your friends.",
       "image_ref": null,
       "image_alt": null,

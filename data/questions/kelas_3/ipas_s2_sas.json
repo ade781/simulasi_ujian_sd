@@ -20,6 +20,7 @@
     {
       "id": "k3_ipas_s2_sas_001",
       "topic": "Rumah Adat DIY",
+      "difficulty": "medium",
       "prompt": "Nama rumah adat tradisional dari Daerah Istimewa Yogyakarta dan Jawa Tengah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ipas_s2_sas_002",
       "topic": "Alat Musik Tradisional DIY",
+      "difficulty": "medium",
       "prompt": "Seperangkat alat musik tradisional Jawa dan DIY yang dimainkan dengan cara dipukul secara bersama-sama disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ipas_s2_sas_003",
       "topic": "Makanan Khas Bantul",
+      "difficulty": "hard",
       "prompt": "Makanan tradisional khas Kabupaten Bantul yang terbuat dari parutan kelapa dan gula pasir dengan rasa manis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ipas_s2_sas_004",
       "topic": "Kesenian Tradisional",
+      "difficulty": "medium",
       "prompt": "Pertunjukan tradisional Jawa menggunakan boneka kulit yang dimainkan oleh seorang dalang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ipas_s2_sas_005",
       "topic": "Tradisi Budaya DIY",
+      "difficulty": "hard",
       "prompt": "Tradisi tahunan warga desa di Yogyakarta dan Bantul sebagai ungkapan rasa syukur atas hasil panen dan keselamatan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ipas_s2_sas_006",
       "topic": "Warisan Budaya Batik",
+      "difficulty": "medium",
       "prompt": "Alat tradisional yang digunakan perajin untuk melukis malam (lilin) di atas kain batik tulis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ipas_s2_sas_007",
       "topic": "Pakaian Adat DIY",
+      "difficulty": "medium",
       "prompt": "Pakaian adat tradisional laki-laki Yogyakarta yang dilengkapi tutup kepala blangkon disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ipas_s2_sas_008",
       "topic": "Semboyan Bangsa Indonesia",
+      "difficulty": "medium",
       "prompt": "Arti dari semboyan negara \"Bhinneka Tunggal Ika\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ipas_s2_sas_009",
       "topic": "Menghormati Keberagaman",
+      "difficulty": "hard",
       "prompt": "Sikap yang benar ketika memiliki teman sekolah yang berasal dari daerah dan suku berbeda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ipas_s2_sas_010",
       "topic": "Melestarikan Budaya Daerah",
+      "difficulty": "medium",
       "prompt": "Salah satu cara siswa SD ikut melestarikan budaya daerah DIY adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ipas_s2_sas_011",
       "topic": "Tradisi DIY (Sekaten)",
+      "difficulty": "medium",
       "prompt": "Perayaan tradisi Sekaten di Kota Yogyakarta biasanya dipusatkan di kawasan ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ipas_s2_sas_012",
       "topic": "Bentang Alam dan Mata Pencaharian",
+      "difficulty": "medium",
       "prompt": "Penduduk yang tinggal di daerah pegunungan yang sejuk biasanya memanfaatkan lahan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ipas_s2_sas_013",
       "topic": "Arah Mata Angin",
+      "difficulty": "medium",
       "prompt": "Arah mata angin yang terletak di antara Selatan dan Barat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ipas_s2_sas_014",
       "topic": "Kenampakan Alam vs Buatan",
+      "difficulty": "medium",
       "prompt": "Manakah pasangan yang BENAR antara kenampakan alam dan kenampakan buatan?",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ipas_s2_sas_015",
       "topic": "Tata Kelola Wilayah",
+      "difficulty": "medium",
       "prompt": "Gabungan dari beberapa RT (Rukun Tetangga) akan membentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ipas_s2_sas_016",
       "topic": "Perubahan Energi",
+      "difficulty": "hard",
       "prompt": "Penggunaan energi listrik yang tepat untuk menghemat biaya dan menjaga lingkungan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ipas_s2_sas_017",
       "topic": "Manfaat Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Manfaat utama kegiatan gotong royong membersihkan selokan di kampung adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ipas_s2_sas_018",
       "topic": "Makanan Khas Yogyakarta",
+      "difficulty": "medium",
       "prompt": "Makanan khas Yogyakarta yang berbahan dasar nangka muda dan dimasak dengan santan serta gula jawa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ipas_s2_sas_019",
       "topic": "Keragaman Agama dan Tempat Ibadah",
+      "difficulty": "medium",
       "prompt": "Menghormati teman yang sedang menjalankan ibadah sesuai agamanya adalah contoh sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ipas_s2_sas_020",
       "topic": "Bahasa Daerah",
+      "difficulty": "medium",
       "prompt": "Bahasa daerah yang sehari-hari banyak digunakan masyarakat Bantul dan Yogyakarta adalah bahasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ipas_s2_sas_021",
       "topic": "Tanggung Jawab Lingkungan",
+      "difficulty": "hard",
       "prompt": "Memilah sampah organik (sisa daun/makanan) dan anorganik (plastik) bermanfaat karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ipas_s2_sas_022",
       "topic": "Pengaruh Cuaca pada Aktivitas",
+      "difficulty": "hard",
       "prompt": "Saat musim hujan tiba, kegiatan yang sebaiknya kita lakukan agar tetap aman dan sehat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ipas_s2_sas_023",
       "topic": "Aturan dan Norma",
+      "difficulty": "medium",
       "prompt": "Mengapa aturan di lingkungan masyarakat dan sekolah perlu dipatuhi?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ipas_s2_sas_024",
       "topic": "Energi Ramah Lingkungan",
+      "difficulty": "hard",
       "prompt": "Bersepeda ke sekolah bagi siswa yang rumahnya dekat memberikan manfaat ganda, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ipas_s2_sas_025",
       "topic": "Analisis Budaya & Lingkungan (HOTS Ringan)",
+      "difficulty": "hard",
       "prompt": "Banyak perajin di Bantul memanfaatkan tanah liat menjadi gerabah dan bambu menjadi anyaman. Hal ini menunjukkan bahwa ...",
       "image_ref": null,
       "image_alt": null,

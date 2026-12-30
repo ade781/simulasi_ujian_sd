@@ -20,6 +20,7 @@
     {
       "id": "k3_ipas_s1_sts_001",
       "topic": "Hewan Invertebrata dan Vertebrata",
+      "difficulty": "medium",
       "prompt": "Hewan berikut yang termasuk kelompok hewan bertulang belakang (vertebrata) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ipas_s1_sts_002",
       "topic": "Ciri dan Bagian Tubuh Hewan",
+      "difficulty": "medium",
       "prompt": "Burung memiliki paruh yang bentuknya berbeda-beda. Bentuk paruh burung disesuaikan dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ipas_s1_sts_003",
       "topic": "Jenis Makanan Hewan",
+      "difficulty": "medium",
       "prompt": "Kelinci, kambing, dan sapi dikelompokkan sebagai hewan herbivora karena makanannya berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ipas_s1_sts_004",
       "topic": "Alat Gerak dan Penutup Tubuh Hewan",
+      "difficulty": "medium",
       "prompt": "Ikan dapat berenang dengan lancar di dalam air karena memiliki bagian tubuh berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ipas_s1_sts_005",
       "topic": "Metamorfosis Sempurna",
+      "difficulty": "medium",
       "prompt": "Urutan siklus hidup kupu-kupu yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ipas_s1_sts_006",
       "topic": "Metamorfosis Tidak Sempurna",
+      "difficulty": "medium",
       "prompt": "Hewan berikut yang mengalami metamorfosis tidak sempurna (tanpa tahap kepompong) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ipas_s1_sts_007",
       "topic": "Siklus Hidup Katak",
+      "difficulty": "medium",
       "prompt": "Saat masih berada pada tahap berudu (kecebong), anak katak hidup di air dan bernapas menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ipas_s1_sts_008",
       "topic": "Perkembangbiakan Hewan",
+      "difficulty": "hard",
       "prompt": "Di kawasan pesisir Bantul seperti Pantai Samas, penyu dilestarikan karena populasinya makin berkurang. Penyu berkembang biak dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ipas_s1_sts_009",
       "topic": "Siklus Hidup Tanpa Metamorfosis",
+      "difficulty": "medium",
       "prompt": "Siklus hidup ayam tidak mengalami metamorfosis karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ipas_s1_sts_010",
       "topic": "Menjaga Kelestarian Hewan",
+      "difficulty": "hard",
       "prompt": "Tindakan berikut yang dapat menjaga kelestarian makhluk hidup di lingkungan sekitar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ipas_s1_sts_011",
       "topic": "Hewan Karnivora",
+      "difficulty": "easy",
       "prompt": "Hewan berikut yang termasuk kelompok karnivora (pemakan daging) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ipas_s1_sts_012",
       "topic": "Hewan Omnivora",
+      "difficulty": "hard",
       "prompt": "Ayam dan bebek memakan biji-bijian sekaligus cacing atau serangga kecil. Oleh karena itu, ayam dan bebek termasuk hewan ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ipas_s1_sts_013",
       "topic": "Hewan Invertebrata",
+      "difficulty": "medium",
       "prompt": "Kelompok hewan berikut yang semuanya TIDAK memiliki tulang belakang (invertebrata) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ipas_s1_sts_014",
       "topic": "Penutup Tubuh Hewan",
+      "difficulty": "medium",
       "prompt": "Bebek dapat berenang di air tanpa membuat bulunya basah kuyup karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ipas_s1_sts_015",
       "topic": "Alat Pernapasan Hewan",
+      "difficulty": "medium",
       "prompt": "Serangga seperti belalang dan kupu-kupu bernapas menggunakan alat pernapasan yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ipas_s1_sts_016",
       "topic": "Tahapan Metamorfosis Nyamuk",
+      "difficulty": "medium",
       "prompt": "Tahap dalam siklus hidup nyamuk yang hidup di genangan air dan sering disebut jentik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ipas_s1_sts_017",
       "topic": "Mencegah Perkembangbiakan Nyamuk",
+      "difficulty": "medium",
       "prompt": "Cara yang paling tepat untuk memutus siklus hidup nyamuk di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ipas_s1_sts_018",
       "topic": "Perkembangbiakan Hewan Vivipar",
+      "difficulty": "medium",
       "prompt": "Hewan berikut yang berkembang biak dengan cara melahirkan (vivipar) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ipas_s1_sts_019",
       "topic": "Habitat Hewan",
+      "difficulty": "medium",
       "prompt": "Katak disebut hewan amfibi karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ipas_s1_sts_020",
       "topic": "Tahapan Metamorfosis Kecoa",
+      "difficulty": "medium",
       "prompt": "Kecoa mengalami metamorfosis tidak sempurna karena urutannya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ipas_s1_sts_021",
       "topic": "Fungsi Bagian Tubuh Hewan",
+      "difficulty": "easy",
       "prompt": "Kaki berselaput pada itik atau bebek berguna untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ipas_s1_sts_022",
       "topic": "Peran Ulat dan Kupu-kupu",
+      "difficulty": "medium",
       "prompt": "Kupu-kupu dewasa sangat bermanfaat bagi tumbuhan di kebun karena membantu proses ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ipas_s1_sts_023",
       "topic": "Perbedaan Hewan",
+      "difficulty": "medium",
       "prompt": "Perbedaan utama antara hewan vertebrata dan invertebrata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ipas_s1_sts_024",
       "topic": "Pelestarian Hewan Langka",
+      "difficulty": "medium",
       "prompt": "Alasan utama kita tidak boleh memburu penyu di pantai selatan DIY secara liar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ipas_s1_sts_025",
       "topic": "Analisis Siklus Hidup (HOTS Ringan)",
+      "difficulty": "hard",
       "prompt": "Jika banyak katak di sawah ditangkap secara berlebihan, dampak yang paling mungkin terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,

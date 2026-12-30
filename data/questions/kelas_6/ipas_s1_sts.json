@@ -20,6 +20,7 @@
     {
       "id": "k6_ipas_s1_sts_001",
       "topic": "Sistem Gerak Manusia",
+      "difficulty": "medium",
       "prompt": "Saat kamu melempar bola kasti atau memutar lengan ke segala arah, sendi yang berperan penting pada sambungan tulang lengan atas dan tulang belikat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ipas_s1_sts_002",
       "topic": "Jenis Otot",
+      "difficulty": "medium",
       "prompt": "Otot yang bekerja secara tidak sadar, berbentuk gelendong, memiliki satu inti sel di tengah, dan terdapat pada dinding lambung serta usus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ipas_s1_sts_003",
       "topic": "Kelainan Sistem Gerak",
+      "difficulty": "hard",
       "prompt": "Seorang siswa sering membawa tas punggung terlalu berat hanya di satu bahu dan duduk dengan posisi tubuh miring ke samping. Kebiasaan tersebut dapat memicu kelainan tulang belakang yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ipas_s1_sts_004",
       "topic": "Sistem Saraf",
+      "difficulty": "medium",
       "prompt": "Ketika tangan tidak sengaja menyentuh panci panas, tangan segera ditarik menjauh sebelum kita sempat berpikir lama. Gerakan cepat yang tidak disadari tersebut disebut gerak refleks dan pusat kendali utamanya berada pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ipas_s1_sts_005",
       "topic": "Kedatangan Bangsa Eropa",
+      "difficulty": "hard",
       "prompt": "Bangsa Eropa datang ke Nusantara pada abad ke-16 dengan semboyan 3G (Gold, Glory, Gospel). Tujuan utama dari istilah \"Gold\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ipas_s1_sts_006",
       "topic": "Perlawanan Rakyat di DIY",
+      "difficulty": "hard",
       "prompt": "Perang Jawa (1825–1830) yang berlangsung sengit di wilayah Yogyakarta dan sekitarnya dipimpin oleh pahlawan nasional ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ipas_s1_sts_007",
       "topic": "Pergerakan Nasional",
+      "difficulty": "hard",
       "prompt": "Peristiwa Sumpah Pemuda pada tanggal 28 Oktober 1928 memiliki makna sangat penting bagi perjuangan kemerdekaan Indonesia karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ipas_s1_sts_008",
       "topic": "Proklamasi Kemerdekaan",
+      "difficulty": "hard",
       "prompt": "Menjelang Proklamasi 17 Agustus 1945, golongan muda membawa Ir. Soekarno dan Drs. Moh. Hatta ke Rengasdengklok dengan tujuan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ipas_s1_sts_009",
       "topic": "Benua di Dunia",
+      "difficulty": "medium",
       "prompt": "Benua terbesar di dunia yang juga menjadi tempat letak geografis negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ipas_s1_sts_010",
       "topic": "Bentang Alam Dunia",
+      "difficulty": "hard",
       "prompt": "Negara Mesir di Benua Afrika dikenal dengan julukan \"Hadiah Sungai Nil\" karena sebagian besar penduduk dan lahan pertaniannya berada di sekitar lembah Sungai Nil. Hal tersebut menunjukkan pengaruh ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ipas_s1_sts_011",
       "topic": "Perbedaan Kondisi Geografis Negara",
+      "difficulty": "hard",
       "prompt": "Belanda memiliki sebagian wilayah daratan yang berada lebih rendah daripada permukaan laut. Untuk mencegah banjir dan memanfaatkan lahan, masyarakat Belanda membangun teknologi tradisional dan modern berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ipas_s1_sts_012",
       "topic": "Menjaga Kesehatan Sistem Gerak",
+      "difficulty": "hard",
       "prompt": "Manakah kombinasi kebiasaan hidup sehat yang paling tepat untuk menjaga kekuatan tulang dan kelenturan sendi sejak usia SD?",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ipas_s1_sts_013",
       "topic": "Fungsi Rangka",
+      "difficulty": "medium",
       "prompt": "Bagian rangka manusia yang berfungsi utama melindungi organ vital seperti jantung dan paru-paru adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ipas_s1_sts_014",
       "topic": "Jenis Sendi",
+      "difficulty": "medium",
       "prompt": "Sendi yang hanya memungkinkan gerakan satu arah seperti engsel pintu, terdapat pada siku dan lutut, adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ipas_s1_sts_015",
       "topic": "Jenis Sendi",
+      "difficulty": "medium",
       "prompt": "Saat kamu menggelengkan kepala ke kiri dan ke kanan untuk mengatakan \"tidak\", sendi yang bekerja antara tulang tengkorak dan tulang leher (atlas) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ipas_s1_sts_016",
       "topic": "Jenis Otot",
+      "difficulty": "medium",
       "prompt": "Otot yang melekat pada rangka tulang dan bekerja berdasarkan perintah sadar kita (volunter) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ipas_s1_sts_017",
       "topic": "Otot Jantung",
+      "difficulty": "easy",
       "prompt": "Ciri khusus otot jantung yang membedakannya dari otot rangka adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ipas_s1_sts_018",
       "topic": "Kelainan Sistem Gerak",
+      "difficulty": "easy",
       "prompt": "Kelainan tulang belakang yang melengkung terlalu ke belakang sehingga membuat punggung tampak bungkuk disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ipas_s1_sts_019",
       "topic": "Kelainan Tulang",
+      "difficulty": "medium",
       "prompt": "Kekurangan vitamin D dan kalsium pada masa pertumbuhan anak dapat menyebabkan tulang melunak dan kaki berbentuk huruf O atau X. Penyakit ini disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ipas_s1_sts_020",
       "topic": "Sistem Saraf",
+      "difficulty": "easy",
       "prompt": "Bagian sistem saraf pusat yang berfungsi mengatur pikiran, ingatan, kecerdasan, dan gerakan sadar manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ipas_s1_sts_021",
       "topic": "Alat Gerak Aktif dan Pasif",
+      "difficulty": "medium",
       "prompt": "Dalam sistem gerak manusia, otot disebut alat gerak aktif sedangkan tulang disebut alat gerak pasif karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ipas_s1_sts_022",
       "topic": "Kedatangan Bangsa Asing",
+      "difficulty": "easy",
       "prompt": "Kongsi dagang Belanda yang dibentuk tahun 1602 untuk memonopoli perdagangan rempah-rempah di Nusantara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ipas_s1_sts_023",
       "topic": "Pahlawan Nasional",
+      "difficulty": "easy",
       "prompt": "Pahlawan wanita dari Aceh yang gigih memimpin perlawanan rakyat melawan tentara Belanda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ipas_s1_sts_024",
       "topic": "Pergerakan Nasional",
+      "difficulty": "medium",
       "prompt": "Organisasi pergerakan nasional modern pertama di Indonesia yang berdiri pada tanggal 20 Mei 1908 dan diperingati sebagai Hari Kebangkitan Nasional adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ipas_s1_sts_025",
       "topic": "Tokoh Proklamasi",
+      "difficulty": "easy",
       "prompt": "Tokoh yang mengetik naskah teks Proklamasi Kemerdekaan Indonesia pada malam menjelang 17 Agustus 1945 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ipas_s1_sts_026",
       "topic": "Tokoh Proklamasi",
+      "difficulty": "easy",
       "prompt": "Bendera Merah Putih pertama yang dikibarkan saat Proklamasi Kemerdekaan 17 Agustus 1945 dijahit oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ipas_s1_sts_027",
       "topic": "Mempertahankan Kemerdekaan di Yogyakarta",
+      "difficulty": "hard",
       "prompt": "Serangan Umum 1 Maret 1949 di Yogyakarta bertujuan untuk menunjukkan kepada dunia internasional bahwa ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ipas_s1_sts_028",
       "topic": "Perjuangan Sebelum dan Sesudah 1908",
+      "difficulty": "medium",
       "prompt": "Salah satu kelemahan perjuangan rakyat Indonesia melawan penjajah sebelum tahun 1908 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ipas_s1_sts_029",
       "topic": "Rempah-Rempah Nusantara",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang termasuk rempah-rempah asli Nusantara yang sangat dicari bangsa Eropa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ipas_s1_sts_030",
       "topic": "Benua di Dunia",
+      "difficulty": "medium",
       "prompt": "Benua yang seluruh permukaannya tertutup lapisan es tebal, tidak memiliki penduduk tetap, dan umumnya digunakan untuk penelitian ilmiah adalah ...",
       "image_ref": null,
       "image_alt": null,

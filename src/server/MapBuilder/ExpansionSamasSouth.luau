@@ -619,21 +619,23 @@ local function buildMieAyamBaksoMerapi2(parent: Folder, denah: any): ()
 		SchoolPalette.Exterior.RoofTerracottaRidge,
 		SchoolPalette.Materials.Roof
 	)
-	-- Breezeway connector between rear wing and main building
-	makeBox(
-		model,
-		"ConnectorSlab",
-		rx1 + 2.0,
-		rz2,
-		bx2 - 0.8,
-		bz1,
-		GROUND_Y,
-		floorY - GROUND_Y,
-		PALETTE.ConcreteApron,
-		SchoolPalette.Materials.Concrete,
-		true,
-		false
-	)
+	-- Breezeway connector between rear wing and main building (flush between plinths)
+	if b.z1 > r.z2 then
+		makeBox(
+			model,
+			"ConnectorSlab",
+			rx1 + 2.0,
+			r.z2,
+			bx2 - 0.8,
+			b.z1,
+			GROUND_Y,
+			floorY - GROUND_Y,
+			PALETTE.ConcreteApron,
+			SchoolPalette.Materials.Concrete,
+			true,
+			false
+		)
+	end
 	makeBox(
 		model,
 		"ConnectorCanopy",

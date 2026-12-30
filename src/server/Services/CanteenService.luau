@@ -12,6 +12,15 @@ type ActiveBoost = {
 	timerThread: thread,
 }
 
+type QuestServiceLike = {
+	recordEvent: (
+		userId: number,
+		eventType: string,
+		filterValue: string?,
+		amount: number?
+	) -> number,
+}
+
 local BITE_DEBOUNCE_SECONDS = 0.7
 local MAX_BITES = 3
 local BOOST_WALK_SPEED_DELTA = 2
@@ -27,6 +36,51 @@ local CanteenService = {}
 local started = false
 local playerRemovingConn: RBXScriptConnection? = nil
 local activeBoosts: { [number]: ActiveBoost } = {}
+local cachedQuestService: QuestServiceLike? = nil
+
+local function safeRequireSibling(moduleName: string): any
+	local parent = script.Parent
+	if parent == nil then
+		return nil
+	end
+
+	local moduleInst = parent:FindFirstChild(moduleName)
+	if moduleInst == nil or not moduleInst:IsA("ModuleScript") then
+		return nil
+	end
+
+	local ok, loaded = pcall(require, moduleInst)
+	if not ok or type(loaded) ~= "table" then
+		warn(
+			string.format("[CanteenService] Failed to require %s: %s", moduleName, tostring(loaded))
+		)
+		return nil
+	end
+
+	return loaded
+end
+
+local function recordQuestEvent(
+	userId: number,
+	eventType: string,
+	filterValue: string?,
+	amount: number?
+): ()
+	local questService = cachedQuestService
+	if questService == nil then
+		local loaded = safeRequireSibling("QuestService")
+		if loaded == nil or type(loaded.recordEvent) ~= "function" then
+			return
+		end
+		questService = loaded :: QuestServiceLike
+		cachedQuestService = questService
+	end
+
+	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
+	if not ok then
+		warn(string.format("[CanteenService] recordEvent failed: %s", tostring(err)))
+	end
+end
 
 local function clearBoost(userId: number, restoreWalkSpeed: boolean): ()
 	local boost = activeBoosts[userId]
@@ -337,6 +391,7 @@ function CanteenService.giveSnackTool(player: Player, itemId: string): boolean
 	end)
 
 	tool.Parent = backpack
+	recordQuestEvent(player.UserId, "canteen_buy", item.id, 1)
 	return true
 end
 

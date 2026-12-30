@@ -20,6 +20,7 @@
     {
       "id": "k4_ppkn_s1_sts_001",
       "topic": "Perumusan Pancasila",
+      "difficulty": "easy",
       "prompt": "Hari Lahir Pancasila diperingati setiap tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ppkn_s1_sts_002",
       "topic": "Perumusan Pancasila",
+      "difficulty": "medium",
       "prompt": "Tiga tokoh yang mengusulkan rumusan dasar negara dalam sidang pertama BPUPKI adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ppkn_s1_sts_003",
       "topic": "Makna Sila Pancasila",
+      "difficulty": "easy",
       "prompt": "Menghormati teman yang sedang menjalankan ibadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ppkn_s1_sts_004",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Lambang sila keempat Pancasila yang bermakna musyawarah untuk mencapai mufakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ppkn_s1_sts_005",
       "topic": "Makna Sila Pancasila",
+      "difficulty": "hard",
       "prompt": "Rantai emas pada perisai Garuda Pancasila terdiri atas mata rantai berbentuk lingkaran dan persegi yang melambangkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ppkn_s1_sts_006",
       "topic": "Nilai Juang Perumus",
+      "difficulty": "medium",
       "prompt": "Sikap para perumus Pancasila yang patut kita teladani saat berbeda pendapat dalam diskusi kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ppkn_s1_sts_007",
       "topic": "Pancasila di Sekolah",
+      "difficulty": "medium",
       "prompt": "Contoh pengamalan sila ketiga Pancasila di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ppkn_s1_sts_008",
       "topic": "Pancasila di Masyarakat",
+      "difficulty": "hard",
       "prompt": "Warga desa di Bantul bekerja bakti membersihkan saluran air menjelang musim hujan. Kegiatan tersebut mencerminkan nilai ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ppkn_s1_sts_009",
       "topic": "Simbol Pancasila",
+      "difficulty": "medium",
       "prompt": "Padi dan kapas pada sila kelima Pancasila melambangkan kebutuhan pokok rakyat Indonesia, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ppkn_s1_sts_010",
       "topic": "Musyawarah",
+      "difficulty": "hard",
       "prompt": "Apabila musyawarah pemilihan ketua kelas tidak mencapai mufakat, cara terbaik yang dapat dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ppkn_s1_sts_011",
       "topic": "Konstitusi dan Norma",
+      "difficulty": "medium",
       "prompt": "Aturan atau ketentuan yang mengikat warga dalam masyarakat untuk menciptakan ketertiban disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ppkn_s1_sts_012",
       "topic": "Macam-Macam Norma",
+      "difficulty": "hard",
       "prompt": "Sanksi berupa rasa bersalah atau penyesalan dalam hati merupakan akibat pelanggaran norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ppkn_s1_sts_013",
       "topic": "Macam-Macam Norma",
+      "difficulty": "easy",
       "prompt": "Memakai helm saat dibonceng sepeda motor di jalan raya adalah contoh mematuhi norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ppkn_s1_sts_014",
       "topic": "Macam-Macam Norma",
+      "difficulty": "hard",
       "prompt": "Di Yogyakarta, membungkukkan badan dan mengucapkan 'ndherek langkung' saat berjalan di depan orang yang lebih tua merupakan contoh norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ppkn_s1_sts_015",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan contoh aturan tertulis di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ppkn_s1_sts_016",
       "topic": "Aturan Tidak Tertulis",
+      "difficulty": "hard",
       "prompt": "Contoh aturan tidak tertulis yang tetap dihormati dalam kehidupan masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ppkn_s1_sts_017",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Sesuatu yang harus kita laksanakan dengan penuh tanggung jawab disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ppkn_s1_sts_018",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan hak seorang anak di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ppkn_s1_sts_019",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Di sekolah, setelah kamu menjaga kebersihan kelas dan belajar dengan tekun, hak yang kamu peroleh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ppkn_s1_sts_020",
       "topic": "Keseimbangan Hak dan Kewajiban",
+      "difficulty": "hard",
       "prompt": "Mengapa hak dan kewajiban harus dilaksanakan secara seimbang?",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ppkn_s1_sts_021",
       "topic": "Norma Agama",
+      "difficulty": "medium",
       "prompt": "Menjalankan salat lima waktu bagi umat Islam dan beribadah ke gereja bagi umat Kristiani merupakan contoh pelaksanaan norma ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ppkn_s1_sts_022",
       "topic": "Sikap terhadap Aturan",
+      "difficulty": "medium",
       "prompt": "Jika melihat teman membuang bungkus jajanan di halaman sekolah, sikap yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ppkn_s1_sts_023",
       "topic": "Pengamalan Sila Kelima",
+      "difficulty": "easy",
       "prompt": "Membagi tugas piket kelas secara adil tanpa membedakan teman merupakan pengamalan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ppkn_s1_sts_024",
       "topic": "Konstitusi Dasar",
+      "difficulty": "medium",
       "prompt": "Hukum dasar tertulis tertinggi yang menjadi pedoman penyelenggaraan negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ppkn_s1_sts_025",
       "topic": "Manfaat Mematuhi Norma",
+      "difficulty": "easy",
       "prompt": "Salah satu manfaat mematuhi norma yang berlaku di masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,

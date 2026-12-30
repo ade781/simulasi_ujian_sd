@@ -20,6 +20,7 @@
     {
       "id": "k6_bjw_s1_sas_001",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "medium",
       "prompt": "Ukara ngoko \"Bapak lunga menyang kantor numpak sepedha\" yen diowahi dadi basa krama alus sing bener yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_bjw_s1_sas_002",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "easy",
       "prompt": "Tembung krama inggil saka tembung ngoko \"maca\" yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_bjw_s1_sas_003",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "medium",
       "prompt": "Nalika Bapak rawuh saka nyambut gawe, ukara pitakon marang Bapak sing paling sopan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_bjw_s1_sas_004",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "easy",
       "prompt": "Tembung \"omah\" ing basa krama inggil kanggo wong sing diajeni diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_bjw_s1_sas_005",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "medium",
       "prompt": "Ukara sing cocog diucapake dening murid nalika menehi buku marang Ibu Guru yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_bjw_s1_sas_006",
       "topic": "Unggah-ungguh Basa",
+      "difficulty": "easy",
       "prompt": "Ngoko lugu lumrahe digunakake nalika guneman karo ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_bjw_s1_sas_007",
       "topic": "Tembang Macapat",
+      "difficulty": "medium",
       "prompt": "Tembang macapat Kinanthi dumadi saka 6 gatra kanthi paugeran ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_bjw_s1_sas_008",
       "topic": "Tembang Macapat",
+      "difficulty": "hard",
       "prompt": "Tembang macapat Pangkur dumadi saka 7 gatra. Guru wilangan lan guru lagu gatra pungkasan tembang Pangkur yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_bjw_s1_sas_009",
       "topic": "Tembang Macapat",
+      "difficulty": "medium",
       "prompt": "Tibaning swara vokal (a, i, u, e, o) ing pungkasaning saben gatra tembang macapat diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_bjw_s1_sas_010",
       "topic": "Tembang Macapat",
+      "difficulty": "hard",
       "prompt": "Wacanen cakepan tembang Gambuh iki:\n\"Samengko ingsun tutur / sembah catur supaya lumuntur\"\nTembung \"catur\" ing gatra kasebut tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_bjw_s1_sas_011",
       "topic": "Tembang Macapat",
+      "difficulty": "medium",
       "prompt": "Tembang macapat kang nggambarake laire bayi menyang alam donya yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_bjw_s1_sas_012",
       "topic": "Paribasan / Bebasan / Saloka",
+      "difficulty": "hard",
       "prompt": "Paribasan \"Mikul dhuwur mendhem jero\" nduweni teges ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_bjw_s1_sas_013",
       "topic": "Paribasan / Bebasan / Saloka",
+      "difficulty": "hard",
       "prompt": "Bebasan \"Adigang, adigung, adiguna\" iku nggambarake watak wong sing ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_bjw_s1_sas_014",
       "topic": "Paribasan / Bebasan / Saloka",
+      "difficulty": "medium",
       "prompt": "Tegese paribasan \"Aja dumeh\" yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_bjw_s1_sas_015",
       "topic": "Paribasan / Bebasan / Saloka",
+      "difficulty": "medium",
       "prompt": "Saloka \"Gajah ngidak rapah\" tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_bjw_s1_sas_016",
       "topic": "Paribasan / Bebasan / Saloka",
+      "difficulty": "hard",
       "prompt": "Ukara sing nuduhake teges \"Sepi ing pamrih, rame ing gawe\" yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_bjw_s1_sas_017",
       "topic": "Wayang (Pandawa)",
+      "difficulty": "medium",
       "prompt": "Paraga Pandawa pambarep sing nduweni watak sabar, jujur, ora tau nesu, lan duwe pusaka Jamus Kalimasada yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_bjw_s1_sas_018",
       "topic": "Wayang (Pandawa)",
+      "difficulty": "easy",
       "prompt": "Pusaka kuku Pancanaka diduweni dening paraga Pandawa sing gagah perkasa, yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_bjw_s1_sas_019",
       "topic": "Budaya Yogyakarta & Bantul",
+      "difficulty": "medium",
       "prompt": "Ing Kabupaten Bantul ana sentra kerajinan batik tulis kang kondhang ing Desa Wukirsari, Kecamatan Imogiri, yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_bjw_s1_sas_020",
       "topic": "Budaya Yogyakarta & Bantul",
+      "difficulty": "medium",
       "prompt": "Kawasan bersejarah ing Kutha Yogyakarta kang misuwur minangka sentra kerajinan perak yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_bjw_s1_sas_021",
       "topic": "Wayang (Punakawan)",
+      "difficulty": "easy",
       "prompt": "Ing klompok Punakawan, paraga sing irunge dawa, awake dhuwur, lan pinter ngomong/dagelan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_bjw_s1_sas_022",
       "topic": "Sesorah (Pidhato)",
+      "difficulty": "easy",
       "prompt": "Perangan pisanan ing sesorah (pidhato) resmi sadurunge purwaka basa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_bjw_s1_sas_023",
       "topic": "Sesorah (Pidhato)",
+      "difficulty": "easy",
       "prompt": "Nalika sesorah ing ngarepe wong akeh, sikap awak lan swara sing becik yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_bjw_s1_sas_024",
       "topic": "Sesorah (Pidhato)",
+      "difficulty": "hard",
       "prompt": "Sesorah kang ancas utawa tujuane menehi panglipur supaya para rawuh seneng diarani sesorah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_bjw_s1_sas_025",
       "topic": "Sesorah (Pidhato)",
+      "difficulty": "easy",
       "prompt": "Ukara ing sesorah \"Bapak Kepala Sekolah saha Bapak Ibu Guru ingkang kula urmati\" kalebu perangan ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_bjw_s1_sas_026",
       "topic": "Aksara Jawa (Sandhangan)",
+      "difficulty": "hard",
       "prompt": "Ing Aksara Jawa, tembung \"sega\" lan \"lele\" pada-pada duwe aksara \"e\". Bedane sandhangan swara sing dienggo yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_bjw_s1_sas_027",
       "topic": "Aksara Jawa (Sandhangan Panyigeg Wanda)",
+      "difficulty": "medium",
       "prompt": "Sandhangan panyigeg wanda sing dienggo kanggo nulis swara mati \"-ng\" ing tembung \"kucing\" yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_bjw_s1_sas_028",
       "topic": "Aksara Jawa (Sandhangan Wyanjana)",
+      "difficulty": "hard",
       "prompt": "Nalika nulis tembung \"prabu\" utawa \"krama\" nganggo Aksara Jawa, swara sisipan \"-r-\" ing antarane konsonan lan vokal ditulis nganggo sandhangan wyanjana ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_bjw_s1_sas_029",
       "topic": "Aksara Jawa (Pasangan)",
+      "difficulty": "hard",
       "prompt": "Ing panulisan tembung \"bapak tindak\" nganggo Aksara Jawa, aksara \"ka\" ing \"bapak\" dipateni supaya ora muni \"bapaka\". Cara mateni sing bener yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_bjw_s1_sas_030",
       "topic": "Aksara Jawa (Carakan)",
+      "difficulty": "medium",
       "prompt": "Urutan aksara nglegena (carakan) larik katelu sabubare \"da, ta, sa, wa, la\" yaiku ...",
       "image_ref": null,
       "image_alt": null,

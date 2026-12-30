@@ -20,6 +20,7 @@
     {
       "id": "k2_sbdp_s1_sts_001",
       "topic": "Warna Dasar",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang termasuk tiga warna dasar (warna primer) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_sbdp_s1_sts_002",
       "topic": "Campuran Warna",
+      "difficulty": "medium",
       "prompt": "Jika warna merah dicampur dengan warna kuning, akan menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_sbdp_s1_sts_003",
       "topic": "Campuran Warna",
+      "difficulty": "easy",
       "prompt": "Campuran warna biru dan kuning akan menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_sbdp_s1_sts_004",
       "topic": "Alat Menggambar",
+      "difficulty": "medium",
       "prompt": "Untuk membuat gambar garis yang lurus dan rapi di buku gambar, kita dapat menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_sbdp_s1_sts_005",
       "topic": "Alat Mewarnai",
+      "difficulty": "medium",
       "prompt": "Alat mewarnai yang berbahan dasar lilin dan terasa licin saat digoreskan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_sbdp_s1_sts_006",
       "topic": "Karya Dua Dimensi",
+      "difficulty": "medium",
       "prompt": "Contoh karya seni dua dimensi yang hanya dapat dilihat dari arah depan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_sbdp_s1_sts_007",
       "topic": "Jenis Garis",
+      "difficulty": "medium",
       "prompt": "Garis yang berbentuk naik turun seperti ombak di laut disebut garis ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_sbdp_s1_sts_008",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Bunyi yang pendek dan panjang dalam sebuah lagu diatur oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_sbdp_s1_sts_009",
       "topic": "Bunyi Alam dan Buatan",
+      "difficulty": "easy",
       "prompt": "Contoh bunyi yang berasal dari alam adalah suara ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_sbdp_s1_sts_010",
       "topic": "Bunyi Alam dan Buatan",
+      "difficulty": "easy",
       "prompt": "Bunyi tepuk tangan dan hentakan kaki termasuk bunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_sbdp_s1_sts_011",
       "topic": "Dinamika Lagu",
+      "difficulty": "easy",
       "prompt": "Suara lagu yang dinyanyikan dengan kuat dan jelas terdengar ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_sbdp_s1_sts_012",
       "topic": "Lagu Anak",
+      "difficulty": "easy",
       "prompt": "Lagu 'Balonku' bercerita tentang balon yang memiliki ... warna.",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_sbdp_s1_sts_013",
       "topic": "Gerak Tari",
+      "difficulty": "medium",
       "prompt": "Dalam menari, anggota tubuh yang bisa digerakkan seperti sayap burung yang mengepak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_sbdp_s1_sts_014",
       "topic": "Gerak Tari",
+      "difficulty": "medium",
       "prompt": "Menari menirukan gerakan kelinci melompat banyak menggunakan kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_sbdp_s1_sts_015",
       "topic": "Gerak Alam",
+      "difficulty": "medium",
       "prompt": "Gerakan melambaikan tangan pelan ke kiri dan ke kanan menirukan gerakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_sbdp_s1_sts_016",
       "topic": "Kerajinan Kolase",
+      "difficulty": "medium",
       "prompt": "Karya seni menempelkan potongan kertas warna, daun kering, atau biji-bijian pada gambar disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_sbdp_s1_sts_017",
       "topic": "Bahan Alam",
+      "difficulty": "medium",
       "prompt": "Contoh bahan alam yang bisa digunakan untuk membuat hiasan bingkai foto adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_sbdp_s1_sts_018",
       "topic": "Alat Perekat",
+      "difficulty": "medium",
       "prompt": "Saat menempelkan potongan kertas warna pada buku gambar, kita membutuhkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_sbdp_s1_sts_019",
       "topic": "Origami",
+      "difficulty": "medium",
       "prompt": "Seni melipat kertas menjadi bentuk pesawat, katak, atau burung berasal dari Jepang dan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_sbdp_s1_sts_020",
       "topic": "Karya Tiga Dimensi",
+      "difficulty": "easy",
       "prompt": "Tanah liat atau plastisin dapat dibentuk dengan cara dipijat dan ditekan untuk membuat ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_sbdp_s1_sts_021",
       "topic": "Lagu Nasional",
+      "difficulty": "easy",
       "prompt": "Lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_sbdp_s1_sts_022",
       "topic": "Alat Musik Ritmis",
+      "difficulty": "easy",
       "prompt": "Alat musik yang dimainkan dengan cara dipukul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_sbdp_s1_sts_023",
       "topic": "Tekstur Benda",
+      "difficulty": "easy",
       "prompt": "Permukaan kulit buah salak atau batu karang jika diraba terasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_sbdp_s1_sts_024",
       "topic": "Kerapian Berkarya",
+      "difficulty": "medium",
       "prompt": "Setelah selesai membuat prakarya menggunting kertas di kelas, sisa potongan kertas harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_sbdp_s1_sts_025",
       "topic": "Seni Daerah",
+      "difficulty": "easy",
       "prompt": "Kain tradisional khas Indonesia yang digambar menggunakan canting dan malam disebut ...",
       "image_ref": null,
       "image_alt": null,

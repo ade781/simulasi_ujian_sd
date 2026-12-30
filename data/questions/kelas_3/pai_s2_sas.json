@@ -20,6 +20,7 @@
     {
       "id": "k3_pai_s2_sas_001",
       "topic": "Al-Qur'an dan Hadis",
+      "difficulty": "medium",
       "prompt": "Dalam hadis riwayat Bukhari dan Muslim, salat berjamaah lebih utama daripada salat sendirian sebanyak ... derajat.",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_pai_s2_sas_002",
       "topic": "Al-Qur'an dan Hadis",
+      "difficulty": "easy",
       "prompt": "Orang yang memimpin jalannya salat berjamaah disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_pai_s2_sas_003",
       "topic": "Al-Qur'an dan Hadis",
+      "difficulty": "easy",
       "prompt": "Hadis tentang salat berjamaah mengajarkan umat Islam untuk selalu hidup ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_pai_s2_sas_004",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "easy",
       "prompt": "Beriman kepada kitab-kitab Allah Swt. merupakan rukun iman yang ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_pai_s2_sas_005",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "easy",
       "prompt": "Kitab suci Al-Qur'an diturunkan Allah Swt. kepada Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_pai_s2_sas_006",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "easy",
       "prompt": "Kitab Taurat diturunkan kepada Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_pai_s2_sas_007",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "easy",
       "prompt": "Kitab suci yang diturunkan kepada Nabi Daud a.s. adalah kitab ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_pai_s2_sas_008",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "easy",
       "prompt": "Kitab Injil diturunkan Allah Swt. kepada Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_pai_s2_sas_009",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Kalimat tayyibah 'Subhanallah' dibaca ketika kita melihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_pai_s2_sas_010",
       "topic": "Perilaku Terpuji",
+      "difficulty": "easy",
       "prompt": "Kalimat tayyibah 'Masya Allah' memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_pai_s2_sas_011",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Setelah menerima nikmat atau berhasil meraih prestasi, kita sebaiknya mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_pai_s2_sas_012",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Saat kita tidak sengaja berbuat salah atau lupa, kalimat tayyibah yang dibaca untuk memohon ampun adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_pai_s2_sas_013",
       "topic": "Zikir dan Doa",
+      "difficulty": "easy",
       "prompt": "Bacaan takbir yang diucapkan setelah salat fardu berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_pai_s2_sas_014",
       "topic": "Salat Sunah Rawatib",
+      "difficulty": "medium",
       "prompt": "Salat sunah yang dikerjakan mengiringi salat fardu (sebelum atau sesudahnya) disebut salat ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_pai_s2_sas_015",
       "topic": "Salat Sunah Rawatib",
+      "difficulty": "easy",
       "prompt": "Salat sunah rawatib yang dikerjakan sebelum salat fardu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_pai_s2_sas_016",
       "topic": "Kisah Nabi Muhammad saw.",
+      "difficulty": "easy",
       "prompt": "Nabi Muhammad saw. melakukan hijrah dari kota Mekah menuju kota ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_pai_s2_sas_017",
       "topic": "Kisah Nabi Muhammad saw.",
+      "difficulty": "medium",
       "prompt": "Sahabat yang setia menemani Nabi Muhammad saw. dalam perjalanan hijrah ke Madinah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_pai_s2_sas_018",
       "topic": "Kisah Nabi Muhammad saw.",
+      "difficulty": "medium",
       "prompt": "Bangunan pertama yang dibangun Nabi Muhammad saw. setibanya di Madinah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_pai_s2_sas_019",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Menjenguk teman yang sedang sakit dan mendoakannya agar segera sembuh merupakan contoh sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_pai_s2_sas_020",
       "topic": "Zikir dan Doa",
+      "difficulty": "easy",
       "prompt": "Setelah selesai berdoa, kita dianjurkan menutup doa dengan ucapan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_pai_s2_sas_021",
       "topic": "Beriman kepada Kitab Allah",
+      "difficulty": "medium",
       "prompt": "Cara mencintai Al-Qur'an dalam kehidupan sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_pai_s2_sas_022",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Sikap mensyukuri nikmat kesehatan dapat dilakukan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_pai_s2_sas_023",
       "topic": "Al-Qur'an dan Hadis",
+      "difficulty": "medium",
       "prompt": "Posisi saf (barisan) makmum dalam salat berjamaah sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_pai_s2_sas_024",
       "topic": "Kisah Nabi Muhammad saw.",
+      "difficulty": "medium",
       "prompt": "Teladan utama yang dapat diambil dari peristiwa persaudaraan kaum Muhajirin dan Ansar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_pai_s2_sas_025",
       "topic": "Zikir dan Doa",
+      "difficulty": "easy",
       "prompt": "Berzikir dan berdoa setelah salat membuat hati menjadi ...",
       "image_ref": null,
       "image_alt": null,

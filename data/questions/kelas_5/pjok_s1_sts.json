@@ -20,10 +20,16 @@
     {
       "id": "k5_pjok_s1_sts_001",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "medium",
       "prompt": "Gerakan memindahkan bola dari satu pemain ke pemain lain dalam satu tim menggunakan kaki disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mengoper (passing)", "Menyundul ke luar", "Melompat di tempat", "Berbaring"],
+      "options": [
+        "Mengoper (passing)",
+        "Menyundul ke luar",
+        "Melompat di tempat",
+        "Berbaring"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Passing adalah teknik mengoper bola kepada rekan setim agar alur permainan terjaga.",
@@ -32,10 +38,16 @@
     {
       "id": "k5_pjok_s1_sts_002",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "medium",
       "prompt": "Dalam permainan sepak bola, bagian tubuh yang tidak boleh menyentuh bola bagi pemain selain penjaga gawang adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Paha", "Tangan dan lengan", "Kaki bagian dalam", "Dada"],
+      "options": [
+        "Paha",
+        "Tangan dan lengan",
+        "Kaki bagian dalam",
+        "Dada"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pemain lapangan tidak diperbolehkan menyentuh bola dengan tangan atau lengan (handball).",
@@ -44,10 +56,16 @@
     {
       "id": "k5_pjok_s1_sts_003",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "easy",
       "prompt": "Teknik memantul-mantulkan bola basket ke lantai sambil berjalan atau berlari disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Shooting", "Chest pass", "Dribbling (menggiring)", "Rebound"],
+      "options": [
+        "Shooting",
+        "Chest pass",
+        "Dribbling (menggiring)",
+        "Rebound"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Dribbling dilakukan dengan mendorong bola memantul ke lantai menggunakan jari-jari tangan yang terkendali.",
@@ -56,10 +74,16 @@
     {
       "id": "k5_pjok_s1_sts_004",
       "topic": "Permainan Invasi - Bola Basket",
+      "difficulty": "easy",
       "prompt": "Operan lurus setinggi dada dengan dua tangan dalam permainan bola basket disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bounce pass", "Overhead pass", "Hook pass", "Chest pass"],
+      "options": [
+        "Bounce pass",
+        "Overhead pass",
+        "Hook pass",
+        "Chest pass"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Chest pass adalah operan cepat dan lurus dari depan dada menuju dada teman satu tim.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_pjok_s1_sts_005",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Servis yang dilakukan untuk memulai permainan bola voli biasanya diawali dari ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Belakang garis belakang lapangan", "Tepat di bawah net", "Luar garis samping depan", "Tengah lapangan"],
+      "options": [
+        "Belakang garis belakang lapangan",
+        "Tepat di bawah net",
+        "Luar garis samping depan",
+        "Tengah lapangan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Servis dilakukan dari belakang garis akhir (garis belakang) lapangan tanpa menginjak garis saat memukul bola.",
@@ -80,10 +110,16 @@
     {
       "id": "k5_pjok_s1_sts_006",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Teknik menerima bola voli yang datang rendah dengan kedua lengan dirapatkan dan lurus ke depan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Smash", "Passing bawah", "Passing atas", "Block"],
+      "options": [
+        "Smash",
+        "Passing bawah",
+        "Passing atas",
+        "Block"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Passing bawah digunakan untuk menerima servis atau bola yang datang rendah.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_pjok_s1_sts_007",
       "topic": "Permainan Net - Bulu Tangkis",
+      "difficulty": "easy",
       "prompt": "Alat yang dipukul menggunakan raket dalam permainan bulu tangkis disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bola kasti", "Bola tenis", "Kok (shuttlecock)", "Peluru"],
+      "options": [
+        "Bola kasti",
+        "Bola tenis",
+        "Kok (shuttlecock)",
+        "Peluru"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Bulu tangkis dimainkan dengan memukul kok (shuttlecock) melewati net menggunakan raket.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_pjok_s1_sts_008",
       "topic": "Permainan Lapangan - Kasti",
+      "difficulty": "medium",
       "prompt": "Permainan kasti dimainkan secara beregu dengan jumlah regu dalam satu pertandingan sebanyak ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["1 regu", "3 regu", "4 regu", "2 regu (pemukul dan penjaga)"],
+      "options": [
+        "1 regu",
+        "3 regu",
+        "4 regu",
+        "2 regu (pemukul dan penjaga)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kasti dimainkan oleh dua regu yang bergantian menjadi regu pemukul dan regu penjaga.",
@@ -116,10 +164,16 @@
     {
       "id": "k5_pjok_s1_sts_009",
       "topic": "Permainan Lapangan - Kasti",
+      "difficulty": "medium",
       "prompt": "Lemparan bola kasti untuk jarak dekat agar arahnya lurus dan cepat adalah lemparan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mendatar", "Melambung tinggi", "Menggelinding pelan", "Ke atas kepala sendiri"],
+      "options": [
+        "Mendatar",
+        "Melambung tinggi",
+        "Menggelinding pelan",
+        "Ke atas kepala sendiri"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Lemparan mendatar setinggi dada cocok untuk operan cepat jarak dekat atau menengah.",
@@ -128,10 +182,16 @@
     {
       "id": "k5_pjok_s1_sts_010",
       "topic": "Gerak Dasar",
+      "difficulty": "easy",
       "prompt": "Gerakan berpindah tempat seperti berjalan, berlari, dan melompat termasuk gerak dasar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Nonlokomotor", "Lokomotor", "Manipulatif", "Statis"],
+      "options": [
+        "Nonlokomotor",
+        "Lokomotor",
+        "Manipulatif",
+        "Statis"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Gerak lokomotor adalah gerak tubuh yang berpindah tempat dari satu titik ke titik lain.",
@@ -140,10 +200,16 @@
     {
       "id": "k5_pjok_s1_sts_011",
       "topic": "Gerak Dasar",
+      "difficulty": "medium",
       "prompt": "Contoh gerak manipulatif dalam permainan bola besar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membungkukkan badan", "Menekuk lutut di tempat", "Menendang dan menangkap bola", "Menggelengkan kepala"],
+      "options": [
+        "Membungkukkan badan",
+        "Menekuk lutut di tempat",
+        "Menendang dan menangkap bola",
+        "Menggelengkan kepala"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Gerak manipulatif melibatkan keterampilan menggunakan alat atau objek seperti bola dan raket.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_pjok_s1_sts_012",
       "topic": "Atletik - Lari dan Lompat",
+      "difficulty": "hard",
       "prompt": "Aba-aba start jongkok pada lari jarak pendek (sprint) yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Satu, dua, tiga!", "Maju, jalan, berhenti!", "Awas, siap, lari!", "Bersedia, siap, ya!"],
+      "options": [
+        "Satu, dua, tiga!",
+        "Maju, jalan, berhenti!",
+        "Awas, siap, lari!",
+        "Bersedia, siap, ya!"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Aba-aba resmi start jongkok adalah 'Bersedia', 'Siap', lalu 'Ya!' (atau bunyi peluit/pistol).",
@@ -164,10 +236,16 @@
     {
       "id": "k5_pjok_s1_sts_013",
       "topic": "Atletik - Lari dan Lompat",
+      "difficulty": "medium",
       "prompt": "Saat mendarat di bak pasir pada lompat jauh, sebaiknya menggunakan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kedua kaki secara bersamaan dengan lutut mengeper", "Satu tangan terlebih dahulu", "Lutut lurus kaku", "Punggung menghadap pasir"],
+      "options": [
+        "Kedua kaki secara bersamaan dengan lutut mengeper",
+        "Satu tangan terlebih dahulu",
+        "Lutut lurus kaku",
+        "Punggung menghadap pasir"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Mendarat dengan kedua kaki dan menekuk lutut (mengeper) mengurangi risiko cedera.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_pjok_s1_sts_014",
       "topic": "Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Seni bela diri tradisional asli Indonesia yang melatih ketangkasan sekaligus sportivitas adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Karate", "Pencak silat", "Taekwondo", "Judo"],
+      "options": [
+        "Karate",
+        "Pencak silat",
+        "Taekwondo",
+        "Judo"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pencak silat adalah seni bela diri warisan budaya Nusantara yang diakui dunia.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_pjok_s1_sts_015",
       "topic": "Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Posisi menapakkan kaki untuk memperkokoh tubuh saat bersiap bertahan atau menyerang dalam pencak silat disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Elakan", "Tendangan", "Kuda-kuda", "Tangkisan"],
+      "options": [
+        "Elakan",
+        "Tendangan",
+        "Kuda-kuda",
+        "Tangkisan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kuda-kuda adalah fondasi keseimbangan tubuh dalam pencak silat.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_pjok_s1_sts_016",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "hard",
       "prompt": "Tujuan utama melakukan pemanasan sebelum berolahraga inti adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membuat tubuh cepat lelah", "Menurunkan suhu tubuh", "Menghabiskan waktu pelajaran", "Menyiapkan otot dan sendi agar terhindar dari cedera"],
+      "options": [
+        "Membuat tubuh cepat lelah",
+        "Menurunkan suhu tubuh",
+        "Menghabiskan waktu pelajaran",
+        "Menyiapkan otot dan sendi agar terhindar dari cedera"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pemanasan meningkatkan aliran darah dan kelenturan otot sehingga risiko cedera berkurang.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_pjok_s1_sts_017",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "hard",
       "prompt": "Latihan berlari pelan (joging) secara teratur selama 15–20 menit bermanfaat untuk meningkatkan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Daya tahan jantung dan paru-paru", "Rasa kantuk", "Kekakuan otot", "Cedera pergelangan kaki"],
+      "options": [
+        "Daya tahan jantung dan paru-paru",
+        "Rasa kantuk",
+        "Kekakuan otot",
+        "Cedera pergelangan kaki"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Joging merupakan latihan aerobik yang memperkuat sistem pernapasan dan jantung.",
@@ -224,10 +326,16 @@
     {
       "id": "k5_pjok_s1_sts_018",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berolahraga berat, kita sebaiknya melakukan gerakan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Duduk langsung sambil minum es banyak", "Pendinginan (cooling down)", "Lari sekuat tenaga lagi", "Melompat tinggi"],
+      "options": [
+        "Duduk langsung sambil minum es banyak",
+        "Pendinginan (cooling down)",
+        "Lari sekuat tenaga lagi",
+        "Melompat tinggi"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pendinginan membantu menurunkan denyut jantung secara bertahap dan merilekskan otot.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_pjok_s1_sts_019",
       "topic": "Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Gerakan menghindar dari serangan lawan dengan memindahkan tubuh ke samping tanpa menyentuh serangan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pukulan", "Tangkisan", "Elakan", "Kuda-kuda"],
+      "options": [
+        "Pukulan",
+        "Tangkisan",
+        "Elakan",
+        "Kuda-kuda"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Elakan adalah teknik pembelaan dengan menggeser posisi badan agar terhindar dari serangan lawan.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_pjok_s1_sts_020",
       "topic": "Permainan Invasi - Sepak Bola",
+      "difficulty": "hard",
       "prompt": "Sikap sportivitas yang tepat saat tim kita kalah dalam pertandingan persahabatan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Marah kepada wasit", "Mengejek tim lawan", "Langsung pergi meninggalkan lapangan", "Menyalami tim lawan dan mengucapkan selamat"],
+      "options": [
+        "Marah kepada wasit",
+        "Mengejek tim lawan",
+        "Langsung pergi meninggalkan lapangan",
+        "Menyalami tim lawan dan mengucapkan selamat"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Sportivitas mengajarkan kita menerima kekalahan dengan lapang dada dan tetap menghormati lawan.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_pjok_s1_sts_021",
       "topic": "Gerak Dasar",
+      "difficulty": "easy",
       "prompt": "Memutar lengan dan mengayunkan kaki tanpa berpindah tempat termasuk gerak dasar ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Nonlokomotor", "Lokomotor", "Manipulatif", "Transisi"],
+      "options": [
+        "Nonlokomotor",
+        "Lokomotor",
+        "Manipulatif",
+        "Transisi"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Gerak nonlokomotor adalah gerak yang dilakukan di tempat tanpa berpindah lokasi.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_pjok_s1_sts_022",
       "topic": "Atletik - Lari dan Lompat",
+      "difficulty": "easy",
       "prompt": "Saat menolak pada papan tumpuan lompat jauh, kaki yang digunakan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kedua kaki secara bersamaan", "Satu kaki yang paling kuat", "Bagian tumit saja", "Ujung sepatu bagian luar"],
+      "options": [
+        "Kedua kaki secara bersamaan",
+        "Satu kaki yang paling kuat",
+        "Bagian tumit saja",
+        "Ujung sepatu bagian luar"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tolakan lompat jauh dilakukan menggunakan satu kaki terkuat agar dorongan maksimal.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_pjok_s1_sts_023",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "easy",
       "prompt": "Latihan push-up bermanfaat terutama untuk melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kaki dan betis", "Leher", "Lengan, bahu, dan dada", "Pergelangan kaki"],
+      "options": [
+        "Kaki dan betis",
+        "Leher",
+        "Lengan, bahu, dan dada",
+        "Pergelangan kaki"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Push-up melatih otot lengan, bahu, dada, dan sedikit otot inti.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_pjok_s1_sts_024",
       "topic": "Permainan Net - Bola Voli",
+      "difficulty": "hard",
       "prompt": "Pemain bola voli yang bertugas khusus bertahan dengan seragam warna berbeda dan tidak boleh melakukan smash dari depan net disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tosser", "Smasher", "Server", "Libero"],
+      "options": [
+        "Tosser",
+        "Smasher",
+        "Server",
+        "Libero"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Libero adalah pemain spesialis bertahan yang memakai jersey berbeda dari rekan setimnya.",
@@ -308,10 +452,16 @@
     {
       "id": "k5_pjok_s1_sts_025",
       "topic": "Keselamatan Berolahraga",
+      "difficulty": "hard",
       "prompt": "Pakaian yang paling tepat dikenakan saat mengikuti pelajaran olahraga di lapangan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Seragam olahraga yang menyerap keringat dan sepatu olahraga", "Seragam batik dan sandal", "Kemeja ketat dan sepatu pantofel", "Jaket tebal berbahan plastik"],
+      "options": [
+        "Seragam olahraga yang menyerap keringat dan sepatu olahraga",
+        "Seragam batik dan sandal",
+        "Kemeja ketat dan sepatu pantofel",
+        "Jaket tebal berbahan plastik"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pakaian olahraga yang nyaman serta sepatu yang pas melindungi kaki dan memudahkan gerak.",

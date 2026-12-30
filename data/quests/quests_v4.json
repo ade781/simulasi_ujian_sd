@@ -1,0 +1,548 @@
+{
+  "schema_version": 4,
+  "title": "Quest & Cerita Dusun Cimpon (SD Negeri Cimpon)",
+  "quests": [
+    {
+      "id": "daily_upacara_pagi",
+      "title": "Disiplin Upacara Pagi",
+      "description": "Sugeng enjang! Ikuti upacara bendera di halaman SD Negeri Cimpon dengan tertib dan rapi.",
+      "kind": "daily",
+      "eventType": "upacara",
+      "target": 1,
+      "reward": {
+        "coins": 15,
+        "stars": 1,
+        "xp": 30,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_ujian_kilat",
+      "title": "Latihan Ujian Harian",
+      "description": "Selesaikan 1 simulasi ujian mata pelajaran apa saja untuk mengasah kemampuan belajarmu hari ini.",
+      "kind": "daily",
+      "eventType": "exam_done",
+      "target": 1,
+      "reward": {
+        "coins": 25,
+        "stars": 1,
+        "xp": 40,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_adaptif_cerdas",
+      "title": "Kuis Adaptif Tepat Sasaran",
+      "description": "Kerjakan 1 sesi latihan adaptif agar topik yang masih sulit jadi makin mudah dipahami.",
+      "kind": "daily",
+      "eventType": "adaptive_done",
+      "target": 1,
+      "reward": {
+        "coins": 30,
+        "stars": 1,
+        "xp": 45,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_baca_perpustakaan",
+      "title": "Satu Buku Satu Ilmu",
+      "description": "Kunjungi perpustakaan sekolah lalu baca 1 buku sampai selesai. Ilmu itu cahayane urip!",
+      "kind": "daily",
+      "eventType": "book_read",
+      "target": 1,
+      "reward": {
+        "coins": 15,
+        "stars": 1,
+        "xp": 30,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_jajan_kantin",
+      "title": "Istirahat Sehat di Kantin",
+      "description": "Monggo mampir kantin sekolah dan beli 1 jajanan sehat dengan koin belajarmu saat waktu istirahat.",
+      "kind": "daily",
+      "eventType": "canteen_buy",
+      "target": 1,
+      "reward": {
+        "coins": 10,
+        "stars": 0,
+        "xp": 25,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_ibadah_dzuhur",
+      "title": "Tertib Wudhu & Shalat",
+      "description": "Laksanakan 1 kegiatan ibadah (wudhu atau shalat berjamaah) dengan khusyuk dan penuh kedisiplinan.",
+      "kind": "daily",
+      "eventType": "worship",
+      "target": 1,
+      "reward": {
+        "coins": 20,
+        "stars": 2,
+        "xp": 35,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_latihan_pramuka",
+      "title": "Semangat Pramuka Cimpon",
+      "description": "Ikuti 1 kegiatan latihan Pramuka di halaman sekolah untuk melatih kekompakan dan kemandirian.",
+      "kind": "daily",
+      "eventType": "scout",
+      "target": 1,
+      "reward": {
+        "coins": 20,
+        "stars": 1,
+        "xp": 35,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_olahraga_sehat",
+      "title": "Pemanasan & Olahraga Pagi",
+      "description": "Ikuti 1 aktivitas olahraga bersama teman-teman supaya badan segar dan pikiran tetap fokus belajar.",
+      "kind": "daily",
+      "eventType": "sport",
+      "target": 1,
+      "reward": {
+        "coins": 15,
+        "stars": 1,
+        "xp": 30,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_menang_duel",
+      "title": "Duel Kuis Bersahabat",
+      "description": "Tantang teman sekelas dan menangkan 1 pertandingan Duel Kuis hari ini secara sportif!",
+      "kind": "daily",
+      "eventType": "duel_win",
+      "target": 1,
+      "reward": {
+        "coins": 30,
+        "stars": 1,
+        "xp": 45,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_ikut_turnamen",
+      "title": "Berani Masuk Turnamen",
+      "description": "Daftar dan ikuti 1 turnamen kuis sekolah untuk menguji kecepatan dan ketelitian menjawab soal.",
+      "kind": "daily",
+      "eventType": "tournament_join",
+      "target": 1,
+      "reward": {
+        "coins": 35,
+        "stars": 2,
+        "xp": 50,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_sapa_warga",
+      "title": "Sopan Menyapa Warga",
+      "description": "Terapkan unggah-ungguh Jawa: sapa dan mengobrol dengan 2 NPC di lingkungan sekolah atau Dusun Cimpon.",
+      "kind": "daily",
+      "eventType": "npc_talk",
+      "target": 2,
+      "reward": {
+        "coins": 15,
+        "stars": 0,
+        "xp": 25,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "daily_jelajah_cimpon",
+      "title": "Jalan Santai Sekitar Dusun",
+      "description": "Kunjungi 2 titik landmark di area SDN Cimpon dan Dusun Cimpon untuk mengenal lingkungan sekitar.",
+      "kind": "daily",
+      "eventType": "landmark_visit",
+      "target": 2,
+      "reward": {
+        "coins": 20,
+        "stars": 1,
+        "xp": 35,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_pejuang_ujian",
+      "title": "Pejuang Ujian Pekan Ini",
+      "description": "Selesaikan 5 simulasi ujian dalam minggu ini. Sregep sinau bakal ngundhuh wohing pakarti!",
+      "kind": "weekly",
+      "eventType": "exam_done",
+      "target": 5,
+      "reward": {
+        "coins": 90,
+        "stars": 3,
+        "xp": 140,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_rajin_literasi",
+      "title": "Duta Literasi Pekanan",
+      "description": "Baca 4 buku di Perpustakaan SDN Cimpon sepanjang minggu ini untuk memperkaya wawasanmu.",
+      "kind": "weekly",
+      "eventType": "book_read",
+      "target": 4,
+      "reward": {
+        "coins": 60,
+        "stars": 2,
+        "xp": 110,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_duelist_tangguh",
+      "title": "Bintang Duel Kuis",
+      "description": "Raih 3 kemenangan dalam mode Duel Kuis minggu ini dengan semangat sportivitas tinggi.",
+      "kind": "weekly",
+      "eventType": "duel_win",
+      "target": 3,
+      "reward": {
+        "coins": 80,
+        "stars": 2,
+        "xp": 130,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_peserta_turnamen",
+      "title": "Langganan Turnamen Cimpon",
+      "description": "Ikuti 3 turnamen kuis sekolah dalam satu pekan untuk terus melatih mental juara.",
+      "kind": "weekly",
+      "eventType": "tournament_join",
+      "target": 3,
+      "reward": {
+        "coins": 100,
+        "stars": 3,
+        "xp": 150,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_teladan_ibadah",
+      "title": "Teladan Ibadah & Akhlak",
+      "description": "Laksanakan 4 kali kegiatan wudhu atau shalat berjamaah selama pekan ini agar hati tenang.",
+      "kind": "weekly",
+      "eventType": "worship",
+      "target": 4,
+      "reward": {
+        "coins": 50,
+        "stars": 3,
+        "xp": 100,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "weekly_aktif_latihan",
+      "title": "Master Latihan Adaptif",
+      "description": "Tuntaskan 3 sesi kuis adaptif minggu ini supaya pemahaman setiap materi makin mantap.",
+      "kind": "weekly",
+      "eventType": "adaptive_done",
+      "target": 3,
+      "reward": {
+        "coins": 70,
+        "stars": 2,
+        "xp": 120,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch1_sapa_kepsek",
+      "title": "Bab 1: Sugeng Enjang, Pak/Bu Kepsek",
+      "description": "Temui Kepala Sekolah SDN Cimpon untuk menerima sambutan pagi dan petunjuk kegiatan belajar hari ini.",
+      "kind": "story",
+      "eventType": "npc_talk",
+      "target": 1,
+      "targetFilter": "kepala_sekolah",
+      "chapter": 1,
+      "prerequisiteIds": [],
+      "reward": {
+        "coins": 20,
+        "stars": 1,
+        "xp": 45,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch1_upacara_bendera",
+      "title": "Bab 1: Baris Rapi di Upacara",
+      "description": "Ikuti upacara bendera di halaman depan SDN Cimpon dengan sikap tegap dan penuh hormat.",
+      "kind": "story",
+      "eventType": "upacara",
+      "target": 1,
+      "chapter": 1,
+      "prerequisiteIds": [
+        "story_ch1_sapa_kepsek"
+      ],
+      "reward": {
+        "coins": 25,
+        "stars": 1,
+        "xp": 55,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch1_ujian_pertama",
+      "title": "Bab 1: Langkah Pertama Ujian",
+      "description": "Setelah upacara selesai, selesaikan 1 simulasi ujian di ruang kelasmu untuk memulai petualangan belajar.",
+      "kind": "story",
+      "eventType": "exam_done",
+      "target": 1,
+      "chapter": 1,
+      "prerequisiteIds": [
+        "story_ch1_upacara_bendera"
+      ],
+      "reward": {
+        "coins": 40,
+        "stars": 2,
+        "xp": 80,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch2_kunjungi_perpustakaan",
+      "title": "Bab 2: Menuju Ruang Buku",
+      "description": "Kunjungi Perpustakaan SDN Cimpon untuk melihat koleksi cerita rakyat, buku pelajaran, dan bacaan seru.",
+      "kind": "story",
+      "eventType": "landmark_visit",
+      "target": 1,
+      "targetFilter": "perpustakaan",
+      "chapter": 2,
+      "prerequisiteIds": [
+        "story_ch1_ujian_pertama"
+      ],
+      "reward": {
+        "coins": 25,
+        "stars": 1,
+        "xp": 55,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch2_baca_buku_pertama",
+      "title": "Bab 2: Lembar Pertama Literasi",
+      "description": "Pilih 1 buku menarik di perpustakaan lalu baca sampai halaman terakhir. Matur nuwun sudah gemar membaca!",
+      "kind": "story",
+      "eventType": "book_read",
+      "target": 1,
+      "chapter": 2,
+      "prerequisiteIds": [
+        "story_ch2_kunjungi_perpustakaan"
+      ],
+      "reward": {
+        "coins": 35,
+        "stars": 2,
+        "xp": 75,
+        "badgeId": null,
+        "titleId": "bintang_literasi"
+      }
+    },
+    {
+      "id": "story_ch2_sapa_ibu_kantin",
+      "title": "Bab 2: Salam Hangat untuk Ibu Kantin",
+      "description": "Saat bel istirahat berbunyi, sapa Ibu Kantin dengan sopan: \"Sugeng siang, Bu, badhe tumbas jajanan.\"",
+      "kind": "story",
+      "eventType": "npc_talk",
+      "target": 1,
+      "targetFilter": "ibu_kantin",
+      "chapter": 2,
+      "prerequisiteIds": [
+        "story_ch2_baca_buku_pertama"
+      ],
+      "reward": {
+        "coins": 20,
+        "stars": 1,
+        "xp": 50,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch2_jajan_sehat_kantin",
+      "title": "Bab 2: Mengisi Energi di Kantin",
+      "description": "Beli 1 jajanan sehat di kantin sekolah agar tenagamu kembali penuh untuk kegiatan berikutnya.",
+      "kind": "story",
+      "eventType": "canteen_buy",
+      "target": 1,
+      "chapter": 2,
+      "prerequisiteIds": [
+        "story_ch2_sapa_ibu_kantin"
+      ],
+      "reward": {
+        "coins": 30,
+        "stars": 1,
+        "xp": 65,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch3_wudhu_shalat",
+      "title": "Bab 3: Menjaga Waktu Ibadah",
+      "description": "Laksanakan wudhu dan shalat dengan tertib sebagai wujud syukur serta latihan kedisiplinan siswa Cimpon.",
+      "kind": "story",
+      "eventType": "worship",
+      "target": 1,
+      "chapter": 3,
+      "prerequisiteIds": [
+        "story_ch2_jajan_sehat_kantin"
+      ],
+      "reward": {
+        "coins": 35,
+        "stars": 2,
+        "xp": 80,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch3_kunjungi_masjid_darussalam",
+      "title": "Bab 3: Menyusuri Gang ke Masjid Darussalam",
+      "description": "Jalan pelan melewati Gang Masjid menuju Masjid Darussalam di Dusun Cimpon dan amati lingkungan sekitarnya.",
+      "kind": "story",
+      "eventType": "landmark_visit",
+      "target": 1,
+      "targetFilter": "masjid_darussalam",
+      "chapter": 3,
+      "prerequisiteIds": [
+        "story_ch3_wudhu_shalat"
+      ],
+      "reward": {
+        "coins": 40,
+        "stars": 2,
+        "xp": 85,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch3_sapa_penjaga_masjid",
+      "title": "Bab 3: Sapa Penjaga Masjid",
+      "description": "Sapa Penjaga Masjid Darussalam dengan ramah dan dengarkan pesan menjaga kebersihan tempat ibadah.",
+      "kind": "story",
+      "eventType": "npc_talk",
+      "target": 1,
+      "targetFilter": "penjaga_masjid",
+      "chapter": 3,
+      "prerequisiteIds": [
+        "story_ch3_kunjungi_masjid_darussalam"
+      ],
+      "reward": {
+        "coins": 45,
+        "stars": 2,
+        "xp": 95,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch4_tinjau_toko_mbak_sati",
+      "title": "Bab 4: Mengamati Proyek Toko Mbak Sati",
+      "description": "Kunjungi area Toko Mbak Sati di tepi Jl. Samas Kretek dari luar pagar seng proyek. Bangunan ini masih sedang dalam pembangunan (UNDER CONSTRUCTION) dengan fondasi dan kolom beton setengah jadi.",
+      "kind": "story",
+      "eventType": "landmark_visit",
+      "target": 1,
+      "targetFilter": "toko_mbak_sati",
+      "chapter": 4,
+      "prerequisiteIds": [
+        "story_ch3_sapa_penjaga_masjid"
+      ],
+      "reward": {
+        "coins": 45,
+        "stars": 2,
+        "xp": 100,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch4_sapa_mandor_proyek",
+      "title": "Bab 4: Pesan Keselamatan Mandor Proyek",
+      "description": "Sapa Mandor Proyek di dekat pagar seng proyek Toko Mbak Sati. Ingat nggih, karena pembangunan masih berjalan, anak-anak wajib tetap di luar area proyek demi keselamatan!",
+      "kind": "story",
+      "eventType": "npc_talk",
+      "target": 1,
+      "targetFilter": "mandor_proyek",
+      "chapter": 4,
+      "prerequisiteIds": [
+        "story_ch4_tinjau_toko_mbak_sati"
+      ],
+      "reward": {
+        "coins": 55,
+        "stars": 2,
+        "xp": 115,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch5_kunjungi_nana_pancing",
+      "title": "Bab 5: Mampir ke Nana Pancing",
+      "description": "Lanjutkan perjalanan ke timur melewati tepi utara Jl. Samas Kretek untuk mengunjungi landmark Nana Pancing di Dusun Cimpon.",
+      "kind": "story",
+      "eventType": "landmark_visit",
+      "target": 1,
+      "targetFilter": "nana_pancing",
+      "chapter": 5,
+      "prerequisiteIds": [
+        "story_ch4_sapa_mandor_proyek"
+      ],
+      "reward": {
+        "coins": 60,
+        "stars": 2,
+        "xp": 125,
+        "badgeId": null,
+        "titleId": null
+      }
+    },
+    {
+      "id": "story_ch5_pesta_prestasi_cimpon",
+      "title": "Bab 5: Pesta Prestasi Dusun Cimpon",
+      "description": "Tutup perjalanan ceritamu dengan bergabung dalam 1 Turnamen Kuis sekolah! Tunjukkan semangat belajar dan sportivitas sebagai Penjaga Dusun Cimpon. Matur nuwun!",
+      "kind": "story",
+      "eventType": "tournament_join",
+      "target": 1,
+      "chapter": 5,
+      "prerequisiteIds": [
+        "story_ch5_kunjungi_nana_pancing"
+      ],
+      "reward": {
+        "coins": 150,
+        "stars": 5,
+        "xp": 250,
+        "badgeId": "penjaga_dusun_cimpon",
+        "titleId": "penjaga_dusun_cimpon"
+      }
+    }
+  ]
+}

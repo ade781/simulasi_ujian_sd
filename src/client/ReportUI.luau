@@ -102,6 +102,30 @@ local DEFAULT_EXPLORATION_BADGES: { Types.BadgeProgress } = {
 		progress = 0,
 		target = 1,
 	},
+	{
+		id = "penantang_ulung",
+		title = "Penantang Ulung",
+		description = "Menyelesaikan pertandingan Duel Kuis 1v1 pertama.",
+		unlocked = false,
+		progress = 0,
+		target = 1,
+	},
+	{
+		id = "juara_duel_5",
+		title = "Juara Duel 5×",
+		description = "Memenangkan 5 pertandingan Duel Kuis 1v1.",
+		unlocked = false,
+		progress = 0,
+		target = 5,
+	},
+	{
+		id = "penjaga_dusun_cimpon",
+		title = "Penjaga Dusun Cimpon",
+		description = "Menyelesaikan seluruh bab Main Story Arc Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 1,
+	},
 }
 
 local Colors = {

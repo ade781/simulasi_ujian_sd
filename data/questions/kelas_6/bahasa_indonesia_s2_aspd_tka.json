@@ -20,6 +20,7 @@
     {
       "id": "k6_bindo_s2_tka_001",
       "topic": "Makna Kata dan Sinonim",
+      "difficulty": "medium",
       "prompt": "Bacalah kalimat berikut!\n\"Kerja bakti membersihkan saluran irigasi itu dilakukan untuk mengantisipasi datangnya banjir saat musim hujan.\"\nMakna kata \"mengantisipasi\" dalam kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_bindo_s2_tka_002",
       "topic": "Antonim Kontekstual",
+      "difficulty": "medium",
       "prompt": "\"Sungai di desa itu dahulu jernih, namun kini menjadi ... akibat pembuangan limbah rumah tangga secara sembarangan.\"\nAntonim kata \"jernih\" yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_bindo_s2_tka_003",
       "topic": "Jenis Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Di sudut halaman sekolah terdapat pohon mangga yang rindang. Batangnya kokoh dengan kulit berwarna cokelat tua. Daunnya rimbun sehingga menciptakan keteduhan saat jam istirahat. Di antara dahannya tampak beberapa buah mangga yang mulai menguning.\"\nJenis paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_bindo_s2_tka_004",
       "topic": "Simpulan Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah teks berikut!\n\"Setiap hari Minggu, warga dusun memilah sampah rumah tangga menjadi organik dan anorganik. Sampah organik diolah menjadi kompos untuk kebun warga, sedangkan botol plastik disetor ke bank sampah. Kini lingkungan dusun menjadi lebih bersih dan warga memperoleh tambahan kas.\"\nSimpulan yang paling tepat dari teks tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_bindo_s2_tka_005",
       "topic": "Amanat Cerita",
+      "difficulty": "hard",
       "prompt": "Bacalah fabel singkat berikut!\n\"Semut terus mengumpulkan biji-bijian selama musim kemarau meskipun Belalang terus mengejeknya sambil bernyanyi. Ketika musim hujan tiba dan makanan sulit dicari, Belalang kelaparan. Semut lalu berbagi sedikit makanan dan menasihatinya agar rajin bersiap sejak awal.\"\nAmanat dari cerita tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_bindo_s2_tka_006",
       "topic": "Prediksi Kejadian",
+      "difficulty": "hard",
       "prompt": "Bacalah penggalan cerita!\n\"Niko tidak pernah memeriksa rantai sepedanya sebelum berangkat sekolah. Pagi ini ia mendengar bunyi berdecit keras dari roda belakang, tetapi ia tetap memacu sepedanya menuruni jalanan terjal.\"\nPeristiwa yang paling mungkin terjadi selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_bindo_s2_tka_007",
       "topic": "Melengkapi Pantun",
+      "difficulty": "hard",
       "prompt": "Perhatikan pantun rumpang berikut!\nPergi ke pasar membeli pepaya,\nJangan lupa membeli srikaya.\n.........................................,\n.........................................\nBaris isi yang paling tepat untuk melengkapi pantun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_bindo_s2_tka_008",
       "topic": "Makna Puisi",
+      "difficulty": "medium",
       "prompt": "Bacalah bait puisi berikut!\n\"Keringat menetes di bawah terik,\nTak kenal lelah mengayunkan cangkul,\nDemi sebutir nasi di meja makan,\nKau tak pernah mengeluh, Ayah.\"\nIsi bait puisi tersebut menggambarkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_bindo_s2_tka_009",
       "topic": "Kalimat Efektif",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat di bawah ini yang merupakan kalimat efektif?",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_bindo_s2_tka_010",
       "topic": "Kata Berimbuhan",
+      "difficulty": "medium",
       "prompt": "\"Ibu sedang ... pakaian di halaman belakang ketika hujan turun rintik-rintik.\"\nKata berimbuhan yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_bindo_s2_tka_011",
       "topic": "Ejaan (Huruf Kapital)",
+      "difficulty": "easy",
       "prompt": "Penulisan huruf kapital yang tepat sesuai EYD V terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_bindo_s2_tka_012",
       "topic": "Peribahasa",
+      "difficulty": "medium",
       "prompt": "Rani selalu menganggap pendapatnya paling benar dan sering meremehkan ide teman-temannya, padahal pengetahuannya masih terbatas. Peribahasa yang sesuai untuk menggambarkan sikap Rani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_bindo_s2_tka_013",
       "topic": "Ide Pokok Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Gerabah Kasongan di Bantul terkenal hingga mancanegara karena keunikan bentuk dan motifnya. Para perajin menggunakan tanah liat pilihan serta teknik pembakaran tradisional yang diwariskan turun-temurun. Banyak wisatawan berkunjung langsung ke sentra kerajinan untuk melihat proses pembuatannya sekaligus membeli oleh-oleh.\"\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_bindo_s2_tka_014",
       "topic": "Informasi Tersurat",
+      "difficulty": "hard",
       "prompt": "Bacalah penggalan teks berikut!\n\"Museum Purbakala Pleret menyimpan berbagai koleksi benda bersejarah peninggalan Kerajaan Mataram Islam. Museum ini buka setiap Selasa hingga Minggu mulai pukul 08.00 sampai 15.00 WIB, dan tutup pada hari Senin untuk perawatan koleksi.\"\nPernyataan yang sesuai dengan isi teks tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_bindo_s2_tka_015",
       "topic": "Unsur Intrinsik (Latar dan Watak)",
+      "difficulty": "medium",
       "prompt": "Bacalah kutipan cerita berikut!\n\"Meski hujan turun deras dan angin berembus kencang di halaman sekolah, Dimas tetap berlari mengangkat bendera yang hampir terjatuh agar tidak menyentuh tanah. Setelah itu ia merapikannya di ruang guru dengan napas terengah-engah.\"\nWatak tokoh Dimas dalam kutipan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_bindo_s2_tka_016",
       "topic": "Konflik dalam Cerita",
+      "difficulty": "medium",
       "prompt": "Bacalah penggalan cerita!\n\"Laras sudah berjanji menemani adiknya berlatih sepeda pukul empat sore. Namun pada pukul setengah empat, teman-temannya mengajak ia bermain badminton di lapangan. Laras bingung memilih antara menepati janji kepada adiknya atau memenuhi ajakan teman.\"\nKonflik yang dialami Laras dalam cerita tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_bindo_s2_tka_017",
       "topic": "Makna Ungkapan (Idiom)",
+      "difficulty": "medium",
       "prompt": "\"Berkat sikapnya yang rendah hati, Salsa mudah diterima dan disukai oleh teman-teman barunya di sekolah.\"\nMakna ungkapan \"rendah hati\" dalam kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_bindo_s2_tka_018",
       "topic": "Majas (Gaya Bahasa)",
+      "difficulty": "medium",
       "prompt": "Perhatikan kalimat berikut!\n\"Angin malam berbisik lembut di antara rimbunnya pohon bambu.\"\nKalimat tersebut menggunakan majas ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_bindo_s2_tka_019",
       "topic": "Fakta dan Opini",
+      "difficulty": "hard",
       "prompt": "Bacalah kalimat-kalimat berikut!\n(1) Kabupaten Bantul terletak di bagian selatan Daerah Istimewa Yogyakarta.\n(2) Pantai Parangtritis adalah pantai paling indah di seluruh dunia.\n(3) Pada tahun 2026, kelas 6 mengikuti simulasi ujian di sekolah.\n(4) Menurut saya, belajar di pagi hari terasa jauh lebih menyenangkan.\nKalimat yang berupa fakta ditunjukkan oleh nomor ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_bindo_s2_tka_020",
       "topic": "Teks Prosedur (Urutan Langkah)",
+      "difficulty": "hard",
       "prompt": "Perhatikan langkah-langkah membuat wedang jahe acak berikut!\n(1) Saring air rebusan ke dalam gelas saji.\n(2) Rebus jahe bersama air dan gula merah hingga mendidih.\n(3) Cuci bersih jahe lalu memarkan agar aromanya keluar.\n(4) Sajikan wedang jahe selagi hangat.\nUrutan langkah yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_bindo_s2_tka_021",
       "topic": "Teks Laporan Pengamatan",
+      "difficulty": "medium",
       "prompt": "Perhatikan kutipan laporan hasil pengamatan berikut!\n\"Tanaman cabai di kebun sekolah disiram dua kali sehari dan diberi pupuk kompos setiap minggu. Setelah satu bulan, tinggi tanaman mencapai 35 cm dan mulai muncul beberapa kuntum bunga putih.\"\nJudul yang paling sesuai untuk laporan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_bindo_s2_tka_022",
       "topic": "Kalimat Utama Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Pagi itu siswa kelas 6 membersihkan selokan di sekitar sekolah. Sebagian siswa lainnya menyapu halaman dan merapikan pot bunga. Tidak lama kemudian, lingkungan sekolah tampak bersih dan nyaman dipandang. Itulah manfaat menjaga kebersihan lingkungan secara bergotong royong.\"\nKalimat utama paragraf tersebut terletak pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_bindo_s2_tka_023",
       "topic": "Kata Baku",
+      "difficulty": "easy",
       "prompt": "Kelompok kata baku yang seluruhnya sesuai dengan KBBI adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_bindo_s2_tka_024",
       "topic": "Penggunaan Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Penggunaan tanda baca yang tepat sesuai EYD V terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_bindo_s2_tka_025",
       "topic": "Kalimat Langsung dan Tidak Langsung",
+      "difficulty": "medium",
       "prompt": "Kalimat langsung: \"Saya akan mengembalikan buku ini besok,\" kata Raka kepada Dita.\nJika diubah menjadi kalimat tidak langsung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_bindo_s2_tka_026",
       "topic": "Kata Penghubung (Konjungsi)",
+      "difficulty": "medium",
       "prompt": "\"Riko tetap pergi berlatih pramuka ... cuaca di luar rumah sedang gerimis.\"\nKonjungsi yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_bindo_s2_tka_027",
       "topic": "Melengkapi Teks Pidato",
+      "difficulty": "medium",
       "prompt": "Perhatikan penggalan pidato berikut!\n\"Bapak dan Ibu Guru yang saya hormati serta teman-teman yang saya cintai. Mari kita biasakan membuang sampah pada tempatnya agar lingkungan sekolah tetap bersih dan sehat. ...\"\nKalimat penutup yang paling tepat untuk melengkapi pidato tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_bindo_s2_tka_028",
       "topic": "Tujuan Teks Iklan / Poster",
+      "difficulty": "hard",
       "prompt": "Sebuah poster di koridor sekolah bertuliskan: \"Matikan Lampu dan Keran Air Setelah Digunakan! Hemat Energi, Selamatkan Bumi.\"\nTujuan utama poster tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_bindo_s2_tka_029",
       "topic": "Teks Eksplanasi",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Tanah longsor sering terjadi di daerah perbukitan yang gundul saat hujan lebat turun terus-menerus. Tanpa akar pohon yang mengikat tanah, air hujan meresap berlebihan dan membuat lapisan tanah menjadi berat serta mudah meluncur ke bawah.\"\nTopik utama paragraf teks eksplanasi tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_bindo_s2_tka_030",
       "topic": "Kalimat Tanya Sesuai Isi Teks",
+      "difficulty": "medium",
       "prompt": "Bacalah kalimat berikut!\n\"Warga Dusun Pandak menanam 250 bibit mangrove di pesisir pantai untuk mencegah abrasi.\"\nKalimat tanya yang jawabannya terdapat secara tepat dalam kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -530,6 +560,7 @@
     {
       "id": "k6_bindo_s2_tka_031",
       "topic": "Persamaan dan Perbedaan Dua Teks",
+      "difficulty": "hard",
       "prompt": "Teks 1 membahas manfaat membaca buku cetak di perpustakaan sekolah.\nTeks 2 membahas kemudahan membaca buku digital melalui gawai.\nPersamaan topik kedua teks tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -547,6 +578,7 @@
     {
       "id": "k6_bindo_s2_tka_032",
       "topic": "Kata Depan (di- vs di)",
+      "difficulty": "easy",
       "prompt": "Penulisan kata depan \"di\" yang benar sesuai kaidah ejaan terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -564,6 +596,7 @@
     {
       "id": "k6_bindo_s2_tka_033",
       "topic": "Kalimat Aktif dan Pasif",
+      "difficulty": "medium",
       "prompt": "Kalimat aktif: \"Siswa kelas 6 menanam bibit cabai di kebun sekolah.\"\nBentuk kalimat pasif yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -581,6 +614,7 @@
     {
       "id": "k6_bindo_s2_tka_034",
       "topic": "Memperbaiki Kalimat Rancu",
+      "difficulty": "medium",
       "prompt": "Perhatikan kalimat tidak efektif berikut!\n\"Berbagai macam jenis buah-buahan lokal dijual di Pasar Bantul.\"\nPerbaikan kalimat agar menjadi efektif adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -598,6 +632,7 @@
     {
       "id": "k6_bindo_s2_tka_035",
       "topic": "Sinonim Kontekstual",
+      "difficulty": "medium",
       "prompt": "\"Pustakawan menata buku-buku di rak secara sistematis agar mudah dicari oleh pengunjung.\"\nSinonim kata \"sistematis\" pada kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -615,6 +650,7 @@
     {
       "id": "k6_bindo_s2_tka_036",
       "topic": "Mengisi Formulir",
+      "difficulty": "hard",
       "prompt": "Perhatikan data berikut: 1) Jalan Imogiri Timur No. 12, 2) 14 Mei 2014, 3) Nabila Putri, 4) Islam.\nJika kolom formulir bertuliskan \"Tempat/Tanggal Lahir\", urutan pengisian yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,

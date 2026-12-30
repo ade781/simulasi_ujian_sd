@@ -20,6 +20,7 @@
     {
       "id": "k3_bind_s1_sas_001",
       "topic": "Amanat Cerita",
+      "difficulty": "hard",
       "prompt": "Dalam sebuah dongeng, Semut bekerja keras mengumpulkan makanan saat kemarau, sedangkan Belalang hanya bernyanyi. Saat musim hujan tiba, Semut berbagi makanan dengan Belalang.\n\nAmanat yang dapat dipetik dari cerita tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bind_s1_sas_002",
       "topic": "Watak Tokoh",
+      "difficulty": "medium",
       "prompt": "\"Meskipun sudah lelah sepulang sekolah, Sari tetap membantu nenek menyapu halaman dan mengambilkan air minum dengan tersenyum.\"\n\nWatak tokoh Sari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bind_s1_sas_003",
       "topic": "Latar Tempat",
+      "difficulty": "medium",
       "prompt": "\"Ombak kecil bergulung menyapu pasir pantai. Anak-anak sibuk membuat istana pasir sambil ditemani hembusan angin laut.\"\n\nLatar tempat pada penggalan cerita tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bind_s1_sas_004",
       "topic": "Tanda Petik (Kalimat Langsung)",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat langsung yang benar terdapat pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bind_s1_sas_005",
       "topic": "Puisi Anak",
+      "difficulty": "medium",
       "prompt": "Bacalah bait puisi berikut!\n\"Pagi datang menyapa bumi,\nBurung bernyanyi di dahan tinggi,\nMentari tersenyum hangat sekali,\nMengajak kita bangun dan berlari.\"\n\nTema puisi tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bind_s1_sas_006",
       "topic": "Majas Personifikasi Sederhana",
+      "difficulty": "medium",
       "prompt": "Kalimat pada puisi \"Mentari tersenyum hangat sekali\" menggunakan ungkapan yang seolah-olah matahari dapat melakukan sifat manusia. Gaya bahasa ini disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bind_s1_sas_007",
       "topic": "Makna Ungkapan",
+      "difficulty": "easy",
       "prompt": "\"Budi dikenal sebagai anak yang ringan tangan di kelasnya.\"\nArti ungkapan \"ringan tangan\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bind_s1_sas_008",
       "topic": "Kalimat Fakta",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang merupakan fakta (kenyataan yang dapat dibuktikan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bind_s1_sas_009",
       "topic": "Kalimat Opini",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang merupakan opini (pendapat pribadi) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bind_s1_sas_010",
       "topic": "Ide Pokok",
+      "difficulty": "hard",
       "prompt": "\"Gerabah Kasongan sudah dikenal hingga ke berbagai kota. Para perajin membuat guci, pot bunga, dan hiasan dinding dari tanah liat. Banyak wisatawan datang untuk melihat proses pembuatannya.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bind_s1_sas_011",
       "topic": "Kata Depan ke",
+      "difficulty": "easy",
       "prompt": "Penulisan kata depan \"ke\" yang benar terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bind_s1_sas_012",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Wah, indah sekali batik buatanmu ...\" sebaiknya diakhiri dengan tanda baca ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bind_s1_sas_013",
       "topic": "Kata Hubung",
+      "difficulty": "medium",
       "prompt": "Kata hubung yang tepat untuk melengkapi kalimat \"Dina tetap berangkat sekolah ... hari ini turun hujan rintik-rintik\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bind_s1_sas_014",
       "topic": "Menyusun Paragraf",
+      "difficulty": "hard",
       "prompt": "Susunlah kalimat acak berikut menjadi paragraf yang urut!\n(1) Setelah itu, kami makan bekal bersama di bawah pohon.\n(2) Hari Minggu kemarin, keluarga kami piknik ke taman kota.\n(3) Kami berangkat pagi-pagi naik sepeda.\n(4) Sore harinya kami pulang dengan hati gembira.",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bind_s1_sas_015",
       "topic": "Sinonim dan Antonim",
+      "difficulty": "easy",
       "prompt": "Pasangan kata berikut yang merupakan ANTONIM (lawan kata) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bind_s1_sas_016",
       "topic": "Tanda Koma dalam Kalimat",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang menggunakan tanda koma dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bind_s1_sas_017",
       "topic": "Kalimat Tanya",
+      "difficulty": "medium",
       "prompt": "Jawaban: \"Rapat kerja bakti diadakan pada hari Sabtu sore.\"\nKalimat tanya yang sesuai untuk jawaban tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bind_s1_sas_018",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan nama geografi yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bind_s1_sas_019",
       "topic": "Kosakata Teks Informatif",
+      "difficulty": "medium",
       "prompt": "\"Pohon bakau mencegah abrasi di tepi pantai.\"\nArti kata \"abrasi\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bind_s1_sas_020",
       "topic": "Peribahasa Sederhana",
+      "difficulty": "easy",
       "prompt": "Makna peribahasa \"Rajin pangkal pandai\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bind_s1_sas_021",
       "topic": "Kalimat Efektif",
+      "difficulty": "medium",
       "prompt": "Perbaikan kalimat tidak efektif \"Bagi seluruh siswa diharap berkumpul di lapangan\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bind_s1_sas_022",
       "topic": "Unsur Kalimat SPOK",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Bu Guru menjelaskan materi pelajaran dengan jelas\", kata \"menjelaskan\" berkedudukan sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bind_s1_sas_023",
       "topic": "Makna Kata Berimbuhan",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Anak-anak bersepeda mengelilingi desa\", makna imbuhan ber- pada kata \"bersepeda\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bind_s1_sas_024",
       "topic": "Memahami Teks Dialog",
+      "difficulty": "medium",
       "prompt": "Dina: \"Boleh aku meminjam penghapusmu, Raka?\"\nRaka: \"Tentu saja, ini penghapusnya. Nanti kembalikan setelah selesai, ya.\"\nDina: \"Terima kasih, Raka!\"\n\nSikap Dina dan Raka dalam percakapan tersebut mencerminkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bind_s1_sas_025",
       "topic": "Teks Deskripsi",
+      "difficulty": "easy",
       "prompt": "Kalimat yang cocok untuk mendeskripsikan kelinci adalah ...",
       "image_ref": null,
       "image_alt": null,

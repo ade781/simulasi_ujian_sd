@@ -20,6 +20,7 @@
     {
       "id": "k1_mtk_s2_sts_001",
       "topic": "Bilangan sampai 50",
+      "difficulty": "easy",
       "prompt": "Bilangan yang terletak tepat sesudah 29 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -31,12 +32,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Setelah 29 adalah 30.",
+      "explanation": "Jika kita menghitung maju satu langkah dari 29, bilangan berikutnya tepat sesudah 29 adalah 30.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s2_sts_002",
       "topic": "Nama Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan untuk lambang 35 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_mtk_s2_sts_003",
       "topic": "Lambang Bilangan",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan 'empat puluh dua' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -65,12 +68,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Empat puluh dua ditulis 42.",
+      "explanation": "Empat puluh dua terdiri dari 4 puluhan dan 2 satuan, sehingga lambang bilangannya ditulis 42.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s2_sts_004",
       "topic": "Nilai Tempat",
+      "difficulty": "hard",
       "prompt": "Pada bilangan 47, angka 7 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_mtk_s2_sts_005",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Bilangan 30 terdiri dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_mtk_s2_sts_006",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Bilangan 28 ... dari 32.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_mtk_s2_sts_007",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 34, 24, 44, 14 dari yang terkecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_mtk_s2_sts_008",
       "topic": "Penjumlahan Puluhan",
+      "difficulty": "hard",
       "prompt": "Hasil dari 20 + 10 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_mtk_s2_sts_009",
       "topic": "Penjumlahan Dua Angka",
+      "difficulty": "hard",
       "prompt": "Hasil dari 23 + 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_mtk_s2_sts_010",
       "topic": "Pengurangan Puluhan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 40 - 10 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_mtk_s2_sts_011",
       "topic": "Pengurangan Dua Angka",
+      "difficulty": "easy",
       "prompt": "Hasil dari 29 - 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_mtk_s2_sts_012",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Siti mempunyai 12 stiker. Ibu memberinya 6 stiker lagi. Jumlah stiker Siti sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_mtk_s2_sts_013",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Ada 26 buku di rak. Sebanyak 4 buku dipinjam siswa. Sisa buku di rak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_mtk_s2_sts_014",
       "topic": "Bangun Ruang",
+      "difficulty": "easy",
       "prompt": "Benda di rumah yang berbentuk seperti bola adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_mtk_s2_sts_015",
       "topic": "Bangun Ruang",
+      "difficulty": "easy",
       "prompt": "Kaleng susu dan gelas berbentuk seperti ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_mtk_s2_sts_016",
       "topic": "Bangun Ruang",
+      "difficulty": "medium",
       "prompt": "Dadu permainan memiliki semua sisi berbentuk persegi. Dadu berbentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_mtk_s2_sts_017",
       "topic": "Pengukuran Panjang",
+      "difficulty": "medium",
       "prompt": "Jerapah bertubuh tinggi, sedangkan kelinci bertubuh ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_mtk_s2_sts_018",
       "topic": "Pengukuran Panjang",
+      "difficulty": "hard",
       "prompt": "Panjang buku gambar diukur dengan penjepit kertas adalah 6 penjepit kertas. Panjang buku tulis adalah 4 penjepit kertas. Benda yang lebih panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_mtk_s2_sts_019",
       "topic": "Pola Bilangan",
+      "difficulty": "hard",
       "prompt": "Perhatikan pola bilangan loncat 5: 5, 10, 15, ... Bilangan selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_mtk_s2_sts_020",
       "topic": "Bilangan sampai 50",
+      "difficulty": "medium",
       "prompt": "Bilangan yang terletak di antara 38 dan 40 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_mtk_s2_sts_021",
       "topic": "Penjumlahan Dua Angka",
+      "difficulty": "medium",
       "prompt": "Hasil dari 14 + 12 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_mtk_s2_sts_022",
       "topic": "Pengurangan Dua Angka",
+      "difficulty": "medium",
       "prompt": "Hasil dari 38 - 13 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_mtk_s2_sts_023",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Di antara 41, 39, 45, dan 37, bilangan yang paling kecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_mtk_s2_sts_024",
       "topic": "Bangun Ruang",
+      "difficulty": "easy",
       "prompt": "Kotak sepatu dan kotak pensil berbentuk seperti ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_mtk_s2_sts_025",
       "topic": "Bilangan sampai 50",
+      "difficulty": "easy",
       "prompt": "5 puluhan sama nilainya dengan ...",
       "image_ref": null,
       "image_alt": null,

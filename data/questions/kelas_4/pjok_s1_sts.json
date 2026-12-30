@@ -20,6 +20,7 @@
     {
       "id": "k4_pjok_s1_sts_001",
       "topic": "Permainan Bola Besar - Sepak Bola",
+      "difficulty": "hard",
       "prompt": "Bagian kaki yang biasa digunakan untuk menendang bola jarak pendek agar arahnya lebih akurat adalah kaki bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_pjok_s1_sts_002",
       "topic": "Permainan Bola Besar - Sepak Bola",
+      "difficulty": "easy",
       "prompt": "Gerakan menghentikan laju bola yang datang dari arah teman dalam sepak bola disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_pjok_s1_sts_003",
       "topic": "Permainan Bola Besar - Bola Voli",
+      "difficulty": "easy",
       "prompt": "Dalam permainan bola voli, pukulan awal untuk memulai permainan dari garis belakang lapangan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_pjok_s1_sts_004",
       "topic": "Permainan Bola Besar - Bola Voli",
+      "difficulty": "medium",
       "prompt": "Posisi kedua lengan saat melakukan passing bawah dalam permainan bola voli adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_pjok_s1_sts_005",
       "topic": "Permainan Bola Besar - Bola Basket",
+      "difficulty": "medium",
       "prompt": "Gerakan memantul-mantulkan bola ke lantai sambil berjalan atau berlari dalam bola basket disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_pjok_s1_sts_006",
       "topic": "Permainan Bola Besar - Bola Basket",
+      "difficulty": "easy",
       "prompt": "Operan bola setinggi dada dalam permainan bola basket disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_pjok_s1_sts_007",
       "topic": "Permainan Bola Kecil - Kasti",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan tiga teknik dasar dalam permainan bola kasti adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_pjok_s1_sts_008",
       "topic": "Permainan Bola Kecil - Kasti",
+      "difficulty": "medium",
       "prompt": "Agar bola hasil lemparan dapat melaju tinggi jauh ke atas, jenis lemparan yang digunakan dalam kasti adalah lemparan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_pjok_s1_sts_009",
       "topic": "Permainan Bola Kecil - Kasti",
+      "difficulty": "easy",
       "prompt": "Alat yang digunakan untuk memukul bola dalam permainan kasti terbuat dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_pjok_s1_sts_010",
       "topic": "Permainan Bola Kecil - Bulu Tangkis",
+      "difficulty": "easy",
       "prompt": "Bola ringan berbulu yang digunakan dalam permainan bulu tangkis disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_pjok_s1_sts_011",
       "topic": "Atletik Dasar - Jalan dan Lari",
+      "difficulty": "hard",
       "prompt": "Perbedaan utama antara gerak jalan dan gerak lari adalah pada saat melangkah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_pjok_s1_sts_012",
       "topic": "Atletik Dasar - Lari Cepat",
+      "difficulty": "medium",
       "prompt": "Jenis start yang digunakan dalam perlombaan lari jarak pendek (sprint) adalah start ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_pjok_s1_sts_013",
       "topic": "Atletik Dasar - Lompat Jauh",
+      "difficulty": "hard",
       "prompt": "Saat mendarat di bak pasir pada latihan lompat jauh, sebaiknya menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_pjok_s1_sts_014",
       "topic": "Atletik Dasar - Lempar",
+      "difficulty": "easy",
       "prompt": "Gerakan menolak atau melempar bola/turbo ke depan melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_pjok_s1_sts_015",
       "topic": "Gerak Dasar - Lokomotor",
+      "difficulty": "easy",
       "prompt": "Kombinasi gerak lokomotor pada olahraga atletik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_pjok_s1_sts_016",
       "topic": "Gerak Dasar - Nonlokomotor",
+      "difficulty": "medium",
       "prompt": "Gerakan pemanasan berupa menekuk kepala, memutar bahu, dan membungkukkan badan di tempat termasuk gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_pjok_s1_sts_017",
       "topic": "Pencak Silat Dasar",
+      "difficulty": "medium",
       "prompt": "Posisi dasar pijakan kedua kaki untuk memperkuat keseimbangan dalam pencak silat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_pjok_s1_sts_018",
       "topic": "Pencak Silat Dasar",
+      "difficulty": "medium",
       "prompt": "Seni bela diri tradisional asli Indonesia yang melatih ketangkasan, disiplin, dan budi pekerti adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_pjok_s1_sts_019",
       "topic": "Pencak Silat Dasar",
+      "difficulty": "medium",
       "prompt": "Usaha pembelaan diri dengan cara menahan atau mengalihkan arah serangan lawan menggunakan lengan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_pjok_s1_sts_020",
       "topic": "Pemanasan & Pendinginan",
+      "difficulty": "hard",
       "prompt": "Tujuan utama melakukan pemanasan sebelum berolahraga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_pjok_s1_sts_021",
       "topic": "Sportivitas",
+      "difficulty": "hard",
       "prompt": "Sikap yang harus ditunjukkan saat tim kita mengalami kekalahan dalam pertandingan olahraga di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_pjok_s1_sts_022",
       "topic": "Pendinginan",
+      "difficulty": "hard",
       "prompt": "Setelah selesai berolahraga berat, kegiatan yang sebaiknya dilakukan untuk mengembalikan detak jantung ke kondisi normal adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_pjok_s1_sts_023",
       "topic": "Aba-aba Start Jongkok",
+      "difficulty": "hard",
       "prompt": "Urutan aba-aba pada start jongkok lari jarak pendek adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_pjok_s1_sts_024",
       "topic": "Permainan Tradisional DIY",
+      "difficulty": "medium",
       "prompt": "Permainan tradisional seperti gobak sodor bermanfaat untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_pjok_s1_sts_025",
       "topic": "Pencak Silat Dasar",
+      "difficulty": "medium",
       "prompt": "Dalam pencak silat, arah langkah ke depan, belakang, kiri, dan kanan dikenal dengan istilah pola langkah ...",
       "image_ref": null,
       "image_alt": null,

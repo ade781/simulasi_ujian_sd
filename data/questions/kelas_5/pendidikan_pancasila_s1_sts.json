@@ -20,10 +20,16 @@
     {
       "id": "k5_ppkn_s1_sts_001",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Seorang siswa tetap menghargai teman yang berbeda agama saat berdiskusi kelompok di kelas. Perilaku tersebut mencerminkan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Satu", "Dua", "Tiga", "Lima"],
+      "options": [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Lima"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Menghormati perbedaan agama dan keyakinan merupakan pengamalan sila pertama Pancasila, yaitu Ketuhanan Yang Maha Esa.",
@@ -32,10 +38,16 @@
     {
       "id": "k5_ppkn_s1_sts_002",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "easy",
       "prompt": "Simbol rantai emas pada lambang Garuda Pancasila melambangkan sila yang berbunyi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Persatuan Indonesia", "Kemanusiaan yang adil dan beradab", "Ketuhanan Yang Maha Esa", "Keadilan sosial bagi seluruh rakyat Indonesia"],
+      "options": [
+        "Persatuan Indonesia",
+        "Kemanusiaan yang adil dan beradab",
+        "Ketuhanan Yang Maha Esa",
+        "Keadilan sosial bagi seluruh rakyat Indonesia"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Rantai emas yang saling berkaitan melambangkan sila kedua Pancasila, yaitu Kemanusiaan yang adil dan beradab.",
@@ -44,10 +56,16 @@
     {
       "id": "k5_ppkn_s1_sts_003",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Kerja bakti membersihkan saluran air di dusun bersama warga tanpa membeda-bedakan asal daerah merupakan wujud pengamalan sila ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pertama", "Kedua", "Ketiga", "Keempat"],
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Gotong royong tanpa membedakan latar belakang mempererat rasa persatuan sesuai sila ketiga, Persatuan Indonesia.",
@@ -56,10 +74,16 @@
     {
       "id": "k5_ppkn_s1_sts_004",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Ketika memilih ketua kelas melalui musyawarah, setiap siswa hendaknya bersikap ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Memaksakan pendapat sendiri", "Meninggalkan ruang kelas saat berbeda pendapat", "Acuh tak acuh terhadap hasil rapat", "Menghargai pendapat teman dan menerima hasil keputusan bersama"],
+      "options": [
+        "Memaksakan pendapat sendiri",
+        "Meninggalkan ruang kelas saat berbeda pendapat",
+        "Acuh tak acuh terhadap hasil rapat",
+        "Menghargai pendapat teman dan menerima hasil keputusan bersama"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Pengamalan sila keempat menuntut kita menghargai pendapat orang lain dan melaksanakan keputusan musyawarah dengan lapang dada.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_ppkn_s1_sts_005",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Sikap hemat energi listrik di rumah dan di sekolah merupakan contoh pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lima", "Satu", "Dua", "Tiga"],
+      "options": [
+        "Lima",
+        "Satu",
+        "Dua",
+        "Tiga"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Tidak boros dan hemat energi mencerminkan sila kelima, Keadilan sosial bagi seluruh rakyat Indonesia, agar sumber daya tetap terjaga untuk semua.",
@@ -80,10 +110,16 @@
     {
       "id": "k5_ppkn_s1_sts_006",
       "topic": "Keteladanan Tokoh Perumus Pancasila",
+      "difficulty": "easy",
       "prompt": "Sidang pertama BPUPKI yang membahas rumusan dasar negara berlangsung pada tanggal ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["17–19 Agustus 1945", "29 Mei–1 Juni 1945", "10–16 Juli 1945", "22 Juni–18 Agustus 1945"],
+      "options": [
+        "17–19 Agustus 1945",
+        "29 Mei–1 Juni 1945",
+        "10–16 Juli 1945",
+        "22 Juni–18 Agustus 1945"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Sidang pertama BPUPKI dilaksanakan tanggal 29 Mei sampai 1 Juni 1945 untuk merumuskan dasar negara Indonesia.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_ppkn_s1_sts_007",
       "topic": "Keteladanan Tokoh Perumus Pancasila",
+      "difficulty": "medium",
       "prompt": "Tokoh yang menyampaikan pidato gagasan dasar negara dengan istilah \"Pancasila\" pada 1 Juni 1945 adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Dr. Soepomo", "Mohammad Yamin", "Ir. Soekarno", "K.H. Agus Salim"],
+      "options": [
+        "Dr. Soepomo",
+        "Mohammad Yamin",
+        "Ir. Soekarno",
+        "K.H. Agus Salim"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pada 1 Juni 1945, Ir. Soekarno menyampaikan pidato tentang dasar negara yang dinamakan Pancasila.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_ppkn_s1_sts_008",
       "topic": "Keteladanan Tokoh Perumus Pancasila",
+      "difficulty": "hard",
       "prompt": "Sikap para tokoh pendiri bangsa saat menyepakati perubahan tujuh kata pada Piagam Jakarta demi keutuhan bangsa menunjukkan nilai ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mementingkan golongan sendiri", "Ingin menang sendiri dalam diskusi", "Menolak perubahan", "Mengutamakan persatuan dan kepentingan bangsa"],
+      "options": [
+        "Mementingkan golongan sendiri",
+        "Ingin menang sendiri dalam diskusi",
+        "Menolak perubahan",
+        "Mengutamakan persatuan dan kepentingan bangsa"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Para pendiri bangsa rela berkorban dan mengutamakan persatuan seluruh rakyat Indonesia di atas kepentingan golongan.",
@@ -116,10 +164,16 @@
     {
       "id": "k5_ppkn_s1_sts_009",
       "topic": "Pancasila sebagai Ideologi dan Dasar Negara",
+      "difficulty": "medium",
       "prompt": "Kedudukan Pancasila sebagai dasar negara Indonesia berarti Pancasila menjadi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sumber dari segala sumber hukum dan pedoman penyelenggaraan negara", "Peraturan yang hanya berlaku di sekolah", "Hiasan dinding ruang kelas saja", "Kumpulan lagu daerah Nusantara"],
+      "options": [
+        "Sumber dari segala sumber hukum dan pedoman penyelenggaraan negara",
+        "Peraturan yang hanya berlaku di sekolah",
+        "Hiasan dinding ruang kelas saja",
+        "Kumpulan lagu daerah Nusantara"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sebagai dasar negara, Pancasila menjadi landasan utama dalam membuat hukum dan menjalankan pemerintahan Indonesia.",
@@ -128,10 +182,16 @@
     {
       "id": "k5_ppkn_s1_sts_010",
       "topic": "Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Tradisi gotong royong membangun rumah warga atau membersihkan lingkungan di wilayah Bantul dan DIY disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Subak", "Sambatan", "Mapalus", "Ngayah"],
+      "options": [
+        "Subak",
+        "Sambatan",
+        "Mapalus",
+        "Ngayah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Di masyarakat Jawa termasuk DIY/Bantul, tradisi saling membantu antarwarga dikenal dengan istilah sambatan.",
@@ -140,10 +200,16 @@
     {
       "id": "k5_ppkn_s1_sts_011",
       "topic": "Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Berikut ini manfaat utama dari melaksanakan gotong royong di lingkungan sekolah, kecuali ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pekerjaan berat menjadi terasa ringan", "Mempererat persaudaraan antarsiswa", "Menumbuhkan sikap egois dan individualis", "Lingkungan sekolah cepat bersih dan rapi"],
+      "options": [
+        "Pekerjaan berat menjadi terasa ringan",
+        "Mempererat persaudaraan antarsiswa",
+        "Menumbuhkan sikap egois dan individualis",
+        "Lingkungan sekolah cepat bersih dan rapi"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Gotong royong justru menghilangkan sikap egois dan menumbuhkan kebersamaan serta kepedulian sosial.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_ppkn_s1_sts_012",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "easy",
       "prompt": "Aturan yang bersumber dari ajaran Tuhan Yang Maha Esa disebut norma ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kesopanan", "Kesusilaan", "Hukum", "Agama"],
+      "options": [
+        "Kesopanan",
+        "Kesusilaan",
+        "Hukum",
+        "Agama"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Norma agama adalah aturan hidup yang bersumber dari wahyu atau ajaran Tuhan melalui kitab suci masing-masing agama.",
@@ -164,10 +236,16 @@
     {
       "id": "k5_ppkn_s1_sts_013",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Seorang anak berkata jujur kepada orang tua meskipun takut dimarahi. Anak tersebut menaati norma ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kesusilaan", "Hukum", "Lalu lintas", "Perdagangan"],
+      "options": [
+        "Kesusilaan",
+        "Hukum",
+        "Lalu lintas",
+        "Perdagangan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Norma kesusilaan bersumber dari hati nurani manusia yang mendorong seseorang bersikap jujur dan berbuat baik.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_ppkn_s1_sts_014",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Mengucapkan salam dan mencium tangan orang tua sebelum berangkat sekolah merupakan contoh pelaksanaan norma ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Hukum", "Kesopanan", "Pidana", "Adat luar negeri"],
+      "options": [
+        "Hukum",
+        "Kesopanan",
+        "Pidana",
+        "Adat luar negeri"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Norma kesopanan berkaitan dengan tata krama dan sopan santun dalam pergaulan masyarakat sehari-hari.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_ppkn_s1_sts_015",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "easy",
       "prompt": "Sanksi bagi pelanggar norma hukum di masyarakat bersifat ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Hanya berupa rasa malu", "Teguran ringan dari teman", "Tegas, memaksa, dan diatur negara seperti denda atau penjara", "Tidak ada sanksi sama sekali"],
+      "options": [
+        "Hanya berupa rasa malu",
+        "Teguran ringan dari teman",
+        "Tegas, memaksa, dan diatur negara seperti denda atau penjara",
+        "Tidak ada sanksi sama sekali"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Norma hukum dibuat oleh lembaga negara resmi sehingga sanksinya tegas dan memaksa, misalnya denda atau pidana penjara.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_ppkn_s1_sts_016",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "easy",
       "prompt": "Hak siswa di sekolah yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Melaksanakan piket kelas sesuai jadwal", "Mematuhi tata tertib sekolah", "Menjaga kebersihan toilet sekolah", "Mendapatkan pelajaran dan bimbingan dari guru"],
+      "options": [
+        "Melaksanakan piket kelas sesuai jadwal",
+        "Mematuhi tata tertib sekolah",
+        "Menjaga kebersihan toilet sekolah",
+        "Mendapatkan pelajaran dan bimbingan dari guru"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Mendapatkan pelajaran merupakan hak siswa, sedangkan piket, mematuhi tata tertib, dan menjaga kebersihan adalah kewajiban.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_ppkn_s1_sts_017",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "hard",
       "prompt": "Sebelum menuntut hak secara penuh, sikap yang paling tepat bagi seorang warga negara atau siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Melaksanakan kewajiban dengan tanggung jawab terlebih dahulu", "Mengabaikan kewajiban agar cepat mendapat hak", "Menyalahkan orang lain", "Meminta hak tanpa aturan"],
+      "options": [
+        "Melaksanakan kewajiban dengan tanggung jawab terlebih dahulu",
+        "Mengabaikan kewajiban agar cepat mendapat hak",
+        "Menyalahkan orang lain",
+        "Meminta hak tanpa aturan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pelaksanaan hak dan kewajiban harus seimbang; kewajiban dilaksanakan lebih dahulu dengan penuh tanggung jawab.",
@@ -224,10 +326,16 @@
     {
       "id": "k5_ppkn_s1_sts_018",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Contoh kewajiban anak di lingkungan keluarga adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mendapat kasih sayang orang tua", "Membantu merapikan kamar dan menghormati orang tua", "Mendapat makanan bergizi", "Mendapat waktu istirahat yang cukup"],
+      "options": [
+        "Mendapat kasih sayang orang tua",
+        "Membantu merapikan kamar dan menghormati orang tua",
+        "Mendapat makanan bergizi",
+        "Mendapat waktu istirahat yang cukup"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Menghormati orang tua dan membantu tugas rumah sederhana merupakan kewajiban anak di rumah.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_ppkn_s1_sts_019",
       "topic": "Musyawarah Mufakat",
+      "difficulty": "hard",
       "prompt": "Jika dalam musyawarah tidak tercapai kata mufakat, keputusan bersama dapat diambil melalui ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pertengkaran", "Keputusan ketua saja tanpa mendengar anggota", "Pemungutan suara terbanyak (voting)", "Menunda selamanya"],
+      "options": [
+        "Pertengkaran",
+        "Keputusan ketua saja tanpa mendengar anggota",
+        "Pemungutan suara terbanyak (voting)",
+        "Menunda selamanya"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Apabila musyawarah mufakat belum berhasil, keputusan dapat diambil melalui pemungutan suara terbanyak (voting) yang tetap disepakati bersama.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_ppkn_s1_sts_020",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "medium",
       "prompt": "Pengendara sepeda motor yang memakai helm standar dan berhenti saat lampu lalu lintas berwarna merah telah mematuhi norma ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Agama", "Kesopanan", "Kesusilaan", "Hukum"],
+      "options": [
+        "Agama",
+        "Kesopanan",
+        "Kesusilaan",
+        "Hukum"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Aturan lalu lintas ditetapkan oleh negara dalam undang-undang sehingga termasuk norma hukum.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_ppkn_s1_sts_021",
       "topic": "Pancasila dalam Kehidupanku",
+      "difficulty": "easy",
       "prompt": "Semangat menghargai hasil karya teman tanpa mengejek merupakan contoh sikap adil sesuai sila ke-...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lima", "Satu", "Tiga", "Empat"],
+      "options": [
+        "Lima",
+        "Satu",
+        "Tiga",
+        "Empat"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Menghargai hasil karya orang lain adalah salah satu butir pengamalan sila kelima Pancasila.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_ppkn_s1_sts_022",
       "topic": "Keteladanan Tokoh Perumus Pancasila",
+      "difficulty": "hard",
       "prompt": "Panitia kecil berjumlah sembilan orang yang berhasil merumuskan Piagam Jakarta disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["BPUPKI", "Panitia Sembilan", "PPKI", "KNIP"],
+      "options": [
+        "BPUPKI",
+        "Panitia Sembilan",
+        "PPKI",
+        "KNIP"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Panitia Sembilan dibentuk pada masa reses sidang pertama BPUPKI dan menghasilkan rumusan Piagam Jakarta pada 22 Juni 1945.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_ppkn_s1_sts_023",
       "topic": "Norma dalam Kehidupanku",
+      "difficulty": "hard",
       "prompt": "Dampak positif apabila seluruh anggota masyarakat menaati norma yang berlaku adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Terjadi perselisihan setiap hari", "Lingkungan menjadi tidak aman", "Tercipta kehidupan yang tertib, aman, dan harmonis", "Setiap orang bebas merugikan tetangga"],
+      "options": [
+        "Terjadi perselisihan setiap hari",
+        "Lingkungan menjadi tidak aman",
+        "Tercipta kehidupan yang tertib, aman, dan harmonis",
+        "Setiap orang bebas merugikan tetangga"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Ketaatan terhadap norma menciptakan keteraturan, keamanan, serta keharmonisan dalam kehidupan bermasyarakat.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_ppkn_s1_sts_024",
       "topic": "Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Salah satu contoh sikap tidak terpuji saat melaksanakan piket kelompok adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menyapu lantai sampai bersih", "Menghapus papan tulis", "Merapikan meja guru", "Pulang lebih awal agar tidak kebagian tugas"],
+      "options": [
+        "Menyapu lantai sampai bersih",
+        "Menghapus papan tulis",
+        "Merapikan meja guru",
+        "Pulang lebih awal agar tidak kebagian tugas"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Menghindari tugas piket melanggar tanggung jawab dan merugikan teman satu kelompok.",
@@ -308,10 +452,16 @@
     {
       "id": "k5_ppkn_s1_sts_025",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Sebagai anggota masyarakat, kita memiliki kewajiban menjaga ketertiban agar hak orang lain untuk merasa ... dapat terpenuhi.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Aman dan nyaman", "Takut dan gelisah", "Terbatas bergerak", "Kesulitan beraktivitas"],
+      "options": [
+        "Aman dan nyaman",
+        "Takut dan gelisah",
+        "Terbatas bergerak",
+        "Kesulitan beraktivitas"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Ketertiban yang kita jaga membuat semua warga memperoleh hak rasa aman dan nyaman di lingkungan tempat tinggal.",

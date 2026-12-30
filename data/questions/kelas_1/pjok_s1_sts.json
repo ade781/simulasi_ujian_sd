@@ -20,6 +20,7 @@
     {
       "id": "k1_pjok_s1_sts_001",
       "topic": "Gerak Lokomotor",
+      "difficulty": "medium",
       "prompt": "Contoh gerak berpindah tempat (lokomotor) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_pjok_s1_sts_002",
       "topic": "Gerak Lokomotor",
+      "difficulty": "medium",
       "prompt": "Saat berjalan santai ke depan, pandangan mata sebaiknya mengarah ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_pjok_s1_sts_003",
       "topic": "Gerak Lokomotor",
+      "difficulty": "medium",
       "prompt": "Melompat dengan tolakan dua kaki ke depan menirukan gerak hewan ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_pjok_s1_sts_004",
       "topic": "Gerak Lokomotor",
+      "difficulty": "hard",
       "prompt": "Saat mendarat dari gerakan melompat, kedua lutut sebaiknya sedikit ditekuk supaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_pjok_s1_sts_005",
       "topic": "Gerak Lokomotor",
+      "difficulty": "medium",
       "prompt": "Perbedaan antara berjalan dan berlari adalah saat berlari gerak tubuh lebih ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_pjok_s1_sts_006",
       "topic": "Pemanasan",
+      "difficulty": "medium",
       "prompt": "Sebelum mulai berolahraga, kita wajib melakukan ... agar otot tidak kram.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_pjok_s1_sts_007",
       "topic": "Gerak Nonlokomotor",
+      "difficulty": "medium",
       "prompt": "Gerak menekuk lutut dan mengayunkan tangan di tempat disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_pjok_s1_sts_008",
       "topic": "Gerak Nonlokomotor",
+      "difficulty": "medium",
       "prompt": "Memutar pinggang ke kiri dan ke kanan melatih kelenturan tubuh bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_pjok_s1_sts_009",
       "topic": "Keseimbangan",
+      "difficulty": "medium",
       "prompt": "Berdiri dengan satu kaki seperti burung bangau berguna untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_pjok_s1_sts_010",
       "topic": "Gerak Manipulatif",
+      "difficulty": "medium",
       "prompt": "Melempar bola kepada teman merupakan contoh gerak menggunakan alat dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_pjok_s1_sts_011",
       "topic": "Gerak Manipulatif",
+      "difficulty": "medium",
       "prompt": "Saat akan menangkap bola yang dilempar teman, mata kita harus memperhatikan ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_pjok_s1_sts_012",
       "topic": "Gerak Manipulatif",
+      "difficulty": "medium",
       "prompt": "Dalam permainan sepak bola sederhana, bola digerakkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_pjok_s1_sts_013",
       "topic": "Kebersihan Diri",
+      "difficulty": "hard",
       "prompt": "Agar badan bersih dan wangi setelah bermain dan berkeringat, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_pjok_s1_sts_014",
       "topic": "Kebersihan Diri",
+      "difficulty": "medium",
       "prompt": "Kuku tangan yang panjang dan kotor sebaiknya dipotong menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_pjok_s1_sts_015",
       "topic": "Pakaian Olahraga",
+      "difficulty": "hard",
       "prompt": "Saat pelajaran olahraga di sekolah, pakaian yang paling nyaman dipakai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_pjok_s1_sts_016",
       "topic": "Pendinginan",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berolahraga, kita sebaiknya beristirahat sebentar dan minum ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_pjok_s1_sts_017",
       "topic": "Sikap Tubuh",
+      "difficulty": "medium",
       "prompt": "Saat duduk belajar di meja kelas, posisi punggung yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_pjok_s1_sts_018",
       "topic": "Permainan Tradisional",
+      "difficulty": "easy",
       "prompt": "Bermain lompat tali bersama teman melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_pjok_s1_sts_019",
       "topic": "Sportivitas",
+      "difficulty": "medium",
       "prompt": "Saat kalah dalam permainan lari estafet bersama teman, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_pjok_s1_sts_020",
       "topic": "Baris-berbaris",
+      "difficulty": "medium",
       "prompt": "Jika guru memberi aba-aba 'Siap, gerak!', kedua tangan kita berada di ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_pjok_s1_sts_021",
       "topic": "Keselamatan Bermain",
+      "difficulty": "medium",
       "prompt": "Bermain sepak bola bersama teman paling aman dilakukan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_pjok_s1_sts_022",
       "topic": "Kebugaran",
+      "difficulty": "easy",
       "prompt": "Rutin berolahraga di pagi hari membuat tubuh kita menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_pjok_s1_sts_023",
       "topic": "Gerak Lokomotor",
+      "difficulty": "easy",
       "prompt": "Berjalan jinjit dilakukan dengan bertumpu pada bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_pjok_s1_sts_024",
       "topic": "Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Sebelum berangkat ke sekolah di pagi hari, sebaiknya kita ... agar bertenaga.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_pjok_s1_sts_025",
       "topic": "Istirahat",
+      "difficulty": "medium",
       "prompt": "Cara beristirahat yang paling baik bagi anak-anak pada malam hari adalah ...",
       "image_ref": null,
       "image_alt": null,

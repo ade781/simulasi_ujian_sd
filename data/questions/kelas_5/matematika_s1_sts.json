@@ -20,6 +20,7 @@
     {
       "id": "k5_mtk_s1_sts_001",
       "topic": "Nilai Tempat sampai 100.000",
+      "difficulty": "easy",
       "prompt": "Pada bilangan 74.528, angka 7 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_mtk_s1_sts_002",
       "topic": "Operasi Hitung Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 12.450 + 8.750 - 6.200 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_mtk_s1_sts_003",
       "topic": "Soal Cerita Perkalian",
+      "difficulty": "medium",
       "prompt": "Harga 1 bungkus geplak khas Bantul adalah Rp15.000. Jika Ibu membeli 6 bungkus geplak, total uang yang harus dibayar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_mtk_s1_sts_004",
       "topic": "KPK",
+      "difficulty": "medium",
       "prompt": "Kelipatan Persekutuan Terkecil (KPK) dari 12 dan 18 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_mtk_s1_sts_005",
       "topic": "FPB",
+      "difficulty": "medium",
       "prompt": "Faktor Persekutuan Terbesar (FPB) dari 24 dan 36 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_mtk_s1_sts_006",
       "topic": "Soal Cerita KPK",
+      "difficulty": "hard",
       "prompt": "Lampu hijau menyala setiap 4 detik sekali dan lampu kuning menyala setiap 6 detik sekali. Jika kedua lampu menyala bersama pada pukul 07.00.00, keduanya akan menyala bersama lagi setelah ... detik.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_mtk_s1_sts_007",
       "topic": "Penjumlahan Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 2/3 + 1/6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_mtk_s1_sts_008",
       "topic": "Pengurangan Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 3/4 - 1/2 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_mtk_s1_sts_009",
       "topic": "Mengurutkan Pecahan",
+      "difficulty": "hard",
       "prompt": "Urutan pecahan 1/2, 2/3, dan 1/4 dari yang terkecil ke yang terbesar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_mtk_s1_sts_010",
       "topic": "Keliling Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Sebuah kebun berbentuk persegi panjang memiliki panjang 18 m dan lebar 12 m. Keliling kebun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_mtk_s1_sts_011",
       "topic": "Membaca dan Menulis Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan dari \"delapan puluh tiga ribu empat ratus tujuh\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_mtk_s1_sts_012",
       "topic": "Penjumlahan Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 45.600 + 38.250 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_mtk_s1_sts_013",
       "topic": "Pengurangan Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Pak Darto membawa uang Rp80.000 untuk berbelanja di Pasar Bantul. Jika total belanjaannya Rp46.375, sisa uang Pak Darto adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_mtk_s1_sts_014",
       "topic": "Perkalian Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Sebuah toko menjual 24 kotak pensil. Setiap kotak berisi uang kupon senilai Rp1.500. Total nilai kupon seluruhnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_mtk_s1_sts_015",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Ibu membeli 12 kg beras seharga Rp126.000. Harga 1 kg beras tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_mtk_s1_sts_016",
       "topic": "KPK dalam Kehidupan Sehari-hari",
+      "difficulty": "hard",
       "prompt": "Dina berlatih tari setiap 6 hari sekali, sedangkan Sinta setiap 8 hari sekali. Jika hari ini mereka berlatih bersama, mereka akan berlatih bersama lagi setelah ... hari.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_mtk_s1_sts_017",
       "topic": "FPB",
+      "difficulty": "medium",
       "prompt": "Faktor Persekutuan Terbesar (FPB) dari 18 dan 24 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_mtk_s1_sts_018",
       "topic": "Soal Cerita FPB",
+      "difficulty": "hard",
       "prompt": "Bu Guru memiliki 20 buku tulis dan 30 pensil yang akan dibagikan sama banyak kepada beberapa siswa. Jumlah siswa terbanyak yang dapat menerima bagian yang sama adalah ... orang.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_mtk_s1_sts_019",
       "topic": "Penjumlahan Pecahan Campuran",
+      "difficulty": "medium",
       "prompt": "Hasil dari 1 1/2 + 2 1/4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_mtk_s1_sts_020",
       "topic": "Pengurangan Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 5/6 - 1/3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_mtk_s1_sts_021",
       "topic": "Soal Cerita Pecahan",
+      "difficulty": "medium",
       "prompt": "Siti memiliki pita sepanjang 3/4 meter. Ia memakai 1/2 meter untuk membungkus kado. Sisa pita Siti sekarang adalah ... meter.",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_mtk_s1_sts_022",
       "topic": "Membandingkan Pecahan",
+      "difficulty": "hard",
       "prompt": "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 3/5 ... 2/3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_mtk_s1_sts_023",
       "topic": "Keliling Persegi",
+      "difficulty": "medium",
       "prompt": "Sebuah bingkai foto berbentuk persegi memiliki panjang sisi 14 cm. Keliling bingkai foto tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_mtk_s1_sts_024",
       "topic": "Keliling Segitiga",
+      "difficulty": "hard",
       "prompt": "Sebuah segitiga sama kaki memiliki dua sisi sama panjang masing-masing 15 cm dan sisi alas 20 cm. Keliling segitiga tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_mtk_s1_sts_025",
       "topic": "Soal Cerita Keliling Bangun Datar",
+      "difficulty": "hard",
       "prompt": "Lapangan berbentuk persegi panjang memiliki panjang 25 m dan lebar 15 m. Beni berlari mengelilingi lapangan itu sebanyak 2 putaran. Jarak tempuh Beni adalah ...",
       "image_ref": null,
       "image_alt": null,

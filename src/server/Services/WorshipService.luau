@@ -22,6 +22,15 @@ type ReportServiceLike = {
 	recordSchoolActivityBadge: ((userId: number, badgeId: string) -> boolean)?,
 }
 
+type QuestServiceLike = {
+	recordEvent: (
+		userId: number,
+		eventType: string,
+		filterValue: string?,
+		amount: number?
+	) -> number,
+}
+
 local WUDHU_ACTIVITY_ID = "worship_wudhu"
 local SHALAT_ACTIVITY_ID = "worship_shalat"
 local WORSHIP_BADGE_ID = "rajin_ibadah"
@@ -47,6 +56,7 @@ local createdPrompts: { ProximityPrompt } = {}
 local playerRemovingConn: RBXScriptConnection? = nil
 local cachedEconomyService: EconomyServiceLike? = nil
 local cachedReportService: ReportServiceLike? = nil
+local cachedQuestService: QuestServiceLike? = nil
 
 local function makeErrorResult(message: string): Types.ActivityRewardResult
 	return {
@@ -107,6 +117,28 @@ local function getReportService(): ReportServiceLike?
 	end
 
 	return nil
+end
+
+local function recordQuestEvent(
+	userId: number,
+	eventType: string,
+	filterValue: string?,
+	amount: number?
+): ()
+	local questService = cachedQuestService
+	if questService == nil then
+		local loaded = safeRequireSibling("QuestService")
+		if loaded == nil or type(loaded.recordEvent) ~= "function" then
+			return
+		end
+		questService = loaded :: QuestServiceLike
+		cachedQuestService = questService
+	end
+
+	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
+	if not ok then
+		warn(string.format("[WorshipService] recordEvent failed: %s", tostring(err)))
+	end
 end
 
 local function parseActionType(raw: any): WorshipActionType?
@@ -258,6 +290,7 @@ function WorshipService.perform(player: Player, actionId: string): Types.Activit
 
 		local result = rawResult :: Types.ActivityRewardResult
 		if result.ok then
+			recordQuestEvent(userId, "worship", actionType, 1)
 			return {
 				ok = true,
 				message = "Alhamdulillah, wudhu selesai! (+5 Koin). Yuk lanjut shalat berjamaah.",
@@ -301,6 +334,7 @@ function WorshipService.perform(player: Player, actionId: string): Types.Activit
 			wudhuState[userId] = nil
 		end
 		recordWorshipBadge(userId)
+		recordQuestEvent(userId, "worship", actionType, 1)
 
 		local warmMessage = if hadWudhu
 			then "Alhamdulillah, shalat berjamaah dengan tertib setelah wudhu! (+15 Koin, +2 Bintang Disiplin)."

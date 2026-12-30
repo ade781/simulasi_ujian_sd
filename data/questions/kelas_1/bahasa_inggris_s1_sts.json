@@ -20,6 +20,7 @@
     {
       "id": "k1_bing_s1_sts_001",
       "topic": "Greetings",
+      "difficulty": "medium",
       "prompt": "Arti ucapan 'Good morning!' dalam bahasa Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bing_s1_sts_002",
       "topic": "Greetings",
+      "difficulty": "easy",
       "prompt": "Ketika bertemu guru pada siang hari, kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bing_s1_sts_003",
       "topic": "Greetings",
+      "difficulty": "medium",
       "prompt": "Rina menyapa: 'How are you?'. Jawaban yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bing_s1_sts_004",
       "topic": "Greetings",
+      "difficulty": "easy",
       "prompt": "Ucapan perpisahan sebelum tidur malam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bing_s1_sts_005",
       "topic": "Introduction",
+      "difficulty": "medium",
       "prompt": "Jika teman bertanya 'What is your name?', jawaban yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bing_s1_sts_006",
       "topic": "Polite Words",
+      "difficulty": "easy",
       "prompt": "Arti kata 'Thank you' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bing_s1_sts_007",
       "topic": "Polite Words",
+      "difficulty": "easy",
       "prompt": "Dalam bahasa Inggris, kata 'maaf' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bing_s1_sts_008",
       "topic": "Numbers 1-10",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari angka 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bing_s1_sts_009",
       "topic": "Numbers 1-10",
+      "difficulty": "easy",
       "prompt": "Kata 'five' menunjukkan angka ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bing_s1_sts_010",
       "topic": "Numbers 1-10",
+      "difficulty": "easy",
       "prompt": "Urutan angka yang benar sesudah 'six' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bing_s1_sts_011",
       "topic": "Numbers 1-10",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari angka 10 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bing_s1_sts_012",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris untuk warna merah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bing_s1_sts_013",
       "topic": "Colors",
+      "difficulty": "medium",
       "prompt": "Warna buah pisang yang matang biasanya 'yellow'. Arti 'yellow' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bing_s1_sts_014",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "Daun di pohon biasanya berwarna ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bing_s1_sts_015",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "Warna langit cerah di siang hari dalam bahasa Inggris adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bing_s1_sts_016",
       "topic": "Colors",
+      "difficulty": "easy",
       "prompt": "Warna susu segar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bing_s1_sts_017",
       "topic": "Classroom Objects",
+      "difficulty": "medium",
       "prompt": "Benda untuk menulis di buku yang dalam bahasa Inggris disebut 'pencil' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -303,12 +320,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "'Pencil' artinya pensil.",
+      "explanation": "Dalam bahasa Inggris, 'pencil' artinya pensil, yaitu alat untuk menulis di buku.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s1_sts_018",
       "topic": "Classroom Objects",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari kata 'buku' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bing_s1_sts_019",
       "topic": "Classroom Objects",
+      "difficulty": "easy",
       "prompt": "Kata 'eraser' berarti alat untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -337,12 +356,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'Eraser' artinya penghapus.",
+      "explanation": "Kata 'eraser' artinya penghapus, yaitu alat untuk menghapus tulisan pensil yang salah.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 1 (STS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s1_sts_020",
       "topic": "Classroom Objects",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari 'tas sekolah' adalah 'school ...'.",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bing_s1_sts_021",
       "topic": "Shapes",
+      "difficulty": "easy",
       "prompt": "Bentuk bola dan roda adalah bulat. Dalam bahasa Inggris disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bing_s1_sts_022",
       "topic": "Shapes",
+      "difficulty": "easy",
       "prompt": "Arti kata 'triangle' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bing_s1_sts_023",
       "topic": "Classroom Commands",
+      "difficulty": "easy",
       "prompt": "Jika ibu guru berkata 'Sit down, please!', siswa harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bing_s1_sts_024",
       "topic": "Classroom Commands",
+      "difficulty": "easy",
       "prompt": "Perintah 'Open your book!' artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bing_s1_sts_025",
       "topic": "Simple Counting",
+      "difficulty": "easy",
       "prompt": "Two pencils plus one pencil equals ... pencils.",
       "image_ref": null,
       "image_alt": null,

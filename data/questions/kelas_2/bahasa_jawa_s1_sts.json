@@ -20,6 +20,7 @@
     {
       "id": "k2_bjw_s1_sts_001",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Yen ketemu bapak utawa ibu guru ing wayah esuk, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bjw_s1_sts_002",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Tembung 'matur nuwun' iku tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bjw_s1_sts_003",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Nalika liwat ing ngarepe wong tuwa sing lagi lungguh, becike kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bjw_s1_sts_004",
       "topic": "Anggota Tubuh",
+      "difficulty": "easy",
       "prompt": "Basa kramane 'mripat' (mata) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bjw_s1_sts_005",
       "topic": "Anggota Tubuh",
+      "difficulty": "easy",
       "prompt": "Bapak nembe gerah waja. Tembung 'waja' iku tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bjw_s1_sts_006",
       "topic": "Kosakata Kegiatan",
+      "difficulty": "medium",
       "prompt": "Tembung 'turu' yen diowahi dadi basa krama inggil kanggo wong tuwa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bjw_s1_sts_007",
       "topic": "Kosakata Kegiatan",
+      "difficulty": "easy",
       "prompt": "Ibu lagi ... ing pawon. (memasak)",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bjw_s1_sts_008",
       "topic": "Kosakata Rumah",
+      "difficulty": "easy",
       "prompt": "Panggonan kanggo turu ing omah diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bjw_s1_sts_009",
       "topic": "Angka Jawa",
+      "difficulty": "easy",
       "prompt": "Basa kramane angka lima (5) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bjw_s1_sts_010",
       "topic": "Angka Jawa",
+      "difficulty": "easy",
       "prompt": "Rani tuku buku 'kalih'. Jumlah buku sing dituku Rani ana ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bjw_s1_sts_011",
       "topic": "Keluarga",
+      "difficulty": "easy",
       "prompt": "Wong tuwa sing nglairake awake dhewe yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bjw_s1_sts_012",
       "topic": "Keluarga",
+      "difficulty": "easy",
       "prompt": "Sedulur lanang sing luwih tuwa saka awake dhewe diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bjw_s1_sts_013",
       "topic": "Tembang Dolanan",
+      "difficulty": "hard",
       "prompt": "Tembang dolanan 'Gundhul-gundhul Pacul' isine ngajak awake dhewe supaya ora dadi bocah sing ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bjw_s1_sts_014",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Tembang dolanan kang nyritakake kewan cilik sing melompat-lompat yaiku 'Kodhok ...'.",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bjw_s1_sts_015",
       "topic": "Kewan",
+      "difficulty": "easy",
       "prompt": "Anak pitik ing basa Jawa diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bjw_s1_sts_016",
       "topic": "Kewan",
+      "difficulty": "easy",
       "prompt": "Swarane sapi ing basa Jawa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bjw_s1_sts_017",
       "topic": "Dongeng Fabel",
+      "difficulty": "easy",
       "prompt": "Ing dongeng Jawa, kewan sing misuwur pinter lan akeh akale yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bjw_s1_sts_018",
       "topic": "Dongeng Fabel",
+      "difficulty": "medium",
       "prompt": "Pitutur luhur saka dongeng 'Kancil lan Baya' yaiku kita kudu ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bjw_s1_sts_019",
       "topic": "Kegiatan ing Omah",
+      "difficulty": "easy",
       "prompt": "Yen omah katon reged, kita kudu gelem ngrewangi ibu ... jogan.",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bjw_s1_sts_020",
       "topic": "Piranti Resik-resik",
+      "difficulty": "easy",
       "prompt": "Piranti sing dienggo kanggo nyapu latar sing akeh godhong garing yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bjw_s1_sts_021",
       "topic": "Werna ing Basa Jawa",
+      "difficulty": "easy",
       "prompt": "Werna bendera Indonesia yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bjw_s1_sts_022",
       "topic": "Werna ing Basa Jawa",
+      "difficulty": "easy",
       "prompt": "Werna godhong gedhang sing isih enom yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bjw_s1_sts_023",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen kanca nggawe salah nanging wis njaluk ngapura, kita kudu ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bjw_s1_sts_024",
       "topic": "Kosakata Sekolah",
+      "difficulty": "easy",
       "prompt": "Tembung 'sinau' ing basa Indonesia tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bjw_s1_sts_025",
       "topic": "Budaya Bantul/DIY",
+      "difficulty": "easy",
       "prompt": "Kesenian wayang kulit ing Yogyakarta lan Bantul biasane dimainake dening ...",
       "image_ref": null,
       "image_alt": null,

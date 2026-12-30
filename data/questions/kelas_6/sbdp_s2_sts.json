@@ -20,10 +20,16 @@
     {
       "id": "k6_sbdp_s2_sts_001",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "medium",
       "prompt": "Garis imajiner yang dilalui oleh penari saat melakukan perpindahan posisi di atas panggung disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pola lantai", "Tata rias", "Properti tari", "Iringan musik"],
+      "options": [
+        "Pola lantai",
+        "Tata rias",
+        "Properti tari",
+        "Iringan musik"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pola lantai membantu penari membentuk formasi yang rapi, indah, dan dinamis di panggung.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_sbdp_s2_sts_002",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Formasi penari yang berbaris lurus dari depan ke belakang disebut pola lantai ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Horizontal", "Vertikal", "Melengkung", "Lingkaran"],
+      "options": [
+        "Horizontal",
+        "Vertikal",
+        "Melengkung",
+        "Lingkaran"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pola lantai vertikal membentuk garis lurus memanjang dari depan ke belakang panggung.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_sbdp_s2_sts_003",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Tari Kecak dari Bali terkenal menggunakan pola lantai berbentuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Diagonal", "Zig-zag", "Lingkaran (melengkung)", "Garis lurus tunggal"],
+      "options": [
+        "Diagonal",
+        "Zig-zag",
+        "Lingkaran (melengkung)",
+        "Garis lurus tunggal"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Penari Kecak duduk melingkar mengelilingi pusat arena pertunjukan.",
@@ -56,10 +74,16 @@
     {
       "id": "k6_sbdp_s2_sts_004",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Tari Saman dari Aceh umumnya ditampilkan dengan pola lantai ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lingkaran", "Acak", "Bentuk S", "Garis lurus horizontal"],
+      "options": [
+        "Lingkaran",
+        "Acak",
+        "Bentuk S",
+        "Garis lurus horizontal"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Penari Saman duduk berjajar rapi membentuk satu garis lurus horizontal.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_sbdp_s2_sts_005",
       "topic": "Seni Tari - Properti",
+      "difficulty": "easy",
       "prompt": "Properti utama yang digunakan oleh penari dalam Tari Piring dari Sumatra Barat adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Piring", "Kipas", "Payung", "Tombak"],
+      "options": [
+        "Piring",
+        "Kipas",
+        "Payung",
+        "Tombak"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sesuai namanya, penari Tari Piring menari sambil mengayunkan piring dengan lincah.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_sbdp_s2_sts_006",
       "topic": "Seni Tari - Tari Daerah DIY",
+      "difficulty": "hard",
       "prompt": "Tari tradisional khas Yogyakarta yang sering menampilkan kisah kepahlawanan dengan properti kuda tiruan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tari Pendet", "Jathilan (Kuda Lumping)", "Tari Tor-Tor", "Tari Jaipong"],
+      "options": [
+        "Tari Pendet",
+        "Jathilan (Kuda Lumping)",
+        "Tari Tor-Tor",
+        "Tari Jaipong"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Jathilan adalah tari rakyat di DIY dan Jawa Tengah yang menggunakan kuda kepang sebagai properti.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_sbdp_s2_sts_007",
       "topic": "Seni Tari - Unsur Tari",
+      "difficulty": "medium",
       "prompt": "Unsur utama yang menjadi jiwa dalam sebuah tarian adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Hiasan dinding", "Tempat duduk penonton", "Gerak tubuh yang berirama", "Lampu sorot"],
+      "options": [
+        "Hiasan dinding",
+        "Tempat duduk penonton",
+        "Gerak tubuh yang berirama",
+        "Lampu sorot"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Gerak (wiraga) yang dipadukan dengan irama (wirama) dan rasa (wirasa) merupakan inti dari seni tari.",
@@ -104,10 +146,16 @@
     {
       "id": "k6_sbdp_s2_sts_008",
       "topic": "Seni Musik - Ansambel",
+      "difficulty": "medium",
       "prompt": "Permainan musik yang dilakukan secara bersama-sama menggunakan beberapa alat musik disebut musik ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Solo", "Akapela", "Monolog", "Ansambel"],
+      "options": [
+        "Solo",
+        "Akapela",
+        "Monolog",
+        "Ansambel"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Ansambel adalah sajian musik berkelompok baik sejenis maupun campuran.",
@@ -116,10 +164,16 @@
     {
       "id": "k6_sbdp_s2_sts_009",
       "topic": "Seni Musik - Bernyanyi",
+      "difficulty": "easy",
       "prompt": "Bernyanyi secara bersama-sama dengan satu suara (satu melodi yang sama) disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Unisono", "Duet beda nada", "Kanon empat suara", "Solo vokal"],
+      "options": [
+        "Unisono",
+        "Duet beda nada",
+        "Kanon empat suara",
+        "Solo vokal"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Unisono berarti banyak penyanyi menyanyikan satu jalur melodi secara serempak.",
@@ -128,10 +182,16 @@
     {
       "id": "k6_sbdp_s2_sts_010",
       "topic": "Seni Musik - Akor",
+      "difficulty": "medium",
       "prompt": "Paduan tiga nada atau lebih yang dimainkan secara bersamaan dan terdengar harmonis disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Birama", "Akor", "Tempo", "Lirik"],
+      "options": [
+        "Birama",
+        "Akor",
+        "Tempo",
+        "Lirik"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Akor (chord) dibentuk dari minimal tiga nada yang dibunyikan serentak sebagai pengiring melodi.",
@@ -140,10 +200,16 @@
     {
       "id": "k6_sbdp_s2_sts_011",
       "topic": "Seni Musik - Alat Musik Daerah",
+      "difficulty": "hard",
       "prompt": "Alat musik tradisional asal Jawa Barat yang terbuat dari tabung bambu dan dimainkan dengan cara digoyangkan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sasando", "Tifa", "Angklung", "Kolintang"],
+      "options": [
+        "Sasando",
+        "Tifa",
+        "Angklung",
+        "Kolintang"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Angklung berasal dari Jawa Barat dan telah diakui UNESCO sebagai warisan budaya dunia.",
@@ -152,10 +218,16 @@
     {
       "id": "k6_sbdp_s2_sts_012",
       "topic": "Seni Musik - Alat Musik Daerah",
+      "difficulty": "medium",
       "prompt": "Alat musik petik tradisional dari Pulau Rote, Nusa Tenggara Timur, yang menggunakan wadah daun lontar disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gamelan", "Rebab", "Saluang", "Sasando"],
+      "options": [
+        "Gamelan",
+        "Rebab",
+        "Saluang",
+        "Sasando"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Sasando memiliki resonator khas dari anyaman daun lontar.",
@@ -164,10 +236,16 @@
     {
       "id": "k6_sbdp_s2_sts_013",
       "topic": "Kriya Daur Ulang",
+      "difficulty": "medium",
       "prompt": "Memanfaatkan botol plastik bekas menjadi pot tanaman hias merupakan contoh prinsip ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Daur ulang (recycle/reuse)", "Membuang sembarangan", "Membakar sampah", "Pemborosan bahan"],
+      "options": [
+        "Daur ulang (recycle/reuse)",
+        "Membuang sembarangan",
+        "Membakar sampah",
+        "Pemborosan bahan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Pemanfaatan kembali barang bekas menjadi karya bermanfaat membantu mengurangi sampah lingkungan.",
@@ -176,10 +254,16 @@
     {
       "id": "k6_sbdp_s2_sts_014",
       "topic": "Kriya Daur Ulang",
+      "difficulty": "medium",
       "prompt": "Kardus bekas susu atau makanan dapat diolah menjadi karya seni fungsional seperti ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Air minum", "Kotak pensil atau bingkai foto", "Tanah liat", "Batu bata"],
+      "options": [
+        "Air minum",
+        "Kotak pensil atau bingkai foto",
+        "Tanah liat",
+        "Batu bata"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kardus tebal mudah dipotong dan dihias menjadi kotak pensil, wadah buku, atau bingkai foto.",
@@ -188,10 +272,16 @@
     {
       "id": "k6_sbdp_s2_sts_015",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "hard",
       "prompt": "Formasi penari yang berbaris menyudut dari sudut kiri depan ke sudut kanan belakang disebut pola lantai ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lingkaran", "Horizontal", "Diagonal", "Sejajar depan"],
+      "options": [
+        "Lingkaran",
+        "Horizontal",
+        "Diagonal",
+        "Sejajar depan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pola lantai diagonal membentuk garis miring menyudut yang memberi kesan dinamis.",
@@ -200,10 +290,16 @@
     {
       "id": "k6_sbdp_s2_sts_016",
       "topic": "Seni Tari - Apresiasi",
+      "difficulty": "hard",
       "prompt": "Tari daerah yang dikembangkan dan dimodifikasi gerakannya agar sesuai perkembangan zaman tanpa meninggalkan ciri khas daerah disebut tari ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tari klasik kaku", "Tari acak", "Tari bebas tanpa irama", "Tari kreasi daerah"],
+      "options": [
+        "Tari klasik kaku",
+        "Tari acak",
+        "Tari bebas tanpa irama",
+        "Tari kreasi daerah"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Tari kreasi daerah memadukan unsur tradisi dengan inovasi gerak, kostum, atau pola lantai baru.",
@@ -212,10 +308,16 @@
     {
       "id": "k6_sbdp_s2_sts_017",
       "topic": "Seni Musik - Ansambel",
+      "difficulty": "hard",
       "prompt": "Ansambel yang memainkan lagu bersama dengan jenis alat musik yang sama, misalnya seluruhnya rekorder, disebut ansambel ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sejenis", "Campuran", "Orkestra lengkap", "Solo"],
+      "options": [
+        "Sejenis",
+        "Campuran",
+        "Orkestra lengkap",
+        "Solo"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Ansambel sejenis menggunakan satu jenis alat musik yang sama untuk dimainkan berkelompok.",
@@ -224,10 +326,16 @@
     {
       "id": "k6_sbdp_s2_sts_018",
       "topic": "Seni Tari - Unsur Pendukung",
+      "difficulty": "medium",
       "prompt": "Selain gerak, unsur pendukung yang membantu mempertegas karakter tokoh dalam tarian adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Papan tulis", "Tata rias dan busana (kostum)", "Buku pelajaran", "Bangku sekolah"],
+      "options": [
+        "Papan tulis",
+        "Tata rias dan busana (kostum)",
+        "Buku pelajaran",
+        "Bangku sekolah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tata rias dan kostum memperkuat watak serta asal daerah dari tarian yang dipentaskan.",
@@ -236,10 +344,16 @@
     {
       "id": "k6_sbdp_s2_sts_019",
       "topic": "Seni Tari - Iringan",
+      "difficulty": "hard",
       "prompt": "Iringan tari yang berasal dari tubuh penari sendiri seperti tepuk tangan, hentakan kaki, atau nyanyian disebut iringan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Eksternal", "Digital", "Internal", "Rekaman"],
+      "options": [
+        "Eksternal",
+        "Digital",
+        "Internal",
+        "Rekaman"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Iringan internal dihasilkan langsung oleh penari tanpa alat musik tambahan dari luar.",
@@ -248,10 +362,16 @@
     {
       "id": "k6_sbdp_s2_sts_020",
       "topic": "Seni Musik - Tempo",
+      "difficulty": "medium",
       "prompt": "Alat yang digunakan untuk membantu menentukan ketukan tempo secara tepat dalam latihan musik disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Termometer", "Kompas", "Penggaris", "Metronom"],
+      "options": [
+        "Termometer",
+        "Kompas",
+        "Penggaris",
+        "Metronom"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Metronom mengeluarkan bunyi ketukan teratur sesuai satuan ketukan per menit (BPM).",
@@ -260,10 +380,16 @@
     {
       "id": "k6_sbdp_s2_sts_021",
       "topic": "Seni Tari - Properti",
+      "difficulty": "hard",
       "prompt": "Tujuan utama penari menggunakan properti saat menari di atas panggung adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menambah keindahan dan memperjelas makna tari", "Menutupi seluruh panggung", "Membuat penari kesulitan bergerak", "Menggantikan iringan musik"],
+      "options": [
+        "Menambah keindahan dan memperjelas makna tari",
+        "Menutupi seluruh panggung",
+        "Membuat penari kesulitan bergerak",
+        "Menggantikan iringan musik"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Properti seperti kipas, selendang, atau piring memperkaya nilai estetika dan makna gerak tari.",
@@ -272,10 +398,16 @@
     {
       "id": "k6_sbdp_s2_sts_022",
       "topic": "Kriya Daur Ulang",
+      "difficulty": "hard",
       "prompt": "Sebelum digunakan untuk membuat kerajinan tangan, limbah botol plastik bekas sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Langsung dicat saat masih kotor", "Dicuci bersih dan dikeringkan", "Dibakar sebagian", "Dibiarkan berdebu"],
+      "options": [
+        "Langsung dicat saat masih kotor",
+        "Dicuci bersih dan dikeringkan",
+        "Dibakar sebagian",
+        "Dibiarkan berdebu"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mencuci dan mengeringkan botol plastik memastikan karya bersih, aman, dan cat menempel dengan baik.",
@@ -284,10 +416,16 @@
     {
       "id": "k6_sbdp_s2_sts_023",
       "topic": "Seni Musik - Bernyanyi",
+      "difficulty": "medium",
       "prompt": "Teknik mengambil napas yang paling dianjurkan saat bernyanyi agar suara stabil dan panjang adalah pernapasan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bahu", "Leher", "Diafragma", "Mulut terbuka lebar"],
+      "options": [
+        "Bahu",
+        "Leher",
+        "Diafragma",
+        "Mulut terbuka lebar"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pernapasan diafragma menghasilkan kontrol udara yang lebih baik sehingga suara lebih bertenaga dan stabil.",
@@ -296,10 +434,16 @@
     {
       "id": "k6_sbdp_s2_sts_024",
       "topic": "Seni Tari - Pola Lantai",
+      "difficulty": "easy",
       "prompt": "Pola lantai yang memberikan kesan lembut, akrab, dan menyatu biasanya berbentuk ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Garis patah-patah", "Zig-zag tajam", "Segitiga runcing", "Melengkung atau lingkaran"],
+      "options": [
+        "Garis patah-patah",
+        "Zig-zag tajam",
+        "Segitiga runcing",
+        "Melengkung atau lingkaran"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Garis lengkung dan lingkaran menciptakan suasana hangat, harmonis, dan kebersamaan.",
@@ -308,10 +452,16 @@
     {
       "id": "k6_sbdp_s2_sts_025",
       "topic": "Seni Musik - Daerah DIY",
+      "difficulty": "medium",
       "prompt": "Perangkat alat musik tradisional Jawa yang terdiri atas saron, bonang, kenong, kendang, dan gong disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Gamelan", "Orkes keroncong", "Kolintang", "Calung"],
+      "options": [
+        "Gamelan",
+        "Orkes keroncong",
+        "Kolintang",
+        "Calung"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Gamelan adalah ansambel musik tradisional khas Jawa dan Bali yang dimainkan secara bersama-sama.",

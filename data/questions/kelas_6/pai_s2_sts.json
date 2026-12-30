@@ -20,6 +20,7 @@
     {
       "id": "k6_pai_s2_sts_001",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "easy",
       "prompt": "Surah Al-A'la merupakan surah ke-87 dalam Al-Qur'an dan terdiri atas ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_pai_s2_sts_002",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "easy",
       "prompt": "Arti nama surah \"Al-A'la\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_pai_s2_sts_003",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "medium",
       "prompt": "Ayat pertama Q.S. Al-A'la \"Sabbihisma rabbikal a'la\" berisi perintah untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_pai_s2_sts_004",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "hard",
       "prompt": "Menurut Q.S. Al-A'la ayat 14-15, orang yang beruntung adalah orang yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_pai_s2_sts_005",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "hard",
       "prompt": "Ayat 16-17 Q.S. Al-A'la mengingatkan manusia agar tidak terlalu mengutamakan kehidupan dunia karena kehidupan akhirat lebih ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_pai_s2_sts_006",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "hard",
       "prompt": "Pada ayat terakhir Q.S. Al-A'la, disebutkan bahwa ajaran tersebut juga terdapat dalam suhuf (lembaran kitab) terdahulu, yaitu suhuf Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_pai_s2_sts_007",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "medium",
       "prompt": "Kalimat tasbih yang dibaca ketika sujud dalam salat sesuai dengan perintah ayat pertama Q.S. Al-A'la adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_pai_s2_sts_008",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "hard",
       "prompt": "Salah satu pesan pokok Q.S. Al-A'la tentang kekuasaan Allah Swt. adalah Allah yang menciptakan alam semesta lalu ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_pai_s2_sts_009",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "medium",
       "prompt": "Cara mengamalkan Q.S. Al-A'la dalam kehidupan siswa sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_pai_s2_sts_010",
       "topic": "Mengaji Al-Qur'an Surah Al-A'la",
+      "difficulty": "medium",
       "prompt": "Q.S. Al-A'la ayat 16 \"Bal tu'tsirunal hayad-dunya\" mengingatkan bahwa kebanyakan manusia terlalu ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_pai_s2_sts_011",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "easy",
       "prompt": "Beriman kepada Qada dan Qadar merupakan rukun iman yang ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_pai_s2_sts_012",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "easy",
       "prompt": "Ketetapan Allah Swt. sejak zaman azali (sebelum makhluk diciptakan) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_pai_s2_sts_013",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "medium",
       "prompt": "Takdir yang masih dapat diusahakan atau diubah melalui ikhtiar dan doa manusia disebut takdir ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_pai_s2_sts_014",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "hard",
       "prompt": "Berikut ini yang merupakan contoh takdir mubram (tidak dapat diubah oleh usaha manusia) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_pai_s2_sts_015",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "medium",
       "prompt": "Usaha sungguh-sungguh yang dilakukan manusia untuk mencapai suatu tujuan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_pai_s2_sts_016",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "easy",
       "prompt": "Menyerahkan segala hasil usaha hanya kepada Allah Swt. setelah berikhtiar dan berdoa disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_pai_s2_sts_017",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "hard",
       "prompt": "Dimas ingin lulus ujian dengan nilai terbaik. Sikap yang benar sesuai keimanan kepada Qada dan Qadar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_pai_s2_sts_018",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "hard",
       "prompt": "Apabila menerima keberhasilan atau hadiah prestasi, sikap orang yang beriman kepada takdir adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_pai_s2_sts_019",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "medium",
       "prompt": "Saat mengalami kegagalan dalam lomba atau musibah, hikmah beriman kepada Qada dan Qadar membuat kita menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_pai_s2_sts_020",
       "topic": "Indahnya Ketetapan Allah (Qada dan Qadar)",
+      "difficulty": "easy",
       "prompt": "Kalimat tayibah yang diucapkan ketika seseorang tertimpa musibah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_pai_s2_sts_021",
       "topic": "Peduli Lingkungan",
+      "difficulty": "hard",
       "prompt": "Manusia diciptakan Allah Swt. di bumi sebagai \"khalifah\", yang salah satu tugasnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_pai_s2_sts_022",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Lingkungan yang terdiri dari benda-benda hidup seperti tumbuhan, hewan, dan manusia disebut lingkungan ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_pai_s2_sts_023",
       "topic": "Peduli Lingkungan",
+      "difficulty": "easy",
       "prompt": "Menurut hadis Nabi Muhammad saw., kebersihan adalah sebagian dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_pai_s2_sts_024",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Contoh perbuatan merusak lingkungan yang dilarang oleh Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_pai_s2_sts_025",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Dalam Islam, menanam pohon atau tumbuhan yang hasilnya dapat dinikmati manusia dan hewan bernilai sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_pai_s2_sts_026",
       "topic": "Peduli Lingkungan",
+      "difficulty": "easy",
       "prompt": "Sikap hemat air saat berwudu atau mencuci tangan sesuai dengan ajaran Islam yang melarang perilaku ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_pai_s2_sts_027",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Langkah sederhana untuk mengurangi sampah plastik di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_pai_s2_sts_028",
       "topic": "Peduli Lingkungan",
+      "difficulty": "hard",
       "prompt": "Menjaga kelestarian lingkungan sekitar seperti sungai dan pepohonan akan memberikan manfaat berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_pai_s2_sts_029",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Sikap peduli terhadap hewan peliharaan yang sesuai dengan ajaran Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_pai_s2_sts_030",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Salah satu akibat dari sikap serakah manusia yang merusak alam adalah ...",
       "image_ref": null,
       "image_alt": null,

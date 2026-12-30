@@ -20,6 +20,7 @@
     {
       "id": "k5_bind_s1_sas_001",
       "topic": "Teks Prosedur",
+      "difficulty": "medium",
       "prompt": "Ciri kebahasaan yang paling menonjol dalam teks prosedur adalah penggunaan kata kerja ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_bind_s1_sas_002",
       "topic": "Teks Prosedur",
+      "difficulty": "hard",
       "prompt": "Perhatikan langkah acak membuat teh hangat berikut:\n(1) Tuangkan air panas ke dalam gelas.\n(2) Siapkan gelas, teh celup, gula, dan air panas.\n(3) Aduk hingga gula larut.\n(4) Masukkan teh celup dan gula ke dalam gelas.\nUrutan yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_bind_s1_sas_003",
       "topic": "Imbuhan me-",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"sapu\" jika mendapat imbuhan me- berubah menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_bind_s1_sas_004",
       "topic": "Imbuhan me-",
+      "difficulty": "easy",
       "prompt": "Penulisan kata berimbuhan me- yang tepat di bawah ini adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_bind_s1_sas_005",
       "topic": "Akhiran -kan dan -lah",
+      "difficulty": "hard",
       "prompt": "\"... pintu itu dengan pelan agar tidak mengganggu adik yang sedang tidur!\"\nKata berakhiran yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_bind_s1_sas_006",
       "topic": "Surat Pribadi",
+      "difficulty": "hard",
       "prompt": "Bagian surat pribadi yang berisi kalimat pembuka ramah seperti \"Apa kabar, sahabatku? Semoga kamu selalu sehat.\" disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_bind_s1_sas_007",
       "topic": "Surat Pribadi",
+      "difficulty": "hard",
       "prompt": "Penulisan tempat dan tanggal surat pribadi yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_bind_s1_sas_008",
       "topic": "Ide Pokok",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Bantul memiliki banyak wisata pantai yang indah. Pantai Parangtritis terkenal dengan ombak dan gumuk pasirnya. Sementara itu, Pantai Depok dikenal sebagai pusat kuliner hasil laut segar. Wisatawan dari berbagai kota sering datang ke sana saat liburan.\"\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_bind_s1_sas_009",
       "topic": "Idiom / Ungkapan",
+      "difficulty": "medium",
       "prompt": "Rani anak yang \"ringan tangan\", ia selalu membantu ibu membereskan rumah. Arti ungkapan ringan tangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_bind_s1_sas_010",
       "topic": "Idiom / Ungkapan",
+      "difficulty": "easy",
       "prompt": "Orang tua sangat menyayangi \"buah hati\" mereka. Makna ungkapan buah hati adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_bind_s1_sas_011",
       "topic": "Wawancara",
+      "difficulty": "medium",
       "prompt": "Orang yang memberikan informasi atau menjawab pertanyaan dalam kegiatan wawancara disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_bind_s1_sas_012",
       "topic": "Kata Tanya ADIKSIMBA",
+      "difficulty": "hard",
       "prompt": "Untuk menanyakan proses atau cara suatu kerajinan gerabah dibuat, kata tanya yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_bind_s1_sas_013",
       "topic": "Kata Tanya ADIKSIMBA",
+      "difficulty": "medium",
       "prompt": "Kata tanya yang digunakan untuk menanyakan alasan terjadinya suatu peristiwa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_bind_s1_sas_014",
       "topic": "Penggunaan Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang menggunakan huruf kapital dengan benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_bind_s1_sas_015",
       "topic": "Majas Personifikasi",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang menggunakan majas personifikasi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_bind_s1_sas_016",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Sinonim kata \"gigih\" pada kalimat \"Petani itu bekerja dengan gigih di sawah\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_bind_s1_sas_017",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Antonim dari kata \"berani\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_bind_s1_sas_018",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "medium",
       "prompt": "\"Siti membaca buku cerita, ... adiknya bermain balok kayu.\" Kata hubung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_bind_s1_sas_019",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "medium",
       "prompt": "Urutan rangkaian peristiwa dalam sebuah cerita dari awal hingga akhir disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_bind_s1_sas_020",
       "topic": "Bagian Buku",
+      "difficulty": "medium",
       "prompt": "Untuk mengetahui halaman suatu bab tertentu di dalam buku pelajaran secara cepat, kita dapat melihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_bind_s1_sas_021",
       "topic": "Teks Nonfiksi",
+      "difficulty": "medium",
       "prompt": "Teks yang ditulis berdasarkan kenyataan, fakta, dan pengamatan disebut teks ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_bind_s1_sas_022",
       "topic": "Kata Sifat",
+      "difficulty": "medium",
       "prompt": "Tentukan pasangan kata sifat yang memiliki arti berlawanan (antonim)!",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_bind_s1_sas_023",
       "topic": "Kalimat Langsung",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat langsung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_bind_s1_sas_024",
       "topic": "Teks Prosedur",
+      "difficulty": "medium",
       "prompt": "Bagian pada teks prosedur yang menyebutkan benda-benda yang diperlukan untuk membuat sesuatu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_bind_s1_sas_025",
       "topic": "Wawancara",
+      "difficulty": "medium",
       "prompt": "Sikap yang baik saat melakukan wawancara dengan narasumber adalah ...",
       "image_ref": null,
       "image_alt": null,

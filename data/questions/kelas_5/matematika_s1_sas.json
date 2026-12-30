@@ -20,6 +20,7 @@
     {
       "id": "k5_mtk_s1_sas_001",
       "topic": "Nilai Tempat Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Selisih nilai angka 6 dan angka 4 pada bilangan 63.482 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_mtk_s1_sas_002",
       "topic": "Operasi Hitung Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 92.450 - 37.180 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_mtk_s1_sas_003",
       "topic": "Perkalian Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 36 × 25 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_mtk_s1_sas_004",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Seorang perajin gerabah di Kasongan membuat 840 pot kecil yang akan dikemas ke dalam 12 kardus sama banyak. Setiap kardus berisi ... pot.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_mtk_s1_sas_005",
       "topic": "KPK",
+      "difficulty": "easy",
       "prompt": "KPK dari 8 dan 12 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_mtk_s1_sas_006",
       "topic": "FPB",
+      "difficulty": "easy",
       "prompt": "FPB dari 32 dan 48 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_mtk_s1_sas_007",
       "topic": "Soal Cerita KPK",
+      "difficulty": "hard",
       "prompt": "Bus A berangkat setiap 15 menit sekali dan Bus B setiap 20 menit sekali. Jika keduanya berangkat bersama pukul 06.30, keduanya akan berangkat bersama lagi pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_mtk_s1_sas_008",
       "topic": "Soal Cerita FPB",
+      "difficulty": "medium",
       "prompt": "Ibu memiliki 24 kue klepon dan 30 kue onde-onde untuk disusun di piring dengan jumlah tiap jenis sama banyak. Piring terbanyak yang dibutuhkan Ibu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_mtk_s1_sas_009",
       "topic": "Penjumlahan Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 3/4 + 2/5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_mtk_s1_sas_010",
       "topic": "Pengurangan Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 7/8 - 1/4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_mtk_s1_sas_011",
       "topic": "Penjumlahan Pecahan Campuran",
+      "difficulty": "easy",
       "prompt": "Hasil dari 2 1/3 + 1 1/2 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_mtk_s1_sas_012",
       "topic": "Pengurangan Pecahan Campuran",
+      "difficulty": "medium",
       "prompt": "Panjang bambu ayah 4 1/2 m. Dipotong 1 3/4 m untuk membuat tiang bendera. Sisa bambu ayah adalah ... m.",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_mtk_s1_sas_013",
       "topic": "Mengurutkan Pecahan",
+      "difficulty": "hard",
       "prompt": "Urutan pecahan 3/4, 1/2, 5/8 dari yang terbesar ke terkecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_mtk_s1_sas_014",
       "topic": "Pecahan ke Desimal",
+      "difficulty": "medium",
       "prompt": "Bentuk desimal dari pecahan 3/4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -252,12 +266,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "3/4 = 75/100 = 0,75.",
+      "explanation": "Kalikan pembilang dan penyebut dengan 25 agar penyebutnya 100: 3/4 = 75/100 = 0,75.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 5 Semester 1 DIY"
     },
     {
       "id": "k5_mtk_s1_sas_015",
       "topic": "Luas Persegi",
+      "difficulty": "easy",
       "prompt": "Luas sebuah keramik berbentuk persegi dengan panjang sisi 16 cm adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_mtk_s1_sas_016",
       "topic": "Keliling Persegi Panjang",
+      "difficulty": "hard",
       "prompt": "Sebuah meja belajar berbentuk persegi panjang berukuran panjang 24 dm dan lebar 10 dm. Keliling meja tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_mtk_s1_sas_017",
       "topic": "Luas Segitiga",
+      "difficulty": "medium",
       "prompt": "Sebuah segitiga memiliki alas 14 cm dan tinggi 12 cm. Luas segitiga tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_mtk_s1_sas_018",
       "topic": "Luas Jajar Genjang",
+      "difficulty": "medium",
       "prompt": "Sebuah taman berbentuk jajar genjang memiliki alas 20 m dan tinggi 9 m. Luas taman tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_mtk_s1_sas_019",
       "topic": "Luas Segitiga Siku-siku",
+      "difficulty": "medium",
       "prompt": "Sebuah bendera segitiga siku-siku memiliki alas 18 cm dan tinggi 10 cm. Luas bendera tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_mtk_s1_sas_020",
       "topic": "Luas Persegi Panjang",
+      "difficulty": "medium",
       "prompt": "Selembar kertas karton berbentuk persegi panjang memiliki luas 180 cm². Jika panjangnya 15 cm, maka lebarnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_mtk_s1_sas_021",
       "topic": "Luas Gabungan Bangun Datar",
+      "difficulty": "hard",
       "prompt": "Sebuah bangun gabungan terdiri atas persegi bersisi 12 cm dan persegi panjang berukuran 10 cm × 6 cm. Luas total bangun gabungan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_mtk_s1_sas_022",
       "topic": "Keliling Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Sebuah papan tulis berukuran panjang 15 dm dan lebar 9 dm. Panjang lis kayu yang dibutuhkan untuk mengelilingi papan tulis tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_mtk_s1_sas_023",
       "topic": "Luas Persegi Panjang",
+      "difficulty": "medium",
       "prompt": "Pak Hadi memiliki kolam ikan berbentuk persegi panjang dengan panjang 20 m dan lebar 14 m. Luas permukaan kolam tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_mtk_s1_sas_024",
       "topic": "Luas Belah Ketupat",
+      "difficulty": "hard",
       "prompt": "Sebuah layang-layang memiliki panjang kedua diagonal masing-masing 18 cm dan 18 cm. Luas layang-layang tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_mtk_s1_sas_025",
       "topic": "Soal Cerita Luas",
+      "difficulty": "hard",
       "prompt": "Sebidang tanah berbentuk persegi panjang berukuran 12 m × 8 m akan ditanami rumput. Jika harga rumput Rp50.000 per m², biaya total yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,

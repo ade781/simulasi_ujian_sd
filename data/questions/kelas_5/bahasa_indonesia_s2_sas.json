@@ -20,6 +20,7 @@
     {
       "id": "k5_bind_s2_sas_001",
       "topic": "Imbuhan ter-",
+      "difficulty": "easy",
       "prompt": "Pada kalimat \"Dina adalah pelari tercepat di kelasnya\", imbuhan ter- memiliki makna ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_bind_s2_sas_002",
       "topic": "Imbuhan ter-",
+      "difficulty": "medium",
       "prompt": "Kalimat yang menggunakan imbuhan ter- bermakna \"tidak sengaja\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_bind_s2_sas_003",
       "topic": "Imbuhan ter-",
+      "difficulty": "easy",
       "prompt": "Pada kalimat \"Suara guru terdengar sampai ke barisan belakang\", kata \"terdengar\" bermakna ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_bind_s2_sas_004",
       "topic": "Kata Hubung Antarkalimat",
+      "difficulty": "hard",
       "prompt": "\"Sampah plastik menumpuk di selokan. ..., air hujan tidak dapat mengalir lancar sehingga terjadi banjir.\"\nKata hubung antarkalimat yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_bind_s2_sas_005",
       "topic": "Kata Hubung Antarkalimat",
+      "difficulty": "easy",
       "prompt": "Kata hubung antarkalimat yang digunakan untuk menyatakan pertentangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_bind_s2_sas_006",
       "topic": "Kata Hubung Antarkalimat",
+      "difficulty": "hard",
       "prompt": "\"Menanam pohon dapat membuat udara lebih sejuk. ..., akar pohon membantu menyerap air hujan ke dalam tanah.\"\nKata hubung penambahan informasi yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_bind_s2_sas_007",
       "topic": "Pantun",
+      "difficulty": "medium",
       "prompt": "Ciri-ciri pantun yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_bind_s2_sas_008",
       "topic": "Pantun",
+      "difficulty": "easy",
       "prompt": "Pada sebuah pantun, baris pertama dan kedua disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_bind_s2_sas_009",
       "topic": "Pantun Nasihat",
+      "difficulty": "hard",
       "prompt": "Perhatikan pantun berikut:\nJalan-jalan ke Kota Bantul,\nJangan lupa membeli geplak.\nKalau belajar haruslah tekun,\nSupaya pintar di masa depan kelak.\nPantun tersebut termasuk jenis pantun ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_bind_s2_sas_010",
       "topic": "Pantun Jenaka",
+      "difficulty": "medium",
       "prompt": "Pantun yang isinya bertujuan menghibur pembaca dengan cerita atau kejadian lucu disebut pantun ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_bind_s2_sas_011",
       "topic": "Pidato",
+      "difficulty": "easy",
       "prompt": "Bagian pidato yang berisi ungkapan \"Selamat pagi, salam sejahtera untuk kita semua\" disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_bind_s2_sas_012",
       "topic": "Pidato",
+      "difficulty": "easy",
       "prompt": "Bagian pidato yang memuat pesan utama, ajakan, atau penjelasan topik yang ingin disampaikan kepada pendengar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_bind_s2_sas_013",
       "topic": "Pidato",
+      "difficulty": "medium",
       "prompt": "Kalimat yang tepat untuk bagian PENUTUP pidato adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_bind_s2_sas_014",
       "topic": "Kalimat Majemuk Bertingkat",
+      "difficulty": "hard",
       "prompt": "Kalimat majemuk bertingkat yang menyatakan hubungan sebab-akibat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_bind_s2_sas_015",
       "topic": "Teks Eksposisi",
+      "difficulty": "medium",
       "prompt": "Teks yang berisi pendapat disertai alasan dan fakta untuk meyakinkan pembaca disebut teks ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_bind_s2_sas_016",
       "topic": "Ringkasan Paragraf",
+      "difficulty": "medium",
       "prompt": "Langkah pertama yang paling tepat sebelum membuat ringkasan dari suatu teks bacaan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_bind_s2_sas_017",
       "topic": "Kalimat Efektif",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang merupakan kalimat efektif (tidak boros kata) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_bind_s2_sas_018",
       "topic": "Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Manakah yang termasuk kalimat fakta?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_bind_s2_sas_019",
       "topic": "Singkatan dan Akronim",
+      "difficulty": "easy",
       "prompt": "Kata \"Puskesmas\" termasuk contoh ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_bind_s2_sas_020",
       "topic": "Surat Elektronik",
+      "difficulty": "medium",
       "prompt": "Saat mengirim tugas sekolah lewat surel kepada guru, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_bind_s2_sas_021",
       "topic": "Kalimat Perintah",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Jangan lupa mematikan lampu saat meninggalkan kelas!\" berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_bind_s2_sas_022",
       "topic": "Teks Eksplanasi",
+      "difficulty": "medium",
       "prompt": "Dalam teks eksplanasi tentang banjir, kalimat yang menjelaskan \"hujan deras terus-menerus menyebabkan volume air sungai meluap\" termasuk bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_bind_s2_sas_023",
       "topic": "Ide Pokok",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Menghemat air dapat dimulai dari kebiasaan kecil di rumah. Kita bisa menutup keran saat menyabuni tangan atau menggosok gigi. Selain itu, gunakan air bekas cucian sayur untuk menyiram tanaman di halaman.\"\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_bind_s2_sas_024",
       "topic": "Sinonim dan Antonim",
+      "difficulty": "medium",
       "prompt": "Pasangan kata berikut yang merupakan sinonim adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_bind_s2_sas_025",
       "topic": "Membaca Poster",
+      "difficulty": "hard",
       "prompt": "Tujuan poster bertuliskan \"Hemat Energi, Selamatkan Bumi!\" adalah ...",
       "image_ref": null,
       "image_alt": null,

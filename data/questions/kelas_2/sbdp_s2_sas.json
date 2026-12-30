@@ -20,6 +20,7 @@
     {
       "id": "k2_sbdp_s2_sas_001",
       "topic": "Teknik Cetak",
+      "difficulty": "medium",
       "prompt": "Mencetak gambar bunga dengan cara mencelupkan potongan pelepah pisang ke cat air disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_sbdp_s2_sas_002",
       "topic": "Alat Musik Tiup",
+      "difficulty": "easy",
       "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_sbdp_s2_sas_003",
       "topic": "Alat Musik Tradisional",
+      "difficulty": "easy",
       "prompt": "Alat musik tradisional dari bambu yang dimainkan dengan cara digoyang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_sbdp_s2_sas_004",
       "topic": "Tempo Lagu",
+      "difficulty": "medium",
       "prompt": "Lagu yang dinyanyikan dengan penuh semangat seperti 'Hari Merdeka' biasanya menggunakan tempo ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_sbdp_s2_sas_005",
       "topic": "Lagu Anak",
+      "difficulty": "medium",
       "prompt": "Lagu 'Pelangi-Pelangi' menggambarkan keindahan warna pelangi di langit pada saat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_sbdp_s2_sas_006",
       "topic": "Gerak Tari Keseharian",
+      "difficulty": "medium",
       "prompt": "Gerakan tangan mengayun ke depan dan ke belakang secara berulang bisa menirukan kegiatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_sbdp_s2_sas_007",
       "topic": "Posisi Tari",
+      "difficulty": "medium",
       "prompt": "Saat menari berkelompok di depan kelas, agar terlihat rapi kita harus memperhatikan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_sbdp_s2_sas_008",
       "topic": "Properti Tari",
+      "difficulty": "medium",
       "prompt": "Benda yang sering dibawa penari di tangan untuk memperindah tarian daerah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_sbdp_s2_sas_009",
       "topic": "Seni Teater / Ekspresi",
+      "difficulty": "easy",
       "prompt": "Saat memerankan tokoh anak yang sedang gembira, ekspresi wajah kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_sbdp_s2_sas_010",
       "topic": "Seni Anyam",
+      "difficulty": "medium",
       "prompt": "Membuat tikar atau keranjang sederhana dengan cara menyilangkan pita kertas disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_sbdp_s2_sas_011",
       "topic": "Bahan Buatan",
+      "difficulty": "medium",
       "prompt": "Contoh bahan buatan yang dapat dimanfaatkan untuk membuat hiasan kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_sbdp_s2_sas_012",
       "topic": "Warna Sekunder",
+      "difficulty": "medium",
       "prompt": "Jika warna merah dicampur dengan warna biru, akan menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_sbdp_s2_sas_013",
       "topic": "Bentuk Geometri",
+      "difficulty": "easy",
       "prompt": "Untuk menggambar roda sepeda dan bola, bentuk dasar yang kita gunakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_sbdp_s2_sas_014",
       "topic": "Teknik Mewarnai",
+      "difficulty": "medium",
       "prompt": "Agar hasil mewarnai gambar terlihat rapi, warna krayon sebaiknya tidak ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_sbdp_s2_sas_015",
       "topic": "Kerajinan Daur Ulang",
+      "difficulty": "easy",
       "prompt": "Kertas koran bekas dan kardus susu dapat didaur ulang menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_sbdp_s2_sas_016",
       "topic": "Panggung & Pementasan",
+      "difficulty": "hard",
       "prompt": "Jika teman sedang bernyanyi atau menari di depan kelas, sikap kita sebagai penonton yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_sbdp_s2_sas_017",
       "topic": "Seni Gerabah Bantul",
+      "difficulty": "medium",
       "prompt": "Di daerah Kasongan, Bantul, banyak perajin membuat vas bunga dan celengan dari bahan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_sbdp_s2_sas_018",
       "topic": "Karya Dua & Tiga Dimensi",
+      "difficulty": "medium",
       "prompt": "Contoh karya seni tiga dimensi yang bisa dilihat dari segala arah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_sbdp_s2_sas_019",
       "topic": "Unsur Gambar",
+      "difficulty": "medium",
       "prompt": "Untuk menggambar rumah, atap rumah sering digambar menggunakan bentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_sbdp_s2_sas_020",
       "topic": "Lagu Daerah",
+      "difficulty": "medium",
       "prompt": "Lagu 'Gundhul-gundhul Pacul' adalah lagu daerah yang berasal dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_sbdp_s2_sas_021",
       "topic": "Alat Menggambar Cat Air",
+      "difficulty": "medium",
       "prompt": "Untuk mengoleskan cat air di atas kertas gambar, kita menggunakan alat bernama ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_sbdp_s2_sas_022",
       "topic": "Membuat Boneka Jari",
+      "difficulty": "medium",
       "prompt": "Boneka jari dapat dibuat dengan sederhana dari kain flanel atau ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_sbdp_s2_sas_023",
       "topic": "Mozaik",
+      "difficulty": "hard",
       "prompt": "Jika kepingan kertas kecil warna-warni ditempel rapat membentuk gambar ikan, hasilnya disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_sbdp_s2_sas_024",
       "topic": "Keselamatan Berkarya",
+      "difficulty": "hard",
       "prompt": "Saat menggunakan gunting untuk memotong pola kertas, kita harus bersikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_sbdp_s2_sas_025",
       "topic": "Apresiasi Karya",
+      "difficulty": "hard",
       "prompt": "Jika melihat hasil gambar teman yang bagus, sikap kita yang terpuji adalah ...",
       "image_ref": null,
       "image_alt": null,

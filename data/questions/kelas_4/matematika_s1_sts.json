@@ -20,6 +20,7 @@
     {
       "id": "k4_mtk_s1_sts_001",
       "topic": "Nilai Tempat sampai 10.000",
+      "difficulty": "medium",
       "prompt": "Pada bilangan 6.835, selisih nilai angka 6 dan nilai angka 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_mtk_s1_sts_002",
       "topic": "Penjumlahan dan Pengurangan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 4.250 + 1.875 - 2.125 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_mtk_s1_sts_003",
       "topic": "Perkalian Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 36 × 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_mtk_s1_sts_004",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 96 ÷ 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_mtk_s1_sts_005",
       "topic": "Faktor Bilangan",
+      "difficulty": "easy",
       "prompt": "Semua faktor dari bilangan 18 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_mtk_s1_sts_006",
       "topic": "Kelipatan Bilangan",
+      "difficulty": "medium",
       "prompt": "Bilangan kelipatan 8 yang terletak di antara 30 dan 40 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_mtk_s1_sts_007",
       "topic": "Pecahan Senilai",
+      "difficulty": "medium",
       "prompt": "Pecahan yang senilai dengan 2/3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_mtk_s1_sts_008",
       "topic": "Mengurutkan Pecahan",
+      "difficulty": "hard",
       "prompt": "Urutan pecahan 4/9, 2/9, 7/9, dan 5/9 dari yang terkecil ke yang terbesar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_mtk_s1_sts_009",
       "topic": "Pecahan Desimal",
+      "difficulty": "medium",
       "prompt": "Bentuk desimal dari pecahan 3/10 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_mtk_s1_sts_010",
       "topic": "Pola Bilangan",
+      "difficulty": "hard",
       "prompt": "Perhatikan pola bilangan berikut: 5, 9, 13, 17, ..., 25. Bilangan yang tepat untuk mengisi titik-titik tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_mtk_s1_sts_011",
       "topic": "Membaca Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan dari \"sembilan ribu empat ratus tujuh\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_mtk_s1_sts_012",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Di antara bilangan 7.508, 7.085, 7.805, dan 7.580, bilangan yang nilainya paling besar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_mtk_s1_sts_013",
       "topic": "Komposisi Bilangan",
+      "difficulty": "medium",
       "prompt": "Bilangan yang tersusun dari 5 ribuan, 0 ratusan, 6 puluhan, dan 9 satuan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -235,12 +248,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "5.000 + 0 + 60 + 9 = 5.069.",
+      "explanation": "Susun sesuai nilai tempatnya: 5 ribuan (5.000) + 0 ratusan (0) + 6 puluhan (60) + 9 satuan (9) = 5.069.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 4 Semester 1 DIY"
     },
     {
       "id": "k4_mtk_s1_sts_014",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Perpustakaan SD di Bantul memiliki 1.450 buku cerita dan 1.275 buku pelajaran. Pada awal semester, datang bantuan 350 buku baru. Jumlah seluruh buku sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_mtk_s1_sts_015",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "medium",
       "prompt": "Pak Tono memanen 3.600 kg gabah di sawahnya. Sebanyak 1.850 kg langsung dijual ke tengkulak, sisanya disimpan di lumbung. Banyak gabah yang disimpan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_mtk_s1_sts_016",
       "topic": "Perkalian Soal Cerita",
+      "difficulty": "medium",
       "prompt": "Sebuah toko oleh-oleh di Kasongan mengemas 24 kotak gerabah mini. Setiap kotak berisi 5 buah gerabah. Jumlah seluruh gerabah mini yang dikemas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_mtk_s1_sts_017",
       "topic": "Pembagian Bersisa",
+      "difficulty": "medium",
       "prompt": "Ibu memiliki 85 kue geplak yang akan dimasukkan ke dalam beberapa toples. Setiap toples berisi 8 kue. Banyak toples yang terisi penuh dan sisa kuenya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_mtk_s1_sts_018",
       "topic": "Faktor Bilangan",
+      "difficulty": "easy",
       "prompt": "Banyaknya faktor dari bilangan 24 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_mtk_s1_sts_019",
       "topic": "Kelipatan Bilangan",
+      "difficulty": "easy",
       "prompt": "Empat kelipatan pertama dari bilangan 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_mtk_s1_sts_020",
       "topic": "Membandingkan Pecahan Pembilang Sama",
+      "difficulty": "hard",
       "prompt": "Tanda perbandingan yang tepat untuk pecahan 1/5 ... 1/8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_mtk_s1_sts_021",
       "topic": "Pecahan Desimal Perseratusan",
+      "difficulty": "medium",
       "prompt": "Bentuk desimal dari pecahan 27/100 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_mtk_s1_sts_022",
       "topic": "Persen",
+      "difficulty": "medium",
       "prompt": "Bentuk persen dari pecahan 3/4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_mtk_s1_sts_023",
       "topic": "Pola Bilangan Mengecil",
+      "difficulty": "medium",
       "prompt": "Perhatikan pola bilangan berikut: 80, 72, 64, 56, ..., 40. Bilangan yang hilang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_mtk_s1_sts_024",
       "topic": "Pola Gambar Sederhana",
+      "difficulty": "hard",
       "prompt": "Budi menyusun kelereng membentuk pola. Tumpukan ke-1 ada 2 kelereng, ke-2 ada 5 kelereng, ke-3 ada 8 kelereng, dan ke-4 ada 11 kelereng. Banyak kelereng pada tumpukan ke-6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_mtk_s1_sts_025",
       "topic": "Dekomposisi Bilangan",
+      "difficulty": "medium",
       "prompt": "Bentuk uraian nilai tempat yang benar untuk bilangan 8.342 adalah ...",
       "image_ref": null,
       "image_alt": null,

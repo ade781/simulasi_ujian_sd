@@ -20,6 +20,7 @@
     {
       "id": "k6_mtk_s2_tka_001",
       "topic": "Operasi Hitung Bilangan Bulat",
+      "difficulty": "hard",
       "prompt": "Dalam sebuah lomba matematika berlaku aturan penilaian: jawaban benar diberi skor +4, jawaban salah diberi skor −2, dan tidak dijawab diberi skor 0. Dari 30 soal, Fajar menjawab benar 23 soal dan tidak menjawab 2 soal. Total skor yang diperoleh Fajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_mtk_s2_tka_002",
       "topic": "KPK",
+      "difficulty": "hard",
       "prompt": "Di sebuah taman lalu lintas, lampu merah menyala setiap 12 detik, lampu kuning setiap 18 detik, dan lampu hijau setiap 24 detik. Jika ketiganya menyala bersamaan pada pukul 07.15.00, ketiganya akan menyala bersamaan lagi pada pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_mtk_s2_tka_003",
       "topic": "FPB",
+      "difficulty": "medium",
       "prompt": "Panitia bakti sosial mengemas 48 buku tulis, 60 pensil, dan 84 penghapus menjadi sebanyak mungkin paket alat tulis dengan jumlah setiap barang sama rata di tiap paket. Banyak pensil di setiap paket adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_mtk_s2_tka_004",
       "topic": "Persen dan Diskon",
+      "difficulty": "hard",
       "prompt": "Sebuah toko di Jalan Bantul memberi diskon 20% untuk tas sekolah seharga Rp150.000,00. Karena memiliki kupon anggota, pembeli mendapat tambahan potongan Rp15.000,00 setelah diskon. Jumlah uang yang harus dibayar pembeli adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_mtk_s2_tka_005",
       "topic": "Skala",
+      "difficulty": "medium",
       "prompt": "Jarak antara pusat Kota Yogyakarta dan Pantai Parangtritis pada peta berskala 1 : 250.000 adalah 11 cm. Jarak sebenarnya kedua tempat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_mtk_s2_tka_006",
       "topic": "Kecepatan, Jarak, dan Waktu",
+      "difficulty": "hard",
       "prompt": "Pak Budi berangkat dari Bantul ke Sleman sejauh 36 km pada pukul 06.40 mengendarai sepeda motor dengan kecepatan rata-rata 48 km/jam. Pukul berapa Pak Budi tiba di Sleman?",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_mtk_s2_tka_007",
       "topic": "Luas Bangun Datar Gabungan",
+      "difficulty": "hard",
       "prompt": "Sebuah taman berbentuk persegi panjang berukuran 20 m × 14 m. Di bagian dalamnya terdapat kolam ikan berbentuk lingkaran dengan diameter 14 m (π = 22/7). Luas area taman di luar kolam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_mtk_s2_tka_008",
       "topic": "Keliling Bangun Datar",
+      "difficulty": "hard",
       "prompt": "Sebuah lapangan olahraga berbentuk persegi panjang memiliki panjang 32 m dan lebar 18 m. Di sekeliling lapangan akan dipasang tiang lampu dengan jarak antar tiang 5 m. Banyak tiang lampu yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_mtk_s2_tka_009",
       "topic": "Volume Bangun Ruang",
+      "difficulty": "hard",
       "prompt": "Sebuah akuarium berbentuk balok berukuran panjang 80 cm, lebar 40 cm, dan tinggi 50 cm. Jika akuarium diisi air hingga 3/4 bagian tingginya, volume air di dalamnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_mtk_s2_tka_010",
       "topic": "Luas Permukaan Kubus",
+      "difficulty": "medium",
       "prompt": "Siswa kelas 6 membuat kotak kado berbentuk kubus tanpa tutup dari kertas karton. Jika panjang rusuk kotak tersebut 20 cm, luas kertas karton minimal yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_mtk_s2_tka_011",
       "topic": "Statistika (Mean)",
+      "difficulty": "hard",
       "prompt": "Rata-rata nilai ulangan matematika 4 orang siswa adalah 78. Ketika nilai seorang siswa kelima digabungkan, rata-ratanya naik menjadi 80. Nilai siswa kelima tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_mtk_s2_tka_012",
       "topic": "Statistika (Median dan Modus)",
+      "difficulty": "hard",
       "prompt": "Berikut data nilai kuis IPAS dari 9 siswa: 70, 80, 75, 90, 80, 85, 70, 80, 95. Nilai median dan modus dari data tersebut berturut-turut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_mtk_s2_tka_013",
       "topic": "Operasi Hitung Pecahan dan Desimal",
+      "difficulty": "hard",
       "prompt": "Ibu membeli 2 1/2 kg tepung terigu untuk membuat kue geplak Bantul. Sebanyak 0,75 kg tepung digunakan, lalu ibu membeli lagi 1 1/4 kg. Persediaan tepung terigu ibu sekarang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_mtk_s2_tka_014",
       "topic": "Perbandingan Senilai",
+      "difficulty": "hard",
       "prompt": "Perbandingan uang saku Bima dan Sinta adalah 3 : 5. Jika selisih uang saku mereka Rp14.000,00, jumlah uang saku keduanya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_mtk_s2_tka_015",
       "topic": "Perbandingan Berbalik Nilai",
+      "difficulty": "medium",
       "prompt": "Perbaikan saluran irigasi di Imogiri dapat diselesaikan oleh 12 pekerja dalam 15 hari. Jika pekerjaan tersebut harus selesai dalam 10 hari, banyak pekerja tambahan yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_mtk_s2_tka_016",
       "topic": "Pecahan dalam Kehidupan Sehari-hari",
+      "difficulty": "hard",
       "prompt": "Pak Harjo memiliki lahan seluas 1.200 m². Sebanyak 1/3 bagian ditanami padi, 2/5 bagian ditanami jagung, dan sisanya ditanami kedelai. Luas lahan yang ditanami kedelai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_mtk_s2_tka_017",
       "topic": "Bilangan Berpangkat dan Akar",
+      "difficulty": "easy",
       "prompt": "Hasil dari 15² + √625 − 12² adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_mtk_s2_tka_018",
       "topic": "Volume dan Debit",
+      "difficulty": "medium",
       "prompt": "Sebuah tandon air berkapasitas 360 liter diisi dari keadaan kosong menggunakan keran berdebit 12 liter/menit. Waktu yang diperlukan hingga tandon penuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_mtk_s2_tka_019",
       "topic": "Satuan Berat",
+      "difficulty": "medium",
       "prompt": "Sebuah truk mengangkut 2,4 ton bawang merah dari Kecamatan Kretek. Di pasar pertama diturunkan 8 kuintal dan di pasar kedua diturunkan 650 kg. Sisa bawang merah di dalam truk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_mtk_s2_tka_020",
       "topic": "Satuan Waktu",
+      "difficulty": "easy",
       "prompt": "Pementasan sendratari dimulai pukul 19.30 dan berlangsung selama 1 jam 45 menit termasuk jeda istirahat 15 menit. Pementasan tersebut berakhir pada pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_mtk_s2_tka_021",
       "topic": "Keliling Lingkaran",
+      "difficulty": "medium",
       "prompt": "Sebuah roda sepeda memiliki jari-jari 28 cm (π = 22/7). Jika roda tersebut berputar penuh sebanyak 50 kali, jarak yang ditempuh sepeda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_mtk_s2_tka_022",
       "topic": "Luas Bagian Lingkaran",
+      "difficulty": "medium",
       "prompt": "Luas daerah yang merupakan 3/4 bagian dari sebuah lingkaran berjari-jari 14 cm (π = 22/7) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_mtk_s2_tka_023",
       "topic": "Luas Bangun Datar (Trapesium)",
+      "difficulty": "medium",
       "prompt": "Sebuah kebun berbentuk trapesium memiliki panjang dua sisi sejajar masing-masing 18 m dan 26 m, serta tinggi 12 m. Luas kebun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_mtk_s2_tka_024",
       "topic": "Sudut Segitiga",
+      "difficulty": "medium",
       "prompt": "Sebuah segitiga sama kaki memiliki besar sudut puncak 50°. Besar masing-masing sudut pada kakinya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_mtk_s2_tka_025",
       "topic": "Volume Tabung",
+      "difficulty": "medium",
       "prompt": "Sebuah kaleng berbentuk tabung memiliki jari-jari alas 7 cm dan tinggi 20 cm (π = 22/7). Volume kaleng tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_mtk_s2_tka_026",
       "topic": "Volume Prisma Segitiga",
+      "difficulty": "hard",
       "prompt": "Sebuah tenda pramuka berbentuk prisma segitiga memiliki alas segitiga berukuran lebar 2 m dan tinggi 1,5 m. Jika panjang tenda 3 m, volume udara di dalam tenda tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_mtk_s2_tka_027",
       "topic": "Luas Permukaan Balok",
+      "difficulty": "medium",
       "prompt": "Sebuah kardus berbentuk balok tertutup memiliki panjang 40 cm, lebar 25 cm, dan tinggi 20 cm. Luas permukaan seluruh kardus tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_mtk_s2_tka_028",
       "topic": "Unsur Bangun Ruang",
+      "difficulty": "easy",
       "prompt": "Banyak rusuk, titik sudut, dan sisi pada sebuah bangun ruang kubus berturut-turut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_mtk_s2_tka_029",
       "topic": "Diagram Lingkaran (Persentase)",
+      "difficulty": "medium",
       "prompt": "Hasil panen buah di kebun warga berjumlah 400 kg yang terdiri atas 35% mangga, 25% jambu, 15% pisang, dan sisanya pepaya. Banyak hasil panen pepaya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_mtk_s2_tka_030",
       "topic": "Diagram Lingkaran (Derajat)",
+      "difficulty": "hard",
       "prompt": "Dalam diagram lingkaran kegemaran olahraga 72 siswa kelas 6 di Kasihan, juring sepak bola 150°, bulu tangkis 90°, berenang 60°, dan sisanya tenis meja. Banyak siswa yang gemar tenis meja adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -530,6 +560,7 @@
     {
       "id": "k6_mtk_s2_tka_031",
       "topic": "Statistika (Mean dari Frekuensi)",
+      "difficulty": "hard",
       "prompt": "Data nilai ulangan 10 siswa adalah sebagai berikut: 2 siswa mendapat nilai 70, 5 siswa mendapat nilai 80, dan 3 siswa mendapat nilai 90. Rata-rata nilai ulangan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -547,6 +578,7 @@
     {
       "id": "k6_mtk_s2_tka_032",
       "topic": "Peluang Sederhana",
+      "difficulty": "easy",
       "prompt": "Di dalam kotak terdapat 5 kelereng merah, 3 kelereng biru, dan 2 kelereng kuning. Jika satu kelereng diambil secara acak tanpa melihat, peluang terambilnya kelereng biru adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -564,6 +596,7 @@
     {
       "id": "k6_mtk_s2_tka_033",
       "topic": "Pola Bilangan",
+      "difficulty": "medium",
       "prompt": "Perhatikan pola bilangan berikut: 4, 9, 16, 25, 36, ... Dua bilangan berikutnya untuk melengkapi pola tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -581,6 +614,7 @@
     {
       "id": "k6_mtk_s2_tka_034",
       "topic": "Mengurutkan Pecahan",
+      "difficulty": "medium",
       "prompt": "Urutan bilangan 3/4, 65%, 0,7, dan 4/5 dari yang terkecil hingga terbesar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -598,6 +632,7 @@
     {
       "id": "k6_mtk_s2_tka_035",
       "topic": "Koordinat Kartesius",
+      "difficulty": "medium",
       "prompt": "Pada bidang koordinat Kartesius, titik A(2, 1), B(6, 1), C(6, 5), dan D dihubungkan sehingga membentuk bangun persegi. Koordinat titik D adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -615,6 +650,7 @@
     {
       "id": "k6_mtk_s2_tka_036",
       "topic": "Simetri Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Bangun datar persegi panjang (bukan persegi) memiliki ...",
       "image_ref": null,
       "image_alt": null,

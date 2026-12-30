@@ -20,6 +20,7 @@
     {
       "id": "k1_sbdp_s2_sas_001",
       "topic": "Seni Rupa - Karya 3 Dimensi",
+      "difficulty": "easy",
       "prompt": "Patung kecil dari plastisin atau tanah liat termasuk karya seni ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_sbdp_s2_sas_002",
       "topic": "Seni Rupa - Plastisin",
+      "difficulty": "medium",
       "prompt": "Plastisin mudah dibentuk menjadi bola atau hewan karena sifatnya ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_sbdp_s2_sas_003",
       "topic": "Seni Rupa - Batik",
+      "difficulty": "hard",
       "prompt": "Kain tradisional khas Yogyakarta/Bantul yang dihias motif indah menggunakan malam dan canting disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_sbdp_s2_sas_004",
       "topic": "Seni Rupa - Gerabah",
+      "difficulty": "medium",
       "prompt": "Kerajinan gerabah khas Kasongan, Bantul dibuat dari bahan utama ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_sbdp_s2_sas_005",
       "topic": "Seni Rupa - Teknik Cetak",
+      "difficulty": "easy",
       "prompt": "Membuat gambar cap bunga menggunakan potongan pelepah pisang disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_sbdp_s2_sas_006",
       "topic": "Seni Rupa - Pola",
+      "difficulty": "medium",
       "prompt": "Gambar yang tersusun berulang secara teratur, misalnya merah - biru - merah - biru, disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_sbdp_s2_sas_007",
       "topic": "Seni Rupa - Daur Ulang",
+      "difficulty": "medium",
       "prompt": "Botol plastik bekas dapat dimanfaatkan kembali untuk membuat karya seni berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_sbdp_s2_sas_008",
       "topic": "Seni Rupa - Lukis Jari",
+      "difficulty": "easy",
       "prompt": "Kegiatan melukis langsung menggunakan ujung jari dan cat air aman disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_sbdp_s2_sas_009",
       "topic": "Seni Musik - Tinggi Rendah Nada",
+      "difficulty": "easy",
       "prompt": "Tangga nada diawali dengan urutan do, re, mi, fa, ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_sbdp_s2_sas_010",
       "topic": "Seni Musik - Dinamika",
+      "difficulty": "medium",
       "prompt": "Lagu pengantar tidur seperti 'Nina Bobo' sebaiknya dinyanyikan dengan suara yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_sbdp_s2_sas_011",
       "topic": "Seni Musik - Lagu Nasional",
+      "difficulty": "easy",
       "prompt": "Saat upacara bendera hari Senin, kita menyanyikan lagu kebangsaan ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_sbdp_s2_sas_012",
       "topic": "Seni Musik - Alat Musik",
+      "difficulty": "easy",
       "prompt": "Alat musik tradisional gamelan biasanya dimainkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_sbdp_s2_sas_013",
       "topic": "Seni Musik - Alat Musik Ritmis",
+      "difficulty": "medium",
       "prompt": "Alat musik berikut yang dimainkan dengan cara dipukul dan tidak bernada (ritmis) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_sbdp_s2_sas_014",
       "topic": "Seni Musik - Sikap Menyanyi",
+      "difficulty": "medium",
       "prompt": "Saat menyanyikan lagu di depan kelas, kita sebaiknya berdiri dengan sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_sbdp_s2_sas_015",
       "topic": "Seni Tari - Properti",
+      "difficulty": "medium",
       "prompt": "Benda yang digunakan penari untuk memperindah tarian (seperti selendang) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_sbdp_s2_sas_016",
       "topic": "Seni Tari - Gerak",
+      "difficulty": "medium",
       "prompt": "Melompat ke depan menirukan hewan katak adalah contoh gerak tari menggunakan bagian tubuh ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_sbdp_s2_sas_017",
       "topic": "Seni Tari - Ruang Gerak",
+      "difficulty": "easy",
       "prompt": "Gerakan menoleh ke kanan dan ke kiri menggunakan bagian tubuh ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_sbdp_s2_sas_018",
       "topic": "Seni Teater - Ekspresi Wajah",
+      "difficulty": "medium",
       "prompt": "Jika kita berperan menjadi anak yang senang mendapat hadiah, ekspresi wajah kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_sbdp_s2_sas_019",
       "topic": "Seni Teater - Wayang",
+      "difficulty": "medium",
       "prompt": "Pertunjukan tradisional Jawa yang dimainkan oleh dalang menggunakan boneka kulit disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_sbdp_s2_sas_020",
       "topic": "Kerajinan - Menghias",
+      "difficulty": "medium",
       "prompt": "Agar kartu ucapan untuk ibu terlihat lebih menarik, kita dapat menghiasnya dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_sbdp_s2_sas_021",
       "topic": "Seni Rupa - Meronce",
+      "difficulty": "easy",
       "prompt": "Merangkai manik-manik dengan benang menjadi gelang atau kalung disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_sbdp_s2_sas_022",
       "topic": "Seni Rupa - Apresiasi Karya",
+      "difficulty": "medium",
       "prompt": "Jika melihat hasil gambar teman yang bagus, sikap kita yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_sbdp_s2_sas_023",
       "topic": "Seni Rupa - Alat",
+      "difficulty": "easy",
       "prompt": "Benda yang digunakan untuk mengoleskan cat air ke atas kertas gambar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_sbdp_s2_sas_024",
       "topic": "Seni Tari - Kekompakan",
+      "difficulty": "medium",
       "prompt": "Saat menari berkelompok bersama teman-teman, gerak kita harus ... agar terlihat indah.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_sbdp_s2_sas_025",
       "topic": "Seni Musik - Bernyanyi",
+      "difficulty": "easy",
       "prompt": "Lagu 'Cicak-Cicak di Dinding' menceritakan hewan cicak yang suka memakan ...",
       "image_ref": null,
       "image_alt": null,

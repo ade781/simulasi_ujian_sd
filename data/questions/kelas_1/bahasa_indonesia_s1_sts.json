@@ -20,6 +20,7 @@
     {
       "id": "k1_bind_s1_sts_001",
       "topic": "Huruf Vokal",
+      "difficulty": "easy",
       "prompt": "Manakah yang termasuk huruf vokal?",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bind_s1_sts_002",
       "topic": "Suku Kata Awal",
+      "difficulty": "easy",
       "prompt": "Nama benda yang diawali suku kata 'bo-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bind_s1_sts_003",
       "topic": "Bunyi Binatang",
+      "difficulty": "easy",
       "prompt": "Suara kucing biasanya terdengar seperti ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bind_s1_sts_004",
       "topic": "Mengenal Huruf",
+      "difficulty": "easy",
       "prompt": "Pada kata 'budi', huruf pertamanya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bind_s1_sts_005",
       "topic": "Membaca Kata",
+      "difficulty": "easy",
       "prompt": "Huruf b - i - r - u jika dibaca bersama berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bind_s1_sts_006",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Huruf besar (kapital) dari huruf 'h' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bind_s1_sts_007",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Kalimat 'Siapa namamu' seharusnya diakhiri dengan tanda baca ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bind_s1_sts_008",
       "topic": "Suku Kata ha-hi-hu-he-ho",
+      "difficulty": "easy",
       "prompt": "Hewan yang mempunyai nama berawalan huruf 'h' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bind_s1_sts_009",
       "topic": "Suku Kata ca-ci-cu-ce-co",
+      "difficulty": "easy",
       "prompt": "Kata di bawah ini yang diawali suku kata 'ca-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bind_s1_sts_010",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Dini dan Raka bermain bola di halaman.' Di mana Dini dan Raka bermain bola?",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bind_s1_sts_011",
       "topic": "Kalimat Santun",
+      "difficulty": "medium",
       "prompt": "Jika kamu ingin meminjam pensil kepada teman, sebaiknya kamu mengucapkan kata ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bind_s1_sts_012",
       "topic": "Aturan Bermain",
+      "difficulty": "medium",
       "prompt": "Supaya permainan bersama teman tetap aman dan menyenangkan, kita harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bind_s1_sts_013",
       "topic": "Huruf Konsonan",
+      "difficulty": "easy",
       "prompt": "Pada kata 'mata', huruf konsonannya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bind_s1_sts_014",
       "topic": "Suku Kata Awal",
+      "difficulty": "easy",
       "prompt": "Nama buah yang diawali huruf 'b' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bind_s1_sts_015",
       "topic": "Bunyi Benda",
+      "difficulty": "easy",
       "prompt": "Bunyi lonceng sepeda biasanya terdengar seperti ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bind_s1_sts_016",
       "topic": "Bunyi Benda",
+      "difficulty": "easy",
       "prompt": "Bunyi tepuk tangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bind_s1_sts_017",
       "topic": "Suku Kata ba-bi-bu-be-bo",
+      "difficulty": "easy",
       "prompt": "Kata 'buku' terdiri dari dua suku kata, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bind_s1_sts_018",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Kalimat 'Ibu memasak di dapur' diakhiri dengan tanda baca ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bind_s1_sts_019",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Kalimat 'Ayo kita bermain!' menggunakan tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bind_s1_sts_020",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan nama orang yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bind_s1_sts_021",
       "topic": "Suku Kata ha-hi-hu-he-ho",
+      "difficulty": "easy",
       "prompt": "Kata 'hujan' diawali dengan suku kata ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bind_s1_sts_022",
       "topic": "Suku Kata ca-ci-cu-ce-co",
+      "difficulty": "easy",
       "prompt": "Sebelum makan, sebaiknya kita ... tangan.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bind_s1_sts_023",
       "topic": "Pancaindra",
+      "difficulty": "easy",
       "prompt": "Bagian tubuh yang digunakan untuk mendengar suara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bind_s1_sts_024",
       "topic": "Kalimat Santun",
+      "difficulty": "medium",
       "prompt": "Ketika tidak sengaja menyenggol teman, kita harus mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bind_s1_sts_025",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Siti rajin membaca buku di teras.' Apa yang dilakukan Siti?",
       "image_ref": null,
       "image_alt": null,

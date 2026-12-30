@@ -20,10 +20,16 @@
     {
       "id": "k5_pai_s2_sas_001",
       "topic": "Q.S. Ali Imran Ayat 64 & Al-Baqarah 256",
+      "difficulty": "hard",
       "prompt": "Pesan pokok dalam Q.S. Al-Baqarah ayat 256 adalah bahwa dalam agama Islam ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tidak ada paksaan untuk memeluk agama", "Boleh memaksa teman seagama", "Semua orang wajib tinggal di satu kota", "Tidak boleh berteman dengan tetangga"],
+      "options": [
+        "Tidak ada paksaan untuk memeluk agama",
+        "Boleh memaksa teman seagama",
+        "Semua orang wajib tinggal di satu kota",
+        "Tidak boleh berteman dengan tetangga"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Q.S. Al-Baqarah ayat 256 menegaskan prinsip 'laa ikraaha fid-diin' (tidak ada paksaan dalam agama).",
@@ -32,10 +38,16 @@
     {
       "id": "k5_pai_s2_sas_002",
       "topic": "Q.S. Ali Imran Ayat 64 & Al-Baqarah 256",
+      "difficulty": "hard",
       "prompt": "Dalam Q.S. Ali Imran ayat 64, umat beriman diajak untuk berpegang pada \"kalimatun sawa\", yaitu ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Saling berselisih paham", "Kalimat persamaan untuk hanya menyembah Allah dan tidak menyekutukan-Nya", "Mencari keuntungan dunia semata", "Menghindari musyawarah"],
+      "options": [
+        "Saling berselisih paham",
+        "Kalimat persamaan untuk hanya menyembah Allah dan tidak menyekutukan-Nya",
+        "Mencari keuntungan dunia semata",
+        "Menghindari musyawarah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kalimatun sawa adalah titik temu yang mengajak kepada ketauhidan dan hidup rukun.",
@@ -44,10 +56,16 @@
     {
       "id": "k5_pai_s2_sas_003",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "easy",
       "prompt": "Beriman kepada hari akhir (hari kiamat) termasuk rukun iman ke-...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tiga", "Empat", "Lima", "Enam"],
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Urutan rukun iman: (1) Allah, (2) Malaikat, (3) Kitab, (4) Rasul, (5) Hari Akhir, (6) Qada dan Qadar.",
@@ -56,10 +74,16 @@
     {
       "id": "k5_pai_s2_sas_004",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "easy",
       "prompt": "Bencana alam seperti gempa bumi, banjir, atau kematian seseorang disebut kiamat ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kubra", "Akbar", "Uzma", "Sugra"],
+      "options": [
+        "Kubra",
+        "Akbar",
+        "Uzma",
+        "Sugra"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kiamat sugra adalah kiamat kecil (bencana/kematian sebagian), sedangkan kiamat kubra adalah kehancuran seluruh alam semesta.",
@@ -68,10 +92,16 @@
     {
       "id": "k5_pai_s2_sas_005",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "medium",
       "prompt": "Hari dikumpulkannya seluruh manusia di padang mahsyar setelah dibangkitkan dari kubur disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Yaumul Mahsyar", "Yaumul Jaza", "Yaumul Ba'ats", "Yaumul Mizan"],
+      "options": [
+        "Yaumul Mahsyar",
+        "Yaumul Jaza",
+        "Yaumul Ba'ats",
+        "Yaumul Mizan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Yaumul Mahsyar adalah hari berkumpulnya manusia setelah dibangkitkan (Yaumul Ba'ats).",
@@ -80,10 +110,16 @@
     {
       "id": "k5_pai_s2_sas_006",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "easy",
       "prompt": "Hari ditimbangnya seluruh amal kebaikan dan amal keburukan manusia disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Yaumul Ba'ats", "Yaumul Mizan", "Yaumul Fashl", "Yaumul Jumu'ah"],
+      "options": [
+        "Yaumul Ba'ats",
+        "Yaumul Mizan",
+        "Yaumul Fashl",
+        "Yaumul Jumu'ah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mizan berarti timbangan; Yaumul Mizan adalah hari penimbangan amal perbuatan manusia.",
@@ -92,10 +128,16 @@
     {
       "id": "k5_pai_s2_sas_007",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "medium",
       "prompt": "Hikmah beriman kepada hari akhir bagi seorang pelajar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menjadi malas karena merasa dunia akan berakhir", "Berbuat sesuka hati tanpa takut dosa", "Lebih berhati-hati dalam bersikap dan rajin beramal saleh", "Melupakan pelajaran sekolah"],
+      "options": [
+        "Menjadi malas karena merasa dunia akan berakhir",
+        "Berbuat sesuka hati tanpa takut dosa",
+        "Lebih berhati-hati dalam bersikap dan rajin beramal saleh",
+        "Melupakan pelajaran sekolah"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Iman kepada hari akhir mendorong kita menjauhi perbuatan buruk dan memperbanyak amal saleh.",
@@ -104,10 +146,16 @@
     {
       "id": "k5_pai_s2_sas_008",
       "topic": "Indahnya Berteman",
+      "difficulty": "easy",
       "prompt": "Dalam Islam, tali persaudaraan sesama umat Islam disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ukhuwah wathaniyah", "Ukhuwah insaniyah", "Tasamuh", "Ukhuwah islamiyah"],
+      "options": [
+        "Ukhuwah wathaniyah",
+        "Ukhuwah insaniyah",
+        "Tasamuh",
+        "Ukhuwah islamiyah"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Ukhuwah islamiyah berarti persaudaraan sesama muslim; wathaniyah sesama bangsa; insaniyah sesama manusia.",
@@ -116,10 +164,16 @@
     {
       "id": "k5_pai_s2_sas_009",
       "topic": "Indahnya Berteman",
+      "difficulty": "hard",
       "prompt": "Sikap yang paling baik dalam berteman dengan teman yang berbeda suku atau agama adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menghormati perbedaan dan tetap bekerja sama dalam kebaikan", "Mengejek adat istiadatnya", "Menghindari berbicara dengannya", "Memaksanya mengikuti kebiasaan kita"],
+      "options": [
+        "Menghormati perbedaan dan tetap bekerja sama dalam kebaikan",
+        "Mengejek adat istiadatnya",
+        "Menghindari berbicara dengannya",
+        "Memaksanya mengikuti kebiasaan kita"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Berteman tanpa membeda-bedakan latar belakang adalah wujud akhlak mulia.",
@@ -128,10 +182,16 @@
     {
       "id": "k5_pai_s2_sas_010",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "medium",
       "prompt": "Ibadah menyembelih hewan ternak pada tanggal 10–13 Zulhijah untuk mendekatkan diri kepada Allah Swt. disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Akikah", "Kurban", "Zakat fitrah", "Sedekah jariyah"],
+      "options": [
+        "Akikah",
+        "Kurban",
+        "Zakat fitrah",
+        "Sedekah jariyah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Ibadah kurban dilaksanakan pada Hari Raya Iduladha dan hari Tasyrik (10–13 Zulhijah).",
@@ -140,10 +200,16 @@
     {
       "id": "k5_pai_s2_sas_011",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "easy",
       "prompt": "Hewan yang sah dijadikan hewan kurban adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ayam, bebek, dan burung", "Ikan dan kelinci", "Kambing, domba, sapi, atau unta", "Kuda dan kucing"],
+      "options": [
+        "Ayam, bebek, dan burung",
+        "Ikan dan kelinci",
+        "Kambing, domba, sapi, atau unta",
+        "Kuda dan kucing"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Hewan kurban disyaratkan berupa hewan ternak seperti unta, sapi/kerbau, kambing, atau domba yang sehat dan cukup umur.",
@@ -152,10 +218,16 @@
     {
       "id": "k5_pai_s2_sas_012",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "medium",
       "prompt": "Kisah ibadah kurban meneladani keteguhan iman dan keikhlasan Nabi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Musa a.s. dan Harun a.s.", "Nuh a.s. dan Kan'an", "Yusuf a.s. dan Ya'qub a.s.", "Ibrahim a.s. dan Ismail a.s."],
+      "options": [
+        "Musa a.s. dan Harun a.s.",
+        "Nuh a.s. dan Kan'an",
+        "Yusuf a.s. dan Ya'qub a.s.",
+        "Ibrahim a.s. dan Ismail a.s."
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Syariat kurban berawal dari keteladanan ketaatan Nabi Ibrahim a.s. dan Nabi Ismail a.s. kepada perintah Allah Swt.",
@@ -164,10 +236,16 @@
     {
       "id": "k5_pai_s2_sas_013",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "easy",
       "prompt": "Salah satu rukun haji berupa berdiam diri di Padang Arafah pada tanggal 9 Zulhijah disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Wukuf", "Tawaf", "Sai", "Tahallul"],
+      "options": [
+        "Wukuf",
+        "Tawaf",
+        "Sai",
+        "Tahallul"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Wukuf di Arafah adalah puncak sekaligus rukun utama ibadah haji.",
@@ -176,10 +254,16 @@
     {
       "id": "k5_pai_s2_sas_014",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "medium",
       "prompt": "Mengelilingi Ka'bah sebanyak tujuh kali berlawanan arah jarum jam dalam ibadah haji disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Wukuf", "Tawaf", "Sai", "Ihram"],
+      "options": [
+        "Wukuf",
+        "Tawaf",
+        "Sai",
+        "Ihram"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Tawaf adalah mengelilingi Ka'bah tujuh kali, sedangkan sai berlari-lari kecil antara bukit Safa dan Marwah.",
@@ -188,10 +272,16 @@
     {
       "id": "k5_pai_s2_sas_015",
       "topic": "Kisah Khulafaur Rasyidin",
+      "difficulty": "hard",
       "prompt": "Sahabat Nabi Muhammad saw. yang pertama menjadi khalifah (Khulafaur Rasyidin pertama) adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Umar bin Khattab", "Utsman bin Affan", "Abu Bakar ash-Shiddiq", "Ali bin Abi Thalib"],
+      "options": [
+        "Umar bin Khattab",
+        "Utsman bin Affan",
+        "Abu Bakar ash-Shiddiq",
+        "Ali bin Abi Thalib"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Urutan Khulafaur Rasyidin: Abu Bakar ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib.",
@@ -200,10 +290,16 @@
     {
       "id": "k5_pai_s2_sas_016",
       "topic": "Kisah Khulafaur Rasyidin",
+      "difficulty": "medium",
       "prompt": "Gelar \"Ash-Shiddiq\" yang diberikan kepada Abu Bakar berarti ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pemberani", "Dermawan", "Pintu ilmu", "Yang selalu membenarkan"],
+      "options": [
+        "Pemberani",
+        "Dermawan",
+        "Pintu ilmu",
+        "Yang selalu membenarkan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Abu Bakar dijuluki Ash-Shiddiq karena selalu membenarkan berita dan ajaran Rasulullah saw., termasuk peristiwa Isra Mikraj.",
@@ -212,10 +308,16 @@
     {
       "id": "k5_pai_s2_sas_017",
       "topic": "Kisah Khulafaur Rasyidin",
+      "difficulty": "easy",
       "prompt": "Khalifah kedua yang terkenal tegas, adil, dan menetapkan kalender Hijriah adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Umar bin Khattab", "Abu Bakar ash-Shiddiq", "Utsman bin Affan", "Ali bin Abi Thalib"],
+      "options": [
+        "Umar bin Khattab",
+        "Abu Bakar ash-Shiddiq",
+        "Utsman bin Affan",
+        "Ali bin Abi Thalib"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Umar bin Khattab bergelar Al-Faruq dan berjasa menetapkan awal tahun Hijriah.",
@@ -224,10 +326,16 @@
     {
       "id": "k5_pai_s2_sas_018",
       "topic": "Kisah Khulafaur Rasyidin",
+      "difficulty": "medium",
       "prompt": "Khalifah ketiga yang berjasa membukukan mushaf Al-Qur'an menjadi satu standar (Mushaf Utsmani) adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib", "Abu Bakar ash-Shiddiq"],
+      "options": [
+        "Umar bin Khattab",
+        "Utsman bin Affan",
+        "Ali bin Abi Thalib",
+        "Abu Bakar ash-Shiddiq"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Utsman bin Affan terkenal sangat dermawan dan berjasa menyatukan penulisan mushaf Al-Qur'an.",
@@ -236,10 +344,16 @@
     {
       "id": "k5_pai_s2_sas_019",
       "topic": "Kisah Khulafaur Rasyidin",
+      "difficulty": "hard",
       "prompt": "Ali bin Abi Thalib adalah sepupu sekaligus menantu Rasulullah saw. yang dikenal dengan kecerdasannya dalam ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berdagang kain", "Membuat kapal", "Ilmu pengetahuan dan kebijaksanaan", "Membangun istana"],
+      "options": [
+        "Berdagang kain",
+        "Membuat kapal",
+        "Ilmu pengetahuan dan kebijaksanaan",
+        "Membangun istana"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Ali bin Abi Thalib dikenal sebagai salah satu sahabat yang sangat cerdas, pemberani, dan bijaksana.",
@@ -248,10 +362,16 @@
     {
       "id": "k5_pai_s2_sas_020",
       "topic": "Akhlak Mulia - Jujur & Amanah",
+      "difficulty": "medium",
       "prompt": "Seorang ketua kelas yang menyampaikan pesan guru secara lengkap dan apa adanya kepada teman-temannya telah bersikap ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Riya", "Takabur", "Hasad", "Amanah dan jujur"],
+      "options": [
+        "Riya",
+        "Takabur",
+        "Hasad",
+        "Amanah dan jujur"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Amanah berarti dapat dipercaya dalam menjalankan tugas atau menyampaikan pesan.",
@@ -260,10 +380,16 @@
     {
       "id": "k5_pai_s2_sas_021",
       "topic": "Puasa Ramadan",
+      "difficulty": "medium",
       "prompt": "Hukum melaksanakan puasa di bulan Ramadan bagi setiap muslim yang balig, berakal, dan mampu adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Wajib (fardu ain)", "Sunnah muakkad", "Makruh", "Mubah"],
+      "options": [
+        "Wajib (fardu ain)",
+        "Sunnah muakkad",
+        "Makruh",
+        "Mubah"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Puasa Ramadan merupakan rukun Islam keempat yang hukumnya wajib.",
@@ -272,10 +398,16 @@
     {
       "id": "k5_pai_s2_sas_022",
       "topic": "Puasa Ramadan",
+      "difficulty": "easy",
       "prompt": "Perbuatan berikut ini yang dapat membatalkan puasa Ramadan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tidur di siang hari", "Makan dan minum dengan sengaja", "Membaca Al-Qur'an", "Menghirup udara segar"],
+      "options": [
+        "Tidur di siang hari",
+        "Makan dan minum dengan sengaja",
+        "Membaca Al-Qur'an",
+        "Menghirup udara segar"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Makan dan minum secara sengaja pada siang hari membatalkan ibadah puasa.",
@@ -284,10 +416,16 @@
     {
       "id": "k5_pai_s2_sas_023",
       "topic": "Ibadah Haji dan Kurban",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat sosial ibadah kurban bagi masyarakat sekitar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membuat orang kaya semakin kikir", "Memicu pertengkaran warga", "Berbagi daging dan kebahagiaan dengan kaum duafa", "Menghabiskan makanan"],
+      "options": [
+        "Membuat orang kaya semakin kikir",
+        "Memicu pertengkaran warga",
+        "Berbagi daging dan kebahagiaan dengan kaum duafa",
+        "Menghabiskan makanan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Daging kurban dibagikan kepada fakir miskin, tetangga, dan masyarakat sehingga menumbuhkan kepedulian sosial.",
@@ -296,10 +434,16 @@
     {
       "id": "k5_pai_s2_sas_024",
       "topic": "Iman kepada Hari Akhir",
+      "difficulty": "hard",
       "prompt": "Balasan Allah Swt. di akhirat bagi manusia yang beriman dan gemar beramal saleh adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Penyesalan", "Kesedihan", "Siksaan", "Surga"],
+      "options": [
+        "Penyesalan",
+        "Kesedihan",
+        "Siksaan",
+        "Surga"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Allah Swt. menjanjikan surga penuh kenikmatan bagi hamba-Nya yang beriman dan beramal saleh.",
@@ -308,10 +452,16 @@
     {
       "id": "k5_pai_s2_sas_025",
       "topic": "Indahnya Berteman",
+      "difficulty": "medium",
       "prompt": "Apabila terjadi kesalahpahaman antarteman, sikap yang dianjurkan dalam Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Saling memaafkan dan segera berdamai", "Mendiamkan teman selamanya", "Menceritakan keburukan teman ke semua orang", "Membalas dengan kemarahan"],
+      "options": [
+        "Saling memaafkan dan segera berdamai",
+        "Mendiamkan teman selamanya",
+        "Menceritakan keburukan teman ke semua orang",
+        "Membalas dengan kemarahan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Islam melarang memutus silaturahmi dan menganjurkan untuk saling memaafkan.",

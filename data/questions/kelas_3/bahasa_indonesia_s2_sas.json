@@ -20,6 +20,7 @@
     {
       "id": "k3_bind_s2_sas_001",
       "topic": "Cerita Rakyat DIY",
+      "difficulty": "hard",
       "prompt": "Dalam cerita rakyat, masyarakat desa bergotong royong membersihkan desa agar tetap aman dan tenteram. Nilai baik yang dapat kita teladani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bind_s2_sas_002",
       "topic": "Wawancara Sederhana",
+      "difficulty": "medium",
       "prompt": "Orang yang memberikan informasi atau menjawab pertanyaan dalam kegiatan wawancara disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bind_s2_sas_003",
       "topic": "Pertanyaan Wawancara",
+      "difficulty": "hard",
       "prompt": "Rani ingin mewawancarai seorang perajin batik di Bantul. Pertanyaan yang paling tepat diajukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bind_s2_sas_004",
       "topic": "Ringkasan Paragraf",
+      "difficulty": "hard",
       "prompt": "\"Pohon kelapa sangat bermanfaat bagi manusia. Buahnya dapat diminum untuk melepas dahaga. Daunnya dapat digunakan untuk membuat ketupat, sedangkan batangnya bisa dipakai sebagai bahan bangunan.\"\n\nRingkasan yang tepat untuk paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bind_s2_sas_005",
       "topic": "Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat berikut yang merupakan FAKTA?",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bind_s2_sas_006",
       "topic": "Fakta dan Opini",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Menurut pendapatku, cuaca hari ini sangat sejuk dan nyaman\" termasuk kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bind_s2_sas_007",
       "topic": "Kata Tanya",
+      "difficulty": "medium",
       "prompt": "Kata tanya \"Bagaimana\" digunakan untuk menanyakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bind_s2_sas_008",
       "topic": "Membaca Iklan Layanan Masyarakat",
+      "difficulty": "hard",
       "prompt": "Sebuah papan pengumuman bertuliskan: \"Buanglah Sampah pada Tempatnya. Lingkungan Bersih, Badan Sehat!\"\nPesan utama dari kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bind_s2_sas_009",
       "topic": "Ejaan dan Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Penulisan kalimat berikut yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bind_s2_sas_010",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Persamaan kata \"hemat\" dalam kalimat \"Kita harus hemat menggunakan listrik\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bind_s2_sas_011",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari \"tinggi\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bind_s2_sas_012",
       "topic": "Surat Pendek",
+      "difficulty": "medium",
       "prompt": "Bagian pembuka surat kepada teman yang paling santun adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bind_s2_sas_013",
       "topic": "Memahami Puisi",
+      "difficulty": "hard",
       "prompt": "\"Terima kasih guruku,\nEngkau membimbing kami tanpa lelah,\nMengajari kami membaca dan berhitung,\nAgar kelak menjadi anak berguna.\"\n\nIsi puisi tersebut menceritakan tentang ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bind_s2_sas_014",
       "topic": "Kata Depan di/ke",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang penulisan kata depannya BENAR adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bind_s2_sas_015",
       "topic": "Struktur Kalimat SPOK",
+      "difficulty": "easy",
       "prompt": "Pada kalimat \"Nenek membuat geplak di dapur\", yang merupakan objek adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bind_s2_sas_016",
       "topic": "Membaca Tabel Informasi",
+      "difficulty": "hard",
       "prompt": "Tabel Peminjaman Buku Perpustakaan:\nKelas 1: 12 buku\nKelas 2: 18 buku\nKelas 3: 25 buku\nKelas 4: 20 buku\nKelas yang paling banyak meminjam buku adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bind_s2_sas_017",
       "topic": "Kalimat Efektif",
+      "difficulty": "easy",
       "prompt": "Pilihlah kalimat yang paling efektif di bawah ini!",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bind_s2_sas_018",
       "topic": "Imbuhan me-",
+      "difficulty": "easy",
       "prompt": "Kata dasar \"potong\" jika mendapat imbuhan me- menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bind_s2_sas_019",
       "topic": "Kata Hubung",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Lampu dimatikan ... kita selesai belajar\" paling tepat dilengkapi kata hubung ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bind_s2_sas_020",
       "topic": "Ungkapan",
+      "difficulty": "easy",
       "prompt": "Anak yang rajin membaca sering disebut sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bind_s2_sas_021",
       "topic": "Ungkapan",
+      "difficulty": "medium",
       "prompt": "\"Ayah membawa buah tangan sepulang dari Yogyakarta.\"\nArti ungkapan \"buah tangan\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bind_s2_sas_022",
       "topic": "Paragraf Padu",
+      "difficulty": "hard",
       "prompt": "Urutan kalimat yang tepat untuk membuat cerita singkat adalah:\n(1) Keesokan harinya, ia mengembalikan buku itu tepat waktu.\n(2) Beni meminjam buku dongeng di perpustakaan.\n(3) Di rumah, ia membaca buku itu sampai selesai.",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bind_s2_sas_023",
       "topic": "Kosakata Lingkungan",
+      "difficulty": "easy",
       "prompt": "Penanaman kembali hutan yang gundul disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bind_s2_sas_024",
       "topic": "Kalimat Saran",
+      "difficulty": "medium",
       "prompt": "Adik kesulitan mengerjakan soal Matematika. Kalimat saran yang tepat untuk adik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bind_s2_sas_025",
       "topic": "Ide Pokok Paragraf",
+      "difficulty": "hard",
       "prompt": "\"Kebersihan sekolah adalah tanggung jawab semua warga sekolah. Siswa, guru, dan penjaga sekolah bekerja sama menjaga ruang kelas serta halaman tetap bersih. Dengan lingkungan bersih, belajar menjadi lebih nyaman.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,

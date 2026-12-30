@@ -20,6 +20,7 @@
     {
       "id": "k5_ipas_s1_sas_001",
       "topic": "Sifat-Sifat Cahaya",
+      "difficulty": "hard",
       "prompt": "Cermin yang digunakan sehari-hari di rumah untuk bercermin dan menghasilkan bayangan sama besar dengan bendanya adalah cermin ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_ipas_s1_sas_002",
       "topic": "Indra Penglihatan",
+      "difficulty": "medium",
       "prompt": "Bagian mata yang berwarna hitam di tengah iris dan berfungsi sebagai pintu masuk cahaya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_ipas_s1_sas_003",
       "topic": "Sifat-Sifat Bunyi",
+      "difficulty": "easy",
       "prompt": "Tinggi rendahnya nada suatu bunyi ditentukan oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_ipas_s1_sas_004",
       "topic": "Ekosistem",
+      "difficulty": "medium",
       "prompt": "Hubungan saling ketergantungan antara makhluk hidup dan lingkungannya disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_ipas_s1_sas_005",
       "topic": "Sifat-Sifat Magnet",
+      "difficulty": "easy",
       "prompt": "Bagian magnet yang memiliki gaya tarik paling kuat terletak pada ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_ipas_s1_sas_006",
       "topic": "Interaksi Kutub Magnet",
+      "difficulty": "hard",
       "prompt": "Jika kutub utara sebuah magnet didekatkan dengan kutub utara magnet lainnya, maka keduanya akan ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_ipas_s1_sas_007",
       "topic": "Benda Magnetis dan Nonmagnetis",
+      "difficulty": "hard",
       "prompt": "Kelompok benda berikut yang seluruhnya dapat ditarik oleh magnet (feromagnetis) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_ipas_s1_sas_008",
       "topic": "Pemanfaatan Magnet",
+      "difficulty": "medium",
       "prompt": "Alat yang memanfaatkan jarum bermagnet untuk menunjukkan arah mata angin utara dan selatan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_ipas_s1_sas_009",
       "topic": "Cara Membuat Magnet",
+      "difficulty": "medium",
       "prompt": "Paku besi yang dililiti kawat tembaga lalu dihubungkan dengan baterai akan menjadi magnet sementara yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_ipas_s1_sas_010",
       "topic": "Rangkaian Listrik",
+      "difficulty": "medium",
       "prompt": "Rangkaian listrik di rumah-rumah umumnya dipasang secara PARALEL karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_ipas_s1_sas_011",
       "topic": "Rangkaian Listrik",
+      "difficulty": "easy",
       "prompt": "Kelemahan utama dari rangkaian listrik seri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_ipas_s1_sas_012",
       "topic": "Konduktor dan Isolator Listrik",
+      "difficulty": "medium",
       "prompt": "Bagian luar kabel listrik dibungkus dengan karet atau plastik karena bahan tersebut bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_ipas_s1_sas_013",
       "topic": "Perubahan Energi Listrik",
+      "difficulty": "medium",
       "prompt": "Perubahan energi yang terjadi saat setrika listrik digunakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_ipas_s1_sas_014",
       "topic": "Penghematan Listrik",
+      "difficulty": "medium",
       "prompt": "Salah satu cara sederhana menghemat listrik di sekolah maupun di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_ipas_s1_sas_015",
       "topic": "Keselamatan Listrik",
+      "difficulty": "hard",
       "prompt": "Mengapa kita tidak boleh menyentuh sakelar listrik dengan tangan basah?",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_ipas_s1_sas_016",
       "topic": "Lapisan Bumi",
+      "difficulty": "easy",
       "prompt": "Lapisan udara yang menyelimuti bumi disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_ipas_s1_sas_017",
       "topic": "Lapisan Bumi",
+      "difficulty": "easy",
       "prompt": "Lapisan perairan di permukaan bumi seperti laut, sungai, danau, dan gletser disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_ipas_s1_sas_018",
       "topic": "Lapisan Bumi",
+      "difficulty": "easy",
       "prompt": "Lapisan batuan paling luar tempat manusia, hewan, dan tumbuhan hidup disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_ipas_s1_sas_019",
       "topic": "Siklus Air",
+      "difficulty": "hard",
       "prompt": "Proses penguapan air laut, sungai, dan danau akibat panas matahari dalam siklus air disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_ipas_s1_sas_020",
       "topic": "Siklus Air",
+      "difficulty": "medium",
       "prompt": "Perubahan uap air di langit yang dingin menjadi titik-titik air pembentuk awan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_ipas_s1_sas_021",
       "topic": "Siklus Air",
+      "difficulty": "medium",
       "prompt": "Turunnya titik-titik air dari awan ke permukaan bumi dalam bentuk hujan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_ipas_s1_sas_022",
       "topic": "Perubahan Permukaan Bumi",
+      "difficulty": "easy",
       "prompt": "Pengikisan tanah di lereng gundul oleh aliran air hujan yang deras disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_ipas_s1_sas_023",
       "topic": "Perubahan Permukaan Bumi",
+      "difficulty": "hard",
       "prompt": "Aktivitas manusia berikut yang membantu menjaga permukaan tanah agar tidak mudah longsor adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_ipas_s1_sas_024",
       "topic": "Listrik",
+      "difficulty": "medium",
       "prompt": "Alat yang berfungsi memutus dan menyambungkan arus listrik pada sebuah rangkaian adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_ipas_s1_sas_025",
       "topic": "Magnet",
+      "difficulty": "medium",
       "prompt": "Manakah benda sehari-hari yang memanfaatkan magnet di dalamnya?",
       "image_ref": null,
       "image_alt": null,

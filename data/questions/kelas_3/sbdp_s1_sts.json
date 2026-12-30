@@ -20,6 +20,7 @@
     {
       "id": "k3_sbdp_s1_sts_001",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "medium",
       "prompt": "Tiga warna dasar atau warna primer dalam seni rupa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_sbdp_s1_sts_002",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "medium",
       "prompt": "Jika cat warna kuning dicampur dengan warna biru, maka akan menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_sbdp_s1_sts_003",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "easy",
       "prompt": "Garis yang bentuknya naik turun seperti ombak di laut disebut garis ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_sbdp_s1_sts_004",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "medium",
       "prompt": "Karya seni rupa yang hanya memiliki ukuran panjang dan lebar sehingga dinikmati dari depan disebut karya ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_sbdp_s1_sts_005",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "medium",
       "prompt": "Motif hias pada gambar dekoratif yang meniru bentuk daun dan bunga disebut motif ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_sbdp_s1_sts_006",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "easy",
       "prompt": "Alat mewarnai yang sifatnya basah dan membutuhkan kuas serta air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_sbdp_s1_sts_007",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Alat musik yang dimainkan dengan cara ditiup adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_sbdp_s1_sts_008",
       "topic": "Seni Musik",
+      "difficulty": "medium",
       "prompt": "Alat musik yang tidak memiliki nada tetapi berfungsi mengatur irama disebut alat musik ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_sbdp_s1_sts_009",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Tinggi rendahnya bunyi dalam sebuah lagu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_sbdp_s1_sts_010",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Cepat atau lambatnya sebuah lagu dinyanyikan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_sbdp_s1_sts_011",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Pianika dimainkan dengan cara ditiup dan ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_sbdp_s1_sts_012",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Contoh alat musik tradisional dari Yogyakarta dan Jawa Tengah yang terbuat dari logam perunggu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_sbdp_s1_sts_013",
       "topic": "Seni Tari",
+      "difficulty": "easy",
       "prompt": "Unsur utama dalam seni tari yang membentuk keindahan gerakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_sbdp_s1_sts_014",
       "topic": "Seni Tari",
+      "difficulty": "easy",
       "prompt": "Gerakan tangan menirukan burung yang mengepakkan sayap termasuk gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_sbdp_s1_sts_015",
       "topic": "Seni Tari",
+      "difficulty": "easy",
       "prompt": "Ekspresi wajah penari saat membawakan tarian gembira sebaiknya terlihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_sbdp_s1_sts_016",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Tari tradisional yang dimainkan secara berkelompok dengan menirukan gerakan kuda dan menggunakan properti anyaman bambu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_sbdp_s1_sts_017",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Karya seni menempelkan potongan-potongan kertas berwarna atau bahan alam sehingga membentuk gambar baru disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_sbdp_s1_sts_018",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "easy",
       "prompt": "Teknik membuat karya dengan cara melipat kertas menjadi bentuk pesawat atau burung disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_sbdp_s1_sts_019",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "easy",
       "prompt": "Gerabah seperti pot bunga dan kendi yang dibuat di Kasongan, Bantul menggunakan bahan dasar ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_sbdp_s1_sts_020",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Alat yang tepat dan aman digunakan siswa untuk memotong kertas menjadi pola kolase adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_sbdp_s1_sts_021",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "easy",
       "prompt": "Campuran warna merah dan kuning menghasilkan warna ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_sbdp_s1_sts_022",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Bunyi ketukan meja dan tepuk tangan dapat dimanfaatkan sebagai iringan musik ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_sbdp_s1_sts_023",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Agar gerakan tarian berkelompok terlihat kompak, penari harus sering melakukan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_sbdp_s1_sts_024",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Biji jagung, kacang hijau, dan daun kering merupakan contoh bahan ... untuk membuat kolase.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_sbdp_s1_sts_025",
       "topic": "Seni Rupa dan Warna",
+      "difficulty": "medium",
       "prompt": "Langkah pertama sebelum mewarnai gambar dekoratif adalah membuat ...",
       "image_ref": null,
       "image_alt": null,

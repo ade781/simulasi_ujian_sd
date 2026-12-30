@@ -20,6 +20,7 @@
     {
       "id": "k4_bind_s2_sts_001",
       "topic": "Teks Prosedur",
+      "difficulty": "easy",
       "prompt": "Ciri utama sebuah teks prosedur (petunjuk) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bind_s2_sts_002",
       "topic": "Mengurutkan Petunjuk",
+      "difficulty": "hard",
       "prompt": "Perhatikan langkah acak menabung di bank:\n1) Menyerahkan uang dan buku tabungan kepada petugas teller.\n2) Mengambil nomor antrean di pintu masuk.\n3) Menerima kembali buku tabungan yang sudah tercatat.\n4) Mengisi formulir setoran tunai.\n\nUrutan yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bind_s2_sts_003",
       "topic": "Penulisan Nilai Uang",
+      "difficulty": "medium",
       "prompt": "Penulisan nilai uang \"lima puluh dua ribu lima ratus rupiah\" yang benar sesuai ejaan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bind_s2_sts_004",
       "topic": "Teks Fabel",
+      "difficulty": "easy",
       "prompt": "Cerita rakyat yang tokoh-tokohnya berupa hewan yang dapat berbicara dan bertingkah laku seperti manusia disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bind_s2_sts_005",
       "topic": "Kalimat Perintah dalam Prosedur",
+      "difficulty": "easy",
       "prompt": "Kalimat yang tepat untuk digunakan dalam teks prosedur pembuatan wedang uwuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bind_s2_sts_006",
       "topic": "Rambu-Rambu Lalu Lintas",
+      "difficulty": "medium",
       "prompt": "Jika kamu melihat rambu lalu lintas berbentuk lingkaran dengan dasar merah dan huruf \"P\" dicoret garis miring, artinya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bind_s2_sts_007",
       "topic": "Majas Metafora",
+      "difficulty": "easy",
       "prompt": "Kalimat \"Rani dijuluki kutu buku karena sangat gemar membaca.\" mengandung makna kiasan \"kutu buku\" yang artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bind_s2_sts_008",
       "topic": "Laporan Perjalanan",
+      "difficulty": "medium",
       "prompt": "Kalimat yang tepat untuk mengawali laporan perjalanan ke Pantai Parangtritis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bind_s2_sts_009",
       "topic": "Puisi dan Amanat",
+      "difficulty": "hard",
       "prompt": "Bacalah bait puisi berikut!\n\"Tanam pohon di tepi jalan,\nRawat daunnya setiap hari.\nUdara bersih jadi teman,\nBumi lestari berseri-seri.\"\n\nAmanat puisi tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bind_s2_sts_010",
       "topic": "Rima Puisi",
+      "difficulty": "hard",
       "prompt": "Pada bait puisi \"Tanam pohon di tepi jalan (a), Rawat daunnya setiap hari (b), Udara bersih jadi teman (a), Bumi lestari berseri-seri (b)\", pola rima bait tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bind_s2_sts_011",
       "topic": "Kalimat Efektif",
+      "difficulty": "easy",
       "prompt": "Di antara kalimat berikut, yang paling efektif adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bind_s2_sts_012",
       "topic": "Konjungsi Antarkalimat",
+      "difficulty": "medium",
       "prompt": "Raka lupa membawa kotak makan. ..., temannya dengan senang hati berbagi bekal dengannya. Konjungsi antarkalimat yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bind_s2_sts_013",
       "topic": "Arti Kata dalam Teks Ekonomi",
+      "difficulty": "medium",
       "prompt": "Kegiatan menyisihkan sebagian uang saku untuk disimpan dan digunakan saat ada kebutuhan mendesak disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bind_s2_sts_014",
       "topic": "Tukar Menukar Barang",
+      "difficulty": "medium",
       "prompt": "Sebelum mengenal uang, masyarakat zaman dahulu memenuhi kebutuhannya dengan saling menukar barang secara langsung yang disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bind_s2_sts_015",
       "topic": "Swasunting Ejaan",
+      "difficulty": "hard",
       "prompt": "Perhatikan kalimat: \"adik membeli jeruk di pasar imogiri pada hari selasa.\" Perbaikan huruf kapital yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bind_s2_sts_016",
       "topic": "Teks Informasi Infografik",
+      "difficulty": "medium",
       "prompt": "Pesan \"Tutup keran saat menggosok gigi!\" dalam selebaran hemat air bertujuan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bind_s2_sts_017",
       "topic": "Menentukan Makna Kata",
+      "difficulty": "easy",
       "prompt": "Dalam kalimat \"Penduduk pesisir Bantul bekerja sebagai nelayan dan pengolah ikan.\", arti kata \"pesisir\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bind_s2_sts_018",
       "topic": "Kalimat Tanya",
+      "difficulty": "medium",
       "prompt": "Jawaban: \"Museum Wayang Kekayon terletak di Banguntapan, Bantul.\" Pertanyaan yang sesuai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bind_s2_sts_019",
       "topic": "Tanda Baca Koma",
+      "difficulty": "easy",
       "prompt": "Penulisan tempat dan tanggal surat yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bind_s2_sts_020",
       "topic": "Membaca Cerita Anak",
+      "difficulty": "medium",
       "prompt": "Bima menemukan dompet berisi uang di halaman sekolah. Tanpa ragu, ia menyerahkannya kepada guru piket agar dikembalikan kepada pemiliknya. Sifat Bima adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bind_s2_sts_021",
       "topic": "Ungkapan/Idiom",
+      "difficulty": "medium",
       "prompt": "Ayah pulang dari Yogyakarta membawa \"buah tangan\" untuk kami. Arti ungkapan \"buah tangan\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bind_s2_sts_022",
       "topic": "Teks Prosedur (Bahan dan Alat)",
+      "difficulty": "medium",
       "prompt": "Saat menulis teks prosedur membuat layang-layang dari bambu dan kertas, bagian yang memuat daftar kertas, lem, benang, dan bilah bambu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bind_s2_sts_023",
       "topic": "Paragraf Narasi",
+      "difficulty": "hard",
       "prompt": "Paragraf yang menceritakan rangkaian peristiwa secara runtut menurut urutan waktu disebut paragraf ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bind_s2_sts_024",
       "topic": "Mencari Informasi Tersurat",
+      "difficulty": "hard",
       "prompt": "\"Pohon kelapa dijuluki pohon seribu manfaat karena hampir semua bagiannya dapat digunakan, mulai dari buah, daun, hingga batangnya.\" Mengapa pohon kelapa mendapat julukan tersebut?",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bind_s2_sts_025",
       "topic": "Kalimat Majemuk",
+      "difficulty": "medium",
       "prompt": "Kalimat \"Nenek menjahit kebaya, ... kakek membaca koran di teras.\" paling tepat diisi konjungsi ...",
       "image_ref": null,
       "image_alt": null,

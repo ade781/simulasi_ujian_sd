@@ -20,6 +20,7 @@
     {
       "id": "k2_pai_s1_sts_001",
       "topic": "Surah An-Nas",
+      "difficulty": "easy",
       "prompt": "Surah An-Nas artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_pai_s1_sts_002",
       "topic": "Surah An-Nas",
+      "difficulty": "easy",
       "prompt": "Jumlah ayat dalam Surah An-Nas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_pai_s1_sts_003",
       "topic": "Huruf Hijaiyah",
+      "difficulty": "easy",
       "prompt": "Huruf hijaiyah setelah huruf ba (ب) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_pai_s1_sts_004",
       "topic": "Huruf Hijaiyah",
+      "difficulty": "easy",
       "prompt": "Tanda baca yang dibaca 'i' (berada di bawah huruf hijaiyah) disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_pai_s1_sts_005",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Al-Hafiz adalah nama Allah yang artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_pai_s1_sts_006",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna Al-Wali artinya Allah Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_pai_s1_sts_007",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Allah Maha Mengetahui segala sesuatu yang kita lakukan, sifat ini disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_pai_s1_sts_008",
       "topic": "Akhlak Terpuji",
+      "difficulty": "medium",
       "prompt": "Jika kita diberi hadiah oleh teman, ucapan yang sebaiknya kita katakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_pai_s1_sts_009",
       "topic": "Akhlak Terpuji",
+      "difficulty": "easy",
       "prompt": "Berkata apa adanya dan tidak berbohong disebut sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_pai_s1_sts_010",
       "topic": "Menyayangi Sesama",
+      "difficulty": "easy",
       "prompt": "Ketika melihat teman jatuh dari sepeda di halaman sekolah, sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_pai_s1_sts_011",
       "topic": "Doa Sehari-hari",
+      "difficulty": "easy",
       "prompt": "Sebelum mulai belajar, kita sebaiknya membaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_pai_s1_sts_012",
       "topic": "Adab Makan",
+      "difficulty": "easy",
       "prompt": "Saat makan dan minum, kita dianjurkan menggunakan tangan ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_pai_s1_sts_013",
       "topic": "Azan dan Ikamah",
+      "difficulty": "easy",
       "prompt": "Panggilan untuk mengajak umat Islam menunaikan salat fardu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_pai_s1_sts_014",
       "topic": "Salat Fardu",
+      "difficulty": "easy",
       "prompt": "Jumlah salat fardu yang wajib dikerjakan umat Islam dalam sehari semalam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_pai_s1_sts_015",
       "topic": "Salat Fardu",
+      "difficulty": "easy",
       "prompt": "Salat fardu yang dikerjakan pada pagi hari sebelum matahari terbit adalah salat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_pai_s1_sts_016",
       "topic": "Salat Fardu",
+      "difficulty": "easy",
       "prompt": "Salat Magrib terdiri dari ... rakaat.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_pai_s1_sts_017",
       "topic": "Kisah Nabi Nuh a.s.",
+      "difficulty": "easy",
       "prompt": "Nabi Nuh a.s. terkenal karena membuat ... yang besar atas perintah Allah.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_pai_s1_sts_018",
       "topic": "Kisah Nabi Nuh a.s.",
+      "difficulty": "easy",
       "prompt": "Sifat teladan yang dapat kita contoh dari Nabi Nuh a.s. adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_pai_s1_sts_019",
       "topic": "Kebersihan",
+      "difficulty": "easy",
       "prompt": "Sebelum melaksanakan salat, umat Islam wajib berwudu menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_pai_s1_sts_020",
       "topic": "Berbakti pada Orang Tua",
+      "difficulty": "easy",
       "prompt": "Contoh sikap patuh kepada orang tua di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_pai_s1_sts_021",
       "topic": "Hormat pada Guru",
+      "difficulty": "medium",
       "prompt": "Ketika bertemu guru di halaman sekolah pada pagi hari, kita sebaiknya mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_pai_s1_sts_022",
       "topic": "Kalimat Toyibah",
+      "difficulty": "easy",
       "prompt": "Setelah selesai makan atau mendapat nikmat dari Allah, kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_pai_s1_sts_023",
       "topic": "Kalimat Toyibah",
+      "difficulty": "easy",
       "prompt": "Sebelum memulai pekerjaan yang baik, kita membaca basmalah yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_pai_s1_sts_024",
       "topic": "Menjaga Kerukunan",
+      "difficulty": "easy",
       "prompt": "Saat bermain bersama teman di sekolah, kita tidak boleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_pai_s1_sts_025",
       "topic": "Ciptaan Allah",
+      "difficulty": "easy",
       "prompt": "Alam semesta seperti matahari, bulan, dan tumbuhan adalah ciptaan ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k2_bind_s1_sts_001",
       "topic": "Kosakata Perasaan",
+      "difficulty": "medium",
       "prompt": "Edo mendapat hadiah buku cerita baru saat ulang tahun. Perasaan Edo kemungkinan besar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bind_s1_sts_002",
       "topic": "Mengelola Perasaan",
+      "difficulty": "hard",
       "prompt": "Saat merasa marah karena mainanmu tidak sengaja tersenggol teman, sikap yang paling baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bind_s1_sts_003",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan huruf kapital yang tepat untuk nama orang dan awal kalimat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bind_s1_sts_004",
       "topic": "Tanda Baca Titik",
+      "difficulty": "medium",
       "prompt": "Kalimat berita seperti 'Ibu memasak sayur bayam di dapur' seharusnya diakhiri tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bind_s1_sts_005",
       "topic": "Memahami Teks Kesehatan",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Agar mata tetap sehat, kita sebaiknya membaca di tempat yang terang dan tidak terlalu dekat.' Apa manfaat membaca di tempat terang?",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bind_s1_sts_006",
       "topic": "Kata Tanya",
+      "difficulty": "hard",
       "prompt": "'... kamu berangkat ke sekolah setiap pagi?' Kata tanya yang tepat untuk menanyakan waktu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bind_s1_sts_007",
       "topic": "Kata Tanya",
+      "difficulty": "medium",
       "prompt": "Untuk menanyakan tempat tinggal seorang teman, kata tanya yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bind_s1_sts_008",
       "topic": "Struktur Kalimat S-P-O",
+      "difficulty": "medium",
       "prompt": "Pada kalimat 'Budi membaca buku', kata yang berfungsi sebagai objek (benda yang dikenai tindakan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bind_s1_sts_009",
       "topic": "Struktur Kalimat S-P-O",
+      "difficulty": "medium",
       "prompt": "Pada kalimat 'Kakak menyiram bunga', kata 'menyiram' berperan sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bind_s1_sts_010",
       "topic": "Menjaga Kesehatan",
+      "difficulty": "medium",
       "prompt": "Kebiasaan sehat yang sebaiknya dilakukan sebelum makan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bind_s1_sts_011",
       "topic": "Kosakata Perasaan",
+      "difficulty": "hard",
       "prompt": "Ketika harus tampil menyanyi di depan kelas untuk pertama kali, wajah Ardi memerah dan ia menunduk. Ardi mungkin merasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bind_s1_sts_012",
       "topic": "Memahami Isi Kalimat",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Tono rajin menggosok gigi pagi dan malam hari.' Pernyataan yang sesuai dengan kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bind_s1_sts_013",
       "topic": "Ekspresi Perasaan",
+      "difficulty": "medium",
       "prompt": "Saat mendengar suara petir yang sangat keras di malam hari, Rina merasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bind_s1_sts_014",
       "topic": "Tanda Baca Tanya",
+      "difficulty": "medium",
       "prompt": "Kalimat 'Siapa nama guru kelas dua di sekolahmu...' seharusnya diakhiri tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bind_s1_sts_015",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan nama kota dan hari yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bind_s1_sts_016",
       "topic": "Struktur Kalimat S-P-O",
+      "difficulty": "medium",
       "prompt": "Pada kalimat 'Dina memetik mangga', kata yang menjadi subjek (pelaku) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bind_s1_sts_017",
       "topic": "Kosakata Perasaan",
+      "difficulty": "medium",
       "prompt": "Nila berhasil menjadi juara lomba menggambar. Ia merasa ... atas usahanya.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bind_s1_sts_018",
       "topic": "Menjaga Kesehatan",
+      "difficulty": "medium",
       "prompt": "Contoh makanan sehat yang baik untuk pertumbuhan tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bind_s1_sts_019",
       "topic": "Kata Tanya",
+      "difficulty": "hard",
       "prompt": "'... kamu menangis?' Pertanyaan itu cocok untuk menanyakan sebab atau alasan, sehingga kata tanyanya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bind_s1_sts_020",
       "topic": "Memahami Puisi Pendek",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Hatiku sedih saat hujan turun / Karena tak jadi main di lapangan.' Penyebab penulis bersedih adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bind_s1_sts_021",
       "topic": "Menjaga Kesehatan",
+      "difficulty": "medium",
       "prompt": "Agar tubuh tidak mudah sakit, kita sebaiknya tidur malam selama ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bind_s1_sts_022",
       "topic": "Kalimat Tanya",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang merupakan contoh kalimat tanya?",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bind_s1_sts_023",
       "topic": "Memahami Teks",
+      "difficulty": "medium",
       "prompt": "Bacalah: 'Sari rajin berolahraga setiap pagi. Ia suka berlari kecil di halaman rumah.' Kapan Sari berolahraga?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bind_s1_sts_024",
       "topic": "Struktur Kalimat S-P-O",
+      "difficulty": "medium",
       "prompt": "Susunan kata 'roti - makan - Adik' agar menjadi kalimat S-P-O yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bind_s1_sts_025",
       "topic": "Kosakata Kesehatan",
+      "difficulty": "easy",
       "prompt": "Arti kata 'olahraga' yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,

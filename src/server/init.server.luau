@@ -55,13 +55,30 @@ startOptionalService("TrafficService", mapRoot)
 local dailyChallengeService = startOptionalService("DailyChallengeService")
 local schoolScheduleService = startOptionalService("SchoolScheduleService", remotes)
 startOptionalService("DynamicNpcScheduleService", mapRoot)
+startOptionalService("DataPersistenceService")
 local economyService = startOptionalService("EconomyService")
+local progressionService = startOptionalService("ProgressionService")
+local cosmeticCatalogService = startOptionalService("CosmeticCatalogService")
 local uniformService = startOptionalService("UniformService")
 local canteenService = startOptionalService("CanteenService")
 local ceremonyService = startOptionalService("CeremonyService", mapRoot)
 local worshipService = startOptionalService("WorshipService", mapRoot)
 local libraryService = startOptionalService("LibraryService", mapRoot)
 local scoutSportService = startOptionalService("ScoutSportService", mapRoot)
+startOptionalService("DuelQuestionProvider")
+local duelService = startOptionalService("DuelService", remotes)
+local duelMatchmakingService = startOptionalService("DuelMatchmakingService")
+local weeklyLeaderboardService = startOptionalService("WeeklyLeaderboardService")
+local tournamentService = startOptionalService("TournamentService", remotes)
+local socialInviteService = startOptionalService("SocialInviteService")
+local questService = startOptionalService("QuestService", remotes)
+local storyArcService = startOptionalService("StoryArcService")
+local dialogService = startOptionalService("DialogService")
+local lockerService = startOptionalService("LockerService", mapRoot)
+local accessoryVisualService = startOptionalService("AccessoryVisualService")
+local adaptivePracticeService = startOptionalService("AdaptivePracticeService")
+startOptionalService("TextChatCommandService", remotes)
+startOptionalService("InteractiveHighlightService", mapRoot)
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
@@ -92,6 +109,9 @@ remotes.RecordLandmarkVisit.OnServerEvent:Connect(function(player: Player, landm
 	end
 	lastLandmarkVisitAt[userId] = now
 	ReportService.recordLandmarkVisit(userId, landmarkId)
+	if questService ~= nil and type(questService.recordEvent) == "function" then
+		pcall(questService.recordEvent, userId, "landmark_visit", landmarkId, 1)
+	end
 end)
 
 remotes.GetExplorationBadges.OnServerInvoke = function(player: Player)
@@ -223,9 +243,470 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 	return { ok = false, message = "Aktivitas sekolah tidak dikenal." }
 end
 
+-- 4d. Wire Batch v4 Phase 2 remotes (Progression, Daily Login, Cosmetics)
+local BATCH_V4_COOLDOWN = 0.4
+local lastBatchV4InvokeAt: { [number]: { [string]: number } } = {}
+
+local function allowBatchV4Invoke(userId: number, actionKey: string): boolean
+	local now = os.clock()
+	local userMap = lastBatchV4InvokeAt[userId]
+	if userMap == nil then
+		userMap = {}
+		lastBatchV4InvokeAt[userId] = userMap
+	end
+	local lastAt = userMap[actionKey]
+	if lastAt ~= nil and (now - lastAt) < BATCH_V4_COOLDOWN then
+		return false
+	end
+	userMap[actionKey] = now
+	return true
+end
+
+remotes.GetProfileV2.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetProfileV2") then
+		return nil
+	end
+	if progressionService ~= nil and type(progressionService.getProfile) == "function" then
+		return progressionService.getProfile(player.UserId)
+	end
+	return nil
+end
+
+remotes.BuyCosmetic.OnServerInvoke = function(player: Player, cosmeticId: any)
+	if type(cosmeticId) ~= "string" or #cosmeticId == 0 or #cosmeticId > 64 then
+		return { ok = false, message = "Kosmetik tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "BuyCosmetic") then
+		return { ok = false, message = "Tunggu sebentar sebelum membeli kosmetik lagi." }
+	end
+	if
+		cosmeticCatalogService == nil
+		or type(cosmeticCatalogService.buyCosmetic) ~= "function"
+	then
+		return { ok = false, message = "Layanan kosmetik belum tersedia." }
+	end
+	return cosmeticCatalogService.buyCosmetic(player.UserId, cosmeticId)
+end
+
+remotes.EquipCosmetic.OnServerInvoke = function(player: Player, cosmeticId: any)
+	if type(cosmeticId) ~= "string" or #cosmeticId == 0 or #cosmeticId > 64 then
+		return { ok = false, message = "Kosmetik tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "EquipCosmetic") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengganti kosmetik lagi." }
+	end
+	if
+		cosmeticCatalogService == nil
+		or type(cosmeticCatalogService.equipCosmetic) ~= "function"
+	then
+		return { ok = false, message = "Layanan kosmetik belum tersedia." }
+	end
+	local res = cosmeticCatalogService.equipCosmetic(player.UserId, cosmeticId)
+	if
+		type(res) == "table"
+		and res.ok == true
+		and accessoryVisualService ~= nil
+		and type(accessoryVisualService.applyEquipped) == "function"
+	then
+		pcall(accessoryVisualService.applyEquipped, player)
+	end
+	return res
+end
+
+remotes.ClaimDailyLogin.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "ClaimDailyLogin") then
+		return { ok = false, message = "Tunggu sebentar sebelum klaim lagi." }
+	end
+	if
+		progressionService == nil
+		or type(progressionService.claimDailyLogin) ~= "function"
+	then
+		return { ok = false, message = "Layanan progres belum tersedia." }
+	end
+	return progressionService.claimDailyLogin(player.UserId)
+end
+
+-- 4e. Wire Batch v4 Phase 3 remotes (Duel 1v1)
+local function isFiniteNumber(value: any): boolean
+	return type(value) == "number" and value == value and math.abs(value) < math.huge
+end
+
+local function validateOptionalGradeSubject(grade: any, subject: any): (boolean, string?)
+	if grade ~= nil and not isFiniteNumber(grade) then
+		return false, "Kelas tidak valid."
+	end
+	if subject ~= nil and (type(subject) ~= "string" or #subject > 32) then
+		return false, "Mata pelajaran tidak valid."
+	end
+	return true, nil
+end
+
+remotes.DuelInvite.OnServerInvoke = function(
+	player: Player,
+	targetUserId: any,
+	grade: any,
+	subject: any
+)
+	if not isFiniteNumber(targetUserId) then
+		return { ok = false, message = "Target pemain tidak valid." }
+	end
+	local valid, errMsg = validateOptionalGradeSubject(grade, subject)
+	if not valid then
+		return { ok = false, message = errMsg }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DuelInvite") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengundang lagi." }
+	end
+	if
+		duelMatchmakingService ~= nil
+		and type(duelMatchmakingService.invitePlayer) == "function"
+	then
+		return duelMatchmakingService.invitePlayer(player, targetUserId, grade, subject)
+	end
+	if duelService ~= nil and type(duelService.createInvite) == "function" then
+		return duelService.createInvite(player, targetUserId, grade, subject)
+	end
+	return { ok = false, message = "Layanan duel belum tersedia." }
+end
+
+remotes.DuelRespond.OnServerInvoke = function(player: Player, matchId: any, accept: any)
+	if type(matchId) ~= "string" or #matchId < 1 or #matchId > 64 then
+		return { ok = false, message = "ID pertandingan tidak valid." }
+	end
+	if type(accept) ~= "boolean" then
+		return { ok = false, message = "Respons undangan tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DuelRespond") then
+		return { ok = false, message = "Tunggu sebentar sebelum merespons lagi." }
+	end
+	if
+		duelMatchmakingService == nil
+		or type(duelMatchmakingService.respondInvite) ~= "function"
+	then
+		return { ok = false, message = "Layanan duel belum tersedia." }
+	end
+	return duelMatchmakingService.respondInvite(player, matchId, accept)
+end
+
+remotes.DuelJoinQueue.OnServerInvoke = function(player: Player, grade: any, subject: any)
+	local valid, errMsg = validateOptionalGradeSubject(grade, subject)
+	if not valid then
+		return { ok = false, message = errMsg }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DuelJoinQueue") then
+		return { ok = false, message = "Tunggu sebentar sebelum masuk antrean lagi." }
+	end
+	if duelMatchmakingService == nil or type(duelMatchmakingService.joinQueue) ~= "function" then
+		return { ok = false, message = "Layanan antrean duel belum tersedia." }
+	end
+	return duelMatchmakingService.joinQueue(player, grade, subject)
+end
+
+remotes.DuelLeaveQueue.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "DuelLeaveQueue") then
+		return { ok = false, message = "Tunggu sebentar sebelum keluar antrean lagi." }
+	end
+	if duelMatchmakingService == nil or type(duelMatchmakingService.leaveQueue) ~= "function" then
+		return { ok = false, message = "Layanan antrean duel belum tersedia." }
+	end
+	return duelMatchmakingService.leaveQueue(player)
+end
+
+remotes.DuelSubmitAnswer.OnServerInvoke = function(
+	player: Player,
+	matchId: any,
+	roundIndex: any,
+	answerIndex: any
+)
+	if type(matchId) ~= "string" or #matchId < 1 or #matchId > 64 then
+		return { ok = false, message = "ID pertandingan tidak valid." }
+	end
+	if not isFiniteNumber(roundIndex) or not isFiniteNumber(answerIndex) then
+		return { ok = false, message = "Jawaban duel tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DuelSubmitAnswer") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengirim jawaban lagi." }
+	end
+	if duelService == nil or type(duelService.submitAnswer) ~= "function" then
+		return { ok = false, message = "Layanan duel belum tersedia." }
+	end
+	return duelService.submitAnswer(player, matchId, roundIndex, answerIndex)
+end
+
+-- 4f. Wire Batch v4 Phase 4 remotes (Tournament, Weekly Leaderboard, Social Invite)
+remotes.TournamentJoin.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "TournamentJoin") then
+		return { ok = false, message = "Tunggu sebentar sebelum bergabung lagi." }
+	end
+	if tournamentService == nil or type(tournamentService.join) ~= "function" then
+		return { ok = false, message = "Layanan turnamen belum tersedia." }
+	end
+	return tournamentService.join(player)
+end
+
+remotes.TournamentSubmitAnswer.OnServerInvoke = function(
+	player: Player,
+	tournamentId: any,
+	roundIndex: any,
+	answerIndex: any
+)
+	if type(tournamentId) ~= "string" or #tournamentId < 1 or #tournamentId > 64 then
+		return { ok = false, message = "ID turnamen tidak valid." }
+	end
+	if not isFiniteNumber(roundIndex) or not isFiniteNumber(answerIndex) then
+		return { ok = false, message = "Jawaban turnamen tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "TournamentSubmitAnswer") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengirim jawaban lagi." }
+	end
+	if tournamentService == nil or type(tournamentService.submitAnswer) ~= "function" then
+		return { ok = false, message = "Layanan turnamen belum tersedia." }
+	end
+	return tournamentService.submitAnswer(player, tournamentId, roundIndex, answerIndex)
+end
+
+remotes.TournamentGetState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "TournamentGetState") then
+		return nil
+	end
+	if tournamentService == nil or type(tournamentService.getState) ~= "function" then
+		return nil
+	end
+	return tournamentService.getState()
+end
+
+remotes.GetWeeklyLeaderboard.OnServerInvoke = function(player: Player, limit: any)
+	local clampedLimit: number? = nil
+	if limit ~= nil then
+		if not isFiniteNumber(limit) then
+			return {}
+		end
+		clampedLimit = math.clamp(math.floor(limit), 1, 50)
+	end
+	if not allowBatchV4Invoke(player.UserId, "GetWeeklyLeaderboard") then
+		return {}
+	end
+	if
+		weeklyLeaderboardService == nil
+		or type(weeklyLeaderboardService.getTopEntries) ~= "function"
+	then
+		return {}
+	end
+	return weeklyLeaderboardService.getTopEntries(clampedLimit)
+end
+
+remotes.RecordSocialInvite.OnServerEvent:Connect(function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "RecordSocialInvite") then
+		return
+	end
+	if
+		socialInviteService == nil
+		or type(socialInviteService.recordInvitePrompt) ~= "function"
+	then
+		return
+	end
+	socialInviteService.recordInvitePrompt(player)
+end)
+
+-- 4g. Wire Batch v4 Phase 5 remotes (Quests, Story Arc)
+remotes.GetQuests.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetQuests") then
+		return {}
+	end
+	if questService == nil or type(questService.getQuestStates) ~= "function" then
+		return {}
+	end
+	return questService.getQuestStates(player.UserId)
+end
+
+remotes.ClaimQuestReward.OnServerInvoke = function(player: Player, questId: any)
+	if type(questId) ~= "string" or #questId == 0 or #questId > 64 then
+		return { ok = false, message = "ID misi tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "ClaimQuestReward") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengklaim hadiah lagi." }
+	end
+	if questService == nil or type(questService.claimReward) ~= "function" then
+		return { ok = false, message = "Layanan misi belum tersedia." }
+	end
+	return questService.claimReward(player, questId)
+end
+
+remotes.GetStoryState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetStoryState") then
+		return nil
+	end
+	if storyArcService == nil or type(storyArcService.getStoryState) ~= "function" then
+		return nil
+	end
+	return storyArcService.getStoryState(player.UserId)
+end
+
+-- 4h. Wire Batch v4 Phase 6 remotes (Dialogs)
+remotes.DialogStart.OnServerInvoke = function(player: Player, npcId: any)
+	if type(npcId) ~= "string" or #npcId == 0 or #npcId > 64 then
+		return { ok = false, message = "ID NPC tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DialogStart") then
+		return { ok = false, message = "Tunggu sebentar sebelum memulai dialog lagi." }
+	end
+	if dialogService == nil or type(dialogService.startDialog) ~= "function" then
+		return { ok = false, message = "Layanan dialog belum tersedia." }
+	end
+	return dialogService.startDialog(player, npcId)
+end
+
+remotes.DialogChoose.OnServerInvoke = function(player: Player, nodeId: any, choiceId: any)
+	if
+		type(nodeId) ~= "string"
+		or #nodeId == 0
+		or #nodeId > 64
+		or type(choiceId) ~= "string"
+		or #choiceId == 0
+		or #choiceId > 64
+	then
+		return { ok = false, message = "Pilihan dialog tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DialogChoose") then
+		return { ok = false, message = "Tunggu sebentar sebelum memilih dialog lagi." }
+	end
+	if dialogService == nil or type(dialogService.chooseOption) ~= "function" then
+		return { ok = false, message = "Layanan dialog belum tersedia." }
+	end
+	return dialogService.chooseOption(player, nodeId, choiceId)
+end
+
+-- 4i. Wire Batch v4 Phase 7 remotes (Locker, Uniform Presets)
+remotes.GetLockerState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "GetLockerState") then
+		return nil
+	end
+	if lockerService == nil or type(lockerService.getLockerState) ~= "function" then
+		return nil
+	end
+	return lockerService.getLockerState(player)
+end
+
+remotes.SaveLockerConfig.OnServerInvoke = function(player: Player, themeId: any, decorMap: any)
+	if themeId ~= nil and (type(themeId) ~= "string" or #themeId > 64) then
+		return { ok = false, message = "Tema loker tidak valid." }
+	end
+	if decorMap ~= nil and type(decorMap) ~= "table" then
+		return { ok = false, message = "Dekorasi loker tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "SaveLockerConfig") then
+		return { ok = false, message = "Tunggu sebentar sebelum menyimpan loker lagi." }
+	end
+	if lockerService == nil or type(lockerService.saveLockerConfig) ~= "function" then
+		return { ok = false, message = "Layanan loker belum tersedia." }
+	end
+	return lockerService.saveLockerConfig(player, themeId, decorMap)
+end
+
+remotes.SaveUniformPreset.OnServerInvoke = function(
+	player: Player,
+	presetName: any,
+	uniformId: any,
+	cosmeticsMap: any
+)
+	if type(presetName) ~= "string" or #presetName < 1 or #presetName > 24 then
+		return { ok = false, message = "Nama preset seragam tidak valid." }
+	end
+	if type(uniformId) ~= "string" or #uniformId < 1 or #uniformId > 64 then
+		return { ok = false, message = "Seragam tidak valid." }
+	end
+	if cosmeticsMap ~= nil and type(cosmeticsMap) ~= "table" then
+		return { ok = false, message = "Kosmetik preset tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "SaveUniformPreset") then
+		return { ok = false, message = "Tunggu sebentar sebelum menyimpan preset lagi." }
+	end
+	if lockerService == nil or type(lockerService.saveUniformPreset) ~= "function" then
+		return { ok = false, message = "Layanan loker belum tersedia." }
+	end
+	return lockerService.saveUniformPreset(player, presetName, uniformId, cosmeticsMap)
+end
+
+-- 4j. Wire Batch v4 Phase 8 remotes (Adaptive Practice)
+remotes.AdaptiveStartSession.OnServerInvoke = function(
+	player: Player,
+	grade: any,
+	subject: any,
+	mode: any,
+	count: any
+)
+	if not isFiniteNumber(grade) then
+		return { ok = false, message = "Kelas tidak valid." }
+	end
+	if type(subject) ~= "string" or #subject < 1 or #subject > 32 then
+		return { ok = false, message = "Mata pelajaran tidak valid." }
+	end
+	if mode ~= nil and (type(mode) ~= "string" or #mode > 24) then
+		return { ok = false, message = "Mode latihan tidak valid." }
+	end
+	if count ~= nil and not isFiniteNumber(count) then
+		return { ok = false, message = "Jumlah soal tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "AdaptiveStartSession") then
+		return { ok = false, message = "Tunggu sebentar sebelum memulai sesi lagi." }
+	end
+	if
+		adaptivePracticeService == nil
+		or type(adaptivePracticeService.startSession) ~= "function"
+	then
+		return { ok = false, message = "Layanan latihan adaptif belum tersedia." }
+	end
+	return adaptivePracticeService.startSession(player, grade, subject, mode, count)
+end
+
+remotes.AdaptiveSubmitAnswer.OnServerInvoke = function(
+	player: Player,
+	sessionId: any,
+	questionId: any,
+	answerIndex: any
+)
+	if type(sessionId) ~= "string" or #sessionId < 1 or #sessionId > 64 then
+		return { ok = false, message = "ID sesi tidak valid." }
+	end
+	if type(questionId) ~= "string" or #questionId < 1 or #questionId > 64 then
+		return { ok = false, message = "ID soal tidak valid." }
+	end
+	if not isFiniteNumber(answerIndex) then
+		return { ok = false, message = "Jawaban tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "AdaptiveSubmitAnswer") then
+		return { ok = false, message = "Tunggu sebentar sebelum mengirim jawaban lagi." }
+	end
+	if
+		adaptivePracticeService == nil
+		or type(adaptivePracticeService.submitAnswer) ~= "function"
+	then
+		return { ok = false, message = "Layanan latihan adaptif belum tersedia." }
+	end
+	return adaptivePracticeService.submitAnswer(player, sessionId, questionId, answerIndex)
+end
+
+remotes.AdaptiveGetStats.OnServerInvoke = function(player: Player, grade: any, subject: any)
+	local valid, _ = validateOptionalGradeSubject(grade, subject)
+	if not valid then
+		return nil
+	end
+	if not allowBatchV4Invoke(player.UserId, "AdaptiveGetStats") then
+		return nil
+	end
+	if
+		adaptivePracticeService == nil
+		or type(adaptivePracticeService.getStats) ~= "function"
+	then
+		return nil
+	end
+	return adaptivePracticeService.getStats(player, grade, subject)
+end
+
 Players.PlayerRemoving:Connect(function(player: Player)
 	lastLandmarkVisitAt[player.UserId] = nil
 	lastBatchV3InvokeAt[player.UserId] = nil
+	lastBatchV4InvokeAt[player.UserId] = nil
 end)
 
 -- 5. Attach lightweight inspection prompts to landmarks carrying LandmarkInfo

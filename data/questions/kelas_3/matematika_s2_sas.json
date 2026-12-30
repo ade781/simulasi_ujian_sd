@@ -20,6 +20,7 @@
     {
       "id": "k3_mtk_s2_sas_001",
       "topic": "Penyajian Data",
+      "difficulty": "hard",
       "prompt": "Catatan hasil penjualan bakpia selama 4 hari berturut-turut: Senin 12 kotak, Selasa 18 kotak, Rabu 15 kotak, Kamis 20 kotak. Hari dengan penjualan terbanyak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_mtk_s2_sas_002",
       "topic": "Membaca Data Tabel",
+      "difficulty": "hard",
       "prompt": "Data banyak siswa kelas 3 yang menyukai buah: Mangga 8 anak, Jeruk 6 anak, Apel 10 anak, Pisang 5 anak. Selisih siswa yang menyukai Apel dan Pisang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_mtk_s2_sas_003",
       "topic": "Membaca Data Tabel",
+      "difficulty": "hard",
       "prompt": "Dari data kegemaran olahraga siswa kelas 3: Sepak bola 12 anak, Bulu tangkis 9 anak, Renang 7 anak, Berlari 6 anak. Jumlah seluruh siswa yang didata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_mtk_s2_sas_004",
       "topic": "Turus (Tally)",
+      "difficulty": "easy",
       "prompt": "Penulisan jumlah 13 menggunakan turus yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_mtk_s2_sas_005",
       "topic": "Piktogram",
+      "difficulty": "hard",
       "prompt": "Pada sebuah piktogram, 1 gambar buku mewakili 4 buku di perpustakaan. Jika pada rak A terdapat 6 gambar buku, maka banyak buku di rak A adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_mtk_s2_sas_006",
       "topic": "Piktogram",
+      "difficulty": "hard",
       "prompt": "Dalam piktogram panen salak, 1 gambar keranjang mewakili 5 kg salak. Jika Pak Budi memanen 35 kg salak, berapa gambar keranjang yang harus dibuat?",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_mtk_s2_sas_007",
       "topic": "Diagram Batang",
+      "difficulty": "hard",
       "prompt": "Pada diagram batang pengunjung taman kota Bantul: Jumat 20 orang, Sabtu 45 orang, Minggu 60 orang. Total pengunjung pada hari Sabtu dan Minggu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_mtk_s2_sas_008",
       "topic": "Mengurutkan Data",
+      "difficulty": "hard",
       "prompt": "Nilai ulangan Matematika Dino: 80, 90, 75, 85, 95. Urutan nilai dari yang terendah ke tertinggi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_mtk_s2_sas_009",
       "topic": "Menentukan Nilai Tertinggi dan Terendah",
+      "difficulty": "hard",
       "prompt": "Data tinggi tanaman kacang hijau (cm) selama pengamatan: 12, 15, 9, 18, 14. Selisih tinggi tertinggi dan terendah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_mtk_s2_sas_010",
       "topic": "Unsur Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun datar segi enam memiliki banyak sisi dan titik sudut masing-masing sebanyak ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_mtk_s2_sas_011",
       "topic": "Jenis Sudut",
+      "difficulty": "hard",
       "prompt": "Pada pukul 05.00, jarum jam dinding membentuk sudut terkecil berupa sudut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_mtk_s2_sas_012",
       "topic": "Sifat Bangun Datar",
+      "difficulty": "hard",
       "prompt": "Perbedaan utama antara persegi dan persegi panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_mtk_s2_sas_013",
       "topic": "Keliling Persegi",
+      "difficulty": "hard",
       "prompt": "Papan catur berbentuk persegi memiliki sisi 30 cm. Keliling papan catur tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_mtk_s2_sas_014",
       "topic": "Keliling Persegi Panjang",
+      "difficulty": "hard",
       "prompt": "Sebuah kolam ikan berbentuk persegi panjang berukuran panjang 14 m dan lebar 6 m. Jika sekeliling kolam dipasang pagar, panjang pagar yang dibutuhkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_mtk_s2_sas_015",
       "topic": "Mencari Lebar Persegi Panjang",
+      "difficulty": "hard",
       "prompt": "Keliling sebuah taplak meja berbentuk persegi panjang adalah 50 cm. Jika panjangnya 15 cm, maka lebarnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_mtk_s2_sas_016",
       "topic": "Pecahan Sederhana",
+      "difficulty": "hard",
       "prompt": "Sebuah kue bolu dipotong menjadi 4 bagian sama besar. Jika Rani memakan 1 potong, bagian kue yang dimakan Rani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_mtk_s2_sas_017",
       "topic": "Membandingkan Pecahan Sederhana",
+      "difficulty": "medium",
       "prompt": "Pernyataan perbandingan pecahan yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_mtk_s2_sas_018",
       "topic": "Pengukuran Luas Tidak Baku",
+      "difficulty": "hard",
       "prompt": "Sebuah persegi panjang ditutup penuh oleh ubin persegi satuan sebanyak 4 baris dan setiap baris berisi 6 ubin. Luas persegi panjang tersebut adalah ... persegi satuan.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_mtk_s2_sas_019",
       "topic": "Membaca Data Diagram",
+      "difficulty": "hard",
       "prompt": "Data warna kesukaan siswa: Merah 11, Biru 14, Kuning 7, Hijau 8. Warna yang paling sedikit disukai siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_mtk_s2_sas_020",
       "topic": "Pengolahan Data",
+      "difficulty": "hard",
       "prompt": "Dari 30 siswa kelas 3, 12 siswa naik sepeda, 9 siswa berjalan kaki, dan sisanya diantar orang tua. Banyak siswa yang diantar orang tua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_mtk_s2_sas_021",
       "topic": "Pengukuran Berat",
+      "difficulty": "hard",
       "prompt": "Berat satu kantong tepung adalah 500 g. Jika Ibu membeli 4 kantong tepung, berat seluruh tepung dalam kg adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_mtk_s2_sas_022",
       "topic": "Operasi Hitung Campuran Sederhana",
+      "difficulty": "hard",
       "prompt": "Di taman sekolah terdapat 4 pot bunga. Setiap pot berisi 7 bunga mawar. Jika 9 bunga layu, banyak bunga yang masih segar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_mtk_s2_sas_023",
       "topic": "Menentukan Lama Waktu",
+      "difficulty": "hard",
       "prompt": "Pentas kesenian di SD Bantul berlangsung dari pukul 09.10 sampai pukul 10.40. Lama pentas tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_mtk_s2_sas_024",
       "topic": "Sudut pada Bangun Datar",
+      "difficulty": "easy",
       "prompt": "Berapakah banyak sudut siku-siku pada bangun datar persegi panjang?",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_mtk_s2_sas_025",
       "topic": "Soal Cerita Data HOTS Ringan",
+      "difficulty": "hard",
       "prompt": "Penjualan keripik di koperasi sekolah: Senin 15 bungkus, Selasa 20 bungkus, Rabu 25 bungkus. Jika pola penjualan meningkat sama banyak setiap hari, perkiraan penjualan hari Kamis adalah ...",
       "image_ref": null,
       "image_alt": null,

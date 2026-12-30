@@ -20,6 +20,7 @@
     {
       "id": "k2_ppkn_s2_sts_001",
       "topic": "Identitas Diri",
+      "difficulty": "easy",
       "prompt": "Hal yang termasuk identitas diri seseorang saat berkenalan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ppkn_s2_sts_002",
       "topic": "Cara Berkenalan",
+      "difficulty": "medium",
       "prompt": "Saat berkenalan dengan teman baru di sekolah, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ppkn_s2_sts_003",
       "topic": "Perbedaan Hobi",
+      "difficulty": "medium",
       "prompt": "Andi suka bermain sepak bola, sedangkan Budi suka membaca buku. Sikap yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ppkn_s2_sts_004",
       "topic": "Ciri Fisik",
+      "difficulty": "hard",
       "prompt": "Setiap teman memiliki ciri fisik yang berbeda, seperti tinggi badan atau warna kulit. Sikap kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ppkn_s2_sts_005",
       "topic": "Keberagaman Agama",
+      "difficulty": "easy",
       "prompt": "Hari raya umat beragama Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ppkn_s2_sts_006",
       "topic": "Keberagaman Agama",
+      "difficulty": "easy",
       "prompt": "Tempat ibadah umat beragama Kristen dan Katolik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ppkn_s2_sts_007",
       "topic": "Keberagaman Agama",
+      "difficulty": "easy",
       "prompt": "Umat Hindu merayakan hari raya Nyepi dan biasanya beribadah di ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ppkn_s2_sts_008",
       "topic": "Keberagaman Agama",
+      "difficulty": "easy",
       "prompt": "Jumlah agama yang diakui secara resmi di Indonesia ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ppkn_s2_sts_009",
       "topic": "Toleransi Beragama",
+      "difficulty": "medium",
       "prompt": "Ketika temanmu yang berbeda agama sedang merayakan hari rayanya, sikap yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ppkn_s2_sts_010",
       "topic": "Bahasa Daerah",
+      "difficulty": "easy",
       "prompt": "Bahasa daerah yang banyak digunakan oleh masyarakat di Bantul dan Yogyakarta adalah bahasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ppkn_s2_sts_011",
       "topic": "Bahasa Persatuan",
+      "difficulty": "easy",
       "prompt": "Meskipun Indonesia memiliki banyak bahasa daerah, bahasa persatuan kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ppkn_s2_sts_012",
       "topic": "Sopan Santun Daerah",
+      "difficulty": "easy",
       "prompt": "Dalam bahasa Jawa di Yogyakarta, ucapan sopan 'matur nuwun' memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ppkn_s2_sts_013",
       "topic": "Makanan Tradisional",
+      "difficulty": "easy",
       "prompt": "Makanan khas tradisional dari Yogyakarta yang terbuat dari nangka muda adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ppkn_s2_sts_014",
       "topic": "Keberagaman di Rumah",
+      "difficulty": "medium",
       "prompt": "Di rumah, Ayah suka makan pedas sedangkan Adik suka makan manis. Sikap keluarga yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ppkn_s2_sts_015",
       "topic": "Keberagaman Suku",
+      "difficulty": "medium",
       "prompt": "Di kelas terdapat teman yang berasal dari suku Jawa, Sunda, dan Batak. Mereka semua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ppkn_s2_sts_016",
       "topic": "Tidak Mengejek Teman",
+      "difficulty": "medium",
       "prompt": "Memanggil teman dengan nama ejekan yang buruk adalah perbuatan yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ppkn_s2_sts_017",
       "topic": "Manfaat Keberagaman",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat memiliki teman dari berbagai daerah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ppkn_s2_sts_018",
       "topic": "Keberagaman Jenis Kelamin",
+      "difficulty": "medium",
       "prompt": "Saat bekerja kelompok, siswa laki-laki dan perempuan sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ppkn_s2_sts_019",
       "topic": "Identitas Keluarga",
+      "difficulty": "easy",
       "prompt": "Orang yang melahirkan dan merawat kita sejak kecil di dalam keluarga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ppkn_s2_sts_020",
       "topic": "Menghormati Perbedaan",
+      "difficulty": "hard",
       "prompt": "Jika temanmu membawa bekal makanan khas daerahnya yang belum pernah kamu lihat, sikap yang sopan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ppkn_s2_sts_021",
       "topic": "Kerukunan",
+      "difficulty": "easy",
       "prompt": "Hidup rukun di sekolah akan membuat kegiatan belajar menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ppkn_s2_sts_022",
       "topic": "Keberagaman Agama",
+      "difficulty": "easy",
       "prompt": "Hari raya Waisak dirayakan oleh umat beragama ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ppkn_s2_sts_023",
       "topic": "Identitas Diri",
+      "difficulty": "easy",
       "prompt": "Memiliki cita-cita yang berbeda dengan teman adalah hal yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ppkn_s2_sts_024",
       "topic": "Budaya Lokal",
+      "difficulty": "easy",
       "prompt": "Kerajinan gerabah yang terkenal dari Kabupaten Bantul dibuat di desa ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ppkn_s2_sts_025",
       "topic": "Semboyan Negara",
+      "difficulty": "medium",
       "prompt": "Arti dari semboyan 'Bersatu kita teguh, bercerai kita runtuh' adalah ...",
       "image_ref": null,
       "image_alt": null,

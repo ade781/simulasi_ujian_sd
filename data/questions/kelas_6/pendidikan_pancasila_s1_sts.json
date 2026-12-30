@@ -20,6 +20,7 @@
     {
       "id": "k6_ppkn_s1_sts_001",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "medium",
       "prompt": "Kelima sila Pancasila tidak dapat dipisahkan satu sama lain karena merupakan satu kesatuan yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ppkn_s1_sts_002",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "hard",
       "prompt": "Sila pertama Pancasila menjiwai sila-sila berikutnya. Contoh perilaku menghormati sesama yang dilandasi iman kepada Tuhan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ppkn_s1_sts_003",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "hard",
       "prompt": "Saat bermusyawarah menentukan jadwal piket kelas, siswa berdoa terlebih dahulu lalu menghargai pendapat semua teman. Kegiatan tersebut menunjukkan keterkaitan antara sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ppkn_s1_sts_004",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "easy",
       "prompt": "Pancasila berasal dari bahasa Sanskerta, yaitu \"panca\" yang berarti lima dan \"sila\" yang berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ppkn_s1_sts_005",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "hard",
       "prompt": "Warga dusun di Kabupaten Bantul bergotong royong memperbaiki jalan kampung yang rusak akibat hujan deras. Sikap tersebut terutama mencerminkan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ppkn_s1_sts_006",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "easy",
       "prompt": "Simbol kepala banteng pada perisai Garuda Pancasila menggambarkan nilai ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ppkn_s1_sts_007",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "medium",
       "prompt": "Rumusan resmi Pancasila sebagai dasar negara Indonesia tercantum di dalam ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ppkn_s1_sts_008",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "medium",
       "prompt": "Sikap yang tidak sesuai dengan nilai Pancasila ketika berada di perpustakaan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ppkn_s1_sts_009",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "hard",
       "prompt": "Lambang padi dan kapas pada Garuda Pancasila bermakna kebutuhan pokok rakyat, yaitu pangan dan sandang, untuk mewujudkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ppkn_s1_sts_010",
       "topic": "Belajar Pancasila dengan Menyenangkan",
+      "difficulty": "hard",
       "prompt": "Ketika ada teman yang sakit dan tidak masuk sekolah selama beberapa hari, wujud pengamalan sila kedua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ppkn_s1_sts_011",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "easy",
       "prompt": "Pancasila sebagai pandangan hidup bangsa artinya Pancasila menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ppkn_s1_sts_012",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "easy",
       "prompt": "Kedudukan Pancasila sebagai sumber dari segala sumber hukum di Indonesia menunjukkan fungsinya sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ppkn_s1_sts_013",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "medium",
       "prompt": "Contoh pengamalan Pancasila sebagai ideologi bangsa yang bersifat terbuka di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ppkn_s1_sts_014",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "medium",
       "prompt": "Di rumah, kakak dan adik saling berbagi tugas membersihkan halaman serta menghormati orang tua. Hal ini akan menciptakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ppkn_s1_sts_015",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "medium",
       "prompt": "Tokoh bangsa yang menyampaikan usulan dasar negara pada sidang BPUPKI tanggal 1 Juni 1945 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ppkn_s1_sts_016",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "easy",
       "prompt": "Hari Lahir Pancasila diperingati bangsa Indonesia setiap tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ppkn_s1_sts_017",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "medium",
       "prompt": "Memilih membeli produk buatan dalam negeri seperti batik khas Bantul daripada barang impor yang tidak perlu merupakan wujud pengamalan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ppkn_s1_sts_018",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "easy",
       "prompt": "Apa manfaat utama mengamalkan Pancasila dalam kehidupan bermasyarakat?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ppkn_s1_sts_019",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "easy",
       "prompt": "Sikap hidup sederhana dan tidak pamer harta di depan teman merupakan pengamalan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ppkn_s1_sts_020",
       "topic": "Mengamalkan Pancasila untuk Kebahagiaan Bersama",
+      "difficulty": "hard",
       "prompt": "Apabila dalam rapat warga terjadi perbedaan pendapat tentang lokasi pembangunan pos ronda, tindakan yang paling tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ppkn_s1_sts_021",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh sikap toleransi antarumat beragama di lingkungan tempat tinggal adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ppkn_s1_sts_022",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Dalam kegiatan kerja kelompok, seorang ketua kelompok membagi tugas sesuai kemampuan masing-masing anggota secara adil. Sikap ini mencerminkan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ppkn_s1_sts_023",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Saat melaksanakan upacara bendera di sekolah, siswa berdiri tegak dan memberi hormat kepada bendera Merah Putih. Sikap tersebut menumbuhkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ppkn_s1_sts_024",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "hard",
       "prompt": "Apabila usulan kita tidak diterima dalam pemilihan tujuan karya wisata kelas, sikap yang mencerminkan sila keempat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ppkn_s1_sts_025",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Menghormati hasil karya teman meskipun belum sempurna dan tidak merusaknya merupakan wujud penghargaan sesuai sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ppkn_s1_sts_026",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Sikap berani membela kebenaran dan keadilan ketika melihat teman dirundung di halaman sekolah merupakan contoh pengamalan sila ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ppkn_s1_sts_027",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "hard",
       "prompt": "Gotong royong merupakan ciri khas bangsa Indonesia. Salah satu kegiatan yang tidak boleh dilakukan dengan bergotong royong adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ppkn_s1_sts_028",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "hard",
       "prompt": "Sila pertama Pancasila mengajarkan kita untuk bersyukur kepada Tuhan. Wujud rasa syukur siswa atas kesempatan belajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ppkn_s1_sts_029",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Bapak/Ibu guru memperlakukan seluruh siswa di kelas tanpa memandang latar belakang ekonomi orang tuanya. Hal ini mencerminkan nilai ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ppkn_s1_sts_030",
       "topic": "Nilai-nilai Pancasila dalam Kehidupan Sehari-hari",
+      "difficulty": "medium",
       "prompt": "Mematikan keran air di kamar mandi sekolah setelah selesai digunakan mencerminkan sikap ...",
       "image_ref": null,
       "image_alt": null,

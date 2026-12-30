@@ -20,6 +20,7 @@
     {
       "id": "k2_mtk_s2_sas_001",
       "topic": "Pecahan Sederhana",
+      "difficulty": "hard",
       "prompt": "Sebuah kue dipotong menjadi 2 bagian sama besar. Setiap bagian nilainya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_mtk_s2_sas_002",
       "topic": "Pecahan Sederhana",
+      "difficulty": "medium",
       "prompt": "Lambang pecahan seperempat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_mtk_s2_sas_003",
       "topic": "Pecahan dari Kumpulan",
+      "difficulty": "medium",
       "prompt": "Setengah dari 8 buah apel adalah ... apel.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_mtk_s2_sas_004",
       "topic": "Pecahan dari Kumpulan",
+      "difficulty": "hard",
       "prompt": "Seperempat (1/4) dari 12 butir kelereng adalah ... kelereng.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_mtk_s2_sas_005",
       "topic": "Pecahan Sederhana",
+      "difficulty": "hard",
       "prompt": "Ibu memotong semangka menjadi 4 bagian sama besar. Satu potong dimakan Budi. Bagian yang dimakan Budi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_mtk_s2_sas_006",
       "topic": "Membaca Jam",
+      "difficulty": "hard",
       "prompt": "Jika jarum pendek menunjuk angka 7 dan jarum panjang menunjuk angka 12, maka jam menunjukkan pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_mtk_s2_sas_007",
       "topic": "Membaca Jam",
+      "difficulty": "hard",
       "prompt": "Jarum pendek di antara angka 8 dan 9, sedangkan jarum panjang menunjuk angka 6. Jam menunjukkan pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_mtk_s2_sas_008",
       "topic": "Satuan Waktu",
+      "difficulty": "hard",
       "prompt": "Lama waktu dalam 1 jam adalah ... menit.",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_mtk_s2_sas_009",
       "topic": "Lama Kegiatan",
+      "difficulty": "hard",
       "prompt": "Dina mulai belajar pukul 16.00 dan selesai pukul 17.00. Lama Dina belajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_mtk_s2_sas_010",
       "topic": "Mengenal Hari",
+      "difficulty": "medium",
       "prompt": "Jumlah hari dalam 1 minggu adalah ... hari.",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_mtk_s2_sas_011",
       "topic": "Nilai Uang",
+      "difficulty": "hard",
       "prompt": "Dua lembar uang seribuan (Rp1.000) sama nilainya dengan satu lembar uang ...",
       "image_ref": null,
       "image_alt": null,
@@ -201,12 +212,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "Rp1.000 + Rp1.000 = Rp2.000.",
+      "explanation": "Dua lembar uang Rp1.000 dijumlahkan menjadi Rp1.000 + Rp1.000 = Rp2.000.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sas_012",
       "topic": "Nilai Uang",
+      "difficulty": "hard",
       "prompt": "Siti memiliki uang Rp5.000. Ia membeli penghapus seharga Rp2.000. Uang kembalian Siti adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -218,12 +230,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "Rp5.000 - Rp2.000 = Rp3.000.",
+      "explanation": "Uang kembalian dihitung dengan pengurangan: Rp5.000 - Rp2.000 = Rp3.000.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sas_013",
       "topic": "Nilai Uang",
+      "difficulty": "hard",
       "prompt": "Harga buku Rp3.000 dan harga pensil Rp1.000. Total harga keduanya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -235,12 +248,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "Rp3.000 + Rp1.000 = Rp4.000.",
+      "explanation": "Total harga dihitung dengan menjumlahkan keduanya: Rp3.000 + Rp1.000 = Rp4.000.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sas_014",
       "topic": "Membandingkan Nilai Uang",
+      "difficulty": "easy",
       "prompt": "Manakah uang yang nilainya paling kecil?",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_mtk_s2_sas_015",
       "topic": "Bangun Ruang",
+      "difficulty": "easy",
       "prompt": "Benda yang berbentuk kubus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_mtk_s2_sas_016",
       "topic": "Bangun Ruang",
+      "difficulty": "medium",
       "prompt": "Kaleng susu dan gelas minum umumnya berbentuk bangun ruang ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_mtk_s2_sas_017",
       "topic": "Bangun Ruang",
+      "difficulty": "medium",
       "prompt": "Topi ulang tahun yang lancip di atas berbentuk bangun ruang ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_mtk_s2_sas_018",
       "topic": "Bangun Ruang",
+      "difficulty": "medium",
       "prompt": "Kotak sepatu dan kotak pasta gigi adalah contoh benda berbentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_mtk_s2_sas_019",
       "topic": "Membaca Data",
+      "difficulty": "hard",
       "prompt": "Data buah kesukaan siswa kelas 2: Mangga 8 anak, Apel 6 anak, Jeruk 10 anak, Pisang 5 anak. Buah yang paling disukai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_mtk_s2_sas_020",
       "topic": "Membaca Data",
+      "difficulty": "hard",
       "prompt": "Dari data: Mangga 8 anak, Apel 6 anak, Jeruk 10 anak, Pisang 5 anak. Berapa anak yang suka Apel dan Pisang?",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_mtk_s2_sas_021",
       "topic": "Piktogram Sederhana",
+      "difficulty": "hard",
       "prompt": "Pada gambar piktogram, 1 gambar bintang mewakili 2 buku. Jika Andi memiliki 3 gambar bintang, banyak buku Andi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_mtk_s2_sas_022",
       "topic": "Posisi dan Arah",
+      "difficulty": "easy",
       "prompt": "Saat matahari terbit di pagi hari, matahari muncul dari arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_mtk_s2_sas_023",
       "topic": "Posisi Benda",
+      "difficulty": "hard",
       "prompt": "Di rak buku, buku Matematika diletakkan tepat di atas buku Cerita. Artinya buku Cerita berada di ... buku Matematika.",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_mtk_s2_sas_024",
       "topic": "Perkalian dan Pembagian",
+      "difficulty": "hard",
       "prompt": "Hasil dari 3 × 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -422,12 +446,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "3 × 7 = 7 + 7 + 7 = 21.",
+      "explanation": "Perkalian 3 × 7 berarti menjumlahkan angka 7 sebanyak 3 kali: 7 + 7 + 7 = 21.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 2 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k2_mtk_s2_sas_025",
       "topic": "Perkalian dan Pembagian",
+      "difficulty": "hard",
       "prompt": "Hasil dari 18 ÷ 3 adalah ...",
       "image_ref": null,
       "image_alt": null,

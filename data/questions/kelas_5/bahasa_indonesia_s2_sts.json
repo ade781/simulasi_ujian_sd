@@ -20,6 +20,7 @@
     {
       "id": "k5_bind_s2_sts_001",
       "topic": "Singkatan",
+      "difficulty": "medium",
       "prompt": "Penulisan singkatan nama jalan yang tepat menurut ejaan bahasa Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_bind_s2_sts_002",
       "topic": "Akronim",
+      "difficulty": "easy",
       "prompt": "Kata \"Pemilu\" merupakan akronim (gabungan suku kata) dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_bind_s2_sts_003",
       "topic": "Akronim",
+      "difficulty": "medium",
       "prompt": "Manakah di bawah ini yang termasuk contoh AKRONIM (bukan singkatan yang dieja per huruf)?",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_bind_s2_sts_004",
       "topic": "Singkatan",
+      "difficulty": "easy",
       "prompt": "Penulisan singkatan \"dan lain-lain\" yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_bind_s2_sts_005",
       "topic": "Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang merupakan FAKTA adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_bind_s2_sts_006",
       "topic": "Fakta dan Opini",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang merupakan OPINI (pendapat) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_bind_s2_sts_007",
       "topic": "Iklan",
+      "difficulty": "hard",
       "prompt": "Tujuan utama dari sebuah iklan produk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_bind_s2_sts_008",
       "topic": "Ciri Bahasa Iklan",
+      "difficulty": "hard",
       "prompt": "Bahasa yang digunakan dalam iklan sebaiknya bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_bind_s2_sts_009",
       "topic": "Surat Elektronik (Surel)",
+      "difficulty": "medium",
       "prompt": "Kolom \"Subjek\" pada surat elektronik (email) berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_bind_s2_sts_010",
       "topic": "Informasi Daring",
+      "difficulty": "hard",
       "prompt": "Jika kamu ingin mencari informasi di internet tentang cara membuat kerajinan gerabah di Kasongan, kata kunci yang paling efektif adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_bind_s2_sts_011",
       "topic": "Keamanan Digital",
+      "difficulty": "medium",
       "prompt": "Informasi pribadi berikut yang TIDAK boleh dibagikan sembarangan di internet adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_bind_s2_sts_012",
       "topic": "Kalimat Perintah",
+      "difficulty": "medium",
       "prompt": "\"Marilah kita menjaga kebersihan lingkungan sekolah!\" Kalimat tersebut merupakan kalimat perintah yang bersifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_bind_s2_sts_013",
       "topic": "Kalimat Perintah",
+      "difficulty": "easy",
       "prompt": "Kalimat perintah yang berisi LARANGAN adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_bind_s2_sts_014",
       "topic": "Kalimat Perintah",
+      "difficulty": "medium",
       "prompt": "\"Tolong tutup jendela kelas karena hujan mulai turun.\" Kalimat tersebut adalah kalimat perintah yang berisi ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_bind_s2_sts_015",
       "topic": "Penulisan Angka dan Bilangan",
+      "difficulty": "hard",
       "prompt": "Menurut ejaan bahasa Indonesia (EYD V), penulisan bilangan yang dapat dinyatakan dengan satu kata di awal atau tengah kalimat sebaiknya ditulis dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_bind_s2_sts_016",
       "topic": "Penulisan Angka dan Bilangan",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_bind_s2_sts_017",
       "topic": "Teks Eksplanasi",
+      "difficulty": "hard",
       "prompt": "Teks yang menjelaskan proses terjadinya suatu peristiwa alam atau sosial beserta hubungan sebab-akibatnya disebut teks ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_bind_s2_sts_018",
       "topic": "Teks Eksplanasi",
+      "difficulty": "medium",
       "prompt": "Bagian awal teks eksplanasi yang berisi gambaran umum tentang fenomena yang akan dibahas disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_bind_s2_sts_019",
       "topic": "Pengumuman",
+      "difficulty": "medium",
       "prompt": "Hal terpenting yang harus tercantum dalam sebuah pengumuman kegiatan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_bind_s2_sts_020",
       "topic": "Brosur Wisata",
+      "difficulty": "hard",
       "prompt": "Informasi yang biasanya kita temukan pada brosur museum atau tempat wisata seperti Taman Pintar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_bind_s2_sts_021",
       "topic": "Fakta dalam Iklan",
+      "difficulty": "hard",
       "prompt": "Perhatikan kalimat iklan: \"Susu Sehatku mengandung kalsium dan vitamin D. Rasanya paling enak sejagat raya!\"\nBagian yang merupakan FAKTA adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_bind_s2_sts_022",
       "topic": "Singkatan Gelar/Sapaan",
+      "difficulty": "medium",
       "prompt": "Penulisan singkatan \"yang terhormat\" pada surat resmi yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_bind_s2_sts_023",
       "topic": "Huruf Kapital dalam Judul",
+      "difficulty": "medium",
       "prompt": "Penulisan judul karangan yang tepat sesuai EYD adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_bind_s2_sts_024",
       "topic": "Membedakan Fakta dan Opini",
+      "difficulty": "easy",
       "prompt": "Kata penanda yang sering muncul dalam kalimat opini adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_bind_s2_sts_025",
       "topic": "Akronim",
+      "difficulty": "easy",
       "prompt": "\"Posyandu\" merupakan akronim dari ...",
       "image_ref": null,
       "image_alt": null,

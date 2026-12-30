@@ -20,6 +20,7 @@
     {
       "id": "k4_pai_s1_sts_001",
       "topic": "Q.S. Al-Hujurat Ayat 13",
+      "difficulty": "hard",
       "prompt": "Pesan pokok dalam Q.S. Al-Hujurat ayat 13 mengajarkan bahwa manusia diciptakan berbangsa-bangsa dan bersuku-suku agar saling ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_pai_s1_sts_002",
       "topic": "Q.S. Al-Hujurat Ayat 13",
+      "difficulty": "medium",
       "prompt": "Menurut Q.S. Al-Hujurat ayat 13, orang yang paling mulia di sisi Allah Swt. adalah orang yang paling ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_pai_s1_sts_003",
       "topic": "Q.S. Al-Hujurat Ayat 13",
+      "difficulty": "easy",
       "prompt": "Arti kata 'Al-Hujurat' dalam Al-Qur'an adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_pai_s1_sts_004",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna 'Al-Malik' memiliki arti bahwa Allah Swt. adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_pai_s1_sts_005",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Arti dari Asmaulhusna 'Al-Aziz' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_pai_s1_sts_006",
       "topic": "Asmaulhusna",
+      "difficulty": "medium",
       "prompt": "Menjaga kebersihan badan, pakaian, dan lingkungan sekolah merupakan cara meneladani Asmaulhusna ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_pai_s1_sts_007",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna 'As-Salam' artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_pai_s1_sts_008",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Arti Asmaulhusna 'Al-Mu'min' adalah Allah Swt. Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_pai_s1_sts_009",
       "topic": "Meneladani Asmaulhusna",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh sikap meneladani Asmaulhusna 'Al-Mu'min' dalam kehidupan sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_pai_s1_sts_010",
       "topic": "Keragaman dalam Islam",
+      "difficulty": "hard",
       "prompt": "Sikap saling menghargai perbedaan keyakinan dan budaya tanpa memaksakan kehendak disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_pai_s1_sts_011",
       "topic": "Keragaman dalam Islam",
+      "difficulty": "hard",
       "prompt": "Jika memiliki teman yang berbeda agama sedang merayakan hari besarnya, sikap yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_pai_s1_sts_012",
       "topic": "Keragaman dalam Islam",
+      "difficulty": "hard",
       "prompt": "Prinsip kebaikan dalam ajaran Islam tidak boleh memandang perbedaan suku karena semua manusia berasal dari keturunan ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_pai_s1_sts_013",
       "topic": "Usia Balig",
+      "difficulty": "medium",
       "prompt": "Seseorang yang telah mencapai usia balig dan berakal sehat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_pai_s1_sts_014",
       "topic": "Usia Balig",
+      "difficulty": "hard",
       "prompt": "Salah satu tanda balig menurut ilmu fikih bagi anak laki-laki maupun perempuan jika tidak mengalami tanda biologis sebelumnya adalah mencapai usia ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_pai_s1_sts_015",
       "topic": "Kewajiban Setelah Balig",
+      "difficulty": "hard",
       "prompt": "Berikut ini yang menjadi kewajiban utama seorang muslim setelah memasuki usia balig adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_pai_s1_sts_016",
       "topic": "Hadis Keragaman",
+      "difficulty": "medium",
       "prompt": "Menurut ajaran Islam, menolong sesama manusia yang sedang kesusahan termasuk perbuatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_pai_s1_sts_017",
       "topic": "Tajwid Dasar",
+      "difficulty": "easy",
       "prompt": "Saat membaca Al-Qur'an, hukum bacaan 'mad thabi'i' dibaca panjang sebanyak ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_pai_s1_sts_018",
       "topic": "Adab Membaca Al-Qur'an",
+      "difficulty": "medium",
       "prompt": "Sebelum mulai membaca Al-Qur'an, sebaiknya kita berwudu terlebih dahulu dan membaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_pai_s1_sts_019",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Jumlah seluruh Asmaulhusna yang dikenal dalam tradisi Islam adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_pai_s1_sts_020",
       "topic": "Meneladani Al-Malik",
+      "difficulty": "medium",
       "prompt": "Contoh sikap meneladani sifat Allah 'Al-Malik' bagi seorang siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_pai_s1_sts_021",
       "topic": "Meneladani Al-Aziz",
+      "difficulty": "medium",
       "prompt": "Sikap yang mencerminkan teladan Asmaulhusna 'Al-Aziz' (Mahaperkasa) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_pai_s1_sts_022",
       "topic": "Mandi Wajib",
+      "difficulty": "medium",
       "prompt": "Seseorang yang mengalami hadas besar (seperti mimpi basah atau selesai haid) harus bersuci dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_pai_s1_sts_023",
       "topic": "Kebaikan Bersama",
+      "difficulty": "medium",
       "prompt": "Menjenguk teman yang sedang sakit tanpa memandang suku atau daerah asalnya merupakan wujud ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_pai_s1_sts_024",
       "topic": "Akhlak Mulia",
+      "difficulty": "medium",
       "prompt": "Batas aurat seorang laki-laki muslim saat salat maupun di luar salat menurut jumhur ulama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_pai_s1_sts_025",
       "topic": "Akhlak Mulia",
+      "difficulty": "hard",
       "prompt": "Batas aurat seorang perempuan muslimah saat melaksanakan salat adalah seluruh tubuh kecuali ...",
       "image_ref": null,
       "image_alt": null,

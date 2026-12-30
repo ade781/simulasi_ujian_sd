@@ -20,6 +20,7 @@
     {
       "id": "k5_ipas_s2_sas_001",
       "topic": "Sistem Pernapasan",
+      "difficulty": "medium",
       "prompt": "Bagian sistem pernapasan yang menjadi tempat keluar masuknya udara sekaligus menyaring debu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_ipas_s2_sas_002",
       "topic": "Sistem Pencernaan",
+      "difficulty": "easy",
       "prompt": "Penyerapan sari-sari makanan ke dalam darah berlangsung di organ ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_ipas_s2_sas_003",
       "topic": "Pertumbuhan Manusia",
+      "difficulty": "medium",
       "prompt": "Salah satu cara terbaik yang dapat dilakukan saat masa pubertas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_ipas_s2_sas_004",
       "topic": "Sistem Pencernaan",
+      "difficulty": "easy",
       "prompt": "Gerak peristaltik terjadi pada organ ... untuk mendorong makanan menuju lambung.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_ipas_s2_sas_005",
       "topic": "Sistem Pernapasan",
+      "difficulty": "easy",
       "prompt": "Gas yang kita embuskan keluar dari paru-paru sebagai sisa pernapasan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_ipas_s2_sas_006",
       "topic": "Letak Geografis Indonesia",
+      "difficulty": "easy",
       "prompt": "Secara geografis, Indonesia terletak di antara dua benua, yaitu benua ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_ipas_s2_sas_007",
       "topic": "Letak Geografis Indonesia",
+      "difficulty": "medium",
       "prompt": "Dua samudra yang mengapit wilayah kepulauan Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_ipas_s2_sas_008",
       "topic": "Zona Waktu Indonesia",
+      "difficulty": "medium",
       "prompt": "Daerah Istimewa Yogyakarta (DIY) termasuk dalam zona waktu ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_ipas_s2_sas_009",
       "topic": "Zona Waktu Indonesia",
+      "difficulty": "medium",
       "prompt": "Jika di Bantul (WIB) menunjukkan pukul 08.00, maka di Bali (WITA) menunjukkan pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_ipas_s2_sas_010",
       "topic": "Negara Maritim",
+      "difficulty": "easy",
       "prompt": "Indonesia disebut negara maritim karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_ipas_s2_sas_011",
       "topic": "Negara Agraris",
+      "difficulty": "medium",
       "prompt": "Indonesia juga dikenal sebagai negara agraris karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_ipas_s2_sas_012",
       "topic": "Sumber Daya Alam",
+      "difficulty": "easy",
       "prompt": "Sumber daya alam berikut yang DAPAT diperbarui adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_ipas_s2_sas_013",
       "topic": "Sumber Daya Alam",
+      "difficulty": "hard",
       "prompt": "Minyak bumi dan batu bara disebut sumber daya alam yang tidak dapat diperbarui karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_ipas_s2_sas_014",
       "topic": "Keanekaragaman Hayati",
+      "difficulty": "easy",
       "prompt": "Hewan endemik khas Pulau Komodo (tipe Peralihan) di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_ipas_s2_sas_015",
       "topic": "Keanekaragaman Hayati",
+      "difficulty": "easy",
       "prompt": "Salah satu contoh fauna Indonesia bagian timur (tipe Australis) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_ipas_s2_sas_016",
       "topic": "Warisan Budaya",
+      "difficulty": "hard",
       "prompt": "Warisan budaya tak benda asal Indonesia yang diakui UNESCO dan sangat terkenal di Yogyakarta serta Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_ipas_s2_sas_017",
       "topic": "Warisan Budaya DIY",
+      "difficulty": "hard",
       "prompt": "Tradisi upacara adat yang rutin diadakan oleh Keraton Yogyakarta di Alun-Alun Utara untuk memperingati Maulid Nabi Muhammad SAW adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_ipas_s2_sas_018",
       "topic": "Warisan Budaya Benda",
+      "difficulty": "medium",
       "prompt": "Contoh warisan budaya BENDA (tangible) di daerah DIY adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_ipas_s2_sas_019",
       "topic": "Kegiatan Ekonomi",
+      "difficulty": "medium",
       "prompt": "Kegiatan menghasilkan barang atau jasa untuk memenuhi kebutuhan manusia disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_ipas_s2_sas_020",
       "topic": "Kegiatan Ekonomi",
+      "difficulty": "medium",
       "prompt": "Pak Darto mengantarkan gerabah hasil buatan Kasongan ke toko-toko suvenir di Malioboro. Kegiatan Pak Darto termasuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_ipas_s2_sas_021",
       "topic": "Potensi Ekonomi Lokal Bantul",
+      "difficulty": "medium",
       "prompt": "Desa wisata di Kabupaten Bantul yang sangat terkenal dengan kerajinan gerabah dari tanah liat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_ipas_s2_sas_022",
       "topic": "Kegiatan Ekonomi",
+      "difficulty": "hard",
       "prompt": "Usaha kuliner seperti menjual geplak dan gudeg khas Yogyakarta merupakan contoh kegiatan ekonomi di bidang ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_ipas_s2_sas_023",
       "topic": "Pelestarian Lingkungan",
+      "difficulty": "medium",
       "prompt": "Prinsip 3R dalam mengelola sampah agar lingkungan tetap bersih adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_ipas_s2_sas_024",
       "topic": "Energi Terbarukan",
+      "difficulty": "hard",
       "prompt": "Sumber energi ramah lingkungan yang memanfaatkan sinar matahari untuk menghasilkan listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_ipas_s2_sas_025",
       "topic": "Keanekaragaman Budaya",
+      "difficulty": "hard",
       "prompt": "Sikap yang tepat terhadap keragaman suku, bahasa, dan budaya di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,

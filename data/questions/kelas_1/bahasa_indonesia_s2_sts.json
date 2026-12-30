@@ -20,6 +20,7 @@
     {
       "id": "k1_bind_s2_sts_001",
       "topic": "Kata Ajaib",
+      "difficulty": "medium",
       "prompt": "Jika kita ingin meminta bantuan Ibu mengambilkan tas, kata ajaib yang kita ucapkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bind_s2_sts_002",
       "topic": "Kata Ajaib",
+      "difficulty": "easy",
       "prompt": "Saat menjatuhkan buku teman tanpa sengaja, kita harus berkata ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bind_s2_sts_003",
       "topic": "Kata Ajaib",
+      "difficulty": "easy",
       "prompt": "Setelah ditolong oleh teman merapikan pensil, kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bind_s2_sts_004",
       "topic": "Suku Kata ga-gi-gu-ge-go",
+      "difficulty": "easy",
       "prompt": "Kata berikut yang diawali suku kata 'gi-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bind_s2_sts_005",
       "topic": "Suku Kata ga-gi-gu-ge-go",
+      "difficulty": "easy",
       "prompt": "Benda yang digunakan untuk minum dan diawali suku kata 'ge-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bind_s2_sts_006",
       "topic": "Suku Kata ga-gi-gu-ge-go",
+      "difficulty": "easy",
       "prompt": "Alat untuk memotong kertas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bind_s2_sts_007",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Tanda baca titik (.) diletakkan di bagian ... kalimat berita.",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bind_s2_sts_008",
       "topic": "Menghargai Perbedaan",
+      "difficulty": "medium",
       "prompt": "Teman kita memiliki rambut keriting sedangkan rambut kita lurus. Sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bind_s2_sts_009",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Beni suka menggambar. Dina suka membaca.' Apa kegemaran Dina?",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bind_s2_sts_010",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "medium",
       "prompt": "Bacalah: 'Dini meminjam pensil Maya lalu mengembalikannya.' Mengapa kita harus mengembalikan barang pinjaman?",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bind_s2_sts_011",
       "topic": "Kalimat Sederhana",
+      "difficulty": "easy",
       "prompt": "Susunan kata 'saya - makan - apel' menjadi kalimat yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bind_s2_sts_012",
       "topic": "Kalimat Sederhana",
+      "difficulty": "easy",
       "prompt": "Susunan kata 'baju - Ibu - mencuci' yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bind_s2_sts_013",
       "topic": "Mengenal Kata",
+      "difficulty": "easy",
       "prompt": "Hewan yang memiliki belalai panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bind_s2_sts_014",
       "topic": "Mengenal Kata",
+      "difficulty": "easy",
       "prompt": "Benda di langit yang bersinar terang pada siang hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bind_s2_sts_015",
       "topic": "Suku Kata",
+      "difficulty": "easy",
       "prompt": "Jumlah suku kata pada kata 'sepatu' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bind_s2_sts_016",
       "topic": "Suku Kata",
+      "difficulty": "easy",
       "prompt": "Kata yang memiliki 2 suku kata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bind_s2_sts_017",
       "topic": "Sikap Santun",
+      "difficulty": "medium",
       "prompt": "Saat guru sedang menjelaskan pelajaran di depan kelas, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bind_s2_sts_018",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Manakah yang termasuk kalimat tanya?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bind_s2_sts_019",
       "topic": "Kata Benda",
+      "difficulty": "easy",
       "prompt": "Benda yang biasanya disimpan di dalam tas sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bind_s2_sts_020",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'tinggi' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bind_s2_sts_021",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'siang' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bind_s2_sts_022",
       "topic": "Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Huruf kapital dari huruf 'g' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bind_s2_sts_023",
       "topic": "Membaca Kata",
+      "difficulty": "easy",
       "prompt": "Huruf g - u - l - a dibaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bind_s2_sts_024",
       "topic": "Kosakata Sehari-hari",
+      "difficulty": "easy",
       "prompt": "Rasa gula pasir dan madu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bind_s2_sts_025",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Sore ini Ayah menyiram tanaman di depan rumah.' Di mana Ayah menyiram tanaman?",
       "image_ref": null,
       "image_alt": null,

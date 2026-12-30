@@ -20,6 +20,7 @@
     {
       "id": "k6_bind_s2_sts_001",
       "topic": "Teks Biografi",
+      "difficulty": "easy",
       "prompt": "Teks biografi merupakan bacaan nonfiksi yang berisi ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_bind_s2_sts_002",
       "topic": "Meneladani Tokoh",
+      "difficulty": "hard",
       "prompt": "Bacalah penggalan biografi singkat berikut!\n\"Melati dan Isabel Wijsen memulai kampanye mengurangi kantong plastik di Bali sejak usia remaja. Meski sempat diragukan, mereka terus mengedukasi masyarakat hingga akhirnya kebijakan pengurangan plastik diterapkan.\"\nSikap yang dapat diteladani dari tokoh tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_bind_s2_sts_003",
       "topic": "Struktur Teks Pidato",
+      "difficulty": "medium",
       "prompt": "Urutan struktur teks pidato yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_bind_s2_sts_004",
       "topic": "Isi Pidato",
+      "difficulty": "hard",
       "prompt": "Kutipan pidato: \"Demikian yang dapat saya sampaikan. Mohon maaf apabila ada tutur kata yang kurang berkenan. Atas perhatian Bapak, Ibu, dan teman-teman, saya ucapkan terima kasih.\"\nKutipan tersebut merupakan bagian ... pidato.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_bind_s2_sts_005",
       "topic": "Kata Mutiara / Kutipan",
+      "difficulty": "hard",
       "prompt": "Perhatikan kutipan Ki Hajar Dewantara berikut: \"Ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani.\"\nArti \"tut wuri handayani\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_bind_s2_sts_006",
       "topic": "Peribahasa",
+      "difficulty": "medium",
       "prompt": "Peribahasa \"Berakit-rakit ke hulu, berenang-renang ke tepian\" memiliki makna ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_bind_s2_sts_007",
       "topic": "Ungkapan",
+      "difficulty": "medium",
       "prompt": "Dalam kalimat \"Ayah selalu membanting tulang demi membiayai sekolah anak-anaknya\", arti ungkapan \"membanting tulang\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_bind_s2_sts_008",
       "topic": "Blog / Catatan Daring",
+      "difficulty": "medium",
       "prompt": "Seorang siswa menulis pengalaman liburan perpisahan kelas ke Pantai Parangtritis di blog pribadinya. Ciri bahasa yang tepat untuk tulisan blog pribadi siswa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_bind_s2_sts_009",
       "topic": "Iklan dan Brosur",
+      "difficulty": "medium",
       "prompt": "Tujuan utama sebuah brosur wisata yang dibagikan di stasiun atau terminal adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_bind_s2_sts_010",
       "topic": "Kuitansi / Nota",
+      "difficulty": "medium",
       "prompt": "Pada selembar kuitansi pembayaran sewa bus wisata terdapat bagian \"Uang sejumlah: Dua juta lima ratus ribu rupiah\". Bagian tersebut berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_bind_s2_sts_011",
       "topic": "Kalimat Majemuk Bertingkat",
+      "difficulty": "easy",
       "prompt": "Kalimat \"Raka membawa payung karena langit terlihat sangat gelap\" memiliki hubungan makna ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_bind_s2_sts_012",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "medium",
       "prompt": "Pilih kata penghubung yang tepat untuk kalimat pilihan berikut: \"Kamu ingin membeli oleh-oleh bakpia ... geplak Bantul?\"",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_bind_s2_sts_013",
       "topic": "Fiksi dan Nonfiksi",
+      "difficulty": "medium",
       "prompt": "Di antara judul buku berikut yang termasuk buku nonfiksi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_bind_s2_sts_014",
       "topic": "Menyusun Anggaran / Teks Fungsional",
+      "difficulty": "hard",
       "prompt": "Sebelum merencanakan liburan kelas, panitia siswa membuat daftar perkiraan biaya transportasi, tiket masuk, dan makan siang. Tujuan kegiatan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_bind_s2_sts_015",
       "topic": "Kalimat Saran",
+      "difficulty": "medium",
       "prompt": "Kalimat saran yang santun ketika teman mengusulkan tujuan wisata yang terlalu jauh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_bind_s2_sts_016",
       "topic": "Kosakata Baku",
+      "difficulty": "easy",
       "prompt": "Kata baku yang tepat untuk menggantikan kata \"jadual\" dan \"bis\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_bind_s2_sts_017",
       "topic": "Membandingkan Teks",
+      "difficulty": "hard",
       "prompt": "Perbedaan utama antara pengumuman dan surat pribadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_bind_s2_sts_018",
       "topic": "Teks Pidato",
+      "difficulty": "medium",
       "prompt": "Sikap tubuh dan suara yang baik saat membacakan pidato di depan kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_bind_s2_sts_019",
       "topic": "Peribahasa",
+      "difficulty": "easy",
       "prompt": "Arti peribahasa \"Bagai air di daun talas\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_bind_s2_sts_020",
       "topic": "Makna Kata",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Kita harus memiliki tekad kuat untuk meraih cita-cita\", makna kata \"tekad\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_bind_s2_sts_021",
       "topic": "Menentukan Ide Pokok",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Karya kerajinan dari bahan daur ulang memiliki banyak manfaat. Selain mengurangi tumpukan sampah, kerajinan ini juga dapat melatih kreativitas siswa. Produk seperti pot bunga dari botol bekas bahkan bisa memiliki nilai jual.\"\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_bind_s2_sts_022",
       "topic": "Ungkapan",
+      "difficulty": "easy",
       "prompt": "Arti ungkapan \"rendah hati\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_bind_s2_sts_023",
       "topic": "Kalimat Tidak Efektif",
+      "difficulty": "hard",
       "prompt": "Perhatikan kalimat berikut: \"Agar supaya acara berjalan lancar, semua peserta diharapkan datang tepat waktu.\"\nKata yang sebaiknya dihilangkan agar kalimat menjadi efektif adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_bind_s2_sts_024",
       "topic": "Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Penulisan tanda titik dua (:) yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_bind_s2_sts_025",
       "topic": "Teks Debat / Berpendapat",
+      "difficulty": "medium",
       "prompt": "Ketika menyampaikan alasan untuk mendukung suatu pendapat dalam diskusi, kita sebaiknya menyertakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_bind_s2_sts_026",
       "topic": "Membuat Pengumuman",
+      "difficulty": "hard",
       "prompt": "Sebuah pengumuman lomba kebersihan kelas belum mencantumkan informasi tanggal pelaksanaan. Akibat yang mungkin terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_bind_s2_sts_027",
       "topic": "Peta Pikiran Tokoh",
+      "difficulty": "medium",
       "prompt": "Pada peta pikiran biografi seorang ilmuwan, cabang \"Karya atau Penemuan\" paling tepat diisi dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_bind_s2_sts_028",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Sinonim kata \"kreasi\" dalam kalimat \"Para siswa memamerkan kreasi kerajinan bambu\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_bind_s2_sts_029",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Antonim kata \"optimis\" pada kalimat \"Kami optimis tim sekolah akan tampil maksimal\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_bind_s2_sts_030",
       "topic": "Menyimpulkan Bacaan",
+      "difficulty": "hard",
       "prompt": "Bacalah teks berikut!\n\"Setelah bertahun-tahun menabung uang jajannya, Fira akhirnya mampu membeli sepeda untuk pergi ke sekolah. Ia tidak lagi perlu berjalan kaki terlalu jauh di bawah terik matahari.\"\nSimpulan yang tepat dari teks tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,

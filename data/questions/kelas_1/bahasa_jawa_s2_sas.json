@@ -20,6 +20,7 @@
     {
       "id": "k1_bjw_s2_sas_001",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "hard",
       "prompt": "Yen pamitan arep budhal sekolah marang ibu, kita ngomong 'Bu, kula nyuwun pamit badhe ...'.",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bjw_s2_sas_002",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "medium",
       "prompt": "Basa kramane 'adus' (mandi) kanggo simbah yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bjw_s2_sas_003",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "medium",
       "prompt": "Tembung 'ngombe' ing basa krama alus kanggo bapak yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bjw_s2_sas_004",
       "topic": "Tembung Ngoko-Krama",
+      "difficulty": "medium",
       "prompt": "Basa kramane 'omah' (rumah) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bjw_s2_sas_005",
       "topic": "Sapaan",
+      "difficulty": "medium",
       "prompt": "Nalika ketemu kanca ing wayah sore, sapaan sing pas yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bjw_s2_sas_006",
       "topic": "Sapaan",
+      "difficulty": "medium",
       "prompt": "'Sugeng ndalu' diucapake nalika wayah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bjw_s2_sas_007",
       "topic": "Panganan Tradisional",
+      "difficulty": "hard",
       "prompt": "Panganan khas saka Bantul, DIY, sing digawe saka tela (ketela) lan enak dipangan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bjw_s2_sas_008",
       "topic": "Tembang Dolanan",
+      "difficulty": "hard",
       "prompt": "Ing tembang 'Gundhul-Gundhul Pacul', tembung 'nyunggi' tegese nggawa barang ing dhuwur ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bjw_s2_sas_009",
       "topic": "Tembang Dolanan",
+      "difficulty": "hard",
       "prompt": "Tembang dolanan 'Cublak-Cublak Suweng' lumrahe ditembangake nalika bocah-bocah lagi ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bjw_s2_sas_010",
       "topic": "Tembang Dolanan",
+      "difficulty": "hard",
       "prompt": "Ing tembang 'Menthog-Menthog', mlakune menthog digambarake kaya wong sing ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bjw_s2_sas_011",
       "topic": "Wewenang & Piranti Sekolah",
+      "difficulty": "medium",
       "prompt": "Piranti ing kelas sing gunane kanggo nulis ing buku yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bjw_s2_sas_012",
       "topic": "Wewenang & Piranti Sekolah",
+      "difficulty": "medium",
       "prompt": "Papan kanggo sinau bareng ibu utawa bapak guru diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bjw_s2_sas_013",
       "topic": "Kewan",
+      "difficulty": "medium",
       "prompt": "Kewan sing bisa mabur lan duwe swiwi ing basa Jawa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bjw_s2_sas_014",
       "topic": "Kewan",
+      "difficulty": "easy",
       "prompt": "Kewan 'iwak' uripe ana ing ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bjw_s2_sas_015",
       "topic": "Kewan",
+      "difficulty": "medium",
       "prompt": "Anak pitik ing basa Jawa diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bjw_s2_sas_016",
       "topic": "Tuwuhan",
+      "difficulty": "medium",
       "prompt": "Bagian wit sing wernane ijo lan kanggo nangkep cahya srengenge yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -286,12 +302,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "'Godhong' tegese daun.",
+      "explanation": "Ing basa Jawa, 'godhong' tegese daun sing wernane ijo lan kanggo nangkep cahya srengenge.",
       "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
     },
     {
       "id": "k1_bjw_s2_sas_017",
       "topic": "Tuwuhan",
+      "difficulty": "medium",
       "prompt": "Woh 'gedhang' ing basa Indonesia tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -303,12 +320,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "'Gedhang' tegese buah pisang.",
+      "explanation": "Ing basa Jawa, woh 'gedhang' tegese buah pisang sing rasane legi nalika wis mateng.",
       "source_note": "Adaptasi kisi-kisi Bahasa Jawa Kelas 1 Semester 2 (SAS) DIY/Bantul"
     },
     {
       "id": "k1_bjw_s2_sas_018",
       "topic": "Dina",
+      "difficulty": "easy",
       "prompt": "Sawise dina Senin yaiku dina ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bjw_s2_sas_019",
       "topic": "Dina",
+      "difficulty": "easy",
       "prompt": "Dina sing biasane libur sekolah yaiku dina ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bjw_s2_sas_020",
       "topic": "Karesikan",
+      "difficulty": "medium",
       "prompt": "Supaya omah resik lan ora reged, jogan (lantai) kudu disapu nganggo ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bjw_s2_sas_021",
       "topic": "Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Kosok balene (lawan kata) tembung 'gedhe' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bjw_s2_sas_022",
       "topic": "Kosok Balen",
+      "difficulty": "easy",
       "prompt": "Kosok balene tembung 'resik' (bersih) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bjw_s2_sas_023",
       "topic": "Rasa",
+      "difficulty": "easy",
       "prompt": "Gula pasir rasane legi. Dene uyah (garam) rasane ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bjw_s2_sas_024",
       "topic": "Budi Pekerti",
+      "difficulty": "easy",
       "prompt": "Marang bapak, ibu, lan guru, bocah sing becik kudu tansah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bjw_s2_sas_025",
       "topic": "Unggah-ungguh",
+      "difficulty": "easy",
       "prompt": "Nalika ibu guru dhawuh (ngendika), siswa kudu ...",
       "image_ref": null,
       "image_alt": null,

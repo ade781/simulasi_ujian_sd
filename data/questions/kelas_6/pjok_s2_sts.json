@@ -20,10 +20,16 @@
     {
       "id": "k6_pjok_s2_sts_001",
       "topic": "Senam Lantai",
+      "difficulty": "easy",
       "prompt": "Alas yang wajib digunakan saat melakukan latihan senam lantai agar terhindar dari cedera adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Matras", "Meja kayu", "Lantai keramik licin", "Batu rata"],
+      "options": [
+        "Matras",
+        "Meja kayu",
+        "Lantai keramik licin",
+        "Batu rata"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Matras empuk dan kesat berfungsi meredam benturan saat tubuh berguling atau mendarat.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_pjok_s2_sts_002",
       "topic": "Senam Lantai - Guling Depan",
+      "difficulty": "hard",
       "prompt": "Bagian tubuh yang pertama kali menyentuh matras setelah kedua tangan pada gerakan guling depan (forward roll) adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Ubun-ubun kepala", "Tengkuk (leher belakang)", "Dagu", "Dahi depan"],
+      "options": [
+        "Ubun-ubun kepala",
+        "Tengkuk (leher belakang)",
+        "Dagu",
+        "Dahi depan"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Dagu ditempelkan ke dada sehingga bagian yang menempel ke matras adalah tengkuk, bukan kepala atas.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_pjok_s2_sts_003",
       "topic": "Senam Lantai - Sikap Lilin",
+      "difficulty": "easy",
       "prompt": "Sikap tidur telentang kemudian mengangkat kedua kaki lurus rapat ke atas dengan tangan menopang pinggang disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kayang", "Meroda", "Sikap lilin", "Guling belakang"],
+      "options": [
+        "Kayang",
+        "Meroda",
+        "Sikap lilin",
+        "Guling belakang"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Sikap lilin melatih keseimbangan dan kekuatan otot perut serta punggung.",
@@ -56,10 +74,16 @@
     {
       "id": "k6_pjok_s2_sts_004",
       "topic": "Senam Lantai - Kayang",
+      "difficulty": "medium",
       "prompt": "Gerakan senam lantai yang membentuk tubuh melengkung seperti busur dengan tumpuan kedua tangan dan kedua kaki disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sikap kapal terbang", "Handstand", "Guling lenting", "Kayang"],
+      "options": [
+        "Sikap kapal terbang",
+        "Handstand",
+        "Guling lenting",
+        "Kayang"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kayang melatih kelenturan otot punggung, bahu, dan pinggang.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_pjok_s2_sts_005",
       "topic": "Senam Lantai - Guling Belakang",
+      "difficulty": "easy",
       "prompt": "Pada akhir gerakan guling belakang (backward roll), sikap tubuh yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Jongkok seimbang lalu berdiri", "Telentang diam", "Jatuh menyamping", "Tengkurap lurus"],
+      "options": [
+        "Jongkok seimbang lalu berdiri",
+        "Telentang diam",
+        "Jatuh menyamping",
+        "Tengkurap lurus"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Guling belakang diakhiri dengan posisi jongkok mantap dengan lengan lurus ke depan.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_pjok_s2_sts_006",
       "topic": "Senam Lantai - Meroda",
+      "difficulty": "medium",
       "prompt": "Gerakan senam lantai yang berputar ke samping dengan tumpuan bergantian antara kedua tangan dan kedua kaki seperti roda disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Sikap lilin", "Meroda (cartwheel)", "Kayang", "Guling depan"],
+      "options": [
+        "Sikap lilin",
+        "Meroda (cartwheel)",
+        "Kayang",
+        "Guling depan"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Meroda atau cartwheel menyerupai roda yang berputar menyamping.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_pjok_s2_sts_007",
       "topic": "Senam Lantai - Keseimbangan",
+      "difficulty": "medium",
       "prompt": "Sikap berdiri dengan satu kaki sementara kaki lainnya diangkat lurus ke belakang dan kedua tangan direntangkan disebut sikap ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lilin", "Kayang", "Kapal terbang", "Guling depan"],
+      "options": [
+        "Lilin",
+        "Kayang",
+        "Kapal terbang",
+        "Guling depan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Sikap kapal terbang melatih keseimbangan statis tubuh.",
@@ -104,10 +146,16 @@
     {
       "id": "k6_pjok_s2_sts_008",
       "topic": "Gerak Berirama",
+      "difficulty": "hard",
       "prompt": "Unsur terpenting yang menyatukan seluruh gerakan dalam senam irama (aktivitas gerak berirama) adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kekerasan suara", "Kecepatan lari", "Pakaian mahal", "Ketepatan irama, keluwesan, dan kontinuitas"],
+      "options": [
+        "Kekerasan suara",
+        "Kecepatan lari",
+        "Pakaian mahal",
+        "Ketepatan irama, keluwesan, dan kontinuitas"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Senam irama memadukan langkah kaki dan ayunan lengan yang selaras dengan ketukan musik atau hitungan.",
@@ -116,10 +164,16 @@
     {
       "id": "k6_pjok_s2_sts_009",
       "topic": "Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Selain diiringi musik, senam irama juga dapat dilakukan dengan iringan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Hitungan atau tepuk tangan teratur", "Teriakan acak", "Keheningan total tanpa hitungan", "Peluit sembarangan"],
+      "options": [
+        "Hitungan atau tepuk tangan teratur",
+        "Teriakan acak",
+        "Keheningan total tanpa hitungan",
+        "Peluit sembarangan"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Hitungan 1–8 atau tepukan tangan berirama menjaga kekompakan peserta senam.",
@@ -128,10 +182,16 @@
     {
       "id": "k6_pjok_s2_sts_010",
       "topic": "Gerak Berirama",
+      "difficulty": "hard",
       "prompt": "Langkah dasar yang dilakukan dengan melangkahkan satu kaki ke samping lalu diikuti kaki lain menutup rapat disebut langkah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lompat tinggi", "Samping (side step / langkah rapat)", "Silang belakang", "Lari cepat"],
+      "options": [
+        "Lompat tinggi",
+        "Samping (side step / langkah rapat)",
+        "Silang belakang",
+        "Lari cepat"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Langkah samping dilakukan secara bergantian ke kiri dan kanan mengikuti ketukan irama.",
@@ -140,10 +200,16 @@
     {
       "id": "k6_pjok_s2_sts_011",
       "topic": "Gerak Berirama",
+      "difficulty": "hard",
       "prompt": "Tahapan awal dalam pelaksanaan senam irama bertujuan menaikkan suhu tubuh dan menyiapkan otot disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pendinginan", "Inti", "Pemanasan", "Istirahat"],
+      "options": [
+        "Pendinginan",
+        "Inti",
+        "Pemanasan",
+        "Istirahat"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Urutan senam irama yang benar selalu pemanasan, gerakan inti, dan pendinginan.",
@@ -152,10 +218,16 @@
     {
       "id": "k6_pjok_s2_sts_012",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Gaya renang yang gerakan kedua tangan dan kakinya menyerupai katak saat berenang disebut gaya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bebas", "Punggung", "Kupu-kupu", "Dada (gaya katak)"],
+      "options": [
+        "Bebas",
+        "Punggung",
+        "Kupu-kupu",
+        "Dada (gaya katak)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Renang gaya dada memiliki gerakan membuka-menutup tangan serta tolakan kaki menyerupai katak.",
@@ -164,10 +236,16 @@
     {
       "id": "k6_pjok_s2_sts_013",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Saat berenang gaya dada, pengambilan napas dilakukan ketika kepala naik ke permukaan air melalui ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Mulut", "Telinga", "Hidung saat masih menyelam", "Dahi"],
+      "options": [
+        "Mulut",
+        "Telinga",
+        "Hidung saat masih menyelam",
+        "Dahi"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Perenang menghirup udara melalui mulut di atas permukaan air lalu mengembuskannya di dalam air.",
@@ -176,10 +254,16 @@
     {
       "id": "k6_pjok_s2_sts_014",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Gerakan kaki naik turun secara bergantian lurus ke atas dan bawah dari pangkal paha adalah ciri renang gaya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Dada", "Bebas", "Kupu-kupu", "Katak"],
+      "options": [
+        "Dada",
+        "Bebas",
+        "Kupu-kupu",
+        "Katak"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pada gaya bebas, kedua kaki melakukan tendangan mengepak (flutter kick) secara bergantian.",
@@ -188,6 +272,7 @@
     {
       "id": "k6_pjok_s2_sts_015",
       "topic": "Aktivitas Air - Keselamatan",
+      "difficulty": "hard",
       "prompt": "Aturan keselamatan penting yang harus dipatuhi siswa sebelum masuk ke kolam renang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -205,10 +290,16 @@
     {
       "id": "k6_pjok_s2_sts_016",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Alat bantu pelampung sederhana yang sering dipegang pemula saat berlatih gerakan kaki di kolam disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kacamata selam", "Topi renang", "Handuk", "Papan pelampung (kickboard)"],
+      "options": [
+        "Kacamata selam",
+        "Topi renang",
+        "Handuk",
+        "Papan pelampung (kickboard)"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Papan pelampung membantu tubuh bagian atas tetap mengapung sehingga siswa fokus melatih kaki.",
@@ -217,6 +308,7 @@
     {
       "id": "k6_pjok_s2_sts_017",
       "topic": "Senam Lantai - Keselamatan",
+      "difficulty": "hard",
       "prompt": "Saat mencoba gerakan senam lantai yang belum dikuasai seperti kayang atau handstand, siswa sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -234,10 +326,16 @@
     {
       "id": "k6_pjok_s2_sts_018",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Posisi awal tubuh yang lurus sejajar permukaan air sambil meluncur dari dinding kolam disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Menyelam dalam", "Meluncur", "Mengambang duduk", "Melompat"],
+      "options": [
+        "Menyelam dalam",
+        "Meluncur",
+        "Mengambang duduk",
+        "Melompat"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Meluncur adalah dasar penting untuk melatih keseimbangan dan posisi tubuh horizontal di air.",
@@ -246,10 +344,16 @@
     {
       "id": "k6_pjok_s2_sts_019",
       "topic": "Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Gerakan mengayunkan lengan ke depan dan ke belakang secara teratur dalam senam irama melatih kelenturan sendi ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lutut", "Pergelangan kaki", "Bahu", "Leher"],
+      "options": [
+        "Lutut",
+        "Pergelangan kaki",
+        "Bahu",
+        "Leher"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Ayunan lengan berporos pada sendi bahu sehingga meningkatkan mobilitas dan kelenturannya.",
@@ -258,10 +362,16 @@
     {
       "id": "k6_pjok_s2_sts_020",
       "topic": "Senam Lantai - Handstand",
+      "difficulty": "easy",
       "prompt": "Gerakan berdiri terbalik dengan bertumpu pada kedua telapak tangan lurus di atas matras disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Guling belakang", "Sikap lilin", "Kayang", "Handstand"],
+      "options": [
+        "Guling belakang",
+        "Sikap lilin",
+        "Kayang",
+        "Handstand"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Handstand membutuhkan kekuatan lengan dan bahu serta keseimbangan tubuh bagian inti.",
@@ -270,10 +380,16 @@
     {
       "id": "k6_pjok_s2_sts_021",
       "topic": "Aktivitas Air - Kebersihan",
+      "difficulty": "medium",
       "prompt": "Tindakan yang benar setelah selesai berenang di kolam renang umum adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Membilas seluruh tubuh dengan air bersih dan sabun", "Langsung memakai seragam tanpa mandi", "Minum air kolam renang", "Tidur dengan pakaian basah"],
+      "options": [
+        "Membilas seluruh tubuh dengan air bersih dan sabun",
+        "Langsung memakai seragam tanpa mandi",
+        "Minum air kolam renang",
+        "Tidur dengan pakaian basah"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Membilas tubuh menghilangkan sisa kaporit dan menjaga kesehatan kulit serta rambut.",
@@ -282,10 +398,16 @@
     {
       "id": "k6_pjok_s2_sts_022",
       "topic": "Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Pakaian yang paling nyaman digunakan saat mengikuti latihan senam irama adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Jaket tebal berat", "Kaos dan celana olahraga yang lentur dan menyerap keringat", "Baju pesta kaku", "Jas hujan plastik"],
+      "options": [
+        "Jaket tebal berat",
+        "Kaos dan celana olahraga yang lentur dan menyerap keringat",
+        "Baju pesta kaku",
+        "Jas hujan plastik"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Pakaian olahraga memudahkan ruang gerak tubuh dan menjaga kenyamanan saat berkeringat.",
@@ -294,10 +416,16 @@
     {
       "id": "k6_pjok_s2_sts_023",
       "topic": "Senam Lantai - Guling Depan",
+      "difficulty": "hard",
       "prompt": "Saat melakukan guling depan, posisi kedua lutut ketika tubuh berguling sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lurus kaku ke belakang", "Terbuka selebar mungkin", "Ditekuk rapat ke arah dada", "Menyilang di atas kepala"],
+      "options": [
+        "Lurus kaku ke belakang",
+        "Terbuka selebar mungkin",
+        "Ditekuk rapat ke arah dada",
+        "Menyilang di atas kepala"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Menekuk lutut membentuk tubuh membulat sehingga mudah berguling ke depan.",
@@ -306,10 +434,16 @@
     {
       "id": "k6_pjok_s2_sts_024",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "medium",
       "prompt": "Manfaat utama menggunakan kacamata renang saat berlatih di kolam adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Agar rambut tidak basah", "Membuat tubuh lebih berat", "Menggantikan napas", "Melindungi mata dari iritasi air kolam dan memperjelas penglihatan"],
+      "options": [
+        "Agar rambut tidak basah",
+        "Membuat tubuh lebih berat",
+        "Menggantikan napas",
+        "Melindungi mata dari iritasi air kolam dan memperjelas penglihatan"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kacamata renang melindungi mata dari kaporit dan membantu melihat arah di bawah air.",
@@ -318,10 +452,16 @@
     {
       "id": "k6_pjok_s2_sts_025",
       "topic": "Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Manfaat melakukan aktivitas gerak berirama secara rutin bersama teman-teman adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Meningkatkan kebugaran, kekompakan, dan rasa senang", "Membuat badan cepat kaku", "Mengurangi koordinasi tubuh", "Membuat cepat mengantuk"],
+      "options": [
+        "Meningkatkan kebugaran, kekompakan, dan rasa senang",
+        "Membuat badan cepat kaku",
+        "Mengurangi koordinasi tubuh",
+        "Membuat cepat mengantuk"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Senam irama baik bagi kebugaran jantung, koordinasi gerak, sekaligus kebersamaan.",

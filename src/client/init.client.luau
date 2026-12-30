@@ -1,5 +1,6 @@
 --!strict
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
+local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script:WaitForChild("AudioController"))
@@ -228,6 +230,318 @@ initOptionalBatchV3UI("SchoolScheduleUI")
 local wardrobeCanteenUI: any = initOptionalBatchV3UI("WardrobeCanteenUI")
 initOptionalBatchV3UI("ActivityMiniUI")
 
+-- Safely require & initialize Batch v4 UI modules (Phase 9)
+local function openOptionalModule(mod: any, ...: any): ()
+	if type(mod) == "table" and type(mod.open) == "function" then
+		local ok, err = pcall(mod.open, ...)
+		if not ok then
+			warn("[Client] Failed to open v4 UI module: " .. tostring(err))
+		end
+	end
+end
+
+local duelUI: any = nil
+local tournamentUI: any = nil
+local questTrackerUI: any = nil
+local dialogUI: any = nil
+local lockerUI: any = nil
+local adaptivePracticeUI: any = nil
+
+local v4UiOptions = {
+	onSfx = AudioController.playSfx,
+	onUiHint = function(hint: string)
+		if hint == "duel" then
+			openOptionalModule(duelUI)
+		elseif hint == "tournament" then
+			openOptionalModule(tournamentUI)
+		elseif hint == "wardrobe" then
+			openOptionalModule(lockerUI)
+		elseif hint == "canteen" then
+			if
+				type(wardrobeCanteenUI) == "table"
+				and type(wardrobeCanteenUI.open) == "function"
+			then
+				pcall(wardrobeCanteenUI.open, "canteen")
+			end
+		elseif hint == "library" then
+			ReportUI.setHudVisible(false)
+			BookReaderUI.open(nil)
+		end
+	end,
+}
+
+local function initOptionalBatchV4UI(moduleName: string): any?
+	local mod = script:FindFirstChild(moduleName)
+	if not mod or not mod:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, loaded = pcall(require, mod)
+	if not ok then
+		warn("[Client] Failed to require " .. moduleName .. ": " .. tostring(loaded))
+		return nil
+	end
+	if type(loaded) == "table" and type((loaded :: any).init) == "function" then
+		local initOk, initErr = pcall((loaded :: any).init, remotes, v4UiOptions)
+		if not initOk then
+			warn("[Client] Failed to initialize " .. moduleName .. ": " .. tostring(initErr))
+			return nil
+		end
+		return loaded
+	end
+	return loaded
+end
+
+duelUI = initOptionalBatchV4UI("DuelUI")
+tournamentUI = initOptionalBatchV4UI("TournamentUI")
+questTrackerUI = initOptionalBatchV4UI("QuestTrackerUI")
+dialogUI = initOptionalBatchV4UI("DialogUI")
+lockerUI = initOptionalBatchV4UI("LockerUI")
+adaptivePracticeUI = initOptionalBatchV4UI("AdaptivePracticeUI")
+
+-- Compact mobile-friendly top-right quick-action bar (Batch v4)
+local function buildBatchV4HudBar(): ()
+	local playerGui = player:WaitForChild("PlayerGui")
+	local existing = playerGui:FindFirstChild("BatchV4HudGui")
+	if existing then
+		existing:Destroy()
+	end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "BatchV4HudGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 10
+	gui.IgnoreGuiInset = false
+	gui.Parent = playerGui
+
+	local bar = Instance.new("Frame")
+	bar.Name = "QuickActionBar"
+	bar.AnchorPoint = Vector2.new(1, 0)
+	bar.Position = UDim2.fromScale(0.985, 0.095)
+	bar.Size = UDim2.fromScale(0.42, 0.052)
+	bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
+	bar.BackgroundTransparency = 0.28
+	bar.BorderSizePixel = 0
+	bar.Parent = gui
+
+	local sizeConstraint = Instance.new("UISizeConstraint")
+	sizeConstraint.MinSize = Vector2.new(280, 32)
+	sizeConstraint.MaxSize = Vector2.new(430, 38)
+	sizeConstraint.Parent = bar
+
+	local barCorner = Instance.new("UICorner")
+	barCorner.CornerRadius = UDim.new(1, 0)
+	barCorner.Parent = bar
+
+	local barStroke = Instance.new("UIStroke")
+	barStroke.Color = SchoolPalette.UIv4.SlateMuted
+	barStroke.Transparency = 0.55
+	barStroke.Thickness = 1
+	barStroke.Parent = bar
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0.08, 0)
+	pad.PaddingBottom = UDim.new(0.08, 0)
+	pad.PaddingLeft = UDim.new(0.015, 0)
+	pad.PaddingRight = UDim.new(0.015, 0)
+	pad.Parent = bar
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.VerticalAlignment = Enum.VerticalAlignment.Center
+	layout.Padding = UDim.new(0.012, 0)
+	layout.Parent = bar
+
+	local actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
+		{
+			name = "DuelBtn",
+			label = "Duel",
+			color = SchoolPalette.UIv4.PrimaryIndigo,
+			onClick = function()
+				openOptionalModule(duelUI)
+			end,
+		},
+		{
+			name = "TurnamenBtn",
+			label = "Turnamen",
+			color = SchoolPalette.UIv4.GoldTrophy,
+			onClick = function()
+				openOptionalModule(tournamentUI)
+			end,
+		},
+		{
+			name = "MisiBtn",
+			label = "Misi",
+			color = SchoolPalette.UIv4.QuestStory,
+			onClick = function()
+				openOptionalModule(questTrackerUI)
+			end,
+		},
+		{
+			name = "LokerBtn",
+			label = "Loker",
+			color = SchoolPalette.UIv4.PrimaryTeal,
+			onClick = function()
+				openOptionalModule(lockerUI)
+			end,
+		},
+		{
+			name = "AdaptifBtn",
+			label = "Adaptif",
+			color = SchoolPalette.UIv4.EmeraldSuccessDark,
+			onClick = function()
+				openOptionalModule(adaptivePracticeUI)
+			end,
+		},
+	}
+
+	for index, action in ipairs(actions) do
+		local btn = Instance.new("TextButton")
+		btn.Name = action.name
+		btn.LayoutOrder = index
+		btn.Size = UDim2.fromScale(0.188, 1)
+		btn.BackgroundColor3 = action.color
+		btn.BorderSizePixel = 0
+		btn.AutoButtonColor = true
+		btn.Font = Enum.Font.GothamBold
+		btn.Text = action.label
+		btn.TextColor3 = if action.color == SchoolPalette.UIv4.GoldTrophy
+			then SchoolPalette.UIv4.SlateText
+			else Color3.fromRGB(255, 255, 255)
+		btn.TextScaled = true
+		btn.Parent = bar
+
+		local btnCorner = Instance.new("UICorner")
+		btnCorner.CornerRadius = UDim.new(1, 0)
+		btnCorner.Parent = btn
+
+		local textLimit = Instance.new("UITextSizeConstraint")
+		textLimit.MinTextSize = 9
+		textLimit.MaxTextSize = 13
+		textLimit.Parent = btn
+
+		btn.Activated:Connect(function()
+			if isExamActive then
+				return
+			end
+			AudioController.playSfx("ui_click")
+			ReportUI.close()
+			BookReaderUI.close()
+			PosterViewerUI.close()
+			action.onClick()
+		end)
+	end
+end
+
+buildBatchV4HudBar()
+
+-- Reactive pooled Highlight controller (max 2 Highlight instances total)
+local MAX_POOLED_HIGHLIGHTS = 2
+local HIGHLIGHT_TAGS: { { tag: string, color: Color3 } } = {
+	{ tag = "CimponQuestTarget", color = SchoolPalette.UIv4.GoldTrophy },
+	{ tag = "CimponDialogNpc", color = SchoolPalette.UIv4.PrimaryTeal },
+	{ tag = "CimponInteractive", color = SchoolPalette.UIv4.PrimaryIndigo },
+}
+
+local highlightPool: { Highlight } = {}
+for i = 1, MAX_POOLED_HIGHLIGHTS do
+	local hl = Instance.new("Highlight")
+	hl.Name = "CimponPoolHighlight" .. tostring(i)
+	hl.FillTransparency = 0.85
+	hl.OutlineTransparency = 0.15
+	hl.Enabled = false
+	hl.Adornee = nil
+	hl.Parent = Workspace
+	table.insert(highlightPool, hl)
+end
+
+local promptHighlights: { [ProximityPrompt]: Highlight } = {}
+local activeHighlightOrder: { ProximityPrompt } = {}
+
+local function resolveHighlightTarget(prompt: ProximityPrompt): (Instance?, Color3?)
+	local parent = prompt.Parent
+	if not parent then
+		return nil, nil
+	end
+	local candidate: Instance? = parent
+	if parent:IsA("BasePart") and parent.Parent and parent.Parent:IsA("Model") then
+		candidate = parent.Parent
+	end
+	for _, entry in ipairs(HIGHLIGHT_TAGS) do
+		if CollectionService:HasTag(parent, entry.tag) then
+			return parent, entry.color
+		end
+		if candidate and candidate ~= parent and CollectionService:HasTag(candidate, entry.tag) then
+			return candidate, entry.color
+		end
+	end
+	return nil, nil
+end
+
+local function detachHighlight(prompt: ProximityPrompt): ()
+	local hl = promptHighlights[prompt]
+	if not hl then
+		return
+	end
+	promptHighlights[prompt] = nil
+	hl.Enabled = false
+	hl.Adornee = nil
+	for i = #activeHighlightOrder, 1, -1 do
+		if activeHighlightOrder[i] == prompt then
+			table.remove(activeHighlightOrder, i)
+		end
+	end
+end
+
+local function attachHighlight(prompt: ProximityPrompt): ()
+	local adornee, color = resolveHighlightTarget(prompt)
+	if not adornee or not color then
+		return
+	end
+
+	local existing = promptHighlights[prompt]
+	if existing then
+		existing.Adornee = adornee
+		existing.FillColor = color
+		existing.OutlineColor = color
+		existing.Enabled = true
+		return
+	end
+
+	local chosen: Highlight? = nil
+	for _, hl in ipairs(highlightPool) do
+		if hl.Adornee == nil then
+			chosen = hl
+			break
+		end
+	end
+	if not chosen then
+		local oldest = table.remove(activeHighlightOrder, 1)
+		if oldest then
+			chosen = promptHighlights[oldest]
+			promptHighlights[oldest] = nil
+		end
+	end
+	if not chosen then
+		chosen = highlightPool[1]
+	end
+
+	chosen.Adornee = adornee
+	chosen.FillColor = color
+	chosen.OutlineColor = color
+	chosen.Enabled = true
+	promptHighlights[prompt] = chosen
+	table.insert(activeHighlightOrder, prompt)
+end
+
+ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
+	attachHighlight(prompt)
+end)
+
+ProximityPromptService.PromptHidden:Connect(function(prompt: ProximityPrompt)
+	detachHighlight(prompt)
+end)
+
 BookReaderUI.setOnClose(function()
 	if not isExamActive then
 		ReportUI.setHudVisible(true)
@@ -343,6 +657,43 @@ end)
 ProximityPromptService.PromptTriggered:Connect(
 	function(prompt: ProximityPrompt, triggerPlayer: Player)
 		if triggerPlayer ~= player then
+			return
+		end
+
+		if prompt.Name == "DialogPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("dialog_blip")
+				ReportUI.close()
+				BookReaderUI.close()
+				PosterViewerUI.close()
+				local npcAttr = prompt:GetAttribute("NpcId")
+				local npcId = if type(npcAttr) == "string" and npcAttr ~= "" then npcAttr else nil
+				if npcId ~= nil then
+					openOptionalModule(dialogUI, npcId)
+				end
+			end
+			return
+		end
+
+		if prompt.Name == "LockerPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				BookReaderUI.close()
+				PosterViewerUI.close()
+				openOptionalModule(lockerUI)
+			end
+			return
+		end
+
+		if prompt.Name == "TournamentBoardPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				ReportUI.close()
+				BookReaderUI.close()
+				PosterViewerUI.close()
+				openOptionalModule(tournamentUI)
+			end
 			return
 		end
 

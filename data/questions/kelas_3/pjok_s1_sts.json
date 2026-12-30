@@ -20,6 +20,7 @@
     {
       "id": "k3_pjok_s1_sts_001",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "easy",
       "prompt": "Gerakan berpindah tempat dari satu titik ke titik lain disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_pjok_s1_sts_002",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "medium",
       "prompt": "Contoh gerak lokomotor yang menggunakan tolakan satu kaki adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_pjok_s1_sts_003",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "medium",
       "prompt": "Saat melakukan gerakan berlari, sikap badan yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_pjok_s1_sts_004",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "hard",
       "prompt": "Saat mendarat dari lompatan, kedua lutut sebaiknya sedikit ditekuk dengan tujuan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_pjok_s1_sts_005",
       "topic": "Gerak Dasar Non-lokomotor",
+      "difficulty": "easy",
       "prompt": "Gerakan yang dilakukan di tempat tanpa berpindah posisi disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_pjok_s1_sts_006",
       "topic": "Gerak Dasar Non-lokomotor",
+      "difficulty": "medium",
       "prompt": "Tujuan utama melakukan gerakan pemanasan sebelum berolahraga adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_pjok_s1_sts_007",
       "topic": "Gerak Dasar Non-lokomotor",
+      "difficulty": "medium",
       "prompt": "Gerakan memutar kedua lengan ke depan dan ke belakang melatih kelenturan sendi ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_pjok_s1_sts_008",
       "topic": "Gerak Dasar Non-lokomotor",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berolahraga berat, kita sebaiknya melakukan gerakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_pjok_s1_sts_009",
       "topic": "Gerak Dasar Manipulatif",
+      "difficulty": "easy",
       "prompt": "Gerakan melempar, menangkap, dan menendang bola termasuk gerak dasar ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_pjok_s1_sts_010",
       "topic": "Gerak Dasar Manipulatif",
+      "difficulty": "medium",
       "prompt": "Saat menangkap bola yang melambung tinggi, pandangan mata harus tertuju ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_pjok_s1_sts_011",
       "topic": "Gerak Dasar Manipulatif",
+      "difficulty": "medium",
       "prompt": "Permainan sepak bola menggunakan gerakan dasar utama berupa ... bola.",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_pjok_s1_sts_012",
       "topic": "Permainan Tradisional",
+      "difficulty": "medium",
       "prompt": "Permainan lompat tali menggunakan karet yang dirangkai panjang dapat melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_pjok_s1_sts_013",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Berdiri dengan satu kaki sambil merentangkan kedua tangan ke samping melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_pjok_s1_sts_014",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Untuk menjaga tubuh tetap bugar dan sehat, kita sebaiknya berolahraga secara ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_pjok_s1_sts_015",
       "topic": "Kesehatan dan Kebersihan",
+      "difficulty": "medium",
       "prompt": "Istirahat yang paling baik untuk memulihkan tenaga setelah beraktivitas seharian adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_pjok_s1_sts_016",
       "topic": "Kesehatan dan Kebersihan",
+      "difficulty": "medium",
       "prompt": "Contoh makanan sehat yang kaya akan vitamin untuk menjaga daya tahan tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_pjok_s1_sts_017",
       "topic": "Kesehatan dan Kebersihan",
+      "difficulty": "hard",
       "prompt": "Pakaian yang paling tepat dipakai saat mengikuti pelajaran olahraga di lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_pjok_s1_sts_018",
       "topic": "Sportivitas Permainan",
+      "difficulty": "medium",
       "prompt": "Saat timmu kalah dalam pertandingan kasti di sekolah, sikap sportif yang harus ditunjukkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_pjok_s1_sts_019",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "medium",
       "prompt": "Berjalan mengikuti garis lurus di halaman sekolah dapat melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_pjok_s1_sts_020",
       "topic": "Gerak Dasar Manipulatif",
+      "difficulty": "easy",
       "prompt": "Gerakan memantulkan bola ke lantai berulang kali sambil berjalan dilakukan pada permainan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_pjok_s1_sts_021",
       "topic": "Kesehatan dan Kebersihan",
+      "difficulty": "medium",
       "prompt": "Mencuci tangan menggunakan sabun dan air mengalir sebaiknya dilakukan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_pjok_s1_sts_022",
       "topic": "Gerak Dasar Non-lokomotor",
+      "difficulty": "easy",
       "prompt": "Posisi awal gerakan menekuk badan ke depan adalah berdiri tegak dengan kedua kaki ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_pjok_s1_sts_023",
       "topic": "Permainan Tradisional",
+      "difficulty": "medium",
       "prompt": "Dalam permainan gobak sodor (galasin), hal utama yang dibutuhkan tim penyerang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_pjok_s1_sts_024",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Saat berolahraga di bawah terik matahari, kita sebaiknya minum ... agar tidak dehidrasi.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_pjok_s1_sts_025",
       "topic": "Gerak Dasar Lokomotor",
+      "difficulty": "easy",
       "prompt": "Berlari berbelok-belok melewati rintangan kun (cone) disebut lari ...",
       "image_ref": null,
       "image_alt": null,

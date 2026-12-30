@@ -20,6 +20,7 @@
     {
       "id": "k4_bjw_s2_sas_001",
       "topic": "Tembang Macapat",
+      "difficulty": "medium",
       "prompt": "Cacahe larik utawa baris saben sapada (sabait) ing tembang macapat diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bjw_s2_sas_002",
       "topic": "Tembang Macapat",
+      "difficulty": "easy",
       "prompt": "Cacahe wanda (suku kata) saben sagatra diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bjw_s2_sas_003",
       "topic": "Tembang Macapat",
+      "difficulty": "medium",
       "prompt": "Tibane swara vokal (a, i, u, e, o) ing pungkasaning gatra tembang macapat diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bjw_s2_sas_004",
       "topic": "Tembang Pocung",
+      "difficulty": "medium",
       "prompt": "Tembang macapat Pocung nduweni guru gatra cacahe ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bjw_s2_sas_005",
       "topic": "Tembang Pocung",
+      "difficulty": "medium",
       "prompt": "Wateke tembang Pocung lumrahe yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bjw_s2_sas_006",
       "topic": "Wayang Punakawan",
+      "difficulty": "medium",
       "prompt": "Paraga wayang Punakawan iku cacahe ana papat, yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bjw_s2_sas_007",
       "topic": "Wayang Pandhawa",
+      "difficulty": "easy",
       "prompt": "Pandhawa Lima iku sedulur cacah lima. Sing paling mbarep (tuwa dhewe) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bjw_s2_sas_008",
       "topic": "Wayang Pandhawa",
+      "difficulty": "medium",
       "prompt": "Satriya Pandhawa sing awake gedhe dhuwur, gagah prakosa, lan duwe gaman kuku Pancanaka yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bjw_s2_sas_009",
       "topic": "Wayang",
+      "difficulty": "easy",
       "prompt": "Wong sing nduweni pagawean nglakokake lan nyritakake wayang kulit diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bjw_s2_sas_010",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Sandhangan swara 'suku' ing aksara Jawa dienggo ngowahi swara vokal dadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bjw_s2_sas_011",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Sandhangan panyigeg wanda 'layar' ing aksara Jawa menehi tambahan swara mati ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bjw_s2_sas_012",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Yen aksara Jawa 'pa' diwenehi sandhangan 'wulu' banjur disandhing 'sa' diwenehi 'layar', wacane yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bjw_s2_sas_013",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Sandhangan ing aksara Jawa sing dienggo mateni swara vokal aksara ing pungkasaning tembung diarani ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bjw_s2_sas_014",
       "topic": "Aksara Jawa Deskriptif",
+      "difficulty": "hard",
       "prompt": "Urutan larik kapapat (pungkasan) ing aksara Jawa carakan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bjw_s2_sas_015",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Bapak lagi ... kopi ing teras. Tembung krama inggil sing trep kanggo ngisi ceceg-ceceg yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bjw_s2_sas_016",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Ibu ... pasar nitih sepedha motor. Tembung krama inggil saka 'lunga' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bjw_s2_sas_017",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Tembung 'mripat' ing basa krama inggile yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bjw_s2_sas_018",
       "topic": "Paribasan",
+      "difficulty": "hard",
       "prompt": "Paribasan 'Rukun agawe santosa, crah agawe bubrah' nduweni teges ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bjw_s2_sas_019",
       "topic": "Cangkriman",
+      "difficulty": "easy",
       "prompt": "Cangkriman: 'Pitik walik saba kebon.' Batangane (jawabane) yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bjw_s2_sas_020",
       "topic": "Mulok DIY",
+      "difficulty": "easy",
       "prompt": "Papan bersejarah ing Bantul sing dadi kompleks makam raja-raja Mataram Islam yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bjw_s2_sas_021",
       "topic": "Mulok DIY",
+      "difficulty": "medium",
       "prompt": "Tarian tradisional saka DIY sing nggambarake ketangkasan prajurit kanthi numpak jaran kepang yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bjw_s2_sas_022",
       "topic": "Tembung Dasanama",
+      "difficulty": "easy",
       "prompt": "Tembung 'banyu' nduweni dasanama (sinonim) ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bjw_s2_sas_023",
       "topic": "Tembung Dasanama",
+      "difficulty": "easy",
       "prompt": "Tembung 'srengenge' tegese padha karo ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bjw_s2_sas_024",
       "topic": "Crita Wayang",
+      "difficulty": "medium",
       "prompt": "Amanat sing bisa dituladhani saka sipate Punakawan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bjw_s2_sas_025",
       "topic": "Teks Deskripsi",
+      "difficulty": "medium",
       "prompt": "Karangan sing nggambarake sawijining papan utawa barang kanthi rinci supaya sing maca kaya-kaya weruh dhewe diarani karangan ...",
       "image_ref": null,
       "image_alt": null,

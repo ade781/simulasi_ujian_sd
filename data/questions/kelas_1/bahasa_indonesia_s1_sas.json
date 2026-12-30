@@ -20,6 +20,7 @@
     {
       "id": "k1_bind_s1_sas_001",
       "topic": "Suku Kata la-li-lu-le-lo",
+      "difficulty": "medium",
       "prompt": "Nama benda yang diawali suku kata 'la-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bind_s1_sas_002",
       "topic": "Suku Kata ka-ki-ku-ke-ko",
+      "difficulty": "medium",
       "prompt": "Hewan berkaki empat yang sering berlari cepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_bind_s1_sas_003",
       "topic": "Suku Kata ma-mi-mu-me-mo",
+      "difficulty": "medium",
       "prompt": "Kata berikut yang diawali suku kata 'me-' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bind_s1_sas_004",
       "topic": "Gerakan Hewan",
+      "difficulty": "easy",
       "prompt": "Burung bergerak di udara dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bind_s1_sas_005",
       "topic": "Gerakan Hewan",
+      "difficulty": "medium",
       "prompt": "Kelinci dan katak berpindah tempat dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_bind_s1_sas_006",
       "topic": "Gerakan Hewan",
+      "difficulty": "easy",
       "prompt": "Ikan bergerak di dalam air dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_bind_s1_sas_007",
       "topic": "Suku Kata ma-mi-mu-me-mo",
+      "difficulty": "medium",
       "prompt": "Saat haus, kita mengambil segelas air untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_bind_s1_sas_008",
       "topic": "Kuman dan Kebersihan",
+      "difficulty": "easy",
       "prompt": "Mengapa kita harus mencuci tangan memakai sabun?",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_bind_s1_sas_009",
       "topic": "Kuman dan Kebersihan",
+      "difficulty": "hard",
       "prompt": "Saat bersin di dekat teman, sebaiknya kita menutup mulut dan hidung dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bind_s1_sas_010",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "easy",
       "prompt": "Bacalah: 'Dito pilek. Hidung Dito berair.' Apa yang dialami Dito?",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_bind_s1_sas_011",
       "topic": "Kata Benda",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk makanan sehat?",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_bind_s1_sas_012",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Kalimat yang menggunakan huruf kapital dengan benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bind_s1_sas_013",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "Kalimat 'Di mana rumahmu' seharusnya diakhiri tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_bind_s1_sas_014",
       "topic": "Suku Kata Awal",
+      "difficulty": "medium",
       "prompt": "Kata 'kaki' jika dipisah menjadi suku kata adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bind_s1_sas_015",
       "topic": "Suku Kata Awal",
+      "difficulty": "medium",
       "prompt": "Suku kata yang tepat untuk melengkapi '...-la' agar menjadi nama mainan bulat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_bind_s1_sas_016",
       "topic": "Mengeja Kata",
+      "difficulty": "easy",
       "prompt": "Huruf m - a - n - g - g - a dibaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bind_s1_sas_017",
       "topic": "Kalimat Santun",
+      "difficulty": "easy",
       "prompt": "Saat teman memberikan hadiah ulang tahun, kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bind_s1_sas_018",
       "topic": "Kalimat Santun",
+      "difficulty": "hard",
       "prompt": "Jika ingin lewat di depan orang tua yang sedang duduk, sebaiknya kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_bind_s1_sas_019",
       "topic": "Memahami Bacaan Pendek",
+      "difficulty": "medium",
       "prompt": "Bacalah: 'Rani membawa payung karena langit mendung.' Mengapa Rani membawa payung?",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_bind_s1_sas_020",
       "topic": "Suku Kata la-li-lu-le-lo",
+      "difficulty": "easy",
       "prompt": "Binatang kecil yang sering berjalan di tanah dan suka gula adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_bind_s1_sas_021",
       "topic": "Huruf Vokal",
+      "difficulty": "easy",
       "prompt": "Banyak huruf vokal pada kata 'sekolah' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bind_s1_sas_022",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'besar' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bind_s1_sas_023",
       "topic": "Lawan Kata",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'bersih' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bind_s1_sas_024",
       "topic": "Mengenal Diri",
+      "difficulty": "medium",
       "prompt": "Saat berkenalan dengan teman baru, hal pertama yang kita sebutkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bind_s1_sas_025",
       "topic": "Membaca Kata",
+      "difficulty": "easy",
       "prompt": "Benda yang digunakan untuk menulis di buku tulis adalah ...",
       "image_ref": null,
       "image_alt": null,

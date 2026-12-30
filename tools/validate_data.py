@@ -31,6 +31,7 @@ ALLOWED_SUBJECTS = frozenset(
 )
 ALLOWED_SEMESTERS = frozenset({1, 2})
 ALLOWED_EXAM_TYPES = frozenset({"sts", "sas", "aspd_tka"})
+ALLOWED_DIFFICULTIES = frozenset({"easy", "medium", "hard"})
 EXPECTED_GRADES = frozenset(range(1, 7))
 OVERLAP_TOLERANCE_M = 0.15
 LOCKED_STUDS_PER_METER = 4.25
@@ -409,7 +410,10 @@ def validate_mode_config(
 
 
 def validate_question_file(
-    path: Path, global_ids: dict[str, str], min_questions: int = 0
+    path: Path,
+    global_ids: dict[str, str],
+    min_questions: int = 0,
+    check_v4: bool = False,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -518,6 +522,24 @@ def validate_question_file(
 
         if not isinstance(q.get("shuffle_options"), bool):
             errors.append(f"{qctx}: shuffle_options must be a boolean")
+
+        difficulty = q.get("difficulty")
+        if difficulty is not None:
+            if not isinstance(difficulty, str) or difficulty not in ALLOWED_DIFFICULTIES:
+                errors.append(
+                    f"{qctx}: difficulty '{difficulty}' not in {sorted(ALLOWED_DIFFICULTIES)}"
+                )
+        elif check_v4:
+            warnings.append(f"{qctx}: missing 'difficulty' (--check-v4)")
+
+        if check_v4:
+            explanation = q.get("explanation")
+            if isinstance(explanation, str):
+                exp_len = len(explanation.strip())
+                if 0 < exp_len < 30:
+                    warnings.append(
+                        f"{qctx}: explanation length ({exp_len}) < 30 (--check-v4)"
+                    )
 
     return errors, warnings, meta
 
@@ -638,6 +660,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Print a subject/grade coverage table and [ESTIMATED] map zone count.",
     )
+    parser.add_argument(
+        "--check-v4",
+        action="store_true",
+        help="Warn if questions are missing 'difficulty' or have explanations shorter than 30 chars.",
+    )
     args = parser.parse_args(argv)
 
     if args.min_questions < 0:
@@ -687,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
         summary_rows.append(("data/questions/**/*.json", "0 files found", 0, 0))
     for qpath in q_files:
         errs, warns, meta = validate_question_file(
-            qpath, global_ids, min_questions=args.min_questions
+            qpath, global_ids, min_questions=args.min_questions, check_v4=args.check_v4
         )
         question_metas.append(meta)
         all_errors.extend(errs)

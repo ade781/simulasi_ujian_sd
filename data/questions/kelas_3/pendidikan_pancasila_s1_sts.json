@@ -20,6 +20,7 @@
     {
       "id": "k3_ppkn_s1_sts_001",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Salah satu informasi yang biasanya tercantum dalam identitas diri seseorang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ppkn_s1_sts_002",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Teman barumu berasal dari daerah yang berbeda bahasa denganmu. Sikapmu yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ppkn_s1_sts_003",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Keberagaman suku bangsa, agama, dan budaya di Indonesia merupakan anugerah yang harus kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ppkn_s1_sts_004",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Alamat sekolahmu berada di wilayah Kabupaten Bantul. Kepala pemerintahan di tingkat kabupaten adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ppkn_s1_sts_005",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Wilayah terkecil di lingkungan tempat tinggal yang dipimpin oleh ketua RT adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ppkn_s1_sts_006",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Denah tempat tinggal dibuat dengan tujuan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ppkn_s1_sts_007",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Ketika berjalan bersama keluarga melewati rumah tetangga di dusun, sikap sopan yang kita lakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ppkn_s1_sts_008",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Rumah Joglo dan pakaian kebaya adat Jawa merupakan contoh keberagaman budaya dari daerah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ppkn_s1_sts_009",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Semboyan bangsa Indonesia yang artinya berbeda-beda tetapi tetap satu jua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ppkn_s1_sts_010",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "easy",
       "prompt": "Aturan yang dibuat di sekolah wajib dipatuhi oleh ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ppkn_s1_sts_011",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh kewajiban siswa di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ppkn_s1_sts_012",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Sesuatu yang seharusnya kita terima setelah melaksanakan kewajiban disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ppkn_s1_sts_013",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "hard",
       "prompt": "Jika kita datang terlambat ke sekolah, sikap bertanggung jawab yang harus dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ppkn_s1_sts_014",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "hard",
       "prompt": "Manfaat utama mematuhi rambu dan aturan lalu lintas di jalan raya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ppkn_s1_sts_015",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Di rumah, hak seorang anak yang harus dipenuhi oleh orang tua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ppkn_s1_sts_016",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Pelaksanaan hak dan kewajiban dalam kehidupan sehari-hari sebaiknya dilakukan secara ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ppkn_s1_sts_017",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Contoh sikap mematuhi aturan di ruang perpustakaan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ppkn_s1_sts_018",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "medium",
       "prompt": "Aturan tidak tertulis yang berlaku dan dihormati oleh masyarakat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ppkn_s1_sts_019",
       "topic": "Kerja Sama dan Musyawarah",
+      "difficulty": "medium",
       "prompt": "Kegiatan membersihkan selokan dan jalan kampung bersama-sama warga disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ppkn_s1_sts_020",
       "topic": "Kerja Sama dan Musyawarah",
+      "difficulty": "medium",
       "prompt": "Saat kelas bermusyawarah memilih ketua kelas, sikapmu yang tepat jika usulmu tidak terpilih adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ppkn_s1_sts_021",
       "topic": "Kerja Sama dan Musyawarah",
+      "difficulty": "easy",
       "prompt": "Keuntungan mengerjakan tugas kelompok secara bersama-sama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ppkn_s1_sts_022",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ppkn_s1_sts_023",
       "topic": "Kerja Sama dan Musyawarah",
+      "difficulty": "easy",
       "prompt": "Sila keempat Pancasila dilambangkan dengan gambar ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ppkn_s1_sts_024",
       "topic": "Aturan di Sekolah dan Masyarakat",
+      "difficulty": "easy",
       "prompt": "Contoh perbuatan jujur saat berada di kantin sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ppkn_s1_sts_025",
       "topic": "Identitas Diri dan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Ketika ada tetangga di sekitar rumah yang terkena musibah, sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,

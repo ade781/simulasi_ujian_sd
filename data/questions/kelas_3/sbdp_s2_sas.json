@@ -20,6 +20,7 @@
     {
       "id": "k3_sbdp_s2_sas_001",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Karya seni rupa yang memiliki panjang, lebar, dan tinggi sehingga dapat dilihat dari berbagai arah disebut karya ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_sbdp_s2_sas_002",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "easy",
       "prompt": "Campuran warna merah dan biru menghasilkan warna sekunder ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_sbdp_s2_sas_003",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Permukaan suatu benda saat diraba dapat terasa halus atau kasar. Sifat permukaan tersebut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_sbdp_s2_sas_004",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Teknik mencetak dengan memanfaatkan potongan pelepah pisang atau buah belimbing disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_sbdp_s2_sas_005",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Motif gambar dekoratif yang menggunakan bentuk segitiga, lingkaran, dan persegi disebut motif ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_sbdp_s2_sas_006",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Salah satu contoh karya seni rupa khas daerah Yogyakarta yang menggunakan lilin malam untuk membuat motif pada kain adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_sbdp_s2_sas_007",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Alat musik angklung yang berasal dari Jawa Barat dimainkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_sbdp_s2_sas_008",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Kuat dan lembutnya suara saat menyanyikan sebuah lagu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_sbdp_s2_sas_009",
       "topic": "Seni Musik",
+      "difficulty": "medium",
       "prompt": "Birama 3/4 artinya dalam setiap satu birama terdapat ... ketukan.",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_sbdp_s2_sas_010",
       "topic": "Seni Musik",
+      "difficulty": "medium",
       "prompt": "Alat musik yang berfungsi memainkan rangkaian nada atau melodi utama disebut alat musik ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_sbdp_s2_sas_011",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Lagu daerah 'Suwe Ora Jamu' memiliki suasana yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_sbdp_s2_sas_012",
       "topic": "Seni Musik",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang termasuk kelompok alat musik ritmis adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_sbdp_s2_sas_013",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Benda yang digunakan penari untuk mendukung cerita atau keindahan gerak tari disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_sbdp_s2_sas_014",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Tari Saman dari Aceh terkenal dengan gerakan tangan yang cepat dan posisi penari ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_sbdp_s2_sas_015",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Formasi garis yang dibentuk penari saat berpindah tempat di atas panggung disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_sbdp_s2_sas_016",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Saat menirukan gerakan pohon tertiup angin sepoi-sepoi, gerak tubuh yang dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_sbdp_s2_sas_017",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Karya seni rupa yang dibuat dengan menyusun potongan kecil keramik, kaca, atau kertas warna di atas bidang datar disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_sbdp_s2_sas_018",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Kegiatan menyilangkan helaian pita, kertas, atau bambu secara teratur untuk membuat tikar atau ketupat disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_sbdp_s2_sas_019",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "medium",
       "prompt": "Memanfaatkan botol plastik bekas menjadi pot tanaman hias adalah contoh karya dari barang ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_sbdp_s2_sas_020",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "hard",
       "prompt": "Teknik membuat boneka kecil atau mainan dengan cara menggabungkan potongan kertas memakai lem dan gunting disebut teknik ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_sbdp_s2_sas_021",
       "topic": "Seni Musik",
+      "difficulty": "hard",
       "prompt": "Saat bernyanyi bersama di dalam kelompok (paduan suara), kita harus menjaga agar suara ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_sbdp_s2_sas_022",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "hard",
       "prompt": "Plastisin dan tanah liat sangat mudah dibentuk menjadi patung hewan karena memiliki sifat ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_sbdp_s2_sas_023",
       "topic": "Seni Tari",
+      "difficulty": "medium",
       "prompt": "Tari tradisional yang berasal dari daerah Bali dan sering ditampilkan untuk menyambut tamu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_sbdp_s2_sas_024",
       "topic": "Prakarya dan Keterampilan",
+      "difficulty": "hard",
       "prompt": "Setelah selesai membuat prakarya menggunting kertas di kelas, sikap yang bertanggung jawab adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_sbdp_s2_sas_025",
       "topic": "Seni Rupa dan Karya 3D",
+      "difficulty": "medium",
       "prompt": "Agar warna pada gambar terlihat lebih terang, kita dapat mencampurnya dengan warna ...",
       "image_ref": null,
       "image_alt": null,

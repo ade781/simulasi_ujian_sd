@@ -20,6 +20,7 @@
     {
       "id": "k1_mtk_s2_sas_001",
       "topic": "Bilangan sampai 100",
+      "difficulty": "easy",
       "prompt": "Bilangan yang terletak tepat sesudah 69 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -31,12 +32,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "Sesudah 69 adalah 70.",
+      "explanation": "Jika kita menghitung maju satu langkah dari 69, bilangan berikutnya tepat sesudah 69 adalah 70.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s2_sas_002",
       "topic": "Nama Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan untuk 84 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_mtk_s2_sas_003",
       "topic": "Lambang Bilangan",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan 'sembilan puluh enam' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_mtk_s2_sas_004",
       "topic": "Nilai Tempat",
+      "difficulty": "hard",
       "prompt": "Pada bilangan 75, angka 7 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_mtk_s2_sas_005",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Bilangan berikut yang lebih besar dari 58 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_mtk_s2_sas_006",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 65, 55, 75, 45 dari yang terbesar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_mtk_s2_sas_007",
       "topic": "Penjumlahan Puluhan",
+      "difficulty": "hard",
       "prompt": "Hasil dari 30 + 40 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_mtk_s2_sas_008",
       "topic": "Pengurangan Puluhan",
+      "difficulty": "hard",
       "prompt": "Hasil dari 80 - 30 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_mtk_s2_sas_009",
       "topic": "Penjumlahan Dua Angka",
+      "difficulty": "hard",
       "prompt": "Hasil dari 42 + 23 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_mtk_s2_sas_010",
       "topic": "Pengurangan Dua Angka",
+      "difficulty": "medium",
       "prompt": "Hasil dari 57 - 24 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_mtk_s2_sas_011",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Di taman ada 31 bunga merah dan 15 bunga kuning. Berapa jumlah seluruh bunga?",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_mtk_s2_sas_012",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Pak Tani memanen 48 buah salak. Sebanyak 12 buah diberikan kepada tetangga. Sisa salak Pak Tani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -218,12 +230,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "48 - 12 = 36 buah salak.",
+      "explanation": "Salak yang diberikan berkurang, jadi 48 - 12 = 36. Sisa salak Pak Tani adalah 36 buah.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s2_sas_013",
       "topic": "Pengukuran Berat",
+      "difficulty": "easy",
       "prompt": "Antara semangka dan sebutir telur, benda yang lebih berat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_mtk_s2_sas_014",
       "topic": "Pengukuran Berat",
+      "difficulty": "hard",
       "prompt": "Berat 1 buku sama dengan 4 kelereng. Berat 1 tas sama dengan 10 kelereng. Benda yang lebih ringan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_mtk_s2_sas_015",
       "topic": "Pengukuran Waktu",
+      "difficulty": "medium",
       "prompt": "Jarum pendek di angka 7 dan jarum panjang di angka 12 menunjukkan pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_mtk_s2_sas_016",
       "topic": "Pengukuran Waktu",
+      "difficulty": "easy",
       "prompt": "Hari sesudah hari Rabu adalah hari ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_mtk_s2_sas_017",
       "topic": "Pengukuran Waktu",
+      "difficulty": "easy",
       "prompt": "Kegiatan yang biasanya dilakukan lebih lama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_mtk_s2_sas_018",
       "topic": "Mengenal Data",
+      "difficulty": "hard",
       "prompt": "Siti mencatat buah kesukaan teman: apel 5 anak, jeruk 8 anak, pisang 3 anak. Buah yang paling disukai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_mtk_s2_sas_019",
       "topic": "Mengenal Data",
+      "difficulty": "hard",
       "prompt": "Data mainan Budi: 4 mobil, 6 kelereng, 2 robot. Mainan Budi yang paling sedikit adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_mtk_s2_sas_020",
       "topic": "Mengenal Data",
+      "difficulty": "hard",
       "prompt": "Di kebun ada 3 ayam, 2 bebek, dan 4 kelinci. Jumlah seluruh hewan di kebun adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -354,12 +374,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "3 + 2 + 4 = 9 ekor hewan.",
+      "explanation": "Kita jumlahkan semua hewan di kebun: 3 + 2 = 5, lalu 5 + 4 = 9 ekor hewan seluruhnya.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_mtk_s2_sas_021",
       "topic": "Pola Bilangan",
+      "difficulty": "hard",
       "prompt": "Perhatikan pola: 10, 20, 30, ... Bilangan selanjutnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_mtk_s2_sas_022",
       "topic": "Bilangan sampai 100",
+      "difficulty": "medium",
       "prompt": "Bilangan yang terletak tepat sebelum 100 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_mtk_s2_sas_023",
       "topic": "Bangun Datar",
+      "difficulty": "medium",
       "prompt": "Bangun datar yang tidak memiliki sudut sama sekali adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_mtk_s2_sas_024",
       "topic": "Pengukuran Waktu",
+      "difficulty": "easy",
       "prompt": "Dalam satu minggu terdapat ... hari.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_mtk_s2_sas_025",
       "topic": "Penjumlahan Dua Angka",
+      "difficulty": "hard",
       "prompt": "Hasil dari 35 + 14 adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k1_ppkn_s1_sas_001",
       "topic": "Identitas Diri",
+      "difficulty": "medium",
       "prompt": "Saat memperkenalkan diri di depan kelas, kita menyebutkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ppkn_s1_sas_002",
       "topic": "Menghargai Perbedaan",
+      "difficulty": "hard",
       "prompt": "Setiap teman di kelas memiliki ciri fisik dan hobi yang berbeda. Sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ppkn_s1_sas_003",
       "topic": "Keberagaman Agama",
+      "difficulty": "medium",
       "prompt": "Ketika teman sedang beribadah sesuai agamanya, kita harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ppkn_s1_sas_004",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Sebelum pergi bermain ke rumah teman, kita wajib ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ppkn_s1_sas_005",
       "topic": "Aturan di Rumah",
+      "difficulty": "hard",
       "prompt": "Saat bangun tidur di pagi hari, hal baik yang dapat kita lakukan sendiri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ppkn_s1_sas_006",
       "topic": "Aturan di Sekolah",
+      "difficulty": "hard",
       "prompt": "Sebelum masuk ke dalam ruang kelas setelah istirahat, sebaiknya kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ppkn_s1_sas_007",
       "topic": "Aturan di Sekolah",
+      "difficulty": "hard",
       "prompt": "Jika ingin bertanya atau menjawab pertanyaan guru di kelas, sebaiknya kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ppkn_s1_sas_008",
       "topic": "Aturan Bermain",
+      "difficulty": "hard",
       "prompt": "Jika tidak mematuhi aturan saat bermain bersama, akibatnya bisa ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ppkn_s1_sas_009",
       "topic": "Sila Pertama Pancasila",
+      "difficulty": "medium",
       "prompt": "Bunyi sila pertama Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ppkn_s1_sas_010",
       "topic": "Sila Ketiga Pancasila",
+      "difficulty": "medium",
       "prompt": "Contoh sikap yang sesuai dengan sila ketiga Pancasila di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ppkn_s1_sas_011",
       "topic": "Hak dan Kewajiban",
+      "difficulty": "medium",
       "prompt": "Tugas utama seorang siswa di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ppkn_s1_sas_012",
       "topic": "Piket Kelas",
+      "difficulty": "hard",
       "prompt": "Manfaat melaksanakan piket kelas bersama-sama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ppkn_s1_sas_013",
       "topic": "Simbol Pancasila",
+      "difficulty": "medium",
       "prompt": "Perisai berisi lima simbol Pancasila terletak di bagian ... burung Garuda.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ppkn_s1_sas_014",
       "topic": "Simbol Pancasila",
+      "difficulty": "medium",
       "prompt": "Warna dasar di belakang simbol bintang pada perisai Garuda Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ppkn_s1_sas_015",
       "topic": "Sopan Santun",
+      "difficulty": "hard",
       "prompt": "Ketika bertemu Bapak atau Ibu Guru di jalan, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ppkn_s1_sas_016",
       "topic": "Aturan Makan",
+      "difficulty": "medium",
       "prompt": "Saat sedang makan bersama keluarga, sikap yang sopan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ppkn_s1_sas_017",
       "topic": "Kebersihan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Sampah bungkus makanan ringan yang kita pegang harus dibuang ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ppkn_s1_sas_018",
       "topic": "Sila Kelima Pancasila",
+      "difficulty": "medium",
       "prompt": "Sikap hidup hemat dengan menyisihkan sebagian uang saku dilakukan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ppkn_s1_sas_019",
       "topic": "Keberagaman Daerah",
+      "difficulty": "medium",
       "prompt": "Bahasa daerah yang biasa digunakan masyarakat di Kabupaten Bantul, DIY adalah bahasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ppkn_s1_sas_020",
       "topic": "Sikap Jujur",
+      "difficulty": "hard",
       "prompt": "Jika kita menemukan pensil teman yang jatuh di kelas, sikap jujur yang harus dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ppkn_s1_sas_021",
       "topic": "Penerapan Sila ke-2",
+      "difficulty": "medium",
       "prompt": "Teman kita lupa membawa penghapus. Sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ppkn_s1_sas_022",
       "topic": "Lagu Kebangsaan",
+      "difficulty": "medium",
       "prompt": "Pencipta lagu kebangsaan 'Indonesia Raya' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ppkn_s1_sas_023",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Setelah selesai menggunakan kamar mandi, keran air harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ppkn_s1_sas_024",
       "topic": "Keluarga",
+      "difficulty": "medium",
       "prompt": "Orang yang melahirkan dan merawat kita dengan penuh kasih sayang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ppkn_s1_sas_025",
       "topic": "Aturan di Sekolah",
+      "difficulty": "medium",
       "prompt": "Saat bel masuk berbunyi, siswa sebaiknya segera ...",
       "image_ref": null,
       "image_alt": null,

@@ -1,0 +1,208 @@
+{
+  "books": [
+    {
+      "id": "budaya_sejarah_bantul",
+      "title": "Pesona Budaya & Sejarah Kabupaten Bantul",
+      "author": "Bu Sekar Ningrum",
+      "category": "Budaya & Daerah",
+      "shelf_category": "sejarah_budaya",
+      "grade_range": "Kelas 3–6",
+      "cover_key": "cover_batik_parang",
+      "accent_color": "#9A3412",
+      "illustration": "batik",
+      "summary": "Menjelajahi kekayaan sejarah dan budaya Kabupaten Bantul, mulai dari gerabah Kasongan, batik tulis Giriloyo, hingga pesona Pantai Parangtritis, Samas, dan kawasan Kretek.",
+      "pages": [
+        {
+          "title": "Bab 1: Mengenal Kabupaten Bantul",
+          "content": "Kabupaten Bantul terletak di bagian selatan Daerah Istimewa Yogyakarta. Wilayah ini terkenal dengan hamparan sawah subur, aliran sungai yang jernih, perbukitan hijau, dan garis pantai selatan yang memukau.\n\nTahukah kamu? Nama Bantul berasal dari kata \"bantala\" yang berarti tanah atau bumi, sekaligus menggambarkan semangat warga Bantul yang bersahaja dan cinta tanah air. Semboyan Kabupaten Bantul adalah \"Projo Tamansari\" yang bermakna daerah yang produktif, indah, bersih, serta penuh semangat gotong royong.\n\nDi balik suasana tenangnya, Bantul menyimpan banyak desa wisata dan pusat kerajinan yang sudah dikenal hingga luar negeri!"
+        },
+        {
+          "title": "Bab 2: Keajaiban Gerabah Kasongan",
+          "content": "Jika berkunjung ke Desa Bangunjiwo, Kecamatan Kasihan, kamu akan menemukan sentra kerajinan gerabah yang sangat terkenal, yaitu Kasongan. Di sepanjang jalan, berjejer guci tinggi, pot bunga, patung hias, hingga celengan tanah liat yang cantik.\n\nAwalnya, warga Kasongan hanya membuat peralatan dapur sederhana seperti kuali, anglo, dan kendi dari tanah liat. Berkat ketekunan dan kreativitas para perajin, gerabah Kasongan berkembang menjadi karya seni bernilai tinggi.\n\nProses membuatnya pun seru: tanah liat dibersihkan, dibentuk dengan tangan atau meja putar, dijemur di bawah matahari, dibakar di tungku, lalu diwarnai dengan halus. Belajar dari Kasongan, kesabaran dan kreativitas bisa mengubah tanah biasa menjadi kebanggaan daerah!"
+        },
+        {
+          "title": "Bab 3: Batik Tulis Giriloyo yang Penuh Sabar",
+          "content": "Di kawasan Imogiri, tepatnya di Dusun Giriloyo, banyak ibu-ibu dan pemuda yang ahli membatik tulis. Giriloyo dikenal sebagai salah satu kampung batik tulis terbesar di Yogyakarta yang masih menjaga motif klasik bernuansa cokelat sogan, putih gading, dan biru nila.\n\nSetiap goresan canting di atas kain mori dilakukan perlahan dengan tangan yang mantap. Satu lembar kain batik tulis bahkan bisa memakan waktu berminggu-minggu hingga berbulan-bulan sampai siap dipakai!\n\nSelain menjaga warisan leluhur, kegiatan membatik di Giriloyo juga mengajarkan anak-anak arti ketelitian, kerapian, dan rasa bangga terhadap karya tangan sendiri."
+        },
+        {
+          "title": "Bab 4: Pesisir Selatan: Parangtritis, Samas, dan Kretek",
+          "content": "Melangkah ke sisi selatan Bantul, kamu akan disambut suara deburan ombak Samudra Hindia di kawasan Kapanewon Kretek dan Sanden. Tiga tempat pesisir yang populer antara lain Pantai Parangtritis, Pantai Samas, serta kawasan muara dan jembatan Kretek.\n\n• Pantai Parangtritis terkenal dengan hamparan pasir hitam vulkanik, perbukitan batu kapur di sebelah timur, dan fenomena langka Gumuk Pasir Parangkusumo.\n• Pantai Samas dikenal dengan suara ombak yang gagah dan kawasan pelestarian penyu di sekitar pesisir.\n• Kawasan Kretek menjadi gerbang penting menuju pantai selatan, dikelilingi hamparan sawah hijau dan aliran Sungai Opak.\n\nPesan keselamatan penting: saat berwisata ke pantai selatan, selalu patuhi rambu larangan berenang terlalu jauh karena arus balik laut selatan sangat kuat, serta bawa pulang sampahmu agar pantai tetap bersih!"
+        },
+        {
+          "title": "Intisari & Ayo Kenali Daerahmu!",
+          "content": "Kabupaten Bantul adalah rumah yang kaya budaya, sejarah, dan alam:\n1. Semboyan Bantul: Projo Tamansari.\n2. Kasongan terkenal dengan kerajinan gerabah dari tanah liat.\n3. Giriloyo di Imogiri terkenal dengan batik tulis tradisional.\n4. Pesisir selatan meliputi Parangtritis, Samas, Gumuk Pasir, dan kawasan Kretek.\n\nTantangan Seru untukmu:\n• Coba tanyakan kepada orang tua atau simbah di rumah, kerajinan atau makanan khas Bantul apa yang paling mereka sukai!\n• Saat berkunjung ke tempat wisata daerah, praktikkan sopan santun dengan menyapa warga ramah (\"Nyuwun sewu\") dan membuang sampah pada tempatnya."
+        }
+      ]
+    },
+    {
+      "id": "dusun_cimpon_kretek",
+      "title": "Mengenal Dusun Cimpon & Lingkungan Sawah Kretek",
+      "author": "Pak Suryadi",
+      "category": "Lingkungan & Daerah",
+      "shelf_category": "sejarah_budaya",
+      "grade_range": "Kelas 2–6",
+      "cover_key": "cover_rara_cimpon",
+      "accent_color": "#15803D",
+      "illustration": "nature",
+      "summary": "Mengenal keseharian asri di Dusun Cimpon dan lingkungan sawah Kretek: dari suara kokok ayam pagi, aliran irigasi jernih, hingga semangat warga menjaga desa.",
+      "pages": [
+        {
+          "title": "Bab 1: Pagi Cerah di Dusun Cimpon",
+          "content": "Pukul setengah tujuh pagi, udara di Dusun Cimpon, wilayah Kretek, terasa sejuk dan segar. Sinar matahari keemasan mulai menyapu pucuk-pucuk pohon kelapa dan menghangatkan jalan desa yang rapi.\n\nDari kejauhan terdengar sapaan hangat antar tetangga. Ada warga yang berangkat menuju sawah membawa cangkul dan topi caping, ada ibu-ibu yang menata halaman rumah, dan ada anak-anak berseragam merah putih yang berjalan riang menuju SD Negeri Cimpon.\n\nKehidupan desa yang tenang membuat kita mudah berkonsentrasi belajar sekaligus merasa dekat dengan alam."
+        },
+        {
+          "title": "Bab 2: Hamparan Sawah & Saluran Irigasi",
+          "content": "Di sekitar Dusun Cimpon dan kawasan Kretek, terbentang sawah hijau yang berubah menjadi kuning keemasan saat musim panen tiba. Padi tumbuh subur karena tanahnya gembur dan dialiri air dari saluran irigasi.\n\nSaluran irigasi berfungsi seperti jalan air bagi tanaman. Petani bekerja sama mengatur buka-tutup pintu air supaya setiap petak sawah mendapat jatah air secara adil.\n\nFakta Seru Ekosistem Sawah:\nDi sawah bukan hanya ada padi! Ada katak, capung, belalang, dan burung pipit yang membentuk rantai makanan alami. Oleh karena itu, kita tidak boleh membuang bungkus jajan atau botol plastik ke saluran irigasi agar air tetap bersih dan tidak menyumbat aliran ke sawah."
+        },
+        {
+          "title": "Bab 3: Jalan Desa, Rumah Warga & Perubahan yang Tertib",
+          "content": "Saat berjalan di sekitar gerbang sekolah dan jalan depan Dusun Cimpon, kita melihat deretan rumah warga yang asri dengan tanaman hias di depan teras. Ada juga gang kecil menuju permukiman yang teduh serta tiang listrik yang rapi di tepi jalan.\n\nKadang di sebuah sudut desa ada bangunan yang sedang dalam tahap pembangunan dan diberi pagar seng sementara demi keamanan pejalan kaki. Jika melihat area pembangunan berpagar seng seperti itu, kita wajib berjalan hati-hati di sisi jalan yang aman dan tidak bermain terlalu dekat dengan pagar atau tumpukan bahan bangunan.\n\nMenjaga ketertiban di jalan desa—berjalan di sebelah kiri dan tidak bercanda di tengah jalan—adalah tanda pelajar yang cerdas dan bertanggung jawab."
+        },
+        {
+          "title": "Bab 4: Musim Tanam hingga Musim Panen",
+          "content": "Tahukah kamu berapa lama perjalanan sebutir padi sampai menjadi nasi hangat di piring kita?\n\n1. Membajak dan meratakan tanah sawah agar lunak dan kaya air.\n2. Menanam bibit padi muda secara rapi dan teratur.\n3. Merawat tanaman: menyiangi rumput liar dan menjaga aliran irigasi.\n4. Menunggu bulir padi menguning dan merunduk (sekitar 3–4 bulan).\n5. Memanen, merontokkan gabah, menjemur hingga kering, lalu menggilingnya menjadi beras putih.\n\nWah, ternyata perjuangan petani di sawah sangat panjang! Karena itu, menghabiskan nasi tanpa menyisakannya adalah cara sederhana untuk menghargai kerja keras para petani."
+        },
+        {
+          "title": "Ayo Jadi Sahabat Lingkungan Cimpon!",
+          "content": "Lingkungan yang nyaman bukan hanya tugas orang dewasa, tetapi juga tugas seluruh siswa SD. Kamu bisa memulai dari empat kebiasaan kecil ini:\n\n• Membuang sampah di tempat sampah dan memilah sampah organik serta plastik.\n• Tidak menginjak pematang atau tanaman padi yang sedang tumbuh.\n• Menghemat air bersih di sekolah maupun di rumah.\n• Menyapa ramah Bapak/Ibu guru, petani, dan warga desa dengan senyum sopan.\n\nCoba amati perjalananmu dari rumah ke sekolah besok pagi: makhluk hidup dan tanaman apa saja yang kamu temui di sekitar sawah? Ceritakan di buku catatan alammu!"
+        }
+      ]
+    },
+    {
+      "id": "tata_krama_basa_jawa",
+      "title": "Tata Krama & Unggah-Ungguh Basa Jawa Sehari-hari",
+      "author": "Bu Endah Wijayanti",
+      "category": "Bahasa Jawa",
+      "shelf_category": "bahasa_jawa",
+      "grade_range": "Kelas 2–6",
+      "cover_key": "cover_unggah_ungguh",
+      "accent_color": "#7C2D12",
+      "illustration": "reading",
+      "summary": "Panduan praktis mempraktikkan ngoko dan krama untuk anak SD saat berbicara dengan teman, guru, orang tua, dan simbah—dilengkapi contoh percakapan sopan sehari-hari.",
+      "pages": [
+        {
+          "title": "Bab 1: Mengapa Kita Perlu Unggah-Ungguh?",
+          "content": "Dalam budaya Jawa, berbicara bukan hanya soal menyampaikan informasi, tetapi juga cara menunjukkan rasa hormat dan kasih sayang. Sikap sopan dalam berkata dan bertingkah laku ini disebut \"unggah-ungguh\".\n\nAnak yang terbiasa berbahasa sopan akan mudah disayangi guru, dihargai teman, dan membuat suasana rumah menjadi hangat. Unggah-ungguh dalam Basa Jawa terlihat dari dua hal yang berjalan bersama:\n\n1. Pilihan kata yang tepat (ngoko atau krama).\n2. Sikap tubuh yang santun: nada suara lembut, wajah ramah, dan tidak memotong pembicaraan orang lain."
+        },
+        {
+          "title": "Bab 2: Kapan Memakai Ngoko, Kapan Memakai Krama?",
+          "content": "Agar tidak bingung, ingat aturan praktis ini:\n\n• Basa Ngoko (santai & akrab)\nDigunakan saat berbicara dengan teman sebaya, adik, atau sahabat yang sudah akrab.\nContoh: \"Kowe wis rampung nggarap PR durung?\" (Kamu sudah selesai mengerjakan PR belum?)\n\n• Basa Krama Lugu / Alus (sopan & menghormati)\nDigunakan saat berbicara dengan orang yang lebih tua: Bapak/Ibu guru, orang tua, simbah, pakdhe, budhe, serta tamu.\nContoh: \"Bu, kula badhe nyuwun pirsa soal nomer tiga.\" (Bu, saya ingin bertanya soal nomor tiga.)\n\nIngat tips mudah: untuk diri sendiri gunakan kata yang merendah/biasa (\"kula\"), bukan kata tinggi (\"dalem\" hanya dalam konteks tertentu); sedangkan untuk menghormati orang tua atau guru gunakan kata halus seperti \"panjenengan\", \"tindak\", \"dhahar\", atau \"sare\"."
+        },
+        {
+          "title": "Bab 3: Empat Kalimat Ajaib Anak Sopan",
+          "content": "Hafalkan empat ungkapan emas Basa Jawa yang bisa kamu pakai setiap hari di sekolah dan di rumah:\n\n1. Nyuwun sewu — Artinya \"permisi\" atau \"maaf mengganggu\". Dipakai saat mau bertanya atau melewati jalan.\n2. Ndherek langkung — Artinya \"numpang lewat\". Diucapkan sambil sedikit membungkukkan badan saat berjalan di depan orang tua atau guru yang sedang duduk.\n3. Matur nuwun — Artinya \"terima kasih\". Dipakai setelah ditolong, diberi barang, atau dinasihati.\n4. Nyuwun pangapunten — Artinya \"mohon maaf\". Diucapkan ketika kita melakukan kesalahan atau datang terlambat.\n\nEmpat ungkapan pendek ini ringan diucapkan, tetapi sangat besar artinya bagi hati orang yang mendengarnya!"
+        },
+        {
+          "title": "Bab 4: Contoh Percakapan di Sekolah & Rumah",
+          "content": "Simak dua percakapan singkat berikut ini lalu coba praktikkan bersama teman sebangkumu!\n\nSituasi 1 — Bertanya kepada Ibu Guru:\nSinta: \"Nyuwun sewu, Bu. Kula badhe matur. Soal nomer gangsal punika caranipun kados pundi?\"\nBu Guru: \"O, nggih, Sinta. Coba diwaca maneh ukara pisanané, banjur goleki tembung kunciné.\"\nSinta: \"Inggih, Bu. Matur nuwun sanget.\"\n\nSituasi 2 — Berpamitan kepada Ibu Sebelum Berangkat Sekolah:\nBima: \"Bu, kula badhe bidhal sekolah rumiyin. Nyuwun pangestunipun.\"\nIbu: \"Iya, Le. Ngati-ati ing dalan, sinau sing sregep, ya.\"\nBima: \"Inggih, Bu. Assalamu'alaikum.\""
+        },
+        {
+          "title": "Kamus Mini Ngoko–Krama & Latihan!",
+          "content": "Pasangan kata populer untuk dihafal:\n• Aku (ngoko) → Kula (krama)\n• Mangan (makan) → Nedha (untuk diri sendiri) / Dhahar (untuk orang tua)\n• Turu (tidur) → Tilem (untuk diri sendiri) / Sare (untuk orang tua)\n• Lunga (pergi) → Kesah (untuk diri sendiri) / Tindak (untuk orang tua)\n• Mulih (pulang) → Wangsul (untuk diri sendiri) / Kondur (untuk orang tua)\n• Ngomong (berkata) → Matur (kepada orang tua) / Ngendika (orang tua berkata)\n\nAyo Coba Jawab!\nJika kamu melihat Bapak Guru sedang berjalan membawa tumpukan buku, kalimat sopan apa yang sebaiknya kamu ucapkan? (Contoh jawaban: \"Nyuwun sewu, Pak, kula badhe mbiyantu mbekta buku punika.\" Keren sekali!)"
+        }
+      ]
+    },
+    {
+      "id": "aksara_jawa_dasar",
+      "title": "Kenalan dengan Aksara Jawa: Ha–Na–Ca–Ra–Ka Dasar",
+      "author": "Pak Nugroho",
+      "category": "Bahasa Jawa",
+      "shelf_category": "bahasa_jawa",
+      "grade_range": "Kelas 3–6",
+      "cover_key": "cover_aksara_jawa",
+      "accent_color": "#B45309",
+      "illustration": "batik",
+      "summary": "Langkah demi langkah mengenal 20 aksara dasar (nglegena), kisah singkat Aji Saka, serta rahasia sandhangan swara agar membaca tulisan Jawa makin seru dan mudah.",
+      "pages": [
+        {
+          "title": "Bab 1: Pesona Aksara Jawa di Sekitar Kita",
+          "content": "Pernahkah kamu melihat papan nama jalan di Yogyakarta atau Bantul yang di bawah tulisan latinnya ada huruf melengkung indah? Itulah Aksara Jawa atau disebut juga Hanacaraka!\n\nAksara Jawa adalah warisan tulisan tradisional bangsa kita yang sangat rapi dan artistik. Ada 20 huruf dasar yang disebut \"aksara nglegena\" (aksara polos tanpa tambahan tanda vokal). Setiap aksara nglegena secara alami dibaca dengan bunyi akhir \"a\" (dalam dialek Jawa sering terdengar seperti \"o\" terbuka, contoh: ha, na, ca, ra, ka).\n\nJangan buru-buru merasa sulit. Kalau dibagi menjadi 4 baris pendek, belajar Aksara Jawa ternyata semenyenangkan menghafal lagu!"
+        },
+        {
+          "title": "Bab 2: Empat Baris Ha–Na–Ca–Ra–Ka",
+          "content": "Mari hafalkan urutan 20 aksara nglegena dengan irama yang enak diucapkan:\n\n• Baris 1: ꦲ (Ha)  ꦤ (Na)  ꦕ (Ca)  ꦫ (Ra)  ꦏ (Ka)\n  → Artinya dalam cerita: \"Ana utusan\" (Ada utusan)\n• Baris 2: ꦢ (Da)  ꦠ (Ta)  ꦱ (Sa)  ꦮ (Wa)  ꦭ (La)\n  → Artinya: \"Padha kekerengan\" (Saling bertarung)\n• Baris 3: ꦥ (Pa)  ꦝ (Dha)  ꦗ (Ja)  ꦪ (Ya)  ꦚ (Nya)\n  → Artinya: \"Padha digdayané\" (Sama-sama kuat dan sakti)\n• Baris 4: ꦩ (Ma)  ꦒ (Ga)  ꦧ (Ba)  ꦛ (Tha)  ꦔ (Nga)\n  → Artinya: \"Dadi bathang\" (Akhirnya sama-sama gugur)\n\nPerhatian kecil: setiap huruf nglegena dibaca dengan bunyi dasar \"a\". Coba ucapkan keempat barisnya tiga kali sambil mengetuk meja pelan. Cepat hafal, bukan?"
+        },
+        {
+          "title": "Bab 3: Kisah Singkat Aji Saka",
+          "content": "Urutan unik 20 huruf tadi lahir dari legenda terkenal tentang kesetiaan dan salah paham, yaitu kisah Aji Saka. Konon, Aji Saka memiliki dua abdi yang sangat setia bernama Dora dan Sembada.\n\nSuatu hari, Aji Saka menitipkan keris pusakanya kepada Sembada sambil berpesan: \"Jangan serahkan keris ini kepada siapa pun kecuali aku sendiri.\" Beberapa waktu kemudian, Aji Saka menyuruh Dora mengambil keris tersebut.\n\nDora teguh menjalankan perintah mengambil keris, sedangkan Sembada teguh menjaga amanah tuannya. Karena sama-sama setia dan tidak mau mengalah, terjadilah pertarungan yang sangat disayangkan. Pesan bijak bagi kita: selalu dengarkan pesan dengan jelas, komunikasikan secara tenang, dan hindari kesalahpahaman!"
+        },
+        {
+          "title": "Bab 4: Mengubah Bunyi dengan Sandhangan Swara",
+          "content": "Kalau semua huruf berbunyi \"a\", bagaimana cara menulis kata \"buku\", \"siti\", atau \"soto\"? Di sinilah kita memakai tanda bunyi vokal bernama \"sandhangan swara\":\n\n1. Wulu (◌ꦶ) — diletakkan di ATAS huruf untuk mengubah bunyi menjadi \"i\". (Contoh: sa + wulu = si, ta + wulu = ti → siti)\n2. Suku (◌ꦸ) — diletakkan di BAWAH huruf untuk mengubah bunyi menjadi \"u\". (Contoh: ba + suku = bu, ka + suku = ku → buku)\n3. Pepet (◌ꦼ) — diletakkan di ATAS huruf untuk bunyi \"ê\" seperti kata \"segar\" atau \"emas\".\n4. Taling (ꦺ◌) — diletakkan di DEPAN huruf untuk bunyi \"é\" seperti kata \"lelé\" atau \"sate\".\n5. Taling tarung (ꦺ◌ꦴ) — mengapit huruf di depan dan belakang untuk bunyi \"o\" seperti kata \"soto\" atau \"toko\"."
+        },
+        {
+          "title": "Ayo Bermain Tebak Kata & Latihan!",
+          "content": "Coba baca dan tulis kata-kata sederhana ini menggunakan aksara dasar (nglegena):\n\n1. ꦲꦤ (ha + na) = hana / ana\n2. ꦫꦱ (ra + sa) = rasa\n3. ꦩꦠ (ma + ta) = mata\n4. ꦱꦥ (sa + pa) = sapa\n5. ꦭꦮ (la + wa) = lawa (kelelawar)\n6. ꦤꦒ (na + ga) = naga\n\nTips Latihan 5 Menit Setiap Hari:\n• Pilih 3 huruf per hari, lalu tiru bentuk lengkungnya di buku kotak atau buku bergaris.\n• Saat melewati jalan raya di Bantul atau Yogyakarta, coba tantang dirimu membaca minimal dua huruf pertama di papan nama jalan!\n\nDengan berlatih sedikit demi sedikit, aksara Jawa akan terasa akrab dan mudah dibaca."
+        }
+      ]
+    },
+    {
+      "id": "hidup_rukun_gotong_royong",
+      "title": "Hidup Rukun, Gotong Royong & Mushola Ramah Anak",
+      "author": "Bu Aminah & Pak Fauzi",
+      "category": "Karakter & Sosial",
+      "shelf_category": "pelajaran",
+      "grade_range": "Kelas 1–6",
+      "cover_key": "cover_wudhu_sholat",
+      "accent_color": "#0F766E",
+      "illustration": "crescent",
+      "summary": "Belajar indahnya hidup rukun tanpa membeda-bedakan teman, kerja bakti gotong royong di sekolah maupun desa, serta adab sopan di masjid dan mushola ramah anak.",
+      "pages": [
+        {
+          "title": "Bab 1: Berat Sama Dipikul, Ringan Sama Dijinjing",
+          "content": "Di Indonesia, terutama di lingkungan pedesaan seperti Bantul, warga sangat menjunjung tinggi budaya gotong royong. Gotong royong artinya bekerja sama secara sukarela untuk mencapai tujuan bersama.\n\nBayangkan kalau seorang siswa harus menyapu seluruh halaman sekolah sendirian—tentu lama dan sangat melelahkan. Namun, jika dikerjakan bersama 10 teman, halaman menjadi bersih dalam beberapa menit sambil diselingi tawa gembira!\n\nPekerjaan berat menjadi terasa ringan, dan hati pun makin akrab. Itulah mengapa ada peribahasa indah: \"Berat sama dipikul, ringan sama dijinjing.\""
+        },
+        {
+          "title": "Bab 2: Gotong Royong di Sekolah & Lingkungan Rumah",
+          "content": "Di mana saja kita bisa mempraktikkan hidup rukun dan gotong royong?\n\n• Di Kelas: menjalankan jadwal piket dengan adil—ada yang menyapu, menghapus papan tulis, merapikan meja guru, dan menyiram tanaman.\n• Di Lapangan & Taman: kerja bakti Jumat Bersih memungut daun kering agar selokan tidak mampet.\n• Di Rumah: membantu orang tua membereskan tempat tidur, mencuci piring sendiri, atau merapikan mainan adik.\n• Di Masyarakat: ikut menjaga kebersihan lingkungan saat kerja bakti dusun atau lomba 17 Agustus tanpa memandang perbedaan latar belakang."
+        },
+        {
+          "title": "Bab 3: Indahnya Berteman Tanpa Membeda-bedakan",
+          "content": "Setiap teman kita adalah unik. Ada yang berkulit sawo matang, ada yang berkulit terang; ada yang suka sepak bola, ada yang gemar menggambar; ada pula yang berbeda agama atau berasal dari daerah lain.\n\nHidup rukun berarti mau bermain bersama, menghormati teman yang sedang beribadah, tidak mengejek logat atau nama teman, dan segera meminta maaf bila tidak sengaja menyakiti hati.\n\nJika terjadi perbedaan pendapat saat bermain atau bekerja kelompok, selesaikan dengan musyawarah yang tenang—bukan dengan marah atau menjauhi teman."
+        },
+        {
+          "title": "Bab 4: Adab di Masjid & Mushola Ramah Anak",
+          "content": "Mushola sekolah dan masjid kampung adalah rumah ibadah yang sejuk dan nyaman—tempat belajar agama, berdoa, dan menenangkan hati. Agar masjid dan mushola tetap menjadi tempat yang ramah anak, yuk terapkan adab baik ini:\n\n1. Merapikan sandal atau sepatu di rak yang tersedia agar pintu masuk tidak semrawut.\n2. Berwudhu dengan tertib dan menghemat air—jangan memercikkan air ke lantai agar tidak licin.\n3. Berjalan tenang dan menjaga suara pelan saat ada jamaah yang sedang sholat atau mengaji.\n4. Merapikan kembali mukena, sarung, sajadah, serta buku Iqro/Al-Qur'an ke tempat semula setelah dipakai.\n5. Menjaga kebersihan karpet dari remah makanan atau sampah kertas."
+        },
+        {
+          "title": "Refleksi: Pahlawan Kerukunan Hari Ini",
+          "content": "Anak hebat bukan hanya yang pintar menjawab soal ujian, tetapi juga yang membawa kedamaian di sekitarnya!\n\nCoba centang di dalam hatimu kebiasaan mana yang sudah kamu lakukan minggu ini:\n• Aku melaksanakan piket kelas tanpa menunggu disuruh.\n• Aku mengajak teman yang duduk sendirian untuk ikut bermain.\n• Aku menghormati teman saat ia beribadah atau berdoa.\n• Aku merapikan sandal dan menjaga ketenangan saat masuk mushola.\n\nJika masih ada yang belum sempat dilakukan, jangan berkecil hati—besok pagi adalah kesempatan baru untuk menjadi pahlawan kerukunan!"
+        }
+      ]
+    },
+    {
+      "id": "sejarah_keistimewaan_diy",
+      "title": "Sejarah Yogyakarta & Nilai Keistimewaan DIY",
+      "author": "Pak Hartono",
+      "category": "Sejarah",
+      "shelf_category": "sejarah_budaya",
+      "grade_range": "Kelas 4–6",
+      "cover_key": "cover_diponegoro",
+      "accent_color": "#4338CA",
+      "illustration": "hero",
+      "summary": "Mengenal sejarah lahirnya Kasultanan Yogyakarta, peran besarnya saat kemerdekaan Indonesia, Sumbu Filosofis Tugu–Kraton–Panggung Krapyak, dan arti Keistimewaan DIY.",
+      "pages": [
+        {
+          "title": "Bab 1: Lahirnya Ngayogyakarta Hadiningrat",
+          "content": "Dahulu kala, wilayah Yogyakarta merupakan bagian dari Kerajaan Mataram Islam yang besar. Pada tahun 1755, melalui Perjanjian Giyanti, Kerajaan Mataram dibagi menjadi dua wilayah besar: Kasunanan Surakarta dan Kasultanan Ngayogyakarta Hadiningrat.\n\nPendiri Kasultanan Yogyakarta adalah Pangeran Mangkubumi yang kemudian bergelar Sri Sultan Hamengku Buwono I. Beliau memilih kawasan hutan beringin yang subur di antara dua sungai besar, yaitu Sungai Winongo dan Sungai Code, sebagai pusat pemerintahan yang kelak tumbuh menjadi Kota Yogyakarta.\n\nNama \"Ngayogyakarta Hadiningrat\" mengandung doa mulia: negeri yang aman, damai, makmur, dan membawa keindahan bagi dunia."
+        },
+        {
+          "title": "Bab 2: Garis Lurus Penuh Makna (Sumbu Filosofis)",
+          "content": "Tahukah kamu bahwa beberapa bangunan bersejarah di Yogyakarta berdiri sejajar membentuk satu garis lurus dari utara ke selatan? Garis ini disebut Sumbu Filosofis Yogyakarta yang telah diakui sebagai Warisan Budaya Dunia UNESCO!\n\nUrutan utamanya adalah:\n1. Tugu Yogyakarta (di utara) — melambangkan semangat persatuan antara rakyat dan pemimpin.\n2. Kraton Yogyakarta (di tengah) — pusat budaya, pemerintahan tradisional, dan ilmu kebijaksanaan.\n3. Panggung Krapyak (di selatan) — dahulu kawasan perburuan yang melambangkan awal perjalanan kehidupan manusia.\n\nMenariknya, jika garis itu ditarik lebih jauh, ia menghubungkan Gunung Merapi di utara dengan Pantai Selatan (Parangtritis di Bantul) di selatan!"
+        },
+        {
+          "title": "Bab 3: Jasa Besar Yogyakarta untuk Indonesia",
+          "content": "Setelah Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945, para pemimpin Yogyakarta—Sri Sultan Hamengku Buwono IX bersama Sri Paduka Paku Alam VIII—segera menyatakan dukungan penuh bahwa negeri mereka bergabung sebagai bagian dari Republik Indonesia!\n\nKetika situasi di Jakarta sempat tidak aman pada tahun 1946–1949, Yogyakarta bahkan menjadi ibu kota sementara Indonesia. Kerelaan dan keberanian rakyat Yogyakarta membantu Republik Indonesia bertahan melewati masa sulit kemerdekaan.\n\nBerkat jasa sejarah dan tradisi pemerintahan yang khas itulah, Yogyakarta mendapat sebutan Daerah Istimewa Yogyakarta (DIY)."
+        },
+        {
+          "title": "Bab 4: Mengenal Nilai Keistimewaan DIY",
+          "content": "Keistimewaan DIY bukan berarti warga Yogyakarta boleh bersikap sombong, melainkan tanggung jawab besar untuk merawat sejarah, budaya, dan kesejahteraan bersama!\n\nAda beberapa bidang utama yang menjadi ciri keistimewaan DIY bagi kehidupan kita sehari-hari:\n• Tata cara pemerintahan yang dipimpin Gubernur (Sultan) dan Wakil Gubernur (Paku Alam).\n• Kebudayaan: menjaga bahasa Jawa, batik, wayang, gamelan, keris, tarian klasik, dan upacara adat.\n• Pertanahan dan tata ruang: menjaga kelestarian kawasan bersejarah, cagar budaya, dan lingkungan alam.\n\nSebagai pelajar di DIY, berbicara sopan, belajar sejarah, dan bangga terhadap seni daerah adalah wujud nyata ikut merawat keistimewaan tersebut."
+        },
+        {
+          "title": "Intisari & Ayo Uji Pengetahuan!",
+          "content": "Ringkasan Cepat:\n• Perjanjian Giyanti (1755) menandai lahirnya Kasultanan Ngayogyakarta Hadiningrat oleh Sri Sultan HB I.\n• Sumbu Filosofis membentang dari Panggung Krapyak – Kraton – Tugu Yogyakarta.\n• Sri Sultan HB IX dan Sri Paduka Paku Alam VIII mendukung penuh berdirinya Republik Indonesia.\n• Keistimewaan DIY mencakup pemerintahan, kebudayaan, pertanahan, dan tata ruang.\n\nPertanyaan Diskusi:\n1. Apa tiga bangunan utama yang membentuk Sumbu Filosofis Yogyakarta?\n2. Mengapa sikap rela berkorban Sri Sultan HB IX dan warga Yogyakarta patut kita teladani di sekolah? (Kunci: mendahulukan kepentingan bersama dan persatuan bangsa!)"
+        }
+      ]
+    }
+  ]
+}

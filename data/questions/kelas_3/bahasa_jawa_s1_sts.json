@@ -20,6 +20,7 @@
     {
       "id": "k3_bjw_s1_sts_001",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen ketemu bapak utawa ibu guru ing wayah awan, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bjw_s1_sts_002",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Tembung krama alus saka tembung 'turu' kanggo wong tuwa yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bjw_s1_sts_003",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Bapak lagi mangan ing ruang makan. Yen diowahi dadi basa krama alus yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bjw_s1_sts_004",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Yen matur marang ibu guru kudu nganggo basa ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bjw_s1_sts_005",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Nalika nindakake kaluputan marang kanca, becike kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bjw_s1_sts_006",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Perangane awak ing ngisor iki kanggo ndeleng yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bjw_s1_sts_007",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Basa krama inggile 'sikil' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bjw_s1_sts_008",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Anak pitik arane ..., dene anak kucing arane ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bjw_s1_sts_009",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Swarane sapi iku ..., dene swarane wedhus iku ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bjw_s1_sts_010",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Krama inggile 'tangan' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bjw_s1_sts_011",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Ing Kabupaten Bantul ana papan wisata pesisir sing misuwur, yaiku Pantai ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bjw_s1_sts_012",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Sentra kerajinan gerabah sing misuwur ing Kabupaten Bantul dumunung ing ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bjw_s1_sts_013",
       "topic": "Kearifan Lokal Bantul/DIY",
+      "difficulty": "medium",
       "prompt": "Panganan tradisional khas Bantul sing digawe saka tela (ketela) lan diwenehi gula jawa arane ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bjw_s1_sts_014",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Tembang 'Cublak-cublak Suweng' lan 'Gundhul-gundhul Pacul' kalebu jinise tembang ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bjw_s1_sts_015",
       "topic": "Tembang Dolanan",
+      "difficulty": "easy",
       "prompt": "'Padhang bulan, padhange kaya rina...' Tembung 'rina' iku tegese ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bjw_s1_sts_016",
       "topic": "Wacan lan Pawarta",
+      "difficulty": "medium",
       "prompt": "Nalika maca wacan crita kewan (fabel), tokoh sing paling pinter lan seneng akal-akalan yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bjw_s1_sts_017",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Kosok balene (lawan kata) tembung 'dhuwur' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bjw_s1_sts_018",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Basa kramane angka 'lima' lan 'sepuluh' yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bjw_s1_sts_019",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "medium",
       "prompt": "Yen liwat ing ngarepe simbah sing lagi lenggah, tangan kita ngapusi (ngapurancang) karo ngucap ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bjw_s1_sts_020",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Ibu ... buku ing meja. Tembung sing trep kanggo njangkepi ukara yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bjw_s1_sts_021",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Tembung 'omah' basa krama inggile yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bjw_s1_sts_022",
       "topic": "Tembang Dolanan",
+      "difficulty": "medium",
       "prompt": "Lirik tembang 'Gundhul-gundhul Pacul' ngelingake kita supaya ora nduweni watak ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bjw_s1_sts_023",
       "topic": "Wacan lan Pawarta",
+      "difficulty": "medium",
       "prompt": "Ukara sing nuduhake pitakon (kalimat tanya) ing ngisor iki yaiku ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bjw_s1_sts_024",
       "topic": "Kosakata Jawa",
+      "difficulty": "easy",
       "prompt": "Tanduran pari iku ditandur dening bapak tani ing ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bjw_s1_sts_025",
       "topic": "Unggah-ungguhing Basa",
+      "difficulty": "easy",
       "prompt": "Nalika diparingi hadiah dening bapak, kita ngucapake ...",
       "image_ref": null,
       "image_alt": null,

@@ -15,6 +15,15 @@ type StoredRecord = {
 	lastScore: number?,
 }
 
+type QuestServiceLike = {
+	recordEvent: (
+		userId: number,
+		eventType: string,
+		filterValue: string?,
+		amount: number?
+	) -> number,
+}
+
 local MIN_SCORE = 0
 local MAX_SCORE = 100
 local SECONDS_PER_DAY = 86400
@@ -28,6 +37,55 @@ local dataStore: DataStore? = nil
 local records: { [number]: StoredRecord } = {}
 local loadedUsers: { [number]: boolean } = {}
 local removingConn: RBXScriptConnection? = nil
+local cachedQuestService: QuestServiceLike? = nil
+
+local function safeRequireSibling(moduleName: string): any
+	local parent = script.Parent
+	if parent == nil then
+		return nil
+	end
+
+	local moduleInst = parent:FindFirstChild(moduleName)
+	if moduleInst == nil or not moduleInst:IsA("ModuleScript") then
+		return nil
+	end
+
+	local ok, loaded = pcall(require, moduleInst)
+	if not ok or type(loaded) ~= "table" then
+		warn(
+			string.format(
+				"[DailyChallengeService] Failed to require %s: %s",
+				moduleName,
+				tostring(loaded)
+			)
+		)
+		return nil
+	end
+
+	return loaded
+end
+
+local function recordQuestEvent(
+	userId: number,
+	eventType: string,
+	filterValue: string?,
+	amount: number?
+): ()
+	local questService = cachedQuestService
+	if questService == nil then
+		local loaded = safeRequireSibling("QuestService")
+		if loaded == nil or type(loaded.recordEvent) ~= "function" then
+			return
+		end
+		questService = loaded :: QuestServiceLike
+		cachedQuestService = questService
+	end
+
+	local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, amount)
+	if not ok then
+		warn(string.format("[DailyChallengeService] recordEvent failed: %s", tostring(err)))
+	end
+end
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -285,6 +343,7 @@ function DailyChallengeService.recordCompletion(
 	end
 
 	persistRecord(safeUserId, record)
+	recordQuestEvent(safeUserId, "exam_done", "daily", 1)
 	return buildState(record)
 end
 

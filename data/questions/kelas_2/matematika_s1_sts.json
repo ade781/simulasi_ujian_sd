@@ -20,6 +20,7 @@
     {
       "id": "k2_mtk_s1_sts_001",
       "topic": "Puluhan dan Satuan",
+      "difficulty": "medium",
       "prompt": "Bilangan yang terdiri dari 3 puluhan dan 4 satuan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_mtk_s1_sts_002",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Pada bilangan 47, angka 4 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_mtk_s1_sts_003",
       "topic": "Membaca Bilangan",
+      "difficulty": "easy",
       "prompt": "Nama bilangan untuk 28 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_mtk_s1_sts_004",
       "topic": "Menulis Bilangan",
+      "difficulty": "easy",
       "prompt": "Lambang bilangan dari 'empat puluh lima' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_mtk_s1_sts_005",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "easy",
       "prompt": "Manakah perbandingan bilangan di bawah ini yang benar?",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_mtk_s1_sts_006",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 18, 41, 25, 36 dari yang paling besar ke paling kecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_mtk_s1_sts_007",
       "topic": "Penjumlahan sampai 20",
+      "difficulty": "easy",
       "prompt": "Hasil dari 9 + 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_mtk_s1_sts_008",
       "topic": "Penjumlahan sampai 20",
+      "difficulty": "easy",
       "prompt": "Hasil dari 14 + 5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_mtk_s1_sts_009",
       "topic": "Pengurangan sampai 20",
+      "difficulty": "easy",
       "prompt": "Hasil dari 17 - 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_mtk_s1_sts_010",
       "topic": "Pengurangan Puluhan",
+      "difficulty": "medium",
       "prompt": "Hasil dari 25 - 10 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_mtk_s1_sts_011",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Di kebun binatang ada 12 bebek di kolam dan 7 bebek di darat. Berapa jumlah seluruh bebek?",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_mtk_s1_sts_012",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Ibu membeli 18 kue lapis. Pada sore hari, 6 kue lapis sudah dimakan. Berapa sisa kue lapis ibu sekarang?",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_mtk_s1_sts_013",
       "topic": "Bilangan sampai 100",
+      "difficulty": "medium",
       "prompt": "Bilangan yang terletak tepat di antara 68 dan 70 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_mtk_s1_sts_014",
       "topic": "Nilai Tempat",
+      "difficulty": "medium",
       "prompt": "Pada bilangan 83, nilai angka 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_mtk_s1_sts_015",
       "topic": "Membilang Loncat",
+      "difficulty": "hard",
       "prompt": "Perhatikan pola bilangan loncat 5 berikut: 15, 20, 25, ..., 35. Bilangan yang kosong adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_mtk_s1_sts_016",
       "topic": "Membilang Loncat",
+      "difficulty": "medium",
       "prompt": "Lanjutkan bilangan loncat 2 berikut: 42, 44, 46, ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_mtk_s1_sts_017",
       "topic": "Membandingkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 56 ... 65 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_mtk_s1_sts_018",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 72, 54, 68, 49 dari yang paling kecil ke paling besar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_mtk_s1_sts_019",
       "topic": "Penjumlahan Bersusun",
+      "difficulty": "medium",
       "prompt": "Hasil dari 32 + 15 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_mtk_s1_sts_020",
       "topic": "Pengurangan Bersusun",
+      "difficulty": "easy",
       "prompt": "Hasil dari 58 - 24 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_mtk_s1_sts_021",
       "topic": "Penjumlahan Puluhan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 40 + 36 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_mtk_s1_sts_022",
       "topic": "Pasangan Bilangan",
+      "difficulty": "medium",
       "prompt": "Angka yang tepat untuk melengkapi kalimat matematika 11 + ... = 20 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_mtk_s1_sts_023",
       "topic": "Bentuk Panjang Bilangan",
+      "difficulty": "easy",
       "prompt": "Bentuk panjang dari bilangan 94 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_mtk_s1_sts_024",
       "topic": "Soal Cerita Penjumlahan",
+      "difficulty": "hard",
       "prompt": "Di perpustakaan sekolah ada 21 buku cerita dan 16 buku bergambar. Jumlah kedua jenis buku itu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_mtk_s1_sts_025",
       "topic": "Soal Cerita Pengurangan",
+      "difficulty": "hard",
       "prompt": "Pak Tani memanen 48 buah mangga. Sebanyak 23 mangga diberikan kepada tetangga. Sisa mangga Pak Tani adalah ...",
       "image_ref": null,
       "image_alt": null,

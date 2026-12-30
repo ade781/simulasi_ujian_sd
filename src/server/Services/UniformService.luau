@@ -178,6 +178,13 @@ local function attachAccent(character: Model, uniformId: Types.UniformId, accent
 	accentPart.Parent = character
 end
 
+function UniformService.getUniformDef(uniformId: string): Config.UniformDef?
+	if type(uniformId) ~= "string" then
+		return nil
+	end
+	return UNIFORM_BY_ID[uniformId]
+end
+
 function UniformService.applyUniform(player: Player, uniformId: Types.UniformId): boolean
 	local uniformDef = UNIFORM_BY_ID[uniformId]
 	if uniformDef == nil then
@@ -196,6 +203,7 @@ function UniformService.applyUniform(player: Player, uniformId: Types.UniformId)
 	applyBodyAndClothingTint(character, topColor, bottomColor)
 	attachAccent(character, uniformId, accentColor)
 	character:SetAttribute("EquippedUniform", uniformDef.id)
+	character:SetAttribute("CosmeticUniformSyncedAt", os.time())
 
 	return true
 end

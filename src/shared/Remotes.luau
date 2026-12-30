@@ -27,6 +27,42 @@ local NAMES = table.freeze({
 	BuyCanteenItem = "BuyCanteenItem",
 	EquipUniform = "EquipUniform",
 	TriggerSchoolActivity = "TriggerSchoolActivity",
+	-- Batch v4: Progression / Cosmetics (C->S RF)
+	GetProfileV2 = "GetProfileV2",
+	BuyCosmetic = "BuyCosmetic",
+	EquipCosmetic = "EquipCosmetic",
+	ClaimDailyLogin = "ClaimDailyLogin",
+	-- Batch v4: Duel 1v1 (RF C->S, DuelStateChanged RE S->C)
+	DuelInvite = "DuelInvite",
+	DuelRespond = "DuelRespond",
+	DuelJoinQueue = "DuelJoinQueue",
+	DuelLeaveQueue = "DuelLeaveQueue",
+	DuelSubmitAnswer = "DuelSubmitAnswer",
+	DuelStateChanged = "DuelStateChanged",
+	-- Batch v4: Tournament / Weekly Leaderboard / Social
+	-- (RF C->S, TournamentStateChanged RE S->C, RecordSocialInvite RE C->S)
+	TournamentJoin = "TournamentJoin",
+	TournamentSubmitAnswer = "TournamentSubmitAnswer",
+	TournamentGetState = "TournamentGetState",
+	TournamentStateChanged = "TournamentStateChanged",
+	GetWeeklyLeaderboard = "GetWeeklyLeaderboard",
+	RecordSocialInvite = "RecordSocialInvite",
+	-- Batch v4: Quests / Story (RF C->S, QuestUpdated RE S->C)
+	GetQuests = "GetQuests",
+	ClaimQuestReward = "ClaimQuestReward",
+	QuestUpdated = "QuestUpdated",
+	GetStoryState = "GetStoryState",
+	-- Batch v4: Dialogs (C->S RF)
+	DialogStart = "DialogStart",
+	DialogChoose = "DialogChoose",
+	-- Batch v4: Locker (C->S RF)
+	GetLockerState = "GetLockerState",
+	SaveLockerConfig = "SaveLockerConfig",
+	SaveUniformPreset = "SaveUniformPreset",
+	-- Batch v4: Adaptive Practice (C->S RF)
+	AdaptiveStartSession = "AdaptiveStartSession",
+	AdaptiveSubmitAnswer = "AdaptiveSubmitAnswer",
+	AdaptiveGetStats = "AdaptiveGetStats",
 })
 
 export type RemoteSet = {
@@ -51,6 +87,41 @@ export type RemoteSet = {
 	BuyCanteenItem: RemoteFunction,
 	EquipUniform: RemoteFunction,
 	TriggerSchoolActivity: RemoteFunction,
+	-- Progression / Cosmetics
+	GetProfileV2: RemoteFunction,
+	BuyCosmetic: RemoteFunction,
+	EquipCosmetic: RemoteFunction,
+	ClaimDailyLogin: RemoteFunction,
+	-- Duel 1v1
+	DuelInvite: RemoteFunction,
+	DuelRespond: RemoteFunction,
+	DuelJoinQueue: RemoteFunction,
+	DuelLeaveQueue: RemoteFunction,
+	DuelSubmitAnswer: RemoteFunction,
+	DuelStateChanged: RemoteEvent,
+	-- Tournament / Weekly Leaderboard / Social
+	TournamentJoin: RemoteFunction,
+	TournamentSubmitAnswer: RemoteFunction,
+	TournamentGetState: RemoteFunction,
+	TournamentStateChanged: RemoteEvent,
+	GetWeeklyLeaderboard: RemoteFunction,
+	RecordSocialInvite: RemoteEvent,
+	-- Quests / Story
+	GetQuests: RemoteFunction,
+	ClaimQuestReward: RemoteFunction,
+	QuestUpdated: RemoteEvent,
+	GetStoryState: RemoteFunction,
+	-- Dialogs
+	DialogStart: RemoteFunction,
+	DialogChoose: RemoteFunction,
+	-- Locker
+	GetLockerState: RemoteFunction,
+	SaveLockerConfig: RemoteFunction,
+	SaveUniformPreset: RemoteFunction,
+	-- Adaptive Practice
+	AdaptiveStartSession: RemoteFunction,
+	AdaptiveSubmitAnswer: RemoteFunction,
+	AdaptiveGetStats: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -132,6 +203,41 @@ local function ensureAll(): RemoteSet
 		BuyCanteenItem = ensureRemoteFunction(folder, NAMES.BuyCanteenItem),
 		EquipUniform = ensureRemoteFunction(folder, NAMES.EquipUniform),
 		TriggerSchoolActivity = ensureRemoteFunction(folder, NAMES.TriggerSchoolActivity),
+		-- Progression / Cosmetics
+		GetProfileV2 = ensureRemoteFunction(folder, NAMES.GetProfileV2),
+		BuyCosmetic = ensureRemoteFunction(folder, NAMES.BuyCosmetic),
+		EquipCosmetic = ensureRemoteFunction(folder, NAMES.EquipCosmetic),
+		ClaimDailyLogin = ensureRemoteFunction(folder, NAMES.ClaimDailyLogin),
+		-- Duel 1v1
+		DuelInvite = ensureRemoteFunction(folder, NAMES.DuelInvite),
+		DuelRespond = ensureRemoteFunction(folder, NAMES.DuelRespond),
+		DuelJoinQueue = ensureRemoteFunction(folder, NAMES.DuelJoinQueue),
+		DuelLeaveQueue = ensureRemoteFunction(folder, NAMES.DuelLeaveQueue),
+		DuelSubmitAnswer = ensureRemoteFunction(folder, NAMES.DuelSubmitAnswer),
+		DuelStateChanged = ensureRemoteEvent(folder, NAMES.DuelStateChanged),
+		-- Tournament / Weekly Leaderboard / Social
+		TournamentJoin = ensureRemoteFunction(folder, NAMES.TournamentJoin),
+		TournamentSubmitAnswer = ensureRemoteFunction(folder, NAMES.TournamentSubmitAnswer),
+		TournamentGetState = ensureRemoteFunction(folder, NAMES.TournamentGetState),
+		TournamentStateChanged = ensureRemoteEvent(folder, NAMES.TournamentStateChanged),
+		GetWeeklyLeaderboard = ensureRemoteFunction(folder, NAMES.GetWeeklyLeaderboard),
+		RecordSocialInvite = ensureRemoteEvent(folder, NAMES.RecordSocialInvite),
+		-- Quests / Story
+		GetQuests = ensureRemoteFunction(folder, NAMES.GetQuests),
+		ClaimQuestReward = ensureRemoteFunction(folder, NAMES.ClaimQuestReward),
+		QuestUpdated = ensureRemoteEvent(folder, NAMES.QuestUpdated),
+		GetStoryState = ensureRemoteFunction(folder, NAMES.GetStoryState),
+		-- Dialogs
+		DialogStart = ensureRemoteFunction(folder, NAMES.DialogStart),
+		DialogChoose = ensureRemoteFunction(folder, NAMES.DialogChoose),
+		-- Locker
+		GetLockerState = ensureRemoteFunction(folder, NAMES.GetLockerState),
+		SaveLockerConfig = ensureRemoteFunction(folder, NAMES.SaveLockerConfig),
+		SaveUniformPreset = ensureRemoteFunction(folder, NAMES.SaveUniformPreset),
+		-- Adaptive Practice
+		AdaptiveStartSession = ensureRemoteFunction(folder, NAMES.AdaptiveStartSession),
+		AdaptiveSubmitAnswer = ensureRemoteFunction(folder, NAMES.AdaptiveSubmitAnswer),
+		AdaptiveGetStats = ensureRemoteFunction(folder, NAMES.AdaptiveGetStats),
 	}
 end
 
@@ -173,6 +279,61 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 			NAMES.TriggerSchoolActivity,
 			timeout
 		),
+		-- Progression / Cosmetics
+		GetProfileV2 = waitForRemoteFunction(folderInst, NAMES.GetProfileV2, timeout),
+		BuyCosmetic = waitForRemoteFunction(folderInst, NAMES.BuyCosmetic, timeout),
+		EquipCosmetic = waitForRemoteFunction(folderInst, NAMES.EquipCosmetic, timeout),
+		ClaimDailyLogin = waitForRemoteFunction(folderInst, NAMES.ClaimDailyLogin, timeout),
+		-- Duel 1v1
+		DuelInvite = waitForRemoteFunction(folderInst, NAMES.DuelInvite, timeout),
+		DuelRespond = waitForRemoteFunction(folderInst, NAMES.DuelRespond, timeout),
+		DuelJoinQueue = waitForRemoteFunction(folderInst, NAMES.DuelJoinQueue, timeout),
+		DuelLeaveQueue = waitForRemoteFunction(folderInst, NAMES.DuelLeaveQueue, timeout),
+		DuelSubmitAnswer = waitForRemoteFunction(folderInst, NAMES.DuelSubmitAnswer, timeout),
+		DuelStateChanged = waitForRemoteEvent(folderInst, NAMES.DuelStateChanged, timeout),
+		-- Tournament / Weekly Leaderboard / Social
+		TournamentJoin = waitForRemoteFunction(folderInst, NAMES.TournamentJoin, timeout),
+		TournamentSubmitAnswer = waitForRemoteFunction(
+			folderInst,
+			NAMES.TournamentSubmitAnswer,
+			timeout
+		),
+		TournamentGetState = waitForRemoteFunction(folderInst, NAMES.TournamentGetState, timeout),
+		TournamentStateChanged = waitForRemoteEvent(
+			folderInst,
+			NAMES.TournamentStateChanged,
+			timeout
+		),
+		GetWeeklyLeaderboard = waitForRemoteFunction(
+			folderInst,
+			NAMES.GetWeeklyLeaderboard,
+			timeout
+		),
+		RecordSocialInvite = waitForRemoteEvent(folderInst, NAMES.RecordSocialInvite, timeout),
+		-- Quests / Story
+		GetQuests = waitForRemoteFunction(folderInst, NAMES.GetQuests, timeout),
+		ClaimQuestReward = waitForRemoteFunction(folderInst, NAMES.ClaimQuestReward, timeout),
+		QuestUpdated = waitForRemoteEvent(folderInst, NAMES.QuestUpdated, timeout),
+		GetStoryState = waitForRemoteFunction(folderInst, NAMES.GetStoryState, timeout),
+		-- Dialogs
+		DialogStart = waitForRemoteFunction(folderInst, NAMES.DialogStart, timeout),
+		DialogChoose = waitForRemoteFunction(folderInst, NAMES.DialogChoose, timeout),
+		-- Locker
+		GetLockerState = waitForRemoteFunction(folderInst, NAMES.GetLockerState, timeout),
+		SaveLockerConfig = waitForRemoteFunction(folderInst, NAMES.SaveLockerConfig, timeout),
+		SaveUniformPreset = waitForRemoteFunction(folderInst, NAMES.SaveUniformPreset, timeout),
+		-- Adaptive Practice
+		AdaptiveStartSession = waitForRemoteFunction(
+			folderInst,
+			NAMES.AdaptiveStartSession,
+			timeout
+		),
+		AdaptiveSubmitAnswer = waitForRemoteFunction(
+			folderInst,
+			NAMES.AdaptiveSubmitAnswer,
+			timeout
+		),
+		AdaptiveGetStats = waitForRemoteFunction(folderInst, NAMES.AdaptiveGetStats, timeout),
 	}
 end
 

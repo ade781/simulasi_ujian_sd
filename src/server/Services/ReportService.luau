@@ -51,6 +51,8 @@ type ExplorationState = {
 	visitedLandmarks: { [string]: boolean },
 	dailyCompleted: boolean,
 	activityBadges: { [string]: boolean },
+	duelWins: number,
+	duelBestStreak: number,
 }
 
 local SAVE_VERSION = 1
@@ -363,11 +365,20 @@ local function ensureTopicStats(userId: number): { [string]: TopicStat }
 	return fresh
 end
 
+local function sanitizeNonNegInt(value: any): number
+	if isFiniteNumber(value) and value >= 0 then
+		return math.floor(value)
+	end
+	return 0
+end
+
 local function sanitizeExploration(raw: any): ExplorationState
 	local state: ExplorationState = {
 		visitedLandmarks = {},
 		dailyCompleted = false,
 		activityBadges = {},
+		duelWins = 0,
+		duelBestStreak = 0,
 	}
 	if type(raw) ~= "table" then
 		return state
@@ -393,6 +404,9 @@ local function sanitizeExploration(raw: any): ExplorationState
 		end
 	end
 
+	state.duelWins = sanitizeNonNegInt(raw.duelWins)
+	state.duelBestStreak = sanitizeNonNegInt(raw.duelBestStreak)
+
 	return state
 end
 
@@ -401,6 +415,8 @@ local function copyExploration(state: ExplorationState?): ExplorationState
 		visitedLandmarks = {},
 		dailyCompleted = false,
 		activityBadges = {},
+		duelWins = 0,
+		duelBestStreak = 0,
 	}
 	if state == nil then
 		return copy
@@ -417,6 +433,8 @@ local function copyExploration(state: ExplorationState?): ExplorationState
 			copy.activityBadges[badgeKey] = true
 		end
 	end
+	copy.duelWins = sanitizeNonNegInt(state.duelWins)
+	copy.duelBestStreak = sanitizeNonNegInt(state.duelBestStreak)
 	return copy
 end
 
@@ -437,6 +455,8 @@ local function mergeExploration(existingRaw: any, snapshot: ExplorationState): E
 			merged.activityBadges[badgeKey] = true
 		end
 	end
+	merged.duelWins = math.max(merged.duelWins, existing.duelWins)
+	merged.duelBestStreak = math.max(merged.duelBestStreak, existing.duelBestStreak)
 
 	return merged
 end
@@ -445,6 +465,7 @@ local function hasExplorationData(state: ExplorationState): boolean
 	return state.dailyCompleted
 		or next(state.visitedLandmarks) ~= nil
 		or next(state.activityBadges) ~= nil
+		or state.duelWins > 0
 end
 
 local function ensureExploration(userId: number): ExplorationState
@@ -457,6 +478,8 @@ local function ensureExploration(userId: number): ExplorationState
 		visitedLandmarks = {},
 		dailyCompleted = false,
 		activityBadges = {},
+		duelWins = 0,
+		duelBestStreak = 0,
 	}
 	explorationCache[userId] = fresh
 	return fresh
@@ -901,6 +924,42 @@ function ReportService.recordSchoolActivityBadge(userId: number, badgeKey: strin
 	return true
 end
 
+function ReportService.recordDuelOutcome(
+	userId: number,
+	won: boolean,
+	currentStreak: number
+): { string }
+	if not isFiniteNumber(userId) then
+		return {}
+	end
+
+	local state = ensureExploration(userId)
+	local newlyUnlocked: { string } = {}
+
+	if state.activityBadges.penantang_ulung ~= true then
+		state.activityBadges.penantang_ulung = true
+		table.insert(newlyUnlocked, "penantang_ulung")
+	end
+
+	if won == true then
+		state.duelWins += 1
+	end
+
+	state.duelBestStreak = math.max(state.duelBestStreak, sanitizeNonNegInt(currentStreak))
+
+	if state.duelWins >= 5 and state.activityBadges.juara_duel_5 ~= true then
+		state.activityBadges.juara_duel_5 = true
+		table.insert(newlyUnlocked, "juara_duel_5")
+	end
+
+	if cache[userId] ~= nil then
+		dirty[userId] = true
+		task.spawn(persistUser, userId, false)
+	end
+
+	return newlyUnlocked
+end
+
 function ReportService.getExplorationBadges(userId: number): { ExplorationBadge }
 	local state = explorationCache[userId]
 	local visitedCount = 0
@@ -911,6 +970,9 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 	local kutuBukuUnlocked = false
 	local bugarOlahragaUnlocked = false
 	local pramukaSiagaUnlocked = false
+	local penantangUlungUnlocked = false
+	local juaraDuel5Unlocked = false
+	local duelWins = 0
 
 	if state ~= nil then
 		for landmarkId, visited in pairs(state.visitedLandmarks) do
@@ -928,6 +990,9 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 		kutuBukuUnlocked = state.activityBadges.kutu_buku == true
 		bugarOlahragaUnlocked = state.activityBadges.bugar_olahraga == true
 		pramukaSiagaUnlocked = state.activityBadges.pramuka_siaga == true
+		penantangUlungUnlocked = state.activityBadges.penantang_ulung == true
+		duelWins = sanitizeNonNegInt(state.duelWins)
+		juaraDuel5Unlocked = state.activityBadges.juara_duel_5 == true or duelWins >= 5
 	end
 
 	if not dailyUnlocked then
@@ -997,6 +1062,22 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = if pramukaSiagaUnlocked then 1 else 0,
 			target = 1,
 			unlocked = pramukaSiagaUnlocked,
+		},
+		{
+			id = "penantang_ulung",
+			title = "Penantang Ulung",
+			description = "Menyelesaikan pertandingan Duel Kuis 1v1 pertama.",
+			progress = if penantangUlungUnlocked then 1 else 0,
+			target = 1,
+			unlocked = penantangUlungUnlocked,
+		},
+		{
+			id = "juara_duel_5",
+			title = "Juara Duel 5×",
+			description = "Memenangkan 5 pertandingan Duel Kuis 1v1.",
+			progress = math.min(duelWins, 5),
+			target = 5,
+			unlocked = juaraDuel5Unlocked,
 		},
 	}
 end

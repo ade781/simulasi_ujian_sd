@@ -20,6 +20,7 @@
     {
       "id": "k2_bind_s2_sts_001",
       "topic": "Tanda Koma",
+      "difficulty": "easy",
       "prompt": "Penggunaan tanda koma (,) yang tepat untuk perincian adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_bind_s2_sts_002",
       "topic": "Kata Sapaan Sopan",
+      "difficulty": "hard",
       "prompt": "Saat tidak sengaja menjatuhkan buku teman, kata ajaib yang seharusnya kamu ucapkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_bind_s2_sts_003",
       "topic": "Kata Sapaan Sopan",
+      "difficulty": "medium",
       "prompt": "Setelah diberi pensil pinjaman oleh teman, sebaiknya kita mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_bind_s2_sts_004",
       "topic": "Kata Sapaan Sopan",
+      "difficulty": "hard",
       "prompt": "Saat hendak lewat di depan guru yang sedang berbicara, kita sebaiknya mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_bind_s2_sts_005",
       "topic": "Antonim (Lawan Kata)",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'rajin' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_bind_s2_sts_006",
       "topic": "Antonim (Lawan Kata)",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'besar' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_bind_s2_sts_007",
       "topic": "Antonim (Lawan Kata)",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'mahal' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_bind_s2_sts_008",
       "topic": "Kata Benda",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk kata benda?",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_bind_s2_sts_009",
       "topic": "Kata Sifat",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk kata sifat?",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_bind_s2_sts_010",
       "topic": "Berteman dalam Keragaman",
+      "difficulty": "medium",
       "prompt": "Meskipun Edo berambut keriting dan Budi berambut lurus, mereka tetap bermain bersama. Sikap mereka menunjukkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_bind_s2_sts_011",
       "topic": "Pantun Sederhana",
+      "difficulty": "hard",
       "prompt": "Bacalah pantun:\nPergi ke pasar membeli mangga,\nJangan lupa membeli pepaya.\nMari menabung sejak muda,\nAgar masa depan menjadi jaya.\nPesan dari pantun tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_bind_s2_sts_012",
       "topic": "Bijak Memakai Uang",
+      "difficulty": "easy",
       "prompt": "Arti peribahasa 'Hemat pangkal kaya' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_bind_s2_sts_013",
       "topic": "Kebutuhan vs Keinginan",
+      "difficulty": "easy",
       "prompt": "Manakah di bawah ini yang termasuk KEBUTUHAN bagi seorang siswa?",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_bind_s2_sts_014",
       "topic": "Kebutuhan vs Keinginan",
+      "difficulty": "medium",
       "prompt": "Raka ingin membeli es krim, padahal ia sudah minum air dan baru saja makan. Membeli es krim termasuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_bind_s2_sts_015",
       "topic": "Kosakata Keuangan",
+      "difficulty": "medium",
       "prompt": "Tempat yang aman untuk menyimpan uang tabungan selain celengan di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_bind_s2_sts_016",
       "topic": "Kosakata Keuangan",
+      "difficulty": "easy",
       "prompt": "Anak yang suka menghabiskan uang untuk membeli barang yang tidak perlu disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_bind_s2_sts_017",
       "topic": "Membaca Daftar Harga",
+      "difficulty": "hard",
       "prompt": "Daftar harga kantin: Roti Rp2.000, Susu Rp3.000, Jeruk Rp1.000. Benda yang harganya paling murah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_bind_s2_sts_018",
       "topic": "Cara Mendapat Uang",
+      "difficulty": "medium",
       "prompt": "Cara yang baik untuk mendapatkan uang saku tambahan bagi anak adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_bind_s2_sts_019",
       "topic": "Tanda Koma",
+      "difficulty": "medium",
       "prompt": "Pada kalimat 'Rani, tolong tutup pintu itu!', tanda koma digunakan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_bind_s2_sts_020",
       "topic": "Memahami Teks",
+      "difficulty": "hard",
       "prompt": "Bacalah: 'Siti dan Lani berteman baik. Meski berbeda kesukaan buah, mereka saling berbagi.' Apa sifat Siti dan Lani?",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_bind_s2_sts_021",
       "topic": "Antonim (Lawan Kata)",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'jujur' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_bind_s2_sts_022",
       "topic": "Kata Sapaan Sopan",
+      "difficulty": "medium",
       "prompt": "Saat ingin meminta bantuan ibu mengambilkan gelas di rak tinggi, kata yang tepat diucapkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_bind_s2_sts_023",
       "topic": "Menabung",
+      "difficulty": "hard",
       "prompt": "Uang saku Andi Rp5.000. Ia jajan Rp3.000 dan sisanya ditabung. Berapa uang yang ditabung Andi?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_bind_s2_sts_024",
       "topic": "Kata Benda",
+      "difficulty": "medium",
       "prompt": "Benda berikut yang biasanya ada di dalam kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_bind_s2_sts_025",
       "topic": "Rima Pantun",
+      "difficulty": "medium",
       "prompt": "Akhiran bunyi kata 'pepaya' sama dengan akhiran bunyi kata ...",
       "image_ref": null,
       "image_alt": null,

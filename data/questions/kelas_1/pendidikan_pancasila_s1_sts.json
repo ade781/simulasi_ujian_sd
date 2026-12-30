@@ -20,6 +20,7 @@
     {
       "id": "k1_ppkn_s1_sts_001",
       "topic": "Lambang Negara",
+      "difficulty": "easy",
       "prompt": "Lambang negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ppkn_s1_sts_002",
       "topic": "Bendera Negara",
+      "difficulty": "easy",
       "prompt": "Warna bendera negara Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ppkn_s1_sts_003",
       "topic": "Simbol Sila ke-1",
+      "difficulty": "easy",
       "prompt": "Simbol sila pertama Pancasila (Ketuhanan Yang Maha Esa) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ppkn_s1_sts_004",
       "topic": "Bunyi Sila ke-2",
+      "difficulty": "easy",
       "prompt": "Sila kedua Pancasila yang bersimbol rantai berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ppkn_s1_sts_005",
       "topic": "Simbol Sila ke-3",
+      "difficulty": "easy",
       "prompt": "Simbol sila ketiga Pancasila 'Persatuan Indonesia' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ppkn_s1_sts_006",
       "topic": "Simbol Sila ke-4 dan ke-5",
+      "difficulty": "easy",
       "prompt": "Simbol 'Padi dan Kapas' merupakan lambang Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ppkn_s1_sts_007",
       "topic": "Penerapan Sila ke-1",
+      "difficulty": "easy",
       "prompt": "Sebelum mulai makan bersama di rumah, sebaiknya kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ppkn_s1_sts_008",
       "topic": "Lagu Kebangsaan",
+      "difficulty": "easy",
       "prompt": "Judul lagu kebangsaan negara Indonesia yang dinyanyikan saat upacara bendera adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ppkn_s1_sts_009",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Saat hendak berangkat ke sekolah, aturan baik yang harus dilakukan kepada orang tua adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ppkn_s1_sts_010",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Setelah selesai bermain di ruang tamu, mainan yang berserakan sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ppkn_s1_sts_011",
       "topic": "Aturan di Sekolah",
+      "difficulty": "easy",
       "prompt": "Contoh perbuatan mematuhi aturan di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ppkn_s1_sts_012",
       "topic": "Manfaat Mematuhi Aturan",
+      "difficulty": "medium",
       "prompt": "Jika semua anggota keluarga mematuhi aturan di rumah, suasana rumah akan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ppkn_s1_sts_013",
       "topic": "Simbol Sila ke-4",
+      "difficulty": "easy",
       "prompt": "Simbol sila keempat Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ppkn_s1_sts_014",
       "topic": "Jumlah Sila Pancasila",
+      "difficulty": "easy",
       "prompt": "Banyak sila dalam Pancasila ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ppkn_s1_sts_015",
       "topic": "Semboyan Negara",
+      "difficulty": "easy",
       "prompt": "Pita putih yang dicengkeram burung Garuda Pancasila bertuliskan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ppkn_s1_sts_016",
       "topic": "Bendera Negara",
+      "difficulty": "easy",
       "prompt": "Pada bendera Indonesia, warna merah berarti berani dan warna putih berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ppkn_s1_sts_017",
       "topic": "Aturan di Rumah",
+      "difficulty": "easy",
       "prompt": "Ketika pulang dari sekolah, sepatu sebaiknya diletakkan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ppkn_s1_sts_018",
       "topic": "Aturan di Sekolah",
+      "difficulty": "easy",
       "prompt": "Saat upacara bendera berlangsung, sikap yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ppkn_s1_sts_019",
       "topic": "Penerapan Sila ke-2",
+      "difficulty": "medium",
       "prompt": "Jika melihat teman jatuh saat bermain di halaman, sebaiknya kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ppkn_s1_sts_020",
       "topic": "Penerapan Sila ke-3",
+      "difficulty": "easy",
       "prompt": "Membersihkan ruang kelas bersama-sama disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ppkn_s1_sts_021",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Agar besok tidak terlambat bangun ke sekolah, malam hari kita harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ppkn_s1_sts_022",
       "topic": "Aturan di Sekolah",
+      "difficulty": "easy",
       "prompt": "Memakai seragam sekolah sesuai jadwal hari merupakan contoh aturan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ppkn_s1_sts_023",
       "topic": "Menghormati Orang Tua",
+      "difficulty": "medium",
       "prompt": "Ketika dinasihati oleh ayah dan ibu, sikap kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ppkn_s1_sts_024",
       "topic": "Penerapan Sila ke-4",
+      "difficulty": "medium",
       "prompt": "Ketika memilih ketua kelas secara bersama-sama, kita sebaiknya melakukan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ppkn_s1_sts_025",
       "topic": "Penerapan Sila ke-5",
+      "difficulty": "easy",
       "prompt": "Contoh sikap adil saat bermain bersama teman adalah ...",
       "image_ref": null,
       "image_alt": null,

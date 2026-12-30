@@ -20,6 +20,7 @@
     {
       "id": "k2_ipas_s2_sas_001",
       "topic": "Cuaca dan Musim",
+      "difficulty": "medium",
       "prompt": "Ciri-ciri cuaca cerah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ipas_s2_sas_002",
       "topic": "Cuaca dan Musim",
+      "difficulty": "medium",
       "prompt": "Di Indonesia, ada dua musim yaitu musim kemarau dan musim ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ipas_s2_sas_003",
       "topic": "Transportasi",
+      "difficulty": "medium",
       "prompt": "Alat transportasi berikut yang berjalan di atas rel adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ipas_s2_sas_004",
       "topic": "Transportasi",
+      "difficulty": "medium",
       "prompt": "Alat transportasi yang dapat terbang di udara adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ipas_s2_sas_005",
       "topic": "Kenampakan Alam",
+      "difficulty": "medium",
       "prompt": "Hamparan pasir yang bertemu langsung dengan air laut disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ipas_s2_sas_006",
       "topic": "Sumber Energi",
+      "difficulty": "medium",
       "prompt": "Alat listrik di rumah yang dapat menghasilkan angin untuk menyejukkan ruangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ipas_s2_sas_007",
       "topic": "Sumber Energi",
+      "difficulty": "medium",
       "prompt": "Benda yang mengubah energi listrik menjadi panas untuk merapikan baju adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ipas_s2_sas_008",
       "topic": "Hemat Air",
+      "difficulty": "medium",
       "prompt": "Sikap menghemat air bersih di rumah dapat dilakukan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ipas_s2_sas_009",
       "topic": "Makanan Sehat",
+      "difficulty": "medium",
       "prompt": "Sebelum makan siang, kebiasaan sehat yang wajib kita lakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ipas_s2_sas_010",
       "topic": "Hewan dan Makanannya",
+      "difficulty": "easy",
       "prompt": "Hewan kelinci dan kambing biasanya memakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ipas_s2_sas_011",
       "topic": "Pertumbuhan Hewan",
+      "difficulty": "medium",
       "prompt": "Anak ayam yang dirawat dan diberi makan dengan baik akan tumbuh menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ipas_s2_sas_012",
       "topic": "Manfaat Tumbuhan",
+      "difficulty": "medium",
       "prompt": "Bagian tanaman yang biasa digunakan manusia untuk membuat meja dan kursi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ipas_s2_sas_013",
       "topic": "Kebersihan Lingkungan",
+      "difficulty": "medium",
       "prompt": "Menumpuk sampah di dalam selokan dapat menyebabkan bencana ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ipas_s2_sas_014",
       "topic": "Keamanan di Jalan",
+      "difficulty": "medium",
       "prompt": "Ketika menyeberang jalan raya, tempat yang paling aman adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ipas_s2_sas_015",
       "topic": "Keamanan di Jalan",
+      "difficulty": "medium",
       "prompt": "Pada lampu lalu lintas, warna merah artinya kendaraan harus ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ipas_s2_sas_016",
       "topic": "Arah dan Denah",
+      "difficulty": "hard",
       "prompt": "Jika kita menghadap ke arah matahari terbit di timur, maka punggung kita menghadap ke arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ipas_s2_sas_017",
       "topic": "Pekerjaan Sekitar",
+      "difficulty": "medium",
       "prompt": "Orang yang bertugas memeriksa dan mengobati orang sakit di rumah sakit adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ipas_s2_sas_018",
       "topic": "Pekerjaan Sekitar",
+      "difficulty": "medium",
       "prompt": "Nelayan adalah orang yang pekerjaannya mencari ... di laut.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ipas_s2_sas_019",
       "topic": "Benda Langit",
+      "difficulty": "medium",
       "prompt": "Benda langit yang tampak berkelap-kelip pada malam hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ipas_s2_sas_020",
       "topic": "Perubahan Benda",
+      "difficulty": "medium",
       "prompt": "Jika es batu dibiarkan di luar kulkas pada siang hari, lama-kelamaan es batu akan berubah menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ipas_s2_sas_021",
       "topic": "Merawat Diri",
+      "difficulty": "easy",
       "prompt": "Sikat gigi dan pasta gigi digunakan untuk menjaga kesehatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ipas_s2_sas_022",
       "topic": "Alat Komunikasi",
+      "difficulty": "medium",
       "prompt": "Alat yang biasa digunakan untuk mendengar berita atau musik tanpa layar gambar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ipas_s2_sas_023",
       "topic": "Daur Ulang Sederhana",
+      "difficulty": "medium",
       "prompt": "Botol plastik bekas air minum yang masih bersih dapat dimanfaatkan kembali menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ipas_s2_sas_024",
       "topic": "Sifat Benda",
+      "difficulty": "easy",
       "prompt": "Benda di bawah ini yang permukaannya terasa lembut dan halus adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ipas_s2_sas_025",
       "topic": "Kesehatan Lingkungan",
+      "difficulty": "easy",
       "prompt": "Menanam pohon di sekitar sekolah membuat udara menjadi terasa lebih ...",
       "image_ref": null,
       "image_alt": null,

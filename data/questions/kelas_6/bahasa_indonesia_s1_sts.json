@@ -20,6 +20,7 @@
     {
       "id": "k6_bind_s1_sts_001",
       "topic": "Ide Pokok",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Desa Kasongan di Bantul terkenal sebagai sentra kerajinan gerabah. Setiap hari, para perajin membentuk tanah liat menjadi guci, vas bunga, hingga patung hias. Hasil karya mereka tidak hanya dipasarkan di Yogyakarta, tetapi juga diekspor ke berbagai negara.\"\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_bind_s1_sts_002",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "hard",
       "prompt": "Bacalah penggalan cerita berikut!\n\"Meskipun tasnya sudah usang, Sinta tetap rajin menyisihkan uang jajannya untuk membeli buku cerita bekas. Ketika teman-temannya mengajak membeli mainan mahal, Sinta hanya tersenyum dan berkata bahwa ilmu lebih ia butuhkan.\"\nSifat tokoh Sinta dalam penggalan cerita tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_bind_s1_sts_003",
       "topic": "Informasi Formulir",
+      "difficulty": "hard",
       "prompt": "Pada formulir pendaftaran lomba baca puisi tertulis kolom: \"Tempat, Tanggal Lahir: ..................\". Data yang paling tepat untuk mengisi kolom tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_bind_s1_sts_004",
       "topic": "Surat Resmi",
+      "difficulty": "medium",
       "prompt": "Kalimat penutup surat resmi undangan rapat orang tua murid yang paling efektif dan santun adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_bind_s1_sts_005",
       "topic": "Kalimat Langsung dan Tidak Langsung",
+      "difficulty": "medium",
       "prompt": "Bentuk kalimat tidak langsung yang tepat dari kalimat langsung: Ibu berpesan, \"Jangan lupa membawa jas hujan karena langit sudah mendung.\"",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_bind_s1_sts_006",
       "topic": "Majas",
+      "difficulty": "medium",
       "prompt": "Bacalah kalimat berikut!\n\"Angin pagi di pesisir Pantai Samas berbisik lembut menyapa para wisatawan.\"\nMajas yang digunakan dalam kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_bind_s1_sts_007",
       "topic": "Ejaan dan Tanda Baca",
+      "difficulty": "easy",
       "prompt": "Penulisan kalimat langsung berikut yang sesuai dengan kaidah EYD V adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_bind_s1_sts_008",
       "topic": "Teks Laporan Hasil Pengamatan",
+      "difficulty": "medium",
       "prompt": "Sebuah kelompok siswa mewawancarai petani cabai di lahan pasir Pantai Pandansimo untuk membuat laporan. Pertanyaan wawancara yang paling tepat untuk mengetahui kendala utama petani adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_bind_s1_sts_009",
       "topic": "Kosakata Baku",
+      "difficulty": "medium",
       "prompt": "Perhatikan kalimat berikut: \"Para atlit sedang berlatih tehnik pernafasan sebelum lomba dimulai.\"\nPerbaikan kata-kata baku yang tepat untuk kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_bind_s1_sts_010",
       "topic": "Opini dan Fakta",
+      "difficulty": "easy",
       "prompt": "Di antara kalimat-kalimat berikut yang merupakan kalimat fakta adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_bind_s1_sts_011",
       "topic": "Teks Eksplanasi",
+      "difficulty": "hard",
       "prompt": "Cermati kalimat acak berikut:\n(1) Air di permukaan bumi menguap karena panas matahari.\n(2) Titik-titik air berkumpul membentuk awan.\n(3) Awan yang semakin berat akhirnya turun sebagai hujan.\n(4) Uap air naik ke udara dan mengalami pendinginan menjadi titik air.\nUrutan proses terjadinya hujan yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_bind_s1_sts_012",
       "topic": "Menyimpulkan Infografis / Pesan Teks",
+      "difficulty": "hard",
       "prompt": "Sebuah poster di sekolah bertuliskan: \"Matikan keran setelah mencuci tangan, cabut steker listrik saat tidak dipakai, dan gunakan lampu LED.\"\nSimpulan tujuan utama poster tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_bind_s1_sts_013",
       "topic": "Surat Pribadi dan Resmi",
+      "difficulty": "medium",
       "prompt": "Ciri pembeda utama antara surat pribadi dan surat resmi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_bind_s1_sts_014",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "hard",
       "prompt": "Dalam cerita \"Kupu-Kupu di Taman Sekolah\", tertulis kalimat: \"Saat matahari mulai condong ke barat, Lani bergegas merapikan pot bunga di halaman belakang sekolah.\"\nLatar tempat dan waktu pada kutipan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_bind_s1_sts_015",
       "topic": "Sinonim",
+      "difficulty": "medium",
       "prompt": "Perhatikan kalimat berikut: \"Musisi muda itu sangat gigih berlatih gamelan sebelum tampil di festival internasional.\"\nSinonim yang tepat untuk kata \"gigih\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_bind_s1_sts_016",
       "topic": "Antonim",
+      "difficulty": "medium",
       "prompt": "Antonim (lawan kata) dari kata \"modern\" pada kalimat \"Alat musik tradisional dipadukan dengan aransemen modern\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_bind_s1_sts_017",
       "topic": "Kalimat Efektif",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat berikut yang merupakan kalimat efektif?",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_bind_s1_sts_018",
       "topic": "Majas Metafora",
+      "difficulty": "medium",
       "prompt": "Perhatikan kalimat berikut: \"Rani dijuluki bintang kelas karena selalu meraih nilai tertinggi dan senang membantu temannya.\"\nArti ungkapan \"bintang kelas\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_bind_s1_sts_019",
       "topic": "Informasi Surel / Surat Elektronik",
+      "difficulty": "medium",
       "prompt": "Saat mengirim surat elektronik (surel) kepada wali kelas untuk mengumpulkan tugas, bagian \"Subjek\" sebaiknya diisi dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_bind_s1_sts_020",
       "topic": "Amanat Cerita",
+      "difficulty": "hard",
       "prompt": "Bacalah ringkasan fabel berikut!\n\"Si Semut rajin mengumpulkan makanan sepanjang musim panas, sedangkan Si Belalang hanya bermain dan bernyanyi. Ketika musim dingin tiba, Si Belalang kelaparan dan meminta bantuan kepada Si Semut.\"\nAmanat yang dapat diambil dari fabel tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_bind_s1_sts_021",
       "topic": "Penggunaan Huruf Kapital",
+      "difficulty": "easy",
       "prompt": "Penulisan huruf kapital yang tepat menurut EYD V terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_bind_s1_sts_022",
       "topic": "Wawancara",
+      "difficulty": "easy",
       "prompt": "Orang yang diwawancarai dan memberikan informasi dalam kegiatan wawancara disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_bind_s1_sts_023",
       "topic": "Peta Pikiran",
+      "difficulty": "medium",
       "prompt": "Tujuan utama membuat peta pikiran (mind map) setelah membaca teks informasional yang panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_bind_s1_sts_024",
       "topic": "Kosakata Seni Musik",
+      "difficulty": "medium",
       "prompt": "Arti kata \"aransemen\" dalam kalimat \"Angklung dimainkan dengan aransemen lagu daerah yang merdu\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_bind_s1_sts_025",
       "topic": "Teks Deskripsi",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Museum Benteng Vredeburg memiliki bangunan berwarna putih dengan halaman rumput yang luas. Di dalamnya terdapat diorama yang menggambarkan perjuangan kemerdekaan Indonesia. Suasana di sekitar museum terasa rapi dan teduh.\"\nParagraf tersebut termasuk jenis paragraf ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_bind_s1_sts_026",
       "topic": "Kalimat Majemuk",
+      "difficulty": "easy",
       "prompt": "Kata penghubung (konjungsi) yang tepat untuk melengkapi kalimat: \"Bima tetap semangat berlatih silat ... kakinya masih sedikit pegal.\"",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_bind_s1_sts_027",
       "topic": "Membaca Formulir",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat mencantumkan nomor telepon orang tua pada formulir pendaftaran kegiatan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_bind_s1_sts_028",
       "topic": "Simpulan Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Kain batik tulis memerlukan proses yang cukup lama, mulai dari menggambar pola, mencanting malam, mewarnai, hingga melorod. Setiap motif batik mengandung makna filosofis tentang kehidupan dan alam. Oleh karena itu, kain batik tulis layak dihargai sebagai warisan budaya yang bernilai tinggi.\"\nSimpulan yang tepat dari paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_bind_s1_sts_029",
       "topic": "Majas Hiperbola",
+      "difficulty": "easy",
       "prompt": "Kalimat berikut yang menggunakan majas hiperbola (melebih-lebihkan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_bind_s1_sts_030",
       "topic": "Etika Diskusi",
+      "difficulty": "medium",
       "prompt": "Saat teman sedang menyampaikan pendapat berbeda dalam diskusi kelompok, sikap yang paling santun adalah ...",
       "image_ref": null,
       "image_alt": null,

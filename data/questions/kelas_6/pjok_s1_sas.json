@@ -20,10 +20,16 @@
     {
       "id": "k6_pjok_s1_sas_001",
       "topic": "Permainan Net - Bulu Tangkis",
+      "difficulty": "easy",
       "prompt": "Pukulan keras dan menukik tajam ke area lapangan lawan dalam permainan bulu tangkis disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Smash", "Servis pendek", "Netting", "Lob"],
+      "options": [
+        "Smash",
+        "Servis pendek",
+        "Netting",
+        "Lob"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Smash adalah pukulan serangan utama dalam bulu tangkis yang diarahkan cepat dan menukik.",
@@ -32,10 +38,16 @@
     {
       "id": "k6_pjok_s1_sas_002",
       "topic": "Permainan Net - Bulu Tangkis",
+      "difficulty": "easy",
       "prompt": "Alat yang dipukul menggunakan raket dalam permainan bulu tangkis adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Bola tenis", "Kok (shuttlecock)", "Bola pingpong", "Bola kasti"],
+      "options": [
+        "Bola tenis",
+        "Kok (shuttlecock)",
+        "Bola pingpong",
+        "Bola kasti"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Bulu tangkis menggunakan kok atau shuttlecock yang ringan berbulu.",
@@ -44,10 +56,16 @@
     {
       "id": "k6_pjok_s1_sas_003",
       "topic": "Permainan Net - Bulu Tangkis",
+      "difficulty": "easy",
       "prompt": "Pukulan lambung tinggi ke arah belakang lapangan lawan dalam bulu tangkis disebut pukulan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Drop shot", "Netting", "Lob", "Drive"],
+      "options": [
+        "Drop shot",
+        "Netting",
+        "Lob",
+        "Drive"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pukulan lob melambungkan kok tinggi dan jauh ke garis belakang lawan.",
@@ -56,6 +74,7 @@
     {
       "id": "k6_pjok_s1_sas_004",
       "topic": "Permainan Lapangan - Kasti",
+      "difficulty": "medium",
       "prompt": "Gerak dasar utama yang harus dikuasai pemain dalam permainan bola kasti adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -73,10 +92,16 @@
     {
       "id": "k6_pjok_s1_sas_005",
       "topic": "Permainan Lapangan - Kasti",
+      "difficulty": "hard",
       "prompt": "Untuk menangkap bola yang datang melambung tinggi di atas kepala, posisi kedua telapak tangan sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Terbuka menghadap ke atas membentuk mangkuk", "Dikepalkan rapat di dada", "Ditaruh di belakang punggung", "Diletakkan di tanah"],
+      "options": [
+        "Terbuka menghadap ke atas membentuk mangkuk",
+        "Dikepalkan rapat di dada",
+        "Ditaruh di belakang punggung",
+        "Diletakkan di tanah"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Posisi tangan terbuka menyerupai mangkuk membantu meredam laju bola lambung agar tidak memantul.",
@@ -85,10 +110,16 @@
     {
       "id": "k6_pjok_s1_sas_006",
       "topic": "Atletik - Lari Jarak Pendek",
+      "difficulty": "hard",
       "prompt": "Jenis start yang digunakan pada lomba lari jarak pendek (sprint) 60 meter atau 100 meter adalah start ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berdiri", "Jongkok", "Melayang", "Duduk"],
+      "options": [
+        "Berdiri",
+        "Jongkok",
+        "Melayang",
+        "Duduk"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Start jongkok memberikan daya dorong ledak yang kuat saat pelari mulai melesat.",
@@ -97,6 +128,7 @@
     {
       "id": "k6_pjok_s1_sas_007",
       "topic": "Atletik - Lari Jarak Pendek",
+      "difficulty": "hard",
       "prompt": "Urutan aba-aba resmi yang digunakan dalam start jongkok adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -114,10 +146,16 @@
     {
       "id": "k6_pjok_s1_sas_008",
       "topic": "Atletik - Lari Estafet",
+      "difficulty": "medium",
       "prompt": "Lari sambung beregu yang dilakukan secara bergantian dengan membawa tongkat disebut lari ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Maraton", "Sprint tunggal", "Halang rintang", "Estafet"],
+      "options": [
+        "Maraton",
+        "Sprint tunggal",
+        "Halang rintang",
+        "Estafet"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Lari estafet melibatkan 4 pelari per tim yang saling mengoper tongkat estafet.",
@@ -126,6 +164,7 @@
     {
       "id": "k6_pjok_s1_sas_009",
       "topic": "Atletik - Lompat Jauh",
+      "difficulty": "hard",
       "prompt": "Urutan tahapan gerak dalam olahraga lompat jauh yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -143,10 +182,16 @@
     {
       "id": "k6_pjok_s1_sas_010",
       "topic": "Atletik - Lompat Jauh",
+      "difficulty": "hard",
       "prompt": "Saat mendarat di bak pasir dalam lompat jauh, sebaiknya menggunakan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Satu lutut saja", "Kedua kaki bersama-sama dengan lutut mengeper", "Punggung terlebih dahulu", "Kedua tangan lurus ke bawah"],
+      "options": [
+        "Satu lutut saja",
+        "Kedua kaki bersama-sama dengan lutut mengeper",
+        "Punggung terlebih dahulu",
+        "Kedua tangan lurus ke bawah"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mendarat dengan kedua kaki dan lutut menekuk (mengeper) mengurangi benturan dan menjaga keseimbangan.",
@@ -155,10 +200,16 @@
     {
       "id": "k6_pjok_s1_sas_011",
       "topic": "Bela Diri - Pencak Silat",
+      "difficulty": "easy",
       "prompt": "Seni bela diri tradisional asli bangsa Indonesia yang diakui dunia adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Karate", "Taekwondo", "Pencak silat", "Judo"],
+      "options": [
+        "Karate",
+        "Taekwondo",
+        "Pencak silat",
+        "Judo"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Pencak silat merupakan warisan seni bela diri tradisional yang berasal dari Indonesia.",
@@ -167,10 +218,16 @@
     {
       "id": "k6_pjok_s1_sas_012",
       "topic": "Bela Diri - Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Posisi dasar menapakkan kaki untuk memperkokoh tubuh saat menyerang atau bertahan dalam pencak silat disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tendangan", "Pukulan lurus", "Elakan", "Kuda-kuda"],
+      "options": [
+        "Tendangan",
+        "Pukulan lurus",
+        "Elakan",
+        "Kuda-kuda"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Kuda-kuda yang kuat menjaga keseimbangan pesilat agar tidak mudah goyah.",
@@ -179,10 +236,16 @@
     {
       "id": "k6_pjok_s1_sas_013",
       "topic": "Bela Diri - Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Usaha pembelaan dalam pencak silat dengan cara menggagalkan serangan lawan menggunakan tangan atau kaki disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Tangkisan", "Kuda-kuda depan", "Sikap hormat", "Salam pembuka"],
+      "options": [
+        "Tangkisan",
+        "Kuda-kuda depan",
+        "Sikap hormat",
+        "Salam pembuka"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Tangkisan menahan atau mengalihkan arah serangan lawan secara langsung.",
@@ -191,10 +254,16 @@
     {
       "id": "k6_pjok_s1_sas_014",
       "topic": "Bela Diri - Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Menghindari serangan lawan dengan menggeser posisi tubuh tanpa menyentuh serangan tersebut disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Pukulan", "Elakan/hindaran", "Tangkisan atas", "Tendangan sabit"],
+      "options": [
+        "Pukulan",
+        "Elakan/hindaran",
+        "Tangkisan atas",
+        "Tendangan sabit"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Elakan mengutamakan perpindahan tubuh agar serangan lawan tidak mengenai sasaran.",
@@ -203,10 +272,16 @@
     {
       "id": "k6_pjok_s1_sas_015",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Kemampuan tubuh untuk melakukan aktivitas fisik dalam waktu lama tanpa cepat lelah disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kecepatan", "Kelenturan", "Daya tahan", "Keseimbangan"],
+      "options": [
+        "Kecepatan",
+        "Kelenturan",
+        "Daya tahan",
+        "Keseimbangan"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Daya tahan jantung dan paru-paru sangat terlatih melalui jogging, bersepeda, atau renang.",
@@ -215,10 +290,16 @@
     {
       "id": "k6_pjok_s1_sas_016",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "easy",
       "prompt": "Latihan push-up terutama bermanfaat untuk melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Betis", "Paha belakang", "Leher", "Lengan, bahu, dan dada"],
+      "options": [
+        "Betis",
+        "Paha belakang",
+        "Leher",
+        "Lengan, bahu, dan dada"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Push-up menopang dan mengangkat berat tubuh menggunakan otot lengan, bahu, dan dada.",
@@ -227,10 +308,16 @@
     {
       "id": "k6_pjok_s1_sas_017",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "easy",
       "prompt": "Latihan sit-up (baring duduk) dilakukan untuk meningkatkan kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Perut", "Jari kaki", "Telinga", "Bahu atas"],
+      "options": [
+        "Perut",
+        "Jari kaki",
+        "Telinga",
+        "Bahu atas"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Sit-up melatih otot perut agar lebih kuat dan menopang postur tubuh.",
@@ -239,10 +326,16 @@
     {
       "id": "k6_pjok_s1_sas_018",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Lari bolak-balik (shuttle run) bertujuan untuk melatih komponen kebugaran berupa ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kelenturan leher", "Kelincahan (agility)", "Daya tahan lengan", "Keseimbangan duduk"],
+      "options": [
+        "Kelenturan leher",
+        "Kelincahan (agility)",
+        "Daya tahan lengan",
+        "Keseimbangan duduk"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Shuttle run menuntut perubahan arah lari secara cepat tanpa kehilangan keseimbangan.",
@@ -251,10 +344,16 @@
     {
       "id": "k6_pjok_s1_sas_019",
       "topic": "Permainan Net - Tenis Meja",
+      "difficulty": "easy",
       "prompt": "Pemukul bola dalam permainan tenis meja (pingpong) disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Raket", "Stik", "Bet", "Tongkat"],
+      "options": [
+        "Raket",
+        "Stik",
+        "Bet",
+        "Tongkat"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Tenis meja dimainkan menggunakan pemukul kayu berlapis karet yang disebut bet.",
@@ -263,10 +362,16 @@
     {
       "id": "k6_pjok_s1_sas_020",
       "topic": "Atletik - Lempar",
+      "difficulty": "medium",
       "prompt": "Latihan lempar turbo atau roket plastik di SD merupakan dasar pengenalan cabang atletik ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Lompat tinggi", "Lari gawang", "Lompat jauh", "Lempar lembing"],
+      "options": [
+        "Lompat tinggi",
+        "Lari gawang",
+        "Lompat jauh",
+        "Lempar lembing"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Turbo dirancang aman dan ringan untuk melatih teknik dasar lempar lembing bagi anak SD.",
@@ -275,10 +380,16 @@
     {
       "id": "k6_pjok_s1_sas_021",
       "topic": "Permainan Net - Bulu Tangkis",
+      "difficulty": "medium",
       "prompt": "Pukulan pelan dan tipis tepat di atas net agar kok jatuh dekat garis net lawan disebut ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Netting", "Smash", "Lob", "Drive"],
+      "options": [
+        "Netting",
+        "Smash",
+        "Lob",
+        "Drive"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Netting memerlukan kehalusan sentuhan agar kok meluncur tipis melewati bibir net.",
@@ -287,10 +398,16 @@
     {
       "id": "k6_pjok_s1_sas_022",
       "topic": "Atletik - Lari Jarak Pendek",
+      "difficulty": "hard",
       "prompt": "Saat memasuki garis finis pada lari jarak pendek, posisi tubuh yang dianjurkan adalah ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Berhenti mendadak sebelum garis", "Mencondongkan dada ke depan", "Menengok ke belakang sambil berjalan", "Melompat mundur"],
+      "options": [
+        "Berhenti mendadak sebelum garis",
+        "Mencondongkan dada ke depan",
+        "Menengok ke belakang sambil berjalan",
+        "Melompat mundur"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Mencondongkan dada ke depan membantu bagian tubuh atas menyentuh pita finis lebih cepat.",
@@ -299,10 +416,16 @@
     {
       "id": "k6_pjok_s1_sas_023",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Gerakan mencium lutut dalam posisi duduk meluruskan kaki berguna untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Kecepatan lari", "Kekuatan pukulan", "Kelenturan otot punggung dan paha", "Daya tahan napas"],
+      "options": [
+        "Kecepatan lari",
+        "Kekuatan pukulan",
+        "Kelenturan otot punggung dan paha",
+        "Daya tahan napas"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Peregangan cium lutut meningkatkan fleksibilitas sendi panggul, punggung, dan otot paha belakang.",
@@ -311,6 +434,7 @@
     {
       "id": "k6_pjok_s1_sas_024",
       "topic": "Bela Diri - Pencak Silat",
+      "difficulty": "medium",
       "prompt": "Nilai luhur yang harus diutamakan saat mempelajari pencak silat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -328,10 +452,16 @@
     {
       "id": "k6_pjok_s1_sas_025",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "hard",
       "prompt": "Aktivitas lari santai (jogging) selama 10–15 menit secara rutin sangat baik untuk kesehatan ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Jantung dan paru-paru", "Kuku jari", "Rambut", "Gigi geraham"],
+      "options": [
+        "Jantung dan paru-paru",
+        "Kuku jari",
+        "Rambut",
+        "Gigi geraham"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Jogging adalah olahraga aerobik yang memperkuat kerja jantung dan kapasitas paru-paru.",

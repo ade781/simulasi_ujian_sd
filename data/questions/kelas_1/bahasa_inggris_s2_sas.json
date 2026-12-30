@@ -20,6 +20,7 @@
     {
       "id": "k1_bing_s2_sas_001",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari kata 'ibu' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_bing_s2_sas_002",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "Arti kata 'father' dalam bahasa Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -48,12 +50,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "'Father' artinya ayah.",
+      "explanation": "Dalam bahasa Inggris, 'father' artinya ayah, salah satu anggota keluarga di rumah.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_003",
       "topic": "Family",
+      "difficulty": "easy",
       "prompt": "Saudara perempuan dalam bahasa Inggris disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_bing_s2_sas_004",
       "topic": "Family",
+      "difficulty": "medium",
       "prompt": "Ayah dari ayah atau ibu kita dalam bahasa Inggris disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_bing_s2_sas_005",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari hewan 'kucing' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -99,12 +104,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "'Cat' artinya kucing.",
+      "explanation": "Bahasa Inggris dari kucing adalah 'cat', sedangkan 'dog' anjing, 'bird' burung, dan 'fish' ikan.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_006",
       "topic": "Animals",
+      "difficulty": "medium",
       "prompt": "Hewan yang hidup di air dan disebut 'fish' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -116,12 +122,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "'Fish' artinya ikan.",
+      "explanation": "Dalam bahasa Inggris, 'fish' artinya ikan, yaitu hewan yang hidup dan berenang di air.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_007",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "Hewan yang bisa terbang dan disebut 'bird' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -133,12 +140,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'Bird' artinya burung.",
+      "explanation": "Dalam bahasa Inggris, 'bird' artinya burung, yaitu hewan bersayap yang bisa terbang.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_008",
       "topic": "Animals",
+      "difficulty": "medium",
       "prompt": "Bahasa Inggris dari hewan 'kelinci' yang bertelinga panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -150,12 +158,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "'Rabbit' artinya kelinci.",
+      "explanation": "Bahasa Inggris dari kelinci adalah 'rabbit', sedangkan 'cow' sapi, 'hen' ayam betina, dan 'duck' bebek.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_009",
       "topic": "Animals",
+      "difficulty": "easy",
       "prompt": "Hewan 'duck' mengeluarkan suara ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_bing_s2_sas_010",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari buah 'pisang' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -184,12 +194,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "'Banana' artinya pisang.",
+      "explanation": "Bahasa Inggris dari pisang adalah 'banana', sedangkan 'apple' apel, 'orange' jeruk, dan 'mango' mangga.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_011",
       "topic": "Fruits",
+      "difficulty": "medium",
       "prompt": "Buah 'apple' berwarna merah atau hijau. Arti 'apple' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -201,12 +212,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'Apple' artinya apel.",
+      "explanation": "Dalam bahasa Inggris, 'apple' artinya apel, buah manis yang biasanya berwarna merah atau hijau.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_012",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "I like 'orange'. Buah yang disukai adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_bing_s2_sas_013",
       "topic": "Fruits",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari buah 'mangga' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -235,12 +248,13 @@
       ],
       "correct_index": 0,
       "shuffle_options": true,
-      "explanation": "'Mango' artinya mangga.",
+      "explanation": "Bahasa Inggris dari mangga adalah 'mango', sedangkan 'melon' melon, 'grape' anggur, dan 'papaya' pepaya.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_014",
       "topic": "Parts of Body",
+      "difficulty": "medium",
       "prompt": "Bagian tubuh 'eye' digunakan untuk melihat. Arti 'eye' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_bing_s2_sas_015",
       "topic": "Parts of Body",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari 'hidung' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -269,12 +284,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'Nose' artinya hidung.",
+      "explanation": "Bahasa Inggris dari hidung adalah 'nose', sedangkan 'ear' telinga, 'hand' tangan, dan 'foot' kaki.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_016",
       "topic": "Parts of Body",
+      "difficulty": "medium",
       "prompt": "Kita mendengar suara dengan 'ears'. Arti 'ears' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_bing_s2_sas_017",
       "topic": "Parts of Body",
+      "difficulty": "easy",
       "prompt": "Perintah 'Raise your hand!' artinya angkat ... kamu.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_bing_s2_sas_018",
       "topic": "Parts of Body",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari 'mulut' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -320,12 +338,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "'Mouth' artinya mulut.",
+      "explanation": "Bahasa Inggris dari mulut adalah 'mouth', sedangkan 'hair' rambut, 'head' kepala, dan 'neck' leher.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_019",
       "topic": "Likes and Dislikes",
+      "difficulty": "easy",
       "prompt": "Kalimat 'I like milk' artinya saya suka ...",
       "image_ref": null,
       "image_alt": null,
@@ -337,12 +356,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "'Milk' artinya susu.",
+      "explanation": "Dalam bahasa Inggris, 'milk' artinya susu, sehingga 'I like milk' berarti saya suka susu.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_020",
       "topic": "Food and Drink",
+      "difficulty": "easy",
       "prompt": "Bahasa Inggris dari 'air' yang biasa kita minum adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -354,12 +374,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "'Water' artinya air.",
+      "explanation": "Bahasa Inggris dari air adalah 'water', sedangkan 'rice' nasi, 'bread' roti, dan 'egg' telur.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 1 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k1_bing_s2_sas_021",
       "topic": "Simple Sentences",
+      "difficulty": "easy",
       "prompt": "She is my sister. Arti kata 'she' adalah dia untuk anak ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_bing_s2_sas_022",
       "topic": "Simple Sentences",
+      "difficulty": "easy",
       "prompt": "... is my father. Kata ganti yang tepat untuk ayah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_bing_s2_sas_023",
       "topic": "Numbers & Objects",
+      "difficulty": "easy",
       "prompt": "I have two eyes. Kalimat itu berarti saya punya ... mata.",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_bing_s2_sas_024",
       "topic": "Pronouns",
+      "difficulty": "easy",
       "prompt": "I have ... apple. Kata yang tepat untuk menyebut satu apel adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_bing_s2_sas_025",
       "topic": "Simple Vocabulary",
+      "difficulty": "easy",
       "prompt": "Lawan kata dari 'big' (besar) adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k4_ipas_s1_sas_001",
       "topic": "Transformasi Energi",
+      "difficulty": "medium",
       "prompt": "Perubahan energi yang terjadi pada kipas angin ketika dihubungkan ke listrik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_ipas_s1_sas_002",
       "topic": "Transformasi Energi",
+      "difficulty": "easy",
       "prompt": "Alat rumah tangga berikut yang mengubah energi listrik menjadi energi panas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_ipas_s1_sas_003",
       "topic": "Energi Kimia",
+      "difficulty": "easy",
       "prompt": "Makanan yang kita makan mengandung energi ... yang diubah tubuh menjadi energi gerak dan panas.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_ipas_s1_sas_004",
       "topic": "Energi Bunyi",
+      "difficulty": "easy",
       "prompt": "Ketika seseorang memetik senar gitar, terjadi perubahan energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_ipas_s1_sas_005",
       "topic": "Sumber Energi Terbarukan",
+      "difficulty": "medium",
       "prompt": "Di kawasan Pantai Baru Bantul terdapat kincir angin dan panel surya yang memanfaatkan energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_ipas_s1_sas_006",
       "topic": "Sumber Energi Tak Terbarukan",
+      "difficulty": "medium",
       "prompt": "Contoh sumber energi yang dapat habis jika terus-menerus dipakai dan memerlukan jutaan tahun untuk terbentuk kembali adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_ipas_s1_sas_007",
       "topic": "Energi Listrik dari Baterai",
+      "difficulty": "easy",
       "prompt": "Di dalam batu baterai senter tersimpan energi ... yang saat dinyalakan berubah menjadi energi listrik lalu cahaya.",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_ipas_s1_sas_008",
       "topic": "Pengaruh Gaya terhadap Benda",
+      "difficulty": "hard",
       "prompt": "Seorang perajin gerabah di Kasongan membentuk segumpal tanah liat menjadi vas bunga yang indah. Hal ini membuktikan bahwa gaya dapat ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_ipas_s1_sas_009",
       "topic": "Pengaruh Gaya terhadap Gerak",
+      "difficulty": "medium",
       "prompt": "Saat penjaga gawang menangkap bola yang melaju kencang ke arah gawang, gaya yang diberikannya membuat benda yang bergerak menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_ipas_s1_sas_010",
       "topic": "Energi Cahaya",
+      "difficulty": "easy",
       "prompt": "Sumber energi cahaya dan panas terbesar bagi kehidupan di bumi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_ipas_s1_sas_011",
       "topic": "Penghematan Energi",
+      "difficulty": "hard",
       "prompt": "Tindakan paling tepat untuk menghemat energi listrik di siang hari saat cuaca cerah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_ipas_s1_sas_012",
       "topic": "Perubahan Energi pada Fotosintesis",
+      "difficulty": "easy",
       "prompt": "Saat tumbuhan berfotosintesis, terjadi perubahan energi cahaya matahari menjadi energi ... yang disimpan dalam bentuk makanan (glukosa/pati).",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_ipas_s1_sas_013",
       "topic": "Alat Musik dan Bunyi",
+      "difficulty": "medium",
       "prompt": "Gamelan Jawa seperti saron dan gong menghasilkan bunyi ketika dipukul. Bagian yang menghasilkan bunyi pada alat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_ipas_s1_sas_014",
       "topic": "Panel Surya",
+      "difficulty": "easy",
       "prompt": "Panel surya yang dipasang di atap rumah berfungsi mengubah energi cahaya matahari menjadi energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_ipas_s1_sas_015",
       "topic": "Gaya Magnet pada Kompas",
+      "difficulty": "easy",
       "prompt": "Jarum kompas selalu menunjuk arah utara dan selatan bumi karena memanfaatkan sifat gaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_ipas_s1_sas_016",
       "topic": "Perubahan Wujud Zat (Ulasan)",
+      "difficulty": "hard",
       "prompt": "Ketika air dingin dituangkan ke gelas kaca, muncul titik-titik air di bagian luar gelas. Penyebabnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_ipas_s1_sas_017",
       "topic": "Fungsi Daun (Ulasan)",
+      "difficulty": "medium",
       "prompt": "Lubang-lubang sangat kecil di permukaan daun yang berfungsi untuk pertukaran gas oksigen dan karbon dioksida disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_ipas_s1_sas_018",
       "topic": "Energi Gerak Menjadi Listrik",
+      "difficulty": "medium",
       "prompt": "Pembangkit Listrik Tenaga Air (PLTA) memanfaatkan derasnya aliran air untuk memutar turbin. Perubahan energi yang terjadi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_ipas_s1_sas_019",
       "topic": "Gaya Gesek Merugikan",
+      "difficulty": "medium",
       "prompt": "Berikut ini merupakan contoh gaya gesek yang merugikan dalam kehidupan sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_ipas_s1_sas_020",
       "topic": "Sifat Cahaya",
+      "difficulty": "medium",
       "prompt": "Cahaya matahari dapat masuk ke dalam kamar melalui jendela kaca bening. Hal ini menunjukkan bahwa cahaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_ipas_s1_sas_021",
       "topic": "Energi Panas",
+      "difficulty": "hard",
       "prompt": "Saat kamu menggosok-gosokkan kedua telapak tangan dengan cepat, tangan terasa hangat. Peristiwa ini menunjukkan perubahan energi ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_ipas_s1_sas_022",
       "topic": "Bagian Tumbuhan Penyimpan Cadangan Makanan",
+      "difficulty": "hard",
       "prompt": "Tumbuhan yang menyimpan cadangan makanannya di bagian akar (umbi akar) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_ipas_s1_sas_023",
       "topic": "Energi Listrik dan Keamanan",
+      "difficulty": "hard",
       "prompt": "Mengapa kita tidak boleh menyentuh stopkontak listrik dengan tangan yang masih basah?",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_ipas_s1_sas_024",
       "topic": "Penggunaan Energi Angin",
+      "difficulty": "medium",
       "prompt": "Alat permainan tradisional berikut yang dapat bergerak karena memanfaatkan energi angin adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_ipas_s1_sas_025",
       "topic": "Massa Benda",
+      "difficulty": "medium",
       "prompt": "Pernyataan yang tepat tentang perbedaan benda padat dan gas adalah ...",
       "image_ref": null,
       "image_alt": null,

@@ -20,6 +20,7 @@
     {
       "id": "k5_bind_s1_sts_001",
       "topic": "Kata Sifat",
+      "difficulty": "hard",
       "prompt": "Nayla selalu membantu teman yang kesulitan dan tidak pernah sombong. Kata sifat yang paling tepat untuk menggambarkan sifat Nayla adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k5_bind_s1_sts_002",
       "topic": "Imbuhan pe-",
+      "difficulty": "medium",
       "prompt": "Kata berimbuhan pe- yang menyatakan sifat seseorang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k5_bind_s1_sts_003",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Sinonim kata \"cermat\" pada kalimat \"Budi mengerjakan soal ulangan dengan cermat\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k5_bind_s1_sts_004",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Antonim dari kata \"hemat\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k5_bind_s1_sts_005",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "hard",
       "prompt": "Kalimat majemuk setara yang menyatakan hubungan sebab-akibat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k5_bind_s1_sts_006",
       "topic": "Majas Personifikasi",
+      "difficulty": "hard",
       "prompt": "\"Pohon nyiur di tepi pantai melambai-lambai tertiup angin.\"\nKalimat tersebut menggunakan majas ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k5_bind_s1_sts_007",
       "topic": "Majas Hiperbola",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang mengandung majas hiperbola (melebih-lebihkan) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k5_bind_s1_sts_008",
       "topic": "Kalimat Langsung dan Tidak Langsung",
+      "difficulty": "hard",
       "prompt": "Bentuk kalimat langsung yang benar dari kalimat \"Ibu berpesan agar aku tidak lupa membawa payung.\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k5_bind_s1_sts_009",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "hard",
       "prompt": "Pesan moral yang ingin disampaikan penulis kepada pembaca melalui sebuah cerita disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k5_bind_s1_sts_010",
       "topic": "Teks Fiksi dan Nonfiksi",
+      "difficulty": "medium",
       "prompt": "Buku berikut yang termasuk jenis buku nonfiksi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k5_bind_s1_sts_011",
       "topic": "Kata Sifat",
+      "difficulty": "medium",
       "prompt": "Meski mendapat nilai tertinggi di kelas, Dimas tetap tidak sombong dan menghormati teman-temannya. Kata sifat yang tepat untuk Dimas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k5_bind_s1_sts_012",
       "topic": "Imbuhan pe-",
+      "difficulty": "medium",
       "prompt": "Kata dasar \"sabar\" jika diberi imbuhan pe- menjadi kata sifat yang berarti orang yang bersifat sabar, yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k5_bind_s1_sts_013",
       "topic": "Imbuhan pe-",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Ibu menggunting kertas menggunakan pemotong khusus\", kata \"pemotong\" bermakna ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k5_bind_s1_sts_014",
       "topic": "Sinonim",
+      "difficulty": "easy",
       "prompt": "Sinonim dari kata \"pandai\" pada kalimat \"Raka adalah anak yang pandai di kelasnya\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k5_bind_s1_sts_015",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Antonim dari kata \"ramai\" pada kalimat \"Pasar Imogiri sangat ramai pada pagi hari\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k5_bind_s1_sts_016",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "easy",
       "prompt": "Kalimat majemuk setara yang menyatakan hubungan pertentangan menggunakan kata hubung ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k5_bind_s1_sts_017",
       "topic": "Kalimat Majemuk Setara",
+      "difficulty": "medium",
       "prompt": "\"Budi rajin berolahraga ... ia jarang sakit.\" Kata hubung yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k5_bind_s1_sts_018",
       "topic": "Majas Metafora",
+      "difficulty": "medium",
       "prompt": "\"Ayah banting tulang setiap hari untuk menghidupi keluarganya.\" Ungkapan atau majas \"banting tulang\" berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k5_bind_s1_sts_019",
       "topic": "Majas Simile",
+      "difficulty": "hard",
       "prompt": "Kalimat berikut yang mengandung majas simile (perbandingan menggunakan kata seperti/bagai/laksana) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k5_bind_s1_sts_020",
       "topic": "Kalimat Langsung dan Tidak Langsung",
+      "difficulty": "hard",
       "prompt": "Ubah kalimat langsung berikut menjadi kalimat tidak langsung: Rani berkata, \"Aku akan pergi ke rumah nenek besok.\"\nKalimat tidak langsung yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k5_bind_s1_sts_021",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "easy",
       "prompt": "Tempat, waktu, dan suasana terjadinya peristiwa dalam sebuah cerita disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k5_bind_s1_sts_022",
       "topic": "Unsur Intrinsik Cerita",
+      "difficulty": "easy",
       "prompt": "Tokoh yang memiliki watak baik dan menjadi pusat cerita disebut tokoh ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k5_bind_s1_sts_023",
       "topic": "Bagian-Bagian Buku",
+      "difficulty": "medium",
       "prompt": "Bagian buku yang memuat daftar istilah sulit beserta penjelasannya dan terletak di bagian akhir buku disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k5_bind_s1_sts_024",
       "topic": "Teks Fiksi dan Nonfiksi",
+      "difficulty": "medium",
       "prompt": "Ciri utama dari cerita fiksi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k5_bind_s1_sts_025",
       "topic": "Tanda Baca Kalimat Langsung",
+      "difficulty": "medium",
       "prompt": "Tanda baca yang digunakan untuk mengapit petikan langsung dari pembicaraan seseorang adalah ...",
       "image_ref": null,
       "image_alt": null,

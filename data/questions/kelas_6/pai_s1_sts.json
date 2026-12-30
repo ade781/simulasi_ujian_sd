@@ -20,6 +20,7 @@
     {
       "id": "k6_pai_s1_sts_001",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Surah Ad-Duha terdiri dari 11 ayat dan diturunkan di Kota Makkah, sehingga termasuk golongan surah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_pai_s1_sts_002",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "easy",
       "prompt": "Arti nama surah \"Ad-Duha\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_pai_s1_sts_003",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "hard",
       "prompt": "Q.S. Ad-Duha diturunkan untuk menghibur Nabi Muhammad saw. karena saat itu sempat terhenti wahyu yang turun. Pesan Allah dalam ayat 3 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_pai_s1_sts_004",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Menurut Q.S. Ad-Duha ayat 9, sikap kita terhadap anak yatim adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_pai_s1_sts_005",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Terhadap orang yang meminta-minta, Q.S. Ad-Duha ayat 10 mengajarkan kita agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_pai_s1_sts_006",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Perintah Allah Swt. pada ayat terakhir Q.S. Ad-Duha (ayat 11) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_pai_s1_sts_007",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "easy",
       "prompt": "Dalam ilmu tajwid, huruf ra' (ر) yang dibaca tebal disebut bacaan ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_pai_s1_sts_008",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "hard",
       "prompt": "Hadis Nabi Muhammad saw. menyatakan bahwa \"Tangan di atas lebih baik daripada tangan di bawah\". Maksud \"tangan di atas\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_pai_s1_sts_009",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "hard",
       "prompt": "Contoh sikap memberi (bersedekah) yang bisa dilakukan oleh siswa SD dengan ikhlas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_pai_s1_sts_010",
       "topic": "Q.S. Ad-Duha dan Hadis Keutamaan Memberi",
+      "difficulty": "medium",
       "prompt": "Pesan Q.S. Ad-Duha ayat 4 mengajarkan bahwa kehidupan akhirat lebih baik daripada ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_pai_s1_sts_011",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna \"Al-Gaffar\" memiliki arti bahwa Allah Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_pai_s1_sts_012",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna \"Al-Afuw\" berarti Allah Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_pai_s1_sts_013",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "medium",
       "prompt": "Keyakinan bahwa Allah itu Maha Esa dan tidak ada sekutu bagi-Nya sesuai dengan Asmaulhusna ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_pai_s1_sts_014",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna \"As-Samad\" artinya Allah Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_pai_s1_sts_015",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "medium",
       "prompt": "Contoh meneladani Asmaulhusna Al-Gaffar dalam kehidupan sehari-hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_pai_s1_sts_016",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "medium",
       "prompt": "Cara meneladani sifat Allah As-Samad sebagai seorang pelajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_pai_s1_sts_017",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Perbuatan menyekutukan Allah Swt. dengan selain-Nya bertentangan dengan Asmaulhusna Al-Wahid dan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_pai_s1_sts_018",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "hard",
       "prompt": "Apabila kita merasa telah melakukan kesalahan kepada Allah Swt., kalimat tayibah yang sebaiknya segera diucapkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_pai_s1_sts_019",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "easy",
       "prompt": "Jumlah seluruh Asmaulhusna yang disebutkan dalam hadis Nabi Muhammad saw. adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_pai_s1_sts_020",
       "topic": "Allah Swt. Maha Segalanya (Asmaulhusna)",
+      "difficulty": "hard",
       "prompt": "Rafi selalu berdoa hanya kepada Allah Swt. sebelum menghadapi ujian dan tidak percaya pada jimat. Perilaku Rafi mencerminkan keimanan pada Asmaulhusna ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_pai_s1_sts_021",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "hard",
       "prompt": "Sikap yang paling mulia ketika teman tanpa sengaja menyenggol kotak pensil kita hingga jatuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_pai_s1_sts_022",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "hard",
       "prompt": "Syarat utama ketika seseorang mengakui kesalahan dan meminta maaf kepada temannya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_pai_s1_sts_023",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "easy",
       "prompt": "Lawan dari sikap pemaaf yang harus kita jauhi karena dapat merusak pertemanan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_pai_s1_sts_024",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "medium",
       "prompt": "Salah satu hikmah yang dirasakan oleh orang yang gemar memaafkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_pai_s1_sts_025",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "medium",
       "prompt": "Saling memaafkan sangat erat kaitannya dengan meneladani Asmaulhusna ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_pai_s1_sts_026",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "hard",
       "prompt": "Nabi Muhammad saw. memberikan teladan luar biasa dalam hal memaafkan saat peristiwa penaklukan Kota Makkah (Fathu Makkah), yaitu dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_pai_s1_sts_027",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "hard",
       "prompt": "Apabila ada teman yang pernah berbuat salah lalu meminta maaf dengan sungguh-sungguh, sikap kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_pai_s1_sts_028",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "medium",
       "prompt": "Dalam Islam, batas waktu maksimal seorang muslim diperbolehkan mendiamkan saudaranya karena marah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_pai_s1_sts_029",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "medium",
       "prompt": "Keberanian untuk mengakui kesalahan dan meminta maaf terlebih dahulu menunjukkan bahwa seseorang memiliki sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_pai_s1_sts_030",
       "topic": "Hidup Damai dengan Saling Memaafkan",
+      "difficulty": "medium",
       "prompt": "Tradisi silaturahmi saling bermaaf-maafan di Indonesia yang sangat dikenal saat Idulfitri disebut ...",
       "image_ref": null,
       "image_alt": null,

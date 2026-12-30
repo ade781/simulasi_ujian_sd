@@ -20,6 +20,7 @@
     {
       "id": "k4_bing_s1_sts_001",
       "topic": "Present Continuous Tense",
+      "difficulty": "hard",
       "prompt": "Aisyah: \"What are you doing, Beni?\" Beni: \"I am ... a book.\"",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_bing_s1_sts_002",
       "topic": "Present Continuous Tense",
+      "difficulty": "hard",
       "prompt": "Look! The students ... football in the schoolyard.",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_bing_s1_sts_003",
       "topic": "Present Continuous Tense",
+      "difficulty": "medium",
       "prompt": "My mother is ... in the kitchen right now.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_bing_s1_sts_004",
       "topic": "Present Continuous Tense",
+      "difficulty": "easy",
       "prompt": "Rani ... writing a letter to her friend in Bantul.",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_bing_s1_sts_005",
       "topic": "Present Continuous Tense",
+      "difficulty": "hard",
       "prompt": "What is the correct English sentence for 'Mereka sedang menyapu lantai'?",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_bing_s1_sts_006",
       "topic": "Numbers 50-100",
+      "difficulty": "easy",
       "prompt": "The number 75 in English is ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_bing_s1_sts_007",
       "topic": "Numbers 50-100",
+      "difficulty": "easy",
       "prompt": "Sixty plus twenty-two equals ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_bing_s1_sts_008",
       "topic": "Numbers 50-100",
+      "difficulty": "medium",
       "prompt": "One hundred minus fifteen equals ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_bing_s1_sts_009",
       "topic": "Numbers 50-100",
+      "difficulty": "easy",
       "prompt": "What number comes right after 'eighty-nine'?",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_bing_s1_sts_010",
       "topic": "Numbers 50-100",
+      "difficulty": "medium",
       "prompt": "Mr. Joko has 'ninety-six' clay pots in his shop. 'Ninety-six' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_bing_s1_sts_011",
       "topic": "Rooms in the House",
+      "difficulty": "easy",
       "prompt": "We sleep and rest in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_bing_s1_sts_012",
       "topic": "Rooms in the House",
+      "difficulty": "medium",
       "prompt": "Father parks his motorcycle in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_bing_s1_sts_013",
       "topic": "Rooms in the House",
+      "difficulty": "medium",
       "prompt": "Our family eats dinner together in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_bing_s1_sts_014",
       "topic": "Rooms in the House",
+      "difficulty": "medium",
       "prompt": "We take a bath and brush our teeth in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_bing_s1_sts_015",
       "topic": "Rooms in the House",
+      "difficulty": "medium",
       "prompt": "Guests usually sit on the sofa in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_bing_s1_sts_016",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The cat is sleeping ... the table. (di bawah meja)",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_bing_s1_sts_017",
       "topic": "Prepositions of Place",
+      "difficulty": "medium",
       "prompt": "There is a vase of flowers ... the table. (di atas meja)",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_bing_s1_sts_018",
       "topic": "Prepositions of Place",
+      "difficulty": "medium",
       "prompt": "The library is ... the classroom and the office. (di antara)",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_bing_s1_sts_019",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The whiteboard is ... the students. (di depan)",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_bing_s1_sts_020",
       "topic": "Objects in the House",
+      "difficulty": "hard",
       "prompt": "Mother keeps cold milk and vegetables in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_bing_s1_sts_021",
       "topic": "Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Text: \"My bedroom is tidy. There is a bed, a desk, and a blue chair.\" What color is the chair?",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_bing_s1_sts_022",
       "topic": "Asking Question",
+      "difficulty": "medium",
       "prompt": "Dina: \"... is the broom?\" Sinta: \"It is behind the door.\"",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_bing_s1_sts_023",
       "topic": "Asking Question",
+      "difficulty": "hard",
       "prompt": "Teacher: \"... chairs are there in this room?\" Student: \"There are thirty chairs.\"",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_bing_s1_sts_024",
       "topic": "Adjectives for Rooms",
+      "difficulty": "medium",
       "prompt": "The room is very ... because there is a lot of trash on the floor.",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_bing_s1_sts_025",
       "topic": "Present Continuous Tense",
+      "difficulty": "easy",
       "prompt": "Budi is watering the flowers in the ...",
       "image_ref": null,
       "image_alt": null,

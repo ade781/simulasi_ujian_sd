@@ -20,6 +20,7 @@
     {
       "id": "k6_ppkn_s2_sas_001",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "medium",
       "prompt": "Keragaman agama di Indonesia diakui dan dilindungi oleh negara dalam UUD NRI Tahun 1945 pasal ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ppkn_s2_sas_002",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "medium",
       "prompt": "Sikap yang mencerminkan Bhinneka Tunggal Ika di lingkungan sekolah yang majemuk adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ppkn_s2_sas_003",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "easy",
       "prompt": "Tari Saman yang terkenal dengan gerakan tepuk tangan kompak dan cepat berasal dari provinsi ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ppkn_s2_sas_004",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "hard",
       "prompt": "Kain batik Indonesia telah diakui oleh UNESCO sebagai warisan budaya tak benda dunia. Sikap siswa untuk melestarikannya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ppkn_s2_sas_005",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "medium",
       "prompt": "Alat musik tradisional gamelan yang sering dimainkan pada acara budaya di DIY termasuk alat musik yang dimainkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ppkn_s2_sas_006",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "medium",
       "prompt": "Salah satu manfaat keberagaman budaya bagi bangsa Indonesia di mata dunia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ppkn_s2_sas_007",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "hard",
       "prompt": "Ketika berinteraksi di media sosial, sikap toleransi terhadap perbedaan ditunjukkan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ppkn_s2_sas_008",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "easy",
       "prompt": "Perayaan Hari Raya Waisak diperingati oleh umat beragama ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ppkn_s2_sas_009",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "medium",
       "prompt": "Salah satu permainan tradisional anak-anak di Jawa dan DIY yang melatih kekompakan serta kelincahan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ppkn_s2_sas_010",
       "topic": "Keberagaman Budaya dan Agama di Indonesia",
+      "difficulty": "easy",
       "prompt": "Agama yang memiliki hari besar Imlek dan Cap Go Meh di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ppkn_s2_sas_011",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "hard",
       "prompt": "Sebab utama bangsa Indonesia memilih bentuk negara kesatuan (NKRI) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ppkn_s2_sas_012",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "hard",
       "prompt": "Wilayah Daerah Istimewa Yogyakarta terdiri atas 4 kabupaten dan 1 kota, yaitu Kota Yogyakarta serta Kabupaten ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ppkn_s2_sas_013",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "hard",
       "prompt": "Contoh urusan pemerintahan yang tetap menjadi kewenangan mutlak Pemerintah Pusat (bukan daerah) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ppkn_s2_sas_014",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "medium",
       "prompt": "Pemerintah daerah provinsi bekerja sama dengan Dewan Perwakilan Rakyat Daerah (DPRD) untuk menetapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ppkn_s2_sas_015",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "easy",
       "prompt": "Provinsi paling barat di wilayah Negara Kesatuan Republik Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ppkn_s2_sas_016",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "medium",
       "prompt": "Contoh provinsi lain di Indonesia yang juga memiliki status daerah istimewa atau khusus selain DIY adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ppkn_s2_sas_017",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "medium",
       "prompt": "Samudra yang berbatasan langsung dengan pantai selatan Kabupaten Bantul adalah Samudra ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ppkn_s2_sas_018",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "hard",
       "prompt": "Kepala daerah bertugas melayani masyarakat. Apabila seorang warga ingin membuat KTP atau mengurus administrasi penduduk, ia dapat mendatangi ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ppkn_s2_sas_019",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "easy",
       "prompt": "Menjaga kelestarian hutan, sungai, dan pantai di daerah kita merupakan bentuk kecintaan terhadap ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ppkn_s2_sas_020",
       "topic": "Wilayah NKRI dan Pemerintahan Daerah",
+      "difficulty": "medium",
       "prompt": "Ikrar yang menguatkan kesatuan bangsa pada tanggal 28 Oktober 1928 berisi pengakuan satu tanah air, satu bangsa, dan menjunjung bahasa persatuan yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ppkn_s2_sas_021",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Manfaat utama kegiatan gotong royong dalam masyarakat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ppkn_s2_sas_022",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Tradisi gotong royong membersihkan kampung dan membangun fasilitas desa di masyarakat Jawa/DIY sering disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ppkn_s2_sas_023",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Perilaku bela negara sederhana yang dapat dilakukan oleh siswa kelas 6 SD adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ppkn_s2_sas_024",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Dalam kegiatan piket kelas, jika ada satu teman yang tidak mengerjakan tugasnya, sikap yang tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ppkn_s2_sas_025",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Persatuan dan kesatuan di lingkungan masyarakat akan tetap kuat apabila warga mengutamakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ppkn_s2_sas_026",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Contoh kegiatan gotong royong di lingkungan sekolah untuk menjaga kesehatan bersama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ppkn_s2_sas_027",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Rela berkorban demi kepentingan bangsa dan negara disebut juga sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ppkn_s2_sas_028",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "medium",
       "prompt": "Salah satu ancaman yang dapat merusak persatuan di kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ppkn_s2_sas_029",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Pepatah \"Bersatu kita teguh, bercerai kita runtuh\" mengandung pesan bahwa ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ppkn_s2_sas_030",
       "topic": "Menjaga Persatuan dengan Gotong Royong",
+      "difficulty": "hard",
       "prompt": "Saat terjadi bencana gempa atau banjir di daerah tetangga, kegiatan siswa di sekolah yang mencerminkan semangat gotong royong adalah ...",
       "image_ref": null,
       "image_alt": null,

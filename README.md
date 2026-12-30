@@ -52,7 +52,7 @@ Hasil pengecekan & setup:
 ## Status Map v6 & Fitur Terbaru (Batch v2)
 
 - **Skala & Aset:** Skala terkunci `4.25 studs/m` (`data/map/scale_config.json`), **183/183** aset 2D uploaded, dan **159 paket / 4.128 soal** (K1–K6 lengkap).
-- **Map v6:** **`Masjid Darussalam`** (rotasi `+7.5°`), **`Jl. Samas Kretek` (`J2`)**, **`Gang Masjid` (`G1`)**, **`Toko Mbak Sati` mode `UNDER CONSTRUCTION`** (pagar seng depan + belakang `Z=67.4..95.5 m`), `Nana Pancing`, `Mie Ayam & Bakso Merapi 2`, `Toko Putra Cell`, dan `Rumah Messi`.
+- **Map v6:** **`Masjid Darussalam`** (rotasi `+7.5°`), **`Jl. Samas Kretek` (`J2`)**, **`Gang Masjid` (`G1`)**, **`Toko Mbak Sati` mode `UNDER CONSTRUCTION`** (pagar seng depan + belakang utuh `Z=67.4..95.5 m`, pagar seng barat sudah diselaraskan diagonal terhadap `Gang Masjid`), `Nana Pancing`, `Mie Ayam & Bakso Merapi 2`, `Toko Putra Cell`, dan `Rumah Messi`.
 - **Fitur Baru:** `TrafficService` (`BulkMoveTo`, 3 motor), `AmbientNpcService` (Pekerja Proyek, Marbot, dll.), `DailyChallengeService`, mode `quick_5` (Kuis Kilat 5 Soal), `MinimapUI`, dan tab **`Jelajah`**.
 
 ---
@@ -62,7 +62,18 @@ Hasil pengecekan & setup:
 - **Siklus Hari Sekolah:** Durasi **6 menit** (`07:00–13:30 WIB`) dengan **6 slot eksklusif lapangan anti-tabrakan** (`SchoolScheduleService` + `ActivityPropsBuilder` yang otomatis menukar `OlahragaProps` ↔ `PramukaProps`).
 - **NPC Dinamis Terjadwal:** **18 NPC dinamis** berjalan mengikuti `NpcWaypointGraph` (11 simpul) melalui `DynamicNpcScheduleService` (`BulkMoveTo` 20 Hz, `CanCollide=false`).
 - **Roleplay Harian Hybrid:** Bisa dipicu kapan saja lewat prompt lokasi atau panel **`Kegiatan`** — mencakup Upacara Bendera (+ pengibaran Merah Putih 10 detik), Kantin SD Bantul (6 jajanan 3D bisa dimakan + boost `WalkSpeed`), Wudhu & Shalat (Mushola & Masjid Darussalam), Perpustakaan *Tunas Ilmu*, serta Olahraga & Pramuka (Sandi Morse).
-- **Ekonomi & Seragam:** Koin Uang Saku + Bintang Disiplin (`EconomyService`), 4 seragam SD (`UniformService`), dan **8 lencana** di tab **`Jelajah`**.
+- **Ekonomi & Seragam:** Koin Uang Saku + Bintang Disiplin (`EconomyService`), 4 seragam SD (`UniformService`), dan **8 lencana** di tab **`Jelajah`** (Batch v4 menambah +3 menjadi **11 lencana**).
+
+---
+
+## Status Batch v4 — Kompetisi, Quest, Kosmetik & Fitur Modern Studio
+
+- **Basis Kode & Bank Konten:** **83** file `.luau` ber-`--!strict` di `src/`, **159** paket / **4.128** soal unik (seluruhnya dilengkapi `difficulty`: 1.380 `easy` / 1.798 `medium` / 950 `hard`, **0** pembahasan `< 30` karakter, 159/159 seimbang), serta **44** buku perpustakaan unik (**+12 baru** di `ensiklopedia_bantul_dan_sd.json` & `tips_ujian_dan_trik_belajar.json`).
+- **Quest, Dialog NPC & Lencana:** **32** quest (12 harian, 6 mingguan, 14 cerita dalam 5 bab — DAG terverifikasi, 0 siklus), **10** NPC kunci / **41** node dialog bercabang / **6** hadiah trivia unik (0 *orphan*), dan **11** lencana eksplorasi/aktivitas (+3 Batch v4: `penantang_ulung`, `juara_duel_5`, `penjaga_dusun_cimpon`).
+- **Kosmetik, Progresi & Remotes:** **15** item kosmetik non-Robux (masing-masing 3: tas, sepatu, topi, tema, trail), XP Level 1–50, streak login 7 hari, **6** gelar (*titles*), serta **28** remote Batch v4 (25 handler C→S + 3 event S→C).
+- **Prop Fisik Baru:** `TournamentBoard` (10 parts di `(-2.15, 0, -4.35)` m) & `StudentLockers` (20 parts, 6 loker di `(-6.0, 0, 5.85)` m).
+- **Fitur Modern Studio:** `UpdateAsync` + *backoff* + *lock*, `OrderedDataStore` mingguan (`YYYY_WXX`), perintah `TextChatService` (`/jadwal`, `/misi`, `/seragam`, `/salam`, `/semangat`, `/angkat_tangan`, `/emote`), `ProximityPrompt` + `CollectionService` + *pooled* maks. 2 `Highlight`, serta `SocialService:PromptGameInvite`.
+- **Status Layanan & Monetisasi (Jujur):** `MemoryStoreService`, `MessagingService`, dan transaksi **Robux live** tetap **dinonaktifkan/dilewati** (100% menggunakan **Koin & Bintang Disiplin** in-game dengan placeholder ID `0`). `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`** (pagar seng depan + belakang utuh, pagar seng barat diselaraskan diagonal terhadap `Gang Masjid`).
 
 ---
 

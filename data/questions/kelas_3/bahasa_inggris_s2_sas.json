@@ -20,6 +20,7 @@
     {
       "id": "k3_bing_s2_sas_001",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "We borrow and read many books in the school ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bing_s2_sas_002",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "Students buy snacks and drinks during break time at the ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bing_s2_sas_003",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "Where do we have the flag ceremony every Monday? In the ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bing_s2_sas_004",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "The room where students study with their teacher is called ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bing_s2_sas_005",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "If a student feels sick at school, they can rest in the ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bing_s2_sas_006",
       "topic": "Classroom Activities",
+      "difficulty": "easy",
       "prompt": "Look! Made is ... a book in the library.",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bing_s2_sas_007",
       "topic": "Classroom Activities",
+      "difficulty": "easy",
       "prompt": "The teacher is ... on the whiteboard.",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bing_s2_sas_008",
       "topic": "Classroom Activities",
+      "difficulty": "easy",
       "prompt": "Cici and Aisyah ... sweeping the classroom floor together.",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bing_s2_sas_009",
       "topic": "Classroom Activities",
+      "difficulty": "easy",
       "prompt": "What are you doing? 'I am ... to the teacher.'",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bing_s2_sas_010",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The library is ... the classroom and the teacher's room.",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bing_s2_sas_011",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The cat is sleeping ... the table.",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bing_s2_sas_012",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The canteen is 'beside' the garden. 'Beside' means ...",
       "image_ref": null,
       "image_alt": null,
@@ -218,12 +230,13 @@
       ],
       "correct_index": 3,
       "shuffle_options": true,
-      "explanation": "'Beside' berarti di samping.",
+      "explanation": "Dalam bahasa Inggris, 'beside' artinya di samping, jadi letak kantin berada di samping taman.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k3_bing_s2_sas_013",
       "topic": "Prepositions of Place",
+      "difficulty": "easy",
       "prompt": "The whiteboard is ... the wall in front of the students.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bing_s2_sas_014",
       "topic": "Adjectives and Classroom Objects",
+      "difficulty": "medium",
       "prompt": "The classroom is very ... because the students always sweep the floor.",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bing_s2_sas_015",
       "topic": "Adjectives and Classroom Objects",
+      "difficulty": "easy",
       "prompt": "The opposite of 'big' is ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bing_s2_sas_016",
       "topic": "Adjectives and Classroom Objects",
+      "difficulty": "easy",
       "prompt": "We use a ... to draw a straight line.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bing_s2_sas_017",
       "topic": "Numbers 21-50",
+      "difficulty": "easy",
       "prompt": "How do you write the number 42 in English?",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bing_s2_sas_018",
       "topic": "Numbers 21-50",
+      "difficulty": "medium",
       "prompt": "There are thirty chairs in Room A and ten chairs in Room B. Total chairs are ...",
       "image_ref": null,
       "image_alt": null,
@@ -320,12 +338,13 @@
       ],
       "correct_index": 1,
       "shuffle_options": true,
-      "explanation": "30 + 10 = 40 ('forty').",
+      "explanation": "'Thirty' berarti 30 dan 'ten' berarti 10. Jumlahnya 30 + 10 = 40, yaitu 'forty' dalam bahasa Inggris.",
       "source_note": "Adaptasi kisi-kisi Bahasa Inggris Kelas 3 Semester 2 (SAS) Kurikulum Merdeka"
     },
     {
       "id": "k3_bing_s2_sas_019",
       "topic": "There is / There are",
+      "difficulty": "easy",
       "prompt": "... a big clock on the wall.",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bing_s2_sas_020",
       "topic": "There is / There are",
+      "difficulty": "easy",
       "prompt": "... five pencils inside my pencil case.",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bing_s2_sas_021",
       "topic": "Weather and Time",
+      "difficulty": "easy",
       "prompt": "It is raining outside. Don't forget to bring your ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bing_s2_sas_022",
       "topic": "Weather and Time",
+      "difficulty": "easy",
       "prompt": "The sky is bright and the sun is shining. The weather is ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bing_s2_sas_023",
       "topic": "Rooms at School",
+      "difficulty": "easy",
       "prompt": "Rearrange the words: is - The - clean - library.",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bing_s2_sas_024",
       "topic": "Daily Expressions",
+      "difficulty": "medium",
       "prompt": "When you leave school to go home, you say to your teacher: '...'",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bing_s2_sas_025",
       "topic": "Adjectives and Classroom Objects",
+      "difficulty": "easy",
       "prompt": "My school bag is not heavy. It is very ...",
       "image_ref": null,
       "image_alt": null,

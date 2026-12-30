@@ -20,6 +20,7 @@
     {
       "id": "k1_ipas_s2_sas_001",
       "topic": "Bagian Tumbuhan",
+      "difficulty": "easy",
       "prompt": "Bagian tumbuhan yang berada di dalam tanah dan menyerap air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ipas_s2_sas_002",
       "topic": "Bagian Tumbuhan",
+      "difficulty": "easy",
       "prompt": "Bagian tumbuhan yang biasanya berwarna hijau adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ipas_s2_sas_003",
       "topic": "Manfaat Tumbuhan",
+      "difficulty": "medium",
       "prompt": "Pohon mangga yang ditanam di halaman rumah menghasilkan ... yang enak dimakan.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ipas_s2_sas_004",
       "topic": "Hewan di Sekitar",
+      "difficulty": "easy",
       "prompt": "Ikan bernapas dan berenang dengan bebas di dalam ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ipas_s2_sas_005",
       "topic": "Hewan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Hewan ternak yang biasa diambil telurnya oleh manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ipas_s2_sas_006",
       "topic": "Hewan di Sekitar",
+      "difficulty": "medium",
       "prompt": "Kupu-kupu dapat terbang dari satu bunga ke bunga lain karena memiliki ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ipas_s2_sas_007",
       "topic": "Hewan di Sekitar",
+      "difficulty": "easy",
       "prompt": "Hewan yang bergerak dengan cara melompat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ipas_s2_sas_008",
       "topic": "Ciri Benda",
+      "difficulty": "medium",
       "prompt": "Benda di kelas yang berbentuk bulat seperti bola adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ipas_s2_sas_009",
       "topic": "Ciri Benda",
+      "difficulty": "easy",
       "prompt": "Benda berikut yang memiliki permukaan lembut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ipas_s2_sas_010",
       "topic": "Ciri Benda",
+      "difficulty": "medium",
       "prompt": "Benda yang biasanya terbuat dari kayu di dalam ruang kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ipas_s2_sas_011",
       "topic": "Wujud dan Kegunaan Air",
+      "difficulty": "medium",
       "prompt": "Air yang jernih dan sudah dimasak sangat baik digunakan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ipas_s2_sas_012",
       "topic": "Hemat Energi",
+      "difficulty": "hard",
       "prompt": "Jika hari sudah pagi dan kamar sudah terang, lampu sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ipas_s2_sas_013",
       "topic": "Hemat Energi",
+      "difficulty": "medium",
       "prompt": "Setelah selesai mencuci tangan, keran air harus segera ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ipas_s2_sas_014",
       "topic": "Sumber Cahaya",
+      "difficulty": "medium",
       "prompt": "Saat lampu rumah padam pada malam hari, kita bisa memakai ... agar bisa melihat.",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ipas_s2_sas_015",
       "topic": "Peristiwa Alam",
+      "difficulty": "medium",
       "prompt": "Cahaya warna-warni yang kadang muncul di langit setelah hujan reda disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ipas_s2_sas_016",
       "topic": "Peristiwa Alam",
+      "difficulty": "easy",
       "prompt": "Di pagi hari, matahari selalu terbit dari arah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ipas_s2_sas_017",
       "topic": "Arah dan Posisi",
+      "difficulty": "medium",
       "prompt": "Jika kita menghadap ke utara, maka arah selatan berada di ... kita.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ipas_s2_sas_018",
       "topic": "Lingkungan Bersih",
+      "difficulty": "medium",
       "prompt": "Selokan di depan rumah tidak boleh diisi sampah supaya tidak terjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ipas_s2_sas_019",
       "topic": "Lingkungan Sekitar",
+      "difficulty": "medium",
       "prompt": "Tempat umum tempat kita membeli sayur, buah, dan ikan segar disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ipas_s2_sas_020",
       "topic": "Lingkungan Sekitar",
+      "difficulty": "medium",
       "prompt": "Saat kita sedang sakit demam, orang tua membawa kita berobat ke dokter di ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ipas_s2_sas_021",
       "topic": "Alat Transportasi",
+      "difficulty": "medium",
       "prompt": "Kendaraan yang berjalan di atas rel dan memiliki gerbong panjang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ipas_s2_sas_022",
       "topic": "Alat Transportasi",
+      "difficulty": "easy",
       "prompt": "Contoh alat transportasi yang digunakan di air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ipas_s2_sas_023",
       "topic": "Makanan Sehat",
+      "difficulty": "medium",
       "prompt": "Makanan yang baik bagi tubuh agar tumbuh kuat dan sehat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ipas_s2_sas_024",
       "topic": "Keselamatan Diri",
+      "difficulty": "medium",
       "prompt": "Saat akan menyeberang jalan raya, sebaiknya kita berjalan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ipas_s2_sas_025",
       "topic": "Kerja Sama di Rumah",
+      "difficulty": "medium",
       "prompt": "Kegiatan merapikan kamar tidur sendiri setiap bangun pagi adalah contoh sikap ...",
       "image_ref": null,
       "image_alt": null,

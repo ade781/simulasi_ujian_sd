@@ -20,6 +20,7 @@
     {
       "id": "k3_pjok_s2_sas_001",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Alas empuk yang digunakan untuk menjaga keselamatan saat latihan senam lantai disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_pjok_s2_sas_002",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Pada gerakan guling depan (roll depan), bagian tubuh yang pertama menyentuh matras setelah telapak tangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_pjok_s2_sas_003",
       "topic": "Senam Lantai",
+      "difficulty": "easy",
       "prompt": "Sikap kapal terbang dilakukan dengan menumpu berat badan pada ... kaki.",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_pjok_s2_sas_004",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Gerakan menumpu dengan kedua tangan dan kaki membentuk lengkungan seperti jembatan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_pjok_s2_sas_005",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Senam yang dilakukan mengikuti iringan musik atau hitungan teratur disebut senam ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_pjok_s2_sas_006",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Berikut ini yang merupakan alat pendukung yang sering digunakan dalam senam irama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_pjok_s2_sas_007",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Gerakan melangkahkan kaki ke kanan dan ke kiri secara bergantian sesuai irama disebut langkah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_pjok_s2_sas_008",
       "topic": "Aktivitas Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Manfaat mengikuti senam pagi bersama di halaman sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_pjok_s2_sas_009",
       "topic": "Aktivitas Air (Renang)",
+      "difficulty": "medium",
       "prompt": "Sebelum masuk ke kolam renang, kita wajib melakukan ... terlebih dahulu.",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_pjok_s2_sas_010",
       "topic": "Aktivitas Air (Renang)",
+      "difficulty": "medium",
       "prompt": "Aturan keselamatan penting saat berada di sekitar kolam renang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_pjok_s2_sas_011",
       "topic": "Aktivitas Air (Renang)",
+      "difficulty": "medium",
       "prompt": "Alat bantu renang yang sering digunakan pemula untuk latihan mengambang adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_pjok_s2_sas_012",
       "topic": "Aktivitas Air (Renang)",
+      "difficulty": "medium",
       "prompt": "Latihan dasar renang yang bertujuan membuat tubuh bergerak maju lurus di permukaan air dengan kedua tangan di depan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_pjok_s2_sas_013",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Permainan gerobak dorong bersama teman bermanfaat untuk melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_pjok_s2_sas_014",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Berlari santai mengelilingi lapangan selama beberapa menit melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_pjok_s2_sas_015",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Latihan lompat tali (skipping) sangat baik untuk melatih kekuatan otot tungkai dan ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_pjok_s2_sas_016",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Kegiatan membuang waktu luang dengan aktivitas ringan yang menyenangkan dan tidak melelahkan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_pjok_s2_sas_017",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Contoh sumber makanan yang mengandung protein untuk membantu pertumbuhan tubuh adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_pjok_s2_sas_018",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Menggosok gigi secara teratur paling baik dilakukan pada waktu ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_pjok_s2_sas_019",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Dampak buruk jika seorang anak sering jajan makanan terbuka yang dihinggapi lalat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_pjok_s2_sas_020",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "hard",
       "prompt": "Setelah bermain di lapangan hingga berkeringat banyak, hal yang tepat dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_pjok_s2_sas_021",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Latihan berjalan di atas balok titian sempit berguna untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_pjok_s2_sas_022",
       "topic": "Permainan Beregu",
+      "difficulty": "hard",
       "prompt": "Saat bermain estafet lari bersama teman satu regu, kunci utama agar bisa memenangkan lomba adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_pjok_s2_sas_023",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "hard",
       "prompt": "Karbohidrat yang memberi tenaga utama bagi tubuh anak terdapat dalam makanan seperti ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_pjok_s2_sas_024",
       "topic": "Aktivitas Air (Renang)",
+      "difficulty": "medium",
       "prompt": "Bagian tubuh yang digunakan untuk menggerakkan badan saat berenang gaya bebas di air adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_pjok_s2_sas_025",
       "topic": "Kesehatan dan Pola Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Lingkungan sekolah yang sehat harus memiliki saluran air lancar serta banyak ...",
       "image_ref": null,
       "image_alt": null,

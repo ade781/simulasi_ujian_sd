@@ -20,6 +20,7 @@
     {
       "id": "k6_mtk_s1_sts_001",
       "topic": "Perkalian Pecahan",
+      "difficulty": "medium",
       "prompt": "Bu Rina merawat 3 petak kebun sayur di pekarangan rumahnya di Bantul. Setiap petak membutuhkan 2/5 kg pupuk organik. Banyak pupuk organik yang dibutuhkan seluruhnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_mtk_s1_sts_002",
       "topic": "Perkalian Pecahan",
+      "difficulty": "hard",
       "prompt": "Di dapur tersedia 3/4 liter minyak goreng. Sebanyak 2/3 bagian dari minyak goreng tersebut dipakai untuk menggoreng tempe. Volume minyak goreng yang digunakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_mtk_s1_sts_003",
       "topic": "Pembagian Pecahan",
+      "difficulty": "medium",
       "prompt": "Sebatang bambu sepanjang 6/7 meter dipotong sama panjang menjadi 3 bagian untuk membuat kerangka layang-layang. Panjang setiap potongan bambu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_mtk_s1_sts_004",
       "topic": "Pembagian Pecahan",
+      "difficulty": "medium",
       "prompt": "Seorang perajin gerabah di Kasongan memiliki 6 kg tanah liat. Jika setiap vas kecil membutuhkan 3/4 kg tanah liat, banyak vas kecil yang dapat dibuat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_mtk_s1_sts_005",
       "topic": "Soal Cerita Pecahan",
+      "difficulty": "medium",
       "prompt": "Seutas pita sepanjang 4 1/2 meter dipotong menjadi beberapa bagian sama panjang, masing-masing 3/4 meter. Banyak potongan pita yang dihasilkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_mtk_s1_sts_006",
       "topic": "Pecahan ke Desimal",
+      "difficulty": "hard",
       "prompt": "Dalam lomba lari di Alun-Alun Paseban, Dani sudah menempuh 3/8 dari seluruh jarak lintasan. Bentuk bilangan desimal dari 3/8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_mtk_s1_sts_007",
       "topic": "Mengurutkan Desimal",
+      "difficulty": "hard",
       "prompt": "Catatan waktu tempuh empat pelari SD (dalam detik) adalah Adi: 14,52; Beni: 14,25; Cita: 14,5; dan Dini: 14,205. Urutan pelari dari yang tercepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_mtk_s1_sts_008",
       "topic": "Operasi Desimal",
+      "difficulty": "medium",
       "prompt": "Dua karung beras masing-masing memiliki berat 12,75 kg dan 8,5 kg. Sebanyak 4,25 kg beras disumbangkan untuk kegiatan bakti sosial sekolah. Sisa beras yang ada adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_mtk_s1_sts_009",
       "topic": "Rasio",
+      "difficulty": "hard",
       "prompt": "Di sebuah kelas 6 terdapat 16 siswa laki-laki dan 20 siswa perempuan. Rasio banyak siswa laki-laki terhadap seluruh siswa di kelas tersebut dalam bentuk paling sederhana adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_mtk_s1_sts_010",
       "topic": "Rasio Senilai",
+      "difficulty": "medium",
       "prompt": "Untuk membuat 12 gelas wedang uwuh dibutuhkan 180 gram gula batu. Jika pedagang ingin membuat 20 gelas wedang uwuh dengan rasa yang sama, banyak gula batu yang diperlukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_mtk_s1_sts_011",
       "topic": "Perbandingan Jumlah dan Selisih",
+      "difficulty": "hard",
       "prompt": "Rasio umur Raka dan adiknya adalah 5 : 3. Jika jumlah umur mereka berdua 24 tahun, selisih umur Raka dan adiknya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_mtk_s1_sts_012",
       "topic": "Rasio Harga Satuan",
+      "difficulty": "hard",
       "prompt": "Di koperasi sekolah, Paket A berisi 4 buku tulis seharga Rp18.000,00 dan Paket B berisi 6 buku tulis seharga Rp25.500,00. Jika Bu Guru ingin membeli 12 buku tulis dengan biaya paling hemat, pilihan terbaik beserta total harganya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_mtk_s1_sts_013",
       "topic": "Perkalian Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 5 × 3/8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_mtk_s1_sts_014",
       "topic": "Perkalian Pecahan",
+      "difficulty": "medium",
       "prompt": "Pak Tono memanen 24 kg salak pondoh. Sebanyak 5/6 bagian dari hasil panen tersebut dijual ke pasar Bantul. Banyak salak pondoh yang tidak dijual adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_mtk_s1_sts_015",
       "topic": "Perkalian Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 4/5 × 15/16 dalam bentuk paling sederhana adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_mtk_s1_sts_016",
       "topic": "Pembagian Pecahan",
+      "difficulty": "medium",
       "prompt": "Ibu memiliki 8/9 liter sirup pandan yang akan dituangkan sama banyak ke dalam 4 gelas. Banyak sirup dalam setiap gelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_mtk_s1_sts_017",
       "topic": "Pembagian Pecahan",
+      "difficulty": "easy",
       "prompt": "Hasil dari 10 ÷ 2/5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_mtk_s1_sts_018",
       "topic": "Pembagian Pecahan",
+      "difficulty": "easy",
       "prompt": "Sebuah wadah menampung 5/6 kg tepung beras. Jika setiap bungkus kue geplak memerlukan 1/12 kg tepung beras, banyak bungkus yang dapat dibuat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_mtk_s1_sts_019",
       "topic": "Desimal ke Pecahan",
+      "difficulty": "easy",
       "prompt": "Bentuk pecahan paling sederhana dari bilangan desimal 0,65 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_mtk_s1_sts_020",
       "topic": "Pecahan ke Desimal",
+      "difficulty": "easy",
       "prompt": "Bentuk desimal dari pecahan 7/20 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_mtk_s1_sts_021",
       "topic": "Nilai Tempat Desimal",
+      "difficulty": "medium",
       "prompt": "Pada bilangan desimal 23,485, angka 8 menempati nilai tempat ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_mtk_s1_sts_022",
       "topic": "Membandingkan Desimal",
+      "difficulty": "medium",
       "prompt": "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 3,405 ... 3,45 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_mtk_s1_sts_023",
       "topic": "Operasi Desimal",
+      "difficulty": "easy",
       "prompt": "Panjang kayu A adalah 2,45 meter dan panjang kayu B adalah 1,8 meter. Selisih panjang kedua kayu tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -405,12 +428,13 @@
       ],
       "correct_index": 2,
       "shuffle_options": true,
-      "explanation": "2,45 − 1,80 = 0,65 meter.",
+      "explanation": "Sejajarkan tanda koma saat mengurangkan: 2,45 m − 1,80 m = 0,65 meter.",
       "source_note": "Adaptasi kisi-kisi Matematika Kelas 6 Semester 1 Kurikulum Merdeka (Bantul, DIY)"
     },
     {
       "id": "k6_mtk_s1_sts_024",
       "topic": "Rasio Sederhana",
+      "difficulty": "medium",
       "prompt": "Sebuah kotak berisi 18 kelereng merah dan 24 kelereng biru. Rasio kelereng merah terhadap kelereng biru yang paling sederhana adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_mtk_s1_sts_025",
       "topic": "Rasio Senilai",
+      "difficulty": "medium",
       "prompt": "Rasio banyak ayam dan bebek di peternakan Pak Budi adalah 3 : 5. Jika banyak ayam ada 27 ekor, banyak bebek seluruhnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_mtk_s1_sts_026",
       "topic": "Rasio Senilai",
+      "difficulty": "hard",
       "prompt": "Sebuah sepeda motor menempuh jarak 90 km menggunakan 2 liter bensin. Dengan rasio pemakaian yang sama, jarak yang dapat ditempuh menggunakan 5 liter bensin adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_mtk_s1_sts_027",
       "topic": "Perbandingan Selisih",
+      "difficulty": "medium",
       "prompt": "Rasio tabungan Sari dan Nina adalah 7 : 4. Jika selisih tabungan mereka Rp30.000,00, jumlah tabungan Sari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_mtk_s1_sts_028",
       "topic": "Rasio Durasi Waktu",
+      "difficulty": "hard",
       "prompt": "Rasio lama waktu belajar Matematika dan Bahasa Indonesia Rina adalah 2 : 3. Jika total waktu belajar kedua mata pelajaran itu 1 jam 15 menit (75 menit), lama waktu belajar Matematika adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_mtk_s1_sts_029",
       "topic": "Rasio Harga Satuan",
+      "difficulty": "hard",
       "prompt": "Toko A menjual 3 kg jeruk seharga Rp42.000,00, sedangkan Toko B menjual 5 kg jeruk seharga Rp65.000,00. Harga per kilogram yang lebih murah dan selisih harga per kilogramnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_mtk_s1_sts_030",
       "topic": "Soal Cerita Pecahan dan Desimal",
+      "difficulty": "medium",
       "prompt": "Sebuah tangki air berisi 15 liter air. Sebanyak 0,4 bagian digunakan untuk menyiram tanaman di taman sekolah. Banyak air yang masih tersisa di dalam tangki adalah ...",
       "image_ref": null,
       "image_alt": null,

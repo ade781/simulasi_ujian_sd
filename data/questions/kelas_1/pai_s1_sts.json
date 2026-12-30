@@ -20,6 +20,7 @@
     {
       "id": "k1_pai_s1_sts_001",
       "topic": "Huruf Hijaiah",
+      "difficulty": "easy",
       "prompt": "Huruf pertama dalam susunan huruf hijaiah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_pai_s1_sts_002",
       "topic": "Huruf Hijaiah",
+      "difficulty": "easy",
       "prompt": "Huruf hijaiah yang memiliki satu titik di bawah adalah huruf ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_pai_s1_sts_003",
       "topic": "Harakat",
+      "difficulty": "easy",
       "prompt": "Tanda baca garis kecil di atas huruf hijaiah yang berbunyi 'a' disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_pai_s1_sts_004",
       "topic": "Harakat",
+      "difficulty": "easy",
       "prompt": "Tanda baca garis kecil di bawah huruf hijaiah yang berbunyi 'i' disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_pai_s1_sts_005",
       "topic": "Harakat",
+      "difficulty": "easy",
       "prompt": "Tanda baca seperti huruf 'wau' kecil di atas huruf yang berbunyi 'u' disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_pai_s1_sts_006",
       "topic": "Surah Al-Fatihah",
+      "difficulty": "easy",
       "prompt": "Surah Al-Fatihah adalah surah pertama di dalam kitab suci ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_pai_s1_sts_007",
       "topic": "Surah Al-Fatihah",
+      "difficulty": "easy",
       "prompt": "Arti nama Surah Al-Fatihah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_pai_s1_sts_008",
       "topic": "Surah Al-Fatihah",
+      "difficulty": "easy",
       "prompt": "Jumlah ayat dalam Surah Al-Fatihah ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_pai_s1_sts_009",
       "topic": "Kalimat Toyibah",
+      "difficulty": "easy",
       "prompt": "Sebelum memulai belajar atau makan, kita dianjurkan membaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_pai_s1_sts_010",
       "topic": "Kalimat Toyibah",
+      "difficulty": "medium",
       "prompt": "Setelah selesai belajar atau mendapat nikmat, kita mengucapkan syukur dengan membaca ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_pai_s1_sts_011",
       "topic": "Rukun Iman",
+      "difficulty": "easy",
       "prompt": "Jumlah rukun iman yang wajib diyakini umat Islam ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_pai_s1_sts_012",
       "topic": "Rukun Iman",
+      "difficulty": "easy",
       "prompt": "Rukun iman yang pertama adalah iman kepada ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_pai_s1_sts_013",
       "topic": "Rukun Iman",
+      "difficulty": "easy",
       "prompt": "Yang menciptakan langit, bumi, tumbuhan, hewan, dan manusia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_pai_s1_sts_014",
       "topic": "Rukun Iman",
+      "difficulty": "medium",
       "prompt": "Nabi dan rasul yang terakhir diutus Allah Swt. untuk seluruh umat adalah Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_pai_s1_sts_015",
       "topic": "Rukun Islam",
+      "difficulty": "easy",
       "prompt": "Jumlah rukun Islam ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_pai_s1_sts_016",
       "topic": "Rukun Islam",
+      "difficulty": "easy",
       "prompt": "Rukun Islam yang kedua adalah mendirikan ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_pai_s1_sts_017",
       "topic": "Rukun Islam",
+      "difficulty": "medium",
       "prompt": "Salat wajib sehari semalam yang dilakukan umat Islam berjumlah ... waktu.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_pai_s1_sts_018",
       "topic": "Akhlak Terpuji",
+      "difficulty": "easy",
       "prompt": "Anak yang saleh selalu berkata ... kepada orang tua dan guru.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_pai_s1_sts_019",
       "topic": "Akhlak Terpuji",
+      "difficulty": "medium",
       "prompt": "Saat diberi hadiah atau bantuan oleh teman, kita sebaiknya mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_pai_s1_sts_020",
       "topic": "Akhlak Terpuji",
+      "difficulty": "hard",
       "prompt": "Jika kita tidak sengaja menjatuhkan pensil teman, kita harus segera mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_pai_s1_sts_021",
       "topic": "Kebersihan dan Wudu",
+      "difficulty": "medium",
       "prompt": "Sebelum melaksanakan salat, kita harus menyucikan diri dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_pai_s1_sts_022",
       "topic": "Kebersihan",
+      "difficulty": "medium",
       "prompt": "Dalam ajaran Islam, menjaga kebersihan adalah sebagian dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_pai_s1_sts_023",
       "topic": "Syahadat",
+      "difficulty": "medium",
       "prompt": "Bunyi syahadatain adalah bersaksi bahwa tidak ada Tuhan selain ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_pai_s1_sts_024",
       "topic": "Salam",
+      "difficulty": "easy",
       "prompt": "Ketika bertemu dengan guru atau teman Muslim, ucapan salam yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_pai_s1_sts_025",
       "topic": "Teladan Nabi",
+      "difficulty": "easy",
       "prompt": "Nabi yang menjadi teladan kasih sayang dan kesabaran bagi umat Islam adalah Nabi ...",
       "image_ref": null,
       "image_alt": null,

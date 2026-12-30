@@ -20,6 +20,7 @@
     {
       "id": "k3_mtk_s1_sas_001",
       "topic": "Nilai Tempat",
+      "difficulty": "hard",
       "prompt": "Pada bilangan 683, jumlah nilai angka 6 dan nilai angka 8 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_mtk_s1_sas_002",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 715, 751, 571, dan 517 dari yang terbesar ke yang terkecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_mtk_s1_sas_003",
       "topic": "Penjumlahan Bilangan Cacah",
+      "difficulty": "hard",
       "prompt": "Hasil dari 568 + 275 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_mtk_s1_sas_004",
       "topic": "Pengurangan Bilangan Cacah",
+      "difficulty": "hard",
       "prompt": "Hasil dari 910 - 467 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_mtk_s1_sas_005",
       "topic": "Sifat Pertukaran Perkalian",
+      "difficulty": "hard",
       "prompt": "Jika 7 × 9 = 63, maka nilai dari 9 × 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_mtk_s1_sas_006",
       "topic": "Perkalian Bilangan Dua Angka",
+      "difficulty": "medium",
       "prompt": "Hasil dari 23 × 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_mtk_s1_sas_007",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "hard",
       "prompt": "Hasil dari 84 ÷ 4 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_mtk_s1_sas_008",
       "topic": "Pembagian Bersisa",
+      "difficulty": "hard",
       "prompt": "Ibu memiliki 38 buah jeruk dan ingin memasukkannya ke dalam 5 kantong sama banyak. Sisa jeruk yang tidak masuk kantong adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_mtk_s1_sas_009",
       "topic": "Kalimat Matematika",
+      "difficulty": "medium",
       "prompt": "Bilangan yang tepat untuk mengisi ... × 6 = 54 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_mtk_s1_sas_010",
       "topic": "Pengukuran Panjang",
+      "difficulty": "hard",
       "prompt": "Panjang pita Lani adalah 2 meter 35 sentimeter. Panjang pita tersebut dalam satuan sentimeter adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_mtk_s1_sas_011",
       "topic": "Pengukuran Panjang",
+      "difficulty": "hard",
       "prompt": "Sebatang bambu sepanjang 4 m dipotong 125 cm untuk membuat kerajinan di Bantul. Sisa panjang bambu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_mtk_s1_sas_012",
       "topic": "Alat Ukur Panjang",
+      "difficulty": "medium",
       "prompt": "Alat ukur yang paling tepat digunakan untuk mengukur panjang meja belajar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_mtk_s1_sas_013",
       "topic": "Pengukuran Panjang (cm dan mm)",
+      "difficulty": "medium",
       "prompt": "Panjang sebuah pensil adalah 14 cm. Panjang pensil tersebut sama dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_mtk_s1_sas_014",
       "topic": "Pengukuran Berat",
+      "difficulty": "medium",
       "prompt": "Ibu membeli 3 kg beras di Pasar Imogiri. Berat beras tersebut dalam satuan gram adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_mtk_s1_sas_015",
       "topic": "Pengukuran Berat",
+      "difficulty": "hard",
       "prompt": "Berat satu kotak geplak adalah 1 kg 450 g. Jika Bayu membeli 2 kotak geplak, berat seluruhnya adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_mtk_s1_sas_016",
       "topic": "Konversi Berat",
+      "difficulty": "hard",
       "prompt": "Ayah membeli 2.500 gram gula pasir. Berat gula pasir tersebut sama dengan ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_mtk_s1_sas_017",
       "topic": "Pengukuran Waktu",
+      "difficulty": "hard",
       "prompt": "Lama waktu 2 jam 15 menit sama dengan ... menit.",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_mtk_s1_sas_018",
       "topic": "Menghitung Lama Kegiatan",
+      "difficulty": "hard",
       "prompt": "Ujian Matematika dimulai pukul 07.30 dan berakhir pukul 08.45. Lama waktu ujian tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_mtk_s1_sas_019",
       "topic": "Menentukan Waktu Selesai",
+      "difficulty": "hard",
       "prompt": "Dina mulai membaca buku pukul 16.15 selama 45 menit. Dina selesai membaca pukul ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_mtk_s1_sas_020",
       "topic": "Soal Cerita Perkalian dan Pengurangan",
+      "difficulty": "hard",
       "prompt": "Sebuah toko di Bantul memiliki 6 dus pensil. Setiap dus berisi 12 pensil. Jika 19 pensil terjual, sisa pensil di toko adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_mtk_s1_sas_021",
       "topic": "Kelipatan Sederhana",
+      "difficulty": "medium",
       "prompt": "Bilangan kelipatan 6 yang berada di antara 20 dan 35 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_mtk_s1_sas_022",
       "topic": "Soal Cerita Penjumlahan dan Pembagian",
+      "difficulty": "hard",
       "prompt": "Sari memetik 28 rambutan merah dan 20 rambutan hijau. Semua rambutan itu dibagikan sama rata kepada 8 teman. Setiap teman menerima ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_mtk_s1_sas_023",
       "topic": "Membandingkan Panjang",
+      "difficulty": "hard",
       "prompt": "Tali A panjangnya 1 m 80 cm, sedangkan Tali B panjangnya 195 cm. Pernyataan yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_mtk_s1_sas_024",
       "topic": "Kalimat Matematika",
+      "difficulty": "hard",
       "prompt": "Jika 320 + n = 705, maka nilai n adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_mtk_s1_sas_025",
       "topic": "Pola Bilangan Berkurang",
+      "difficulty": "hard",
       "prompt": "Bilangan berikutnya pada pola 500, 465, 430, 395, ... adalah ...",
       "image_ref": null,
       "image_alt": null,

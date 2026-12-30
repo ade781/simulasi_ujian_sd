@@ -20,6 +20,7 @@
     {
       "id": "k6_ipas_s2_sas_001",
       "topic": "Pemanasan Global",
+      "difficulty": "hard",
       "prompt": "Peningkatan suhu rata-rata permukaan Bumi akibat menumpuknya gas rumah kaca di atmosfer disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k6_ipas_s2_sas_002",
       "topic": "Aktivitas Perusak Lingkungan",
+      "difficulty": "medium",
       "prompt": "Aktivitas manusia yang paling mempercepat peningkatan gas karbon dioksida (CO₂) di atmosfer adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k6_ipas_s2_sas_003",
       "topic": "Dampak Pemanasan Global",
+      "difficulty": "hard",
       "prompt": "Salah satu dampak berbahaya pemanasan global bagi wilayah pesisir seperti pantai selatan Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k6_ipas_s2_sas_004",
       "topic": "Prinsip 3R",
+      "difficulty": "medium",
       "prompt": "Membawa tas kain sendiri saat berbelanja ke pasar untuk mengurangi penggunaan kantong plastik merupakan penerapan prinsip ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k6_ipas_s2_sas_005",
       "topic": "Prinsip 3R",
+      "difficulty": "medium",
       "prompt": "Mengolah botol plastik bekas menjadi pot tanaman atau kerajinan tempat pensil termasuk contoh kegiatan ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k6_ipas_s2_sas_006",
       "topic": "Sampah Organik dan Anorganik",
+      "difficulty": "medium",
       "prompt": "Jenis sampah yang mudah terurai secara alami dan dapat diolah menjadi pupuk kompos adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k6_ipas_s2_sas_007",
       "topic": "Pengendalian Erosi / Longsor",
+      "difficulty": "hard",
       "prompt": "Upaya yang paling tepat untuk mencegah tanah longsor di daerah perbukitan yang gundul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k6_ipas_s2_sas_008",
       "topic": "Pencemaran Air",
+      "difficulty": "easy",
       "prompt": "Membuang limbah deterjen dan sampah rumah tangga langsung ke sungai dapat menyebabkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k6_ipas_s2_sas_009",
       "topic": "Tumbuhan Penyerap Karbon",
+      "difficulty": "medium",
       "prompt": "Proses pada tumbuhan hijau yang membantu mengurangi gas karbon dioksida di udara sekaligus menghasilkan oksigen adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k6_ipas_s2_sas_010",
       "topic": "Energi Terbarukan",
+      "difficulty": "medium",
       "prompt": "Manakah pasangan sumber energi dan pembangkit listriknya yang tepat?",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k6_ipas_s2_sas_011",
       "topic": "Tata Surya",
+      "difficulty": "easy",
       "prompt": "Benda langit yang mengorbit sebuah planet disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k6_ipas_s2_sas_012",
       "topic": "Rotasi dan Revolusi",
+      "difficulty": "hard",
       "prompt": "Mengapa di Indonesia tidak terjadi empat musim (semi, panas, gugur, dingin) seperti di Jepang atau Belanda?",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k6_ipas_s2_sas_013",
       "topic": "Gerhana Matahari",
+      "difficulty": "hard",
       "prompt": "Ketika mengamati gerhana Matahari, mengapa kita tidak boleh melihat langsung ke arah Matahari dengan mata telanjang?",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k6_ipas_s2_sas_014",
       "topic": "Pasang Surut Air Laut",
+      "difficulty": "easy",
       "prompt": "Peristiwa pasang naik dan surut air laut di bumi terutama dipengaruhi oleh gaya gravitasi dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k6_ipas_s2_sas_015",
       "topic": "Proyek Akhir / Metode Ilmiah",
+      "difficulty": "medium",
       "prompt": "Langkah pertama yang dilakukan dalam menyusun sebuah proyek penyelidikan ilmiah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k6_ipas_s2_sas_016",
       "topic": "Metode Ilmiah",
+      "difficulty": "hard",
       "prompt": "Dugaan sementara yang dibuat peneliti sebelum melakukan percobaan berdasarkan pengamatan awal disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k6_ipas_s2_sas_017",
       "topic": "Sikap Ilmiah",
+      "difficulty": "easy",
       "prompt": "Seorang siswa mencatat hasil percobaan apa adanya sesuai pengamatan di lapangan meskipun berbeda dari dugaan awalnya. Sikap ilmiah yang ditunjukkan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k6_ipas_s2_sas_018",
       "topic": "Konservasi Energi",
+      "difficulty": "hard",
       "prompt": "Mengapa penggunaan energi listrik secara berlebihan ikut berkontribusi terhadap pemanasan global?",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k6_ipas_s2_sas_019",
       "topic": "Limbah Berbahaya (B3)",
+      "difficulty": "medium",
       "prompt": "Benda bekas berikut yang termasuk limbah berbahaya (B3) sehingga tidak boleh dibuang sembarangan ke tanah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k6_ipas_s2_sas_020",
       "topic": "Sistem Tata Surya",
+      "difficulty": "easy",
       "prompt": "Planet luar yang tersusun sebagian besar dari gas dan es serta dikenal berwarna biru kehijauan dengan sumbu rotasi sangat miring adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k6_ipas_s2_sas_021",
       "topic": "Fase Bulan",
+      "difficulty": "easy",
       "prompt": "Saat seluruh permukaan Bulan yang menghadap Bumi tersinari penuh oleh Matahari, fase Bulan yang tampak dari Bumi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k6_ipas_s2_sas_022",
       "topic": "Polusi Udara",
+      "difficulty": "medium",
       "prompt": "Tanaman lidah mertua, pohon beringin, dan hutan kota sangat bermanfaat di daerah perkotaan karena mampu ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k6_ipas_s2_sas_023",
       "topic": "Konservasi Air",
+      "difficulty": "easy",
       "prompt": "Pembuatan lubang resapan biopori di halaman sekolah berfungsi untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k6_ipas_s2_sas_024",
       "topic": "Daur Air",
+      "difficulty": "hard",
       "prompt": "Menutup seluruh permukaan tanah dengan aspal dan beton tanpa menyisakan lahan resapan akan mengganggu siklus air karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k6_ipas_s2_sas_025",
       "topic": "Energi Biomassa",
+      "difficulty": "easy",
       "prompt": "Contoh sumber energi terbarukan dari golongan biomassa adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -445,6 +470,7 @@
     {
       "id": "k6_ipas_s2_sas_026",
       "topic": "Meteor dan Meteorit",
+      "difficulty": "medium",
       "prompt": "Batuan luar angkasa yang terbakar saat memasuki atmosfer Bumi sering tampak seperti bintang jatuh dan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -462,6 +488,7 @@
     {
       "id": "k6_ipas_s2_sas_027",
       "topic": "Efek Rumah Kaca",
+      "difficulty": "medium",
       "prompt": "Dalam kadar alami, efek rumah kaca sebenarnya bermanfaat bagi Bumi karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -479,6 +506,7 @@
     {
       "id": "k6_ipas_s2_sas_028",
       "topic": "Pengamatan Proyek Akhir",
+      "difficulty": "hard",
       "prompt": "Agar hasil pengamatan perubahan pertumbuhan tanaman di proyek IPAS lebih mudah dibandingkan antarhari, data sebaiknya disajikan dalam bentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -496,6 +524,7 @@
     {
       "id": "k6_ipas_s2_sas_029",
       "topic": "Mitigasi Sampah Makanan",
+      "difficulty": "medium",
       "prompt": "Mengambil porsi makanan secukupnya dan menghabiskannya ikut membantu menyelamatkan bumi karena ...",
       "image_ref": null,
       "image_alt": null,
@@ -513,6 +542,7 @@
     {
       "id": "k6_ipas_s2_sas_030",
       "topic": "Tanggung Jawab Lingkungan",
+      "difficulty": "medium",
       "prompt": "Tindakan nyata yang dapat dilakukan bersama warga sekolah untuk mewujudkan \"Sekolah Ramah Bumi\" adalah ...",
       "image_ref": null,
       "image_alt": null,

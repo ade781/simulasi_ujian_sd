@@ -20,6 +20,7 @@
     {
       "id": "k2_pai_s2_sas_001",
       "topic": "Surah Al-Falaq",
+      "difficulty": "easy",
       "prompt": "Surah Al-Falaq artinya ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_pai_s2_sas_002",
       "topic": "Surah Al-Kautsar",
+      "difficulty": "medium",
       "prompt": "Surah Al-Kautsar merupakan surah yang terdiri dari ... ayat.",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_pai_s2_sas_003",
       "topic": "Iman kepada Malaikat",
+      "difficulty": "medium",
       "prompt": "Beriman kepada malaikat Allah merupakan rukun iman yang ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_pai_s2_sas_004",
       "topic": "Iman kepada Malaikat",
+      "difficulty": "medium",
       "prompt": "Malaikat yang bertugas menyampaikan wahyu kepada para nabi dan rasul adalah Malaikat ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_pai_s2_sas_005",
       "topic": "Iman kepada Malaikat",
+      "difficulty": "medium",
       "prompt": "Malaikat yang bertugas membagi rezeki dan menurunkan hujan adalah Malaikat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_pai_s2_sas_006",
       "topic": "Iman kepada Malaikat",
+      "difficulty": "easy",
       "prompt": "Malaikat diciptakan oleh Allah dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_pai_s2_sas_007",
       "topic": "Gaya Hidup Bersih",
+      "difficulty": "medium",
       "prompt": "Islam mengajarkan bahwa kebersihan itu sebagian dari ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_pai_s2_sas_008",
       "topic": "Gaya Hidup Rapi",
+      "difficulty": "medium",
       "prompt": "Setelah bangun tidur pada pagi hari, sikap anak yang rapi adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_pai_s2_sas_009",
       "topic": "Zikir dan Doa",
+      "difficulty": "medium",
       "prompt": "Zikir yang berarti 'Maha Suci Allah' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_pai_s2_sas_010",
       "topic": "Zikir dan Doa",
+      "difficulty": "medium",
       "prompt": "Bacaan takbir 'Allahu Akbar' memiliki arti ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_pai_s2_sas_011",
       "topic": "Doa Sebelum Tidur",
+      "difficulty": "medium",
       "prompt": "Sebelum tidur malam, seorang muslim dianjurkan untuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_pai_s2_sas_012",
       "topic": "Kisah Nabi Ibrahim a.s.",
+      "difficulty": "medium",
       "prompt": "Nabi Ibrahim a.s. memiliki seorang putra yang sangat taat kepada Allah bernama Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_pai_s2_sas_013",
       "topic": "Kisah Nabi Ibrahim a.s.",
+      "difficulty": "medium",
       "prompt": "Nabi Ibrahim a.s. dan Nabi Ismail a.s. bersama-sama membangun bangunan suci bernama ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_pai_s2_sas_014",
       "topic": "Sikap Terpuji",
+      "difficulty": "easy",
       "prompt": "Sikap tidak mudah menyerah saat belajar membaca Al-Qur'an disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_pai_s2_sas_015",
       "topic": "Menolong Sesama",
+      "difficulty": "medium",
       "prompt": "Berbagi makanan kepada teman yang tidak membawa bekal adalah contoh sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_pai_s2_sas_016",
       "topic": "Toleransi",
+      "difficulty": "medium",
       "prompt": "Jika memiliki teman yang berbeda agama, sikap kita yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_pai_s2_sas_017",
       "topic": "Salat Berjamaah",
+      "difficulty": "easy",
       "prompt": "Salat yang dikerjakan bersama-sama di masjid atau di rumah disebut salat ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_pai_s2_sas_018",
       "topic": "Salat Berjamaah",
+      "difficulty": "hard",
       "prompt": "Orang yang berdiri di barisan paling depan untuk memimpin salat berjamaah disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_pai_s2_sas_019",
       "topic": "Adab di Masjid",
+      "difficulty": "hard",
       "prompt": "Saat berada di dalam masjid atau musala, kita sebaiknya menjaga ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_pai_s2_sas_020",
       "topic": "Adab Meminta Maaf",
+      "difficulty": "medium",
       "prompt": "Jika tidak sengaja menyenggol teman hingga bukunya jatuh, kita harus segera ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_pai_s2_sas_021",
       "topic": "Cinta Lingkungan",
+      "difficulty": "medium",
       "prompt": "Menyayangi hewan peliharaan di rumah dapat dilakukan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_pai_s2_sas_022",
       "topic": "Tanda Baca Al-Qur'an",
+      "difficulty": "easy",
       "prompt": "Tanda baca dammah pada huruf hijaiyah berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_pai_s2_sas_023",
       "topic": "Rukun Islam",
+      "difficulty": "easy",
       "prompt": "Rukun Islam yang pertama adalah mengucapkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_pai_s2_sas_024",
       "topic": "Puasa Ramadan",
+      "difficulty": "easy",
       "prompt": "Umat Islam melaksanakan ibadah puasa wajib pada bulan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_pai_s2_sas_025",
       "topic": "Hari Raya Islam",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berpuasa sebulan penuh di bulan Ramadan, umat Islam merayakan hari raya ...",
       "image_ref": null,
       "image_alt": null,

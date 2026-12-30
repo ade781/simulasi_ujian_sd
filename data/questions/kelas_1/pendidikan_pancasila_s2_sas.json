@@ -20,6 +20,7 @@
     {
       "id": "k1_ppkn_s2_sas_001",
       "topic": "Negara Kesatuan RI",
+      "difficulty": "medium",
       "prompt": "Nama negara tempat kita tinggal adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_ppkn_s2_sas_002",
       "topic": "Arah Mata Angin",
+      "difficulty": "hard",
       "prompt": "Jika kita menghadap ke arah matahari terbit (timur), maka arah di belakang kita adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_ppkn_s2_sas_003",
       "topic": "Lingkungan Sekitar",
+      "difficulty": "medium",
       "prompt": "Wilayah kita Kabupaten Bantul berada di Provinsi ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_ppkn_s2_sas_004",
       "topic": "Bahasa Persatuan",
+      "difficulty": "medium",
       "prompt": "Bahasa persatuan yang digunakan di seluruh Indonesia adalah bahasa ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_ppkn_s2_sas_005",
       "topic": "Peduli Lingkungan",
+      "difficulty": "easy",
       "prompt": "Menanam pohon dan merawat bunga membuat lingkungan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_ppkn_s2_sas_006",
       "topic": "Peduli Lingkungan",
+      "difficulty": "medium",
       "prompt": "Agar tidak terjadi banjir saat hujan, kita tidak boleh membuang sampah ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_ppkn_s2_sas_007",
       "topic": "Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Contoh gotong royong di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_ppkn_s2_sas_008",
       "topic": "Gotong Royong",
+      "difficulty": "easy",
       "prompt": "Gotong royong merupakan ciri khas bangsa ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_ppkn_s2_sas_009",
       "topic": "Hemat Energi",
+      "difficulty": "medium",
       "prompt": "Jika di siang hari cahaya matahari sudah terang masuk ke kamar, sebaiknya lampu ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_ppkn_s2_sas_010",
       "topic": "Hari Besar Nasional",
+      "difficulty": "medium",
       "prompt": "Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_ppkn_s2_sas_011",
       "topic": "Hari Besar Nasional",
+      "difficulty": "medium",
       "prompt": "Hari Lahir Pancasila diperingati setiap tanggal ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_ppkn_s2_sas_012",
       "topic": "Mengenal Denah Rumah",
+      "difficulty": "medium",
       "prompt": "Gambar sederhana yang menunjukkan letak ruangan di rumah atau sekolah disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_ppkn_s2_sas_013",
       "topic": "Kerukunan",
+      "difficulty": "medium",
       "prompt": "Sila ketiga Pancasila mengajarkan kita untuk menjaga ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_ppkn_s2_sas_014",
       "topic": "Sikap Toleransi",
+      "difficulty": "medium",
       "prompt": "Teman kita merayakan hari raya agamanya. Sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_ppkn_s2_sas_015",
       "topic": "Perilaku Terpuji",
+      "difficulty": "medium",
       "prompt": "Saat berbicara kepada orang yang lebih tua, kita harus menggunakan bahasa yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_ppkn_s2_sas_016",
       "topic": "Aturan Lalu Lintas",
+      "difficulty": "medium",
       "prompt": "Saat dibonceng ayah naik sepeda motor, kita wajib memakai ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_ppkn_s2_sas_017",
       "topic": "Menjaga Kebersihan",
+      "difficulty": "medium",
       "prompt": "Setelah bermain di taman umum, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_ppkn_s2_sas_018",
       "topic": "Simbol Pancasila",
+      "difficulty": "medium",
       "prompt": "Pasangan simbol sila ke-4 Pancasila yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_ppkn_s2_sas_019",
       "topic": "Penerapan Sila ke-4",
+      "difficulty": "hard",
       "prompt": "Saat teman sedang menyampaikan pendapat dalam diskusi kelas, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_ppkn_s2_sas_020",
       "topic": "Menjaga Kesehatan",
+      "difficulty": "medium",
       "prompt": "Menjaga kebersihan diri dengan mandi dua kali sehari dan menggosok gigi adalah bentuk ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_ppkn_s2_sas_021",
       "topic": "Keberagaman",
+      "difficulty": "medium",
       "prompt": "Walaupun berbeda suku bangsa, kita semua tetap bersatu sebagai bangsa ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_ppkn_s2_sas_022",
       "topic": "Peduli Sesama",
+      "difficulty": "medium",
       "prompt": "Saat ada teman yang sedang sakit, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_ppkn_s2_sas_023",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Contoh sikap patuh kepada aturan di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_ppkn_s2_sas_024",
       "topic": "Penerapan Sila ke-5",
+      "difficulty": "medium",
       "prompt": "Berbagi kue dengan adik secara sama banyak menunjukkan sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_ppkn_s2_sas_025",
       "topic": "Cinta Tanah Air",
+      "difficulty": "hard",
       "prompt": "Sikap seorang siswa yang menunjukkan cinta tanah air di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,

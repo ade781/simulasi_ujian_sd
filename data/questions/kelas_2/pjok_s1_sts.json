@@ -20,6 +20,7 @@
     {
       "id": "k2_pjok_s1_sts_001",
       "topic": "Gerak Lokomotor",
+      "difficulty": "easy",
       "prompt": "Gerakan berpindah tempat dari satu titik ke titik lain disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_pjok_s1_sts_002",
       "topic": "Gerak Lokomotor",
+      "difficulty": "easy",
       "prompt": "Berikut ini yang merupakan contoh gerak lokomotor adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_pjok_s1_sts_003",
       "topic": "Gerak Berjalan",
+      "difficulty": "easy",
       "prompt": "Saat berjalan kaki dengan sikap yang benar, pandangan mata sebaiknya mengarah ke ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_pjok_s1_sts_004",
       "topic": "Gerak Berjalan",
+      "difficulty": "easy",
       "prompt": "Saat kaki kanan melangkah ke depan ketika berjalan, tangan yang mengayun ke depan adalah tangan ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_pjok_s1_sts_005",
       "topic": "Pemanasan",
+      "difficulty": "easy",
       "prompt": "Sebelum mulai berolahraga, kita wajib melakukan ... agar otot tidak cedera.",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_pjok_s1_sts_006",
       "topic": "Gerak Nonlokomotor",
+      "difficulty": "easy",
       "prompt": "Gerakan tidak berpindah tempat seperti membungkuk dan memutar lengan disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_pjok_s1_sts_007",
       "topic": "Gerak Nonlokomotor",
+      "difficulty": "easy",
       "prompt": "Gerakan menolehkan kepala ke kiri dan ke kanan berguna untuk melenturkan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_pjok_s1_sts_008",
       "topic": "Gerak Manipulatif",
+      "difficulty": "easy",
       "prompt": "Gerakan menggunakan benda seperti melempar dan menangkap bola disebut gerak ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_pjok_s1_sts_009",
       "topic": "Permainan Bola",
+      "difficulty": "easy",
       "prompt": "Menendang bola dalam permainan sepak bola menggunakan bagian tubuh yaitu ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_pjok_s1_sts_010",
       "topic": "Permainan Bola",
+      "difficulty": "easy",
       "prompt": "Saat menangkap bola kasti yang dilempar teman, kita menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_pjok_s1_sts_011",
       "topic": "Gerak Melompat",
+      "difficulty": "easy",
       "prompt": "Ketika mendarat setelah melompat, kedua lutut sebaiknya sedikit ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_pjok_s1_sts_012",
       "topic": "Keseimbangan",
+      "difficulty": "easy",
       "prompt": "Berdiri menggunakan satu kaki dengan merentangkan tangan adalah latihan untuk melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_pjok_s1_sts_013",
       "topic": "Sikap Tubuh",
+      "difficulty": "medium",
       "prompt": "Saat duduk belajar di meja kelas, posisi punggung yang baik agar tulang tetap sehat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_pjok_s1_sts_014",
       "topic": "Pakaian Olahraga",
+      "difficulty": "medium",
       "prompt": "Saat mengikuti pelajaran PJOK di lapangan, kita sebaiknya memakai ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_pjok_s1_sts_015",
       "topic": "Sportivitas",
+      "difficulty": "medium",
       "prompt": "Dalam bermain lomba lari bersama teman, jika kita kalah sebaiknya bersikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_pjok_s1_sts_016",
       "topic": "Permainan Tradisional",
+      "difficulty": "easy",
       "prompt": "Permainan 'engklek' dilakukan dengan cara melompat di atas kotak gambar menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_pjok_s1_sts_017",
       "topic": "Permainan Lompat Tali",
+      "difficulty": "easy",
       "prompt": "Alat yang digunakan untuk bermain lompat tali sederhana adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_pjok_s1_sts_018",
       "topic": "Pendinginan",
+      "difficulty": "medium",
       "prompt": "Setelah selesai berolahraga, kita dianjurkan melakukan ... agar tubuh kembali rileks.",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_pjok_s1_sts_019",
       "topic": "Minum Air Putih",
+      "difficulty": "medium",
       "prompt": "Saat tubuh banyak mengeluarkan keringat setelah olahraga, sebaiknya kita minum ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_pjok_s1_sts_020",
       "topic": "Lari Berkelok",
+      "difficulty": "easy",
       "prompt": "Gerakan berlari melewati rintangan botol secara berkelok-kelok disebut lari ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_pjok_s1_sts_021",
       "topic": "Gerak Mendorong",
+      "difficulty": "medium",
       "prompt": "Lomba saling mendorong kedua telapak tangan bersama teman melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_pjok_s1_sts_022",
       "topic": "Kebersihan Diri",
+      "difficulty": "medium",
       "prompt": "Kuku tangan yang sudah panjang dan hitam sebaiknya segera ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_pjok_s1_sts_023",
       "topic": "Kebersihan Tubuh",
+      "difficulty": "medium",
       "prompt": "Supaya badan tetap segar, bersih, dan tidak bau keringat, kita harus mandi sehari ... kali.",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_pjok_s1_sts_024",
       "topic": "Istirahat Cukup",
+      "difficulty": "medium",
       "prompt": "Agar tubuh kembali segar untuk bersekolah esok hari, anak-anak sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_pjok_s1_sts_025",
       "topic": "Manfaat Olahraga",
+      "difficulty": "medium",
       "prompt": "Rajin berolahraga setiap hari membuat tubuh kita menjadi ...",
       "image_ref": null,
       "image_alt": null,

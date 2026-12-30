@@ -20,6 +20,7 @@
     {
       "id": "k4_pjok_s2_sas_001",
       "topic": "Kebugaran Jasmani",
+      "difficulty": "medium",
       "prompt": "Kemampuan tubuh melakukan aktivitas sehari-hari tanpa merasakan kelelahan yang berlebihan disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_pjok_s2_sas_002",
       "topic": "Kebugaran Jasmani - Kekuatan",
+      "difficulty": "easy",
       "prompt": "Latihan 'push up' terutama bermanfaat untuk melatih kekuatan otot ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_pjok_s2_sas_003",
       "topic": "Kebugaran Jasmani - Kekuatan",
+      "difficulty": "easy",
       "prompt": "Latihan 'sit up' bermanfaat untuk melatih kekuatan otot bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_pjok_s2_sas_004",
       "topic": "Kebugaran Jasmani - Kelincahan",
+      "difficulty": "medium",
       "prompt": "Latihan berlari berkelok-kelok (zig-zag) melewati rintangan kerucut melatih komponen kebugaran berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_pjok_s2_sas_005",
       "topic": "Kebugaran Jasmani - Kelenturan",
+      "difficulty": "easy",
       "prompt": "Gerakan mencium lutut dalam posisi duduk meluruskan kedua kaki melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_pjok_s2_sas_006",
       "topic": "Senam Lantai",
+      "difficulty": "medium",
       "prompt": "Alas empuk yang wajib digunakan saat melakukan latihan senam lantai seperti guling depan agar aman adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_pjok_s2_sas_007",
       "topic": "Senam Lantai - Guling Depan",
+      "difficulty": "medium",
       "prompt": "Pada gerakan guling depan (roll depan), bagian kepala yang menyentuh matras terlebih dahulu adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_pjok_s2_sas_008",
       "topic": "Senam Lantai - Keseimbangan",
+      "difficulty": "easy",
       "prompt": "Sikap berdiri menggunakan satu kaki dengan kaki lain diangkat lurus ke belakang menyerupai kapal terbang melatih ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_pjok_s2_sas_009",
       "topic": "Senam Lantai - Sikap Lilin",
+      "difficulty": "medium",
       "prompt": "Pada gerakan sikap lilin, posisi kedua kaki diangkat lurus ke atas dengan ditopang oleh kedua tangan pada bagian ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_pjok_s2_sas_010",
       "topic": "Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Senam yang dilakukan mengikuti irama musik, ketukan, atau hitungan disebut senam ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_pjok_s2_sas_011",
       "topic": "Gerak Berirama",
+      "difficulty": "easy",
       "prompt": "Dua gerak dasar utama yang dipadukan dalam aktivitas senam irama adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_pjok_s2_sas_012",
       "topic": "Gerak Berirama",
+      "difficulty": "medium",
       "prompt": "Pada gerakan senam irama berkelompok, agar tampak kompak maka setiap peserta harus memperhatikan ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_pjok_s2_sas_013",
       "topic": "Aktivitas Air - Renang",
+      "difficulty": "hard",
       "prompt": "Teknik awal saat belajar berenang berupa menolakkan kaki ke dinding kolam hingga tubuh melaju di permukaan air disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_pjok_s2_sas_014",
       "topic": "Aktivitas Air - Renang Gaya Dada",
+      "difficulty": "easy",
       "prompt": "Renang gaya dada sering disebut juga gaya ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_pjok_s2_sas_015",
       "topic": "Aktivitas Air - Keselamatan",
+      "difficulty": "hard",
       "prompt": "Aturan keselamatan penting saat beraktivitas di kolam renang bagi pemula adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_pjok_s2_sas_016",
       "topic": "Pencegahan Cedera",
+      "difficulty": "hard",
       "prompt": "Pertolongan pertama yang tepat pada cedera luka gores ringan akibat terjatuh di lapangan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_pjok_s2_sas_017",
       "topic": "Pencegahan Cedera",
+      "difficulty": "medium",
       "prompt": "Jika mengalami memar ringan karena terbentur bola, kompres awal yang dianjurkan adalah menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_pjok_s2_sas_018",
       "topic": "Perilaku Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Salah satu cara menjaga kebersihan diri dan kesehatan tubuh setiap hari adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_pjok_s2_sas_019",
       "topic": "Perilaku Hidup Sehat",
+      "difficulty": "medium",
       "prompt": "Waktu terbaik untuk mencuci tangan dengan sabun dan air mengalir adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_pjok_s2_sas_020",
       "topic": "Perilaku Hidup Sehat - Gizi",
+      "difficulty": "hard",
       "prompt": "Agar tubuh tumbuh kuat dan bertenaga saat berolahraga, kita perlu makan makanan bergizi seimbang yang mengandung ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_pjok_s2_sas_021",
       "topic": "Kebersihan Alat Reproduksi",
+      "difficulty": "hard",
       "prompt": "Pakaian dalam yang nyaman dan baik untuk menjaga kesehatan kulit serta kebersihan diri sebaiknya berbahan ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_pjok_s2_sas_022",
       "topic": "Istirahat Cukup",
+      "difficulty": "easy",
       "prompt": "Kebutuhan tidur malam yang cukup bagi anak usia sekolah dasar (SD) umumnya sekitar ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_pjok_s2_sas_023",
       "topic": "Kebugaran Jasmani - Daya Tahan",
+      "difficulty": "medium",
       "prompt": "Olahraga lari santai (jogging) selama 10–15 menit secara rutin sangat baik untuk melatih daya tahan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_pjok_s2_sas_024",
       "topic": "Pernapasan Renang",
+      "difficulty": "medium",
       "prompt": "Saat berenang, pengambilan napas (menghirup udara) dilakukan ketika kepala berada di atas air menggunakan ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_pjok_s2_sas_025",
       "topic": "Kebiasaan Olahraga",
+      "difficulty": "hard",
       "prompt": "Mengapa kita perlu minum air putih secukupnya saat dan setelah berolahraga?",
       "image_ref": null,
       "image_alt": null,

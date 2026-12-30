@@ -164,6 +164,30 @@ local Activities = table.freeze({
 	CampfireWarm = Color3.fromRGB(255, 148, 42),
 })
 
+local UIv4 = table.freeze({
+	PrimaryIndigo = Color3.fromRGB(67, 56, 202),
+	PrimaryIndigoDark = Color3.fromRGB(49, 46, 129),
+	PrimaryTeal = Color3.fromRGB(13, 148, 136),
+	PrimaryTealLight = Color3.fromRGB(45, 212, 191),
+	GoldTrophy = Color3.fromRGB(234, 179, 8),
+	GoldTrophyLight = Color3.fromRGB(253, 224, 71),
+	EmeraldSuccess = Color3.fromRGB(16, 185, 129),
+	EmeraldSuccessDark = Color3.fromRGB(5, 150, 105),
+	CrimsonDanger = Color3.fromRGB(220, 38, 38),
+	CrimsonDangerLight = Color3.fromRGB(248, 113, 113),
+	CreamCard = Color3.fromRGB(252, 249, 242),
+	CreamCardBorder = Color3.fromRGB(226, 218, 202),
+	SlateMuted = Color3.fromRGB(100, 116, 139),
+	SlateText = Color3.fromRGB(30, 41, 59),
+	DarkBackdrop = Color3.fromRGB(15, 23, 42),
+	DarkSurface = Color3.fromRGB(30, 41, 59),
+	DuelPlayerA = Color3.fromRGB(37, 99, 235),
+	DuelPlayerB = Color3.fromRGB(225, 29, 72),
+	QuestStory = Color3.fromRGB(147, 51, 234),
+	QuestDaily = Color3.fromRGB(14, 165, 233),
+	QuestWeekly = Color3.fromRGB(217, 119, 6),
+})
+
 export type SurfaceStyle = {
 	color: Color3,
 	material: Enum.Material,
@@ -215,6 +239,7 @@ local SchoolPalette = {
 	Mosque = Mosque,
 	Construction = Construction,
 	Activities = Activities,
+	UIv4 = UIv4,
 	Materials = Materials,
 	applyStyle = applyStyle,
 	makeStyle = makeStyle,

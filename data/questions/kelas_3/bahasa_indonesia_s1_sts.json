@@ -20,6 +20,7 @@
     {
       "id": "k3_bind_s1_sts_001",
       "topic": "Ide Pokok Paragraf",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Setiap hari Minggu pagi, warga kampung mengadakan kerja bakti membersihkan selokan. Ada yang menyapu daun kering, ada yang mengangkut sampah, dan ada juga yang memotong rumput liar. Karena dikerjakan bersama-sama, pekerjaan cepat selesai.\"\n\nIde pokok paragraf tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_bind_s1_sts_002",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan huruf kapital yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_bind_s1_sts_003",
       "topic": "Tanda Baca",
+      "difficulty": "medium",
       "prompt": "\"Kapan lomba melukis di sekolah akan dimulai ...\"\nTanda baca yang tepat untuk melengkapi kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_bind_s1_sts_004",
       "topic": "Kalimat Perintah dan Tanda Seru",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang menggunakan tanda seru (!) dengan tepat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_bind_s1_sts_005",
       "topic": "Kata Depan dan Imbuhan di-",
+      "difficulty": "medium",
       "prompt": "Penulisan kata \"di\" sebagai kata depan yang benar terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_bind_s1_sts_006",
       "topic": "Sinonim",
+      "difficulty": "medium",
       "prompt": "Dina merasa sangat gembira karena mendapat sepeda baru. Persamaan kata (sinonim) dari \"gembira\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_bind_s1_sts_007",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Lawan kata (antonim) dari kata \"rajin\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_bind_s1_sts_008",
       "topic": "Struktur Kalimat SPOK",
+      "difficulty": "medium",
       "prompt": "Pada kalimat \"Siti menyiram bunga di halaman\", kata yang berkedudukan sebagai objek adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_bind_s1_sts_009",
       "topic": "Makna Kosakata",
+      "difficulty": "hard",
       "prompt": "\"Saat bermain gobak sodor, semua pemain harus bersikap sportif.\"\nMakna kata \"sportif\" pada kalimat tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_bind_s1_sts_010",
       "topic": "Menyusun Kalimat",
+      "difficulty": "medium",
       "prompt": "Susunan kata berikut agar menjadi kalimat yang padu adalah: \"mencuci - sebelum - tangan - makan - kita - harus\"",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_bind_s1_sts_011",
       "topic": "Kalimat Tunggal",
+      "difficulty": "medium",
       "prompt": "Kalimat berikut yang berpola Subjek-Predikat-Objek (S-P-O) adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_bind_s1_sts_012",
       "topic": "Tanda Koma",
+      "difficulty": "medium",
       "prompt": "Penggunaan tanda koma (,) yang tepat dalam perincian terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_bind_s1_sts_013",
       "topic": "Huruf Kapital",
+      "difficulty": "medium",
       "prompt": "Penulisan nama hari dan bulan yang benar sesuai kaidah bahasa Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_bind_s1_sts_014",
       "topic": "Kalimat Tanya",
+      "difficulty": "medium",
       "prompt": "Kata tanya yang tepat untuk menanyakan tempat tujuan wisata di Bantul adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_bind_s1_sts_015",
       "topic": "Imbuhan di-",
+      "difficulty": "medium",
       "prompt": "Penulisan imbuhan \"di-\" sebagai kata kerja pasif yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_bind_s1_sts_016",
       "topic": "Gagasan Pendukung",
+      "difficulty": "hard",
       "prompt": "Bacalah paragraf berikut!\n\"Pasar Bantul selalu ramai setiap pagi. Banyak warga datang untuk membeli sayur segar, buah-buahan, dan jajanan pasar. Para pedagang melayani pembeli dengan ramah.\"\n\nKalimat yang berisi gagasan pendukung adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_bind_s1_sts_017",
       "topic": "Kosakata Permainan",
+      "difficulty": "hard",
       "prompt": "Rina dan teman-temannya bermain engklek di halaman sekolah. Agar tidak tersandung, mereka melompat dengan seimbang.\nMakna kata \"seimbang\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_bind_s1_sts_018",
       "topic": "Sinonim",
+      "difficulty": "medium",
       "prompt": "Persamaan kata (sinonim) dari kata \"indah\" dalam kalimat \"Pemandangan bukit itu sangat indah\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_bind_s1_sts_019",
       "topic": "Antonim",
+      "difficulty": "easy",
       "prompt": "Lawan kata (antonim) dari kata \"hemat\" adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_bind_s1_sts_020",
       "topic": "Struktur Kalimat SPOK",
+      "difficulty": "medium",
       "prompt": "Bagian yang bercetak tebal pada kalimat \"Kakak membeli batik *di Kasongan*\" berfungsi sebagai ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_bind_s1_sts_021",
       "topic": "Kalimat Efektif",
+      "difficulty": "easy",
       "prompt": "Manakah kalimat berikut yang paling efektif?",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_bind_s1_sts_022",
       "topic": "Teks Bacaan Ringan",
+      "difficulty": "hard",
       "prompt": "\"Beni membantu ayah mengecat pagar rumah. Cat yang dipakai berwarna hijau agar terlihat sejuk. Setelah selesai, Beni mencuci kuas dengan bersih.\"\n\nApa yang dilakukan Beni setelah selesai mengecat?",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_bind_s1_sts_023",
       "topic": "Kosa Kata Baku",
+      "difficulty": "medium",
       "prompt": "Penulisan kata baku yang tepat terdapat pada kalimat ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_bind_s1_sts_024",
       "topic": "Memahami Petunjuk Singkat",
+      "difficulty": "hard",
       "prompt": "Perhatikan langkah menanam biji kacang hijau: (1) Siram dengan sedikit air. (2) Letakkan kapas basah di wadah. (3) Taburkan biji di atas kapas. Urutan langkah yang benar adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_bind_s1_sts_025",
       "topic": "Simpulan Bacaan",
+      "difficulty": "hard",
       "prompt": "\"Lani selalu membuang sampah pada tempatnya. Setiap pulang sekolah, ia juga merapikan sepatu di rak dan mencuci tangan sebelum makan.\"\n\nSifat Lani yang sesuai dengan bacaan tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,

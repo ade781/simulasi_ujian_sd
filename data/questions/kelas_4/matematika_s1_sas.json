@@ -20,6 +20,7 @@
     {
       "id": "k4_mtk_s1_sas_001",
       "topic": "Nilai Tempat sampai 10.000",
+      "difficulty": "medium",
       "prompt": "Jumlah nilai angka 4 dan angka 7 pada bilangan 4.572 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k4_mtk_s1_sas_002",
       "topic": "Mengurutkan Bilangan",
+      "difficulty": "hard",
       "prompt": "Urutan bilangan 3.450, 3.054, 3.504, dan 3.405 dari yang terkecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k4_mtk_s1_sas_003",
       "topic": "Penjumlahan Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 5.468 + 2.759 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k4_mtk_s1_sas_004",
       "topic": "Pengurangan Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 7.000 - 2.345 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k4_mtk_s1_sas_005",
       "topic": "Perkalian Bilangan Cacah",
+      "difficulty": "easy",
       "prompt": "Hasil dari 48 × 7 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k4_mtk_s1_sas_006",
       "topic": "Pembagian Bilangan Cacah",
+      "difficulty": "medium",
       "prompt": "Panitia pentas seni SD di Imogiri membagi 112 buah jeruk sama banyak kepada 8 regu. Setiap regu menerima ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k4_mtk_s1_sas_007",
       "topic": "Operasi Hitung Campuran",
+      "difficulty": "easy",
       "prompt": "Hasil dari 120 + 15 × 4 - 30 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k4_mtk_s1_sas_008",
       "topic": "Faktor Persekutuan",
+      "difficulty": "easy",
       "prompt": "Faktor persekutuan dari 12 dan 18 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k4_mtk_s1_sas_009",
       "topic": "Kelipatan Persekutuan",
+      "difficulty": "easy",
       "prompt": "Kelipatan persekutuan terkecil dari 4 dan 6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k4_mtk_s1_sas_010",
       "topic": "Soal Cerita Kelipatan Persekutuan",
+      "difficulty": "medium",
       "prompt": "Dina berlatih tari setiap 3 hari sekali, sedangkan Sinta berlatih setiap 5 hari sekali. Jika hari ini mereka berlatih bersama, mereka akan berlatih bersama lagi setelah ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k4_mtk_s1_sas_011",
       "topic": "Bilangan Prima",
+      "difficulty": "easy",
       "prompt": "Di antara bilangan berikut, yang merupakan bilangan prima adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k4_mtk_s1_sas_012",
       "topic": "Pecahan Senilai",
+      "difficulty": "medium",
       "prompt": "Bilangan yang tepat untuk melengkapi persamaan 3/5 = .../20 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k4_mtk_s1_sas_013",
       "topic": "Menyederhanakan Pecahan",
+      "difficulty": "medium",
       "prompt": "Bentuk paling sederhana dari pecahan 8/12 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k4_mtk_s1_sas_014",
       "topic": "Penjumlahan Pecahan Penyebut Sama",
+      "difficulty": "hard",
       "prompt": "Rani memakan 2/8 bagian kue bolu dan adiknya memakan 3/8 bagian kue yang sama. Jumlah bagian kue yang sudah dimakan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k4_mtk_s1_sas_015",
       "topic": "Pengurangan Pecahan Penyebut Sama",
+      "difficulty": "hard",
       "prompt": "Ayah memiliki tali sepanjang 7/10 meter. Digunakan untuk mengikat kardus sepanjang 4/10 meter. Sisa panjang tali ayah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k4_mtk_s1_sas_016",
       "topic": "Desimal ke Pecahan Biasa",
+      "difficulty": "medium",
       "prompt": "Bentuk pecahan biasa yang paling sederhana dari 0,5 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k4_mtk_s1_sas_017",
       "topic": "Membandingkan Desimal",
+      "difficulty": "medium",
       "prompt": "Bilangan desimal berikut yang nilainya paling kecil adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k4_mtk_s1_sas_018",
       "topic": "Persen",
+      "difficulty": "hard",
       "prompt": "Di kelas 4 terdapat 20 siswa. Sebanyak 50% siswa suka bermain sepak bola. Banyak siswa yang suka sepak bola adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k4_mtk_s1_sas_019",
       "topic": "Persen ke Desimal",
+      "difficulty": "medium",
       "prompt": "Bentuk desimal dari 45% adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k4_mtk_s1_sas_020",
       "topic": "Pola Bilangan Membesar",
+      "difficulty": "medium",
       "prompt": "Perhatikan pola bilangan: 12, 19, 26, 33, ..., 47. Bilangan untuk mengisi bagian kosong adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k4_mtk_s1_sas_021",
       "topic": "Pola Bilangan Mengecil",
+      "difficulty": "hard",
       "prompt": "Lampu hias di sepanjang alun-alun dipasang dengan aturan jumlah lampu per tiang: 30, 27, 24, 21, ... Jumlah lampu pada tiang ke-6 adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k4_mtk_s1_sas_022",
       "topic": "Uang dan Operasi Hitung",
+      "difficulty": "medium",
       "prompt": "Bima membeli 3 buku tulis seharga Rp4.500 per buah. Ia membayar dengan selembar uang Rp20.000. Uang kembalian yang diterima Bima adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k4_mtk_s1_sas_023",
       "topic": "Faktor Bilangan",
+      "difficulty": "hard",
       "prompt": "Pak Hasan mempunyai 16 bibit cabai yang akan ditanam dalam beberapa baris dengan jumlah sama banyak tanpa sisa. Banyak baris yang TIDAK mungkin dibuat adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k4_mtk_s1_sas_024",
       "topic": "Pecahan Campuran Sederhana",
+      "difficulty": "medium",
       "prompt": "Sebanyak 1/4 bagian dari 28 siswa kelas 4 mengikuti lomba menggambar di Bantul. Banyak siswa yang mengikuti lomba tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k4_mtk_s1_sas_025",
       "topic": "Pola Gambar Verbal",
+      "difficulty": "medium",
       "prompt": "Rangkaian manik-manik disusun berulang: Merah, Kuning, Biru, Merah, Kuning, Biru, ... Warna manik-manik ke-14 adalah ...",
       "image_ref": null,
       "image_alt": null,

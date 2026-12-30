@@ -20,6 +20,7 @@
     {
       "id": "k3_ppkn_s2_sas_001",
       "topic": "Berbeda itu Indah",
+      "difficulty": "hard",
       "prompt": "Indonesia memiliki banyak suku bangsa dari Sabang sampai Merauke. Sikap kita terhadap keragaman suku tersebut adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k3_ppkn_s2_sas_002",
       "topic": "Berbeda itu Indah",
+      "difficulty": "easy",
       "prompt": "Bahasa yang berfungsi sebagai bahasa persatuan di Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k3_ppkn_s2_sas_003",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Lagu daerah 'Suwe Ora Jamu' dan 'Gundhul-gundhul Pacul' berasal dari wilayah ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k3_ppkn_s2_sas_004",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Permainan tradisional seperti egrang, gobak sodor, dan dakon mengajarkan nilai ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k3_ppkn_s2_sas_005",
       "topic": "Berbeda itu Indah",
+      "difficulty": "easy",
       "prompt": "Agama yang diakui secara resmi di Indonesia berjumlah ... agama.",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k3_ppkn_s2_sas_006",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Saat temanmu sedang merayakan hari raya agamanya, sikap toleransi yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k3_ppkn_s2_sas_007",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Kain batik dari Yogyakarta dan daerah lain di Indonesia telah diakui dunia sebagai warisan budaya yang harus kita ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k3_ppkn_s2_sas_008",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "easy",
       "prompt": "Lambang negara Republik Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k3_ppkn_s2_sas_009",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Sila kedua Pancasila yang berbunyi 'Kemanusiaan yang adil dan beradab' dilambangkan dengan gambar ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k3_ppkn_s2_sas_010",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Mengutamakan kepentingan bersama di atas kepentingan pribadi merupakan cerminan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k3_ppkn_s2_sas_011",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Simbol padi dan kapas pada perisai Garuda Pancasila melambangkan kebutuhan pokok rakyat berupa ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k3_ppkn_s2_sas_012",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Contoh pengamalan sila kelima Pancasila di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k3_ppkn_s2_sas_013",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "hard",
       "prompt": "Jumlah bulu pada masing-masing sayap burung Garuda Pancasila adalah 17 helai yang melambangkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k3_ppkn_s2_sas_014",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "hard",
       "prompt": "Nilai luhur Sumpah Pemuda tanggal 28 Oktober 1928 mengajarkan kita untuk menjunjung tinggi ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k3_ppkn_s2_sas_015",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "easy",
       "prompt": "Sikap suka bergotong royong merawat taman sekolah mencerminkan karakter ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k3_ppkn_s2_sas_016",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Ketika berbeda pendapat dalam diskusi kelompok, cara terbaik untuk menyelesaikan masalah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k3_ppkn_s2_sas_017",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Perbuatan yang dapat merusak persatuan di lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k3_ppkn_s2_sas_018",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Warna merah pada bendera Sang Saka Merah Putih melambangkan ..., sedangkan putih melambangkan ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k3_ppkn_s2_sas_019",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "hard",
       "prompt": "Saat mengikuti upacara bendera setiap hari Senin, sikap tubuh yang benar saat menyanyikan lagu 'Indonesia Raya' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k3_ppkn_s2_sas_020",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Rumah adat Honai yang berbentuk bulat dan beratap jerami berasal dari provinsi ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k3_ppkn_s2_sas_021",
       "topic": "Berbeda itu Indah",
+      "difficulty": "medium",
       "prompt": "Cara sederhana seorang siswa mencintai produk dalam negeri adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k3_ppkn_s2_sas_022",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Pahlawan pendidikan Indonesia yang mendirikan Taman Siswa di Yogyakarta adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k3_ppkn_s2_sas_023",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Salah satu bentuk menjaga keutuhan lingkungan sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k3_ppkn_s2_sas_024",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "hard",
       "prompt": "Semboyan 'Bersatu kita teguh, bercerai kita runtuh' artinya kita akan menjadi kuat apabila ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k3_ppkn_s2_sas_025",
       "topic": "Ayo Mengenal Pancasila",
+      "difficulty": "medium",
       "prompt": "Pancasila disebut sebagai dasar negara Indonesia karena ...",
       "image_ref": null,
       "image_alt": null,

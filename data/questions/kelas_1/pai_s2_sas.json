@@ -20,6 +20,7 @@
     {
       "id": "k1_pai_s2_sas_001",
       "topic": "Surah Al-Ikhlas",
+      "difficulty": "easy",
       "prompt": "Surah Al-Ikhlas berisi ajaran bahwa Allah Swt. itu ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k1_pai_s2_sas_002",
       "topic": "Surah Al-Ikhlas",
+      "difficulty": "easy",
       "prompt": "Jumlah ayat dalam Surah Al-Ikhlas ada ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k1_pai_s2_sas_003",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna 'Ar-Rahman' artinya Allah Swt. Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k1_pai_s2_sas_004",
       "topic": "Asmaulhusna",
+      "difficulty": "easy",
       "prompt": "Asmaulhusna 'Ar-Rahim' artinya Allah Swt. Maha ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k1_pai_s2_sas_005",
       "topic": "Asmaulhusna",
+      "difficulty": "medium",
       "prompt": "Meneladani sifat Ar-Rahman dan Ar-Rahim dapat kita lakukan dengan cara ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k1_pai_s2_sas_006",
       "topic": "Harakat Tanwin",
+      "difficulty": "easy",
       "prompt": "Tanda baca fathatain (dua garis di atas huruf) berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k1_pai_s2_sas_007",
       "topic": "Harakat Tanwin",
+      "difficulty": "easy",
       "prompt": "Tanda baca kasratain (dua garis di bawah huruf) berbunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k1_pai_s2_sas_008",
       "topic": "Harakat Tanwin",
+      "difficulty": "easy",
       "prompt": "Tanda baca dammatain dibaca dengan bunyi ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k1_pai_s2_sas_009",
       "topic": "Doa Harian",
+      "difficulty": "medium",
       "prompt": "Sebelum tidur di malam hari, kita membaca doa yang dimulai dengan kalimat 'Bismika Allahumma ...'.",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k1_pai_s2_sas_010",
       "topic": "Doa Harian",
+      "difficulty": "easy",
       "prompt": "Selesai makan, kita membaca doa sesudah makan sebagai tanda ...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k1_pai_s2_sas_011",
       "topic": "Berwudu",
+      "difficulty": "easy",
       "prompt": "Air yang boleh digunakan untuk berwudu adalah air yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k1_pai_s2_sas_012",
       "topic": "Berwudu",
+      "difficulty": "easy",
       "prompt": "Saat berwudu, bagian tubuh yang dibasuh sampai siku adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k1_pai_s2_sas_013",
       "topic": "Berwudu",
+      "difficulty": "medium",
       "prompt": "Urutan terakhir dalam membasuh anggota wudu adalah membasuh kedua ... sampai mata kaki.",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k1_pai_s2_sas_014",
       "topic": "Kisah Nabi",
+      "difficulty": "easy",
       "prompt": "Manusia pertama yang diciptakan oleh Allah Swt. adalah Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k1_pai_s2_sas_015",
       "topic": "Kisah Nabi",
+      "difficulty": "medium",
       "prompt": "Nabi Adam a.s. segera ... kepada Allah Swt. ketika menyadari kesalahannya.",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k1_pai_s2_sas_016",
       "topic": "Kisah Nabi",
+      "difficulty": "medium",
       "prompt": "Nabi yang terkenal pandai membaca, menulis, dan menjahit pakaian adalah Nabi ...",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k1_pai_s2_sas_017",
       "topic": "Akhlak Mulia",
+      "difficulty": "easy",
       "prompt": "Menjawab salam dari teman atau guru yang mengucapkan 'Assalamu'alaikum' hukumnya ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k1_pai_s2_sas_018",
       "topic": "Akhlak Mulia",
+      "difficulty": "easy",
       "prompt": "Sikap kita kepada teman yang berbeda agama atau suku di sekolah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k1_pai_s2_sas_019",
       "topic": "Akhlak Mulia",
+      "difficulty": "medium",
       "prompt": "Jika kita menemukan uang jatuh di halaman kelas, sikap jujur yang harus dilakukan adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k1_pai_s2_sas_020",
       "topic": "Rajin Belajar",
+      "difficulty": "hard",
       "prompt": "Sebelum mulai belajar di kelas, sebaiknya kita berdoa memohon ... yang bermanfaat.",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k1_pai_s2_sas_021",
       "topic": "Kasih Sayang Keluarga",
+      "difficulty": "hard",
       "prompt": "Mendoakan ayah dan ibu agar selalu sehat dan disayang Allah Swt. adalah contoh anak yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k1_pai_s2_sas_022",
       "topic": "Sifat Mulia",
+      "difficulty": "medium",
       "prompt": "Tidak merasa lebih hebat dari teman yang lain disebut sikap ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k1_pai_s2_sas_023",
       "topic": "Makan dan Minum",
+      "difficulty": "medium",
       "prompt": "Saat makan dan minum, sebaiknya kita menggunakan tangan ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k1_pai_s2_sas_024",
       "topic": "Kasih Sayang",
+      "difficulty": "medium",
       "prompt": "Berbagi bekal kepada teman yang lupa membawa bekal adalah perbuatan yang ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k1_pai_s2_sas_025",
       "topic": "Kalimat Toyibah",
+      "difficulty": "easy",
       "prompt": "Ketika seseorang bersin, ucapan yang ia baca adalah ...",
       "image_ref": null,
       "image_alt": null,

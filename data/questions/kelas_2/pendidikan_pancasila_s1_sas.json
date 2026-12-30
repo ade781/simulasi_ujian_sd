@@ -20,6 +20,7 @@
     {
       "id": "k2_ppkn_s1_sas_001",
       "topic": "Aturan Tertulis dan Tidak Tertulis",
+      "difficulty": "easy",
       "prompt": "Contoh aturan tertulis yang biasanya dipasang di ruang kelas adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -37,6 +38,7 @@
     {
       "id": "k2_ppkn_s1_sas_002",
       "topic": "Aturan Tertulis dan Tidak Tertulis",
+      "difficulty": "easy",
       "prompt": "Berbicara sopan kepada orang yang lebih tua merupakan contoh aturan ...",
       "image_ref": null,
       "image_alt": null,
@@ -54,6 +56,7 @@
     {
       "id": "k2_ppkn_s1_sas_003",
       "topic": "Kesepakatan Kelas",
+      "difficulty": "easy",
       "prompt": "Kesepakatan kelas dibuat bersama-sama agar ...",
       "image_ref": null,
       "image_alt": null,
@@ -71,6 +74,7 @@
     {
       "id": "k2_ppkn_s1_sas_004",
       "topic": "Aturan di Rumah",
+      "difficulty": "medium",
       "prompt": "Setelah selesai makan malam bersama keluarga, kita sebaiknya ...",
       "image_ref": null,
       "image_alt": null,
@@ -88,6 +92,7 @@
     {
       "id": "k2_ppkn_s1_sas_005",
       "topic": "Aturan di Sekolah",
+      "difficulty": "easy",
       "prompt": "Seragam sekolah dipakai oleh semua siswa agar terlihat ...",
       "image_ref": null,
       "image_alt": null,
@@ -105,6 +110,7 @@
     {
       "id": "k2_ppkn_s1_sas_006",
       "topic": "Lambang Negara",
+      "difficulty": "easy",
       "prompt": "Lambang negara Republik Indonesia adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -122,6 +128,7 @@
     {
       "id": "k2_ppkn_s1_sas_007",
       "topic": "Garuda Pancasila",
+      "difficulty": "easy",
       "prompt": "Warna dasar pada lambang Garuda Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -139,6 +146,7 @@
     {
       "id": "k2_ppkn_s1_sas_008",
       "topic": "Jumlah Sila Pancasila",
+      "difficulty": "easy",
       "prompt": "Pancasila berasal dari kata 'Panca' yang berarti lima dan 'Sila' yang berarti ...",
       "image_ref": null,
       "image_alt": null,
@@ -156,6 +164,7 @@
     {
       "id": "k2_ppkn_s1_sas_009",
       "topic": "Pengamalan Sila ke-1",
+      "difficulty": "easy",
       "prompt": "Contoh pengamalan sila pertama Pancasila di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -173,6 +182,7 @@
     {
       "id": "k2_ppkn_s1_sas_010",
       "topic": "Pengamalan Sila ke-2",
+      "difficulty": "easy",
       "prompt": "Sikap sopan dan ramah saat berbicara dengan adik maupun teman sesuai dengan sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -190,6 +200,7 @@
     {
       "id": "k2_ppkn_s1_sas_011",
       "topic": "Pengamalan Sila ke-3",
+      "difficulty": "easy",
       "prompt": "Sila ketiga Pancasila mengajarkan kita untuk mencintai ...",
       "image_ref": null,
       "image_alt": null,
@@ -207,6 +218,7 @@
     {
       "id": "k2_ppkn_s1_sas_012",
       "topic": "Pengamalan Sila ke-4",
+      "difficulty": "hard",
       "prompt": "Saat bermusyawarah di kelas, jika pendapat kita tidak dipilih oleh teman-teman, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -224,6 +236,7 @@
     {
       "id": "k2_ppkn_s1_sas_013",
       "topic": "Pengamalan Sila ke-5",
+      "difficulty": "easy",
       "prompt": "Kebiasaan rajin menabung dan tidak hidup boros merupakan pengamalan Pancasila sila ke-...",
       "image_ref": null,
       "image_alt": null,
@@ -241,6 +254,7 @@
     {
       "id": "k2_ppkn_s1_sas_014",
       "topic": "Bunyi Sila Pancasila",
+      "difficulty": "easy",
       "prompt": "Bunyi sila kelima Pancasila adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -258,6 +272,7 @@
     {
       "id": "k2_ppkn_s1_sas_015",
       "topic": "Perilaku Jujur",
+      "difficulty": "medium",
       "prompt": "Dina menemukan pensil warna yang jatuh di lantai kelas. Sikap jujur yang harus dilakukan Dina adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -275,6 +290,7 @@
     {
       "id": "k2_ppkn_s1_sas_016",
       "topic": "Simbol Pancasila",
+      "difficulty": "easy",
       "prompt": "Di dada Garuda Pancasila terdapat perisai yang berisi ... simbol sila.",
       "image_ref": null,
       "image_alt": null,
@@ -292,6 +308,7 @@
     {
       "id": "k2_ppkn_s1_sas_017",
       "topic": "Garuda Pancasila",
+      "difficulty": "easy",
       "prompt": "Pita berwarna putih pada kaki Garuda Pancasila bertuliskan semboyan ...",
       "image_ref": null,
       "image_alt": null,
@@ -309,6 +326,7 @@
     {
       "id": "k2_ppkn_s1_sas_018",
       "topic": "Aturan di Jalan",
+      "difficulty": "medium",
       "prompt": "Saat berjalan kaki di pinggir jalan raya bersama orang tua, kita sebaiknya berjalan di ...",
       "image_ref": null,
       "image_alt": null,
@@ -326,6 +344,7 @@
     {
       "id": "k2_ppkn_s1_sas_019",
       "topic": "Tanggung Jawab",
+      "difficulty": "medium",
       "prompt": "Ketika diberi tugas pekerjaan rumah (PR) oleh guru, sikap anak yang bertanggung jawab adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -343,6 +362,7 @@
     {
       "id": "k2_ppkn_s1_sas_020",
       "topic": "Manfaat Mematuhi Aturan",
+      "difficulty": "medium",
       "prompt": "Jika semua anggota keluarga mematuhi aturan di rumah, suasana rumah akan menjadi ...",
       "image_ref": null,
       "image_alt": null,
@@ -360,6 +380,7 @@
     {
       "id": "k2_ppkn_s1_sas_021",
       "topic": "Kerja Sama di Rumah",
+      "difficulty": "easy",
       "prompt": "Contoh sikap rukun dengan adik atau kakak di rumah adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -377,6 +398,7 @@
     {
       "id": "k2_ppkn_s1_sas_022",
       "topic": "Tokoh Teladan",
+      "difficulty": "medium",
       "prompt": "Bapak Pendidikan Nasional Indonesia yang terkenal dengan semboyan 'Tut Wuri Handayani' adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -394,6 +416,7 @@
     {
       "id": "k2_ppkn_s1_sas_023",
       "topic": "Pengamalan Sila ke-4",
+      "difficulty": "medium",
       "prompt": "Berdiskusi bersama teman kelompok untuk menentukan tugas masing-masing disebut ...",
       "image_ref": null,
       "image_alt": null,
@@ -411,6 +434,7 @@
     {
       "id": "k2_ppkn_s1_sas_024",
       "topic": "Pengamalan Sila ke-2",
+      "difficulty": "easy",
       "prompt": "Saat teman kelas sedang sakit dan dirawat di rumah, sikap yang baik adalah ...",
       "image_ref": null,
       "image_alt": null,
@@ -428,6 +452,7 @@
     {
       "id": "k2_ppkn_s1_sas_025",
       "topic": "Penerapan Pancasila",
+      "difficulty": "medium",
       "prompt": "Nilai-nilai Pancasila sebaiknya kita terapkan dalam kehidupan ...",
       "image_ref": null,
       "image_alt": null,

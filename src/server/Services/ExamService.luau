@@ -868,6 +868,41 @@ function ExamService.submitExam(
 		end
 	end
 
+	local progressionModule = if script.Parent ~= nil
+		then script.Parent:FindFirstChild("ProgressionService")
+		else nil
+	if progressionModule ~= nil and progressionModule:IsA("ModuleScript") then
+		local okProg, progressionService = pcall(require, progressionModule)
+		if
+			okProg
+			and typeof(progressionService) == "table"
+			and typeof(progressionService.recordExamOutcome) == "function"
+		then
+			local okRecord, recordErr = pcall(
+				progressionService.recordExamOutcome,
+				player.UserId,
+				score,
+				session.grade,
+				session.examType
+			)
+			if not okRecord then
+				warn(
+					string.format(
+						"[ExamService] recordExamOutcome failed: %s",
+						tostring(recordErr)
+					)
+				)
+			end
+		elseif not okProg then
+			warn(
+				string.format(
+					"[ExamService] Failed to require ProgressionService: %s",
+					tostring(progressionService)
+				)
+			)
+		end
+	end
+
 	local closingMessage = if passed
 		then string.format(
 			"Terima kasih telah menyelesaikan %s! Nilaimu %d/100 (Lulus). Pertahankan prestasimu!",

@@ -20,10 +20,16 @@
     {
       "id": "k6_bing_s1_sas_001",
       "topic": "Wh-Questions in Simple Past",
+      "difficulty": "medium",
       "prompt": "... did you go last holiday? I went to Yogyakarta.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Where", "Who", "When", "Why"],
+      "options": [
+        "Where",
+        "Who",
+        "When",
+        "Why"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Karena jawabannya adalah tempat ('Yogyakarta'), kata tanya yang tepat adalah 'Where' (di mana/ke mana).",
@@ -32,10 +38,16 @@
     {
       "id": "k6_bing_s1_sas_002",
       "topic": "Wh-Questions in Simple Past",
+      "difficulty": "medium",
       "prompt": "... did Dina meet at the bookstore yesterday? She met her teacher.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Where", "Who", "When", "What"],
+      "options": [
+        "Where",
+        "Who",
+        "When",
+        "What"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Jawabannya adalah orang ('her teacher'), jadi kata tanya yang benar adalah 'Who' (siapa).",
@@ -44,10 +56,16 @@
     {
       "id": "k6_bing_s1_sas_003",
       "topic": "Wh-Questions in Simple Past",
+      "difficulty": "medium",
       "prompt": "... did your uncle arrive from Surabaya? He arrived last Monday.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Where", "Who", "When", "How"],
+      "options": [
+        "Where",
+        "Who",
+        "When",
+        "How"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Jawabannya menunjukkan waktu ('last Monday'), maka kata tanya yang digunakan adalah 'When' (kapan).",
@@ -56,10 +74,16 @@
     {
       "id": "k6_bing_s1_sas_004",
       "topic": "Wh-Questions in Simple Past",
+      "difficulty": "medium",
       "prompt": "... did they travel to Bali? They traveled by plane.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Who", "Where", "When", "How"],
+      "options": [
+        "Who",
+        "Where",
+        "When",
+        "How"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Jawabannya menyatakan cara/transportasi ('by plane'), sehingga kata tanya yang tepat adalah 'How'.",
@@ -68,10 +92,16 @@
     {
       "id": "k6_bing_s1_sas_005",
       "topic": "Simple Past Tense - To Be (Was/Were)",
+      "difficulty": "medium",
       "prompt": "Where ... you last night? I was at home.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["were", "was", "are", "is"],
+      "options": [
+        "were",
+        "was",
+        "are",
+        "is"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Subjek 'you' pada bentuk lampau menggunakan to be 'were'.",
@@ -80,10 +110,16 @@
     {
       "id": "k6_bing_s1_sas_006",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "easy",
       "prompt": "My sister ... a souvenir in Malioboro last weekend.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["buy", "bought", "buys", "buying"],
+      "options": [
+        "buy",
+        "bought",
+        "buys",
+        "buying"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Verb 2 dari 'buy' adalah 'bought'.",
@@ -92,10 +128,16 @@
     {
       "id": "k6_bing_s1_sas_007",
       "topic": "Simple Past Tense - Regular Verbs",
+      "difficulty": "easy",
       "prompt": "We ... our bicycles to the park yesterday morning.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["ride", "rides", "rode", "riding"],
+      "options": [
+        "ride",
+        "rides",
+        "rode",
+        "riding"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari 'ride' adalah 'rode'.",
@@ -104,10 +146,16 @@
     {
       "id": "k6_bing_s1_sas_008",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "easy",
       "prompt": "Anton ... a big fish in the river last Sunday.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["catch", "catches", "catching", "caught"],
+      "options": [
+        "catch",
+        "catches",
+        "catching",
+        "caught"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari kata kerja tidak beraturan 'catch' adalah 'caught'.",
@@ -116,10 +164,16 @@
     {
       "id": "k6_bing_s1_sas_009",
       "topic": "Simple Past Tense - Feelings",
+      "difficulty": "medium",
       "prompt": "Eka lost her favorite doll yesterday. She was very ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["sad", "excited", "happy", "glad"],
+      "options": [
+        "sad",
+        "excited",
+        "happy",
+        "glad"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Kehilangan boneka kesayangan membuat Eka merasa sedih ('sad').",
@@ -128,10 +182,16 @@
     {
       "id": "k6_bing_s1_sas_010",
       "topic": "Simple Past Tense - Regular Verbs",
+      "difficulty": "hard",
       "prompt": "Mr. Joko ... the students how to make pottery in Kasongan.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["show", "showed", "shows", "showing"],
+      "options": [
+        "show",
+        "showed",
+        "shows",
+        "showing"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Dalam konteks lampau, kata kerja 'show' menjadi 'showed' (menunjukkan).",
@@ -140,10 +200,16 @@
     {
       "id": "k6_bing_s1_sas_011",
       "topic": "Simple Past Tense - Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Last Saturday, Bayu and his father visited Gembira Loka Zoo. They saw elephants, tigers, and many colorful birds. They went home at 3 p.m. When did they visit the zoo?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["Last Sunday", "Last Friday", "Last Saturday", "Yesterday"],
+      "options": [
+        "Last Sunday",
+        "Last Friday",
+        "Last Saturday",
+        "Yesterday"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Kalimat pertama teks menyatakan 'Last Saturday, Bayu and his father visited Gembira Loka Zoo.'",
@@ -152,10 +218,16 @@
     {
       "id": "k6_bing_s1_sas_012",
       "topic": "Simple Past Tense - Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Last Saturday, Bayu and his father visited Gembira Loka Zoo. They saw elephants, tigers, and many colorful birds. What time did they go home?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["At 1 p.m.", "At 2 p.m.", "At 4 p.m.", "At 3 p.m."],
+      "options": [
+        "At 1 p.m.",
+        "At 2 p.m.",
+        "At 4 p.m.",
+        "At 3 p.m."
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Disebutkan bahwa mereka pulang pukul 3 sore ('at 3 p.m.').",
@@ -164,10 +236,16 @@
     {
       "id": "k6_bing_s1_sas_013",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "medium",
       "prompt": "Mother ... a delicious birthday cake for my little brother last night.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["made", "make", "makes", "making"],
+      "options": [
+        "made",
+        "make",
+        "makes",
+        "making"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari kata kerja 'make' adalah 'made'.",
@@ -176,10 +254,16 @@
     {
       "id": "k6_bing_s1_sas_014",
       "topic": "Simple Past Tense - Negative Sentences",
+      "difficulty": "medium",
       "prompt": "I ... hungry this morning because I had eaten breakfast.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["were not", "was not", "am not", "do not"],
+      "options": [
+        "were not",
+        "was not",
+        "am not",
+        "do not"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Untuk kata sifat 'hungry' dengan subjek 'I' pada masa lampau, gunakan 'was not'.",
@@ -188,10 +272,16 @@
     {
       "id": "k6_bing_s1_sas_015",
       "topic": "Simple Past Tense - Dialogue",
+      "difficulty": "hard",
       "prompt": "Fajar: \"How was your trip to Bantul?\" Dewi: \"It ... wonderful!\"",
       "image_ref": null,
       "image_alt": null,
-      "options": ["is", "were", "was", "are"],
+      "options": [
+        "is",
+        "were",
+        "was",
+        "are"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Subjek tunggal 'It' pada bentuk lampau berpasangan dengan 'was'.",
@@ -200,10 +290,16 @@
     {
       "id": "k6_bing_s1_sas_016",
       "topic": "Simple Past Tense - Interrogative Sentences",
+      "difficulty": "medium",
       "prompt": "Did your brother ... his room this morning?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["cleaned", "cleans", "cleaning", "clean"],
+      "options": [
+        "cleaned",
+        "cleans",
+        "cleaning",
+        "clean"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Dalam kalimat tanya dengan 'Did', kata kerja utama tetap bentuk dasar (Verb 1), yaitu 'clean'.",
@@ -212,10 +308,16 @@
     {
       "id": "k6_bing_s1_sas_017",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "easy",
       "prompt": "We ... in the hotel near the beach for two nights.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["slept", "sleep", "sleeps", "sleeping"],
+      "options": [
+        "slept",
+        "sleep",
+        "sleeps",
+        "sleeping"
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari kata kerja 'sleep' adalah 'slept'.",
@@ -224,10 +326,16 @@
     {
       "id": "k6_bing_s1_sas_018",
       "topic": "Simple Past Tense - Regular Verbs",
+      "difficulty": "easy",
       "prompt": "The children ... loudly when the magician appeared.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["clap", "clapped", "claps", "clapping"],
+      "options": [
+        "clap",
+        "clapped",
+        "claps",
+        "clapping"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Kata kerja 'clap' (bertepuk tangan) menggandakan huruf 'p' sebelum '-ed' menjadi 'clapped'.",
@@ -236,10 +344,16 @@
     {
       "id": "k6_bing_s1_sas_019",
       "topic": "Simple Past Tense - Vocabulary",
+      "difficulty": "medium",
       "prompt": "Rina forgot to bring her umbrella. She got ... in the rain.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["dry", "warm", "wet", "hot"],
+      "options": [
+        "dry",
+        "warm",
+        "wet",
+        "hot"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Tidak membawa payung saat hujan membuat seseorang menjadi basah ('wet').",
@@ -248,10 +362,16 @@
     {
       "id": "k6_bing_s1_sas_020",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "easy",
       "prompt": "My teacher ... me a sticker because I answered correctly.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["give", "gives", "giving", "gave"],
+      "options": [
+        "give",
+        "gives",
+        "giving",
+        "gave"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari 'give' adalah 'gave'.",
@@ -260,6 +380,7 @@
     {
       "id": "k6_bing_s1_sas_021",
       "topic": "Simple Past Tense - Word Order",
+      "difficulty": "hard",
       "prompt": "Arrange the words: visited - yesterday - we - museum - the.",
       "image_ref": null,
       "image_alt": null,
@@ -277,10 +398,16 @@
     {
       "id": "k6_bing_s1_sas_022",
       "topic": "Simple Past Tense - Irregular Verbs",
+      "difficulty": "medium",
       "prompt": "I ... my English dictionary in the library yesterday.",
       "image_ref": null,
       "image_alt": null,
-      "options": ["find", "found", "finds", "finding"],
+      "options": [
+        "find",
+        "found",
+        "finds",
+        "finding"
+      ],
       "correct_index": 1,
       "shuffle_options": true,
       "explanation": "Bentuk lampau (Verb 2) dari kata kerja 'find' adalah 'found'.",
@@ -289,10 +416,16 @@
     {
       "id": "k6_bing_s1_sas_023",
       "topic": "Simple Past Tense - To Be (Was/Were)",
+      "difficulty": "medium",
       "prompt": "Was the math test difficult? No, it ...",
       "image_ref": null,
       "image_alt": null,
-      "options": ["was", "weren't", "wasn't", "isn't"],
+      "options": [
+        "was",
+        "weren't",
+        "wasn't",
+        "isn't"
+      ],
       "correct_index": 2,
       "shuffle_options": true,
       "explanation": "Jawaban singkat negatif dari 'Was it ...?' adalah 'No, it wasn't'.",
@@ -301,10 +434,16 @@
     {
       "id": "k6_bing_s1_sas_024",
       "topic": "Simple Past Tense - Reading Comprehension",
+      "difficulty": "hard",
       "prompt": "Yesterday, Rudi felt sick, so he stayed in bed and drank warm tea. Who stayed in bed?",
       "image_ref": null,
       "image_alt": null,
-      "options": ["His mother", "His friend", "His sister", "Rudi"],
+      "options": [
+        "His mother",
+        "His friend",
+        "His sister",
+        "Rudi"
+      ],
       "correct_index": 3,
       "shuffle_options": true,
       "explanation": "Teks menyatakan 'Rudi felt sick, so he stayed in bed', sehingga yang beristirahat di tempat tidur adalah Rudi.",
@@ -313,10 +452,16 @@
     {
       "id": "k6_bing_s1_sas_025",
       "topic": "Simple Past Tense - Polite Responses",
+      "difficulty": "hard",
       "prompt": "Sinta: \"Thank you for helping me yesterday.\" Rafi: \"...\"",
       "image_ref": null,
       "image_alt": null,
-      "options": ["You're welcome.", "Good night.", "I am sorry.", "See you later."],
+      "options": [
+        "You're welcome.",
+        "Good night.",
+        "I am sorry.",
+        "See you later."
+      ],
       "correct_index": 0,
       "shuffle_options": true,
       "explanation": "Balasan yang sopan untuk ucapan terima kasih ('Thank you') adalah 'You're welcome.'",
