@@ -58,6 +58,10 @@ startOptionalService("DynamicNpcScheduleService", mapRoot)
 local economyService = startOptionalService("EconomyService")
 local uniformService = startOptionalService("UniformService")
 local canteenService = startOptionalService("CanteenService")
+local ceremonyService = startOptionalService("CeremonyService", mapRoot)
+local worshipService = startOptionalService("WorshipService", mapRoot)
+local libraryService = startOptionalService("LibraryService", mapRoot)
+local scoutSportService = startOptionalService("ScoutSportService", mapRoot)
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
@@ -179,6 +183,52 @@ remotes.EquipUniform.OnServerInvoke = function(player: Player, uniformId: any)
 		pcall(uniformService.applyUniform, player, uniformId)
 	end
 	return { ok = ok == true, message = message, profile = profile }
+end
+
+remotes.TriggerSchoolActivity.OnServerInvoke = function(
+	player: Player,
+	activityId: any,
+	extra: any
+)
+	if type(activityId) ~= "string" or #activityId == 0 or #activityId > 64 then
+		return { ok = false, message = "Aktivitas tidak valid." }
+	end
+	if not allowBatchV3Invoke(player.UserId, "TriggerSchoolActivity") then
+		return { ok = false, message = "Tunggu sebentar sebelum melakukan aktivitas lagi." }
+	end
+
+	if activityId == "upacara" then
+		if ceremonyService == nil or type(ceremonyService.participate) ~= "function" then
+			return { ok = false, message = "Layanan upacara belum tersedia." }
+		end
+		return ceremonyService.participate(player)
+	elseif activityId == "wudhu" or activityId == "shalat" then
+		if worshipService == nil or type(worshipService.perform) ~= "function" then
+			return { ok = false, message = "Layanan ibadah belum tersedia." }
+		end
+		return worshipService.perform(player, activityId)
+	elseif activityId == "perpustakaan" then
+		if libraryService == nil or type(libraryService.borrowOrRead) ~= "function" then
+			return { ok = false, message = "Layanan perpustakaan belum tersedia." }
+		end
+		return libraryService.borrowOrRead(player, extra)
+	elseif activityId == "olahraga" or activityId == "pramuka" then
+		if scoutSportService == nil or type(scoutSportService.participate) ~= "function" then
+			return { ok = false, message = "Layanan olahraga & pramuka belum tersedia." }
+		end
+		return scoutSportService.participate(player, activityId, extra)
+	elseif activityId == "advance_slot" then
+		if
+			schoolScheduleService == nil
+			or type(schoolScheduleService.advanceSlot) ~= "function"
+		then
+			return { ok = false, message = "Layanan jadwal sekolah belum tersedia." }
+		end
+		local state = schoolScheduleService.advanceSlot()
+		return { ok = true, message = "Slot jadwal dimajukan.", state = state }
+	end
+
+	return { ok = false, message = "Aktivitas sekolah tidak dikenal." }
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

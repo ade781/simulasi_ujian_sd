@@ -52,6 +52,8 @@ local SFX_VOLUMES: { [string]: number } = {
 	submit_success = 0.70,
 	landmark_ping = 0.55,
 	bedug_soft = 0.45,
+	flag_anthem = 0.55,
+	scout_whistle = 0.65,
 }
 
 local SFX_KEYS: { string } = {
@@ -260,6 +262,14 @@ end
 
 function AudioController.playBedugSoft(): ()
 	AudioController.playSfx("bedug_soft")
+end
+
+function AudioController.playFlagAnthem(): ()
+	AudioController.playSfx("flag_anthem")
+end
+
+function AudioController.playWhistle(): ()
+	AudioController.playSfx("scout_whistle")
 end
 
 function AudioController.startVillageAmbience(): ()

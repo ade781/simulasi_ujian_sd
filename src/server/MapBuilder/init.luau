@@ -18,13 +18,13 @@ local HorizonBuilder = require(script.HorizonBuilder)
 
 local MapBuilder = {}
 
-local function runOptionalExpansionModule(
-	expansionFolder: Folder,
+local function runOptionalModule(
+	parentFolder: Folder,
 	moduleName: string,
 	folderName: string,
-	expandedDenah: any
+	data: any
 )
-	if expansionFolder:FindFirstChild(folderName) ~= nil then
+	if parentFolder:FindFirstChild(folderName) ~= nil then
 		return
 	end
 	local mod = script:FindFirstChild(moduleName)
@@ -36,8 +36,11 @@ local function runOptionalExpansionModule(
 		warn("[MapBuilder] Failed to load " .. moduleName .. ": " .. tostring(builder))
 		return
 	end
-	local folder = MapUtils.ensureFolder(expansionFolder, folderName)
-	builder.build(folder, expandedDenah)
+	local folder = MapUtils.ensureFolder(parentFolder, folderName)
+	local okBuild, err = pcall(builder.build, folder, data)
+	if not okBuild then
+		warn("[MapBuilder] Failed to build " .. moduleName .. ": " .. tostring(err))
+	end
 end
 
 function MapBuilder.buildAll(forceRebuild: boolean?): Folder
@@ -77,6 +80,9 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 	SchoolBuilder.build(schoolFolder, denah)
 	InteriorBuilder.build(interiorFolder, denah)
 	PropBuilder.build(propsFolder, denah)
+	runOptionalModule(root, "CeremonyBuilder", "CeremonyProps", denah)
+	runOptionalModule(root, "CanteenBuilder", "CanteenRichProps", denah)
+	runOptionalModule(root, "ActivityPropsBuilder", "ActivitySlotProps", denah)
 	VehicleBuilder.build(vehiclesFolder, denah)
 
 	if Config.EXPANSION_ENABLED then
@@ -87,25 +93,10 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 			ExpansionBuilder.build(expansionFolder, expandedDenah)
 
 			if Config.MOSQUE_ENABLED then
-				runOptionalExpansionModule(
-					expansionFolder,
-					"ExpansionMosque",
-					"Mosque",
-					expandedDenah
-				)
+				runOptionalModule(expansionFolder, "ExpansionMosque", "Mosque", expandedDenah)
 			end
-			runOptionalExpansionModule(
-				expansionFolder,
-				"ExpansionSamasSouth",
-				"SamasSouth",
-				expandedDenah
-			)
-			runOptionalExpansionModule(
-				expansionFolder,
-				"ExpansionVegetation",
-				"Vegetation",
-				expandedDenah
-			)
+			runOptionalModule(expansionFolder, "ExpansionSamasSouth", "SamasSouth", expandedDenah)
+			runOptionalModule(expansionFolder, "ExpansionVegetation", "Vegetation", expandedDenah)
 		end
 	end
 
