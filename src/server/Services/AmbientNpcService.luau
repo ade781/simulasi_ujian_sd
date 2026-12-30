@@ -94,6 +94,26 @@ local AMBIENT_NPCS: { NpcSpec } = {
 		hairIndex = 1,
 		greeting = "Assalamu'alaikum! Selamat datang di SD Negeri Cimpon. Semangat belajar dan ujiannya ya!",
 	},
+	-- Ibu Kantin behind canteen counter inside kantin zone, facing East (+X)
+	{
+		name = "Ibu_Kantin",
+		role = "Ibu Kantin",
+		xM = -24.8,
+		zM = -1.2,
+		yawDeg = -90,
+		scale = 0.99,
+		shirtColor = COLORS.WargaGreen,
+		pantsColor = COLORS.WargaDark,
+		isFemale = true,
+		hasHijab = true,
+		hijabColor = COLORS.HijabMaroon,
+		hasPeci = false,
+		hasCap = false,
+		hasBadge = false,
+		skinIndex = 2,
+		hairIndex = 1,
+		greeting = "Monggo jajan nak! Ada es teh, cilok, bakwan hangat, sama soto ayam!",
+	},
 	-- Warga Desa near Suro Garage (x: 7.71..18.0, z: -44.0..-32.57)
 	{
 		name = "Warga_SuroGarage",

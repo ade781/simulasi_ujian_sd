@@ -295,7 +295,14 @@ local function stepMotion(t: number)
 	end
 
 	for _, flag in ipairs(flags) do
-		if flag.part.Parent then
+		local parent = flag.part.Parent
+		if parent then
+			if
+				flag.part:GetAttribute("IsFlagRaising") == true
+				or parent:GetAttribute("IsFlagRaising") == true
+			then
+				continue
+			end
 			local wave = math.sin(t * flag.speed - flag.phaseOffset)
 			local flutter = math.cos(t * (flag.speed * 1.45) - flag.phaseOffset)
 			local yaw = wave * flag.amplitude

@@ -38,6 +38,7 @@ local FLAG_DROP_STUDS = 5.4 * Config.STUDS_PER_METER
 local CeremonyService = {}
 
 local flagParts: { FlagPartEntry } = {}
+local tiangBenderaModel: Instance? = nil
 local promptConns: { RBXScriptConnection } = {}
 local raiseHeartbeatConn: RBXScriptConnection? = nil
 local unsubscribeSchedule: (() -> ())? = nil
@@ -93,11 +94,14 @@ end
 
 local function collectFlagParts(mapRoot: Folder): ()
 	table.clear(flagParts)
+	tiangBenderaModel = nil
 
 	local flagpole = mapRoot:FindFirstChild("TiangBendera", true)
 	if flagpole == nil then
 		return
 	end
+
+	tiangBenderaModel = flagpole
 
 	for _, desc in ipairs(flagpole:GetDescendants()) do
 		if desc:IsA("BasePart") and isFlagSegmentName(desc.Name) then
@@ -131,6 +135,10 @@ local function stopRaiseAnimation(restoreToTop: boolean): ()
 	if restoreToTop then
 		applyFlagProgress(1)
 	end
+
+	if tiangBenderaModel ~= nil and tiangBenderaModel.Parent ~= nil then
+		tiangBenderaModel:SetAttribute("IsFlagRaising", false)
+	end
 end
 
 local function connectCeremonyPrompts(mapRoot: Folder): ()
@@ -152,6 +160,9 @@ function CeremonyService.triggerFlagRaise(): ()
 	isRaising = true
 	raiseElapsed = 0
 	raiseAccumulator = 0
+	if tiangBenderaModel ~= nil and tiangBenderaModel.Parent ~= nil then
+		tiangBenderaModel:SetAttribute("IsFlagRaising", true)
+	end
 	applyFlagProgress(0)
 
 	raiseHeartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
@@ -239,6 +250,7 @@ function CeremonyService.stop(): ()
 	end
 
 	table.clear(flagParts)
+	tiangBenderaModel = nil
 end
 
 function CeremonyService.start(mapRoot: Folder): ()
