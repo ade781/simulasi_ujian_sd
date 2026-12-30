@@ -34,6 +34,15 @@ type FlagPartState = {
 	swayShift: number,
 }
 
+type HazardTapeState = {
+	part: BasePart,
+	baseCF: CFrame,
+	phaseOffset: number,
+	amplitude: number,
+	speed: number,
+	swayShift: number,
+}
+
 type BirdState = {
 	leftWing: Part,
 	rightWing: Part,
@@ -53,6 +62,7 @@ local heartbeatConn: RBXScriptConnection? = nil
 local birdsFolder: Folder? = nil
 local fans: { FanBladeState } = {}
 local flags: { FlagPartState } = {}
+local hazardTapes: { HazardTapeState } = {}
 local birds: { BirdState } = {}
 local elapsed = 0
 local accumulator = 0
@@ -175,6 +185,23 @@ local function collectFlags(mapRoot: Folder)
 	end
 end
 
+local function collectHazardTapes(mapRoot: Folder)
+	local tapeIndex = 0
+	for _, desc in ipairs(mapRoot:GetDescendants()) do
+		if desc:IsA("BasePart") and string.find(desc.Name, "HazardTape_", 1, true) == 1 then
+			tapeIndex += 1
+			table.insert(hazardTapes, {
+				part = desc,
+				baseCF = desc.CFrame,
+				phaseOffset = (tapeIndex - 1) * 0.65,
+				amplitude = 0.022,
+				speed = 1.9 + (tapeIndex % 3) * 0.18,
+				swayShift = 0.035,
+			})
+		end
+	end
+end
+
 local function makeWingPart(name: string, parent: Instance): Part
 	local wing = Instance.new("Part")
 	wing.Name = name
@@ -278,6 +305,19 @@ local function stepMotion(t: number)
 		end
 	end
 
+	for _, tape in ipairs(hazardTapes) do
+		if tape.part.Parent then
+			local wave = math.sin(t * tape.speed - tape.phaseOffset)
+			local flutter = math.cos(t * (tape.speed * 1.35) - tape.phaseOffset)
+			local yaw = wave * tape.amplitude
+			local pitch = flutter * (tape.amplitude * 0.35)
+			local shiftZ = wave * tape.swayShift
+			tape.part.CFrame = tape.baseCF
+				* CFrame.new(0, 0, shiftZ)
+				* CFrame.Angles(pitch, yaw, 0)
+		end
+	end
+
 	updateBirds(t)
 end
 
@@ -292,6 +332,7 @@ function EnvironmentMotionService.stop()
 	end
 	table.clear(fans)
 	table.clear(flags)
+	table.clear(hazardTapes)
 	table.clear(birds)
 	elapsed = 0
 	accumulator = 0
@@ -302,6 +343,7 @@ function EnvironmentMotionService.start(mapRoot: Folder)
 
 	collectFans(mapRoot)
 	collectFlags(mapRoot)
+	collectHazardTapes(mapRoot)
 	spawnAmbientBirds(mapRoot)
 
 	-- Place birds and dynamic props at t = 0 immediately

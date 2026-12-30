@@ -49,7 +49,9 @@ end
 
 startOptionalService("AmbientNpcService", mapRoot)
 startOptionalService("EnvironmentMotionService", mapRoot)
-startOptionalService("AtmosphereService")
+startOptionalService("AtmosphereService", mapRoot)
+startOptionalService("TrafficService", mapRoot)
+startOptionalService("DailyChallengeService")
 
 -- 5. Attach lightweight inspection prompts to landmarks carrying LandmarkInfo
 local function getLandmarkLabel(info: string): string

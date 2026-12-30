@@ -46,6 +46,9 @@ local COLORS = table.freeze({
 	HijabMaroon = Color3.fromRGB(124, 48, 58),
 	MechanicNavy = Color3.fromRGB(44, 62, 88),
 	CapRed = Color3.fromRGB(168, 52, 46),
+	HelmetYellow = Color3.fromRGB(238, 194, 38),
+	VestOrange = Color3.fromRGB(224, 108, 36),
+	BajuKokoWhite = Color3.fromRGB(242, 240, 234),
 })
 
 type NpcSpec = {
@@ -62,6 +65,7 @@ type NpcSpec = {
 	hijabColor: Color3?,
 	hasPeci: boolean,
 	hasCap: boolean,
+	hasHelmet: boolean?,
 	capColor: Color3?,
 	hasBadge: boolean,
 	skinIndex: number,
@@ -109,31 +113,51 @@ local AMBIENT_NPCS: { NpcSpec } = {
 		skinIndex = 3,
 		hairIndex = 2,
 	},
-	-- Warga Desa near Toko Mbak Sati (x: 8.0..20.0, z: 42.0..52.0)
+	-- Pekerja Proyek at Kios / Teh Idaman construction site (Map v6)
 	{
-		name = "Warga_TokoMbakSati",
-		role = "Warga Desa",
-		xM = 14.0,
-		zM = 40.9,
-		yawDeg = 0,
-		scale = 0.98,
-		shirtColor = COLORS.WargaBatik,
+		name = "Pekerja_Proyek_01",
+		role = "Pekerja Proyek",
+		xM = 71.0,
+		zM = 95.8,
+		yawDeg = -15,
+		scale = 1.01,
+		shirtColor = COLORS.VestOrange,
 		pantsColor = COLORS.WargaDark,
-		isFemale = true,
-		hasHijab = true,
-		hijabColor = COLORS.HijabMaroon,
+		isFemale = false,
+		hasHijab = false,
 		hasPeci = false,
 		hasCap = false,
+		hasHelmet = true,
 		hasBadge = false,
 		skinIndex = 2,
 		hairIndex = 1,
+		greeting = "Sedang dibangun nih, nanti kalau jadi ada 6 kios & Teh Idaman!",
 	},
-	-- Warga Desa near Nana Pancing (x: 22.0..34.0, z: 42.0..52.0)
+	{
+		name = "Pekerja_Proyek_02",
+		role = "Pekerja Proyek",
+		xM = 75.8,
+		zM = 95.8,
+		yawDeg = 15,
+		scale = 1.03,
+		shirtColor = COLORS.VestOrange,
+		pantsColor = COLORS.MechanicNavy,
+		isFemale = false,
+		hasHijab = false,
+		hasPeci = false,
+		hasCap = false,
+		hasHelmet = true,
+		hasBadge = false,
+		skinIndex = 3,
+		hairIndex = 2,
+		greeting = "Sedang dibangun nih, nanti kalau jadi ada 6 kios & Teh Idaman!",
+	},
+	-- Warga Desa near Nana Pancing at Jl. Samas Kretek (Map v6)
 	{
 		name = "Warga_NanaPancing",
 		role = "Warga Desa",
-		xM = 28.0,
-		zM = 40.9,
+		xM = 97.5,
+		zM = 94.6,
 		yawDeg = 0,
 		scale = 1.01,
 		shirtColor = COLORS.WargaGreen,
@@ -147,15 +171,15 @@ local AMBIENT_NPCS: { NpcSpec } = {
 		skinIndex = 4,
 		hairIndex = 3,
 	},
-	-- Warga Desa near Pos Ronda Cimpon (x: 48.0..53.0, z: 42.0..46.0)
+	-- Marbot / Jemaah near Masjid Darussalam SE gate/veranda (Map v6)
 	{
-		name = "Warga_PosRonda",
-		role = "Warga Desa",
-		xM = 50.5,
-		zM = 40.9,
-		yawDeg = 0,
+		name = "Marbot_MasjidDarussalam",
+		role = "Marbot Masjid",
+		xM = 61.5,
+		zM = 53.5,
+		yawDeg = 90,
 		scale = 1.02,
-		shirtColor = COLORS.WargaBlue,
+		shirtColor = COLORS.BajuKokoWhite,
 		pantsColor = COLORS.SarungBlue,
 		isFemale = false,
 		hasHijab = false,
@@ -163,6 +187,25 @@ local AMBIENT_NPCS: { NpcSpec } = {
 		hasCap = false,
 		hasBadge = false,
 		skinIndex = 2,
+		hairIndex = 1,
+	},
+	-- Penjual/Warga at Mie Ayam & Bakso Merapi 2 (Map v6)
+	{
+		name = "Warga_MieAyamMerapi",
+		role = "Penjual",
+		xM = 44.5,
+		zM = 94.6,
+		yawDeg = 0,
+		scale = 0.98,
+		shirtColor = COLORS.WargaBatik,
+		pantsColor = COLORS.WargaDark,
+		isFemale = true,
+		hasHijab = true,
+		hijabColor = COLORS.HijabMaroon,
+		hasPeci = false,
+		hasCap = false,
+		hasBadge = false,
+		skinIndex = 1,
 		hairIndex = 1,
 	},
 	-- 2 Siswa playing lightly in courtyard near gazebo (x ≈ -6.5, z ≈ 6.0)
@@ -454,10 +497,28 @@ local function buildNpc(parent: Folder, mapRoot: Folder, spec: NpcSpec): Model
 				cColor,
 				Enum.Material.Fabric
 			)
+		elseif spec.hasHelmet then
+			makePart(
+				model,
+				"HelmetCrown",
+				Vector3.new(1.02, 0.46, 1.04) * s,
+				headCF * CFrame.new(0, 0.40 * s, 0.00 * s),
+				COLORS.HelmetYellow,
+				Enum.Material.SmoothPlastic,
+				true
+			)
+			makePart(
+				model,
+				"HelmetBrim",
+				Vector3.new(1.12, 0.08, 1.24) * s,
+				headCF * CFrame.new(0, 0.22 * s, -0.10 * s),
+				COLORS.HelmetYellow,
+				Enum.Material.SmoothPlastic
+			)
 		end
 	end
 
-	-- Friendly greeting ProximityPrompt on Guru Piket
+	-- Friendly greeting ProximityPrompt when greeting is defined
 	if spec.greeting then
 		model:SetAttribute("Greeting", spec.greeting)
 		local prompt = Instance.new("ProximityPrompt")

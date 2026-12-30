@@ -9,6 +9,14 @@ local LOCKED_CLOCK_TIME = 7.5 -- 07:30 WIB warm bright morning
 local CYCLE_DURATION_SECONDS = 900 -- 1 full morning cycle ~= 15 minutes real time
 local UPDATE_INTERVAL_SECONDS = 1.0
 local ATMOSPHERE_NAME = "NeighborhoodMorningAtmosphere"
+local FLOODLIGHT_NAME = "FloodlightBeam"
+local MOSQUE_MODEL_NAME = "MasjidDarussalam"
+local WARM_LIGHT_EVENING_START = 16.5
+local WARM_LIGHT_MORNING_END = 6.2
+local WARM_LIGHT_COLOR = Color3.fromRGB(255, 224, 168)
+local WARM_LIGHT_STEP_ALPHA = 0.25
+local DEFAULT_FLOODLIGHT_BRIGHTNESS = 2.0
+local DEFAULT_MOSQUE_LIGHT_BRIGHTNESS = 1.2
 
 type LightingKeyframe = {
 	brightness: number,
@@ -17,6 +25,11 @@ type LightingKeyframe = {
 	density: number,
 	offset: number,
 	haze: number,
+}
+
+type CachedLight = {
+	light: Light,
+	targetBrightness: number,
 }
 
 -- Bantul morning progression: golden sunrise -> warm bright morning -> clear late morning
@@ -54,9 +67,75 @@ local isLockedMorning = false
 local elapsedInCycle = 0
 local accumulatedDt = 0
 local currentClockTime = LOCKED_CLOCK_TIME
+local floodlights: { CachedLight } = {}
+local mosqueLights: { CachedLight } = {}
 
 local function lerpNumber(a: number, b: number, alpha: number): number
 	return a + (b - a) * alpha
+end
+
+local function cacheLight(list: { CachedLight }, light: Light, defaultBrightness: number): ()
+	local target = if light.Brightness > 0 then light.Brightness else defaultBrightness
+	table.insert(list, {
+		light = light,
+		targetBrightness = target,
+	})
+end
+
+local function refreshLightCache(mapRoot: Folder?): ()
+	table.clear(floodlights)
+	table.clear(mosqueLights)
+
+	local root: Instance = mapRoot or workspace
+	for _, descendant in ipairs(root:GetDescendants()) do
+		if descendant:IsA("SpotLight") and descendant.Name == FLOODLIGHT_NAME then
+			cacheLight(floodlights, descendant, DEFAULT_FLOODLIGHT_BRIGHTNESS)
+		elseif
+			descendant:IsA("PointLight")
+			and descendant:FindFirstAncestor(MOSQUE_MODEL_NAME) ~= nil
+		then
+			cacheLight(mosqueLights, descendant, DEFAULT_MOSQUE_LIGHT_BRIGHTNESS)
+		end
+	end
+end
+
+local function updateLightGroup(list: { CachedLight }, shouldEnable: boolean): ()
+	for _, entry in ipairs(list) do
+		local light = entry.light
+		if light.Parent == nil then
+			continue
+		end
+
+		if shouldEnable then
+			if not light.Enabled then
+				light.Color = WARM_LIGHT_COLOR
+				light.Brightness = 0
+				light.Enabled = true
+			end
+			local nextBrightness =
+				lerpNumber(light.Brightness, entry.targetBrightness, WARM_LIGHT_STEP_ALPHA)
+			if math.abs(nextBrightness - entry.targetBrightness) < 0.02 then
+				light.Brightness = entry.targetBrightness
+			else
+				light.Brightness = nextBrightness
+			end
+		elseif light.Enabled then
+			local nextBrightness = lerpNumber(light.Brightness, 0, WARM_LIGHT_STEP_ALPHA)
+			if nextBrightness < 0.02 then
+				light.Brightness = 0
+				light.Enabled = false
+			else
+				light.Brightness = nextBrightness
+			end
+		end
+	end
+end
+
+local function applyWarmLights(clockTime: number): ()
+	local shouldEnable = clockTime >= WARM_LIGHT_EVENING_START
+		or clockTime <= WARM_LIGHT_MORNING_END
+	updateLightGroup(floodlights, shouldEnable)
+	updateLightGroup(mosqueLights, shouldEnable)
 end
 
 local function computeCyclePhaseForClockTime(clockTime: number): number
@@ -111,6 +190,8 @@ local function applyLightingForClockTime(clockTime: number): ()
 	atm.Density = lerpNumber(fromKey.density, toKey.density, localAlpha)
 	atm.Offset = lerpNumber(fromKey.offset, toKey.offset, localAlpha)
 	atm.Haze = lerpNumber(fromKey.haze, toKey.haze, localAlpha)
+
+	applyWarmLights(clamped)
 end
 
 local function clockTimeFromCycleElapsed(elapsed: number): number
@@ -134,8 +215,11 @@ function AtmosphereService.setLockedMorning(locked: boolean): ()
 	end
 end
 
-function AtmosphereService.start(): ()
+function AtmosphereService.start(mapRoot: Folder?): ()
+	refreshLightCache(mapRoot)
+
 	if heartbeatConn ~= nil then
+		applyWarmLights(currentClockTime)
 		return
 	end
 
