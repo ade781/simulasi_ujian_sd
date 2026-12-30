@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 type LockerTab = "loker" | "kosmetik" | "preset"
 
@@ -382,23 +383,26 @@ local function fetchAllState(resetDraft: boolean): ()
 
 	local lockerOk, lockerRes = false, nil
 	if remotesRef.GetLockerState ~= nil then
-		lockerOk, lockerRes = pcall(function()
-			return remotesRef.GetLockerState:InvokeServer()
-		end)
+		lockerOk, lockerRes = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetLockerState,
+			10
+		)
 	end
 
 	local profOk, profRes = false, nil
 	if remotesRef.GetProfileV2 ~= nil then
-		profOk, profRes = pcall(function()
-			return remotesRef.GetProfileV2:InvokeServer()
-		end)
+		profOk, profRes = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetProfileV2,
+			10
+		)
 	end
 
 	local ecoOk, ecoRes = false, nil
 	if remotesRef.GetEconomyProfile ~= nil then
-		ecoOk, ecoRes = pcall(function()
-			return remotesRef.GetEconomyProfile:InvokeServer()
-		end)
+		ecoOk, ecoRes = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetEconomyProfile,
+			10
+		)
 	end
 
 	if myToken ~= loadToken then
@@ -499,9 +503,12 @@ local function handleSaveLocker(): ()
 
 	isBusy = true
 	setStatus("Menyimpan pengaturan loker...", "info")
-	local ok, res = pcall(function()
-		return remotesRef.SaveLockerConfig:InvokeServer(draftThemeId, payloadDecor)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.SaveLockerConfig,
+		10,
+		draftThemeId,
+		payloadDecor
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -541,9 +548,7 @@ local function handleCosmeticAction(item: Config.CosmeticItemDef): ()
 	local actionVerb = if owned then "Memasang" else "Membeli"
 	setStatus(string.format("%s %s...", actionVerb, item.label), "info")
 
-	local ok, res = pcall(function()
-		return remote:InvokeServer(item.id)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(remote, 10, item.id)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -591,13 +596,13 @@ local function handleSavePreset(): ()
 
 	isBusy = true
 	setStatus(string.format("Menyimpan preset '%s'...", cleanName), "info")
-	local ok, res = pcall(function()
-		return remotesRef.SaveUniformPreset:InvokeServer(
-			cleanName,
-			currentUniform,
-			currentCosmetics
-		)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.SaveUniformPreset,
+		10,
+		cleanName,
+		currentUniform,
+		currentCosmetics
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -812,7 +817,7 @@ local function renderLokerTab(scroll: ScrollingFrame): ()
 
 		local box = Instance.new("TextBox")
 		box.LayoutOrder = 2
-		box.Size = UDim2.new(1, 0, 0, 38)
+		box.Size = UDim2.new(1, 0, 0, BUTTON_MIN_HEIGHT)
 		box.BackgroundColor3 = Colors.White
 		box.ClearTextOnFocus = false
 		box.Font = Enum.Font.Gotham
@@ -852,7 +857,7 @@ local function renderLokerTab(scroll: ScrollingFrame): ()
 			local chipBtn = Instance.new("TextButton")
 			chipBtn.LayoutOrder = pIdx
 			chipBtn.AutomaticSize = Enum.AutomaticSize.X
-			chipBtn.Size = UDim2.fromOffset(0, 30)
+			chipBtn.Size = UDim2.fromOffset(0, BUTTON_MIN_HEIGHT)
 			chipBtn.BackgroundColor3 = if isChosen then Colors.Teal else Colors.SurfaceSoft
 			chipBtn.Font = Enum.Font.GothamMedium
 			chipBtn.TextSize = 12

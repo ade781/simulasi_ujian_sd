@@ -837,7 +837,7 @@ local function buildGui(): ScreenGui
 	panel.Name = "TrackerPanel"
 	panel.AnchorPoint = Vector2.new(1, 0)
 	panel.Position = UDim2.new(1, -12, 0, 176)
-	panel.Size = UDim2.fromScale(0.32, 0.56)
+	panel.Size = UDim2.new(0.32, 0, 1, -188)
 	panel.BackgroundColor3 = Colors.Cream
 	panel.BorderSizePixel = 0
 	panel.ClipsDescendants = true
@@ -849,14 +849,14 @@ local function buildGui(): ScreenGui
 	panelFrame = panel
 
 	local panelConstraint = Instance.new("UISizeConstraint")
-	panelConstraint.MinSize = Vector2.new(286, 300)
+	panelConstraint.MinSize = Vector2.new(286, 170)
 	panelConstraint.MaxSize = Vector2.new(380, 480)
 	panelConstraint.Parent = panel
 
 	-- Header
 	local header = Instance.new("Frame")
 	header.Name = "Header"
-	header.Size = UDim2.fromScale(1, 0.13)
+	header.Size = UDim2.new(1, 0, 0, 48)
 	header.BackgroundColor3 = Colors.Indigo
 	header.BorderSizePixel = 0
 	header.Parent = panel
@@ -879,7 +879,7 @@ local function buildGui(): ScreenGui
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
 	closeBtn.Position = UDim2.fromScale(1, 0.5)
-	closeBtn.Size = UDim2.fromOffset(36, 36)
+	closeBtn.Size = UDim2.fromOffset(44, 44)
 	closeBtn.BackgroundColor3 = Colors.IndigoDark
 	closeBtn.Font = Enum.Font.GothamBold
 	closeBtn.TextSize = 15
@@ -896,8 +896,8 @@ local function buildGui(): ScreenGui
 	-- Body
 	local body = Instance.new("Frame")
 	body.Name = "Body"
-	body.Position = UDim2.fromScale(0, 0.13)
-	body.Size = UDim2.fromScale(1, 0.87)
+	body.Position = UDim2.fromOffset(0, 48)
+	body.Size = UDim2.new(1, 0, 1, -48)
 	body.BackgroundTransparency = 1
 	body.Parent = panel
 	addPadding(body, 8, 8, 10, 10)
@@ -1138,18 +1138,20 @@ function QuestTrackerUI.refresh(): ()
 	isRefreshing = true
 
 	if remotesRef.GetQuests ~= nil then
-		local ok, payload = pcall(function()
-			return remotesRef.GetQuests:InvokeServer()
-		end)
+		local ok, payload = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetQuests,
+			10
+		)
 		if ok and screenGui ~= nil and screenGui.Parent ~= nil then
 			applyQuestPayload(payload)
 		end
 	end
 
 	if remotesRef.GetStoryState ~= nil then
-		local ok, story = pcall(function()
-			return remotesRef.GetStoryState:InvokeServer()
-		end)
+		local ok, story = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetStoryState,
+			10
+		)
 		if ok and type(story) == "table" and screenGui ~= nil and screenGui.Parent ~= nil then
 			storyState = story :: StoryStatePayload
 		end

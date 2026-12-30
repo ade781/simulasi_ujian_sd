@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 type SfxCallback = (key: string) -> ()
 
@@ -565,9 +566,10 @@ local function fetchTournamentState(): ()
 		return
 	end
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.TournamentGetState:InvokeServer()
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.TournamentGetState,
+			10
+		)
 		if not screenGui or not screenGui.Parent then
 			return
 		end
@@ -591,9 +593,11 @@ local function fetchWeeklyLeaderboard(): ()
 		statusLbl.Text = "Memuat ranking mingguan..."
 	end
 	task.spawn(function()
-		local ok, entries = pcall(function()
-			return remotesRef.GetWeeklyLeaderboard:InvokeServer(LEADERBOARD_LIMIT)
-		end)
+		local ok, entries = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.GetWeeklyLeaderboard,
+			10,
+			LEADERBOARD_LIMIT
+		)
 		if not screenGui or not screenGui.Parent then
 			return
 		end
@@ -708,9 +712,10 @@ local function joinTournament(): ()
 	playSfx("click")
 	setActionMessage("Bergabung ke turnamen...", false)
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.TournamentJoin:InvokeServer()
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.TournamentJoin,
+			10
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -760,9 +765,13 @@ local function submitAnswer(answerIndex: number): ()
 	local tId = state.tournamentId
 	local rIdx = state.roundIndex
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.TournamentSubmitAnswer:InvokeServer(tId, rIdx, answerIndex)
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.TournamentSubmitAnswer,
+			10,
+			tId,
+			rIdx,
+			answerIndex
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -919,7 +928,7 @@ function TournamentUI.init(remotes: any, opts: any?): ()
 	addStroke(modal, Colors.CreamCardBorder, 1.5)
 	local modalConstraint = Instance.new("UISizeConstraint")
 	modalConstraint.MaxSize = Vector2.new(560, 580)
-	modalConstraint.MinSize = Vector2.new(280, 400)
+	modalConstraint.MinSize = Vector2.new(280, 300)
 	modalConstraint.Parent = modal
 
 	-- Header
@@ -1347,16 +1356,21 @@ function TournamentUI.init(remotes: any, opts: any?): ()
 	trackConn(inviteFriendsBtn.Activated:Connect(promptInviteFriends))
 
 	local invNotice = Instance.new("TextLabel")
-	invNotice.AnchorPoint = Vector2.new(0.5, 1)
-	invNotice.Position = UDim2.fromScale(0.5, -0.1)
-	invNotice.Size = UDim2.fromScale(1, 0.45)
-	invNotice.BackgroundTransparency = 1
+	invNotice.AnchorPoint = Vector2.new(0.5, 0.5)
+	invNotice.Position = UDim2.fromScale(0.5, 0.5)
+	invNotice.Size = UDim2.fromScale(0.96, 0.88)
+	invNotice.BackgroundColor3 = Colors.CreamCard
+	invNotice.BackgroundTransparency = 0.05
+	invNotice.BorderSizePixel = 0
+	invNotice.ZIndex = 3
 	invNotice.Text = ""
 	invNotice.TextColor3 = Colors.PrimaryIndigoDark
 	invNotice.TextSize = 11
 	invNotice.Font = Enum.Font.GothamBold
+	invNotice.TextWrapped = true
 	invNotice.Visible = false
 	invNotice.Parent = footer
+	addCorner(invNotice, 8)
 	inviteNoticeLabel = invNotice
 
 	-- Wire TournamentStateChanged

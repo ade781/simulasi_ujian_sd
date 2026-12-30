@@ -57,6 +57,7 @@ local VALID_EVENT_TYPES: { [string]: boolean } = {
 	landmark_visit = true,
 	upacara = true,
 	adaptive_done = true,
+	fish_catch = true,
 }
 
 -- Canonical fallback definitions (12 daily, 6 weekly, 14 story across chapters 1-5).
@@ -1190,6 +1191,7 @@ function QuestService.claimReward(player: Player, questId: string): ClaimRewardR
 	local claimedOk, nextData, persisted = updateStoredData(
 		safeUserId,
 		function(data: StoredQuestData)
+			failReason = ""
 			local entry = data.states[def.id]
 			if entry == nil or entry.completed ~= true then
 				failReason = "not_completed"

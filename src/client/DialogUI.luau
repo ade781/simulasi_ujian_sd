@@ -97,7 +97,6 @@ local isBusy = false
 local remotesRef: any = nil
 local onUiHintRef: ((uiHint: string, clubHintId: string?) -> ())? = nil
 local onSfxRef: ((sfxId: string) -> ())? = nil
-local currentNode: Types.DialogNode? = nil
 local currentNpcMeta: NpcMetaPayload? = nil
 local currentSecretBanner: string? = nil
 local toastToken = 0
@@ -413,7 +412,6 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 end
 
 renderNode = function(node: Types.DialogNode)
-	currentNode = node
 	isOpen = true
 
 	if dialogBox ~= nil then
@@ -519,8 +517,8 @@ local function buildGui(): ScreenGui
 	-- Reward toast floating above dialog box (remains visible briefly even after dialog closes)
 	local toast = Instance.new("Frame")
 	toast.Name = "RewardToast"
-	toast.AnchorPoint = Vector2.new(0.5, 1)
-	toast.Position = UDim2.fromScale(0.5, 0.56)
+	toast.AnchorPoint = Vector2.new(0.5, 0)
+	toast.Position = UDim2.new(0.5, 0, 0, 72)
 	toast.Size = UDim2.fromScale(0.46, 0.065)
 	toast.BackgroundColor3 = SOFT_GOLD
 	toast.BorderSizePixel = 0
@@ -783,7 +781,6 @@ local function buildGui(): ScreenGui
 		dialogContentScroll = nil
 		rewardToast = nil
 		rewardToastLabel = nil
-		currentNode = nil
 		currentNpcMeta = nil
 		currentSecretBanner = nil
 		initialized = false
@@ -839,7 +836,6 @@ end
 
 function DialogUI.close(): ()
 	isOpen = false
-	currentNode = nil
 	currentNpcMeta = nil
 	currentSecretBanner = nil
 	renderMetaChips(nil)

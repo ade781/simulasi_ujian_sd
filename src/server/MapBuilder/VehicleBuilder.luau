@@ -504,7 +504,8 @@ local function buildMotorbike(parent: Instance, spec: MotorSpec): Model
 			chassis,
 			"RearShock",
 			Vector3.new(0.05 * STUDS, 0.28 * STUDS, 0.05 * STUDS),
-			localCF(origin, -0.13, wheelR + 0.20, rearZ - 0.06) * CFrame.Angles(math.rad(-14), 0, 0),
+			localCF(origin, -0.13, wheelR + 0.20, rearZ - 0.06)
+				* CFrame.Angles(math.rad(-14), 0, 0),
 			spec.accent,
 			Enum.Material.Metal
 		)
@@ -776,7 +777,8 @@ local function buildMotorbike(parent: Instance, spec: MotorSpec): Model
 				chassis,
 				if sx < 0 then "CargoSupportL" else "CargoSupportR",
 				Vector3.new(0.024 * STUDS, 0.20 * STUDS, 0.024 * STUDS),
-				localCF(origin, sx, rackY - 0.10, rackZ - 0.12) * CFrame.Angles(math.rad(-20), 0, 0),
+				localCF(origin, sx, rackY - 0.10, rackZ - 0.12)
+					* CFrame.Angles(math.rad(-20), 0, 0),
 				CHROME,
 				Enum.Material.Metal
 			)

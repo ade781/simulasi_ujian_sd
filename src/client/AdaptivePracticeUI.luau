@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 type AdaptiveMode = "remedial" | "enrichment" | "balanced"
 type ViewMode = "setup" | "quiz" | "summary"
@@ -351,9 +352,12 @@ local function fetchStats(): ()
 		renderView()
 	end
 
-	local ok, res = pcall(function()
-		return remotesRef.AdaptiveGetStats:InvokeServer(selectedGrade, selectedSubject)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.AdaptiveGetStats,
+		10,
+		selectedGrade,
+		selectedSubject
+	)
 	if myToken ~= statsRequestToken then
 		return
 	end
@@ -419,14 +423,14 @@ local function handleStartSession(): ()
 	isBusy = true
 	setStatus("Menyiapkan soal adaptif...", "info")
 
-	local ok, res = pcall(function()
-		return remotesRef.AdaptiveStartSession:InvokeServer(
-			selectedGrade,
-			selectedSubject,
-			selectedMode,
-			DEFAULT_QUESTION_COUNT
-		)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.AdaptiveStartSession,
+		10,
+		selectedGrade,
+		selectedSubject,
+		selectedMode,
+		DEFAULT_QUESTION_COUNT
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -485,9 +489,13 @@ local function handleSubmitAnswer(optionIndex: number): ()
 	isBusy = true
 	setStatus("Memeriksa jawaban...", "info")
 
-	local ok, res = pcall(function()
-		return remotesRef.AdaptiveSubmitAnswer:InvokeServer(sId, question.id, optionIndex)
-	end)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.AdaptiveSubmitAnswer,
+		10,
+		sId,
+		question.id,
+		optionIndex
+	)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" or res.ok ~= true then
@@ -602,7 +610,7 @@ local function renderSetupView(scroll: ScrollingFrame): ()
 		sBtn.Name = "Subject_" .. subj.code
 		sBtn.LayoutOrder = idx
 		sBtn.AutomaticSize = Enum.AutomaticSize.X
-		sBtn.Size = UDim2.fromOffset(0, 36)
+		sBtn.Size = UDim2.fromOffset(0, BUTTON_MIN_HEIGHT)
 		sBtn.BackgroundColor3 = if active then Colors.Primary else Colors.White
 		sBtn.Font = Enum.Font.GothamBold
 		sBtn.TextSize = 12

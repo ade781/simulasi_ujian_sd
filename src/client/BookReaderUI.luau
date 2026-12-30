@@ -13,6 +13,7 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
 local BookReaderHelpers = require(script.Parent:WaitForChild("BookReaderHelpers"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 type BookPage = BookReaderHelpers.BookPage
 type BookEntry = BookReaderHelpers.BookEntry
@@ -1868,28 +1869,18 @@ local function fetchLibraryStateAsync(): ()
 		if not remotes then
 			return
 		end
-		local ok, a, b = pcall(function()
-			return remotes.GetLibraryState:InvokeServer()
-		end)
-		if not ok then
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotes.GetLibraryState, 8)
+		if not ok or type(res) ~= "table" then
 			return
 		end
-		local payload: any = nil
-		if type(a) == "table" then
-			payload = a
-		elseif a == true and type(b) == "table" then
-			payload = b
-		end
-		if payload ~= nil then
-			mergeLibraryStatePayload(payload)
-			if isOpenState then
-				if currentMode == "shelf" then
-					buildShelfCards()
-				elseif currentMode == "reader" then
-					renderReaderPage()
-				elseif currentMode == "guestbook" then
-					buildGuestbookView()
-				end
+		mergeLibraryStatePayload(res)
+		if isOpenState then
+			if currentMode == "shelf" then
+				buildShelfCards()
+			elseif currentMode == "reader" then
+				renderReaderPage()
+			elseif currentMode == "guestbook" then
+				buildGuestbookView()
 			end
 		end
 	end)
@@ -1968,20 +1959,13 @@ local function handleSignGuestbook(): ()
 	task.spawn(function()
 		local remotes = getRemotesAsync()
 		local ok = false
-		local a: any = nil
-		local b: any = nil
+		local res: any = nil
 		if remotes then
-			ok, a, b = pcall(function()
-				return remotes.SignGuestbook:InvokeServer()
-			end)
+			ok, res = RemoteInvokeHelper.invokeWithTimeout(remotes.SignGuestbook, 8)
 		end
 
-		if ok then
-			if type(a) == "table" then
-				mergeLibraryStatePayload(a)
-			elseif a == true and type(b) == "table" then
-				mergeLibraryStatePayload(b)
-			end
+		if ok and type(res) == "table" then
+			mergeLibraryStatePayload(res)
 		end
 
 		libraryState.signedToday = true
@@ -2949,10 +2933,18 @@ local function buildModal(gui: ScreenGui)
 	addStroke(pagesHost, Colors.PaperBorder, 1)
 	pagesHost.Parent = shell
 
-	leftScroll, leftRunningHeaderLabel, leftChapterLabel, leftBodyLabel, leftPageNumLabel, leftRibbon =
-		buildSinglePageColumn(pagesHost, "LeftPage", false)
-	rightScroll, rightRunningHeaderLabel, rightChapterLabel, rightBodyLabel, rightPageNumLabel, rightRibbon =
-		buildSinglePageColumn(pagesHost, "RightPage", true)
+	leftScroll,
+		leftRunningHeaderLabel,
+		leftChapterLabel,
+		leftBodyLabel,
+		leftPageNumLabel,
+		leftRibbon = buildSinglePageColumn(pagesHost, "LeftPage", false)
+	rightScroll,
+		rightRunningHeaderLabel,
+		rightChapterLabel,
+		rightBodyLabel,
+		rightPageNumLabel,
+		rightRibbon = buildSinglePageColumn(pagesHost, "RightPage", true)
 
 	-- Decorative End-of-Book Leaf on final spread when total pages is odd
 	if rightPageFrame then

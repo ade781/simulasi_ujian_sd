@@ -1459,7 +1459,11 @@ function NpcService.init(mapRoot: Folder?): ()
 		totalAnimatedParts += #st.headParts + #st.armParts
 	end
 	for _, t in ipairs(teacherStates) do
-		totalAnimatedParts += #t.bodyParts + #t.headParts + #t.legLParts + #t.legRParts + #t.armRParts
+		totalAnimatedParts += #t.bodyParts
+			+ #t.headParts
+			+ #t.legLParts
+			+ #t.legRParts
+			+ #t.armRParts
 	end
 
 	if totalAnimatedParts > 0 then

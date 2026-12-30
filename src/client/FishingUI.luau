@@ -105,9 +105,24 @@ local bagScroll: ScrollingFrame? = nil
 local castBtn: TextButton? = nil
 local reelBtn: TextButton? = nil
 local sellBtn: TextButton? = nil
+local rodButtons: { [string]: TextButton } = {}
 
 local heartbeatConn: RBXScriptConnection? = nil
 local inputConn: RBXScriptConnection? = nil
+local trackedConns: { RBXScriptConnection } = {}
+
+local function trackConn(conn: RBXScriptConnection): ()
+	table.insert(trackedConns, conn)
+end
+
+local function clearTrackedConns(): ()
+	for _, conn in ipairs(trackedConns) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	table.clear(trackedConns)
+end
 
 local function playSfx(key: string): ()
 	if playSfxFn ~= nil then
@@ -136,6 +151,56 @@ local function stopCountdownLoop(): ()
 	end
 end
 
+local function isRodOwnedInState(rod: Types.FishingRodDef, state: Types.FishingState?): boolean
+	if rod.coinPrice == 0 then
+		return true
+	end
+	if state == nil then
+		return false
+	end
+	if type(state.rodTier) == "number" and rod.tier <= state.rodTier then
+		return true
+	end
+	if type(state.ownedRods) == "table" then
+		for _, id in ipairs(state.ownedRods) do
+			if id == rod.id then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function shortRodName(name: string): string
+	return (string.gsub(name, "^Joran%s+", ""))
+end
+
+local function renderRodButtons(state: Types.FishingState?): ()
+	local activeTier = if state ~= nil and type(state.rodTier) == "number" then state.rodTier else 1
+	for _, rod in ipairs(FISHING_CONFIG.rods) do
+		local btn = rodButtons[rod.id]
+		if btn ~= nil then
+			local owned = isRodOwnedInState(rod, state)
+			local equipped = rod.tier == activeTier
+			local label = shortRodName(rod.name)
+			if equipped then
+				btn.Text = string.format("%s\nDipakai", label)
+				btn.BackgroundColor3 = Colors.WaterDeep
+				btn.TextColor3 = Colors.White
+			elseif owned then
+				btn.Text = string.format("%s\nDimiliki", label)
+				btn.BackgroundColor3 = Colors.Surface
+				btn.TextColor3 = Colors.WaterFoam
+			else
+				btn.Text = string.format("%s\n%d Koin", label, rod.coinPrice)
+				btn.BackgroundColor3 = if isBusy then Colors.MutedBtn else Colors.Gold
+				btn.TextColor3 = if isBusy then Colors.TextPrimary else Colors.Backdrop
+			end
+			btn.Active = (not isBusy) and (not owned)
+		end
+	end
+end
+
 local function syncActionButtons(): ()
 	if castBtn ~= nil then
 		local canCast = (not isBusy) and castPhase == "idle"
@@ -160,6 +225,8 @@ local function syncActionButtons(): ()
 	if sellBtn ~= nil then
 		sellBtn.BackgroundColor3 = if isBusy then Colors.MutedBtn else Colors.Green
 	end
+
+	renderRodButtons(currentState)
 end
 
 local function startCountdownLoop(): ()
@@ -453,6 +520,57 @@ local function handleReel(): ()
 	end
 end
 
+local function handleBuyRod(rod: Types.FishingRodDef): ()
+	playSfx("click")
+	if isBusy then
+		return
+	end
+	if isRodOwnedInState(rod, currentState) then
+		setStatus(string.format("%s sudah kamu miliki.", rod.name), Colors.WaterFoam)
+		return
+	end
+	if remotesRef == nil or remotesRef.FishingBuyRod == nil then
+		setStatus("Toko joran belum siap.", Colors.Fire)
+		return
+	end
+
+	isBusy = true
+	syncActionButtons()
+	setStatus(string.format("Membeli %s...", rod.name), Colors.WaterFoam)
+
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
+		remotesRef.FishingBuyRod,
+		invokeTimeoutSec,
+		rod.id
+	)
+	isBusy = false
+
+	if ok and type(result) == "table" and result.ok == true then
+		playSfx("fish_catch")
+		local msg = if type(result.message) == "string"
+			then result.message
+			else string.format("Berhasil membeli %s!", rod.name)
+		setStatus(msg, Colors.Gold)
+		if currentState ~= nil then
+			if type(result.rodTier) == "number" then
+				currentState.rodTier = result.rodTier
+			end
+			if type(result.ownedRods) == "table" then
+				currentState.ownedRods = result.ownedRods
+			end
+			renderState(currentState)
+		end
+		refreshState()
+	else
+		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+			then result.message
+			elseif not ok and result == "timeout" then "Koneksi lambat, coba beli lagi."
+			else string.format("Gagal membeli %s.", rod.name)
+		setStatus(msg, Colors.Fire)
+		syncActionButtons()
+	end
+end
+
 local function handleSellAll(): ()
 	playSfx("click")
 	if isBusy then
@@ -518,7 +636,7 @@ local function buildGui(): ()
 		borderColor = Colors.CardBorder,
 		cardSize = UDim2.fromScale(0.92, 0.84),
 		maxSize = Vector2.new(480, 560),
-		minSize = Vector2.new(290, 420),
+		minSize = Vector2.new(290, 300),
 		closeText = "Tutup",
 		bodyPadTop = 10,
 		bodyPadRight = 12,
@@ -531,9 +649,9 @@ local function buildGui(): ()
 	modalShell.body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT_PX)
 	modalShell.closeButton.Size = UDim2.fromOffset(74, MIN_TOUCH_HEIGHT)
 	modalShell.closeButton.TextColor3 = Colors.WaterDeep
-	modalShell.closeButton.Activated:Connect(function()
+	trackConn(modalShell.closeButton.Activated:Connect(function()
 		FishingUI.close()
-	end)
+	end))
 
 	local body = modalShell.body
 	local statsRow = Instance.new("Frame")
@@ -635,6 +753,54 @@ local function buildGui(): ()
 	newStatusLbl.TextWrapped = true
 	statusLabel = newStatusLbl
 
+	local rodShopLabel = CompetitionUIHelpers.createLabel(
+		body,
+		"Upgrade Joran (Koin)",
+		12,
+		Colors.TextPrimary,
+		Enum.Font.GothamBold,
+		Enum.TextXAlignment.Left
+	)
+	rodShopLabel.Name = "RodShopLabel"
+	rodShopLabel.Position = UDim2.fromOffset(2, 114)
+	rodShopLabel.Size = UDim2.new(1, -4, 0, 16)
+
+	local rodRow = Instance.new("Frame")
+	rodRow.Name = "RodUpgradeRow"
+	rodRow.Position = UDim2.fromOffset(0, 132)
+	rodRow.Size = UDim2.new(1, 0, 0, MIN_TOUCH_HEIGHT)
+	rodRow.BackgroundTransparency = 1
+	rodRow.Parent = body
+
+	local rodLayout = Instance.new("UIListLayout")
+	rodLayout.FillDirection = Enum.FillDirection.Horizontal
+	rodLayout.HorizontalFlex = Enum.UIFlexAlignment.Fill
+	rodLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	rodLayout.Padding = UDim.new(0, 6)
+	rodLayout.Parent = rodRow
+
+	table.clear(rodButtons)
+	for idx, rod in ipairs(FISHING_CONFIG.rods) do
+		local rodBtn = CompetitionUIHelpers.createButton(rodRow, {
+			name = "RodBtn_" .. rod.id,
+			text = shortRodName(rod.name),
+			bgColor = Colors.Surface,
+			textColor = Colors.TextPrimary,
+			textSize = 11,
+			size = UDim2.new(0.32, 0, 1, 0),
+			layoutOrder = idx,
+			cornerRadius = 8,
+			strokeColor = Colors.RowBorder,
+			strokeThickness = 1,
+		})
+		rodBtn.AutoButtonColor = false
+		rodBtn.TextWrapped = true
+		trackConn(rodBtn.Activated:Connect(function()
+			handleBuyRod(rod)
+		end))
+		rodButtons[rod.id] = rodBtn
+	end
+
 	local newBagSummaryLbl = CompetitionUIHelpers.createLabel(
 		body,
 		string.format("Tas Ikan (0/%d)", MAX_BAG_TOTAL),
@@ -643,8 +809,8 @@ local function buildGui(): ()
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
 	)
-	newBagSummaryLbl.Position = UDim2.fromOffset(2, 118)
-	newBagSummaryLbl.Size = UDim2.new(1, -4, 0, 22)
+	newBagSummaryLbl.Position = UDim2.fromOffset(2, 182)
+	newBagSummaryLbl.Size = UDim2.new(1, -4, 0, 20)
 	bagSummaryLabel = newBagSummaryLbl
 
 	local bagCard = CompetitionUIHelpers.createCard(
@@ -655,8 +821,8 @@ local function buildGui(): ()
 		10,
 		1
 	)
-	bagCard.Position = UDim2.fromOffset(0, 144)
-	bagCard.Size = UDim2.new(1, 0, 1, -262)
+	bagCard.Position = UDim2.fromOffset(0, 204)
+	bagCard.Size = UDim2.new(1, 0, 1, -314)
 
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "BagScroll"
@@ -695,7 +861,7 @@ local function buildGui(): ()
 		strokeThickness = 1,
 	})
 	newCastBtn.AutoButtonColor = false
-	newCastBtn.Activated:Connect(handleCast)
+	trackConn(newCastBtn.Activated:Connect(handleCast))
 	castBtn = newCastBtn
 
 	local newReelBtn = CompetitionUIHelpers.createButton(actionRow, {
@@ -712,7 +878,7 @@ local function buildGui(): ()
 		strokeThickness = 1.2,
 	})
 	newReelBtn.AutoButtonColor = false
-	newReelBtn.Activated:Connect(handleReel)
+	trackConn(newReelBtn.Activated:Connect(handleReel))
 	reelBtn = newReelBtn
 
 	local newSellBtn = CompetitionUIHelpers.createButton(body, {
@@ -727,8 +893,29 @@ local function buildGui(): ()
 		cornerRadius = 10,
 	})
 	newSellBtn.AutoButtonColor = false
-	newSellBtn.Activated:Connect(handleSellAll)
+	trackConn(newSellBtn.Activated:Connect(handleSellAll))
 	sellBtn = newSellBtn
+
+	gui.Destroying:Connect(function()
+		stopCountdownLoop()
+		if inputConn ~= nil then
+			inputConn:Disconnect()
+			inputConn = nil
+		end
+		clearTrackedConns()
+		table.clear(rodButtons)
+		screenGui = nil
+		shell = nil
+		rodValueLabel = nil
+		caughtValueLabel = nil
+		bagSummaryLabel = nil
+		statusLabel = nil
+		bagScroll = nil
+		castBtn = nil
+		reelBtn = nil
+		sellBtn = nil
+		isOpenFlag = false
+	end)
 
 	screenGui = gui
 	shell = modalShell

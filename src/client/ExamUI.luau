@@ -277,6 +277,8 @@ local function stopTimer(): ()
 	timerGeneration += 1
 end
 
+local startSessionTimer: () -> ()
+
 local function closeInternal(): ()
 	stopTimer()
 	if sessionActionRow ~= nil then
@@ -2221,6 +2223,44 @@ function ExamUI.openPicker(grade: number, catalog: { Types.ExamCatalogEntry }): 
 	setPanelVisibility("picker")
 end
 
+startSessionTimer = function(): ()
+	local session = currentSession
+	if session == nil then
+		return
+	end
+	stopTimer()
+	local myGen = timerGeneration
+	local durationSeconds = math.max(1, session.durationSeconds)
+	local lastDisplayed = -1
+
+	task.spawn(function()
+		while myGen == timerGeneration and not sessionSubmitted do
+			local elapsed = os.clock() - sessionClockStart
+			local remaining = math.max(0, math.ceil(durationSeconds - elapsed))
+			if remaining ~= lastDisplayed then
+				lastDisplayed = remaining
+				renderSessionTimer(remaining)
+			end
+			if remaining <= 0 then
+				submitCurrentSession(true)
+				return
+			end
+			task.wait(0.25)
+		end
+	end)
+end
+
+function ExamUI.resetSubmitState(): ()
+	sessionSubmitted = false
+	local session = currentSession
+	if session ~= nil then
+		local remaining = session.durationSeconds - (os.clock() - sessionClockStart)
+		if remaining > 0 then
+			startSessionTimer()
+		end
+	end
+end
+
 function ExamUI.openSession(session: Types.ExamSessionPayload): ()
 	if not initialized then
 		ensureGui()
@@ -2264,25 +2304,7 @@ function ExamUI.openSession(session: Types.ExamSessionPayload): ()
 	renderSessionTimer(session.durationSeconds)
 	setPanelVisibility("session")
 
-	local myGen = timerGeneration
-	local durationSeconds = math.max(1, session.durationSeconds)
-	local lastDisplayed = -1
-
-	task.spawn(function()
-		while myGen == timerGeneration and not sessionSubmitted do
-			local elapsed = os.clock() - sessionClockStart
-			local remaining = math.max(0, math.ceil(durationSeconds - elapsed))
-			if remaining ~= lastDisplayed then
-				lastDisplayed = remaining
-				renderSessionTimer(remaining)
-			end
-			if remaining <= 0 then
-				submitCurrentSession(true)
-				return
-			end
-			task.wait(0.25)
-		end
-	end)
+	startSessionTimer()
 end
 
 function ExamUI.showResult(result: Types.ExamResultPayload): ()

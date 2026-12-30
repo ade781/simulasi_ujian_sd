@@ -95,12 +95,6 @@ function MapBuilder.buildAll(forceRebuild: boolean?): Folder
 			local expandedDenah = require(expandedModule)
 			local expansionFolder = MapUtils.ensureFolder(root, "DusunCimponExpansion")
 			ExpansionBuilder.build(expansionFolder, expandedDenah)
-
-			if Config.MOSQUE_ENABLED then
-				runOptionalModule(expansionFolder, "ExpansionMosque", "Mosque", expandedDenah)
-			end
-			runOptionalModule(expansionFolder, "ExpansionSamasSouth", "SamasSouth", expandedDenah)
-			runOptionalModule(expansionFolder, "ExpansionVegetation", "Vegetation", expandedDenah)
 		end
 	end
 

@@ -328,6 +328,22 @@ local function awardClubPoints(userId: number, points: number, reason: string): 
 	end
 end
 
+local function recordQuestEvent(userId: number, eventType: string, filterValue: string): ()
+	local questService = safeRequireSibling("QuestService")
+	if questService ~= nil and type(questService.recordEvent) == "function" then
+		local ok, err = pcall(questService.recordEvent, userId, eventType, filterValue, 1)
+		if not ok then
+			warn(
+				string.format(
+					"[ScoutSportService] QuestService.recordEvent(%s) failed: %s",
+					eventType,
+					tostring(err)
+				)
+			)
+		end
+	end
+end
+
 function ScoutSportService.getMorseChallenge(): MorseChallenge
 	local index = math.random(1, #MORSE_CHALLENGES)
 	local picked = MORSE_CHALLENGES[index]
@@ -381,6 +397,7 @@ function ScoutSportService.participate(
 		if result.ok then
 			recordActivityBadge(userId, OLAHRAGA_BADGE_ID)
 			awardClubPoints(userId, 12, "sport_activity")
+			recordQuestEvent(userId, "sport", "olahraga")
 			local msg = FITNESS_MESSAGES[math.random(1, #FITNESS_MESSAGES)]
 			return {
 				ok = true,
@@ -418,6 +435,7 @@ function ScoutSportService.participate(
 	if result.ok then
 		recordActivityBadge(userId, PRAMUKA_BADGE_ID)
 		awardClubPoints(userId, 12, "scout_activity")
+		recordQuestEvent(userId, "scout", "pramuka")
 		local matchedAnswer = matchMorseAnswer(extra)
 		local message = if matchedAnswer ~= nil
 			then string.format(

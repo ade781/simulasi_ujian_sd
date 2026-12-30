@@ -934,8 +934,7 @@ function DataPersistenceService.update(
 		return true, deepClone(nextValue)
 	end
 
-	setCachedInternal(namespace, uid, nextValue, true)
-	return false, deepClone(nextValue)
+	return false, deepClone(localBase)
 end
 
 function DataPersistenceService.save(namespace: string, userId: number, value: any): boolean

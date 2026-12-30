@@ -403,9 +403,7 @@ local function applyAtomicUpdate(
 					userId
 				)
 			)
-			profiles[userId] = sanitized
-			dirtyUsers[userId] = true
-			return false, sanitized
+			return false, current
 		end
 
 		warn(

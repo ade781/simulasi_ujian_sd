@@ -1631,6 +1631,7 @@ local function tryClaimTriviaKey(userId: number, triviaKey: string): (boolean, b
 			PERSISTENCE_NAMESPACE,
 			userId,
 			function(raw: any)
+				alreadyClaimed = false
 				local clean = sanitizeDialogData(raw)
 				evaluated = true
 				if clean.claimedTrivia[triviaKey] == true then

@@ -16,7 +16,7 @@ import re
 import sys
 from collections import deque
 from pathlib import Path
-from typing import Any
+from typing import Any, Tuple
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 GRAPH_FILE = ROOT_DIR / "src" / "server" / "Services" / "NpcWaypointGraph.luau"
@@ -51,7 +51,7 @@ TOKEN_RE = re.compile(
     re.VERBOSE | re.DOTALL,
 )
 
-Token = tuple[str, str]
+Token = Tuple[str, str]
 
 
 def tokenize(source: str) -> list[Token]:

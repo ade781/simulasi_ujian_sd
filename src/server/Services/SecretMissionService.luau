@@ -107,7 +107,7 @@ local DEFAULT_MISSIONS: { Types.SecretMissionDef } = {
 		id = "sec_payung_kakek",
 		title = "Payung Kakek Saat Gerimis",
 		hint = "Kakek penjaga masjid senang ditemani saat langit mulai rintik.",
-		description = "Temui penjaga Masjid Darussalam ketika gerimis atau hujan turun.",
+		description = "Temui penjaga Masjid Darussalam ketika hujan ringan turun.",
 		triggerType = "weather_talk",
 		npcId = "penjaga_masjid",
 		nodeId = "masjid_gate_out",
@@ -155,8 +155,8 @@ local DEFAULT_MISSIONS: { Types.SecretMissionDef } = {
 	{
 		id = "sec_bunga_pelangi",
 		title = "Bunga Setelah Pelangi",
-		hint = "Petugas perpustakaan mencari cerita hanya saat pelangi tampak.",
-		description = "Temui petugas perpustakaan ketika cuaca pelangi muncul di Cimpon.",
+		hint = "Bu Endang mencari cerita hanya saat pelangi tampak.",
+		description = "Temui Bu Endang ketika cuaca pelangi muncul di Cimpon.",
 		triggerType = "weather_talk",
 		npcId = "bu_endang",
 		nodeId = "g3_north_res",
@@ -192,8 +192,8 @@ local DEFAULT_MISSIONS: { Types.SecretMissionDef } = {
 	{
 		id = "sec_surat_adik",
 		title = "Surat Pagi untuk Adik",
-		hint = "Dimas membawa titipan surat hanya saat jam sekolah pagi.",
-		description = "Temui Dimas antara pukul 07.00 hingga 10.00 WIB untuk menerima surat.",
+		hint = "Dimas membawa titipan surat hanya saat siang hari.",
+		description = "Temui Dimas antara pukul 12.30 hingga 13.30 WIB untuk menerima surat.",
 		triggerType = "time_talk",
 		npcId = "dimas_k6",
 		nodeId = "gerbang",
@@ -230,8 +230,8 @@ local DEFAULT_MISSIONS: { Types.SecretMissionDef } = {
 	{
 		id = "sec_harta_waktu_hujan",
 		title = "Harta Waktu Hujan",
-		hint = "Penjaga sekolah hanya menceritakan legenda lama saat hujan ringan.",
-		description = "Temui penjaga sekolah saat hujan ringan turun di Dusun Cimpon.",
+		hint = "Messi hanya menceritakan legenda lama saat hujan ringan.",
+		description = "Temui Messi saat hujan ringan turun di Dusun Cimpon.",
 		triggerType = "weather_talk",
 		npcId = "messi_k6",
 		nodeId = "j2_rumah_messi",
@@ -567,7 +567,7 @@ end
 local function checkClueProximity(player: Player, clueId: string): boolean
 	local part = cluePartsById[clueId]
 	if part == nil or part.Parent == nil then
-		return true
+		return false
 	end
 	local character = player.Character
 	if character == nil then

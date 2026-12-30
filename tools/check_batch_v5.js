@@ -54,6 +54,7 @@ const BATCH_V5_RF = [
   'FishingCast',
   'FishingReel',
   'FishingSellAll',
+  'FishingBuyRod',
   'FishingGetState',
   'GotongRoyongAction',
   'ClubGetState',
@@ -67,10 +68,9 @@ const BATCH_V5_RF = [
 const BATCH_V5_RE_FIRED = [
   { remote: 'SecretMissionEvent', service: 'SecretMissionService' },
   { remote: 'WeatherChanged', service: 'WeatherService' },
-  { remote: 'GotongRoyongUpdated', service: 'GotongRoyongService' },
+  { remote: 'GotongRoyongUpdated', service: 'GotongRoyongService', requireClient: true },
+  { remote: 'NpcLifeUpdated', service: 'NpcLifeService', requireClient: true },
 ];
-
-const BATCH_V5_RE_LISTED = ['NpcLifeUpdated'];
 
 const EXPECTED_PROJECT_MAPPINGS = {
   QuestsData: 'data/quests',
@@ -342,16 +342,33 @@ if (configCode === null) {
 }
 record(configErrors.length === 0, 'Config.luau Batch v5 invariants', configErrors);
 
-// 5. All 19 Batch v5 remotes defined in Remotes.luau & wired in init.server.luau
+// 5. All 20 Batch v5 remotes defined in Remotes.luau & wired on server (and client for synced REs)
 const remotesCode = readCode('src/shared/Remotes.luau');
 const serverCode = readCode('src/server/init.server.luau');
+const clientLuauFiles = collectFiles(path.join(SRC_DIR, 'client'), '.luau').sort();
+const clientCodes = clientLuauFiles.map((fp) => ({
+  rel: relPath(fp),
+  code: stripLuauComments(fs.readFileSync(fp, 'utf8').replace(/^\uFEFF/, '')),
+}));
 const allV5Remotes = [
   ...BATCH_V5_RF,
   ...BATCH_V5_RE_FIRED.map((e) => e.remote),
-  ...BATCH_V5_RE_LISTED,
 ];
 const remoteErrors = [];
-const remoteNotes = [];
+
+function hasClientListener(remoteName) {
+  const directRe = new RegExp(`\\b${remoteName}\\s*\\.\\s*OnClientEvent\\b`);
+  const aliasRe = new RegExp(`local\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*=[^\\n]*\\b${remoteName}\\b`, 'g');
+  for (const { code } of clientCodes) {
+    if (directRe.test(code)) return true;
+    aliasRe.lastIndex = 0;
+    let m;
+    while ((m = aliasRe.exec(code)) !== null) {
+      if (new RegExp(`\\b${m[1]}\\s*\\.\\s*OnClientEvent\\b`).test(code)) return true;
+    }
+  }
+  return false;
+}
 
 if (remotesCode === null) {
   remoteErrors.push('Missing: src/shared/Remotes.luau');
@@ -380,7 +397,7 @@ if (serverCode === null) {
       remoteErrors.push(`init.server.luau missing OnServerInvoke handler for ${name}`);
     }
   }
-  for (const { remote, service } of BATCH_V5_RE_FIRED) {
+  for (const { remote, service, requireClient } of BATCH_V5_RE_FIRED) {
     const startRe = new RegExp(`startOptionalService\\(\\s*"${service}"\\s*,\\s*\\{[^}]*remotes\\s*=\\s*remotes`, 's');
     if (!startRe.test(serverCode)) {
       remoteErrors.push(`init.server.luau does not pass remotes to ${service} (for ${remote})`);
@@ -389,20 +406,16 @@ if (serverCode === null) {
     if (svcCode === null || !new RegExp(`\\b${remote}\\b`).test(svcCode)) {
       remoteErrors.push(`${service}.luau does not reference S->C event ${remote}`);
     }
-  }
-  for (const remote of BATCH_V5_RE_LISTED) {
-    const svcCode = readCode('src/server/Services/NpcLifeService.luau') || '';
-    const refFound = new RegExp(`\\b${remote}\\b`).test(svcCode) || new RegExp(`\\b${remote}\\b`).test(serverCode);
-    if (!refFound) {
-      remoteNotes.push(`Note: ${remote} is listed in Remotes.luau (not actively fired; client pulls GetNpcLifeSnapshot)`);
+    if (requireClient && !hasClientListener(remote)) {
+      remoteErrors.push(`src/client/**/*.luau missing OnClientEvent listener for ${remote}`);
     }
   }
 }
 
 record(
   remoteErrors.length === 0,
-  `All ${allV5Remotes.length} Batch v5 remotes defined & wired (15 RF handlers + 4 RE events fired/listed)`,
-  [...remoteErrors, ...remoteNotes]
+  `All ${allV5Remotes.length} Batch v5 remotes defined & wired (${BATCH_V5_RF.length} RF + ${BATCH_V5_RE_FIRED.length} RE, incl. both-sides check for NpcLifeUpdated & GotongRoyongUpdated)`,
+  remoteErrors
 );
 
 // 6. data/minigames/minigames_v5.json validation

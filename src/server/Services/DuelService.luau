@@ -322,6 +322,13 @@ local function grantMatchRewards(
 		end
 	end
 
+	if not isDraw and winnerUserId ~= nil then
+		local quest = getDependency("QuestService")
+		if quest ~= nil and type(quest.recordEvent) == "function" then
+			pcall(quest.recordEvent, winnerUserId, "duel_win", "duel", 1)
+		end
+	end
+
 	local p1 = match.players[1]
 	local p2 = match.players[2]
 	if

@@ -33,6 +33,7 @@ export type NpcLifeDeps = {
 	scheduleService: any?,
 	weatherService: any?,
 	parent: Instance?,
+	remotes: any?,
 }
 
 type SimState = {
@@ -435,8 +436,10 @@ local currentHour = Config.SCHOOL_DAY_START_HOUR
 local currentWeatherId: Types.WeatherId = "cerah"
 local isRaining = false
 local accumulator = 0
-local elapsed = 0
 local activeRigCount = 0
+local remotesRef: any? = nil
+local lastBroadcastAt = -math.huge
+local NPC_LIFE_BROADCAST_INTERVAL_SEC = 2.0
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -1239,8 +1242,29 @@ local function flushRigTransforms(): ()
 	end
 end
 
+local function broadcastNpcLife(): ()
+	local remotes = remotesRef
+	if type(remotes) ~= "table" then
+		return
+	end
+	local evt = remotes.NpcLifeUpdated
+	if typeof(evt) ~= "Instance" or not evt:IsA("RemoteEvent") then
+		return
+	end
+	local now = os.clock()
+	if (now - lastBroadcastAt) < NPC_LIFE_BROADCAST_INTERVAL_SEC then
+		return
+	end
+	lastBroadcastAt = now
+	evt:FireAllClients({
+		npcs = NpcLifeService.getSnapshots(),
+		families = NpcLifeService.getFamiliesSummary(),
+		activeRigs = activeRigCount,
+		totalNpcs = #simStates,
+	})
+end
+
 local function stepOnce(dt: number): ()
-	elapsed += dt
 	stepSimulation(dt)
 	updateLodPool(collectPlayerPositions())
 	flushRigTransforms()
@@ -1250,18 +1274,28 @@ function NpcLifeService.setSchoolHour(hour: number): ()
 	if not isFiniteNumber(hour) then
 		return
 	end
-	currentHour = math.clamp(hour, 0, 24)
+	local nextHour = math.clamp(hour, 0, 24)
+	if nextHour == currentHour then
+		return
+	end
+	currentHour = nextHour
 	if not isRaining then
 		refreshAllTargets(false)
 	end
+	broadcastNpcLife()
 end
 
 function NpcLifeService.setWeather(weatherId: Types.WeatherId, raining: boolean): ()
 	local nextWeather: Types.WeatherId = if VALID_WEATHER[weatherId] then weatherId else "cerah"
+	local nextRaining = raining == true
+	local changed = nextWeather ~= currentWeatherId or nextRaining ~= isRaining
 	currentWeatherId = nextWeather
-	isRaining = raining == true
+	isRaining = nextRaining
 	refreshAllTargets(false)
 	flushRigTransforms()
+	if changed then
+		broadcastNpcLife()
+	end
 end
 
 function NpcLifeService.getNpcContext(npcId: string): NpcContext?
@@ -1386,9 +1420,10 @@ function NpcLifeService.stop(): ()
 	table.clear(moveParts)
 	table.clear(moveCFrames)
 	waypointGraph = nil
+	remotesRef = nil
+	lastBroadcastAt = -math.huge
 	activeRigCount = 0
 	accumulator = 0
-	elapsed = 0
 end
 
 function NpcLifeService.start(deps: any?): Folder
@@ -1399,6 +1434,7 @@ function NpcLifeService.start(deps: any?): Folder
 	started = true
 
 	local opts: NpcLifeDeps = if type(deps) == "table" then deps else {}
+	remotesRef = opts.remotes
 	local folderParent: Instance = if typeof(opts.parent) == "Instance"
 		then opts.parent
 		else Workspace

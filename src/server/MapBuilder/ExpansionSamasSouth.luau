@@ -631,7 +631,7 @@ local function buildMieAyamBaksoMerapi2(parent: Folder, denah: any): ()
 			GROUND_Y,
 			floorY - GROUND_Y,
 			PALETTE.ConcreteApron,
-			SchoolPalette.Materials.Concrete,
+			Enum.Material.Concrete,
 			true,
 			false
 		)
@@ -1356,7 +1356,7 @@ local function buildRumahMessiCluster(parent: Folder, denah: any): ()
 		GROUND_Y,
 		0.05,
 		PALETTE.ConcreteApron,
-		SchoolPalette.Materials.Concrete,
+		Enum.Material.Concrete,
 		false,
 		false
 	)
@@ -1370,7 +1370,7 @@ local function buildRumahMessiCluster(parent: Folder, denah: any): ()
 		GROUND_Y,
 		0.05,
 		PALETTE.ConcreteApron,
-		SchoolPalette.Materials.Concrete,
+		Enum.Material.Concrete,
 		false,
 		false
 	)

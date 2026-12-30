@@ -729,6 +729,11 @@ function TournamentService.join(player: Player): ActionResult
 	local state = toClientState()
 	broadcastState(state)
 
+	local quest = getDependency("QuestService")
+	if quest ~= nil and type(quest.recordEvent) == "function" then
+		pcall(quest.recordEvent, player.UserId, "tournament_join", "tournament", 1)
+	end
+
 	return {
 		ok = true,
 		message = "Berhasil bergabung ke turnamen!",

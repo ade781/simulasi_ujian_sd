@@ -20,7 +20,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Tuple
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MAP_FILES = (
@@ -32,7 +32,7 @@ GROUND_CATEGORIES = frozenset({"jalan", "halaman", "sawah"})
 CLEARANCE_INFO_M = 0.25
 EPS = 1e-6
 
-Point2D = tuple[float, float]
+Point2D = Tuple[float, float]
 
 
 @dataclass(frozen=True)

@@ -232,7 +232,29 @@ function CeremonyService.participate(player: Player): Types.ActivityRewardResult
 		}
 	end
 
-	return result :: Types.ActivityRewardResult
+	local typedResult = result :: Types.ActivityRewardResult
+	if typedResult.ok then
+		local questService = safeRequireSibling("QuestService")
+		if questService ~= nil and type(questService.recordEvent) == "function" then
+			local qOk, qErr = pcall(
+				questService.recordEvent,
+				player.UserId,
+				"upacara",
+				"upacara",
+				1
+			)
+			if not qOk then
+				warn(
+					string.format(
+						"[CeremonyService] recordEvent(upacara) failed: %s",
+						tostring(qErr)
+					)
+				)
+			end
+		end
+	end
+
+	return typedResult
 end
 
 function CeremonyService.stop(): ()

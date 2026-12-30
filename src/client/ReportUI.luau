@@ -11,6 +11,7 @@ local Types = require(Shared:WaitForChild("Types"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
 local ReportUIHelpers = require(script.Parent:WaitForChild("ReportUIHelpers"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 export type ReportTab = "report" | "stats" | "stickers" | "explore" | "settings"
 
@@ -578,9 +579,7 @@ local function fetchExplorationBadges(): ()
 
 	isFetchingExploration = true
 	task.spawn(function()
-		local ok, result = pcall(function()
-			return remote:InvokeServer()
-		end)
+		local ok, result = RemoteInvokeHelper.invokeWithTimeout(remote, 10)
 		isFetchingExploration = false
 
 		if ok and type(result) == "table" and #result > 0 then

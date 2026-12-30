@@ -590,6 +590,7 @@ function ClubService.start(deps: ServiceDeps?): ()
 	if removingConn == nil then
 		removingConn = Players.PlayerRemoving:Connect(function(player: Player)
 			stateCache[player.UserId] = nil
+			displayNames[player.UserId] = nil
 		end)
 	end
 end
@@ -763,6 +764,10 @@ function ClubService.addPoints(userId: number, points: number, _reason: string?)
 		dp.updateProfileV3,
 		uid,
 		function(profile: Types.ProfileV3): Types.ProfileV3
+			activeClubId = nil
+			promotedToKapten = false
+			newWeeklyPoints = 0
+			updatedClub = nil
 			local club = normalizeClubProfile(profile.club, weekId)
 			if club.clubId == nil then
 				updatedClub = club

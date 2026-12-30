@@ -10,6 +10,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 
 local CompetitionUIHelpers = require(script.Parent:WaitForChild("CompetitionUIHelpers"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 type SfxCallback = (key: string) -> ()
 
@@ -313,13 +314,13 @@ local function refreshNearbyPlayers(): ()
 			playSfx("invite")
 			setLobbyStatus("Mengirim undangan ke " .. targetName .. "...", false)
 			task.spawn(function()
-				local ok, res = pcall(function()
-					return remotesRef.DuelInvite:InvokeServer(
-						targetId,
-						selectedGrade,
-						selectedSubject
-					)
-				end)
+				local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+					remotesRef.DuelInvite,
+					10,
+					targetId,
+					selectedGrade,
+					selectedSubject
+				)
 				isBusy = false
 				if not screenGui or not screenGui.Parent then
 					return
@@ -709,9 +710,13 @@ local function submitAnswer(answerIndex: number): ()
 	local matchId = match.matchId
 	local roundIndex = match.roundIndex
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.DuelSubmitAnswer:InvokeServer(matchId, roundIndex, answerIndex)
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.DuelSubmitAnswer,
+			10,
+			matchId,
+			roundIndex,
+			answerIndex
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -768,9 +773,10 @@ local function toggleQueue(): ()
 		playSfx("click")
 		setLobbyStatus("Keluar dari antrean...", false)
 		task.spawn(function()
-			local ok, res = pcall(function()
-				return remotesRef.DuelLeaveQueue:InvokeServer()
-			end)
+			local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+				remotesRef.DuelLeaveQueue,
+				10
+			)
 			isBusy = false
 			if not screenGui or not screenGui.Parent then
 				return
@@ -794,9 +800,12 @@ local function toggleQueue(): ()
 	playSfx("click")
 	setLobbyStatus("Masuk antrean duel...", false)
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.DuelJoinQueue:InvokeServer(selectedGrade, selectedSubject)
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.DuelJoinQueue,
+			10,
+			selectedGrade,
+			selectedSubject
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -839,9 +848,12 @@ local function respondInvite(accept: boolean): ()
 	playSfx("click")
 	local matchId = invite.matchId
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.DuelRespond:InvokeServer(matchId, accept)
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.DuelRespond,
+			10,
+			matchId,
+			accept
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -869,9 +881,13 @@ local function requestRematch(): ()
 	isBusy = true
 	playSfx("invite")
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return remotesRef.DuelInvite:InvokeServer(oppId, selectedGrade, selectedSubject)
-		end)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
+			remotesRef.DuelInvite,
+			10,
+			oppId,
+			selectedGrade,
+			selectedSubject
+		)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -1062,7 +1078,7 @@ function DuelUI.init(remotes: any, opts: any?): ()
 		borderColor = Colors.CreamCardBorder,
 		cardSize = UDim2.fromScale(0.92, 0.86),
 		maxSize = Vector2.new(540, 560),
-		minSize = Vector2.new(280, 380),
+		minSize = Vector2.new(280, 300),
 		headerHeightScale = 0.11,
 		closeText = "Tutup",
 	})

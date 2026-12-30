@@ -1386,6 +1386,7 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 	-- 5. Invoke optional sibling roof & props builders BEFORE rotating to world anchor
 	local ctx = {
 		S = S,
+		-- Keep domeX/domeZ: ExpansionMosqueProps expects domeLocalX/Z fallback (7.4, 6.8) for fence
 		domeX = 0,
 		domeZ = 0,
 		floorY = FLOOR_Y_M,

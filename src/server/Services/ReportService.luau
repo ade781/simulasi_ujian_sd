@@ -1015,6 +1015,12 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 	local pramukaSiagaUnlocked = false
 	local penantangUlungUnlocked = false
 	local juaraDuel5Unlocked = false
+	local penjagaDusunUnlocked = false
+	local pemburuRahasiaUnlocked = false
+	local pemancingCimponUnlocked = false
+	local kaptenKlubUnlocked = false
+	local masterMinigameUnlocked = false
+	local wargaTeladanUnlocked = false
 	local duelWins = 0
 
 	if state ~= nil then
@@ -1036,6 +1042,12 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 		penantangUlungUnlocked = state.activityBadges.penantang_ulung == true
 		duelWins = sanitizeNonNegInt(state.duelWins)
 		juaraDuel5Unlocked = state.activityBadges.juara_duel_5 == true or duelWins >= 5
+		penjagaDusunUnlocked = state.activityBadges.penjaga_dusun_cimpon == true
+		pemburuRahasiaUnlocked = state.activityBadges.pemburu_rahasia == true
+		pemancingCimponUnlocked = state.activityBadges.pemancing_cimpon == true
+		kaptenKlubUnlocked = state.activityBadges.kapten_klub == true
+		masterMinigameUnlocked = state.activityBadges.master_minigame == true
+		wargaTeladanUnlocked = state.activityBadges.warga_teladan == true
 	end
 
 	if not dailyUnlocked then
@@ -1121,6 +1133,54 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = math.min(duelWins, 5),
 			target = 5,
 			unlocked = juaraDuel5Unlocked,
+		},
+		{
+			id = "penjaga_dusun_cimpon",
+			title = "Penjaga Dusun Cimpon",
+			description = "Menyelesaikan seluruh bab Main Story Arc Dusun Cimpon.",
+			progress = if penjagaDusunUnlocked then 1 else 0,
+			target = 1,
+			unlocked = penjagaDusunUnlocked,
+		},
+		{
+			id = "pemburu_rahasia",
+			title = "Pemburu Rahasia",
+			description = "Menemukan petunjuk dan menuntaskan misi rahasia Dusun Cimpon.",
+			progress = if pemburuRahasiaUnlocked then 12 else 0,
+			target = 12,
+			unlocked = pemburuRahasiaUnlocked,
+		},
+		{
+			id = "pemancing_cimpon",
+			title = "Pemancing Cimpon",
+			description = "Menangkap ikan di Kolam Pancing Nana sekitar Dusun Cimpon.",
+			progress = if pemancingCimponUnlocked then 5 else 0,
+			target = 5,
+			unlocked = pemancingCimponUnlocked,
+		},
+		{
+			id = "kapten_klub",
+			title = "Kapten Klub",
+			description = "Memimpin perolehan poin dan menjadi kapten klub sekolah.",
+			progress = if kaptenKlubUnlocked then 1 else 0,
+			target = 1,
+			unlocked = kaptenKlubUnlocked,
+		},
+		{
+			id = "master_minigame",
+			title = "Master Mini-Game",
+			description = "Mencapai skor terbaik pada mini-game edukasi SDN Cimpon.",
+			progress = if masterMinigameUnlocked then 1 else 0,
+			target = 1,
+			unlocked = masterMinigameUnlocked,
+		},
+		{
+			id = "warga_teladan",
+			title = "Warga Teladan",
+			description = "Berpartisipasi aktif dalam kegiatan gotong royong Dusun Cimpon.",
+			progress = if wargaTeladanUnlocked then 3 else 0,
+			target = 3,
+			unlocked = wargaTeladanUnlocked,
 		},
 	}
 end

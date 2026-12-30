@@ -66,6 +66,7 @@ local cachedCatalog: { Types.ExamCatalogEntry } = {}
 local currentSeat: Seat? = nil
 local isExamActive = false
 local isOpeningExam = false
+local isLoadingExamCatalog = false
 
 local function getHumanoid(): Humanoid?
 	local char = player.Character
@@ -324,6 +325,12 @@ local adaptivePracticeUI: any = nil
 
 local function closeCompetingModals(): ()
 	closeOptionalModule(dialogUI)
+	closeOptionalModule(duelUI)
+	closeOptionalModule(tournamentUI)
+	closeOptionalModule(questTrackerUI)
+	closeOptionalModule(lockerUI)
+	closeOptionalModule(adaptivePracticeUI)
+	closeOptionalModule(wardrobeCanteenUI)
 	ReportUI.close()
 	BookReaderUI.close()
 	PosterViewerUI.close()
@@ -466,7 +473,7 @@ local function buildBatchV4HudBar(): ()
 	bar.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(280, 40)
+	sizeConstraint.MinSize = Vector2.new(280, 44)
 	sizeConstraint.MaxSize = Vector2.new(440, 44)
 	sizeConstraint.Parent = bar
 
@@ -567,10 +574,7 @@ local function buildBatchV4HudBar(): ()
 				return
 			end
 			AudioController.playSfx("ui_click")
-			ReportUI.close()
-			BookReaderUI.close()
-			PosterViewerUI.close()
-			closeV5Modals()
+			closeCompetingModals()
 			action.onClick()
 		end)
 	end
@@ -579,7 +583,7 @@ local function buildBatchV4HudBar(): ()
 	local v5Bar = Instance.new("Frame")
 	v5Bar.Name = "QuickActionBarV5"
 	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
-	v5Bar.Position = UDim2.new(0.5, 0, 1, -58)
+	v5Bar.Position = UDim2.new(0.5, 0, 1, -60)
 	v5Bar.Size = UDim2.fromScale(0.68, 0.048)
 	v5Bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
 	v5Bar.BackgroundTransparency = 0.28
@@ -587,8 +591,8 @@ local function buildBatchV4HudBar(): ()
 	v5Bar.Parent = gui
 
 	local v5SizeConstraint = Instance.new("UISizeConstraint")
-	v5SizeConstraint.MinSize = Vector2.new(210, 32)
-	v5SizeConstraint.MaxSize = Vector2.new(280, 34)
+	v5SizeConstraint.MinSize = Vector2.new(210, 44)
+	v5SizeConstraint.MaxSize = Vector2.new(280, 44)
 	v5SizeConstraint.Parent = v5Bar
 
 	local v5Corner = Instance.new("UICorner")
@@ -672,6 +676,68 @@ local function buildBatchV4HudBar(): ()
 			AudioController.playSfx("ui_click")
 			closeCompetingModals()
 			action.onClick()
+		end)
+	end
+
+	-- Compact auto-hiding Gotong Royong progress pill (top-center, 0 BlurEffect)
+	local grPill = Instance.new("Frame")
+	grPill.Name = "GotongRoyongPill"
+	grPill.AnchorPoint = Vector2.new(0.5, 0)
+	grPill.Position = UDim2.new(0.5, 0, 0, 10)
+	grPill.Size = UDim2.fromOffset(220, 34)
+	grPill.BackgroundColor3 = SchoolPalette.UIv5.PanelDark
+	grPill.BackgroundTransparency = 0.14
+	grPill.BorderSizePixel = 0
+	grPill.Visible = false
+	grPill.Parent = gui
+
+	local grSize = Instance.new("UISizeConstraint")
+	grSize.MinSize = Vector2.new(180, 32)
+	grSize.MaxSize = Vector2.new(280, 36)
+	grSize.Parent = grPill
+
+	local grCorner = Instance.new("UICorner")
+	grCorner.CornerRadius = UDim.new(1, 0)
+	grCorner.Parent = grPill
+
+	local grStroke = Instance.new("UIStroke")
+	grStroke.Color = SchoolPalette.UIv5.GotongGreen
+	grStroke.Thickness = 1.5
+	grStroke.Parent = grPill
+
+	local grLabel = Instance.new("TextLabel")
+	grLabel.Name = "Label"
+	grLabel.Size = UDim2.fromScale(1, 1)
+	grLabel.BackgroundTransparency = 1
+	grLabel.Font = Enum.Font.GothamBold
+	grLabel.TextSize = 13
+	grLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	grLabel.Text = "Gotong Royong: 0/0"
+	grLabel.Parent = grPill
+
+	local grEvt = remotes.GotongRoyongUpdated
+	if grEvt ~= nil and grEvt.OnClientEvent ~= nil then
+		local grConn = grEvt.OnClientEvent:Connect(function(state: any)
+			if grPill.Parent == nil then
+				return
+			end
+			if type(state) ~= "table" or state.active ~= true then
+				grPill.Visible = false
+				return
+			end
+			local prog = if type(state.progress) == "number"
+				then math.floor(state.progress)
+				else 0
+			local goal = if type(state.goal) == "number"
+				then math.floor(state.goal)
+				else 0
+			grLabel.Text = string.format("Gotong Royong: %d/%d", prog, goal)
+			grPill.Visible = true
+		end)
+		gui.Destroying:Connect(function()
+			if grConn.Connected then
+				grConn:Disconnect()
+			end
 		end)
 	end
 end
@@ -881,10 +947,12 @@ ExamUI.init({
 			answers
 		)
 		if not ok then
+			ExamUI.resetSubmitState()
 			ExamUI.showToast("Koneksi terputus saat mengumpulkan jawaban.", true)
 			return
 		end
 		if not success then
+			ExamUI.resetSubmitState()
 			ExamUI.showToast(tostring(result or "Gagal mengumpulkan jawaban."), true)
 			return
 		end
@@ -938,9 +1006,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "DialogPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("dialog_blip")
-				ReportUI.close()
-				BookReaderUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				local npcAttr = prompt:GetAttribute("NpcId")
 				local npcId = if type(npcAttr) == "string" and npcAttr ~= "" then npcAttr else nil
 				if npcId ~= nil then
@@ -953,9 +1019,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "LockerPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				BookReaderUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				openOptionalModule(lockerUI)
 			end
 			return
@@ -964,9 +1028,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "TournamentBoardPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				BookReaderUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				openOptionalModule(tournamentUI)
 			end
 			return
@@ -1074,7 +1136,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		end
 
 		if prompt.Name == "ExamPrompt" then
-			if ExamUI.isOpen() or isOpeningExam then
+			if ExamUI.isOpen() or isOpeningExam or isLoadingExamCatalog then
 				return
 			end
 			local seat = prompt.Parent
@@ -1096,12 +1158,15 @@ ProximityPromptService.PromptTriggered:Connect(
 
 			AudioController.playSfx("ui_click")
 			AudioController.setFanActive(true)
-			ReportUI.close()
-			BookReaderUI.close()
-			PosterViewerUI.close()
+			closeCompetingModals()
 			setAllHudVisible(false)
 
-			local catalog = fetchCatalog(grade)
+			isLoadingExamCatalog = true
+			local catalogOk, catalogResult = pcall(fetchCatalog, grade)
+			isLoadingExamCatalog = false
+			local catalog = if catalogOk and type(catalogResult) == "table"
+				then catalogResult
+				else {}
 			ExamUI.setCatalog(catalog)
 			ExamUI.openPicker(grade, catalog)
 		end

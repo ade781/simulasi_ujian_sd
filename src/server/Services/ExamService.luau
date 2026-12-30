@@ -909,6 +909,67 @@ function ExamService.submitExam(
 		end
 	end
 
+	local dailyRecorded = false
+	local dailyModule = if script.Parent ~= nil
+		then script.Parent:FindFirstChild("DailyChallengeService")
+		else nil
+	if dailyModule ~= nil and dailyModule:IsA("ModuleScript") then
+		local okDaily, dailyService = pcall(require, dailyModule)
+		if
+			okDaily
+			and typeof(dailyService) == "table"
+			and typeof(dailyService.recordCompletion) == "function"
+		then
+			local okRec, recErr = pcall(dailyService.recordCompletion, player.UserId, score)
+			if okRec then
+				dailyRecorded = true
+			else
+				warn(
+					string.format(
+						"[ExamService] recordCompletion failed: %s",
+						tostring(recErr)
+					)
+				)
+			end
+		elseif not okDaily then
+			warn(
+				string.format(
+					"[ExamService] Failed to require DailyChallengeService: %s",
+					tostring(dailyService)
+				)
+			)
+		end
+	end
+	if not dailyRecorded then
+		local questModule = if script.Parent ~= nil
+			then script.Parent:FindFirstChild("QuestService")
+			else nil
+		if questModule ~= nil and questModule:IsA("ModuleScript") then
+			local okQuest, questService = pcall(require, questModule)
+			if
+				okQuest
+				and typeof(questService) == "table"
+				and typeof(questService.recordEvent) == "function"
+			then
+				local okEvt, evtErr = pcall(
+					questService.recordEvent,
+					player.UserId,
+					"exam_done",
+					session.examType,
+					1
+				)
+				if not okEvt then
+					warn(
+						string.format(
+							"[ExamService] recordEvent(exam_done) failed: %s",
+							tostring(evtErr)
+						)
+					)
+				end
+			end
+		end
+	end
+
 	if score >= 60 then
 		local clubModule = if script.Parent ~= nil
 			then script.Parent:FindFirstChild("ClubService")

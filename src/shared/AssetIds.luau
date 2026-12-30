@@ -14,6 +14,11 @@ local AssetIds = {
 		pencil_tick = "",
 		submit_success = "",
 		motorcycle_pass = "",
+		landmark_ping = "",
+		bedug_soft = "",
+		flag_anthem = "",
+		scout_whistle = "",
+		construction_ambience = "",
 	}) :: { [string]: string },
 
 	Images = table.freeze({

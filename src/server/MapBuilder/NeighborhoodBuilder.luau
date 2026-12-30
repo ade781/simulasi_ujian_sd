@@ -4728,7 +4728,16 @@ local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutB
 
 	-- === EAST ROW 2 (Dense Kampung Cimpon Residential Block, x = 20.5 .. 31.2 m) ===
 	local row2Folder = MapUtils.ensureFolder(folder, "KampungEastRow2")
-	local row2Specs: { { name: string, x1: number, z1: number, x2: number, z2: number, style: HouseStyle } } =
+	local row2Specs: {
+		{
+			name: string,
+			x1: number,
+			z1: number,
+			x2: number,
+			z2: number,
+			style: HouseStyle,
+		}
+	} =
 		{
 			{
 				name = "EastR2_N2",
@@ -4851,7 +4860,16 @@ local function buildEastNeighborhood(parent: Folder, denah: any, bounds: LayoutB
 	-- Bengkel LAS dan Servis Elektronik (matching Google Maps NE pin!)
 	buildBengkelLasElektronik(row3Folder, 36.2, -53.5, 48.8, -41.5, GROUND_Y)
 
-	local row3Specs: { { name: string, x1: number, z1: number, x2: number, z2: number, style: HouseStyle } } =
+	local row3Specs: {
+		{
+			name: string,
+			x1: number,
+			z1: number,
+			x2: number,
+			z2: number,
+			style: HouseStyle,
+		}
+	} =
 		{
 			{
 				name = "EastR3_N2",

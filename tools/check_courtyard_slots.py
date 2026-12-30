@@ -16,7 +16,6 @@ Exits 0 if 0 errors, 1 otherwise.
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent

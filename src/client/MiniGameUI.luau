@@ -323,7 +323,7 @@ local function startGame(gameId: Types.MiniGameId, grade: number): ()
 	end
 
 	local sess = if type(res.session) == "table" then res.session else res
-	local rawQuestion = res.question or (if type(res.session) == "table" then nil else nil)
+	local rawQuestion = res.question
 	local q = parseQuestion(rawQuestion)
 	local sId = if type(sess.sessionId) == "string" then sess.sessionId else nil
 	if sId == nil or sId == "" or q == nil then
@@ -1105,7 +1105,7 @@ local function buildGui(): ()
 		headerColor2 = Colors.PrimaryTeal,
 		cardSize = UDim2.fromScale(0.94, 0.88),
 		maxSize = Vector2.new(580, 660),
-		minSize = Vector2.new(300, 420),
+		minSize = Vector2.new(300, 300),
 		headerHeightScale = 0.10,
 		closeText = "Tutup",
 		bodyPadTop = 10,
@@ -1135,7 +1135,6 @@ local function buildGui(): ()
 	banner.Size = UDim2.new(1, 0, 0, 34)
 	banner.TextWrapped = true
 	banner.Visible = false
-	banner.Parent = modalShell.body
 	addCorner(banner, 8)
 	addPadding(banner, 4, 8, 4, 8)
 	statusBanner = banner
@@ -1178,6 +1177,19 @@ local function buildGui(): ()
 			end
 		end)
 	)
+
+	gui.Destroying:Connect(function()
+		for _, conn in ipairs(connections) do
+			if conn.Connected then
+				conn:Disconnect()
+			end
+		end
+		table.clear(connections)
+		screenGui = nil
+		shell = nil
+		panelOpen = false
+		initialized = false
+	end)
 end
 
 function MiniGameUI.init(remotes: any, opts: InitOptions?): ()

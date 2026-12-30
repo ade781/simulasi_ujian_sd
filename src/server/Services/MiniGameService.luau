@@ -148,7 +148,7 @@ local FALLBACK_QUESTIONS: { ServerMiniGameQuestion } = {
 		options = { "2/6", "1/4", "2/4", "3/4" },
 		correctIndex = 3,
 		hint = "Samakan kedua penyebut menjadi 4.",
-		explanation": "Ubah 1/2 menjadi 2/4, lalu 2/4 ditambah 1/4 menghasilkan pecahan 3/4.",
+		explanation = "Ubah 1/2 menjadi 2/4, lalu 2/4 ditambah 1/4 menghasilkan pecahan 3/4.",
 	},
 	{
 		id = "fb_ip_01",
@@ -164,7 +164,7 @@ local FALLBACK_QUESTIONS: { ServerMiniGameQuestion } = {
 		id = "fb_ip_02",
 		gameId = "ipas_chain",
 		grade = 2,
-		prompt": "Perubahan wujud dari air cair menjadi es batu disebut ...",
+		prompt = "Perubahan wujud dari air cair menjadi es batu disebut ...",
 		options = { "mencair", "membeku", "menguap", "menyublim" },
 		correctIndex = 1,
 		hint = "Terjadi saat air didinginkan di lemari es.",
@@ -233,7 +233,7 @@ local FALLBACK_QUESTIONS: { ServerMiniGameQuestion } = {
 		prompt = "Penulisan kata baku dari 'jadwal' kegiatan adalah ...",
 		options = { "jadual", "jadwaal", "jatwal", "jadwal" },
 		correctIndex = 3,
-		hint": "Gunakan huruf 'w', bukan huruf 'u'.",
+		hint = "Gunakan huruf 'w', bukan huruf 'u'.",
 		explanation = "Bentuk baku dalam Bahasa Indonesia menurut KBBI adalah kata jadwal.",
 	},
 }

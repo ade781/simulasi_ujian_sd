@@ -427,7 +427,8 @@ function MapUtils.makeWindow(
 		SchoolPalette.Exterior.WindowGlass,
 		SchoolPalette.Materials.Glass,
 		false,
-		0.45
+		0.45,
+		false
 	)
 	-- Outer wood frame
 	MapUtils.makePart(
@@ -437,6 +438,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(0, h / 2 - frameT / 2, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -446,6 +449,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(0, -h / 2 + frameT / 2, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -455,6 +460,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(-w / 2 + frameT / 2, 0, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -464,6 +471,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(w / 2 - frameT / 2, 0, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	-- 3-leaf vertical mullions
@@ -474,6 +483,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(-w / 6, 0, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -483,6 +494,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(w / 6, 0, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	-- Horizontal boven louver bar
@@ -493,6 +506,8 @@ function MapUtils.makeWindow(
 		cframe * CFrame.new(0, h * 0.25, 0),
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 

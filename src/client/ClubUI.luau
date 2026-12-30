@@ -960,7 +960,7 @@ local function buildGui(): ()
 		headerColor2 = Colors.PrimaryIndigoDark,
 		cardSize = UDim2.fromScale(0.94, 0.88),
 		maxSize = Vector2.new(580, 660),
-		minSize = Vector2.new(300, 420),
+		minSize = Vector2.new(300, 300),
 		headerHeightScale = 0.10,
 		closeText = "Tutup",
 		bodyPadTop = 10,
@@ -990,7 +990,6 @@ local function buildGui(): ()
 	banner.Size = UDim2.new(1, 0, 0, 34)
 	banner.TextWrapped = true
 	banner.Visible = false
-	banner.Parent = modalShell.body
 	addCorner(banner, 8)
 	addPadding(banner, 4, 8, 4, 8)
 	statusBanner = banner
@@ -1053,6 +1052,19 @@ local function buildGui(): ()
 			end
 		end)
 	)
+
+	gui.Destroying:Connect(function()
+		for _, conn in ipairs(connections) do
+			if conn.Connected then
+				conn:Disconnect()
+			end
+		end
+		table.clear(connections)
+		screenGui = nil
+		shell = nil
+		panelOpen = false
+		initialized = false
+	end)
 end
 
 function ClubUI.init(remotes: any, opts: InitOptions?): ()

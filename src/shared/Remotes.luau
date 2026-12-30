@@ -76,6 +76,7 @@ local NAMES = table.freeze({
 	FishingReel = "FishingReel",
 	FishingSellAll = "FishingSellAll",
 	FishingGetState = "FishingGetState",
+	FishingBuyRod = "FishingBuyRod",
 	GotongRoyongAction = "GotongRoyongAction",
 	GotongRoyongUpdated = "GotongRoyongUpdated",
 	-- Batch v5: Clubs (RF C->S: 0.5/1.0/1.0s)
@@ -158,6 +159,7 @@ export type RemoteSet = {
 	FishingReel: RemoteFunction,
 	FishingSellAll: RemoteFunction,
 	FishingGetState: RemoteFunction,
+	FishingBuyRod: RemoteFunction,
 	GotongRoyongAction: RemoteFunction,
 	GotongRoyongUpdated: RemoteEvent,
 	-- Clubs (Batch v5)
@@ -297,6 +299,7 @@ local function ensureAll(): RemoteSet
 		FishingReel = ensureRemoteFunction(folder, NAMES.FishingReel),
 		FishingSellAll = ensureRemoteFunction(folder, NAMES.FishingSellAll),
 		FishingGetState = ensureRemoteFunction(folder, NAMES.FishingGetState),
+		FishingBuyRod = ensureRemoteFunction(folder, NAMES.FishingBuyRod),
 		GotongRoyongAction = ensureRemoteFunction(folder, NAMES.GotongRoyongAction),
 		GotongRoyongUpdated = ensureRemoteEvent(folder, NAMES.GotongRoyongUpdated),
 		-- Clubs (Batch v5)
@@ -416,6 +419,7 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		FishingReel = waitForRemoteFunction(folderInst, NAMES.FishingReel, timeout),
 		FishingSellAll = waitForRemoteFunction(folderInst, NAMES.FishingSellAll, timeout),
 		FishingGetState = waitForRemoteFunction(folderInst, NAMES.FishingGetState, timeout),
+		FishingBuyRod = waitForRemoteFunction(folderInst, NAMES.FishingBuyRod, timeout),
 		GotongRoyongAction = waitForRemoteFunction(folderInst, NAMES.GotongRoyongAction, timeout),
 		GotongRoyongUpdated = waitForRemoteEvent(folderInst, NAMES.GotongRoyongUpdated, timeout),
 		-- Clubs (Batch v5)

@@ -34,6 +34,9 @@ local SPOT_CENTER_STUDS = Vector3.new(SPOT_CENTER_M.x, SPOT_CENTER_M.y, SPOT_CEN
 local SPOT_RADIUS_METERS = 14.0
 local SPOT_RADIUS_STUDS = SPOT_RADIUS_METERS * STUDS_PER_METER
 local SPOT_RADIUS_STUDS_SQ = SPOT_RADIUS_STUDS * SPOT_RADIUS_STUDS
+local BUY_ROD_RADIUS_METERS = 16.0
+local BUY_ROD_RADIUS_STUDS = BUY_ROD_RADIUS_METERS * STUDS_PER_METER
+local BUY_ROD_RADIUS_STUDS_SQ = BUY_ROD_RADIUS_STUDS * BUY_ROD_RADIUS_STUDS
 
 local BITE_WAIT_MIN_SEC = FISHING_CONFIG.biteWaitMinSec
 local BITE_WAIT_MAX_SEC = FISHING_CONFIG.biteWaitMaxSec
@@ -319,10 +322,10 @@ local function ensureFishingTable(profile: Types.ProfileV3): any
 	return fishing
 end
 
-local function isWithinSpotProximity(player: Player): boolean
+local function isWithinSpotProximity(player: Player, maxRadiusStudsSq: number?): boolean
 	local character = player.Character
 	if typeof(character) ~= "Instance" then
-		return true
+		return false
 	end
 
 	local root = character:FindFirstChild("HumanoidRootPart")
@@ -330,13 +333,14 @@ local function isWithinSpotProximity(player: Player): boolean
 		root = character.PrimaryPart
 	end
 	if root == nil or not root:IsA("BasePart") then
-		return true
+		return false
 	end
 
+	local limitSq = if maxRadiusStudsSq ~= nil then maxRadiusStudsSq else SPOT_RADIUS_STUDS_SQ
 	local pos = root.Position
 	local dx = pos.X - SPOT_CENTER_STUDS.X
 	local dz = pos.Z - SPOT_CENTER_STUDS.Z
-	return (dx * dx + dz * dz) <= SPOT_RADIUS_STUDS_SQ
+	return (dx * dx + dz * dz) <= limitSq
 end
 
 local function pickSpecies(rod: Types.FishingRodDef): Types.FishingSpeciesDef
@@ -543,19 +547,25 @@ function FishingService.start(deps: FishingServiceDeps?): ()
 	)
 end
 
-function FishingService.getState(userId: number): Types.FishingState
+function FishingService.getState(userId: number): any
 	local safeUserId = sanitizeUserId(userId)
 	local castState = if safeUserId ~= nil then castStates[safeUserId] else nil
+	local now = os.clock()
+	local isActiveCast = castState ~= nil and castState.activeCast
 
-	local state: Types.FishingState = {
+	local state: any = {
 		rodTier = DEFAULT_ROD.tier,
 		ownedRods = { DEFAULT_ROD.id },
 		totalCaught = 0,
 		fishBag = {},
 		bestSpeciesId = nil,
-		activeCast = if castState ~= nil then castState.activeCast else false,
-		biteReadyAt = if castState ~= nil then castState.biteReadyAt else nil,
-		biteExpiresAt = if castState ~= nil then castState.biteExpiresAt else nil,
+		activeCast = isActiveCast,
+		biteReadyInSec = if isActiveCast and castState ~= nil
+			then math.max(0, castState.biteReadyAt - now)
+			else nil,
+		biteExpiresInSec = if isActiveCast and castState ~= nil
+			then math.max(0, castState.biteExpiresAt - now)
+			else nil,
 	}
 
 	if safeUserId == nil then
@@ -692,7 +702,6 @@ function FishingService.reel(player: Player): (boolean, any)
 	local currentProfile = fetchProfileV3(dataService, userId)
 	local rod = getEffectiveRod(if currentProfile ~= nil then currentProfile.fishing else nil)
 	local species = pickSpecies(rod)
-	castState.rolledSpeciesId = species.id
 
 	local bagFull = false
 	local newTotalCaught = 0
@@ -956,6 +965,15 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 			ok = false,
 			reason = "unknown_rod",
 			message = "Joran tidak ditemukan di toko Nana Pancing.",
+		}
+	end
+
+	if not isWithinSpotProximity(player, BUY_ROD_RADIUS_STUDS_SQ) then
+		return false, {
+			ok = false,
+			reason = "too_far",
+			rodId = rod.id,
+			message = "Dekati toko Nana Pancing terlebih dahulu untuk membeli joran.",
 		}
 	end
 

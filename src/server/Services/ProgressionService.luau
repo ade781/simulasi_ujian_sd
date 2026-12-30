@@ -381,6 +381,9 @@ function ProgressionService.claimDailyLogin(userId: number): DailyLoginResult
 	local updateOk, updatedProfile = updateProfileV2(
 		safeUserId,
 		function(profile: Types.ProfileV2): Types.ProfileV2
+			alreadyClaimed = false
+			nextStreak = 1
+			selectedReward = Config.LOGIN_STREAK_REWARDS[1]
 			if profile.lastLoginDay == todayKey then
 				alreadyClaimed = true
 				nextStreak = sanitizeNonNegativeInt(profile.loginStreak)

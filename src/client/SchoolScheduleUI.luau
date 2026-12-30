@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 
 local AudioController = require(script.Parent:WaitForChild("AudioController"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 local GUI_NAME = "SchoolScheduleGui"
 
@@ -110,7 +111,7 @@ function SchoolScheduleUI.init(remotes: any): ()
 	pill.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(280, 48)
+	sizeConstraint.MinSize = Vector2.new(180, 48)
 	sizeConstraint.MaxSize = Vector2.new(340, 48)
 	sizeConstraint.Parent = pill
 
@@ -226,7 +227,10 @@ function SchoolScheduleUI.init(remotes: any): ()
 		local getSchedule = remotes.GetSchoolSchedule
 		if getSchedule ~= nil then
 			task.spawn(function()
-				local ok, initialState = pcall(getSchedule.InvokeServer, getSchedule)
+				local ok, initialState = RemoteInvokeHelper.invokeWithTimeout(
+					getSchedule,
+					10
+				)
 				if ok and gui.Parent ~= nil then
 					applyScheduleState(initialState, false)
 				end

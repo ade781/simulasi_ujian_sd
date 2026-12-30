@@ -592,8 +592,8 @@ export type FishingState = {
 	fishBag: { [string]: number },
 	bestSpeciesId: string?,
 	activeCast: boolean,
-	biteReadyAt: number?,
-	biteExpiresAt: number?,
+	biteReadyInSec: number?,
+	biteExpiresInSec: number?,
 }
 
 export type GotongRoyongState = {

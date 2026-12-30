@@ -129,6 +129,9 @@ function splitLuauCodeAndComments(src) {
           i++;
           break;
         }
+        if (src[i] === '\n') {
+          break;
+        }
         i++;
       }
       pushCode(src.slice(start, i));
@@ -164,6 +167,182 @@ function splitLuauCodeAndComments(src) {
   }
 
   return { code, comments };
+}
+
+const BRACKET_PAIRS = { '(': ')', '{': '}', '[': ']' };
+const CLOSING_BRACKETS = { ')': '(', '}': '{', ']': '[' };
+
+/**
+ * Detect Luau syntax issues missed by regex checks:
+ * - JSON-style table keys like `explanation": "text"`
+ * - Unclosed quotes / long-bracket strings or comments
+ * - Unbalanced (), {}, [] outside comments and strings
+ */
+function checkLuauSyntax(src, file) {
+  const issues = [];
+  const lines = src.split('\n');
+  const stack = [];
+  let i = 0;
+  let line = 1;
+  let col = 0;
+  const n = src.length;
+
+  const snippetAt = (lineNum) => (lines[lineNum - 1] || '').trim().slice(0, 120);
+  const advance = (count = 1) => {
+    for (let k = 0; k < count && i < n; k++, i++) {
+      if (src[i] === '\n') {
+        line++;
+        col = 0;
+      } else {
+        col++;
+      }
+    }
+  };
+
+  while (i < n) {
+    const ch = src[i];
+
+    if (ch === '\n') {
+      advance(1);
+      continue;
+    }
+
+    // Comment
+    if (ch === '-' && src[i + 1] === '-') {
+      const level = matchLongBracket(src, i + 2);
+      if (level >= 0) {
+        const closing = ']' + '='.repeat(level) + ']';
+        const closeIdx = src.indexOf(closing, i + 4 + level);
+        if (closeIdx === -1) {
+          issues.push({
+            file,
+            line,
+            kind: 'unclosed-long-comment',
+            message: `Unclosed long comment (--[${'='.repeat(level)}[)`,
+            snippet: snippetAt(line),
+          });
+          break;
+        }
+        advance(closeIdx + closing.length - i);
+      } else {
+        while (i < n && src[i] !== '\n') advance(1);
+      }
+      continue;
+    }
+
+    // Long bracket string literal
+    if (ch === '[') {
+      const level = matchLongBracket(src, i);
+      if (level >= 0) {
+        const closing = ']' + '='.repeat(level) + ']';
+        const closeIdx = src.indexOf(closing, i + 2 + level);
+        if (closeIdx === -1) {
+          issues.push({
+            file,
+            line,
+            kind: 'unclosed-long-string',
+            message: `Unclosed long string ([${'='.repeat(level)}[)`,
+            snippet: snippetAt(line),
+          });
+          break;
+        }
+        advance(closeIdx + closing.length - i);
+        continue;
+      }
+    }
+
+    // Quoted or backtick string literal
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const lineText = lines[line - 1] || '';
+      const before = lineText.slice(0, col);
+      const after = lineText.slice(col + 1);
+      const keyMatch = before.match(/(?:^|[{,;\s])([A-Za-z_][A-Za-z0-9_]*)$/);
+      if (keyMatch && /^\s*:/.test(after) && ch !== '`') {
+        issues.push({
+          file,
+          line,
+          kind: 'json-key-typo',
+          message: `JSON-style table key "${keyMatch[1]}${ch}:" (use "${keyMatch[1]} =")`,
+          snippet: snippetAt(line),
+        });
+        advance(1);
+        continue;
+      }
+
+      const startLine = line;
+      const quote = ch;
+      advance(1);
+      let closed = false;
+      while (i < n) {
+        if (src[i] === '\\' && i + 1 < n) {
+          advance(2);
+          continue;
+        }
+        if (src[i] === quote) {
+          advance(1);
+          closed = true;
+          break;
+        }
+        if (src[i] === '\n') {
+          break;
+        }
+        advance(1);
+      }
+      if (!closed) {
+        issues.push({
+          file,
+          line: startLine,
+          kind: 'unclosed-string',
+          message: `Unclosed ${quote} string literal`,
+          snippet: snippetAt(startLine),
+        });
+      }
+      continue;
+    }
+
+    // Brackets outside comments and strings
+    if (BRACKET_PAIRS[ch]) {
+      stack.push({ ch, line, snippet: snippetAt(line) });
+    } else if (CLOSING_BRACKETS[ch]) {
+      const expected = CLOSING_BRACKETS[ch];
+      const top = stack[stack.length - 1];
+      if (!top) {
+        issues.push({
+          file,
+          line,
+          kind: 'unbalanced-bracket',
+          message: `Unexpected closing "${ch}" with no matching "${expected}"`,
+          snippet: snippetAt(line),
+        });
+      } else if (top.ch !== expected) {
+        issues.push({
+          file,
+          line,
+          kind: 'unbalanced-bracket',
+          message: `Mismatched "${ch}" (expected "${BRACKET_PAIRS[top.ch]}" for "${top.ch}" opened at line ${top.line})`,
+          snippet: snippetAt(line),
+        });
+        const matchIdx = stack.map((s) => s.ch).lastIndexOf(expected);
+        if (matchIdx !== -1) stack.splice(matchIdx, 1);
+      } else {
+        stack.pop();
+      }
+    }
+
+    advance(1);
+  }
+
+  for (const unclosed of stack) {
+    issues.push({
+      file,
+      line: unclosed.line,
+      kind: 'unbalanced-bracket',
+      message: `Unclosed "${unclosed.ch}" (missing "${BRACKET_PAIRS[unclosed.ch]}")`,
+      snippet: unclosed.snippet,
+    });
+  }
+
+  return issues;
 }
 
 function visualWidth(line) {
@@ -255,6 +434,7 @@ function main() {
     connectCleanupWarnings: [],
     clientKeyLeaks: [],
     clientKeyReviewReads: [],
+    syntaxErrors: [],
     topFilesByLines: [],
   };
 
@@ -312,6 +492,9 @@ function main() {
         maxWidth: maxLineWidth,
       });
     }
+
+    // 6. Syntax / string-closing / JSON-key-typo check
+    report.syntaxErrors.push(...checkLuauSyntax(normalized, rel));
 
     // Split code vs comments for accurate static checks
     const { code, comments } = splitLuauCodeAndComments(normalized);
@@ -394,7 +577,8 @@ function main() {
     report.crlfFiles.length +
     report.forbiddenTokens.length +
     report.marketplace.liveChargeCalls.length +
-    report.clientKeyLeaks.length;
+    report.clientKeyLeaks.length +
+    report.syntaxErrors.length;
 
   const advisoryCount =
     report.lineWidth.totalOffendingLines +
@@ -517,8 +701,19 @@ function printHumanReport(report) {
   }
   console.log('');
 
-  // 6. Ranked file size summary
-  console.log(`[6] Top ${TOP_FILES_LIMIT} Longest .luau Files`);
+  // 6. Syntax / string-closing / JSON-key-typo check
+  console.log('[6] Luau Syntax, String-Closing & JSON-Key-Typo Check (CRITICAL)');
+  if (report.syntaxErrors.length === 0) {
+    console.log('  OK — Zero unclosed quotes, unbalanced brackets, or JSON-style table keys.');
+  } else {
+    for (const err of report.syntaxErrors) {
+      console.log(`  CRITICAL [${err.kind}] ${err.file}:${err.line} — ${err.message} | ${err.snippet}`);
+    }
+  }
+  console.log('');
+
+  // 7. Ranked file size summary
+  console.log(`[7] Top ${TOP_FILES_LIMIT} Longest .luau Files`);
   for (let i = 0; i < report.topFilesByLines.length; i++) {
     const f = report.topFilesByLines[i];
     console.log(

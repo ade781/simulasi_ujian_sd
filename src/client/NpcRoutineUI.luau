@@ -45,6 +45,7 @@ local GUI_NAME = "NpcRoutineGui"
 local MAX_ACTIVE_RIGS = 18
 local TOAST_DURATION_SEC = 4.2
 local FETCH_TIMEOUT_SEC = 8
+local NPC_LIFE_REFRESH_INTERVAL_SEC = 2.0
 
 local function v5Color(key: string, fallback: Color3): Color3
 	local palette: any = SchoolPalette
@@ -83,6 +84,7 @@ local panelOpen = false
 local activeTab: RoutineTab = "warga"
 local isFetchingWarga = false
 local isFetchingSecret = false
+local lastNpcLifeRefreshAt = 0
 local remotesRef: any = nil
 local playSfxRef: ((sfxId: string) -> ())? = nil
 local toastToken = 0
@@ -804,6 +806,18 @@ local function onSecretMissionEvent(payload: any): ()
 	end
 end
 
+local function onNpcLifeUpdated(payload: any): ()
+	if not panelOpen or activeTab ~= "warga" or type(payload) ~= "table" then
+		return
+	end
+	local now = os.clock()
+	if (now - lastNpcLifeRefreshAt) < NPC_LIFE_REFRESH_INTERVAL_SEC then
+		return
+	end
+	lastNpcLifeRefreshAt = now
+	renderWargaList(payload :: SnapshotPayload)
+end
+
 local function buildGui(): ScreenGui
 	local player = Players.LocalPlayer
 	local playerGui = player:WaitForChild("PlayerGui")
@@ -886,7 +900,7 @@ local function buildGui(): ScreenGui
 		headerColor1 = HColors.PrimaryTeal,
 		headerColor2 = HColors.PrimaryIndigoDark,
 		cardSize = UDim2.fromScale(0.92, 0.86),
-		minSize = Vector2.new(300, 400),
+		minSize = Vector2.new(300, 300),
 		maxSize = Vector2.new(620, 620),
 		headerHeightScale = 0.12,
 		closeText = "Tutup",
@@ -1108,6 +1122,10 @@ function NpcRoutineUI.init(remotes: any, opts: NpcRoutineUIOpts?): ()
 		local secretEvt = remotes.SecretMissionEvent
 		if secretEvt ~= nil and secretEvt.OnClientEvent ~= nil then
 			trackConn(secretEvt.OnClientEvent:Connect(onSecretMissionEvent))
+		end
+		local lifeEvt = remotes.NpcLifeUpdated
+		if lifeEvt ~= nil and lifeEvt.OnClientEvent ~= nil then
+			trackConn(lifeEvt.OnClientEvent:Connect(onNpcLifeUpdated))
 		end
 	end
 end

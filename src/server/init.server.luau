@@ -989,6 +989,19 @@ remotes.FishingSellAll.OnServerInvoke = function(player: Player)
 	return unwrapOkPayload(ok, payload)
 end
 
+remotes.FishingBuyRod.OnServerInvoke = function(player: Player, rodId: any)
+	if not allowBatchV4Invoke(player.UserId, "FishingBuyRod", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum membeli joran lagi." }
+	end
+	if type(rodId) ~= "string" or #rodId == 0 or #rodId > 32 then
+		return { ok = false, message = "ID joran tidak valid." }
+	end
+	if fishingService == nil or type(fishingService.buyRod) ~= "function" then
+		return { ok = false, message = "Layanan memancing belum tersedia." }
+	end
+	return unwrapOkPayload(fishingService.buyRod(player, rodId))
+end
+
 remotes.GotongRoyongAction.OnServerInvoke = function(player: Player, propId: any)
 	if propId ~= nil and (type(propId) ~= "string" or #propId > 64) then
 		return { ok = false, message = "Aksi gotong royong tidak valid." }
