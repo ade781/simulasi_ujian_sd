@@ -33,6 +33,9 @@ ALLOWED_SEMESTERS = frozenset({1, 2})
 ALLOWED_EXAM_TYPES = frozenset({"sts", "sas", "aspd_tka"})
 EXPECTED_GRADES = frozenset(range(1, 7))
 OVERLAP_TOLERANCE_M = 0.15
+LOCKED_STUDS_PER_METER = 4.25
+SCALE_TOLERANCE = 1e-3
+STALE_STUDS_PER_METER = 3.57
 NON_GROUND_BUILD_MODES = frozenset({"interior", "exterior_only", "structure", "open_roof"})
 
 
@@ -148,6 +151,7 @@ def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
         "zones": 0,
         "interior": 0,
         "estimated": 0,
+        "under_construction": 0,
         "non_ground_boxes": [],
         "zone_records": [],
     }
@@ -176,6 +180,19 @@ def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
             ppm = float(raw_ppm)
         if not is_number(raw_spm) or float(raw_spm) <= 0:
             errors.append(f"{rel(path)}: scale.studs_per_meter must be a positive number")
+        else:
+            spm = float(raw_spm)
+            if abs(spm - LOCKED_STUDS_PER_METER) > SCALE_TOLERANCE:
+                if abs(spm - STALE_STUDS_PER_METER) <= 1e-2:
+                    errors.append(
+                        f"{rel(path)}: scale.studs_per_meter is stale value {spm} "
+                        f"(must be locked {LOCKED_STUDS_PER_METER})"
+                    )
+                else:
+                    errors.append(
+                        f"{rel(path)}: scale.studs_per_meter must be {LOCKED_STUDS_PER_METER} "
+                        f"(got {spm}, tolerance +/-{SCALE_TOLERANCE})"
+                    )
 
     origin = data.get("origin")
     origin_px: tuple[float, float] | None = None
@@ -262,6 +279,34 @@ def validate_denah(path: Path) -> tuple[list[str], list[str], dict[str, Any]]:
             else:
                 seen_grades.add(grade)
 
+        if "polygon_m" in zone and zone["polygon_m"] is not None:
+            poly = zone["polygon_m"]
+            if (
+                not isinstance(poly, list)
+                or len(poly) < 3
+                or not all(
+                    isinstance(pt, list)
+                    and len(pt) == 2
+                    and is_number(pt[0])
+                    and is_number(pt[1])
+                    for pt in poly
+                )
+            ):
+                errors.append(
+                    f"{ctx}: polygon_m must be a list of >= 3 [x, z] finite number pairs"
+                )
+
+        if "rotation_deg" in zone and zone["rotation_deg"] is not None:
+            if not is_number(zone["rotation_deg"]):
+                errors.append(f"{ctx}: rotation_deg must be a finite number")
+
+        if "status" in zone and zone["status"] is not None:
+            status = zone["status"]
+            if not is_nonempty_str(status):
+                errors.append(f"{ctx}: status must be a non-empty string")
+            elif status.strip() == "under_construction":
+                meta["under_construction"] += 1
+
         note = zone.get("note")
         if isinstance(note, str) and "[ESTIMATED]" in note:
             meta["estimated"] += 1
@@ -340,19 +385,6 @@ def validate_expanded_denah(
                 same_list=False,
             )
         )
-
-    # Verify no mushola/masjid zone exists south of the school (z_min > 0)
-    for zid_label, category, label, z_min in meta["zone_records"]:
-        is_mosque = (
-            category.lower() in ("mushola", "masjid")
-            or "masjid" in zid_label.lower()
-            or "masjid" in label.lower()
-        )
-        if is_mosque and z_min > 0:
-            errors.append(
-                f"{meta['file']} zone '{zid_label}': mushola/masjid zone is not allowed "
-                f"south of the school (z_min={z_min:.2f}m > 0)"
-            )
 
     return errors, warnings, meta
 
@@ -626,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
         summary_rows.append(
             (
                 meta["file"],
-                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED])",
+                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED], {meta['under_construction']} under_construction)",
                 len(errs),
                 len(warns),
             )
@@ -642,7 +674,7 @@ def main(argv: list[str] | None = None) -> int:
         summary_rows.append(
             (
                 meta["file"],
-                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED])",
+                f"{meta['zones']} zones ({meta['interior']} interior, {meta['estimated']} [ESTIMATED], {meta['under_construction']} under_construction)",
                 len(errs),
                 len(warns),
             )

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "school": "SD Negeri Cimpon",
   "npsn": "20400659",
-  "area": "Dusun Cimpon Timur & Tenggara (Expanded)",
-  "source_image": "raw_photos_private/sdn_cimpon/01_satelit_google_maps.jpg",
+  "area": "Dusun Cimpon Selatan & Tenggara (Map v6 Satellite Verified)",
+  "source_image": "docs/references/rencana_map_cimpon/MAP_V6_COORDS.md",
   "scale": {
     "pixels_per_meter": 7.0,
-    "studs_per_meter": 3.57,
-    "note": "Mengikuti skala terkunci v4 sdn_cimpon_denah.json: 7.0 px/m; 3.57 studs/m; jalan Y=+0.40 m.",
+    "studs_per_meter": 4.25,
+    "note": "Mengikuti skala terkunci v5/v6 scale_config.json: 7.0 px/m; 4.25 studs/m; jalan Y=+0.40 m.",
     "road_elevation_m": 0.4
   },
   "origin": {
@@ -19,159 +19,255 @@
   },
   "zones": [
     {
-      "id": "jalan_selatan_lanjutan",
-      "label": "Jalan Selatan Lanjutan",
+      "id": "jalan_depan_selatan",
+      "label": "Jalan Depan SDN Cimpon (Selatan)",
       "category": "jalan",
       "color": "#475569",
       "height_m": 0.0,
       "floor_elevation_m": 0.4,
       "build_mode": "ground",
-      "note": "Lanjutan jalan aspal desa ke arah selatan dari jalan_depan (z=36.0 hingga z=92.0 m)",
+      "note": "Perpanjangan lurus jalan aspal depan SDN Cimpon (J1) hingga pertigaan Jl. Samas Kretek (z=95.5 m).",
       "px_rect": [
-        896.0,
+        895.99,
         760.0,
-        928.0,
-        1152.0
+        927.98,
+        1176.5
       ],
       "meters": {
         "x_min": 0.57,
         "z_min": 36.0,
         "x_max": 5.14,
-        "z_max": 92.0,
+        "z_max": 95.5,
         "width_m": 4.57,
-        "depth_m": 56.0,
+        "depth_m": 59.5,
         "center_x_m": 2.86,
-        "center_z_m": 64.0
+        "center_z_m": 65.75
       }
     },
     {
-      "id": "pertigaan_cimpon_selatan",
-      "label": "Pertigaan & Jalan Dusun Cimpon Timur",
+      "id": "jl_samas_kretek",
+      "label": "Jl. Samas Kretek",
       "category": "jalan",
-      "color": "#475569",
+      "color": "#334155",
       "height_m": 0.0,
       "floor_elevation_m": 0.4,
       "build_mode": "ground",
-      "note": "[ESTIMATED] Pertigaan dan jalan cabang ke timur menuju pemukiman dusun, Toko Mbak Sati, dan Nana Pancing",
+      "note": "Jalan raya 2 lajur timur-barat (J2) dengan marka kuning/putih putus di selatan Dusun Cimpon.",
       "px_rect": [
-        928.0,
-        760.0,
-        1550.0,
-        795.0
+        528.0,
+        1176.5,
+        1816.0,
+        1225.5
       ],
       "meters": {
-        "x_min": 5.14,
-        "z_min": 36.0,
-        "x_max": 94.0,
-        "z_max": 41.0,
-        "width_m": 88.86,
-        "depth_m": 5.0,
-        "center_x_m": 49.57,
-        "center_z_m": 38.5
+        "x_min": -52.0,
+        "z_min": 95.5,
+        "x_max": 132.0,
+        "z_max": 102.5,
+        "width_m": 184.0,
+        "depth_m": 7.0,
+        "center_x_m": 40.0,
+        "center_z_m": 99.0
       }
     },
     {
-      "id": "gang_kampung_timur_1",
-      "label": "Gang Kampung Timur 1",
-      "category": "jalan",
-      "color": "#64748b",
-      "height_m": 0.0,
-      "floor_elevation_m": 0.4,
-      "build_mode": "ground",
-      "note": "[ESTIMATED] Gang utara-selatan penghubung deretan rumah warga timur dari pertigaan_cimpon_selatan",
-      "px_rect": [
-        1130.0,
-        172.0,
-        1151.0,
-        760.0
-      ],
-      "meters": {
-        "x_min": 34.0,
-        "z_min": -48.0,
-        "x_max": 37.0,
-        "z_max": 36.0,
-        "width_m": 3.0,
-        "depth_m": 84.0,
-        "center_x_m": 35.5,
-        "center_z_m": -6.0
-      }
-    },
-    {
-      "id": "gang_kampung_timur_2",
-      "label": "Gang Kampung Timur 2",
+      "id": "gang_masjid",
+      "label": "Gang Masjid",
       "category": "jalan",
       "color": "#64748b",
       "height_m": 0.0,
-      "floor_elevation_m": 0.4,
+      "floor_elevation_m": 0.15,
       "build_mode": "ground",
-      "note": "[ESTIMATED] Gang timur-barat cabang dari gang_kampung_timur_1 menuju klaster rumah timur tengah",
+      "polygon_m": [
+        [60.5, 95.5],
+        [63.4, 95.5],
+        [66.5, 55.0],
+        [63.6, 55.0]
+      ],
+      "note": "Gang cor beton (G1) akses dari Jl. Samas Kretek ke samping Toko Mbak Sati dan Masjid Darussalam.",
       "px_rect": [
-        1151.0,
-        466.0,
-        1424.0,
-        487.0
+        1315.5,
+        893.0,
+        1357.5,
+        1176.5
       ],
       "meters": {
-        "x_min": 37.0,
-        "z_min": -6.0,
-        "x_max": 76.0,
-        "z_max": -3.0,
-        "width_m": 39.0,
-        "depth_m": 3.0,
-        "center_x_m": 56.5,
-        "center_z_m": -4.5
+        "x_min": 60.5,
+        "z_min": 55.0,
+        "x_max": 66.5,
+        "z_max": 95.5,
+        "width_m": 6.0,
+        "depth_m": 40.5,
+        "center_x_m": 63.5,
+        "center_z_m": 75.25
       }
     },
     {
-      "id": "gang_kampung_timur_3",
-      "label": "Gang Kampung Timur 3",
-      "category": "jalan",
-      "color": "#64748b",
-      "height_m": 0.0,
-      "floor_elevation_m": 0.4,
-      "build_mode": "ground",
-      "note": "[ESTIMATED] Gang utara-selatan sisi tenggara membatasi pemukiman dengan area sawah_timur_selatan",
+      "id": "masjid_darussalam",
+      "label": "Masjid Darussalam",
+      "category": "masjid",
+      "color": "#059669",
+      "height_m": 11.5,
+      "floor_elevation_m": 0.6,
+      "build_mode": "exterior_only",
+      "facing": "E",
+      "rotation_deg": 7.5,
+      "anchor_dome_m": [
+        55.55,
+        44.05
+      ],
+      "note": "Verified dari Street View; model dirotasi +7.5° searah jarum jam dengan anchor pusat kubah (55.55, 44.05) m.",
       "px_rect": [
-        1312.0,
-        795.0,
-        1333.0,
-        1110.0
+        1217.5,
+        770.5,
+        1336.5,
+        903.5
       ],
       "meters": {
-        "x_min": 60.0,
-        "z_min": 41.0,
-        "x_max": 63.0,
-        "z_max": 86.0,
-        "width_m": 3.0,
-        "depth_m": 45.0,
-        "center_x_m": 61.5,
-        "center_z_m": 63.5
+        "x_min": 46.5,
+        "z_min": 37.5,
+        "x_max": 63.5,
+        "z_max": 56.5,
+        "width_m": 17.0,
+        "depth_m": 19.0,
+        "center_x_m": 55.0,
+        "center_z_m": 47.0
       }
     },
     {
       "id": "toko_mbak_sati",
-      "label": "Toko Mbak Sati",
+      "label": "Toko Mbak Sati (Dalam Pembangunan)",
       "category": "warung",
       "color": "#ea580c",
       "height_m": 3.6,
       "floor_elevation_m": 0.55,
       "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Toko kelontong warga di sisi selatan jalan dusun timur dekat pertigaan",
+      "status": "under_construction",
+      "facing": "S",
+      "note": "Mode UNDER CONSTRUCTION (6 bay fondasi & pagar seng proyek): kolom beton setengah jadi (K1=3.6, K2=3.6, K3..K6=2.9 m) menghadap Jl. Samas Kretek.",
       "px_rect": [
-        948.0,
-        802.0,
-        1032.0,
-        872.0
+        1340.0,
+        1038.6,
+        1471.6,
+        1176.5
       ],
       "meters": {
-        "x_min": 8.0,
-        "z_min": 42.0,
-        "x_max": 20.0,
-        "z_max": 52.0,
-        "width_m": 12.0,
-        "depth_m": 10.0,
-        "center_x_m": 14.0,
-        "center_z_m": 47.0
+        "x_min": 64.0,
+        "z_min": 75.8,
+        "x_max": 82.8,
+        "z_max": 95.5,
+        "width_m": 18.8,
+        "depth_m": 19.7,
+        "center_x_m": 73.4,
+        "center_z_m": 85.65
+      }
+    },
+    {
+      "id": "toko_mbak_sati_latar_proyek",
+      "label": "Latar Proyek Toko Mbak Sati",
+      "category": "konstruksi",
+      "color": "#f59e0b",
+      "height_m": 2.0,
+      "floor_elevation_m": 0.45,
+      "build_mode": "exterior_only",
+      "status": "under_construction",
+      "note": "Area latar belakang ikut dipagari seng proyek bersama Toko Mbak Sati (calon gazebo + kandang ayam).",
+      "px_rect": [
+        1342.8,
+        979.8,
+        1466.0,
+        1038.6
+      ],
+      "meters": {
+        "x_min": 64.4,
+        "z_min": 67.4,
+        "x_max": 82.0,
+        "z_max": 75.8,
+        "width_m": 17.6,
+        "depth_m": 8.4,
+        "center_x_m": 73.2,
+        "center_z_m": 71.6
+      }
+    },
+    {
+      "id": "mie_ayam_bakso_merapi_2",
+      "label": "Mie Ayam & Bakso Merapi 2",
+      "category": "warung",
+      "color": "#f97316",
+      "height_m": 3.8,
+      "floor_elevation_m": 0.55,
+      "build_mode": "exterior_only",
+      "facing": "S",
+      "note": "Warung Mie Ayam & Bakso Merapi 2 di tepi utara Jl. Samas Kretek, sebelah barat Gang Masjid.",
+      "px_rect": [
+        1130.0,
+        1057.5,
+        1280.5,
+        1166.0
+      ],
+      "meters": {
+        "x_min": 34.0,
+        "z_min": 78.5,
+        "x_max": 55.5,
+        "z_max": 94.0,
+        "width_m": 21.5,
+        "depth_m": 15.5,
+        "center_x_m": 44.75,
+        "center_z_m": 86.25
+      }
+    },
+    {
+      "id": "mie_ayam_merapi_belakang",
+      "label": "Mie Ayam Merapi 2 (Bangunan Belakang)",
+      "category": "rumah_warga",
+      "color": "#d97706",
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
+      "build_mode": "exterior_only",
+      "facing": "S",
+      "note": "Sayap belakang / rumah di belakang Mie Ayam & Bakso Merapi 2.",
+      "px_rect": [
+        1179.0,
+        987.5,
+        1287.5,
+        1043.5
+      ],
+      "meters": {
+        "x_min": 41.0,
+        "z_min": 68.5,
+        "x_max": 56.5,
+        "z_max": 76.5,
+        "width_m": 15.5,
+        "depth_m": 8.0,
+        "center_x_m": 48.75,
+        "center_z_m": 72.5
+      }
+    },
+    {
+      "id": "bangunan_antara_sati_nana",
+      "label": "Bangunan Antara Toko Sati & Nana Pancing",
+      "category": "warung",
+      "color": "#fb923c",
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
+      "build_mode": "exterior_only",
+      "facing": "S",
+      "note": "Ruko/bangunan perantara di antara Toko Mbak Sati dan Nana Pancing (exterior_only).",
+      "px_rect": [
+        1476.5,
+        1085.5,
+        1518.5,
+        1169.5
+      ],
+      "meters": {
+        "x_min": 83.5,
+        "z_min": 82.5,
+        "x_max": 89.5,
+        "z_max": 94.5,
+        "width_m": 6.0,
+        "depth_m": 12.0,
+        "center_x_m": 86.5,
+        "center_z_m": 88.5
       }
     },
     {
@@ -182,568 +278,155 @@
       "height_m": 3.6,
       "floor_elevation_m": 0.55,
       "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Kios perlengkapan pancing di sebelah timur Toko Mbak Sati",
+      "facing": "S",
+      "note": "Kios perlengkapan pancing digeser ke posisi satelit v6 di tepi utara Jl. Samas Kretek.",
       "px_rect": [
-        1046.0,
-        802.0,
-        1130.0,
-        872.0
+        1522.0,
+        1071.5,
+        1634.0,
+        1169.5
       ],
       "meters": {
-        "x_min": 22.0,
-        "z_min": 42.0,
-        "x_max": 34.0,
-        "z_max": 52.0,
-        "width_m": 12.0,
-        "depth_m": 10.0,
-        "center_x_m": 28.0,
-        "center_z_m": 47.0
+        "x_min": 90.0,
+        "z_min": 80.5,
+        "x_max": 106.0,
+        "z_max": 94.5,
+        "width_m": 16.0,
+        "depth_m": 14.0,
+        "center_x_m": 98.0,
+        "center_z_m": 87.5
       }
     },
     {
-      "id": "warung_pojok_cimpon",
-      "label": "Warung Pojok Cimpon",
+      "id": "toko_putra_cell",
+      "label": "Toko Putra Cell",
       "category": "warung",
-      "color": "#f97316",
-      "height_m": 3.2,
-      "floor_elevation_m": 0.5,
+      "color": "#ea580c",
+      "height_m": 3.6,
+      "floor_elevation_m": 0.55,
       "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Warung jajanan dan minuman sederhana di pojok timur dekat pos ronda",
+      "facing": "S",
+      "note": "Toko pulsa & aksesori ponsel di sebelah timur Nana Pancing.",
       "px_rect": [
-        1144.0,
-        802.0,
+        1637.5,
+        1089.0,
+        1746.0,
+        1169.5
+      ],
+      "meters": {
+        "x_min": 106.5,
+        "z_min": 83.0,
+        "x_max": 122.0,
+        "z_max": 94.5,
+        "width_m": 15.5,
+        "depth_m": 11.5,
+        "center_x_m": 114.25,
+        "center_z_m": 88.75
+      }
+    },
+    {
+      "id": "rumah_messi",
+      "label": "Rumah Messi & Sudut Barat",
+      "category": "rumah_warga",
+      "color": "#d97706",
+      "height_m": 3.8,
+      "floor_elevation_m": 0.55,
+      "build_mode": "exterior_only",
+      "facing": "S",
+      "note": "Bangunan rumah di sudut barat laut pertigaan Jalan Depan SDN Cimpon x Jl. Samas Kretek.",
+      "px_rect": [
+        675.0,
+        1043.5,
+        857.0,
+        1162.5
+      ],
+      "meters": {
+        "x_min": -31.0,
+        "z_min": 76.5,
+        "x_max": -5.0,
+        "z_max": 93.5,
+        "width_m": 26.0,
+        "depth_m": 17.0,
+        "center_x_m": -18.0,
+        "center_z_m": 85.0
+      }
+    },
+    {
+      "id": "sawah_selatan_sd",
+      "label": "Sawah Selatan SD",
+      "category": "sawah",
+      "color": "#65a30d",
+      "height_m": 0.0,
+      "floor_elevation_m": 0.0,
+      "build_mode": "ground",
+      "note": "Hamparan sawah di selatan SDN Cimpon (0 bangunan rumah).",
+      "px_rect": [
+        598.0,
+        714.5,
+        890.6,
+        1040.0
+      ],
+      "meters": {
+        "x_min": -42.0,
+        "z_min": 29.5,
+        "x_max": -0.2,
+        "z_max": 76.0,
+        "width_m": 41.8,
+        "depth_m": 46.5,
+        "center_x_m": -21.1,
+        "center_z_m": 52.75
+      }
+    },
+    {
+      "id": "lahan_kosong_timur",
+      "label": "Lahan Kosong & Pohon Timur",
+      "category": "sawah",
+      "color": "#84cc16",
+      "height_m": 0.0,
+      "floor_elevation_m": 0.15,
+      "build_mode": "ground",
+      "note": "Lahan rumput, pohon pisang, kelapa, dan semak di timur jalan depan SD (0 bangunan rumah).",
+      "px_rect": [
+        930.5,
+        711.0,
         1214.0,
-        865.0
+        1026.0
       ],
       "meters": {
-        "x_min": 36.0,
-        "z_min": 42.0,
+        "x_min": 5.5,
+        "z_min": 29.0,
         "x_max": 46.0,
-        "z_max": 51.0,
-        "width_m": 10.0,
-        "depth_m": 9.0,
-        "center_x_m": 41.0,
-        "center_z_m": 46.5
+        "z_max": 74.0,
+        "width_m": 40.5,
+        "depth_m": 45.0,
+        "center_x_m": 25.75,
+        "center_z_m": 51.5
       }
     },
     {
-      "id": "pos_ronda_cimpon",
-      "label": "Pos Ronda Cimpon",
-      "category": "pos_ronda",
-      "color": "#0ea5e9",
-      "height_m": 2.8,
-      "floor_elevation_m": 0.5,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Pos kamling / ronda dusun beratap miring di tepi selatan jalan dusun timur",
-      "px_rect": [
-        1228.0,
-        802.0,
-        1263.0,
-        830.0
-      ],
-      "meters": {
-        "x_min": 48.0,
-        "z_min": 42.0,
-        "x_max": 53.0,
-        "z_max": 46.0,
-        "width_m": 5.0,
-        "depth_m": 4.0,
-        "center_x_m": 50.5,
-        "center_z_m": 44.0
-      }
-    },
-    {
-      "id": "sawah_timur_selatan",
-      "label": "Sawah Timur Selatan",
+      "id": "sawah_kecil_nana",
+      "label": "Sawah Kecil NW Nana Pancing",
       "category": "sawah",
       "color": "#65a30d",
       "height_m": 0.0,
       "floor_elevation_m": 0.1,
       "build_mode": "ground",
-      "note": "[ESTIMATED] Hamparan persawahan berpetak di sisi tenggara dusun, sebelah timur gang_kampung_timur_3",
+      "note": "Bedengan sawah kecil berarah utara-selatan di barat laut Nana Pancing.",
       "px_rect": [
-        1347.0,
-        802.0,
+        1455.5,
+        900.0,
         1550.0,
-        1152.0
+        1036.5
       ],
       "meters": {
-        "x_min": 65.0,
-        "z_min": 42.0,
+        "x_min": 80.5,
+        "z_min": 56.0,
         "x_max": 94.0,
-        "z_max": 92.0,
-        "width_m": 29.0,
-        "depth_m": 50.0,
-        "center_x_m": 79.5,
-        "center_z_m": 67.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_01",
-      "label": "Rumah Warga Timur 01",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun sisi timur-utara menghadap gang_kampung_timur_1",
-      "px_rect": [
-        1039.0,
-        186.0,
-        1116.0,
-        270.0
-      ],
-      "meters": {
-        "x_min": 21.0,
-        "z_min": -46.0,
-        "x_max": 32.0,
-        "z_max": -34.0,
-        "width_m": 11.0,
-        "depth_m": 12.0,
-        "center_x_m": 26.5,
-        "center_z_m": -40.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_02",
-      "label": "Rumah Warga Timur 02",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun sisi timur di belakang seberang_rumah_1",
-      "px_rect": [
-        1039.0,
-        291.0,
-        1116.0,
-        375.0
-      ],
-      "meters": {
-        "x_min": 21.0,
-        "z_min": -31.0,
-        "x_max": 32.0,
-        "z_max": -19.0,
-        "width_m": 11.0,
-        "depth_m": 12.0,
-        "center_x_m": 26.5,
-        "center_z_m": -25.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_03",
-      "label": "Rumah Warga Timur 03",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun di barat laut gang_kampung_timur_2",
-      "px_rect": [
-        1039.0,
-        396.0,
-        1116.0,
-        480.0
-      ],
-      "meters": {
-        "x_min": 21.0,
-        "z_min": -16.0,
-        "x_max": 32.0,
-        "z_max": -4.0,
-        "width_m": 11.0,
-        "depth_m": 12.0,
-        "center_x_m": 26.5,
-        "center_z_m": -10.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_04",
-      "label": "Rumah Warga Timur 04",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun di belakang seberang_kanopi_galvalum",
-      "px_rect": [
-        1039.0,
-        508.0,
-        1116.0,
-        592.0
-      ],
-      "meters": {
-        "x_min": 21.0,
-        "z_min": 0.0,
-        "x_max": 32.0,
-        "z_max": 12.0,
-        "width_m": 11.0,
-        "depth_m": 12.0,
-        "center_x_m": 26.5,
-        "center_z_m": 6.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_05",
-      "label": "Rumah Warga Timur 05",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.5,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun di timur lahan_kosong_selatan",
-      "px_rect": [
-        1039.0,
-        613.0,
-        1116.0,
-        697.0
-      ],
-      "meters": {
-        "x_min": 21.0,
-        "z_min": 15.0,
-        "x_max": 32.0,
-        "z_max": 27.0,
-        "width_m": 11.0,
-        "depth_m": 12.0,
-        "center_x_m": 26.5,
-        "center_z_m": 21.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_06",
-      "label": "Rumah Warga Timur 06",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun blok tengah utara di timur gang_kampung_timur_1",
-      "px_rect": [
-        1165.0,
-        228.0,
-        1256.0,
-        312.0
-      ],
-      "meters": {
-        "x_min": 39.0,
-        "z_min": -40.0,
-        "x_max": 52.0,
-        "z_max": -28.0,
-        "width_m": 13.0,
-        "depth_m": 12.0,
-        "center_x_m": 45.5,
-        "center_z_m": -34.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_07",
-      "label": "Rumah Warga Timur 07",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun blok tengah utara sisi gang_kampung_timur_2",
-      "px_rect": [
-        1165.0,
-        340.0,
-        1256.0,
-        424.0
-      ],
-      "meters": {
-        "x_min": 39.0,
-        "z_min": -24.0,
-        "x_max": 52.0,
-        "z_max": -12.0,
-        "width_m": 13.0,
-        "depth_m": 12.0,
-        "center_x_m": 45.5,
-        "center_z_m": -18.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_08",
-      "label": "Rumah Warga Timur 08",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun blok tengah selatan sisi gang_kampung_timur_2",
-      "px_rect": [
-        1165.0,
-        508.0,
-        1256.0,
-        592.0
-      ],
-      "meters": {
-        "x_min": 39.0,
-        "z_min": 0.0,
-        "x_max": 52.0,
-        "z_max": 12.0,
-        "width_m": 13.0,
-        "depth_m": 12.0,
-        "center_x_m": 45.5,
-        "center_z_m": 6.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_09",
-      "label": "Rumah Warga Timur 09",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun selatan di belakang Toko Mbak Sati",
-      "px_rect": [
-        948.0,
-        893.0,
-        1032.0,
-        970.0
-      ],
-      "meters": {
-        "x_min": 8.0,
-        "z_min": 55.0,
-        "x_max": 20.0,
-        "z_max": 66.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 14.0,
-        "center_z_m": 60.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_10",
-      "label": "Rumah Warga Timur 10",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun selatan di belakang Nana Pancing",
-      "px_rect": [
-        1046.0,
-        893.0,
-        1130.0,
-        970.0
-      ],
-      "meters": {
-        "x_min": 22.0,
-        "z_min": 55.0,
-        "x_max": 34.0,
-        "z_max": 66.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 28.0,
-        "center_z_m": 60.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_11",
-      "label": "Rumah Warga Timur 11",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun selatan di belakang Warung Pojok Cimpon",
-      "px_rect": [
-        1144.0,
-        893.0,
-        1228.0,
-        970.0
-      ],
-      "meters": {
-        "x_min": 36.0,
-        "z_min": 55.0,
-        "x_max": 48.0,
-        "z_max": 66.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 42.0,
-        "center_z_m": 60.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_12",
-      "label": "Rumah Warga Timur 12",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.5,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun baris paling selatan sisi barat dekat jalan_selatan_lanjutan",
-      "px_rect": [
-        948.0,
-        991.0,
-        1032.0,
-        1068.0
-      ],
-      "meters": {
-        "x_min": 8.0,
-        "z_min": 69.0,
-        "x_max": 20.0,
-        "z_max": 80.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 14.0,
-        "center_z_m": 74.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_13",
-      "label": "Rumah Warga Timur 13",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.7,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun baris paling selatan tengah",
-      "px_rect": [
-        1046.0,
-        991.0,
-        1130.0,
-        1068.0
-      ],
-      "meters": {
-        "x_min": 22.0,
-        "z_min": 69.0,
-        "x_max": 34.0,
-        "z_max": 80.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 28.0,
-        "center_z_m": 74.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_14",
-      "label": "Rumah Warga Timur 14",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun baris paling selatan timur dekat gang_kampung_timur_3",
-      "px_rect": [
-        1144.0,
-        991.0,
-        1228.0,
-        1068.0
-      ],
-      "meters": {
-        "x_min": 36.0,
-        "z_min": 69.0,
-        "x_max": 48.0,
-        "z_max": 80.0,
-        "width_m": 12.0,
-        "depth_m": 11.0,
-        "center_x_m": 42.0,
-        "center_z_m": 74.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_15",
-      "label": "Rumah Warga Timur 15",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun utara pertigaan_cimpon_selatan sisi tengah",
-      "px_rect": [
-        1165.0,
-        620.0,
-        1256.0,
-        704.0
-      ],
-      "meters": {
-        "x_min": 39.0,
-        "z_min": 16.0,
-        "x_max": 52.0,
-        "z_max": 28.0,
-        "width_m": 13.0,
-        "depth_m": 12.0,
-        "center_x_m": 45.5,
-        "center_z_m": 22.0
-      }
-    },
-    {
-      "id": "rumah_warga_timur_16",
-      "label": "Rumah Warga Timur 16",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.8,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun klaster timur jauh utara gang_kampung_timur_2",
-      "px_rect": [
-        1284.0,
-        340.0,
-        1396.0,
-        431.0
-      ],
-      "meters": {
-        "x_min": 56.0,
-        "z_min": -24.0,
-        "x_max": 72.0,
-        "z_max": -11.0,
-        "width_m": 16.0,
-        "depth_m": 13.0,
-        "center_x_m": 64.0,
-        "center_z_m": -17.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_17",
-      "label": "Rumah Warga Timur 17",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.6,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun klaster timur jauh selatan gang_kampung_timur_2",
-      "px_rect": [
-        1284.0,
-        508.0,
-        1396.0,
-        599.0
-      ],
-      "meters": {
-        "x_min": 56.0,
-        "z_min": 0.0,
-        "x_max": 72.0,
-        "z_max": 13.0,
-        "width_m": 16.0,
-        "depth_m": 13.0,
-        "center_x_m": 64.0,
-        "center_z_m": 6.5
-      }
-    },
-    {
-      "id": "rumah_warga_timur_18",
-      "label": "Rumah Warga Timur 18",
-      "category": "rumah_warga",
-      "color": "#d97706",
-      "height_m": 3.5,
-      "floor_elevation_m": 0.55,
-      "build_mode": "exterior_only",
-      "note": "[ESTIMATED] Rumah warga dusun klaster timur jauh dekat utara pertigaan_cimpon_selatan",
-      "px_rect": [
-        1284.0,
-        620.0,
-        1396.0,
-        711.0
-      ],
-      "meters": {
-        "x_min": 56.0,
-        "z_min": 16.0,
-        "x_max": 72.0,
-        "z_max": 29.0,
-        "width_m": 16.0,
-        "depth_m": 13.0,
-        "center_x_m": 64.0,
-        "center_z_m": 22.5
+        "z_max": 75.5,
+        "width_m": 13.5,
+        "depth_m": 19.5,
+        "center_x_m": 87.25,
+        "center_z_m": 65.75
       }
     }
   ]

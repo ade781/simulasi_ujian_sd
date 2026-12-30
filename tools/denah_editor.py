@@ -58,6 +58,17 @@ CATEGORIES: dict[str, tuple[str, float, str]] = {
 
 BUILD_MODES = ["interior", "exterior_only", "open_roof", "structure", "ground"]
 
+EXTRA_ZONE_FIELDS = (
+    "floor_elevation_m",
+    "facing",
+    "status",
+    "rotation_deg",
+    "polygon_m",
+    "anchor_dome_m",
+    "access",
+    "grade",
+)
+
 
 def make_starter_zones() -> list[dict[str, Any]]:
     """Rough editable starter zones aligned to 01_satelit_google_maps.jpg (1862x996)."""
@@ -130,19 +141,21 @@ def build_payload(
     for z in zones:
         x1, y1, x2, y2 = z["px_rect"]
         norm = [round(min(x1, x2), 1), round(min(y1, y2), 1), round(max(x1, x2), 1), round(max(y1, y2), 1)]
-        out_zones.append(
-            {
-                "id": z["id"],
-                "label": z["label"],
-                "category": z["category"],
-                "color": z["color"],
-                "height_m": round(float(z["height_m"]), 2),
-                "build_mode": z["build_mode"],
-                "note": z.get("note", ""),
-                "px_rect": norm,
-                "meters": px_to_meter_rect(norm, origin_px, ppm),
-            }
-        )
+        entry: dict[str, Any] = {
+            "id": z["id"],
+            "label": z["label"],
+            "category": z["category"],
+            "color": z["color"],
+            "height_m": round(float(z["height_m"]), 2),
+            "build_mode": z["build_mode"],
+            "note": z.get("note", ""),
+            "px_rect": norm,
+            "meters": px_to_meter_rect(norm, origin_px, ppm),
+        }
+        for key in EXTRA_ZONE_FIELDS:
+            if key in z:
+                entry[key] = z[key]
+        out_zones.append(entry)
     try:
         rel_img = str(image_path.resolve().relative_to(ROOT)).replace("\\", "/")
     except ValueError:
@@ -156,7 +169,7 @@ def build_payload(
         "image_size_px": [image_size[0], image_size[1]],
         "scale": {
             "pixels_per_meter": round(ppm, 4),
-            "studs_per_meter": 3.57,
+            "studs_per_meter": 4.25,
             "note": "Default 7.0 px/m diukur dari batang scale bar 10 m Google Maps (70 px).",
         },
         "origin": {
@@ -189,18 +202,20 @@ def load_json(path: Path) -> tuple[list[dict[str, Any]], float, tuple[float, flo
     for z in data.get("zones", []):
         cat = z.get("category", "lainnya")
         color = z.get("color") or CATEGORIES.get(cat, ("#e11d48", 3.2, "exterior_only"))[0]
-        zones.append(
-            {
-                "id": z.get("id", f"zone_{len(zones)+1}"),
-                "label": z.get("label", "Ruangan"),
-                "category": cat,
-                "color": color,
-                "px_rect": [float(v) for v in z["px_rect"]],
-                "height_m": float(z.get("height_m", CATEGORIES.get(cat, ("#e11d48", 3.2, "exterior_only"))[1])),
-                "build_mode": z.get("build_mode", CATEGORIES.get(cat, ("#e11d48", 3.2, "exterior_only"))[2]),
-                "note": z.get("note", ""),
-            }
-        )
+        entry: dict[str, Any] = {
+            "id": z.get("id", f"zone_{len(zones)+1}"),
+            "label": z.get("label", "Ruangan"),
+            "category": cat,
+            "color": color,
+            "px_rect": [float(v) for v in z["px_rect"]],
+            "height_m": float(z.get("height_m", CATEGORIES.get(cat, ("#e11d48", 3.2, "exterior_only"))[1])),
+            "build_mode": z.get("build_mode", CATEGORIES.get(cat, ("#e11d48", 3.2, "exterior_only"))[2]),
+            "note": z.get("note", ""),
+        }
+        for key in EXTRA_ZONE_FIELDS:
+            if key in z:
+                entry[key] = z[key]
+        zones.append(entry)
     return zones, ppm, (float(orig[0]), float(orig[1]))
 
 
@@ -807,7 +822,7 @@ class DenahEditorApp:
     def _update_scale_label(self) -> None:
         self.lbl_scale.config(
             text=(
-                f"Skala: {self.ppm:.2f} px/m (1 m = 3.57 studs)\n"
+                f"Skala: {self.ppm:.2f} px/m (1 m = 4.25 studs)\n"
                 f"Titik (0,0) Gerbang: ({self.origin_px[0]:.0f}, {self.origin_px[1]:.0f}) px\n"
                 f"File JSON: {self.json_path.relative_to(ROOT)}"
             )

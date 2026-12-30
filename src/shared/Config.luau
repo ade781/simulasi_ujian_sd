@@ -33,11 +33,14 @@ local Config = {
 	EXAM_PROMPT_MAX_DISTANCE = 7,
 	EXPANSION_ENABLED = true,
 	EXPANSION_BOUNDS_M = table.freeze({
-		xMin = 0.57,
-		xMax = 95.0,
-		zMin = -55.0,
-		zMax = 95.0,
+		xMin = -55.0,
+		xMax = 135.0,
+		zMin = -75.0,
+		zMax = 112.0,
 	}),
+	TOKO_SATI_UNDER_CONSTRUCTION = true,
+	MOSQUE_ENABLED = true,
+	MAP_VERSION = "v6",
 	STREAMING_MIN_RADIUS_M = 48,
 	STREAMING_TARGET_RADIUS_M = 110,
 
