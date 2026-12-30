@@ -49,6 +49,14 @@ Hasil pengecekan & setup:
 
 ---
 
+## Status Map v6 & Fitur Terbaru (Batch v2)
+
+- **Skala & Aset:** Skala terkunci `4.25 studs/m` (`data/map/scale_config.json`), **183/183** aset 2D uploaded, dan **159 paket / 4.128 soal** (K1–K6 lengkap).
+- **Map v6:** **`Masjid Darussalam`** (rotasi `+7.5°`), **`Jl. Samas Kretek` (`J2`)**, **`Gang Masjid` (`G1`)**, **`Toko Mbak Sati` mode `UNDER CONSTRUCTION`** (pagar seng depan + belakang `Z=67.4..95.5 m`), `Nana Pancing`, `Mie Ayam & Bakso Merapi 2`, `Toko Putra Cell`, dan `Rumah Messi`.
+- **Fitur Baru:** `TrafficService` (`BulkMoveTo`, 3 motor), `AmbientNpcService` (Pekerja Proyek, Marbot, dll.), `DailyChallengeService`, mode `quick_5` (Kuis Kilat 5 Soal), `MinimapUI`, dan tab **`Jelajah`**.
+
+---
+
 ## Peta Dokumen
 
 | Dokumen | Isi |

@@ -152,3 +152,93 @@ Pastikan **semua** perintah di bawah keluar dengan exit code `0` tanpa error:
   - Isi judul, deskripsi, ikon, dan thumbnail yang aman untuk semua umur.
   - Pastikan genre & kuesioner kematangan konten (*Maturity & Compliance*) diisi jujur (edukasi/simulasi sekolah).
   - Set `Studio Access to API Services` sesuai kebutuhan, simpan versi final, lalu ubah status ke **Public**.
+
+---
+
+## 7. Batch v2 — Map v6 (Masjid Darussalam, Koridor Jl. Samas Kretek & Toko Mbak Sati WIP)
+
+Bagian ini melengkapi checklist rilis di atas untuk pembaruan **Batch v2 — Map v6**.
+
+### 7.1 CLI Quality Gates (Map v6)
+
+Pastikan **semua** perintah di bawah keluar dengan exit code `0`:
+
+- [ ] Format & lint Luau:
+  ```powershell
+  stylua --check src
+  selene src
+  ```
+- [ ] Validasi sintaks seluruh skrip Python:
+  ```powershell
+  python3 -m py_compile tools/*.py
+  ```
+- [ ] Validasi ketat bank data & soal:
+  ```powershell
+  python3 tools/validate_data.py --strict --report
+  ```
+- [ ] Audit spasial, kontinuitas jalan, budget scene, sintaks Luau & performa Map v6:
+  ```powershell
+  python3 tools/check_map_v6_overlaps.py
+  python3 tools/check_road_continuity.py
+  python3 tools/check_scene_budgets.py
+  python3 tools/audit_luau_syntax.py
+  python3 tools/audit_performance_v6.py
+  ```
+- [ ] Uji build Rojo & bersihkan artefak sementara:
+  - PowerShell:
+    ```powershell
+    rojo build default.project.json -o build/SimulasiUjianSD.rbxl; if ($LASTEXITCODE -eq 0) { Remove-Item -Recurse -Force build }
+    ```
+  - Git Bash / POSIX:
+    ```bash
+    rojo build default.project.json -o build/SimulasiUjianSD.rbxl && rm -rf build
+    ```
+
+### 7.2 Generate & Upload 5 Papan/Rambu Map v6
+
+- [ ] Jalankan generator papan/rambu Map v6 (output ke `assets/generated_2d/banners_dan_papan_v6/`):
+  ```powershell
+  python3 tools/generate_signboards_v6.py
+  ```
+- [ ] Buka **Roblox Studio → View → Asset Manager → Images** dan unggah 5 file PNG berikut:
+  - `papan_proyek_toko_sati.png`
+  - `papan_masjid_darussalam.png`
+  - `papan_mie_ayam_merapi.png`
+  - `papan_toko_putra_cell.png`
+  - `rambu_jl_samas_kretek.png`
+- [ ] Catat seluruh `rbxassetid://...` yang lulus moderasi, lalu isi ke `src/shared/AssetIds.luau` pada tabel `AssetIds.BannersDanPapanV6`:
+  - `papan_proyek_toko_sati`
+  - `papan_masjid_darussalam`
+  - `papan_mie_ayam_merapi`
+  - `papan_toko_putra_cell`
+  - `rambu_jl_samas_kretek`
+- [ ] Jalankan ulang `stylua --check src` dan `selene src` setelah mengedit `src/shared/AssetIds.luau`.
+
+### 7.3 Verifikasi Visual & Fungsional di Roblox Studio (Map v6)
+
+Setelah `MapBuilder.buildAll(true)` dan Playtest berjalan:
+
+- [ ] **`Masjid Darussalam` (`+7.5°`)**: orientasi miring `+7.5°` rapi, tidak menabrak bangunan/jalan sekitar, akses masuk & papan nama terbaca jelas.
+- [ ] **`Toko Mbak Sati` (`UNDER CONSTRUCTION`)**: pagar seng perimeter depan + belakang terpasang rapat pada rentang `Z = 67.4..95.5 m` (tidak ada part melayang/celah aneh), papan proyek tampil jelas.
+- [ ] **`Jl. Samas Kretek`**: permukaan aspal, marka, lebar jalur, dan rambu penunjuk arah tersambung mulus tanpa celah atau *z-fighting*.
+- [ ] **`Gang Masjid`**: tersambung rapi dari `Jl. Samas Kretek` menuju `Masjid Darussalam` dan sisi barat area proyek Toko Mbak Sati.
+- [ ] **`Nana Pancing`**: bangunan, papan nama, dan posisi terhadap jalan utama rapi & bebas overlap.
+- [ ] **`Mie Ayam & Bakso Merapi 2`**: fasad, papan nama, dan area depan proporsional serta tidak menghalangi jalur lalu lintas.
+- [ ] **`Toko Putra Cell`**: fasad, papan nama, dan akses masuk jelas terbaca.
+- [ ] **`Rumah Messi`**: posisi, proporsi, pagar, dan collision rapi tanpa part melayang.
+- [ ] **`TrafficService` (motorbikes)**: motor melaju wajar mengikuti jalur jalan, tidak menembus bangunan/pagar seng, dan tidak menimbulkan lag.
+- [ ] **`MinimapUI`**: tata letak Map v6 (koridor selatan, landmark baru, dan indikator posisi pemain) tampil akurat & mudah dibaca di PC maupun HP.
+- [ ] **`Kuis Kilat 5 Soal`**: alur mulai, jawab, skor akhir, dan tombol keluar berjalan mulus tanpa error.
+- [ ] **Tab `Jelajah`**: daftar lokasi/teleport atau panduan jelajah memuat landmark Map v6 dengan benar dan tidak terpotong di layar HP.
+
+### 7.4 Mengaktifkan Build Final Toko Mbak Sati (Setelah ACC User)
+
+Rujuk arsip lengkap denah 6 kios, `R1/R2`, dan latar belakang `L1` di [TOKO_MBAK_SATI_WIP_NOTES.md](file:///c:/Users/Administrator/Documents/ad/simulasi_ujian_sd/docs/references/TOKO_MBAK_SATI_WIP_NOTES.md).
+
+- [ ] Pastikan ACC final user sudah diterima untuk denah final 6 kios (`K1–K6`, **Teh Idaman**, **Puri Laundry**, **Drh. Septi**, `R1/R2`, dan `L1`).
+- [ ] Ubah flag di [Config.luau](file:///c:/Users/Administrator/Documents/ad/simulasi_ujian_sd/src/shared/Config.luau#L41):
+  ```luau
+  TOKO_SATI_UNDER_CONSTRUCTION = false,
+  ```
+- [ ] Pastikan `buildTokoMbakSati` di `src/server/MapBuilder/ExpansionShops.luau` menonaktifkan pagar seng *under construction* dan merender versi final 6 kios.
+- [ ] Rebuild peta (`MapBuilder.buildAll(true)`), verifikasi visual tidak ada overlap/celah di `Z = 67.4..95.5 m`, lalu perbarui status pada `docs/references/TOKO_MBAK_SATI_WIP_NOTES.md`.
