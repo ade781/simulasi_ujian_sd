@@ -391,6 +391,12 @@ export type QuestEventType =
 	| "landmark_visit"
 	| "upacara"
 	| "adaptive_done"
+	| "fish_catch"
+	| "farm_harvest"
+	| "koperasi_buy"
+	| "kitchen_cook"
+	| "delivery_complete"
+	| "playground_play"
 
 export type QuestReward = {
 	coins: number,
@@ -722,6 +728,173 @@ export type ProfileV3 = {
 		eventsCompleted: number,
 	},
 	npcAffinity: { [string]: number },
+}
+
+export type CropDef = {
+	id: string,
+	name: string,
+	seedCost: number,
+	sellValue: number,
+	growSec: number,
+	xpValue: number,
+}
+
+export type FarmPlotState = {
+	index: number,
+	cropId: string?,
+	plantedAt: number?,
+	watered: boolean,
+	readyAt: number?,
+	remainingSec: number?,
+}
+
+export type FarmState = {
+	plots: { FarmPlotState },
+	cropBag: { [string]: number },
+	totalHarvested: number,
+}
+
+export type KoperasiItemDef = {
+	id: string,
+	name: string,
+	coinPrice: number,
+	xpBonus: number,
+	coinBonus: number,
+	category: string,
+}
+
+export type KoperasiState = {
+	ownedIds: { string },
+	equippedId: string?,
+	xpBonus: number,
+	coinBonus: number,
+}
+
+export type RecipeDef = {
+	id: string,
+	name: string,
+	cropIngredients: { [string]: number },
+	fishIngredients: { [string]: number },
+	baseCoinCost: number,
+	sellValue: number,
+	xpValue: number,
+	isWarm: boolean,
+	speedBuff: number,
+}
+
+export type KitchenState = {
+	dishBag: { [string]: number },
+	totalCooked: number,
+	activeBuffName: string?,
+	buffRemainingSec: number,
+}
+
+export type DeliveryJob = {
+	jobId: string,
+	itemLabel: string,
+	pickupNode: string,
+	dropoffNode: string,
+	recipientName: string,
+	distanceM: number,
+	rewardCoins: number,
+	rewardXp: number,
+	acceptedAt: number?,
+	expiresAt: number?,
+	minTravelSec: number,
+}
+
+export type DeliveryState = {
+	activeJob: DeliveryJob?,
+	completedCount: number,
+	combo: number,
+	cooldownRemainingSec: number,
+}
+
+export type PlaygroundGameState = {
+	active: boolean,
+	gameType: string,
+	score: number,
+	cooldownRemainingSec: number,
+}
+
+export type ProfileV4 = {
+	schemaVersion: number,
+	xp: number,
+	level: number,
+	title: string,
+	loginStreak: number,
+	lastLoginDay: string,
+	ownedCosmetics: { [string]: boolean },
+	equippedCosmetics: { [string]: string },
+	duelWins: number,
+	duelLosses: number,
+	duelStreak: number,
+	tournamentWins: number,
+	totalTournaments: number,
+	unlockedTitles: { [string]: boolean },
+	trophyIds: { string },
+	lockerTheme: string,
+	lockerDecor: { [string]: string },
+	uniformPresets: { [string]: { uniformId: string, cosmetics: { [string]: string } } },
+	storyChapter: number,
+	completedQuests: { [string]: boolean },
+	updatedAt: number,
+	secretMissions: {
+		[string]: {
+			status: SecretMissionStatus,
+			progress: number,
+			discoveredAt: number?,
+			completedAt: number?,
+		},
+	},
+	fishing: {
+		rodTier: number,
+		ownedRods: { string },
+		totalCaught: number,
+		fishBag: { [string]: number },
+		bestSpeciesId: string?,
+	},
+	club: {
+		clubId: ClubId?,
+		joinedAt: number,
+		lastSwitchAt: number,
+		totalPoints: number,
+		weeklyPoints: number,
+		weekId: string,
+		rank: ClubRankId,
+		unlockedPins: { string },
+	},
+	miniGames: { [string]: MiniGameStatsEntry },
+	gotongRoyong: {
+		totalActions: number,
+		eventsCompleted: number,
+	},
+	npcAffinity: { [string]: number },
+	farm: {
+		plots: {
+			{
+				cropId: string?,
+				plantedAt: number?,
+				watered: boolean,
+				readyAt: number?,
+			}
+		},
+		cropBag: { [string]: number },
+		totalHarvested: number,
+	},
+	koperasi: {
+		ownedIds: { string },
+		equippedId: string?,
+	},
+	kitchen: {
+		dishBag: { [string]: number },
+		totalCooked: number,
+	},
+	delivery: {
+		completedCount: number,
+		combo: number,
+		lastCompletedAt: number,
+	},
 }
 
 local Types = {}

@@ -58,6 +58,11 @@ local VALID_EVENT_TYPES: { [string]: boolean } = {
 	upacara = true,
 	adaptive_done = true,
 	fish_catch = true,
+	farm_harvest = true,
+	koperasi_buy = true,
+	kitchen_cook = true,
+	delivery_complete = true,
+	playground_play = true,
 }
 
 -- Canonical fallback definitions (12 daily, 6 weekly, 14 story across chapters 1-5).

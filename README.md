@@ -91,6 +91,15 @@ Hasil pengecekan & setup:
 
 ---
 
+## Status Batch v6 — Ekspansi Peta, Ekonomi & Kehidupan Dusun
+
+- **Basis Kode, Remotes & Rojo:** **120** file `.luau` `--!strict` ber-LF di `src/` (`client=31`, `server=84`, `shared=5`; **108.292** baris); **86** total remotes di `src/shared/Remotes.luau` (**68** v1–v5 + **18** v6: 17 RF C→S + 1 RE S→C `DeliveryUpdated`); `default.project.json` memetakan `EconomyV6Data` (`data/economy/v6_economy_data.json`) ke `ServerStorage`.
+- **Ekspansi Peta & Graf Jalan:** `EXPANSION_BOUNDS_M` diperluas ke **`x = -55..178 m`**, **`z = -75..156 m`**; `VillageWaypointGraph` **56** simpul (+14 Batch v6). **3 landmark baru** (**Balai Dusun Cimpon** `(48, 122)` m, **Taman Bermain & Voli** `(136, 122)` m, **Sawah Besar Dusun Cimpon** `(150, 76)` m) + **Kebun Sekolah Cimpon** `(12.5, 26)` m + **Koperasi SDN Cimpon** `(-2.2, 8.2)` m + **5 ruas jalan penghubung** di `ExpansionRoadsV6.luau` (perpanjangan timur `Jl. Samas Kretek`, 2 akses selatan ke Balai Dusun & Taman Bermain, setapak timur & jalur utara Sawah Besar).
+- **Layanan Baru (100% Koin In-Game):** `FarmService` (**8** tanaman, 6 petak, bonus siram `1.35×`), `KoperasiService` (**14** item Koin, bonus XP belajar `≤ 15%`), `KitchenService` (**10** resep DIY, bonus hangat saat hujan `1.2×`), `DeliveryService` (**20** template di `v6_economy_data.json` + 8 fallback, anti-teleport `12.0 m/s`), dan `PlaygroundService` (`voli_rally` + `ayunan_santai`).
+- **21 Lencana & Status Layanan:** `ReportUIHelpers` memuat **21** lencana (**+5** Batch v6: `petani_cimpon`, `koki_bantul`, `kurir_teladan`, `kolektor_koperasi`, `atlet_taman`). `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`** (`TOKO_SATI_UNDER_CONSTRUCTION = true`); **0** Robux live; **0** `MemoryStoreService`/`MessagingService`. Gerbang CLI (`stylua`/`selene`/`rojo`/Python 3.7+) tetap dijalankan di VPS/CI.
+
+---
+
 ## Peta Dokumen
 
 | Dokumen | Isi |

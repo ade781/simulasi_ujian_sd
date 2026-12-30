@@ -50,6 +50,16 @@ local EXCLUSION_RECTS: { Rect } = table.freeze({
 	{ xMin = -0.5, zMin = 30.0, xMax = 6.2, zMax = 95.5 },
 	-- Keep Sawah Selatan SD rice paddy center open
 	{ xMin = -35.5, zMin = 35.5, xMax = -6.5, zMax = 69.5 },
+	-- Batch v6: Balai Dusun Cimpon (includes access road)
+	{ xMin = 37.5, zMin = 102.5, xMax = 58.5, zMax = 129.5 },
+	-- Batch v6: Taman Bermain Dusun (includes access road)
+	{ xMin = 123.5, zMin = 102.5, xMax = 148.5, zMax = 131.5 },
+	-- Batch v6: Hamparan Sawah Besar
+	{ xMin = 130.5, zMin = 58.5, xMax = 169.5, zMax = 93.5 },
+	-- Batch v6: Jalan Samas Timur extension
+	{ xMin = 131.0, zMin = 94.0, xMax = 171.0, zMax = 104.0 },
+	-- Batch v6: FishingSpot clearance
+	{ xMin = 94.0, zMin = 103.5, xMax = 102.0, zMax = 109.5 },
 })
 
 local COLORS = table.freeze({

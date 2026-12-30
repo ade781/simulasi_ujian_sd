@@ -106,6 +106,22 @@ local VALID_WEATHER: { [string]: boolean } = {
 	pelangi = true,
 }
 
+-- Sheltered community/school nodes (including Batch v6 pendopo & sawah gubuk).
+local SHELTERED_NODES: { [string]: boolean } = table.freeze({
+	teras_utara = true,
+	teras_tengah = true,
+	teras_selatan = true,
+	kantin = true,
+	perpus_depan = true,
+	mushola_depan = true,
+	masjid_depan = true,
+	masjid_gate_out = true,
+	mie_ayam_depan = true,
+	nana_pancing_depan = true,
+	balai_dusun_depan = true,
+	sawah_gubuk = true,
+})
+
 local DEFAULT_SHIRT = Color3.fromRGB(240, 240, 238)
 local DEFAULT_PANTS = Color3.fromRGB(64, 72, 86)
 local DEFAULT_SKIN = Color3.fromRGB(216, 174, 138)
@@ -129,6 +145,8 @@ local FALLBACK_NODES_M: { [string]: Vector3 } = table.freeze({
 	masjid_depan = Vector3.new(62.5, 0.15, 52.0),
 	samas_timur = Vector3.new(86.0, ROAD_Y_M, 97.5),
 	nana_pancing_depan = Vector3.new(97.5, ROAD_Y_M, 96.5),
+	balai_dusun_depan = Vector3.new(48.0, 0.37, 115.0),
+	sawah_gubuk = Vector3.new(150.0, 0.74, 76.0),
 })
 
 -- Connected fallback graph keeping all paths strictly outside Toko Mbak Sati WIP.
@@ -156,7 +174,12 @@ local FALLBACK_EDGES: { [string]: { string } } = table.freeze({
 	mushola_depan = table.freeze({ "lapangan_utara" }),
 	jalan_selatan = table.freeze({ "gerbang", "pertigaan_samas" }),
 	pertigaan_samas = table.freeze({ "jalan_selatan", "mie_ayam_depan" }),
-	mie_ayam_depan = table.freeze({ "pertigaan_samas", "gang_masjid_selatan" }),
+	mie_ayam_depan = table.freeze({
+		"pertigaan_samas",
+		"gang_masjid_selatan",
+		"balai_dusun_depan",
+	}),
+	balai_dusun_depan = table.freeze({ "mie_ayam_depan" }),
 	gang_masjid_selatan = table.freeze({
 		"mie_ayam_depan",
 		"gang_masjid_utara",
@@ -165,7 +188,8 @@ local FALLBACK_EDGES: { [string]: { string } } = table.freeze({
 	gang_masjid_utara = table.freeze({ "gang_masjid_selatan", "masjid_depan" }),
 	masjid_depan = table.freeze({ "gang_masjid_utara" }),
 	samas_timur = table.freeze({ "gang_masjid_selatan", "nana_pancing_depan" }),
-	nana_pancing_depan = table.freeze({ "samas_timur" }),
+	nana_pancing_depan = table.freeze({ "samas_timur", "sawah_gubuk" }),
+	sawah_gubuk = table.freeze({ "nana_pancing_depan" }),
 })
 
 local FALLBACK_FAMILIES: { Types.NpcFamilyDef } = {
@@ -1374,6 +1398,10 @@ function NpcLifeService.getFamiliesSummary(): { Types.NpcFamilyDef }
 		})
 	end
 	return out
+end
+
+function NpcLifeService.isShelteredNode(nodeId: string): boolean
+	return SHELTERED_NODES[nodeId] == true
 end
 
 function NpcLifeService.getActiveRigCount(): number

@@ -37,6 +37,9 @@
       },
       "MiniGamesData": {
         "$path": "data/minigames"
+      },
+      "EconomyV6Data": {
+        "$path": "data/economy"
       }
     },
     "ServerScriptService": {

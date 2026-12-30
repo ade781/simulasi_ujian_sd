@@ -111,6 +111,30 @@ local clubService = startOptionalService("ClubService", {
 local miniGameService = startOptionalService("MiniGameService", {
 	remotes = remotes,
 })
+local farmService = startOptionalService("FarmService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local koperasiService = startOptionalService("KoperasiService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local kitchenService = startOptionalService("KitchenService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+	weatherService = weatherService,
+})
+local deliveryService = startOptionalService("DeliveryService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+local playgroundService = startOptionalService("PlaygroundService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+})
+startOptionalService("FarmVisualService", {
+	mapRoot = mapRoot,
+})
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
@@ -1116,6 +1140,309 @@ remotes.MiniGameGetStats.OnServerInvoke = function(player: Player)
 		return {}
 	end
 	return miniGameService.getStats(player.UserId)
+end
+
+-- 4p. Wire Batch v6 Fase 5 remotes (Farm)
+remotes.FarmGetState.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "FarmGetState", 0.5) then
+		return nil
+	end
+	if farmService == nil or type(farmService.getState) ~= "function" then
+		return nil
+	end
+	return farmService.getState(player.UserId)
+end
+
+remotes.FarmPlant.OnServerInvoke = function(player: Player, plotIndex: any, cropId: any)
+	if
+		not isFiniteNumber(plotIndex)
+		or plotIndex < 1
+		or plotIndex > 6
+		or plotIndex ~= math.floor(plotIndex)
+	then
+		return { ok = false, message = "Nomor petak harus bilangan bulat antara 1 sampai 6." }
+	end
+	if type(cropId) ~= "string" or #cropId == 0 or #cropId > 32 then
+		return { ok = false, message = "ID tanaman tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "FarmPlant", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum menanam lagi." }
+	end
+	if farmService == nil or type(farmService.plant) ~= "function" then
+		return { ok = false, message = "Layanan kebun belum tersedia." }
+	end
+	local ok, payload = farmService.plant(player, plotIndex, cropId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.FarmWater.OnServerInvoke = function(player: Player, plotIndex: any)
+	if
+		not isFiniteNumber(plotIndex)
+		or plotIndex < 1
+		or plotIndex > 6
+		or plotIndex ~= math.floor(plotIndex)
+	then
+		return { ok = false, message = "Nomor petak harus bilangan bulat antara 1 sampai 6." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "FarmWater", 0.4) then
+		return { ok = false, message = "Tunggu sebentar sebelum menyiram lagi." }
+	end
+	if farmService == nil or type(farmService.water) ~= "function" then
+		return { ok = false, message = "Layanan kebun belum tersedia." }
+	end
+	local ok, payload = farmService.water(player, plotIndex)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.FarmHarvest.OnServerInvoke = function(player: Player, plotIndex: any)
+	if
+		not isFiniteNumber(plotIndex)
+		or plotIndex < 1
+		or plotIndex > 6
+		or plotIndex ~= math.floor(plotIndex)
+	then
+		return { ok = false, message = "Nomor petak harus bilangan bulat antara 1 sampai 6." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "FarmHarvest", 0.4) then
+		return { ok = false, message = "Tunggu sebentar sebelum memanen lagi." }
+	end
+	if farmService == nil or type(farmService.harvest) ~= "function" then
+		return { ok = false, message = "Layanan kebun belum tersedia." }
+	end
+	local ok, payload = farmService.harvest(player, plotIndex)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.FarmSell.OnServerInvoke = function(player: Player, cropId: any, qty: any)
+	if cropId ~= nil and (type(cropId) ~= "string" or #cropId > 32) then
+		return { ok = false, message = "ID tanaman tidak valid." }
+	end
+	if
+		qty ~= nil
+		and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
+	then
+		return { ok = false, message = "Jumlah jual harus bilangan bulat antara 1 sampai 200." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "FarmSell", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum menjual hasil panen lagi." }
+	end
+	if farmService == nil or type(farmService.sell) ~= "function" then
+		return { ok = false, message = "Layanan kebun belum tersedia." }
+	end
+	local ok, payload = farmService.sell(player, cropId, qty)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4q. Wire Batch v6 Fase 6 remotes (Koperasi)
+remotes.KoperasiGetCatalog.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "KoperasiGetCatalog", 0.5) then
+		return nil
+	end
+	if koperasiService == nil or type(koperasiService.getCatalog) ~= "function" then
+		return nil
+	end
+	return koperasiService.getCatalog(player.UserId)
+end
+
+remotes.KoperasiBuy.OnServerInvoke = function(player: Player, itemId: any)
+	if type(itemId) ~= "string" or #itemId == 0 or #itemId > 48 then
+		return { ok = false, message = "ID barang tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "KoperasiBuy", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum membeli barang lagi." }
+	end
+	if koperasiService == nil or type(koperasiService.buy) ~= "function" then
+		return { ok = false, message = "Layanan koperasi belum tersedia." }
+	end
+	local ok, payload = koperasiService.buy(player, itemId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.KoperasiEquip.OnServerInvoke = function(player: Player, itemId: any)
+	if itemId ~= nil and (type(itemId) ~= "string" or #itemId > 48) then
+		return { ok = false, message = "ID barang tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "KoperasiEquip", 0.4) then
+		return { ok = false, message = "Tunggu sebentar sebelum memakai barang lagi." }
+	end
+	if koperasiService == nil or type(koperasiService.equip) ~= "function" then
+		return { ok = false, message = "Layanan koperasi belum tersedia." }
+	end
+	local ok, payload = koperasiService.equip(player, itemId)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4r. Wire Batch v6 Fase 7 remotes (Kitchen)
+remotes.KitchenGetRecipes.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "KitchenGetRecipes", 0.5) then
+		return nil
+	end
+	if kitchenService == nil or type(kitchenService.getRecipes) ~= "function" then
+		return nil
+	end
+	return kitchenService.getRecipes(player.UserId)
+end
+
+remotes.KitchenCook.OnServerInvoke = function(player: Player, recipeId: any)
+	if type(recipeId) ~= "string" or #recipeId == 0 or #recipeId > 48 then
+		return { ok = false, message = "ID resep tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "KitchenCook", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum memasak lagi." }
+	end
+	if kitchenService == nil or type(kitchenService.cook) ~= "function" then
+		return { ok = false, message = "Layanan dapur belum tersedia." }
+	end
+	local ok, payload = kitchenService.cook(player, recipeId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.KitchenEatOrSell.OnServerInvoke = function(
+	player: Player,
+	recipeId: any,
+	mode: any,
+	qty: any
+)
+	if type(recipeId) ~= "string" or #recipeId == 0 or #recipeId > 48 then
+		return { ok = false, message = "ID resep tidak valid." }
+	end
+	if mode ~= "eat" and mode ~= "sell" then
+		return { ok = false, message = "Mode aksi tidak valid." }
+	end
+	if
+		qty ~= nil
+		and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
+	then
+		return { ok = false, message = "Jumlah harus bilangan bulat antara 1 sampai 200." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "KitchenEatOrSell", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum mencoba lagi." }
+	end
+	if kitchenService == nil or type(kitchenService.eatOrSell) ~= "function" then
+		return { ok = false, message = "Layanan dapur belum tersedia." }
+	end
+	local ok, payload = kitchenService.eatOrSell(player, recipeId, mode, qty)
+	return unwrapOkPayload(ok, payload)
+end
+
+-- 4s. Wire Batch v6 Fase 8 remotes (Delivery, Village Hall, Playground)
+remotes.DeliveryGetJob.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "DeliveryGetJob", 0.5) then
+		return nil
+	end
+	if deliveryService == nil or type(deliveryService.getJob) ~= "function" then
+		return nil
+	end
+	return deliveryService.getJob(player.UserId)
+end
+
+remotes.DeliveryAccept.OnServerInvoke = function(player: Player, jobId: any)
+	if jobId ~= nil and (type(jobId) ~= "string" or #jobId > 48) then
+		return { ok = false, message = "ID pekerjaan antar tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "DeliveryAccept", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum menerima pekerjaan lagi." }
+	end
+	if deliveryService == nil or type(deliveryService.accept) ~= "function" then
+		return { ok = false, message = "Layanan antar barang belum tersedia." }
+	end
+	local ok, payload = deliveryService.accept(player, jobId)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.DeliveryComplete.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "DeliveryComplete", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum menyelesaikan antaran lagi." }
+	end
+	if deliveryService == nil or type(deliveryService.complete) ~= "function" then
+		return { ok = false, message = "Layanan antar barang belum tersedia." }
+	end
+	local ok, payload = deliveryService.complete(player)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.DeliveryCancel.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "DeliveryCancel", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum membatalkan antaran lagi." }
+	end
+	if deliveryService == nil or type(deliveryService.cancel) ~= "function" then
+		return { ok = false, message = "Layanan antar barang belum tersedia." }
+	end
+	local ok, payload = deliveryService.cancel(player)
+	return unwrapOkPayload(ok, payload)
+end
+
+remotes.VillageHallGetInfo.OnServerInvoke = function(player: Player)
+	if not allowBatchV4Invoke(player.UserId, "VillageHallGetInfo", 0.6) then
+		return nil
+	end
+	local scheduleHint = ""
+	if
+		schoolScheduleService ~= nil
+		and type(schoolScheduleService.getState) == "function"
+	then
+		local ok, sched = pcall(schoolScheduleService.getState)
+		if ok and type(sched) == "table" and type(sched.slotLabel) == "string" then
+			scheduleHint = if type(sched.clockText) == "string" and sched.clockText ~= ""
+				then string.format("%s (%s)", sched.slotLabel, sched.clockText)
+				else sched.slotLabel
+		end
+	end
+	local activeWeather: any = nil
+	if weatherService ~= nil and type(weatherService.getState) == "function" then
+		local ok, weather = pcall(weatherService.getState)
+		if ok then
+			activeWeather = weather
+		end
+	end
+	local totalNpcs = 0
+	if npcLifeService ~= nil and type(npcLifeService.getTotalNpcCount) == "function" then
+		local ok, count = pcall(npcLifeService.getTotalNpcCount)
+		if ok and isFiniteNumber(count) then
+			totalNpcs = count
+		end
+	end
+	local deliveryState: any = nil
+	if deliveryService ~= nil and type(deliveryService.getJob) == "function" then
+		local ok, state = pcall(deliveryService.getJob, player.UserId)
+		if ok then
+			deliveryState = state
+		end
+	end
+	return {
+		title = "Balai Dusun Cimpon",
+		scheduleHint = scheduleHint,
+		activeWeather = activeWeather,
+		totalNpcs = totalNpcs,
+		deliveryState = deliveryState,
+	}
+end
+
+remotes.PlaygroundAction.OnServerInvoke = function(
+	player: Player,
+	gameType: any,
+	timingQuality: any
+)
+	if gameType ~= nil and (type(gameType) ~= "string" or #gameType > 32) then
+		return { ok = false, message = "Jenis permainan tidak valid." }
+	end
+	if
+		timingQuality ~= nil
+		and (not isFiniteNumber(timingQuality) or timingQuality < 0 or timingQuality > 1)
+	then
+		return { ok = false, message = "Kualitas waktu harus antara 0 sampai 1." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "PlaygroundAction", 0.5) then
+		return { ok = false, message = "Tunggu sebentar sebelum bermain lagi." }
+	end
+	if
+		playgroundService == nil
+		or type(playgroundService.performAction) ~= "function"
+	then
+		return { ok = false, message = "Layanan taman bermain belum tersedia." }
+	end
+	local ok, payload = playgroundService.performAction(player, gameType, timingQuality)
+	return unwrapOkPayload(ok, payload)
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)

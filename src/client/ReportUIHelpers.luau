@@ -160,6 +160,46 @@ ReportUIHelpers.DEFAULT_EXPLORATION_BADGES = {
 		progress = 0,
 		target = 3,
 	},
+	{
+		id = "petani_cimpon",
+		title = "Petani Cimpon",
+		description = "Memanen hasil tanaman di kebun atau sawah Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 5,
+	},
+	{
+		id = "koki_bantul",
+		title = "Koki Cilik Bantul",
+		description = "Memasak jajanan khas DIY di Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
+	{
+		id = "kurir_teladan",
+		title = "Kurir Teladan",
+		description = "Mengantar paket warga di sekitar Dusun Cimpon.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
+	{
+		id = "kolektor_koperasi",
+		title = "Kolektor Koperasi",
+		description = "Mengoleksi alat tulis dari koperasi sekolah.",
+		unlocked = false,
+		progress = 0,
+		target = 5,
+	},
+	{
+		id = "atlet_taman",
+		title = "Atlet Taman",
+		description = "Bermain aktif di taman bermain dan lapangan voli.",
+		unlocked = false,
+		progress = 0,
+		target = 3,
+	},
 } :: { Types.BadgeProgress }
 
 local Colors = {

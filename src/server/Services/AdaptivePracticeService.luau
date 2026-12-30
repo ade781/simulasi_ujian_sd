@@ -128,6 +128,7 @@ local SESSION_REWARD_COINS = 10
 local SESSION_REWARD_XP = 20
 local COMPLETION_REWARD_COOLDOWN_SECONDS = 60
 local DAILY_REWARD_CAP = 10
+local MAX_KOPERASI_XP_BONUS = 0.15
 
 type RewardTracker = {
 	lastRewardAt: number,
@@ -1046,6 +1047,26 @@ local function markCompletionRewardGranted(userId: number): ()
 	tracker.rewardedToday += 1
 end
 
+local function getKoperasiXpBonus(userId: number): number
+	local koperasi = getSiblingService("KoperasiService")
+	if koperasi == nil or type(koperasi.getStudyBonus) ~= "function" then
+		return 0
+	end
+	local ok, res = pcall(koperasi.getStudyBonus, userId)
+	if not ok then
+		return 0
+	end
+	local rawXpBonus = if type(res) == "number"
+		then res
+		elseif type(res) == "table" and type(res.xpBonus) == "number"
+			then res.xpBonus
+		else 0
+	if not isFiniteNumber(rawXpBonus) then
+		return 0
+	end
+	return math.clamp(rawXpBonus, 0, MAX_KOPERASI_XP_BONUS)
+end
+
 local function grantCompletionRewards(
 	userId: number,
 	sessionId: string,
@@ -1079,9 +1100,14 @@ local function grantCompletionRewards(
 
 	local progression = getSiblingService("ProgressionService")
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local ok, res = pcall(progression.addXp, userId, SESSION_REWARD_XP, "adaptive_practice")
+		local xpToGrant = SESSION_REWARD_XP
+		local xpBonus = getKoperasiXpBonus(userId)
+		if xpBonus > 0 then
+			xpToGrant += math.floor(SESSION_REWARD_XP * xpBonus + 0.5)
+		end
+		local ok, res = pcall(progression.addXp, userId, xpToGrant, "adaptive_practice")
 		if ok and type(res) == "table" and res.ok == true then
-			xpAwarded = SESSION_REWARD_XP
+			xpAwarded = xpToGrant
 		elseif not ok then
 			warn(
 				string.format(

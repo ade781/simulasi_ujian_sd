@@ -1021,6 +1021,11 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 	local kaptenKlubUnlocked = false
 	local masterMinigameUnlocked = false
 	local wargaTeladanUnlocked = false
+	local petaniCimponUnlocked = false
+	local kokiBantulUnlocked = false
+	local kurirTeladanUnlocked = false
+	local kolektorKoperasiUnlocked = false
+	local atletTamanUnlocked = false
 	local duelWins = 0
 
 	if state ~= nil then
@@ -1048,6 +1053,11 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 		kaptenKlubUnlocked = state.activityBadges.kapten_klub == true
 		masterMinigameUnlocked = state.activityBadges.master_minigame == true
 		wargaTeladanUnlocked = state.activityBadges.warga_teladan == true
+		petaniCimponUnlocked = state.activityBadges.petani_cimpon == true
+		kokiBantulUnlocked = state.activityBadges.koki_bantul == true
+		kurirTeladanUnlocked = state.activityBadges.kurir_teladan == true
+		kolektorKoperasiUnlocked = state.activityBadges.kolektor_koperasi == true
+		atletTamanUnlocked = state.activityBadges.atlet_taman == true
 	end
 
 	if not dailyUnlocked then
@@ -1181,6 +1191,46 @@ function ReportService.getExplorationBadges(userId: number): { ExplorationBadge 
 			progress = if wargaTeladanUnlocked then 3 else 0,
 			target = 3,
 			unlocked = wargaTeladanUnlocked,
+		},
+		{
+			id = "petani_cimpon",
+			title = "Petani Cimpon",
+			description = "Memanen hasil tanaman di kebun atau sawah Dusun Cimpon.",
+			progress = if petaniCimponUnlocked then 5 else 0,
+			target = 5,
+			unlocked = petaniCimponUnlocked,
+		},
+		{
+			id = "koki_bantul",
+			title = "Koki Cilik Bantul",
+			description = "Memasak jajanan khas DIY di Dusun Cimpon.",
+			progress = if kokiBantulUnlocked then 3 else 0,
+			target = 3,
+			unlocked = kokiBantulUnlocked,
+		},
+		{
+			id = "kurir_teladan",
+			title = "Kurir Teladan",
+			description = "Mengantar paket warga di sekitar Dusun Cimpon.",
+			progress = if kurirTeladanUnlocked then 3 else 0,
+			target = 3,
+			unlocked = kurirTeladanUnlocked,
+		},
+		{
+			id = "kolektor_koperasi",
+			title = "Kolektor Koperasi",
+			description = "Mengoleksi alat tulis dari koperasi sekolah.",
+			progress = if kolektorKoperasiUnlocked then 5 else 0,
+			target = 5,
+			unlocked = kolektorKoperasiUnlocked,
+		},
+		{
+			id = "atlet_taman",
+			title = "Atlet Taman",
+			description = "Bermain aktif di taman bermain dan lapangan voli.",
+			progress = if atletTamanUnlocked then 3 else 0,
+			target = 3,
+			unlocked = atletTamanUnlocked,
 		},
 	}
 end

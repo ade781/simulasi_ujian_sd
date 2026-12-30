@@ -237,9 +237,24 @@ local fishingUI: any = nil
 local clubUI: any = nil
 local miniGameUI: any = nil
 local npcRoutineUI: any = nil
+local farmUI: any = nil
+local koperasiUI: any = nil
+local kitchenUI: any = nil
+local deliveryUI: any = nil
+local playgroundUI: any = nil
 
 local function closeV5Modals(): ()
-	for _, mod in ipairs({ fishingUI, clubUI, miniGameUI, npcRoutineUI }) do
+	for _, mod in ipairs({
+		fishingUI,
+		clubUI,
+		miniGameUI,
+		npcRoutineUI,
+		farmUI,
+		koperasiUI,
+		kitchenUI,
+		deliveryUI,
+		playgroundUI,
+	}) do
 		if type(mod) == "table" and type(mod.close) == "function" then
 			pcall(mod.close)
 		end
@@ -446,6 +461,13 @@ clubUI = loadOptionalModule("ClubUI", v4UiOptions)
 miniGameUI = loadOptionalModule("MiniGameUI", v4UiOptions)
 npcRoutineUI = loadOptionalModule("NpcRoutineUI", v4UiOptions)
 
+-- Batch v6 client modules (Phase 9)
+farmUI = loadOptionalModule("FarmUI", v4UiOptions)
+koperasiUI = loadOptionalModule("KoperasiUI", v4UiOptions)
+kitchenUI = loadOptionalModule("KitchenUI", v4UiOptions)
+deliveryUI = loadOptionalModule("DeliveryUI", v4UiOptions)
+playgroundUI = loadOptionalModule("PlaygroundUI", v4UiOptions)
+
 -- Compact mobile-friendly bottom-center quick-action bar (Batch v4)
 local function buildBatchV4HudBar(): ()
 	local playerGui = player:WaitForChild("PlayerGui")
@@ -579,20 +601,20 @@ local function buildBatchV4HudBar(): ()
 		end)
 	end
 
-	-- Slim secondary row above QuickActionBar for Batch v5 quick actions (clears CreatorCreditPill)
+	-- Slim secondary row above QuickActionBar for Batch v5/v6 quick actions
 	local v5Bar = Instance.new("Frame")
 	v5Bar.Name = "QuickActionBarV5"
 	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
 	v5Bar.Position = UDim2.new(0.5, 0, 1, -60)
-	v5Bar.Size = UDim2.fromScale(0.68, 0.048)
+	v5Bar.Size = UDim2.fromScale(0.94, 0.048)
 	v5Bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
 	v5Bar.BackgroundTransparency = 0.28
 	v5Bar.BorderSizePixel = 0
 	v5Bar.Parent = gui
 
 	local v5SizeConstraint = Instance.new("UISizeConstraint")
-	v5SizeConstraint.MinSize = Vector2.new(210, 44)
-	v5SizeConstraint.MaxSize = Vector2.new(280, 44)
+	v5SizeConstraint.MinSize = Vector2.new(300, 44)
+	v5SizeConstraint.MaxSize = Vector2.new(520, 44)
 	v5SizeConstraint.Parent = v5Bar
 
 	local v5Corner = Instance.new("UICorner")
@@ -608,15 +630,15 @@ local function buildBatchV4HudBar(): ()
 	local v5Pad = Instance.new("UIPadding")
 	v5Pad.PaddingTop = UDim.new(0.08, 0)
 	v5Pad.PaddingBottom = UDim.new(0.08, 0)
-	v5Pad.PaddingLeft = UDim.new(0.02, 0)
-	v5Pad.PaddingRight = UDim.new(0.02, 0)
+	v5Pad.PaddingLeft = UDim.new(0.012, 0)
+	v5Pad.PaddingRight = UDim.new(0.012, 0)
 	v5Pad.Parent = v5Bar
 
 	local v5Layout = Instance.new("UIListLayout")
 	v5Layout.FillDirection = Enum.FillDirection.Horizontal
 	v5Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	v5Layout.VerticalAlignment = Enum.VerticalAlignment.Center
-	v5Layout.Padding = UDim.new(0.02, 0)
+	v5Layout.Padding = UDim.new(0.01, 0)
 	v5Layout.Parent = v5Bar
 
 	local v5Actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
@@ -644,19 +666,53 @@ local function buildBatchV4HudBar(): ()
 				openOptionalModule(npcRoutineUI)
 			end,
 		},
+		{
+			name = "KebunBtn",
+			label = "Kebun",
+			color = SchoolPalette.UIv6.CropGrow,
+			onClick = function()
+				openOptionalModule(farmUI)
+			end,
+		},
+		{
+			name = "KoperasiBtn",
+			label = "Koperasi",
+			color = SchoolPalette.UIv6.KoperasiTeal,
+			onClick = function()
+				openOptionalModule(koperasiUI)
+			end,
+		},
+		{
+			name = "DapurBtn",
+			label = "Dapur",
+			color = SchoolPalette.UIv6.KitchenWarm,
+			onClick = function()
+				openOptionalModule(kitchenUI)
+			end,
+		},
+		{
+			name = "AntarBtn",
+			label = "Antar",
+			color = SchoolPalette.UIv6.DeliveryBlue,
+			onClick = function()
+				openOptionalModule(deliveryUI)
+			end,
+		},
 	}
 
 	for index, action in ipairs(v5Actions) do
 		local btn = Instance.new("TextButton")
 		btn.Name = action.name
 		btn.LayoutOrder = index
-		btn.Size = UDim2.fromScale(0.315, 1)
+		btn.Size = UDim2.fromScale(0.134, 1)
 		btn.BackgroundColor3 = action.color
 		btn.BorderSizePixel = 0
 		btn.AutoButtonColor = true
 		btn.Font = Enum.Font.GothamBold
 		btn.Text = action.label
-		btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		btn.TextColor3 = if action.color == SchoolPalette.UIv6.CropGrow
+			then SchoolPalette.UIv4.SlateText
+			else Color3.fromRGB(255, 255, 255)
 		btn.TextScaled = true
 		btn.Parent = v5Bar
 
@@ -1048,6 +1104,55 @@ ProximityPromptService.PromptTriggered:Connect(
 				AudioController.playSfx("ui_click")
 				closeCompetingModals()
 				openOptionalModule(clubUI)
+			end
+			return
+		end
+
+		if
+			prompt.Name == "SchoolGardenPrompt"
+			or prompt.Name == "BigRiceFieldPrompt"
+			or prompt.Name == "SawahPlotPrompt"
+		then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(farmUI)
+			end
+			return
+		end
+
+		if prompt.Name == "KoperasiPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(koperasiUI)
+			end
+			return
+		end
+
+		if prompt.Name == "KitchenPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(kitchenUI)
+			end
+			return
+		end
+
+		if prompt.Name == "VillageHallPrompt" or prompt.Name == "MailboxPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(deliveryUI)
+			end
+			return
+		end
+
+		if prompt.Name == "PlaygroundPrompt" then
+			if not isExamActive then
+				AudioController.playSfx("ui_click")
+				closeCompetingModals()
+				openOptionalModule(playgroundUI)
 			end
 			return
 		end

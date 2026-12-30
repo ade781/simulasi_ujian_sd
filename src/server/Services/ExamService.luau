@@ -16,6 +16,7 @@ local QUICK_5_QUESTION_COUNT = 5
 local QUICK_5_DURATION_MINUTES = 5
 local EXAM_REMOTE_COOLDOWN_SECONDS = 0.4
 local SUBMIT_NETWORK_GRACE_SECONDS = 15
+local MAX_KOPERASI_XP_BONUS = 0.15
 
 type LoadedQuestion = {
 	data: Types.ServerQuestion,
@@ -544,6 +545,36 @@ local function shuffleIndices(count: number): { number }
 	return indices
 end
 
+local function getKoperasiXpBonus(userId: number): number
+	local koperasiModule = if script.Parent ~= nil
+		then script.Parent:FindFirstChild("KoperasiService")
+		else nil
+	if koperasiModule == nil or not koperasiModule:IsA("ModuleScript") then
+		return 0
+	end
+	local okReq, koperasiService = pcall(require, koperasiModule)
+	if
+		not okReq
+		or typeof(koperasiService) ~= "table"
+		or typeof(koperasiService.getStudyBonus) ~= "function"
+	then
+		return 0
+	end
+	local okBonus, bonusRes = pcall(koperasiService.getStudyBonus, userId)
+	if not okBonus then
+		return 0
+	end
+	local rawXpBonus = if typeof(bonusRes) == "number"
+		then bonusRes
+		elseif typeof(bonusRes) == "table" and typeof(bonusRes.xpBonus) == "number"
+			then bonusRes.xpBonus
+		else 0
+	if rawXpBonus ~= rawXpBonus or math.abs(rawXpBonus) == math.huge then
+		return 0
+	end
+	return math.clamp(rawXpBonus, 0, MAX_KOPERASI_XP_BONUS)
+end
+
 local ExamService = {}
 
 function ExamService.getCatalog(gradeFilter: number?): { Types.ExamCatalogEntry }
@@ -898,6 +929,28 @@ function ExamService.submitExam(
 						tostring(recordErr)
 					)
 				)
+			else
+				local xpBonus = getKoperasiXpBonus(player.UserId)
+				if xpBonus > 0 and typeof(progressionService.addXp) == "function" then
+					local baseXp = Config.XP_LEVEL_CONFIG.examBaseXp + math.floor(score * 0.5)
+					local bonusXp = math.floor(baseXp * xpBonus + 0.5)
+					if bonusXp > 0 then
+						local okBonus, bonusErr = pcall(
+							progressionService.addXp,
+							player.UserId,
+							bonusXp,
+							"koperasi_exam_bonus"
+						)
+						if not okBonus then
+							warn(
+								string.format(
+									"[ExamService] addXp(koperasi_exam_bonus) failed: %s",
+									tostring(bonusErr)
+								)
+							)
+						end
+					end
+				end
 			end
 		elseif not okProg then
 			warn(

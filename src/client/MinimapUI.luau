@@ -164,6 +164,46 @@ local LANDMARKS: { LandmarkPin } = {
 		labelOffset = Vector2.new(6, -8),
 		labelAnchor = Vector2.new(0, 1),
 	},
+	{
+		name = "Balai Dusun",
+		x = 48.0,
+		z = 122.0,
+		color = SchoolPalette.UIv6.HallWood,
+		labelOffset = Vector2.new(0, 7),
+		labelAnchor = Vector2.new(0.5, 0),
+	},
+	{
+		name = "Taman Bermain",
+		x = 136.0,
+		z = 122.0,
+		color = SchoolPalette.UIv6.PlaygroundGreen,
+		labelOffset = Vector2.new(0, 7),
+		labelAnchor = Vector2.new(0.5, 0),
+	},
+	{
+		name = "Sawah Besar",
+		x = 150.0,
+		z = 76.0,
+		color = SchoolPalette.UIv6.CropGrow,
+		labelOffset = Vector2.new(4, -8),
+		labelAnchor = Vector2.new(1, 1),
+	},
+	{
+		name = "Kebun Sekolah",
+		x = 12.5,
+		z = 30.2,
+		color = SchoolPalette.UIv6.CropReady,
+		labelOffset = Vector2.new(7, 0),
+		labelAnchor = Vector2.new(0, 0.5),
+	},
+	{
+		name = "Koperasi",
+		x = -9.5,
+		z = 8.2,
+		color = SchoolPalette.UIv6.KoperasiTeal,
+		labelOffset = Vector2.new(-6, 7),
+		labelAnchor = Vector2.new(1, 0),
+	},
 }
 
 local screenGui: ScreenGui? = nil

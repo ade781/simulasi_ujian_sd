@@ -1142,6 +1142,75 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 	return okStatus, payload
 end
 
+function FishingService.consumeFishForRecipe(
+	userId: number,
+	speciesId: string,
+	qty: number
+): (boolean, string?)
+	local safeUserId = sanitizeUserId(userId)
+	if safeUserId == nil then
+		return false, "invalid_user"
+	end
+	if type(speciesId) ~= "string" or #speciesId == 0 or #speciesId > MAX_ROD_ID_LENGTH then
+		return false, "unknown_species"
+	end
+	local cleanSpeciesId = string.gsub(speciesId, "^%s*(.-)%s*$", "%1")
+	if #cleanSpeciesId == 0 or SPECIES_BY_ID[cleanSpeciesId] == nil then
+		return false, "unknown_species"
+	end
+	if not isFiniteNumber(qty) or qty < 1 or math.floor(qty) ~= qty then
+		return false, "invalid_qty"
+	end
+	local needed = math.floor(qty)
+
+	if inFlightSell[safeUserId] then
+		return false, "in_flight"
+	end
+
+	local dataService = getDataPersistence()
+	local updateFn: any? = nil
+	if dataService ~= nil then
+		if type(dataService.updateProfileV4) == "function" then
+			updateFn = dataService.updateProfileV4
+		elseif type(dataService.updateProfileV3) == "function" then
+			updateFn = dataService.updateProfileV3
+		end
+	end
+	if updateFn == nil then
+		return false, "service_unavailable"
+	end
+
+	local insufficient = false
+	local callOk, savedOk = pcall(
+		updateFn,
+		safeUserId,
+		function(profile: Types.ProfileV3): Types.ProfileV3
+			insufficient = false
+			local fishing = ensureFishingTable(profile)
+			local bag = fishing.fishBag
+			local rawOwned = bag[cleanSpeciesId]
+			local owned = if isFiniteNumber(rawOwned) and rawOwned > 0
+				then math.floor(rawOwned)
+				else 0
+			if owned < needed then
+				insufficient = true
+				return profile
+			end
+			local left = owned - needed
+			bag[cleanSpeciesId] = if left > 0 then left else nil
+			return profile
+		end
+	)
+
+	if not callOk or not savedOk then
+		return false, "save_failed"
+	end
+	if insufficient then
+		return false, "insufficient_fish"
+	end
+	return true, nil
+end
+
 function FishingService.stop(): ()
 	started = false
 	if removingConn ~= nil then

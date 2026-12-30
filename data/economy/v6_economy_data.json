@@ -1,0 +1,542 @@
+{
+  "schema_version": 6,
+  "farm": {
+    "plotCount": 6,
+    "waterSpeedMult": 1.35,
+    "crops": [
+      {
+        "id": "kangkung",
+        "name": "Kangkung",
+        "seedCost": 5,
+        "sellValue": 11,
+        "growSec": 20,
+        "xpValue": 8
+      },
+      {
+        "id": "bayam",
+        "name": "Bayam",
+        "seedCost": 7,
+        "sellValue": 15,
+        "growSec": 25,
+        "xpValue": 10
+      },
+      {
+        "id": "cabai",
+        "name": "Cabai Rawit",
+        "seedCost": 12,
+        "sellValue": 24,
+        "growSec": 40,
+        "xpValue": 14
+      },
+      {
+        "id": "tomat",
+        "name": "Tomat",
+        "seedCost": 10,
+        "sellValue": 21,
+        "growSec": 35,
+        "xpValue": 12
+      },
+      {
+        "id": "terong",
+        "name": "Terong Ungu",
+        "seedCost": 15,
+        "sellValue": 30,
+        "growSec": 48,
+        "xpValue": 16
+      },
+      {
+        "id": "jagung",
+        "name": "Jagung Manis",
+        "seedCost": 20,
+        "sellValue": 40,
+        "growSec": 60,
+        "xpValue": 22
+      },
+      {
+        "id": "padi",
+        "name": "Padi Bantul",
+        "seedCost": 28,
+        "sellValue": 56,
+        "growSec": 80,
+        "xpValue": 30
+      },
+      {
+        "id": "melati",
+        "name": "Melati",
+        "seedCost": 35,
+        "sellValue": 72,
+        "growSec": 95,
+        "xpValue": 36
+      }
+    ]
+  },
+  "koperasi": {
+    "maxStudyXpBonus": 0.15,
+    "items": [
+      {
+        "id": "pensil_kayu",
+        "name": "Pensil Kayu",
+        "coinPrice": 12,
+        "xpBonus": 0.01,
+        "coinBonus": 0.0,
+        "category": "tulis"
+      },
+      {
+        "id": "penghapus_pelangi",
+        "name": "Penghapus Pelangi",
+        "coinPrice": 10,
+        "xpBonus": 0.01,
+        "coinBonus": 0.0,
+        "category": "tulis"
+      },
+      {
+        "id": "penggaris_bambu",
+        "name": "Penggaris Bambu",
+        "coinPrice": 18,
+        "xpBonus": 0.01,
+        "coinBonus": 0.01,
+        "category": "ukur"
+      },
+      {
+        "id": "rautan_kucing",
+        "name": "Rautan Kucing",
+        "coinPrice": 15,
+        "xpBonus": 0.01,
+        "coinBonus": 0.0,
+        "category": "tulis"
+      },
+      {
+        "id": "pulpen_gel",
+        "name": "Pulpen Gel",
+        "coinPrice": 22,
+        "xpBonus": 0.02,
+        "coinBonus": 0.0,
+        "category": "tulis"
+      },
+      {
+        "id": "buku_gambar",
+        "name": "Buku Gambar",
+        "coinPrice": 25,
+        "xpBonus": 0.01,
+        "coinBonus": 0.01,
+        "category": "buku"
+      },
+      {
+        "id": "buku_catatan_batik",
+        "name": "Buku Catatan Batik",
+        "coinPrice": 38,
+        "xpBonus": 0.02,
+        "coinBonus": 0.01,
+        "category": "buku"
+      },
+      {
+        "id": "jangka_logam",
+        "name": "Jangka Logam",
+        "coinPrice": 35,
+        "xpBonus": 0.02,
+        "coinBonus": 0.01,
+        "category": "ukur"
+      },
+      {
+        "id": "stiker_cimpon",
+        "name": "Stiker Cimpon",
+        "coinPrice": 20,
+        "xpBonus": 0.0,
+        "coinBonus": 0.02,
+        "category": "koleksi"
+      },
+      {
+        "id": "stabilo_warna",
+        "name": "Stabilo Warna",
+        "coinPrice": 30,
+        "xpBonus": 0.02,
+        "coinBonus": 0.0,
+        "category": "tulis"
+      },
+      {
+        "id": "tempat_pensil_kain",
+        "name": "Tempat Pensil Kain",
+        "coinPrice": 45,
+        "xpBonus": 0.02,
+        "coinBonus": 0.02,
+        "category": "wadah"
+      },
+      {
+        "id": "map_ujian_rapi",
+        "name": "Map Ujian Rapi",
+        "coinPrice": 50,
+        "xpBonus": 0.02,
+        "coinBonus": 0.02,
+        "category": "wadah"
+      },
+      {
+        "id": "kamus_jawa_mini",
+        "name": "Kamus Jawa Mini",
+        "coinPrice": 65,
+        "xpBonus": 0.03,
+        "coinBonus": 0.02,
+        "category": "buku"
+      },
+      {
+        "id": "set_alat_tulis_emas",
+        "name": "Set Alat Tulis Emas",
+        "coinPrice": 120,
+        "xpBonus": 0.04,
+        "coinBonus": 0.04,
+        "category": "koleksi"
+      }
+    ]
+  },
+  "kitchen": {
+    "buffDurationSec": 60,
+    "rainWarmBonusMult": 1.2,
+    "recipes": [
+      {
+        "id": "geplak",
+        "name": "Geplak Bantul",
+        "cropIngredients": {},
+        "fishIngredients": {},
+        "baseCoinCost": 10,
+        "sellValue": 20,
+        "xpValue": 14,
+        "isWarm": false,
+        "speedBuff": 0.08
+      },
+      {
+        "id": "mie_lethek",
+        "name": "Mie Lethek",
+        "cropIngredients": {
+          "cabai": 1,
+          "tomat": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 12,
+        "sellValue": 78,
+        "xpValue": 24,
+        "isWarm": true,
+        "speedBuff": 0.12
+      },
+      {
+        "id": "thiwul",
+        "name": "Thiwul Ayu",
+        "cropIngredients": {
+          "padi": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 10,
+        "sellValue": 82,
+        "xpValue": 22,
+        "isWarm": true,
+        "speedBuff": 0.1
+      },
+      {
+        "id": "wedang_uwuh",
+        "name": "Wedang Uwuh",
+        "cropIngredients": {
+          "melati": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 8,
+        "sellValue": 98,
+        "xpValue": 28,
+        "isWarm": true,
+        "speedBuff": 0.18
+      },
+      {
+        "id": "soto_ayam",
+        "name": "Soto Ayam",
+        "cropIngredients": {
+          "kangkung": 1,
+          "cabai": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 18,
+        "sellValue": 72,
+        "xpValue": 26,
+        "isWarm": true,
+        "speedBuff": 0.15
+      },
+      {
+        "id": "nasi_pecel",
+        "name": "Nasi Pecel",
+        "cropIngredients": {
+          "padi": 1,
+          "kangkung": 1,
+          "bayam": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 10,
+        "sellValue": 120,
+        "xpValue": 32,
+        "isWarm": false,
+        "speedBuff": 0.14
+      },
+      {
+        "id": "peyek_bayam",
+        "name": "Peyek Bayam",
+        "cropIngredients": {
+          "bayam": 2
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 6,
+        "sellValue": 50,
+        "xpValue": 16,
+        "isWarm": false,
+        "speedBuff": 0.06
+      },
+      {
+        "id": "bakwan_sayur",
+        "name": "Bakwan Sayur",
+        "cropIngredients": {
+          "jagung": 1,
+          "bayam": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 8,
+        "sellValue": 82,
+        "xpValue": 22,
+        "isWarm": true,
+        "speedBuff": 0.1
+      },
+      {
+        "id": "ikan_goreng_lele",
+        "name": "Lele Goreng",
+        "cropIngredients": {
+          "cabai": 1,
+          "tomat": 1
+        },
+        "fishIngredients": {
+          "lele": 1
+        },
+        "baseCoinCost": 10,
+        "sellValue": 85,
+        "xpValue": 28,
+        "isWarm": true,
+        "speedBuff": 0.16
+      },
+      {
+        "id": "es_dawet",
+        "name": "Es Dawet",
+        "cropIngredients": {
+          "padi": 1
+        },
+        "fishIngredients": {},
+        "baseCoinCost": 12,
+        "sellValue": 86,
+        "xpValue": 24,
+        "isWarm": false,
+        "speedBuff": 0.12
+      }
+    ]
+  },
+  "delivery": {
+    "jobCooldownSec": 25,
+    "baseRewardCoins": 18,
+    "baseRewardXp": 25,
+    "comboBonusCap": 12,
+    "maxCombo": 5,
+    "minTravelSpeedMps": 12.0
+  },
+  "deliveryTemplates": [
+    {
+      "id": "del_01",
+      "category": "bekal",
+      "itemLabel": "Bekal Nasi Pecel Pagi",
+      "description": "Antarkan bekal nasi pecel hangat dari kantin sekolah untuk Pak Darmawan di teras tengah.",
+      "pickupNode": "kantin",
+      "dropoffNode": "teras_tengah",
+      "recipientName": "Pak Darmawan",
+      "recipientNpcId": "kepala_sekolah"
+    },
+    {
+      "id": "del_02",
+      "category": "bekal",
+      "itemLabel": "Rantang Mie Lethek Hangat",
+      "description": "Kirimkan rantang mie lethek dari Warung Merapi 2 untuk Pak Slamet di selatan Gang 3.",
+      "pickupNode": "j2_merapi_front",
+      "dropoffNode": "g3_south_end",
+      "recipientName": "Pak Slamet",
+      "recipientNpcId": "mandor_proyek"
+    },
+    {
+      "id": "del_03",
+      "category": "hasil_kebun",
+      "itemLabel": "Keranjang Kangkung & Bayam",
+      "description": "Bawakan sayur segar hasil panen dari rumah Gang 4 untuk Bu Sari di kantin SDN Cimpon.",
+      "pickupNode": "g4_east_end",
+      "dropoffNode": "kantin",
+      "recipientName": "Bu Sari",
+      "recipientNpcId": "ibu_kantin"
+    },
+    {
+      "id": "del_04",
+      "category": "buku",
+      "itemLabel": "Paket Buku Cerita Anak",
+      "description": "Antarkan dus buku cerita Nusantara dari gerbang sekolah ke perpustakaan untuk Bu Lestari.",
+      "pickupNode": "gerbang",
+      "dropoffNode": "perpus_depan",
+      "recipientName": "Bu Lestari",
+      "recipientNpcId": "petugas_perpus"
+    },
+    {
+      "id": "del_05",
+      "category": "surat",
+      "itemLabel": "Surat Undangan Kerja Bakti",
+      "description": "Sampaikan surat undangan gotong royong dusun dari gerbang sekolah kepada H. Ahmad di Masjid Darussalam.",
+      "pickupNode": "sd_gate_road",
+      "dropoffNode": "masjid_gate_out",
+      "recipientName": "H. Ahmad",
+      "recipientNpcId": "penjaga_masjid"
+    },
+    {
+      "id": "del_06",
+      "category": "parcel",
+      "itemLabel": "Paket Umpan & Senar Pancing",
+      "description": "Antarkan titipan perlengkapan kolam dari depan Toko Putra Cell kepada Pak Nana di Nana Pancing.",
+      "pickupNode": "j2_putra_front",
+      "dropoffNode": "j2_nana_front",
+      "recipientName": "Pak Nana",
+      "recipientNpcId": "pemilik_nana_pancing"
+    },
+    {
+      "id": "del_07",
+      "category": "bekal",
+      "itemLabel": "Kotak Geplak Bantul",
+      "description": "Bawakan oleh-oleh geplak manis khas Bantul dari Gang 3 selatan ke Rumah Messi untuk Bu Maya.",
+      "pickupNode": "g3_south_end",
+      "dropoffNode": "j2_rumah_messi",
+      "recipientName": "Bu Maya",
+      "recipientNpcId": "bu_maya"
+    },
+    {
+      "id": "del_08",
+      "category": "hasil_kebun",
+      "itemLabel": "Ikat Cabai Rawit & Tomat",
+      "description": "Antarkan hasil kebun segar dari tengah Gang 3 ke Warung Mie Ayam Merapi 2 untuk Bu Ratih.",
+      "pickupNode": "g3_mid_tengah",
+      "dropoffNode": "j2_merapi_front",
+      "recipientName": "Bu Ratih",
+      "recipientNpcId": "bu_ratih"
+    },
+    {
+      "id": "del_09",
+      "category": "buku",
+      "itemLabel": "Bundel Kamus Jawa Mini",
+      "description": "Antarkan kamus muatan lokal dari koperasi gerbang ke teras utara untuk kelas Bu Rini.",
+      "pickupNode": "gerbang",
+      "dropoffNode": "teras_utara",
+      "recipientName": "Bu Rini",
+      "recipientNpcId": "guru_kelas"
+    },
+    {
+      "id": "del_10",
+      "category": "surat",
+      "itemLabel": "Surat Jadwal Latihan Pramuka",
+      "description": "Kirimkan jadwal kegiatan akhir pekan dari sudut klub sekolah ke Bengkel Las Gang 2 untuk Kak Hendra.",
+      "pickupNode": "sudut_klub",
+      "dropoffNode": "g2_bengkel_las",
+      "recipientName": "Kak Hendra",
+      "recipientNpcId": "pembina_pramuka"
+    },
+    {
+      "id": "del_11",
+      "category": "bekal",
+      "itemLabel": "Bungkusan Thiwul Ayu",
+      "description": "Antarkan camilan thiwul hangat dari kantin ke ujung timur Jl. Samas untuk Bu Wati.",
+      "pickupNode": "kantin",
+      "dropoffNode": "j2_east_end",
+      "recipientName": "Bu Wati",
+      "recipientNpcId": "bu_wati"
+    },
+    {
+      "id": "del_12",
+      "category": "hasil_kebun",
+      "itemLabel": "Karung Kecil Padi Bantul",
+      "description": "Bawakan contoh gabah hasil panen dari lahan terbuka timur ke rumah Pak Joko di Gang 4.",
+      "pickupNode": "east_open_mid",
+      "dropoffNode": "g4_east_end",
+      "recipientName": "Pak Joko",
+      "recipientNpcId": "pak_joko"
+    },
+    {
+      "id": "del_13",
+      "category": "surat",
+      "itemLabel": "Amplop Undangan PKK Dusun",
+      "description": "Antarkan amplop rapat ibu-ibu PKK dari pertigaan Jl. Samas ke rumah Bu Endang di utara Gang 3.",
+      "pickupNode": "j2_pertigaan",
+      "dropoffNode": "g3_north_res",
+      "recipientName": "Bu Endang",
+      "recipientNpcId": "bu_endang"
+    },
+    {
+      "id": "del_14",
+      "category": "parcel",
+      "itemLabel": "Paket Rompi Tim Olahraga",
+      "description": "Kirimkan tas rompi latihan yang selesai dijahit dari Rumah Messi ke lapangan tengah untuk Pak Yoga.",
+      "pickupNode": "j2_rumah_messi",
+      "dropoffNode": "lapangan_tengah",
+      "recipientName": "Pak Yoga",
+      "recipientNpcId": "guru_olahraga"
+    },
+    {
+      "id": "del_15",
+      "category": "bekal",
+      "itemLabel": "Botol Wedang Uwuh Hangat",
+      "description": "Antarkan wedang uwuh wangi rempah dari kantin sekolah untuk Nyai Hasanah di dekat Masjid Darussalam.",
+      "pickupNode": "kantin",
+      "dropoffNode": "masjid_gate_out",
+      "recipientName": "Nyai Hasanah",
+      "recipientNpcId": "nyai_hasanah"
+    },
+    {
+      "id": "del_16",
+      "category": "hasil_kebun",
+      "itemLabel": "Bungkus Jagung Manis Segar",
+      "description": "Bawakan jagung manis hasil kebun dekat Gang Masjid ke Warung Merapi 2 untuk Pak Budi.",
+      "pickupNode": "east_open_masjid",
+      "dropoffNode": "j2_merapi_front",
+      "recipientName": "Pak Budi",
+      "recipientNpcId": "pak_budi"
+    },
+    {
+      "id": "del_17",
+      "category": "parcel",
+      "itemLabel": "Paket Tali & Sarung Tangan",
+      "description": "Antarkan perlengkapan keselamatan kerja dari Bengkel Las Gang 2 ke luar pagar proyek untuk Pak Parjo.",
+      "pickupNode": "g2_bengkel_las",
+      "dropoffNode": "j2_sati_gate_s",
+      "recipientName": "Pak Parjo",
+      "recipientNpcId": "tukang_parjo"
+    },
+    {
+      "id": "del_18",
+      "category": "buku",
+      "itemLabel": "Tumpukan Buku Gambar Lomba",
+      "description": "Kirimkan hasil cetak buku gambar dari perpustakaan sekolah ke rumah Pak Hendro di utara Gang 3.",
+      "pickupNode": "perpus_depan",
+      "dropoffNode": "g3_north_res",
+      "recipientName": "Pak Hendro",
+      "recipientNpcId": "pak_hendro"
+    },
+    {
+      "id": "del_19",
+      "category": "hasil_kebun",
+      "itemLabel": "Keranjang Melati Segar",
+      "description": "Antarkan bunga melati harum dari halaman Gang 3 ke depan mushola sekolah untuk Pak Tono.",
+      "pickupNode": "g3_mid_tengah",
+      "dropoffNode": "mushola_depan",
+      "recipientName": "Pak Tono",
+      "recipientNpcId": "penjaga_sekolah"
+    },
+    {
+      "id": "del_20",
+      "category": "surat",
+      "itemLabel": "Surat Pengumuman Turnamen Bola",
+      "description": "Sampaikan pengumuman laga persahabatan dari papan turnamen sekolah kepada Pak Antoni di Rumah Messi.",
+      "pickupNode": "papan_turnamen",
+      "dropoffNode": "j2_rumah_messi",
+      "recipientName": "Pak Antoni",
+      "recipientNpcId": "pak_antoni"
+    }
+  ]
+}

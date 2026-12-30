@@ -10,7 +10,7 @@ local VillageWaypointGraph = {}
 local STUDS_PER_METER = Config.STUDS_PER_METER
 
 -- Walkable waypoints in meters: 11 school nodes verbatim from NpcWaypointGraph.luau,
--- 3 Batch v5 school POIs, and 28 Map v6 verified village nodes (42 total).
+-- 3 Batch v5 school POIs, 28 Map v6 village nodes, and 14 Batch v6 nodes (56 total).
 local NODES_M: { [string]: Vector3 } = table.freeze({
 	-- School interior & courtyard (11 aligned verbatim with NpcWaypointGraph.luau)
 	gerbang = Vector3.new(-1.5, 0.0, -0.3),
@@ -57,6 +57,21 @@ local NODES_M: { [string]: Vector3 } = table.freeze({
 	g4_east_end = Vector3.new(20.00, 0.35, 25.10),
 	east_open_mid = Vector3.new(33.60, 0.15, 32.00),
 	east_open_masjid = Vector3.new(47.00, 0.15, 62.00),
+	-- Batch v6 expansion nodes (14)
+	samas_selatan_barat = Vector3.new(2.85, 0.38, 114.00),
+	samas_selatan_tengah = Vector3.new(48.00, 0.38, 114.00),
+	samas_selatan_timur = Vector3.new(136.00, 0.38, 114.00),
+	balai_dusun_depan = Vector3.new(48.00, 0.37, 116.50),
+	balai_dusun_papan = Vector3.new(44.00, 0.37, 120.00),
+	balai_dusun_pos = Vector3.new(52.50, 0.37, 119.50),
+	taman_gerbang = Vector3.new(136.00, 0.37, 114.50),
+	taman_voli = Vector3.new(132.00, 0.37, 122.00),
+	taman_ayunan = Vector3.new(141.50, 0.37, 122.00),
+	sawah_timur = Vector3.new(150.00, 0.40, 99.00),
+	sawah_jalan_masuk = Vector3.new(150.00, 0.30, 92.50),
+	sawah_gubuk = Vector3.new(150.00, 0.30, 76.00),
+	kebun_sekolah = Vector3.new(12.50, 0.43, 28.00),
+	jalan_koperasi = Vector3.new(-9.50, 0.0, 7.00),
 })
 
 local nodesStuds: { [string]: Vector3 } = {}
@@ -77,6 +92,7 @@ local EDGES: { [string]: { string } } = table.freeze({
 		"lapangan_selatan",
 		"papan_turnamen",
 		"sd_gate_road",
+		"jalan_koperasi",
 	}),
 	lapangan_tengah = table.freeze({
 		"gerbang",
@@ -107,23 +123,43 @@ local EDGES: { [string]: { string } } = table.freeze({
 		"teras_selatan",
 		"selasar_barat",
 	}),
-	teras_selatan = table.freeze({ "teras_tengah", "lapangan_selatan", "perpus_depan" }),
+	teras_selatan = table.freeze({
+		"teras_tengah",
+		"lapangan_selatan",
+		"perpus_depan",
+	}),
 	selasar_barat = table.freeze({ "teras_tengah", "kantin" }),
 	kantin = table.freeze({ "selasar_barat" }),
 	mushola_depan = table.freeze({ "lapangan_utara", "teras_utara", "sudut_klub" }),
 	perpus_depan = table.freeze({ "lapangan_selatan", "teras_selatan", "loker_depan" }),
-	loker_depan = table.freeze({ "lapangan_selatan", "perpus_depan" }),
+	loker_depan = table.freeze({ "lapangan_selatan", "perpus_depan", "jalan_koperasi" }),
+	kebun_sekolah = table.freeze({ "j1_gang_timur", "g4_east_end" }),
+	jalan_koperasi = table.freeze({ "loker_depan", "gerbang" }),
 	papan_turnamen = table.freeze({ "gerbang", "lapangan_tengah", "sudut_klub" }),
 	sudut_klub = table.freeze({ "lapangan_utara", "mushola_depan", "papan_turnamen" }),
 	-- Jalan Depan SDN Cimpon (J1)
 	sd_gate_road = table.freeze({ "gerbang", "j1_gang_utara", "j1_gang_timur" }),
 	j1_gang_utara = table.freeze({ "sd_gate_road", "g2_g3_junction" }),
-	j1_gang_timur = table.freeze({ "sd_gate_road", "j1_mid_south", "g4_east_end" }),
+	j1_gang_timur = table.freeze({
+		"sd_gate_road",
+		"j1_mid_south",
+		"g4_east_end",
+		"kebun_sekolah",
+	}),
 	j1_mid_south = table.freeze({ "j1_gang_timur", "j2_pertigaan", "east_open_masjid" }),
 	-- Jl. Samas Kretek (J2)
 	j2_rumah_messi = table.freeze({ "j2_pertigaan" }),
-	j2_pertigaan = table.freeze({ "j1_mid_south", "j2_rumah_messi", "j2_merapi_front" }),
-	j2_merapi_front = table.freeze({ "j2_pertigaan", "j2_gang_masjid_s" }),
+	j2_pertigaan = table.freeze({
+		"j1_mid_south",
+		"j2_rumah_messi",
+		"j2_merapi_front",
+		"samas_selatan_barat",
+	}),
+	j2_merapi_front = table.freeze({
+		"j2_pertigaan",
+		"j2_gang_masjid_s",
+		"samas_selatan_tengah",
+	}),
 	j2_gang_masjid_s = table.freeze({
 		"j2_merapi_front",
 		"j2_sati_gate_s",
@@ -133,14 +169,19 @@ local EDGES: { [string]: { string } } = table.freeze({
 	j2_antara_front = table.freeze({ "j2_sati_gate_s", "j2_nana_front" }),
 	j2_nana_front = table.freeze({ "j2_antara_front", "j2_putra_front", "fishing_spot_s" }),
 	j2_putra_front = table.freeze({ "j2_nana_front", "j2_east_end" }),
-	j2_east_end = table.freeze({ "j2_putra_front", "putra_east_mid" }),
+	j2_east_end = table.freeze({
+		"j2_putra_front",
+		"putra_east_mid",
+		"samas_selatan_timur",
+		"sawah_timur",
+	}),
 	-- Gang Masjid (G1) & Masjid Darussalam
 	gang_masjid_s = table.freeze({ "j2_gang_masjid_s", "gang_masjid_mid" }),
 	gang_masjid_mid = table.freeze({ "gang_masjid_s", "gang_masjid_n" }),
 	gang_masjid_n = table.freeze({ "gang_masjid_mid", "masjid_gate_out" }),
 	masjid_gate_out = table.freeze({ "gang_masjid_n", "east_open_masjid" }),
 	-- Fishing spots & east lane past Toko Putra Cell
-	putra_east_mid = table.freeze({ "j2_east_end", "fishing_spot_e" }),
+	putra_east_mid = table.freeze({ "j2_east_end", "fishing_spot_e", "sawah_gubuk" }),
 	fishing_spot_e = table.freeze({ "putra_east_mid" }),
 	fishing_spot_s = table.freeze({ "j2_nana_front" }),
 	-- East residential alleys (G2, G3, G4) & open field
@@ -154,9 +195,35 @@ local EDGES: { [string]: { string } } = table.freeze({
 	g3_north_res = table.freeze({ "g2_g3_junction" }),
 	g3_mid_tengah = table.freeze({ "g2_g3_junction", "g3_south_end" }),
 	g3_south_end = table.freeze({ "g3_mid_tengah", "east_open_mid" }),
-	g4_east_end = table.freeze({ "j1_gang_timur", "east_open_mid" }),
+	g4_east_end = table.freeze({ "j1_gang_timur", "east_open_mid", "kebun_sekolah" }),
 	east_open_mid = table.freeze({ "g3_south_end", "g4_east_end", "east_open_masjid" }),
 	east_open_masjid = table.freeze({ "east_open_mid", "j1_mid_south", "masjid_gate_out" }),
+	-- Batch v6: Jl. Samas selatan, Balai Dusun, Taman Bermain, Sawah Besar
+	samas_selatan_barat = table.freeze({ "j2_pertigaan", "samas_selatan_tengah" }),
+	samas_selatan_tengah = table.freeze({
+		"j2_merapi_front",
+		"samas_selatan_barat",
+		"balai_dusun_depan",
+		"samas_selatan_timur",
+	}),
+	samas_selatan_timur = table.freeze({
+		"samas_selatan_tengah",
+		"j2_east_end",
+		"taman_gerbang",
+	}),
+	balai_dusun_depan = table.freeze({
+		"samas_selatan_tengah",
+		"balai_dusun_papan",
+		"balai_dusun_pos",
+	}),
+	balai_dusun_papan = table.freeze({ "balai_dusun_depan" }),
+	balai_dusun_pos = table.freeze({ "balai_dusun_depan" }),
+	taman_gerbang = table.freeze({ "samas_selatan_timur", "taman_voli", "taman_ayunan" }),
+	taman_voli = table.freeze({ "taman_gerbang" }),
+	taman_ayunan = table.freeze({ "taman_gerbang" }),
+	sawah_timur = table.freeze({ "j2_east_end", "sawah_jalan_masuk" }),
+	sawah_jalan_masuk = table.freeze({ "sawah_timur", "sawah_gubuk" }),
+	sawah_gubuk = table.freeze({ "sawah_jalan_masuk", "putra_east_mid" }),
 })
 
 VillageWaypointGraph.NODES = NODES

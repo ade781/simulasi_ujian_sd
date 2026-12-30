@@ -423,12 +423,9 @@ local function buildTreelinePerimeter(parent: Folder): ()
 		{ x = -12, z = 113 },
 		{ x = 14, z = 114 },
 		{ x = 31, z = 116 },
-		{ x = 49, z = 113 },
 		{ x = 67, z = 115 },
 		{ x = 85, z = 114 },
 		{ x = 104, z = 116 },
-		{ x = 124, z = 114 },
-		{ x = 140, z = 116 },
 	}
 	for _, pt in ipairs(southPoints) do
 		idx += 1
@@ -436,7 +433,7 @@ local function buildTreelinePerimeter(parent: Folder): ()
 	end
 
 	-- East outer edge (strictly east of toko_putra_cell X <= 122.0 m and Jl. Samas Kretek X <= 132.0 m), opening at pertigaan (z ~= 36..41)
-	local eastZs = { -58, -42, -26, -10, 6, 22, 52, 68, 84 }
+	local eastZs = { -58, -42, -26, -10, 6, 22, 52 }
 	for i, z in ipairs(eastZs) do
 		idx += 1
 		local x = 142.0 + (i % 3) * 2.8

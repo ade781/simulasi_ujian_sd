@@ -446,6 +446,111 @@
         "center_x_m": 88.6,
         "center_z_m": 65.75
       }
+    },
+    {
+      "id": "jl_samas_timur_ext",
+      "label": "Jl. Samas Kretek (Ekstensi Timur)",
+      "category": "jalan",
+      "color": "#334155",
+      "height_m": 0.0,
+      "floor_elevation_m": 0.4,
+      "build_mode": "ground",
+      "note": "Perpanjangan Jl. Samas Kretek ke timur menuju area Hamparan Sawah Besar & Taman Bermain Dusun.",
+      "px_rect": [
+        1816.0,
+        1176.5,
+        2082.0,
+        1225.5
+      ],
+      "meters": {
+        "x_min": 132.0,
+        "z_min": 95.5,
+        "x_max": 170.0,
+        "z_max": 102.5,
+        "width_m": 38.0,
+        "depth_m": 7.0,
+        "center_x_m": 151.0,
+        "center_z_m": 99.0
+      }
+    },
+    {
+      "id": "balai_dusun_cimpon",
+      "label": "Balai Dusun Cimpon",
+      "category": "fasilitas_umum",
+      "color": "#0ea5e9",
+      "height_m": 4.2,
+      "floor_elevation_m": 0.37,
+      "build_mode": "exterior_only",
+      "facing": "N",
+      "note": "Balai pertemuan warga Dusun Cimpon di selatan Jl. Samas Kretek (Batch v6 Ekspansi).",
+      "px_rect": [
+        1165.0,
+        1320.0,
+        1291.0,
+        1404.0
+      ],
+      "meters": {
+        "x_min": 39.0,
+        "z_min": 116.0,
+        "x_max": 57.0,
+        "z_max": 128.0,
+        "width_m": 18.0,
+        "depth_m": 12.0,
+        "center_x_m": 48.0,
+        "center_z_m": 122.0
+      }
+    },
+    {
+      "id": "taman_bermain_dusun",
+      "label": "Taman Bermain Dusun",
+      "category": "taman",
+      "color": "#22c55e",
+      "height_m": 0.0,
+      "floor_elevation_m": 0.37,
+      "build_mode": "ground",
+      "note": "Area taman bermain dan lapangan voli/badminton warga di selatan Jl. Samas Kretek Timur (Batch v6 Ekspansi).",
+      "px_rect": [
+        1767.0,
+        1306.0,
+        1921.0,
+        1418.0
+      ],
+      "meters": {
+        "x_min": 125.0,
+        "z_min": 114.0,
+        "x_max": 147.0,
+        "z_max": 130.0,
+        "width_m": 22.0,
+        "depth_m": 16.0,
+        "center_x_m": 136.0,
+        "center_z_m": 122.0
+      }
+    },
+    {
+      "id": "hamparan_sawah_besar",
+      "label": "Hamparan Sawah Besar",
+      "category": "sawah",
+      "color": "#65a30d",
+      "height_m": 0.0,
+      "floor_elevation_m": 0.15,
+      "build_mode": "ground",
+      "note": "Hamparan sawah luas dan gubuk sawah di utara ekstensi timur Jl. Samas Kretek (Batch v6 Ekspansi).",
+      "px_rect": [
+        1816.0,
+        928.0,
+        2068.0,
+        1152.0
+      ],
+      "meters": {
+        "x_min": 132.0,
+        "z_min": 60.0,
+        "x_max": 168.0,
+        "z_max": 92.0,
+        "width_m": 36.0,
+        "depth_m": 32.0,
+        "center_x_m": 150.0,
+        "center_z_m": 76.0
+      }
     }
   ]
 }

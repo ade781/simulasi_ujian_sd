@@ -5349,7 +5349,7 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 	local sx2 = mt.x_min + 0.90
 	local sz1 = mt.z_min + 0.35
 	local sz2 = mt.z_max - 0.35
-	MapUtils.makeBoxM(
+	local sinkCounter = MapUtils.makeBoxM(
 		model,
 		"SinkCounter",
 		sx1,
@@ -5362,6 +5362,13 @@ local function buildDapur(parent: Folder, z: ZoneDef)
 		SchoolPalette.Materials.Ceramic,
 		true
 	)
+	local kitchenPrompt = Instance.new("ProximityPrompt")
+	kitchenPrompt.Name = "KitchenPrompt"
+	kitchenPrompt.ObjectText = "Dapur Sekolah"
+	kitchenPrompt.ActionText = "Masak Jajanan DIY"
+	kitchenPrompt.MaxActivationDistance = 10
+	kitchenPrompt.RequiresLineOfSight = false
+	kitchenPrompt.Parent = sinkCounter
 	MapUtils.makeBoxM(
 		model,
 		"SinkBasin",

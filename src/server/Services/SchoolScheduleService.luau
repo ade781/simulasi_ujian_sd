@@ -351,6 +351,21 @@ function SchoolScheduleService.getTournamentWindow(): {
 	return TOURNAMENT_WINDOW
 end
 
+local VILLAGE_ACTIVITY_HINTS: { [string]: string } = table.freeze({
+	upacara = "Pagi hari: warga & orang tua ramai mengantar siswa di gerbang sekolah.",
+	pelajaran_1 = "Suasana desa tenang: warga berkebun dan memancing di sekitar kali.",
+	istirahat = "Istirahat! Kantin, koperasi sekolah, dan warung desa sedang ramai.",
+	olahraga = "Jam olahraga: lapangan dipakai olahraga, warga bersantai di gazebo.",
+	shalat_dzuhur = "Dzuhur tiba: suasana teduh, warga beribadah dan beristirahat siang.",
+	pramuka = "Sore pulang sekolah: waktunya antar paket dan main di taman bermain.",
+})
+local DEFAULT_VILLAGE_ACTIVITY_HINT = "Suasana desa SDN Cimpon nyaman untuk menjelajah."
+
+function SchoolScheduleService.getVillageActivityHint(): string
+	local slot = SLOTS[currentSlotIndex]
+	return VILLAGE_ACTIVITY_HINTS[slot.id] or DEFAULT_VILLAGE_ACTIVITY_HINT
+end
+
 function SchoolScheduleService.onSlotChanged(callback: SlotChangedCallback): () -> ()
 	nextListenerId += 1
 	local listenerId = nextListenerId

@@ -11,6 +11,7 @@ local Types = require(Shared:WaitForChild("Types"))
 
 local PROFILE_V2_NAMESPACE = "profile_v2"
 local PROFILE_V3_SCHEMA_VERSION = 3
+local PROFILE_V4_SCHEMA_VERSION = 4
 local DEFAULT_SCHEMA_VERSION = 1
 
 local LOCK_TTL_SECONDS = 120
@@ -33,6 +34,13 @@ local MAX_CLUB_PINS = 16
 local MAX_MINI_GAMES = 16
 local MAX_NPC_AFFINITY = 48
 local MAX_NPC_AFFINITY_VALUE = 100
+local MAX_FARM_PLOTS = 6
+local MAX_CROP_BAG_ENTRIES = 16
+local MAX_CROP_BAG_QTY = 200
+local MAX_KOPERASI_OWNED = 32
+local MAX_DISH_BAG_ENTRIES = 20
+local MAX_DISH_BAG_QTY = 200
+local MAX_DELIVERY_COMBO = 5
 
 local DEFAULT_TITLE_ID = "siswa_baru"
 local DEFAULT_UNIFORM_ID = "merah_putih"
@@ -157,6 +165,55 @@ end
 
 local function isValidProfileKey(value: any): boolean
 	return type(value) == "string" and value ~= "" and #value <= MAX_PROFILE_STRING_LENGTH
+end
+
+local function sanitizeQuantityBag(
+	raw: any,
+	maxEntries: number,
+	maxQty: number
+): { [string]: number }
+	local out: { [string]: number } = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	local count = 0
+	for key, qty in pairs(raw) do
+		if count >= maxEntries then
+			break
+		end
+		if isValidProfileKey(key) then
+			out[key] = sanitizeClampedInt(qty, 0, maxQty, 0)
+			count += 1
+		end
+	end
+	return out
+end
+
+local function makeDefaultFarmPlots(): {
+	{
+		cropId: string?,
+		plantedAt: number?,
+		watered: boolean,
+		readyAt: number?,
+	}
+}
+	local plots: {
+		{
+			cropId: string?,
+			plantedAt: number?,
+			watered: boolean,
+			readyAt: number?,
+		}
+	} = {}
+	for i = 1, MAX_FARM_PLOTS do
+		plots[i] = {
+			cropId = nil,
+			plantedAt = nil,
+			watered = false,
+			readyAt = nil,
+		}
+	end
+	return plots
 end
 
 local function sanitizeStringList(raw: any, maxEntries: number): { string }
@@ -477,8 +534,8 @@ local function extractDataWithMigration(
 	if isEnvelope(raw) then
 		local data = deepClone(raw.data)
 		local version = sanitizePositiveInt(raw.schemaVersion, DEFAULT_SCHEMA_VERSION)
-		-- Upgrade v1/v2 envelopes to v3 on load so cache & DataStore share the new schema.
-		if migrateFn ~= nil and version < PROFILE_V3_SCHEMA_VERSION then
+		-- Upgrade v1/v2/v3 envelopes to v4 on load so cache & DataStore share the new schema.
+		if migrateFn ~= nil and version < PROFILE_V4_SCHEMA_VERSION then
 			local ok, migrated = pcall(migrateFn, data)
 			if ok and migrated ~= nil then
 				return migrated, inferSchemaVersion(migrated, version)
@@ -499,7 +556,7 @@ local function extractDataWithMigration(
 	if migrateFn ~= nil then
 		local ok, migrated = pcall(migrateFn, legacyData)
 		if ok and migrated ~= nil then
-			return migrated, inferSchemaVersion(migrated, PROFILE_V3_SCHEMA_VERSION)
+			return migrated, inferSchemaVersion(migrated, PROFILE_V4_SCHEMA_VERSION)
 		end
 		warn(
 			string.format(
@@ -1040,12 +1097,90 @@ function DataPersistenceService.getDefaultProfileV3(): Types.ProfileV3
 	}
 end
 
-function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
-	return DataPersistenceService.getDefaultProfileV3()
+function DataPersistenceService.getDefaultProfileV4(): Types.ProfileV4
+	return {
+		schemaVersion = PROFILE_V4_SCHEMA_VERSION,
+		xp = 0,
+		level = 1,
+		title = DEFAULT_TITLE_ID,
+		loginStreak = 0,
+		lastLoginDay = "",
+		ownedCosmetics = {
+			[DEFAULT_BAG_ID] = true,
+			[DEFAULT_SHOES_ID] = true,
+			[DEFAULT_THEME_ID] = true,
+		},
+		equippedCosmetics = {
+			bag = DEFAULT_BAG_ID,
+			shoes = DEFAULT_SHOES_ID,
+			theme = DEFAULT_THEME_ID,
+		},
+		duelWins = 0,
+		duelLosses = 0,
+		duelStreak = 0,
+		tournamentWins = 0,
+		totalTournaments = 0,
+		unlockedTitles = {
+			[DEFAULT_TITLE_ID] = true,
+		},
+		trophyIds = {},
+		lockerTheme = DEFAULT_THEME_ID,
+		lockerDecor = {},
+		uniformPresets = {},
+		storyChapter = 1,
+		completedQuests = {},
+		updatedAt = os.time(),
+		secretMissions = {},
+		fishing = {
+			rodTier = 1,
+			ownedRods = {},
+			totalCaught = 0,
+			fishBag = {},
+			bestSpeciesId = nil,
+		},
+		club = {
+			clubId = nil,
+			joinedAt = 0,
+			lastSwitchAt = 0,
+			totalPoints = 0,
+			weeklyPoints = 0,
+			weekId = "",
+			rank = "anggota",
+			unlockedPins = {},
+		},
+		miniGames = {},
+		gotongRoyong = {
+			totalActions = 0,
+			eventsCompleted = 0,
+		},
+		npcAffinity = {},
+		farm = {
+			plots = makeDefaultFarmPlots(),
+			cropBag = {},
+			totalHarvested = 0,
+		},
+		koperasi = {
+			ownedIds = {},
+			equippedId = nil,
+		},
+		kitchen = {
+			dishBag = {},
+			totalCooked = 0,
+		},
+		delivery = {
+			completedCount = 0,
+			combo = 0,
+			lastCompletedAt = 0,
+		},
+	}
 end
 
-function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV3
-	local defaults = DataPersistenceService.getDefaultProfileV3()
+function DataPersistenceService.createDefaultProfileV2(): Types.ProfileV2
+	return DataPersistenceService.getDefaultProfileV4()
+end
+
+function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV4
+	local defaults = DataPersistenceService.getDefaultProfileV4()
 	if type(raw) ~= "table" then
 		return defaults
 	end
@@ -1243,19 +1378,8 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV3
 	end
 
 	local rawFishing = if type(raw.fishing) == "table" then raw.fishing else {}
-	local fishBag: { [string]: number } = {}
-	local fishCount = 0
-	if type(rawFishing.fishBag) == "table" then
-		for speciesId, qty in pairs(rawFishing.fishBag) do
-			if fishCount >= MAX_FISH_BAG_ENTRIES then
-				break
-			end
-			if isValidProfileKey(speciesId) then
-				fishBag[speciesId] = sanitizeClampedInt(qty, 0, MAX_FISH_BAG_QTY, 0)
-				fishCount += 1
-			end
-		end
-	end
+	local fishBag =
+		sanitizeQuantityBag(rawFishing.fishBag, MAX_FISH_BAG_ENTRIES, MAX_FISH_BAG_QTY)
 	local bestSpeciesId: string? = if isValidProfileKey(rawFishing.bestSpeciesId)
 		then rawFishing.bestSpeciesId
 		else nil
@@ -1301,8 +1425,34 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV3
 		end
 	end
 
+	local rawFarm = if type(raw.farm) == "table" then raw.farm else {}
+	local rawPlots = if type(rawFarm.plots) == "table" then rawFarm.plots else {}
+	local farmPlots = makeDefaultFarmPlots()
+	for i = 1, MAX_FARM_PLOTS do
+		local rawPlot = rawPlots[i]
+		if type(rawPlot) == "table" then
+			farmPlots[i] = {
+				cropId = if isValidProfileKey(rawPlot.cropId) then rawPlot.cropId else nil,
+				plantedAt = sanitizeOptionalNonNegativeInt(rawPlot.plantedAt),
+				watered = rawPlot.watered == true,
+				readyAt = sanitizeOptionalNonNegativeInt(rawPlot.readyAt),
+			}
+		end
+	end
+	local cropBag = sanitizeQuantityBag(rawFarm.cropBag, MAX_CROP_BAG_ENTRIES, MAX_CROP_BAG_QTY)
+
+	local rawKoperasi = if type(raw.koperasi) == "table" then raw.koperasi else {}
+	local koperasiEquippedId: string? = if isValidProfileKey(rawKoperasi.equippedId)
+		then rawKoperasi.equippedId
+		else nil
+
+	local rawKitchen = if type(raw.kitchen) == "table" then raw.kitchen else {}
+	local dishBag = sanitizeQuantityBag(rawKitchen.dishBag, MAX_DISH_BAG_ENTRIES, MAX_DISH_BAG_QTY)
+
+	local rawDelivery = if type(raw.delivery) == "table" then raw.delivery else {}
+
 	return {
-		schemaVersion = PROFILE_V3_SCHEMA_VERSION,
+		schemaVersion = PROFILE_V4_SCHEMA_VERSION,
 		xp = sanitizeNonNegativeInt(raw.xp, 0),
 		level = level,
 		title = title,
@@ -1347,13 +1497,31 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV3
 			eventsCompleted = sanitizeNonNegativeInt(rawGotong.eventsCompleted, 0),
 		},
 		npcAffinity = npcAffinity,
+		farm = {
+			plots = farmPlots,
+			cropBag = cropBag,
+			totalHarvested = sanitizeNonNegativeInt(rawFarm.totalHarvested, 0),
+		},
+		koperasi = {
+			ownedIds = sanitizeStringList(rawKoperasi.ownedIds, MAX_KOPERASI_OWNED),
+			equippedId = koperasiEquippedId,
+		},
+		kitchen = {
+			dishBag = dishBag,
+			totalCooked = sanitizeNonNegativeInt(rawKitchen.totalCooked, 0),
+		},
+		delivery = {
+			completedCount = sanitizeNonNegativeInt(rawDelivery.completedCount, 0),
+			combo = sanitizeClampedInt(rawDelivery.combo, 0, MAX_DELIVERY_COMBO, 0),
+			lastCompletedAt = sanitizeNonNegativeInt(rawDelivery.lastCompletedAt, 0),
+		},
 	}
 end
 
 local function updateProfileRecord(
 	userId: number,
-	transformFn: (Types.ProfileV3) -> any
-): (boolean, Types.ProfileV3)
+	transformFn: (Types.ProfileV4) -> any
+): (boolean, Types.ProfileV4)
 	local ok, updated = DataPersistenceService.update(
 		PROFILE_V2_NAMESPACE,
 		userId,
@@ -1373,7 +1541,7 @@ function DataPersistenceService.getProfileV2(userId: number): Types.ProfileV2
 		PROFILE_V2_NAMESPACE,
 		userId,
 		function()
-			return DataPersistenceService.getDefaultProfileV3()
+			return DataPersistenceService.getDefaultProfileV4()
 		end,
 		function(legacy: any)
 			return DataPersistenceService.sanitizeProfileV2(legacy)
@@ -1386,7 +1554,7 @@ function DataPersistenceService.updateProfileV2(
 	userId: number,
 	transformFn: (Types.ProfileV2) -> Types.ProfileV2
 ): (boolean, Types.ProfileV2)
-	return updateProfileRecord(userId, function(draft: Types.ProfileV3)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV4)
 		return transformFn(draft)
 	end)
 end
@@ -1395,6 +1563,15 @@ function DataPersistenceService.updateProfileV3(
 	userId: number,
 	transformFn: (Types.ProfileV3) -> Types.ProfileV3
 ): (boolean, Types.ProfileV3)
+	return updateProfileRecord(userId, function(draft: Types.ProfileV4)
+		return transformFn(draft)
+	end)
+end
+
+function DataPersistenceService.updateProfileV4(
+	userId: number,
+	transformFn: (Types.ProfileV4) -> Types.ProfileV4
+): (boolean, Types.ProfileV4)
 	return updateProfileRecord(userId, transformFn)
 end
 

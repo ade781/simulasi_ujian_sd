@@ -218,6 +218,26 @@ local UIv5 = table.freeze({
 	TextMuted = Color3.fromRGB(148, 163, 184),
 })
 
+local UIv6 = table.freeze({
+	SoilDry = Color3.fromRGB(146, 108, 72),
+	SoilWet = Color3.fromRGB(78, 52, 34),
+	CropReady = Color3.fromRGB(234, 179, 8),
+	CropGrow = Color3.fromRGB(74, 194, 78),
+	KoperasiTeal = Color3.fromRGB(15, 118, 110),
+	KoperasiGold = Color3.fromRGB(217, 155, 18),
+	KoperasiBg = Color3.fromRGB(240, 253, 250),
+	KitchenWarm = Color3.fromRGB(234, 88, 12),
+	KitchenSpice = Color3.fromRGB(185, 28, 28),
+	KitchenCream = Color3.fromRGB(255, 247, 237),
+	RainBonusGold = Color3.fromRGB(250, 204, 21),
+	DeliveryBlue = Color3.fromRGB(37, 99, 235),
+	DeliveryUrgent = Color3.fromRGB(220, 38, 38),
+	PlaygroundGreen = Color3.fromRGB(34, 197, 94),
+	HallWood = Color3.fromRGB(120, 72, 38),
+	HallRoof = Color3.fromRGB(154, 68, 46),
+	HallCream = Color3.fromRGB(250, 243, 224),
+})
+
 export type SurfaceStyle = {
 	color: Color3,
 	material: Enum.Material,
@@ -271,6 +291,7 @@ local SchoolPalette = {
 	Activities = Activities,
 	UIv4 = UIv4,
 	UIv5 = UIv5,
+	UIv6 = UIv6,
 	Materials = Materials,
 	applyStyle = applyStyle,
 	makeStyle = makeStyle,

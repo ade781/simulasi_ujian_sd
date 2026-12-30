@@ -396,3 +396,43 @@ Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playte
 - [ ] **Pojok Klub Sekolah (`ClubCornerBuilder`)**: cek **14** parts di `(-1.48, 0.0, -15.70)` m, gabung salah satu dari **4** klub, verifikasi `OrderedDataStore` `CLUB_YYYY_WXX`, jenjang `anggota`/`pengurus`/`kapten`, serta lencana `kapten_klub`.
 - [ ] **4 Mini-Game Edukasi**: mainkan `aksara_jawa`, `math_sprint`, `ipas_chain`, dan `bind_spell` (**64** soal kurasi), cek perhitungan combo, batas harian (*daily cap*), dan lencana `master_minigame`.
 - [ ] **Verifikasi Regresi & Layanan**: pastikan `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** pembelian Robux live, **0** panggilan `MemoryStoreService`/`MessagingService`, dan Output Studio bebas error merah.
+
+---
+
+## 11. Batch v6 — Ekspansi Peta, Ekonomi & Kehidupan Dusun
+
+Bagian ini melengkapi checklist rilis untuk pembaruan **Batch v6**.
+
+### 11.1 Ringkasan Metrik Terverifikasi & Status Layanan
+
+- **Kode & Remotes:** **120** file `.luau` `--!strict` ber-LF di `src/` (`client=31`, `server=84`, `shared=5`; **108.292** baris); **86** total remotes di `src/shared/Remotes.luau` (**68** v1–v5 [20 v1–v3 + 28 v4 + 20 v5] + **18** v6 [17 RF C→S + 1 RE S→C `DeliveryUpdated`]); `default.project.json` memetakan `EconomyV6Data` (`data/economy/v6_economy_data.json`).
+- **Peta, Waypoint & Batas Ekspansi:** `EXPANSION_BOUNDS_M` **`x = -55..178 m`**, **`z = -75..156 m`**; `VillageWaypointGraph` **56** simpul (11 sekolah + 3 POI v5 + 28 desa + 14 ekspansi Batch v6).
+- **Landmark & Jalan Baru (`ExpansionRoadsV6.luau`):**
+  - **3 landmark baru:** **Balai Dusun Cimpon** (`VillageHallBuilder`, `(48.0, 0.37, 122.0)` m, `18×12` m), **Taman Bermain & Voli** (`PlaygroundBuilder`, `(136.0, 0.37, 122.0)` m, `22×16` m), **Sawah Besar Dusun Cimpon** (`BigRiceFieldBuilder`, `(150.0, 0.15, 76.0)` m, `36×32` m).
+  - **Fasilitas tambahan:** **Kebun Sekolah Cimpon** (`SchoolGardenBuilder`, `(12.5, 0.0, 26.0)` m, `6×4` m) dan **Koperasi SDN Cimpon** (`KoperasiBoothBuilder`, `(-2.2, 0.0, 8.2)` m, `2.4×1.4` m).
+  - **5 ruas jalan penghubung:** perpanjangan timur `Jl. Samas Kretek` (`x=132..170, z=95.5..102.5`), akses selatan Balai Dusun (`x=44.5..51.5, z=102.5..116`), akses selatan Taman Bermain & Voli (`x=132.5..139.5, z=102.5..114`), setapak timur Sawah Besar (`(124, 77.5) → (132, 77.5)`), dan jalur utara Sawah Besar (`(150, 95.5) → (150, 92)`).
+- **5 Layanan Baru (100% Koin In-Game):**
+  - `FarmService`: **8** tanaman (`kangkung` s.d. `melati`), 6 petak, bonus siram `1.35×`.
+  - `KoperasiService`: **14** item Koin, batas bonus XP belajar `≤ 15%` (`maxStudyXpBonus = 0.15`).
+  - `KitchenService`: **10** resep DIY (`geplak` s.d. `es_dawet`), bonus hangat saat hujan `1.2×`, durasi buff 60 detik.
+  - `DeliveryService`: **20** template misi antar (`data/economy/v6_economy_data.json` + 8 fallback tertanam), validasi anti-teleport (`minTravelSpeedMps = 12.0 m/s`).
+  - `PlaygroundService`: 2 aktivitas (`voli_rally` + `ayunan_santai`).
+- **21 Lencana (`ReportUIHelpers`):** **+5** lencana baru Batch v6 (`petani_cimpon`, `koki_bantul`, `kurir_teladan`, `kolektor_koperasi`, `atlet_taman`).
+- **Status Layanan & WIP:** `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`** (`Config.TOKO_SATI_UNDER_CONSTRUCTION = true`); **0** Robux live; **0** panggilan `MemoryStoreService`/`MessagingService`.
+
+### 11.2 CLI Quality Gates (Wajib Dijalankan di VPS Linux / CI)
+
+> [!NOTE]
+> `stylua`, `selene`, `rojo`, dan Python 3.7+ tidak terpasang di host Windows ini (stub Microsoft Store), sehingga seluruh gerbang CLI tetap menjadi **VPS/CI gates** sebelum rilis final (lihat perintah lengkap pada Bagian 10.2).
+
+### 11.3 Playtest Manual Roblox Studio Windows (Batch v6)
+
+Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playtest berjalan di Roblox Studio:
+
+- [ ] **Landmark & Jalan Baru**: cek visual/collision **Balai Dusun Cimpon**, **Taman Bermain & Voli**, **Sawah Besar**, **Kebun Sekolah**, **Koperasi SDN Cimpon**, dan 5 ruas jalan `ExpansionRoadsV6` (tanpa celah, *z-fighting*, atau part melayang); verifikasi batas `EXPANSION_BOUNDS_M` di `MinimapUI`.
+- [ ] **Bertani (`FarmService`)**: tanam, siram (`1.35×`), panen, dan jual minimal 1 dari **8** tanaman di Kebun Sekolah / Sawah Besar; cek progres lencana `petani_cimpon`.
+- [ ] **Koperasi (`KoperasiService`)**: beli dan pasang item dari **14** item Koin di **Koperasi SDN Cimpon**; pastikan bonus XP belajar tidak melewati `15%` dan lencana `kolektor_koperasi` tercatat.
+- [ ] **Dapur DIY (`KitchenService`)**: masak resep dari **10** resep DIY, uji makan/jual serta bonus hangat `1.2×` saat hujan; cek lencana `koki_bantul`.
+- [ ] **Kurir Dusun (`DeliveryService`)**: ambil, antar, dan selesaikan misi dari **20** template; pastikan validasi anti-teleport (`12.0 m/s`) menolak penyelesaian instan, event `DeliveryUpdated` sinkron, dan lencana `kurir_teladan` tercatat.
+- [ ] **Taman Bermain (`PlaygroundService`)**: uji `voli_rally` dan `ayunan_santai` di **Taman Bermain & Voli**; cek lencana `atlet_taman`.
+- [ ] **Regresi & Keamanan**: pastikan `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** pembelian Robux live, **0** `MemoryStoreService`/`MessagingService`, **56** simpul `VillageWaypointGraph` tanpa NPC tersangkut, dan Output Studio bebas error merah.

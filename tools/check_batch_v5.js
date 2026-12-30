@@ -560,8 +560,8 @@ if (reportCode === null) {
   const badgeBlock = extractTableBlock(reportCode, 'DEFAULT_EXPLORATION_BADGES');
   const matches = badgeBlock ? badgeBlock.match(/\bid\s*=\s*"[^"]+"/g) : null;
   badgeCount = matches ? matches.length : 0;
-  if (badgeCount !== 16) {
-    safetyErrors.push(`ReportUIHelpers.luau expected 16 badges in DEFAULT_EXPLORATION_BADGES, got ${badgeCount}`);
+  if (badgeCount < 16) {
+    safetyErrors.push(`ReportUIHelpers.luau expected >= 16 badges in DEFAULT_EXPLORATION_BADGES, got ${badgeCount}`);
   }
 }
 

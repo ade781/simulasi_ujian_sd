@@ -87,6 +87,29 @@ local NAMES = table.freeze({
 	MiniGameStart = "MiniGameStart",
 	MiniGameSubmit = "MiniGameSubmit",
 	MiniGameGetStats = "MiniGameGetStats",
+	-- Batch v6: Farm (RF C->S)
+	FarmGetState = "FarmGetState",
+	FarmPlant = "FarmPlant",
+	FarmWater = "FarmWater",
+	FarmHarvest = "FarmHarvest",
+	FarmSell = "FarmSell",
+	-- Batch v6: Koperasi (RF C->S)
+	KoperasiGetCatalog = "KoperasiGetCatalog",
+	KoperasiBuy = "KoperasiBuy",
+	KoperasiEquip = "KoperasiEquip",
+	-- Batch v6: Kitchen (RF C->S)
+	KitchenGetRecipes = "KitchenGetRecipes",
+	KitchenCook = "KitchenCook",
+	KitchenEatOrSell = "KitchenEatOrSell",
+	-- Batch v6: Delivery (RF C->S, DeliveryUpdated RE S->C)
+	DeliveryGetJob = "DeliveryGetJob",
+	DeliveryAccept = "DeliveryAccept",
+	DeliveryComplete = "DeliveryComplete",
+	DeliveryCancel = "DeliveryCancel",
+	DeliveryUpdated = "DeliveryUpdated",
+	-- Batch v6: Village Hall & Playground (RF C->S)
+	VillageHallGetInfo = "VillageHallGetInfo",
+	PlaygroundAction = "PlaygroundAction",
 })
 
 export type RemoteSet = {
@@ -170,6 +193,29 @@ export type RemoteSet = {
 	MiniGameStart: RemoteFunction,
 	MiniGameSubmit: RemoteFunction,
 	MiniGameGetStats: RemoteFunction,
+	-- Farm (Batch v6)
+	FarmGetState: RemoteFunction,
+	FarmPlant: RemoteFunction,
+	FarmWater: RemoteFunction,
+	FarmHarvest: RemoteFunction,
+	FarmSell: RemoteFunction,
+	-- Koperasi (Batch v6)
+	KoperasiGetCatalog: RemoteFunction,
+	KoperasiBuy: RemoteFunction,
+	KoperasiEquip: RemoteFunction,
+	-- Kitchen (Batch v6)
+	KitchenGetRecipes: RemoteFunction,
+	KitchenCook: RemoteFunction,
+	KitchenEatOrSell: RemoteFunction,
+	-- Delivery (Batch v6)
+	DeliveryGetJob: RemoteFunction,
+	DeliveryAccept: RemoteFunction,
+	DeliveryComplete: RemoteFunction,
+	DeliveryCancel: RemoteFunction,
+	DeliveryUpdated: RemoteEvent,
+	-- Village Hall & Playground (Batch v6)
+	VillageHallGetInfo: RemoteFunction,
+	PlaygroundAction: RemoteFunction,
 }
 
 local function ensureFolder(): Folder
@@ -310,6 +356,29 @@ local function ensureAll(): RemoteSet
 		MiniGameStart = ensureRemoteFunction(folder, NAMES.MiniGameStart),
 		MiniGameSubmit = ensureRemoteFunction(folder, NAMES.MiniGameSubmit),
 		MiniGameGetStats = ensureRemoteFunction(folder, NAMES.MiniGameGetStats),
+		-- Farm (Batch v6)
+		FarmGetState = ensureRemoteFunction(folder, NAMES.FarmGetState),
+		FarmPlant = ensureRemoteFunction(folder, NAMES.FarmPlant),
+		FarmWater = ensureRemoteFunction(folder, NAMES.FarmWater),
+		FarmHarvest = ensureRemoteFunction(folder, NAMES.FarmHarvest),
+		FarmSell = ensureRemoteFunction(folder, NAMES.FarmSell),
+		-- Koperasi (Batch v6)
+		KoperasiGetCatalog = ensureRemoteFunction(folder, NAMES.KoperasiGetCatalog),
+		KoperasiBuy = ensureRemoteFunction(folder, NAMES.KoperasiBuy),
+		KoperasiEquip = ensureRemoteFunction(folder, NAMES.KoperasiEquip),
+		-- Kitchen (Batch v6)
+		KitchenGetRecipes = ensureRemoteFunction(folder, NAMES.KitchenGetRecipes),
+		KitchenCook = ensureRemoteFunction(folder, NAMES.KitchenCook),
+		KitchenEatOrSell = ensureRemoteFunction(folder, NAMES.KitchenEatOrSell),
+		-- Delivery (Batch v6)
+		DeliveryGetJob = ensureRemoteFunction(folder, NAMES.DeliveryGetJob),
+		DeliveryAccept = ensureRemoteFunction(folder, NAMES.DeliveryAccept),
+		DeliveryComplete = ensureRemoteFunction(folder, NAMES.DeliveryComplete),
+		DeliveryCancel = ensureRemoteFunction(folder, NAMES.DeliveryCancel),
+		DeliveryUpdated = ensureRemoteEvent(folder, NAMES.DeliveryUpdated),
+		-- Village Hall & Playground (Batch v6)
+		VillageHallGetInfo = ensureRemoteFunction(folder, NAMES.VillageHallGetInfo),
+		PlaygroundAction = ensureRemoteFunction(folder, NAMES.PlaygroundAction),
 	}
 end
 
@@ -430,6 +499,29 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		MiniGameStart = waitForRemoteFunction(folderInst, NAMES.MiniGameStart, timeout),
 		MiniGameSubmit = waitForRemoteFunction(folderInst, NAMES.MiniGameSubmit, timeout),
 		MiniGameGetStats = waitForRemoteFunction(folderInst, NAMES.MiniGameGetStats, timeout),
+		-- Farm (Batch v6)
+		FarmGetState = waitForRemoteFunction(folderInst, NAMES.FarmGetState, timeout),
+		FarmPlant = waitForRemoteFunction(folderInst, NAMES.FarmPlant, timeout),
+		FarmWater = waitForRemoteFunction(folderInst, NAMES.FarmWater, timeout),
+		FarmHarvest = waitForRemoteFunction(folderInst, NAMES.FarmHarvest, timeout),
+		FarmSell = waitForRemoteFunction(folderInst, NAMES.FarmSell, timeout),
+		-- Koperasi (Batch v6)
+		KoperasiGetCatalog = waitForRemoteFunction(folderInst, NAMES.KoperasiGetCatalog, timeout),
+		KoperasiBuy = waitForRemoteFunction(folderInst, NAMES.KoperasiBuy, timeout),
+		KoperasiEquip = waitForRemoteFunction(folderInst, NAMES.KoperasiEquip, timeout),
+		-- Kitchen (Batch v6)
+		KitchenGetRecipes = waitForRemoteFunction(folderInst, NAMES.KitchenGetRecipes, timeout),
+		KitchenCook = waitForRemoteFunction(folderInst, NAMES.KitchenCook, timeout),
+		KitchenEatOrSell = waitForRemoteFunction(folderInst, NAMES.KitchenEatOrSell, timeout),
+		-- Delivery (Batch v6)
+		DeliveryGetJob = waitForRemoteFunction(folderInst, NAMES.DeliveryGetJob, timeout),
+		DeliveryAccept = waitForRemoteFunction(folderInst, NAMES.DeliveryAccept, timeout),
+		DeliveryComplete = waitForRemoteFunction(folderInst, NAMES.DeliveryComplete, timeout),
+		DeliveryCancel = waitForRemoteFunction(folderInst, NAMES.DeliveryCancel, timeout),
+		DeliveryUpdated = waitForRemoteEvent(folderInst, NAMES.DeliveryUpdated, timeout),
+		-- Village Hall & Playground (Batch v6)
+		VillageHallGetInfo = waitForRemoteFunction(folderInst, NAMES.VillageHallGetInfo, timeout),
+		PlaygroundAction = waitForRemoteFunction(folderInst, NAMES.PlaygroundAction, timeout),
 	}
 end
 

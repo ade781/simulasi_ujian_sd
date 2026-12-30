@@ -66,7 +66,7 @@
 | `rumah_messi` | **Rumah messi & Sudut Barat** | `X=-31.0..-5.0, Z=76.5..93.5` | `S` | Sudut NW pertigaan `J1 × J2` |
 | `sawah_selatan_sd` | Sawah Selatan SD | `X=-42.0..-0.2, Z=29.5..76.0` | — | **0 bangunan rumah** |
 | `lahan_kosong_timur` | Lahan Kosong & Pohon Timur | `X=5.5..46.0, Z=29.0..74.0` | — | Rumput, pisang, kelapa, semak (**0 rumah**) |
-| `sawah_kecil_nana` | Sawah Kecil NW Nana Pancing | `X=80.5..94.0, Z=56.0..75.5` | — | Bedengan hijau N–S |
+| `sawah_kecil_nana` | Sawah Kecil NW Nana Pancing | `X=83.2..94.0, Z=56.0..75.5` | — | Bedengan hijau N–S |
 
 ---
 
@@ -83,3 +83,19 @@
 - Seluruh kompleks inti **`SDN Cimpon`** (`SchoolBuildings`, `CourtyardAndGate`, `Interiors`, `Props`, `Vehicles`)
 - **`Sawah Barat`** (`X < -28.2 m`)
 - **`Suro garage`**, **`Bengkel LAS`**, `seberang_rumah_1`, `seberang_rumah_2`, `seberang_kanopi_galvalum`, `NeighborhoodNorth` (`Z < -42 m`), serta klaster padat utara `EastR2_N2..M4`, `EastR3_M1..M2`.
+
+---
+
+## 5. Batch v6 Ekspansi
+
+| Item | ID / Label | Koordinat Meter `(X, Z)` | Pusat `(m)` | Elevasi / Catatan |
+| :--- | :--- | :--- | :--- | :--- |
+| Batas Ekspansi | `EXPANSION_BOUNDS_M` | `X=-55..178, Z=-75..156` | — | Batas area ekspansi Batch v6 |
+| Jalan Ekstensi | `jl_samas_timur_ext` | `X=132.0..170.0, Z=95.5..102.5` | `(151.0, 99.0)` | `+0.40 m` — lanjutan timur `Jl. Samas Kretek` |
+| Balai Dusun | `balai_dusun_cimpon` (`Balai Dusun Cimpon`) | `X=39.0..57.0, Z=116.0..128.0` | `(48.0, 122.0)` | `+0.37 m` — selatan `Jl. Samas Kretek` |
+| Taman & Lapangan | `taman_bermain_dusun` (`Taman Bermain & Voli/Badminton`) | `X=125.0..147.0, Z=114.0..130.0` | `(136.0, 122.0)` | `+0.37 m` — area bermain, voli & badminton |
+| Sawah Besar | `hamparan_sawah_besar` (`Hamparan Sawah Besar & Gubuk`) | `X=132.0..168.0, Z=60.0..92.0` | `(150.0, 76.0)` | `+0.15 m` — hamparan sawah & gubuk |
+| Titik Mancing | `FishingSpot` | — | `(98.0, 106.5)` | Sisi selatan `Jl. Samas Kretek` |
+| Sudut Klub | `ClubCorner` | — | `(-1.48, -15.70)` | Area dalam/sekitar kompleks sekolah |
+
+> Catatan: **`Toko Mbak Sati`** tetap dalam status **`UNDER CONSTRUCTION`** (pagar seng proyek & kolom fondasi, tidak diubah pada Batch v6 Ekspansi).

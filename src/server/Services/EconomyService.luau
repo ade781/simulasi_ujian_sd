@@ -514,6 +514,22 @@ function EconomyService.getProfile(userId: number): Types.EconomyProfile
 	return cloneProfile(ensureProfile(safeUserId))
 end
 
+function EconomyService.getV6EconomyStats(userId: number): { coins: number, stars: number }
+	local safeUserId = sanitizeUserId(userId)
+	if safeUserId == nil then
+		return {
+			coins = 0,
+			stars = 0,
+		}
+	end
+
+	local profile = ensureProfile(safeUserId)
+	return {
+		coins = profile.coins,
+		stars = profile.disciplineStars,
+	}
+end
+
 function EconomyService.awardActivity(
 	userId: number,
 	activityId: string,

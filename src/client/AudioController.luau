@@ -37,6 +37,12 @@ local KEY_ALIASES: { [string]: string } = {
 	secret_found = "submit_success",
 	club_join = "bell_start",
 	minigame_combo = "pencil_tick",
+	plant_seed = "ui_click",
+	water_splash = "pencil_tick",
+	harvest_pop = "submit_success",
+	cook_sizzle = "pencil_tick",
+	bell_bike = "bell_start",
+	delivery_done = "submit_success",
 }
 
 local LEGACY_FALLBACK_KEYS: { [string]: string } = {
@@ -98,6 +104,12 @@ local SFX_VOLUMES: { [string]: number } = {
 	secret_found = 0.75,
 	club_join = 0.65,
 	minigame_combo = 0.55,
+	plant_seed = 0.50,
+	water_splash = 0.50,
+	harvest_pop = 0.65,
+	cook_sizzle = 0.45,
+	bell_bike = 0.60,
+	delivery_done = 0.75,
 }
 
 local SFX_KEYS: { string } = {

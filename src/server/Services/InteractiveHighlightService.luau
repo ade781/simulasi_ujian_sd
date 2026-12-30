@@ -38,6 +38,22 @@ local KNOWN_NPC_NAMES: { [string]: boolean } = table.freeze({
 	Petugas_Perpus = true,
 	Guru_Kelas = true,
 	Penjaga_Sekolah = true,
+	Pak_Kartono = true,
+	Pak_Gunawan = true,
+	Kak_Danu = true,
+	Bu_Yanti = true,
+	Mas_Raka = true,
+})
+
+local INTERACTIVE_PROMPT_NAMES: { [string]: boolean } = table.freeze({
+	VillageHallPrompt = true,
+	MailboxPrompt = true,
+	PlaygroundPrompt = true,
+	BigRiceFieldPrompt = true,
+	SawahPlotPrompt = true,
+	SchoolGardenPrompt = true,
+	KoperasiPrompt = true,
+	KitchenPrompt = true,
 })
 
 local MODEL_NAME_TO_DIALOG_NPC_ID: { [string]: string } = table.freeze({
@@ -52,6 +68,11 @@ local MODEL_NAME_TO_DIALOG_NPC_ID: { [string]: string } = table.freeze({
 	Petugas_Perpus = "petugas_perpus",
 	Guru_Kelas = "guru_kelas",
 	Penjaga_Sekolah = "penjaga_sekolah",
+	Pak_Kartono = "petani_senior",
+	Pak_Gunawan = "kades_gunawan",
+	Kak_Danu = "pelatih_voli",
+	Bu_Yanti = "penjaga_koperasi",
+	Mas_Raka = "wartawan_raka",
 })
 
 export type TaggedCount = {
@@ -238,6 +259,27 @@ function InteractiveHighlightService.getHighlightPoolConfig(): HighlightPoolConf
 	}
 end
 
+local function resolvePromptTagTarget(prompt: ProximityPrompt, root: Instance): Instance?
+	local parent = prompt.Parent
+	if not parent or (not parent:IsA("BasePart") and not parent:IsA("Model")) then
+		return nil
+	end
+	if CollectionService:HasTag(parent, TAG_INTERACTIVE) then
+		return parent
+	end
+	local container = parent.Parent
+	if
+		parent:IsA("BasePart")
+		and container
+		and container:IsA("Model")
+		and container ~= Workspace
+		and container ~= root
+	then
+		return container
+	end
+	return parent
+end
+
 function InteractiveHighlightService.start(mapRoot: Instance?): ()
 	local root = if mapRoot then mapRoot else Workspace
 	local descendants = root:GetDescendants()
@@ -255,6 +297,11 @@ function InteractiveHighlightService.start(mapRoot: Instance?): ()
 				if isNonEmptyString(landmarkInfo) then
 					InteractiveHighlightService.tagObject(desc, "landmark", nil, COLOR_INDIGO)
 				end
+			end
+		elseif desc:IsA("ProximityPrompt") and INTERACTIVE_PROMPT_NAMES[desc.Name] then
+			local target = resolvePromptTagTarget(desc, root)
+			if target and not CollectionService:HasTag(target, TAG_INTERACTIVE) then
+				InteractiveHighlightService.tagObject(target, "landmark", nil, COLOR_INDIGO)
 			end
 		end
 	end

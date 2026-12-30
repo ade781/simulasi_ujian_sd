@@ -21,10 +21,15 @@ type QuestServiceLike = {
 	) -> number,
 }
 
+type NpcMemoryServiceLike = {
+	getDiscount: (userId: number, shopId: string) -> number,
+}
+
 local BITE_DEBOUNCE_SECONDS = 0.7
 local MAX_BITES = 3
 local BOOST_WALK_SPEED_DELTA = 2
 local BOOST_DURATION_SECONDS = 20
+local MAX_DISCOUNT_RATE = 0.15
 
 local MENU_BY_ID: { [string]: Config.CanteenItemDef } = {}
 for _, item in ipairs(Config.CANTEEN_MENU) do
@@ -37,6 +42,7 @@ local started = false
 local playerRemovingConn: RBXScriptConnection? = nil
 local activeBoosts: { [number]: ActiveBoost } = {}
 local cachedQuestService: QuestServiceLike? = nil
+local cachedNpcMemoryService: NpcMemoryServiceLike? = nil
 
 local function safeRequireSibling(moduleName: string): any
 	local parent = script.Parent
@@ -80,6 +86,26 @@ local function recordQuestEvent(
 	if not ok then
 		warn(string.format("[CanteenService] recordEvent failed: %s", tostring(err)))
 	end
+end
+
+local function getNpcDiscount(userId: number): number
+	local npcMemory = cachedNpcMemoryService
+	if npcMemory == nil then
+		local loaded = safeRequireSibling("NpcMemoryService")
+		if loaded == nil or type(loaded.getDiscount) ~= "function" then
+			return 0
+		end
+		npcMemory = loaded :: NpcMemoryServiceLike
+		cachedNpcMemoryService = npcMemory
+	end
+
+	-- v7 hook: expects a discount fraction in [0, 0.15] (e.g. 0.10 = 10% off).
+	local ok, raw = pcall(npcMemory.getDiscount, userId, "canteen")
+	if not ok or type(raw) ~= "number" or raw ~= raw or math.abs(raw) >= math.huge then
+		return 0
+	end
+
+	return math.clamp(raw, 0, MAX_DISCOUNT_RATE)
 end
 
 local function clearBoost(userId: number, restoreWalkSpeed: boolean): ()
@@ -329,6 +355,38 @@ function CanteenService.start(_mapRoot: Folder?): ()
 			clearBoost(player.UserId, false)
 		end)
 	end
+end
+
+function CanteenService.getEffectivePrice(userId: number, itemId: string): number?
+	if type(itemId) ~= "string" then
+		return nil
+	end
+
+	local item = MENU_BY_ID[itemId]
+	if item == nil then
+		return nil
+	end
+
+	local basePrice = math.floor(item.price)
+	if basePrice <= 0 then
+		return 0
+	end
+
+	if type(userId) ~= "number" or userId ~= userId or math.abs(userId) >= math.huge then
+		return basePrice
+	end
+
+	local safeUserId = math.floor(userId)
+	if safeUserId == 0 then
+		return basePrice
+	end
+
+	local discount = getNpcDiscount(safeUserId)
+	if discount <= 0 then
+		return basePrice
+	end
+
+	return math.max(1, math.floor(basePrice * (1 - discount) + 0.5))
 end
 
 function CanteenService.giveSnackTool(player: Player, itemId: string): boolean

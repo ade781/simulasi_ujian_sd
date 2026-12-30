@@ -351,4 +351,32 @@ function VehicleService.init(mapRoot: Folder?)
 	end)
 end
 
+export type ActiveVehicleInfo = {
+	model: Model,
+	vehicleType: string,
+	speed: number,
+	maxSpeed: number,
+}
+
+-- Safe read-only lookup for gameplay systems (e.g. DeliveryService); leaves physics untouched.
+function VehicleService.getActiveVehicleInfo(userId: number): ActiveVehicleInfo?
+	local player = Players:GetPlayerByUserId(userId)
+	local char = if player then player.Character else nil
+	if not char then
+		return nil
+	end
+	for _, state in pairs(activeVehicles) do
+		local occ = state.occupant
+		if occ and occ.Parent == char and state.model.Parent then
+			return {
+				model = state.model,
+				vehicleType = state.vehicleType,
+				speed = math.abs(state.currentSpeed),
+				maxSpeed = state.maxSpeed,
+			}
+		end
+	end
+	return nil
+end
+
 return VehicleService

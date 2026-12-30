@@ -194,6 +194,18 @@ function WeatherService.getState(): Types.WeatherState
 	return buildStateSnapshot()
 end
 
+function WeatherService.isRaining(): boolean
+	local cfg = STATES[CYCLE[currentCycleIndex]]
+	return cfg ~= nil and cfg.isRaining == true
+end
+
+function WeatherService.getWarmFoodBonusMult(): number
+	if WeatherService.isRaining() then
+		return Config.KITCHEN_CONFIG.rainWarmBonusMult
+	end
+	return 1.0
+end
+
 function WeatherService.onWeatherChanged(cb: WeatherChangedCallback): () -> ()
 	nextListenerId += 1
 	local listenerId = nextListenerId
