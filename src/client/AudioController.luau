@@ -77,19 +77,34 @@ local VILLAGE_AMBIENCE_KEYS: { string } = {
 	"village_ambience",
 }
 
+local BELL_MAX_PLAY_SEC = 4.5
+
+local CEREMONY_STOP_KEYS: { string } = {
+	"flag_anthem",
+	"ceremony_march",
+	"ceremony_solemn",
+	"ceremony_applause",
+	"bell_start",
+	"bell_end",
+	"scout_whistle",
+}
+
 local SFX_VOLUMES: { [string]: number } = {
-	bell_start = 0.80,
-	bell_end = 0.80,
+	bell_start = 0.45,
+	bell_end = 0.45,
 	ui_click = 0.45,
 	pencil_tick = 0.55,
 	submit_success = 0.70,
 	landmark_ping = 0.55,
 	bedug_soft = 0.45,
-	flag_anthem = 0.55,
+	flag_anthem = 0.50,
 	scout_whistle = 0.65,
+	ceremony_march = 0.48,
+	ceremony_solemn = 0.45,
+	ceremony_applause = 0.52,
 	duel_tick = 0.55,
 	duel_win = 0.70,
-	duel_lose = 0.80,
+	duel_lose = 0.45,
 	quest_complete = 0.70,
 	level_up = 0.55,
 	dialog_blip = 0.45,
@@ -128,6 +143,12 @@ local SFX_KEYS: { string } = {
 	"ui_click",
 	"pencil_tick",
 	"submit_success",
+	"landmark_ping",
+	"scout_whistle",
+	"flag_anthem",
+	"ceremony_march",
+	"ceremony_solemn",
+	"ceremony_applause",
 }
 
 local AudioController = {}
@@ -138,6 +159,28 @@ local sfxSounds: { [string]: Sound } = {}
 local currentVolume: number = Config.DEFAULT_PREFERENCES.audioVolume
 local fanActive: boolean = false
 local initialized: boolean = false
+local activeCeremonySound: Sound? = nil
+local bellStopToken: number = 0
+
+local function isBellKey(canonicalKey: string): boolean
+	return canonicalKey == "bell_start" or canonicalKey == "bell_end"
+end
+
+local function scheduleBellAutoStop(sound: Sound): ()
+	bellStopToken += 1
+	local token = bellStopToken
+	task.delay(BELL_MAX_PLAY_SEC, function()
+		if token ~= bellStopToken then
+			return
+		end
+		if sound.Parent ~= nil and sound.IsPlaying then
+			sound:Stop()
+		end
+		if activeCeremonySound == sound then
+			activeCeremonySound = nil
+		end
+	end)
+end
 
 local function clampVolume(volume: number): number
 	if volume ~= volume then
@@ -288,6 +331,48 @@ function AudioController.playSfx(key: string): ()
 	sound.Volume = volume
 	sound.TimePosition = 0
 	sound:Play()
+	if isBellKey(canonicalKey) then
+		scheduleBellAutoStop(sound)
+	end
+end
+
+function AudioController.stopCeremonyAudio(): ()
+	bellStopToken += 1
+	if activeCeremonySound ~= nil then
+		local current = activeCeremonySound
+		activeCeremonySound = nil
+		if current.Parent ~= nil and current.IsPlaying then
+			current:Stop()
+		end
+	end
+	for _, key in ipairs(CEREMONY_STOP_KEYS) do
+		local sound = sfxSounds[key]
+		if sound ~= nil and sound.Parent ~= nil and sound.IsPlaying then
+			sound:Stop()
+		end
+	end
+end
+
+function AudioController.playCeremonyCue(key: string): ()
+	if type(key) ~= "string" or key == "" then
+		return
+	end
+	AudioController.stopCeremonyAudio()
+
+	local canonicalKey = KEY_ALIASES[key] or key
+	local volume = SFX_VOLUMES[key] or SFX_VOLUMES[canonicalKey] or 0.50
+	local sound = getOrCreateSound(sfxSounds, canonicalKey, volume, false)
+	if sound == nil then
+		return
+	end
+	sound.Volume = volume
+	sound.TimePosition = 0
+	sound:Play()
+	activeCeremonySound = sound
+
+	if isBellKey(canonicalKey) then
+		scheduleBellAutoStop(sound)
+	end
 end
 
 function AudioController.playBell(kind: "start" | "end"): ()

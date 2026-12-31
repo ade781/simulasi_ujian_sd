@@ -5,19 +5,24 @@
 -- Nilai "" berarti aset belum diunggah (kode pemanggil wajib punya fallback aman).
 local AssetIds = {
 	Audio = table.freeze({
-		bell_start = "",
-		bell_end = "",
-		morning_birds = "",
-		village_ambience = "",
+		bell_start = "rbxassetid://9113812319", -- Class Bell Long Bursts (ProSoundEffects, 22.5s)
+		bell_end = "rbxassetid://9113812319", -- Class Bell Long Bursts (ProSoundEffects)
+		morning_birds = "rbxassetid://9112831284", -- Morning Birds 1 (ProSoundEffects, 36s loop)
+		village_ambience = "rbxassetid://9112835068", -- Neighborhood Birds 2 (ProSoundEffects, 64.4s loop)
 		classroom_fan = "",
-		ui_click = "",
+		ui_click = "rbxassetid://88442833509532", -- ui-simple-button-click
 		pencil_tick = "",
-		submit_success = "",
+		submit_success = "rbxassetid://112288167822888", -- 1Up - K
 		motorcycle_pass = "",
-		landmark_ping = "",
+		landmark_ping = "rbxassetid://110217765141398", -- NOTIFICATION
 		bedug_soft = "",
-		flag_anthem = "",
-		scout_whistle = "",
+		-- Musik orkestra seremonial resmi APMOfficial ("Heroes Of Discovery") sebagai fallback upacara.
+		-- Pengguna dapat mengganti dengan rekaman Indonesia Raya berlisensi milik sendiri kapan saja.
+		flag_anthem = "rbxassetid://1845360774",
+		scout_whistle = "rbxassetid://9118113825", -- Referee Whistle 2 (ProSoundEffects, 1.9s)
+		ceremony_march = "rbxassetid://1840205857", -- Snare Drum - Marches (a) (APMOfficial)
+		ceremony_solemn = "rbxassetid://1842338137", -- World Affairs (APMOfficial, 13s brass/strings)
+		ceremony_applause = "rbxassetid://9112766176", -- Crowd Cheer And Applause 1 (ProSoundEffects)
 		construction_ambience = "",
 	}) :: { [string]: string },
 

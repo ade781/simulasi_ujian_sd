@@ -32,6 +32,7 @@ export type ActivityRundownState = {
 	subtitle: string,
 	speedMult: number,
 	progress: number,
+	audioCue: string?,
 }
 
 export type ControlResult = {
@@ -80,11 +81,17 @@ type StepDef = {
 	pose: string,
 	officerPose: string?,
 	flagBearersPose: string?,
+	dirigenPose: string?,
+	pembinaPose: string?,
+	pemimpinPose: string?,
+	activeReader: ("pancasila" | "uud" | "doa")?,
+	leaderAdvance: boolean?,
 	leaderFaceEast: boolean?,
 	formation: FormationId,
 	triggerFlagRaise: boolean?,
 	useDynamicSong: boolean?,
 	useMorseHint: boolean?,
+	audioCue: string?,
 }
 
 type ActivityDef = {
@@ -104,6 +111,7 @@ type NpcActivityOverride = {
 	pose: string,
 	activity: string,
 	snap: boolean,
+	uniform: string?,
 }
 
 type CeremonyServiceLike = {
@@ -120,6 +128,7 @@ type NpcLifeServiceLike = {
 	getSnapshots: (() -> { Types.NpcRuntimeSnapshot })?,
 	setActivityOverrides: ((overrides: { [string]: NpcActivityOverride }) -> ())?,
 	clearActivityOverrides: (() -> ())?,
+	setActivityRigCap: ((cap: number?) -> ())?,
 }
 
 type EconomyServiceLike = {
@@ -172,7 +181,10 @@ local STUDS_PER_METER = Config.STUDS_PER_METER
 local BROADCAST_MIN_INTERVAL_SEC = 0.5
 local REWARD_COOLDOWN_SECONDS = 30
 local MIN_ATTEND_SECONDS_FOR_REWARD = 4.0
-local MAX_COURTYARD_STUDENTS = 18
+local MAX_COURTYARD_STUDENTS = 16
+local UPACARA_RIG_CAP = 26
+local FLAG_RAISE_PREP_BUFFER_SEC = 4.0
+local TERRACE_X_M = -11.4
 
 -- Yaw convention: CFrame.Angles(0, yaw, 0) LookVector is (-sin(yaw), 0, -cos(yaw))
 local YAW_EAST = -math.pi * 0.5
@@ -182,7 +194,9 @@ local YAW_SOUTH = math.pi
 
 -- Upacara coordinates (meters), aligned 1:1 with CeremonyBuilder Role Markers
 local PODIUM_POS_M = Vector3.new(-10.44, 0.30, -5.55)
+local PODIUM_SIDE_POS_M = Vector3.new(-9.45, 0.0, -6.65)
 local PEMIMPIN_POS_M = Vector3.new(-8.65, 0.0, -5.55)
+local PEMIMPIN_REPORT_POS_M = Vector3.new(-9.45, 0.0, -5.55)
 local FLAGPOLE_POS_M = Vector3.new(-10.74, 0.0, 1.58)
 local PENGIBAR_POS_M: { Vector3 } = table.freeze({
 	Vector3.new(-9.75, 0.0, 1.58),
@@ -195,18 +209,47 @@ local PANCASILA_POS_M = Vector3.new(-9.95, 0.0, -7.40)
 local DOA_POS_M = Vector3.new(-9.95, 0.0, -9.10)
 local DIRIGEN_POS_M = Vector3.new(-9.95, 0.0, -2.75)
 
--- Fallback NPC roster matching NpcLifeService defaults if getRosterIds is unavailable
+local SCHOOL_TEACHER_IDS: { [string]: boolean } = table.freeze({
+	kepala_sekolah = true,
+	guru_kelas = true,
+	guru_olahraga = true,
+	pembina_pramuka = true,
+	petugas_perpus = true,
+	penjaga_sekolah = true,
+})
+
+-- Fallback school NPC roster (teachers + real SD students) if getRosterIds is unavailable
 local FALLBACK_ROSTER_IDS: { string } = table.freeze({
 	"kepala_sekolah",
 	"guru_kelas",
-	"ibu_kantin",
-	"petugas_perpus",
 	"pembina_pramuka",
 	"guru_olahraga",
+	"ibu_kantin",
+	"petugas_perpus",
 	"penjaga_masjid",
 	"penjaga_sekolah",
-	"mandor_proyek",
-	"pemilik_nana_pancing",
+	"bima_k1",
+	"rafi_k1",
+	"tio_k1",
+	"alya_k2",
+	"dika_k2",
+	"nisa_k2",
+	"putri_k2",
+	"bayu_k3",
+	"nadia_k3",
+	"rere_k3",
+	"citra_k4",
+	"fajar_k4",
+	"sinta_k4",
+	"tari_k4",
+	"gilang_k5",
+	"kirana_k5",
+	"ratna_k5",
+	"yoga_k5",
+	"dimas_k6",
+	"messi_k6",
+	"nando_k6",
+	"zaki_k6",
 })
 
 local VALID_ACTIVITY_IDS: { [string]: ActivityId } = table.freeze({
@@ -283,12 +326,13 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Seluruh peserta upacara disiapkan! Luruskan barisan per kelas.",
 					"Lencang depan... gerak! Tegak... gerak! Istirahat di tempat... gerak!",
 				},
-				durationLengkap = 12,
-				durationRingkas = 6,
+				durationLengkap = 28,
+				durationRingkas = 16,
 				pose = "stand",
 				officerPose = "stand",
 				leaderFaceEast = true,
 				formation = "upacara",
+				audioCue = "bell_start",
 			},
 			{
 				id = "penghormatan_awal",
@@ -298,10 +342,12 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Kepada Pembina Upacara... hormat... gerak!",
 					"Tegak... gerak! Laporan kesiapan upacara dimulai.",
 				},
-				durationLengkap = 10,
-				durationRingkas = 5,
+				durationLengkap = 18,
+				durationRingkas = 10,
 				pose = "salute",
 				officerPose = "salute",
+				pemimpinPose = "salute",
+				leaderAdvance = true,
 				leaderFaceEast = false,
 				formation = "upacara",
 			},
@@ -310,14 +356,16 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				title = "Pengibaran Bendera Merah Putih",
 				speaker = "Dirigen & Paduan Suara",
 				subtitles = INDONESIA_RAYA_LINES,
-				durationLengkap = 34,
-				durationRingkas = 14,
+				durationLengkap = 48,
+				durationRingkas = 26,
 				pose = "salute",
 				officerPose = "salute",
 				flagBearersPose = "flag_pull",
+				dirigenPose = "conduct",
 				leaderFaceEast = false,
 				formation = "upacara",
 				triggerFlagRaise = true,
+				audioCue = "flag_anthem",
 			},
 			{
 				id = "mengheningkan_cipta",
@@ -328,12 +376,13 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Tundukkan kepala sejenak dengan khidmat, doakan para pahlawan kita.",
 					"Mengheningkan cipta... selesai.",
 				},
-				durationLengkap = 16,
-				durationRingkas = 7,
+				durationLengkap = 24,
+				durationRingkas = 12,
 				pose = "bow",
 				officerPose = "bow",
 				leaderFaceEast = false,
 				formation = "upacara",
+				audioCue = "ceremony_solemn",
 			},
 			{
 				id = "pancasila",
@@ -346,10 +395,11 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"4. Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.",
 					"5. Keadilan Sosial bagi Seluruh Rakyat Indonesia.",
 				},
-				durationLengkap = 16,
-				durationRingkas = 7,
+				durationLengkap = 24,
+				durationRingkas = 12,
 				pose = "stand",
 				officerPose = "stand",
+				activeReader = "pancasila",
 				leaderFaceEast = false,
 				formation = "upacara",
 			},
@@ -363,10 +413,11 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Alinea 3: Atas berkat rahmat Allah Yang Maha Kuasa dan dengan didorongkan oleh keinginan luhur supaya berkehidupan kebangsaan yang bebas.",
 					"Alinea 4: Kemudian daripada itu untuk membentuk suatu Pemerintah Negara Indonesia yang melindungi segenap bangsa Indonesia dan mencerdaskan kehidupan bangsa.",
 				},
-				durationLengkap = 24,
-				durationRingkas = 9,
+				durationLengkap = 42,
+				durationRingkas = 18,
 				pose = "stand",
 				officerPose = "stand",
+				activeReader = "uud",
 				leaderFaceEast = false,
 				formation = "upacara",
 			},
@@ -380,10 +431,11 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Disiplin waktu, hormati guru serta orang tua, dan jaga kerukunan antar teman.",
 					"Mari bersama menjaga kebersihan kelas dan halaman sekolah kita. Tetap semangat belajar!",
 				},
-				durationLengkap = 28,
-				durationRingkas = 11,
+				durationLengkap = 44,
+				durationRingkas = 18,
 				pose = "stand",
 				officerPose = "stand",
+				pembinaPose = "speak",
 				leaderFaceEast = false,
 				formation = "upacara",
 			},
@@ -394,13 +446,15 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				subtitles = {
 					"Mari menyanyikan lagu wajib nasional dengan lantang dan penuh semangat!",
 				},
-				durationLengkap = 18,
-				durationRingkas = 7,
+				durationLengkap = 20,
+				durationRingkas = 10,
 				pose = "stand",
 				officerPose = "stand",
+				dirigenPose = "conduct",
 				leaderFaceEast = false,
 				formation = "upacara",
 				useDynamicSong = true,
+				audioCue = "ceremony_march",
 			},
 			{
 				id = "doa",
@@ -410,12 +464,14 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Marilah kita berdoa menurut agama dan kepercayaan masing-masing. Berdoa... mulai.",
 					"Ya Tuhan, bimbinglah kami menjadi pelajar berilmu, berakhlak mulia, dan berbakti kepada bangsa. Aamiin.",
 				},
-				durationLengkap = 12,
-				durationRingkas = 5,
+				durationLengkap = 18,
+				durationRingkas = 9,
 				pose = "pray",
 				officerPose = "pray",
+				activeReader = "doa",
 				leaderFaceEast = false,
 				formation = "upacara",
+				audioCue = "ceremony_solemn",
 			},
 			{
 				id = "penutup_bubar",
@@ -425,12 +481,13 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 					"Upacara telah selesai! Penghormatan kepada Pembina Upacara... selesai.",
 					"Tanpa penghormatan... bubar jalan! Siswa kembali ke kelas dengan tertib.",
 				},
-				durationLengkap = 10,
-				durationRingkas = 4,
+				durationLengkap = 20,
+				durationRingkas = 10,
 				pose = "walk",
 				officerPose = "stand",
 				leaderFaceEast = true,
 				formation = "upacara_bubar",
+				audioCue = "ceremony_applause",
 			},
 		},
 	},
@@ -453,6 +510,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 4,
 				pose = "stand",
 				formation = "olahraga_wide",
+				audioCue = "scout_whistle",
 			},
 			{
 				id = "baris_renggang",
@@ -504,6 +562,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 5,
 				pose = "walk",
 				formation = "olahraga_bubar",
+				audioCue = "ceremony_applause",
 			},
 		},
 	},
@@ -526,6 +585,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 4,
 				pose = "stand",
 				formation = "pramuka_angkare",
+				audioCue = "scout_whistle",
 			},
 			{
 				id = "angkare",
@@ -579,6 +639,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 5,
 				pose = "walk",
 				formation = "pramuka_bubar",
+				audioCue = "ceremony_applause",
 			},
 		},
 	},
@@ -601,6 +662,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 4,
 				pose = "walk",
 				formation = "kantin_queue",
+				audioCue = "bell_start",
 			},
 			{
 				id = "antre_kantin",
@@ -638,6 +700,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 5,
 				pose = "walk",
 				formation = "kantin_return",
+				audioCue = "bell_end",
 			},
 		},
 	},
@@ -660,6 +723,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 4,
 				pose = "stand",
 				formation = "shalat_approach",
+				audioCue = "bedug_soft",
 			},
 			{
 				id = "menuju_wudhu",
@@ -710,6 +774,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 6,
 				pose = "walk",
 				formation = "shalat_return",
+				audioCue = "ceremony_solemn",
 			},
 		},
 	},
@@ -791,6 +856,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 5,
 				pose = "stand",
 				formation = "gotong_gather",
+				audioCue = "scout_whistle",
 			},
 			{
 				id = "menyebar_bersih",
@@ -828,6 +894,7 @@ local ACTIVITIES: { [ActivityId]: ActivityDef } = table.freeze({
 				durationRingkas = 5,
 				pose = "walk",
 				formation = "gotong_return",
+				audioCue = "ceremony_applause",
 			},
 		},
 	},
@@ -866,6 +933,8 @@ local cachedRoles: UpacaraRoles = {
 local participantsAttendedSec: { [number]: number } = {}
 local rewardsAwarded = false
 local activeFlagRaisedForStep = false
+local persiapanMovedToField = false
+local pemimpinReportSpoke = false
 
 local function safeRequireSibling(moduleName: string): any?
 	local parent = script.Parent
@@ -976,12 +1045,70 @@ local function facingYaw(fromX: number, fromZ: number, targetX: number, targetZ:
 	return math.atan2(-dx, -dz)
 end
 
+local function getStudentGrade(npcId: string): number?
+	local gradeStr = string.match(npcId, "_k([1-6])$")
+	if gradeStr == nil then
+		return nil
+	end
+	return tonumber(gradeStr)
+end
+
+local function isStudentId(npcId: string): boolean
+	return getStudentGrade(npcId) ~= nil
+end
+
+local function resolveUniformForActivity(activityId: ActivityId, npcId: string): string?
+	local isStudent = isStudentId(npcId)
+	if activityId == "upacara" then
+		return if isStudent then "merah_putih" else "khaki_pns"
+	elseif activityId == "olahraga" then
+		if isStudent or SCHOOL_TEACHER_IDS[npcId] then
+			return "olahraga"
+		end
+		return nil
+	elseif activityId == "pramuka" then
+		if isStudent or SCHOOL_TEACHER_IDS[npcId] then
+			return "pramuka"
+		end
+		return nil
+	elseif
+		activityId == "kantin"
+		or activityId == "perpustakaan"
+		or activityId == "gotong_royong"
+	then
+		if isStudent then
+			return "merah_putih"
+		end
+		return nil
+	end
+	return nil
+end
+
+local function getStudentTerracePosM(npcId: string, idx: number): Vector3
+	local grade = getStudentGrade(npcId)
+	local lane = (idx - 1) % 3
+	local targetZ: number
+	if grade ~= nil then
+		if grade <= 2 then
+			targetZ = -8.5 + (grade - 1) * 1.4
+		elseif grade <= 4 then
+			targetZ = -2.2 + (grade - 3) * 1.4
+		else
+			targetZ = 4.6 + (grade - 5) * 1.4
+		end
+	else
+		targetZ = if lane == 0 then -8.5 elseif lane == 1 then -1.3 else 6.0
+	end
+	return Vector3.new(TERRACE_X_M, 0.0, targetZ)
+end
+
 local function makeOverride(
 	posM: Vector3,
 	yaw: number,
 	pose: string,
 	activityLabel: string,
-	snap: boolean
+	snap: boolean,
+	uniform: string?
 ): NpcActivityOverride
 	return {
 		pos = posM * STUDS_PER_METER,
@@ -990,6 +1117,7 @@ local function makeOverride(
 		pose = pose,
 		activity = activityLabel,
 		snap = snap,
+		uniform = uniform,
 	}
 end
 
@@ -1028,23 +1156,13 @@ local function resolveRosterIds(): { string }
 	return table.clone(FALLBACK_ROSTER_IDS)
 end
 
-local function pickRoleId(
+local function pickExactRoleId(
 	preferred: { string },
 	used: { [string]: boolean },
-	pool: { string }
+	poolSet: { [string]: boolean }
 ): string?
-	local poolSet: { [string]: boolean } = {}
-	for _, id in ipairs(pool) do
-		poolSet[id] = true
-	end
 	for _, id in ipairs(preferred) do
 		if poolSet[id] and not used[id] then
-			used[id] = true
-			return id
-		end
-	end
-	for _, id in ipairs(pool) do
-		if not used[id] then
 			used[id] = true
 			return id
 		end
@@ -1053,52 +1171,47 @@ local function pickRoleId(
 end
 
 local function assignUpacaraRoles(roster: { string }): UpacaraRoles
+	local poolSet: { [string]: boolean } = {}
+	for _, id in ipairs(roster) do
+		poolSet[id] = true
+	end
+
 	local used: { [string]: boolean } = {}
 
-	local pembina = pickRoleId({ "kepala_sekolah", "guru_kelas" }, used, roster)
-	local pemimpin =
-		pickRoleId({ "pembina_pramuka", "guru_olahraga", "penjaga_sekolah" }, used, roster)
-	local mc = pickRoleId({ "guru_kelas", "petugas_perpus", "ibu_kantin" }, used, roster)
-	local pembacaUud = pickRoleId({ "petugas_perpus", "guru_kelas" }, used, roster)
-	local pembacaPancasila = pickRoleId({ "penjaga_sekolah", "pembina_pramuka" }, used, roster)
-	local pembacaDoa = pickRoleId({ "penjaga_masjid", "kepala_sekolah" }, used, roster)
-	local dirigen = pickRoleId({ "guru_olahraga", "ibu_kantin" }, used, roster)
+	local pembina = pickExactRoleId({ "kepala_sekolah", "guru_kelas" }, used, poolSet)
+	local pemimpin = pickExactRoleId({ "pembina_pramuka", "guru_olahraga" }, used, poolSet)
+	local mc = pickExactRoleId({ "guru_kelas" }, used, poolSet)
+	local pembacaUud = pickExactRoleId({ "kirana_k5" }, used, poolSet)
+	local pembacaPancasila = pickExactRoleId({ "ratna_k5" }, used, poolSet)
+	local pembacaDoa = pickExactRoleId({ "fajar_k4" }, used, poolSet)
+	local dirigen = pickExactRoleId({ "citra_k4" }, used, poolSet)
 
 	local pengibar: { string } = {}
-	for _ = 1, 3 do
-		local picked =
-			pickRoleId({ "mandor_proyek", "pemilik_nana_pancing", "ibu_kantin" }, used, roster)
-		if picked ~= nil then
-			table.insert(pengibar, picked)
+	for _, id in ipairs({ "dimas_k6", "zaki_k6", "nando_k6" }) do
+		if poolSet[id] and not used[id] then
+			used[id] = true
+			table.insert(pengibar, id)
 		end
 	end
 
-	-- Remaining NPCs fill symmetric student rows (prefer siswa/anak/murid ids first)
-	local siswaPreferred: { string } = {}
-	local siswaOthers: { string } = {}
+	-- Hanya siswa SD asli (_k1.._k6), diurutkan per kelas K1 -> K6
+	local siswaCandidates: { string } = {}
 	for _, id in ipairs(roster) do
-		if not used[id] then
-			local lower = string.lower(id)
-			if
-				string.find(lower, "siswa", 1, true) ~= nil
-				or string.find(lower, "anak", 1, true) ~= nil
-				or string.find(lower, "murid", 1, true) ~= nil
-			then
-				table.insert(siswaPreferred, id)
-			else
-				table.insert(siswaOthers, id)
-			end
+		if not used[id] and isStudentId(id) then
+			table.insert(siswaCandidates, id)
 		end
 	end
+	table.sort(siswaCandidates, function(a: string, b: string): boolean
+		local ga = getStudentGrade(a) or 99
+		local gb = getStudentGrade(b) or 99
+		if ga ~= gb then
+			return ga < gb
+		end
+		return a < b
+	end)
 
 	local siswa: { string } = {}
-	for _, id in ipairs(siswaPreferred) do
-		if #siswa >= MAX_COURTYARD_STUDENTS then
-			break
-		end
-		table.insert(siswa, id)
-	end
-	for _, id in ipairs(siswaOthers) do
+	for _, id in ipairs(siswaCandidates) do
 		if #siswa >= MAX_COURTYARD_STUDENTS then
 			break
 		end
@@ -1126,36 +1239,101 @@ local function buildUpacaraOverrides(
 	local label = step.title
 	local officerPose = step.officerPose or step.pose
 	local flagPose = step.flagBearersPose or officerPose
+	local dirigenPose = step.dirigenPose or officerPose
+	local pembinaPose = step.pembinaPose or officerPose
+	local pemimpinPose = if step.id == "penghormatan_awal" and pemimpinReportSpoke
+		then "speak"
+		else (step.pemimpinPose or officerPose)
+	local pemimpinPosM = if step.leaderAdvance then PEMIMPIN_REPORT_POS_M else PEMIMPIN_POS_M
 	local leaderYaw = if step.leaderFaceEast then YAW_EAST else YAW_WEST
 	local isBubar = step.formation == "upacara_bubar"
+	local isPersiapanTerrace = step.id == "persiapan" and not persiapanMovedToField
+	local effectiveSnap = if isPersiapanTerrace or isBubar then false else snap
 
 	if cachedRoles.pembina ~= nil then
-		out[cachedRoles.pembina] = makeOverride(PODIUM_POS_M, YAW_EAST, officerPose, label, snap)
+		out[cachedRoles.pembina] = makeOverride(
+			PODIUM_POS_M,
+			YAW_EAST,
+			pembinaPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.pembina)
+		)
 	end
 	if cachedRoles.pemimpin ~= nil then
-		out[cachedRoles.pemimpin] =
-			makeOverride(PEMIMPIN_POS_M, leaderYaw, officerPose, label, snap)
+		out[cachedRoles.pemimpin] = makeOverride(
+			pemimpinPosM,
+			leaderYaw,
+			pemimpinPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.pemimpin)
+		)
 	end
 	for i, npcId in ipairs(cachedRoles.pengibar) do
 		local posM = PENGIBAR_POS_M[i] or PENGIBAR_POS_M[1]
 		local yaw = facingYaw(posM.X, posM.Z, FLAGPOLE_POS_M.X, FLAGPOLE_POS_M.Z)
-		out[npcId] = makeOverride(posM, yaw, flagPose, label, snap)
+		out[npcId] = makeOverride(
+			posM,
+			yaw,
+			flagPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", npcId)
+		)
 	end
 	if cachedRoles.mc ~= nil then
-		out[cachedRoles.mc] = makeOverride(MC_POS_M, YAW_EAST, officerPose, label, snap)
+		out[cachedRoles.mc] = makeOverride(
+			MC_POS_M,
+			YAW_EAST,
+			officerPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.mc)
+		)
 	end
 	if cachedRoles.pembacaUud ~= nil then
-		out[cachedRoles.pembacaUud] = makeOverride(UUD_POS_M, YAW_EAST, officerPose, label, snap)
+		local isReading = step.activeReader == "uud"
+		out[cachedRoles.pembacaUud] = makeOverride(
+			if isReading then PODIUM_SIDE_POS_M else UUD_POS_M,
+			YAW_EAST,
+			if isReading then "speak" else officerPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.pembacaUud)
+		)
 	end
 	if cachedRoles.pembacaPancasila ~= nil then
-		out[cachedRoles.pembacaPancasila] =
-			makeOverride(PANCASILA_POS_M, YAW_EAST, officerPose, label, snap)
+		local isReading = step.activeReader == "pancasila"
+		out[cachedRoles.pembacaPancasila] = makeOverride(
+			if isReading then PODIUM_SIDE_POS_M else PANCASILA_POS_M,
+			YAW_EAST,
+			if isReading then "speak" else officerPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.pembacaPancasila)
+		)
 	end
 	if cachedRoles.pembacaDoa ~= nil then
-		out[cachedRoles.pembacaDoa] = makeOverride(DOA_POS_M, YAW_EAST, officerPose, label, snap)
+		local isReading = step.activeReader == "doa"
+		out[cachedRoles.pembacaDoa] = makeOverride(
+			if isReading then PODIUM_SIDE_POS_M else DOA_POS_M,
+			YAW_EAST,
+			if isReading then "speak" else officerPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.pembacaDoa)
+		)
 	end
 	if cachedRoles.dirigen ~= nil then
-		out[cachedRoles.dirigen] = makeOverride(DIRIGEN_POS_M, YAW_EAST, officerPose, label, snap)
+		out[cachedRoles.dirigen] = makeOverride(
+			DIRIGEN_POS_M,
+			YAW_EAST,
+			dirigenPose,
+			label,
+			effectiveSnap,
+			resolveUniformForActivity("upacara", cachedRoles.dirigen)
+		)
 	end
 
 	-- Symmetric student formation inside X = -6.8..-3.2, Z = -9.5..0.5 (facing West)
@@ -1170,22 +1348,30 @@ local function buildUpacaraOverrides(
 	local zStart = -4.5 - zSpan * 0.5
 
 	for idx, npcId in ipairs(siswaList) do
+		local uniform = resolveUniformForActivity("upacara", npcId)
 		if isBubar then
-			local lane = (idx - 1) % 3
-			local targetZ = if lane == 0 then -8.5 elseif lane == 1 then -1.3 else 6.0
-			local offsetX = -11.4 + math.floor((idx - 1) / 3) * 0.9
 			out[npcId] = makeOverride(
-				Vector3.new(offsetX, 0.0, targetZ),
+				getStudentTerracePosM(npcId, idx),
 				YAW_WEST,
 				"walk",
 				"Kembali ke kelas",
-				false
+				false,
+				uniform
+			)
+		elseif isPersiapanTerrace then
+			out[npcId] = makeOverride(
+				getStudentTerracePosM(npcId, idx),
+				YAW_EAST,
+				"walk",
+				label,
+				false,
+				uniform
 			)
 		else
 			local col = (idx - 1) % cols
 			local row = math.floor((idx - 1) / cols)
 			local posM = Vector3.new(xMin + col * xStep, 0.0, zStart + row * zStep)
-			out[npcId] = makeOverride(posM, YAW_WEST, step.pose, label, snap)
+			out[npcId] = makeOverride(posM, YAW_WEST, step.pose, label, effectiveSnap, uniform)
 		end
 	end
 
@@ -1193,6 +1379,7 @@ local function buildUpacaraOverrides(
 end
 
 local function buildGenericFormationOverrides(
+	activityId: ActivityId,
 	step: StepDef,
 	snap: boolean
 ): { [string]: NpcActivityOverride }
@@ -1310,7 +1497,8 @@ local function buildGenericFormationOverrides(
 			pose = "walk"
 		end
 
-		out[npcId] = makeOverride(posM, yaw, pose, label, snap)
+		out[npcId] =
+			makeOverride(posM, yaw, pose, label, snap, resolveUniformForActivity(activityId, npcId))
 	end
 
 	return out
@@ -1324,7 +1512,7 @@ local function applyStepFormation(activityDef: ActivityDef, step: StepDef, snap:
 
 	local overrides = if activityDef.id == "upacara"
 		then buildUpacaraOverrides(step, snap)
-		else buildGenericFormationOverrides(step, snap)
+		else buildGenericFormationOverrides(activityDef.id, step, snap)
 
 	local ok, err = pcall(npcService.setActivityOverrides, overrides)
 	if not ok then
@@ -1334,6 +1522,21 @@ local function applyStepFormation(activityDef: ActivityDef, step: StepDef, snap:
 				tostring(err)
 			)
 		)
+	end
+end
+
+local function setNpcActivityRigCap(cap: number?): ()
+	local npcService = getNpcLifeService()
+	if npcService ~= nil and type(npcService.setActivityRigCap) == "function" then
+		local ok, err = pcall(npcService.setActivityRigCap, cap)
+		if not ok then
+			warn(
+				string.format(
+					"[ActivityDirectorService] setActivityRigCap failed: %s",
+					tostring(err)
+				)
+			)
+		end
 	end
 end
 
@@ -1388,6 +1591,7 @@ local function buildStateSnapshot(): ActivityRundownState
 			subtitle = "",
 			speedMult = speedMult,
 			progress = if isActive then 0 else 1,
+			audioCue = nil,
 		}
 	end
 
@@ -1415,6 +1619,7 @@ local function buildStateSnapshot(): ActivityRundownState
 		subtitle = subtitle,
 		speedMult = speedMult,
 		progress = overallProgress,
+		audioCue = step.audioCue,
 	}
 end
 
@@ -1521,9 +1726,12 @@ local function finishActivity(completedFully: boolean, awardRewards: boolean): (
 	speedMult = 1
 	broadcastAccumulator = 0
 	activeFlagRaisedForStep = false
+	persiapanMovedToField = false
+	pemimpinReportSpoke = false
 	table.clear(participantsAttendedSec)
 
 	clearNpcOverrides()
+	setNpcActivityRigCap(nil)
 	restoreCourtyardProps()
 	broadcastState(true)
 end
@@ -1542,15 +1750,22 @@ local function enterStep(index: number, snapFormation: boolean): ()
 	activeStepIndex = index
 	stepElapsed = 0
 	activeFlagRaisedForStep = false
+	persiapanMovedToField = false
+	pemimpinReportSpoke = false
 
 	local step = def.steps[index]
-	applyStepFormation(def, step, snapFormation)
+	local effectiveSnap = if def.id == "upacara" and step.id == "persiapan"
+		then false
+		else snapFormation
+	applyStepFormation(def, step, effectiveSnap)
 
 	if step.triggerFlagRaise and not activeFlagRaisedForStep then
 		activeFlagRaisedForStep = true
 		local ceremony = getCeremonyService()
 		if ceremony ~= nil and type(ceremony.triggerFlagRaise) == "function" then
-			local stepDur = getStepDuration(step, activeMode) / speedMult
+			local baseDur =
+				math.max(2.0, getStepDuration(step, activeMode) - FLAG_RAISE_PREP_BUFFER_SEC)
+			local stepDur = baseDur / speedMult
 			pcall(ceremony.triggerFlagRaise, stepDur)
 		end
 	end
@@ -1585,6 +1800,25 @@ local function ensureHeartbeat(): ()
 
 		local step = def.steps[activeStepIndex]
 		local stepDur = getStepDuration(step, activeMode)
+		if def.id == "upacara" then
+			local walkDelay = if activeMode == "ringkas" then 2.0 else 3.5
+			if
+				step.id == "persiapan"
+				and not persiapanMovedToField
+				and stepElapsed >= walkDelay
+			then
+				persiapanMovedToField = true
+				applyStepFormation(def, step, false)
+			elseif
+				step.id == "penghormatan_awal"
+				and not pemimpinReportSpoke
+				and stepElapsed >= stepDur * 0.5
+			then
+				pemimpinReportSpoke = true
+				applyStepFormation(def, step, false)
+			end
+		end
+
 		if stepElapsed >= stepDur then
 			enterStep(activeStepIndex + 1, false)
 			return
@@ -1730,9 +1964,12 @@ function ActivityDirectorService.startActivity(
 	cachedRosterIds = resolveRosterIds()
 	if parsedId == "upacara" then
 		cachedRoles = assignUpacaraRoles(cachedRosterIds)
+		setNpcActivityRigCap(UPACARA_RIG_CAP)
+	else
+		setNpcActivityRigCap(nil)
 	end
 
-	enterStep(1, true)
+	enterStep(1, parsedId ~= "upacara")
 	ensureHeartbeat()
 
 	return {
@@ -1818,6 +2055,7 @@ function ActivityDirectorService.stop(): ()
 		finishActivity(false, false)
 	else
 		disconnectHeartbeat()
+		setNpcActivityRigCap(nil)
 	end
 	depsRef = {}
 end

@@ -62,6 +62,7 @@ export type ActivityOverride = {
 	yaw: number,
 	pose: string?,
 	label: string?,
+	uniform: string?,
 }
 
 type SimState = {
@@ -143,15 +144,18 @@ local STUDS_PER_METER = Config.STUDS_PER_METER
 local DEFAULT_SIM_TICK_SEC = 0.50
 local DEFAULT_RENDER_INTERVAL_SEC = 0.05
 local DEFAULT_MAX_RIGS = 18
+local MAX_ACTIVITY_RIGS = 30
 local DEFAULT_SPAWN_RADIUS_M = 52
 local DEFAULT_DESPAWN_RADIUS_M = 70
 local DEFAULT_MIN_DWELL_SEC = 12.0
 local DESPAWN_FORCE_MULTIPLIER = 1.35
 local DEFAULT_WALK_SPEED_MS = 2.4
+local ACTIVITY_MARCH_SPEED_MS = 2.4
 local ESCORT_OFFSET_STUDS = 0.9 * STUDS_PER_METER
 local ESCORT_DIRECT_RADIUS_STUDS = 6.0 * STUDS_PER_METER
 local WAYPOINT_REACH_EPSILON = 0.35 * STUDS_PER_METER
 local SNAP_TELEPORT_DIST_STUDS = 12.0 * STUDS_PER_METER
+local ACTIVITY_WALK_DIST_STUDS = 45.0 * STUDS_PER_METER
 local ROAD_Y_M = Config.ROAD_ELEVATION_M
 local PARKED_CFRAME = CFrame.new(0, -500, 0)
 local TWO_PI = math.pi * 2
@@ -231,7 +235,32 @@ local FEMALE_FIRST_NAMES: { [string]: boolean } = table.freeze({
 	hasanah = true,
 })
 
+local UNIFORM_PALETTES: { [string]: { shirt: Color3, pants: Color3 } } = table.freeze({
+	merah_putih = table.freeze({
+		shirt = Color3.fromRGB(246, 246, 244),
+		pants = Color3.fromRGB(132, 24, 34),
+	}),
+	khaki_pns = table.freeze({
+		shirt = Color3.fromRGB(178, 152, 108),
+		pants = Color3.fromRGB(136, 114, 78),
+	}),
+	pramuka = table.freeze({
+		shirt = Color3.fromRGB(198, 162, 110),
+		pants = Color3.fromRGB(92, 58, 33),
+	}),
+	olahraga = table.freeze({
+		shirt = Color3.fromRGB(34, 139, 200),
+		pants = Color3.fromRGB(30, 46, 78),
+	}),
+})
+
 local ANIMATED_POSES: { [string]: boolean } = table.freeze({
+	stand = true,
+	salute = true,
+	bow = true,
+	pray = true,
+	conduct = true,
+	speak = true,
 	exercise = true,
 	flag_pull = true,
 	sweep = true,
@@ -580,6 +609,7 @@ local simStates: { SimState } = {}
 local simById: { [string]: SimState } = {}
 local dramaFocusSet: { [string]: boolean } = {}
 local activityOverrides: { [string]: ActivityOverride } = {}
+local activityRigCapOverride: number? = nil
 local families: { Types.NpcFamilyDef } = {}
 local familyById: { [string]: Types.NpcFamilyDef } = {}
 
@@ -1091,15 +1121,15 @@ local function refreshStateTarget(state: SimState, snap: boolean): ()
 		table.clear(state.waypoints)
 		table.clear(state.waypointNodes)
 		state.waypointIndex = 1
-		if snap then
+		local flatDist =
+			Vector3.new(override.pos.X - state.pos.X, 0, override.pos.Z - state.pos.Z).Magnitude
+		if snap or flatDist > ACTIVITY_WALK_DIST_STUDS then
 			state.pos = override.pos
 			state.yaw = override.yaw
 			state.renderPos = override.pos
 			state.renderYaw = override.yaw
 			state.isMoving = false
 		else
-			local flatDist =
-				Vector3.new(override.pos.X - state.pos.X, 0, override.pos.Z - state.pos.Z).Magnitude
 			state.isMoving = flatDist > WAYPOINT_REACH_EPSILON
 		end
 		return
@@ -1231,6 +1261,26 @@ local function createRigSlot(index: number): RigSlot
 	}
 end
 
+local function resolveUniformColors(state: SimState): (Color3, Color3)
+	local override = activityOverrides[state.def.id]
+	if override ~= nil and override.uniform ~= nil then
+		local palette = UNIFORM_PALETTES[override.uniform]
+		if palette ~= nil then
+			return palette.shirt, palette.pants
+		end
+	end
+	return state.shirtColor, state.pantsColor
+end
+
+local function applyOutfitColors(slot: RigSlot, state: SimState): ()
+	local shirtColor, pantsColor = resolveUniformColors(state)
+	slot.torso.Color = shirtColor
+	slot.leftArm.Color = shirtColor
+	slot.rightArm.Color = shirtColor
+	slot.leftLeg.Color = pantsColor
+	slot.rightLeg.Color = pantsColor
+end
+
 local function bindRigToNpc(slot: RigSlot, state: SimState): ()
 	local folder = npcFolder
 	if folder == nil then
@@ -1263,11 +1313,7 @@ local function bindRigToNpc(slot: RigSlot, state: SimState): ()
 	slot.hijabDrape.Size = Vector3.new(0.88, 0.34, 0.44) * s
 	slot.peci.Size = Vector3.new(0.94, 0.32, 0.96) * s
 
-	slot.torso.Color = state.shirtColor
-	slot.leftArm.Color = state.shirtColor
-	slot.rightArm.Color = state.shirtColor
-	slot.leftLeg.Color = state.pantsColor
-	slot.rightLeg.Color = state.pantsColor
+	applyOutfitColors(slot, state)
 	slot.head.Color = state.skinColor
 	slot.hairTop.Color = state.hairColor
 	slot.hairBack.Color = state.hairColor
@@ -1325,6 +1371,9 @@ local function unbindRig(slot: RigSlot): ()
 end
 
 local function getMaxActiveRigs(): number
+	if activityRigCapOverride ~= nil then
+		return activityRigCapOverride
+	end
 	local cfg = (Config :: any).MAX_ACTIVE_NPC_RIGS
 	if isFiniteNumber(cfg) and cfg > 0 then
 		return math.min(math.floor(cfg), DEFAULT_MAX_RIGS)
@@ -1425,6 +1474,43 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 					activeCount += 1
 				end
 			end
+		end
+	end
+
+	-- Trim extra rigs cleanly when the active cap is lowered (e.g. 30 -> 18).
+	if activeCount > maxRigs then
+		local boundSlots: { { slot: RigSlot, dist: number, isFocus: boolean } } = {}
+		for _, slot in ipairs(rigPool) do
+			local npcId = slot.npcId
+			if npcId ~= nil then
+				local state = simById[npcId]
+				local dist = if state ~= nil
+					then nearestDistanceTo(state.pos, playerPositions)
+					else math.huge
+				table.insert(boundSlots, {
+					slot = slot,
+					dist = dist,
+					isFocus = isNpcFocused(npcId),
+				})
+			end
+		end
+		table.sort(boundSlots, function(a, b)
+			if a.isFocus ~= b.isFocus then
+				return not a.isFocus
+			end
+			if a.dist ~= b.dist then
+				return a.dist > b.dist
+			end
+			return a.slot.index > b.slot.index
+		end)
+		local excess = activeCount - maxRigs
+		for i = 1, excess do
+			local entry = boundSlots[i]
+			if entry == nil then
+				break
+			end
+			unbindRig(entry.slot)
+			activeCount -= 1
 		end
 	end
 
@@ -1530,7 +1616,11 @@ local function stepSimulation(dt: number): ()
 		if override ~= nil then
 			state.isSheltering = false
 			state.activeEscortTargetId = nil
-			local arrived = advanceToward(state, override.pos, maxStep)
+			local marchStep = math.max(
+				state.walkSpeedStuds,
+				ACTIVITY_MARCH_SPEED_MS * STUDS_PER_METER
+			) * dt
+			local arrived = advanceToward(state, override.pos, marchStep)
 			state.isMoving = not arrived
 			if arrived then
 				state.yaw = override.yaw
@@ -1589,31 +1679,134 @@ local function computePoseAngles(
 	walkPhase: number,
 	posePhase: number,
 	showUmbrella: boolean
-): (number, number, number, number, number, number, number, number)
-	-- Returns: torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX
+): (
+	number,
+	number,
+	number,
+	number,
+	number,
+	number,
+	number,
+	number,
+	number
+)
+	-- Returns: torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX, bobY
 	if isMoving then
 		local swing = math.sin(walkPhase) * 0.42
-		return 0, 0, -swing, -0.08, if showUmbrella then 0.45 else swing, 0.08, swing, -swing
+		local walkBob = math.abs(math.sin(walkPhase)) * 0.04
+		return 0,
+			0,
+			-swing,
+			-0.08,
+			if showUmbrella then 0.45 else swing,
+			0.08,
+			swing,
+			-swing,
+			walkBob
 	end
+	local breath = math.sin(posePhase * 0.55)
+	local microHead = math.sin(posePhase * 0.35 + 1.1)
 	if pose == "salute" then
-		return 0, 0, 0.04, -0.06, 2.35, -0.35, 0, 0
+		return breath * 0.015,
+			microHead * 0.025,
+			0.04 + breath * 0.02,
+			-0.06,
+			2.35 + breath * 0.025,
+			-0.35,
+			0,
+			0,
+			breath * 0.022
 	elseif pose == "bow" then
-		return -0.22, -0.30, 0.05, -0.06, 0.05, 0.06, 0, 0
+		return -0.22 + breath * 0.02,
+			-0.30 + microHead * 0.025,
+			0.05 + breath * 0.02,
+			-0.06,
+			0.05 + breath * 0.02,
+			0.06,
+			0,
+			0,
+			breath * 0.02
 	elseif pose == "pray" then
-		return -0.05, -0.08, 1.05, 0.22, 1.05, -0.22, 0, 0
+		return -0.05 + breath * 0.02,
+			-0.08 + microHead * 0.03,
+			1.05 + breath * 0.035,
+			0.22,
+			1.05 + breath * 0.035,
+			-0.22,
+			0,
+			0,
+			breath * 0.024
+	elseif pose == "conduct" then
+		local beat = posePhase * 0.9
+		local downUp = math.sin(beat * 2.0) * 0.28
+		local sway = math.sin(beat) * 0.26
+		return math.sin(beat) * 0.045,
+			-0.04 + math.sin(beat * 2.0) * 0.05,
+			1.25 + downUp,
+			-0.22 - sway,
+			1.32 + downUp * 1.15,
+			0.22 + sway,
+			0,
+			0,
+			math.abs(math.sin(beat)) * 0.03
+	elseif pose == "speak" then
+		local cadence = posePhase * 0.85
+		local gestureR = math.sin(cadence * 1.6) * 0.24 + math.sin(cadence * 0.7) * 0.14
+		local gestureL = math.sin(cadence * 1.1 + 1.4) * 0.12
+		return math.sin(cadence * 0.5) * 0.03,
+			math.sin(cadence * 1.9) * 0.06,
+			0.35 + gestureL,
+			-0.10 - math.sin(cadence * 0.8) * 0.05,
+			0.92 + gestureR,
+			0.16 + math.sin(cadence * 1.3) * 0.08,
+			0,
+			0,
+			breath * 0.024
 	elseif pose == "exercise" then
 		local lift = 1.65 + math.sin(posePhase * 2.2) * 0.85
 		local sway = math.sin(posePhase * 1.1) * 0.22
-		return 0, 0, lift, -0.18 - sway, lift, 0.18 - sway, 0, 0
+		return 0,
+			0,
+			lift,
+			-0.18 - sway,
+			lift,
+			0.18 - sway,
+			0,
+			0,
+			math.abs(math.sin(posePhase * 2.2)) * 0.035
 	elseif pose == "flag_pull" then
 		local pull = math.sin(posePhase * 2.0) * 0.42
-		return 0, 0.16, 1.55 + pull, 0.08, 1.55 - pull, -0.08, 0, 0
+		return 0,
+			0.16,
+			1.55 + pull,
+			0.08,
+			1.55 - pull,
+			-0.08,
+			0,
+			0,
+			math.sin(posePhase * 2.0) * 0.02
 	elseif pose == "sweep" then
 		local sweep = math.sin(posePhase * 2.4) * 0.38
-		return -0.08, -0.12, 0.95 + sweep, 0.18, 0.72 - sweep, -0.12, 0, 0
+		return -0.08,
+			-0.12,
+			0.95 + sweep,
+			0.18,
+			0.72 - sweep,
+			-0.12,
+			0,
+			0,
+			math.abs(math.sin(posePhase * 2.4)) * 0.025
 	end
-	-- "stand" / idle
-	return 0, 0, 0.06, -0.08, if showUmbrella then 0.45 else 0.06, 0.08, 0, 0
+	-- "stand" / idle (subtle breathing & micro head movement)
+	return breath * 0.015,
+		microHead * 0.03,
+		0.06 + breath * 0.03,
+		-0.08 - breath * 0.015,
+		if showUmbrella then 0.45 + breath * 0.02 else 0.06 - breath * 0.025,
+		0.08 + breath * 0.015,
+		0,
+		0,
+		breath * 0.025
 end
 
 local function flushRigTransforms(renderDt: number): ()
@@ -1629,7 +1822,12 @@ local function flushRigTransforms(renderDt: number): ()
 				local posDist = posDelta.Magnitude
 				local posChanged = false
 
-				if posDist > SNAP_TELEPORT_DIST_STUDS then
+				local override = activityOverrides[npcId]
+				local snapThreshold = if override ~= nil
+					then ACTIVITY_WALK_DIST_STUDS
+					else SNAP_TELEPORT_DIST_STUDS
+
+				if posDist > snapThreshold then
 					state.renderPos = state.pos
 					state.renderYaw = state.yaw
 					posChanged = true
@@ -1649,7 +1847,6 @@ local function flushRigTransforms(renderDt: number): ()
 					yawChanged = true
 				end
 
-				local override = activityOverrides[npcId]
 				local pose = if override ~= nil and override.pose ~= nil
 					then override.pose
 					else "stand"
@@ -1688,7 +1885,7 @@ local function flushRigTransforms(renderDt: number): ()
 				slot.lastPoseKey = poseKey
 
 				local s = state.scale
-				local torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX =
+				local torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX, bobY =
 					computePoseAngles(
 						pose,
 						state.isMoving or posDist > 0.12,
@@ -1699,7 +1896,7 @@ local function flushRigTransforms(renderDt: number): ()
 
 				local baseCF = CFrame.new(state.renderPos) * CFrame.Angles(0, state.renderYaw, 0)
 				local torsoCF = baseCF
-					* CFrame.new(0, 2.44 * s, 0)
+					* CFrame.new(0, (2.44 + bobY) * s, 0)
 					* CFrame.Angles(torsoPitch, 0, 0)
 				local headCF = torsoCF * CFrame.new(0, 1.24 * s, 0) * CFrame.Angles(headPitch, 0, 0)
 
@@ -1884,6 +2081,20 @@ function NpcLifeService.setDramaFocusNpcIds(npcIds: { string }): ()
 	end
 end
 
+function NpcLifeService.setActivityRigCap(cap: number?): ()
+	if cap == nil then
+		activityRigCapOverride = nil
+	elseif isFiniteNumber(cap) then
+		activityRigCapOverride = math.clamp(math.floor(cap), DEFAULT_MAX_RIGS, MAX_ACTIVITY_RIGS)
+	else
+		return
+	end
+	if started then
+		updateLodPool(collectPlayerPositions())
+		flushRigTransforms(0)
+	end
+end
+
 function NpcLifeService.setActivityOverrides(overrides: { [string]: ActivityOverride }?): ()
 	local prevIds: { [string]: boolean } = {}
 	for npcId in pairs(activityOverrides) do
@@ -1905,10 +2116,20 @@ function NpcLifeService.setActivityOverrides(overrides: { [string]: ActivityOver
 					yaw = ov.yaw,
 					pose = if type(ov.pose) == "string" then ov.pose else "stand",
 					label = if type(ov.label) == "string" then ov.label else nil,
+					uniform = if type(ov.uniform) == "string"
+							and UNIFORM_PALETTES[ov.uniform] ~= nil
+						then ov.uniform
+						else nil,
 				}
 				local state = simById[npcId]
 				if state ~= nil then
 					refreshStateTarget(state, false)
+					if state.rigIndex ~= nil then
+						local slot = rigPool[state.rigIndex]
+						if slot ~= nil and slot.npcId == npcId then
+							applyOutfitColors(slot, state)
+						end
+					end
 				end
 				prevIds[npcId] = nil
 			end
@@ -1919,6 +2140,12 @@ function NpcLifeService.setActivityOverrides(overrides: { [string]: ActivityOver
 		local state = simById[removedId]
 		if state ~= nil then
 			refreshStateTarget(state, false)
+			if state.rigIndex ~= nil then
+				local slot = rigPool[state.rigIndex]
+				if slot ~= nil and slot.npcId == removedId then
+					applyOutfitColors(slot, state)
+				end
+			end
 		end
 	end
 
@@ -1933,6 +2160,15 @@ function NpcLifeService.clearActivityOverrides(): ()
 		return
 	end
 	table.clear(activityOverrides)
+	for _, slot in ipairs(rigPool) do
+		local npcId = slot.npcId
+		if npcId ~= nil then
+			local state = simById[npcId]
+			if state ~= nil then
+				applyOutfitColors(slot, state)
+			end
+		end
+	end
 	refreshAllTargets(false)
 	if started then
 		updateLodPool(collectPlayerPositions())
@@ -2082,6 +2318,7 @@ function NpcLifeService.stop(): ()
 	table.clear(simById)
 	table.clear(dramaFocusSet)
 	table.clear(activityOverrides)
+	activityRigCapOverride = nil
 	table.clear(families)
 	table.clear(familyById)
 	table.clear(moveParts)
@@ -2157,7 +2394,7 @@ function NpcLifeService.start(deps: any?): Folder
 			waypointNodes = {},
 			waypointIndex = 1,
 			walkPhase = 0,
-			posePhase = 0,
+			posePhase = (computeStableHash(def.id) % 628) / 100,
 			walkSpeedStuds = def.walkSpeed * STUDS_PER_METER,
 			rigIndex = nil,
 			shirtColor = parseHexColor(def.shirtColor, DEFAULT_SHIRT),

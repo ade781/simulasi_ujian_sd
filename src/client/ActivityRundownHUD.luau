@@ -30,6 +30,7 @@ export type ActivityRundownPayload = {
 	speedMultiplier: number?,
 	fast: boolean?,
 	isFast: boolean?,
+	audioCue: string?,
 }
 
 export type InitOptions = {
@@ -115,6 +116,10 @@ local isActiveState = false
 local isFastMode = false
 local isBusy = false
 local lastControlAt = 0
+local lastActivityId: string? = nil
+local lastStepIndex: number? = nil
+local audioControllerRef: any = nil
+local audioControllerLoaded = false
 local activeProgressTween: Tween? = nil
 local connections: { RBXScriptConnection } = {}
 
@@ -171,6 +176,37 @@ local function notifySfx(sfxId: string): ()
 	local opts = optsRef
 	if opts and type(opts.onSfx) == "function" then
 		pcall(opts.onSfx, sfxId)
+	end
+end
+
+local function getAudioController(): any
+	if audioControllerLoaded then
+		return audioControllerRef
+	end
+	audioControllerLoaded = true
+	local module = script.Parent:FindFirstChild("AudioController")
+	if module and module:IsA("ModuleScript") then
+		local ok, mod = pcall(require, module)
+		if ok then
+			audioControllerRef = mod
+		end
+	end
+	return audioControllerRef
+end
+
+local function playCeremonyCue(cue: string): ()
+	local audio = getAudioController()
+	if type(audio) == "table" and type(audio.playCeremonyCue) == "function" then
+		pcall(audio.playCeremonyCue, cue)
+	else
+		notifySfx(cue)
+	end
+end
+
+local function stopCeremonyAudio(): ()
+	local audio = getAudioController()
+	if type(audio) == "table" and type(audio.stopCeremonyAudio) == "function" then
+		pcall(audio.stopCeremonyAudio)
 	end
 end
 
@@ -334,11 +370,33 @@ local function applyPayload(rawPayload: any): ()
 		else true
 
 	if not shouldBeActive then
+		lastActivityId = nil
+		lastStepIndex = nil
 		isFastMode = false
+		stopCeremonyAudio()
 		setProgress(0, false)
 		updateButtonStates()
 		setVisible(false)
 		return
+	end
+
+	local currentActivityId: string? = if type(payload.activityId) == "string"
+			and payload.activityId ~= ""
+		then payload.activityId
+		else nil
+	local currentStepIndex: number? = if type(payload.stepIndex) == "number"
+		then payload.stepIndex
+		else nil
+	local stepChanged = currentStepIndex ~= lastStepIndex or currentActivityId ~= lastActivityId
+	lastActivityId = currentActivityId
+	lastStepIndex = currentStepIndex
+
+	if payload.active == true and stepChanged then
+		if type(payload.audioCue) == "string" and payload.audioCue ~= "" then
+			playCeremonyCue(payload.audioCue)
+		else
+			stopCeremonyAudio()
+		end
 	end
 
 	isFastMode = resolveIsFast(payload)
@@ -471,6 +529,7 @@ local function makeControlButton(
 end
 
 function ActivityRundownHUD.destroy(): ()
+	stopCeremonyAudio()
 	cancelProgressTween()
 	disconnectAll()
 	if activeGui ~= nil then
@@ -491,6 +550,8 @@ function ActivityRundownHUD.destroy(): ()
 	isFastMode = false
 	isBusy = false
 	lastControlAt = 0
+	lastActivityId = nil
+	lastStepIndex = nil
 	setActiveAttributes(false)
 	notifyStateChanged(false)
 end
@@ -509,6 +570,8 @@ function ActivityRundownHUD.init(remotes: any, opts: InitOptions?): ()
 	isFastMode = false
 	isBusy = false
 	lastControlAt = 0
+	lastActivityId = nil
+	lastStepIndex = nil
 
 	local localPlayer = Players.LocalPlayer
 	if not localPlayer then
@@ -734,6 +797,7 @@ function ActivityRundownHUD.init(remotes: any, opts: InitOptions?): ()
 	end
 
 	trackConn(gui.Destroying:Connect(function()
+		stopCeremonyAudio()
 		cancelProgressTween()
 		disconnectAll()
 		if activeGui == gui then
@@ -749,6 +813,8 @@ function ActivityRundownHUD.init(remotes: any, opts: InitOptions?): ()
 			isFastMode = false
 			isBusy = false
 			lastControlAt = 0
+			lastActivityId = nil
+			lastStepIndex = nil
 			setActiveAttributes(false)
 			notifyStateChanged(false)
 		end

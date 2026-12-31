@@ -228,8 +228,8 @@ local function updateModeButtons(): ()
 
 	if upacaraSummaryLabel then
 		upacaraSummaryLabel.Text = if isRingkas
-			then "10 tahap · Mode Ringkas (~75 dtk)"
-			else "10 tahap · Mode Lengkap (~3 mnt)"
+			then "10 tahap · Mode Ringkas (~2,3 mnt)"
+			else "10 tahap · Mode Lengkap (~4,3 mnt)"
 	end
 end
 
@@ -685,7 +685,7 @@ function ActivityMiniUI.init(remotes: any): ()
 			ringkasBtn.Size = UDim2.new(0.5, -4, 1, 0)
 			ringkasBtn.BackgroundColor3 = Colors.Accent
 			ringkasBtn.BorderSizePixel = 0
-			ringkasBtn.Text = "Ringkas (~75 dtk)"
+			ringkasBtn.Text = "Ringkas (~2,3 mnt)"
 			ringkasBtn.TextColor3 = Colors.White
 			ringkasBtn.TextSize = 12
 			ringkasBtn.Font = Enum.Font.GothamBold
@@ -701,7 +701,7 @@ function ActivityMiniUI.init(remotes: any): ()
 			lengkapBtn.Size = UDim2.new(0.5, -4, 1, 0)
 			lengkapBtn.BackgroundColor3 = Colors.SurfaceMuted
 			lengkapBtn.BorderSizePixel = 0
-			lengkapBtn.Text = "Lengkap (~3 mnt)"
+			lengkapBtn.Text = "Lengkap (~4,3 mnt)"
 			lengkapBtn.TextColor3 = Colors.Ink
 			lengkapBtn.TextSize = 12
 			lengkapBtn.Font = Enum.Font.GothamBold
