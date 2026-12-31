@@ -31,7 +31,9 @@ EXPECTED_NODES: tuple[str, ...] = (
     "teras_tengah",
 )
 
-NODE_TABLE_NAMES = frozenset({"NODES", "WAYPOINTS", "WAYPOINT_NODES", "NODE_MAP"})
+NODE_TABLE_NAMES = frozenset(
+    {"NODES", "NODES_METERS", "WAYPOINTS", "WAYPOINT_NODES", "NODE_MAP"}
+)
 EDGE_TABLE_NAMES = frozenset({"EDGES", "ADJACENCY", "LINKS", "NEIGHBORS", "CONNECTIONS"})
 GRAPH_TABLE_NAMES = frozenset({"GRAPH", "WAYPOINT_GRAPH"})
 INLINE_EDGE_KEYS = ("neighbors", "edges", "connections", "adjacent", "links")
@@ -85,6 +87,44 @@ def skip_value(tokens: list[Token], pos: int) -> int:
     return pos
 
 
+def parse_vector3(tokens: list[Token], pos: int) -> tuple[tuple[float, float, float] | None, int]:
+    """Parse a Luau Vector3.new(x, y, z) call starting at 'Vector3'."""
+    n = len(tokens)
+    if not (
+        pos + 4 < n
+        and tokens[pos] == ("ident", "Vector3")
+        and tokens[pos + 1][1] == "."
+        and tokens[pos + 2] == ("ident", "new")
+        and tokens[pos + 3][1] == "("
+    ):
+        return None, skip_value(tokens, pos)
+
+    cursor = pos + 4
+    coords: list[float] = []
+    while cursor < n and tokens[cursor][1] != ")":
+        sign = 1.0
+        if tokens[cursor][1] == "-":
+            sign = -1.0
+            cursor += 1
+        elif tokens[cursor][1] == "+":
+            cursor += 1
+        if cursor < n and tokens[cursor][0] == "number":
+            coords.append(sign * float(tokens[cursor][1]))
+            cursor += 1
+        else:
+            return None, skip_value(tokens, pos)
+        if cursor < n and tokens[cursor][1] == ",":
+            cursor += 1
+        elif cursor < n and tokens[cursor][1] != ")":
+            return None, skip_value(tokens, pos)
+
+    if cursor < n and tokens[cursor][1] == ")":
+        cursor += 1
+    if len(coords) == 3:
+        return (coords[0], coords[1], coords[2]), cursor
+    return None, cursor
+
+
 def parse_value(tokens: list[Token], pos: int) -> tuple[Any, int]:
     n = len(tokens)
     if pos >= n:
@@ -106,6 +146,14 @@ def parse_value(tokens: list[Token], pos: int) -> tuple[Any, int]:
         if next_pos < n and tokens[next_pos][1] == ")":
             next_pos += 1
         return val, next_pos
+    if (
+        pos + 3 < n
+        and tokens[pos] == ("ident", "Vector3")
+        and tokens[pos + 1][1] == "."
+        and tokens[pos + 2] == ("ident", "new")
+        and tokens[pos + 3][1] == "("
+    ):
+        return parse_vector3(tokens, pos)
     return None, skip_value(tokens, pos)
 
 

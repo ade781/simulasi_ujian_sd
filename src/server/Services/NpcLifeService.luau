@@ -704,8 +704,9 @@ local function sanitizeSlot(raw: any): Types.NpcRoutineSlot?
 	local escortTargetId = if type(raw.escortTargetId) == "string"
 			and #raw.escortTargetId > 0
 		then raw.escortTargetId
-		elseif type(raw.escort_target_id) == "string" and #raw.escort_target_id > 0
-			then raw.escort_target_id
+		elseif
+			type(raw.escort_target_id) == "string" and #raw.escort_target_id > 0
+		then raw.escort_target_id
 		else nil
 	local dialogTag = if type(raw.dialogTag) == "string" and #raw.dialogTag > 0
 		then raw.dialogTag
@@ -763,8 +764,9 @@ local function sanitizeNpc(raw: any): NpcLifeDef?
 	local rainNode = if type(raw.rainOverrideNode) == "string"
 			and #raw.rainOverrideNode > 0
 		then raw.rainOverrideNode
-		elseif type(raw.rain_override_node) == "string" and #raw.rain_override_node > 0
-			then raw.rain_override_node
+		elseif
+			type(raw.rain_override_node) == "string" and #raw.rain_override_node > 0
+		then raw.rain_override_node
 		else homeNode
 	local walkSpeed = if isFiniteNumber(raw.walkSpeed) and raw.walkSpeed > 0
 		then raw.walkSpeed
@@ -788,14 +790,16 @@ local function sanitizeNpc(raw: any): NpcLifeDef?
 	local escortTargetId = if type(raw.escortTargetId) == "string"
 			and #raw.escortTargetId > 0
 		then raw.escortTargetId
-		elseif type(raw.escort_target_id) == "string" and #raw.escort_target_id > 0
-			then raw.escort_target_id
+		elseif
+			type(raw.escort_target_id) == "string" and #raw.escort_target_id > 0
+		then raw.escort_target_id
 		else nil
 	local favoriteGiftId = if type(raw.favoriteGiftId) == "string"
 			and #raw.favoriteGiftId > 0
 		then raw.favoriteGiftId
-		elseif type(raw.favorite_gift_id) == "string" and #raw.favorite_gift_id > 0
-			then raw.favorite_gift_id
+		elseif
+			type(raw.favorite_gift_id) == "string" and #raw.favorite_gift_id > 0
+		then raw.favorite_gift_id
 		else nil
 	local rawBirthday = if isFiniteNumber(raw.birthdayDay)
 		then raw.birthdayDay
@@ -883,11 +887,7 @@ local function getActiveSlot(def: NpcLifeDef, hour: number): Types.NpcRoutineSlo
 	return def.schedule[1]
 end
 
-local function assignTargetNode(
-	state: SimState,
-	targetNode: string,
-	snap: boolean
-): ()
+local function assignTargetNode(state: SimState, targetNode: string, snap: boolean): ()
 	state.targetNode = targetNode
 	if snap then
 		local pos = getNodePosStuds(targetNode)
@@ -926,12 +926,7 @@ local function refreshAllTargets(snap: boolean): ()
 	end
 end
 
-local function makeRigPart(
-	parent: Instance,
-	name: string,
-	size: Vector3,
-	color: Color3
-): Part
+local function makeRigPart(parent: Instance, name: string, size: Vector3, color: Color3): Part
 	local part = Instance.new("Part")
 	part.Name = name
 	part.Size = size
@@ -960,18 +955,10 @@ local function createRigSlot(index: number): RigSlot
 	local rightLeg = makeRigPart(model, "RightLeg", Vector3.new(0.62, 1.6, 0.62), DEFAULT_PANTS)
 
 	-- 2-part lightweight umbrella (hidden when dry)
-	local umbrellaHandle = makeRigPart(
-		model,
-		"UmbrellaHandle",
-		Vector3.new(0.12, 2.2, 0.12),
-		UMBRELLA_HANDLE_COLOR
-	)
-	local umbrellaCanopy = makeRigPart(
-		model,
-		"UmbrellaCanopy",
-		Vector3.new(3.0, 0.25, 3.0),
-		UMBRELLA_CANOPY_COLOR
-	)
+	local umbrellaHandle =
+		makeRigPart(model, "UmbrellaHandle", Vector3.new(0.12, 2.2, 0.12), UMBRELLA_HANDLE_COLOR)
+	local umbrellaCanopy =
+		makeRigPart(model, "UmbrellaCanopy", Vector3.new(3.0, 0.25, 3.0), UMBRELLA_CANOPY_COLOR)
 	umbrellaHandle.Transparency = 1
 	umbrellaCanopy.Transparency = 1
 
@@ -1129,10 +1116,7 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 			local isFocus = dramaFocusSet[npcId] == true
 			if
 				state == nil
-				or (
-					not isFocus
-					and nearestDistanceTo(state.pos, playerPositions) > despawnRadius
-				)
+				or (not isFocus and nearestDistanceTo(state.pos, playerPositions) > despawnRadius)
 			then
 				unbindRig(slot)
 			else
@@ -1214,11 +1198,7 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 	activeRigCount = activeCount
 end
 
-local function advanceToward(
-	state: SimState,
-	targetPos: Vector3,
-	maxStep: number
-): boolean
+local function advanceToward(state: SimState, targetPos: Vector3, maxStep: number): boolean
 	local delta = targetPos - state.pos
 	local flatDelta = Vector3.new(delta.X, 0, delta.Z)
 	local dist = flatDelta.Magnitude
@@ -1678,10 +1658,7 @@ function NpcLifeService.start(deps: any?): Folder
 	if weatherService ~= nil and type(weatherService.onWeatherChanged) == "function" then
 		local ok, unsub = pcall(weatherService.onWeatherChanged, function(wState: any)
 			if type(wState) == "table" and type(wState.id) == "string" then
-				NpcLifeService.setWeather(
-					wState.id :: Types.WeatherId,
-					wState.isRaining == true
-				)
+				NpcLifeService.setWeather(wState.id :: Types.WeatherId, wState.isRaining == true)
 			end
 		end)
 		if ok and type(unsub) == "function" then

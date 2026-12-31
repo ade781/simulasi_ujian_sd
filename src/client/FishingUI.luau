@@ -196,7 +196,7 @@ local function renderRodButtons(state: Types.FishingState?): ()
 				btn.BackgroundColor3 = if isBusy then Colors.MutedBtn else Colors.Gold
 				btn.TextColor3 = if isBusy then Colors.TextPrimary else Colors.Backdrop
 			end
-			btn.Active = (not isBusy) and (not owned)
+			btn.Active = (not isBusy) and not owned
 		end
 	end
 end
@@ -414,10 +414,8 @@ local function refreshState(): ()
 	local myToken = loadToken
 
 	task.spawn(function()
-		local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.FishingGetState,
-			invokeTimeoutSec
-		)
+		local ok, result =
+			RemoteInvokeHelper.invokeWithTimeout(remotesRef.FishingGetState, invokeTimeoutSec)
 		if myToken ~= loadToken then
 			return
 		end
@@ -445,15 +443,15 @@ local function handleCast(): ()
 	syncActionButtons()
 	setStatus("Melempar kail...", Colors.WaterFoam)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.FishingCast,
-		invokeTimeoutSec
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.FishingCast, invokeTimeoutSec)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
 		local rawWait = result.biteWaitSec
-		local waitSec = if type(rawWait) == "number" and rawWait > 0 and rawWait == rawWait
+		local waitSec = if type(rawWait) == "number"
+				and rawWait > 0
+				and rawWait == rawWait
 			then rawWait
 			else 3.0
 		-- Track countdown strictly with client os.clock() + server-returned wait duration.
@@ -464,7 +462,9 @@ local function handleCast(): ()
 		startCountdownLoop()
 		setStatus(string.format("Kail di air... tunggu %.1fd", waitSec), Colors.WaterFoam)
 	else
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lempar lagi."
 			else "Gagal melempar kail."
@@ -493,10 +493,8 @@ local function handleReel(): ()
 	syncActionButtons()
 	setStatus("Menarik kail...", Colors.WaterFoam)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.FishingReel,
-		invokeTimeoutSec
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.FishingReel, invokeTimeoutSec)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -511,7 +509,9 @@ local function handleReel(): ()
 		setStatus(string.format("Dapat %s! (+%d XP)%s", name, xp, extra), rarityColor)
 		refreshState()
 	else
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lempar ulang."
 			else "Ikan lepas dari kail."
@@ -538,11 +538,8 @@ local function handleBuyRod(rod: Types.FishingRodDef): ()
 	syncActionButtons()
 	setStatus(string.format("Membeli %s...", rod.name), Colors.WaterFoam)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.FishingBuyRod,
-		invokeTimeoutSec,
-		rod.id
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.FishingBuyRod, invokeTimeoutSec, rod.id)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -562,7 +559,9 @@ local function handleBuyRod(rod: Types.FishingRodDef): ()
 		end
 		refreshState()
 	else
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba beli lagi."
 			else string.format("Gagal membeli %s.", rod.name)
@@ -585,10 +584,8 @@ local function handleSellAll(): ()
 	syncActionButtons()
 	setStatus("Menjual semua ikan...", Colors.WaterFoam)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.FishingSellAll,
-		invokeTimeoutSec
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.FishingSellAll, invokeTimeoutSec)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -598,7 +595,9 @@ local function handleSellAll(): ()
 		setStatus(msg, Colors.Gold)
 		refreshState()
 	else
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba jual lagi."
 			else "Gagal menjual ikan."
@@ -787,7 +786,7 @@ local function buildGui(): ()
 			bgColor = Colors.Surface,
 			textColor = Colors.TextPrimary,
 			textSize = 11,
-			size = UDim2.new(0.32, 0, 1, 0),
+			size = UDim2.fromScale(0.32, 1),
 			layoutOrder = idx,
 			cornerRadius = 8,
 			strokeColor = Colors.RowBorder,
@@ -813,14 +812,8 @@ local function buildGui(): ()
 	newBagSummaryLbl.Size = UDim2.new(1, -4, 0, 20)
 	bagSummaryLabel = newBagSummaryLbl
 
-	local bagCard = CompetitionUIHelpers.createCard(
-		body,
-		"BagCard",
-		Colors.Surface,
-		Colors.RowBorder,
-		10,
-		1
-	)
+	local bagCard =
+		CompetitionUIHelpers.createCard(body, "BagCard", Colors.Surface, Colors.RowBorder, 10, 1)
 	bagCard.Position = UDim2.fromOffset(0, 204)
 	bagCard.Size = UDim2.new(1, 0, 1, -314)
 

@@ -3898,11 +3898,7 @@ local function buildMushola(parent: Folder, denah: any)
 		model,
 		"DoorPlaque",
 		Vector3.new(0.06 * STUDS, 0.34 * STUDS, 1.38 * STUDS),
-		CFrame.new(
-			(roomX2 + 0.13) * STUDS,
-			(elev + DOOR_H + BOVEN_H + 0.20) * STUDS,
-			doorZ * STUDS
-		),
+		CFrame.new((roomX2 + 0.13) * STUDS, (elev + DOOR_H + BOVEN_H + 0.20) * STUDS, doorZ * STUDS),
 		SchoolPalette.Exterior.SignBackground,
 		SchoolPalette.Exterior.SignTextBlue,
 		"MUSHOLA",
@@ -4277,8 +4273,7 @@ local function buildMushola(parent: Folder, denah: any)
 			model,
 			"CrescentSeg_" .. tostring(s),
 			Vector3.new(0.048 * STUDS, thickness * STUDS, segLen * STUDS),
-			CFrame.new(tajugCX * STUDS, cy * STUDS, cz * STUDS)
-				* CFrame.Angles(-tangentAngle, 0, 0),
+			CFrame.new(tajugCX * STUDS, cy * STUDS, cz * STUDS) * CFrame.Angles(-tangentAngle, 0, 0),
 			domeSilver,
 			silverMat,
 			false

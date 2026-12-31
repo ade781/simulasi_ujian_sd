@@ -606,11 +606,7 @@ local function getEconomy(): any?
 end
 
 local function getProgression(): any?
-	return resolveService(
-		"ProgressionService",
-		depsRef.progressionService,
-		depsRef.progression
-	)
+	return resolveService("ProgressionService", depsRef.progressionService, depsRef.progression)
 end
 
 local function getQuest(): any?
@@ -710,10 +706,7 @@ local function setNpcFocus(npcIds: { string }): ()
 		local ok, err = pcall(npcLife.setDramaFocusNpcIds, copy)
 		if not ok then
 			warn(
-				string.format(
-					"[VillageDramaService] setDramaFocusNpcIds gagal: %s",
-					tostring(err)
-				)
+				string.format("[VillageDramaService] setDramaFocusNpcIds gagal: %s", tostring(err))
 			)
 		end
 	end
@@ -841,10 +834,7 @@ local function recordHelpInProfile(userId: number): (boolean, number, number)
 	local dp = getDataPersistence()
 	if dp == nil or type(dp.updateProfileV5) ~= "function" then
 		warn(
-			string.format(
-				"[VillageDramaService] DataPersistence tidak tersedia userId=%d",
-				userId
-			)
+			string.format("[VillageDramaService] DataPersistence tidak tersedia userId=%d", userId)
 		)
 		return false, 0, 0
 	end
@@ -909,14 +899,7 @@ local function awardParticipant(userId: number, snap: CompletionSnapshot): ()
 		and type(economy.awardActivity) == "function"
 		and (snap.rewardCoins > 0 or snap.rewardStars > 0)
 	then
-		pcall(
-			economy.awardActivity,
-			userId,
-			activityKey,
-			snap.rewardCoins,
-			snap.rewardStars,
-			0
-		)
+		pcall(economy.awardActivity, userId, activityKey, snap.rewardCoins, snap.rewardStars, 0)
 	end
 
 	local progression = getProgression()

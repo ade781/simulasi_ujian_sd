@@ -234,14 +234,10 @@ local connections: { RBXScriptConnection } = {}
 local markedReadSentForSession: { [string]: boolean } = {}
 
 local darkenColor = BookReaderHelpers.darkenColor
-local lightenColor = BookReaderHelpers.lightenColor
 local addCorner = BookReaderHelpers.addCorner
-local addRoundCorner = BookReaderHelpers.addRoundCorner
 local addStroke = BookReaderHelpers.addStroke
 local addPadding = BookReaderHelpers.addPadding
 local addGradient = BookReaderHelpers.addGradient
-local addShape = BookReaderHelpers.addShape
-local addCircle = BookReaderHelpers.addCircle
 local makeLabel = BookReaderHelpers.makeLabel
 local makeButton = BookReaderHelpers.makeButton
 local clearChildren = BookReaderHelpers.clearChildren
@@ -2933,18 +2929,10 @@ local function buildModal(gui: ScreenGui)
 	addStroke(pagesHost, Colors.PaperBorder, 1)
 	pagesHost.Parent = shell
 
-	leftScroll,
-		leftRunningHeaderLabel,
-		leftChapterLabel,
-		leftBodyLabel,
-		leftPageNumLabel,
-		leftRibbon = buildSinglePageColumn(pagesHost, "LeftPage", false)
-	rightScroll,
-		rightRunningHeaderLabel,
-		rightChapterLabel,
-		rightBodyLabel,
-		rightPageNumLabel,
-		rightRibbon = buildSinglePageColumn(pagesHost, "RightPage", true)
+	leftScroll, leftRunningHeaderLabel, leftChapterLabel, leftBodyLabel, leftPageNumLabel, leftRibbon =
+		buildSinglePageColumn(pagesHost, "LeftPage", false)
+	rightScroll, rightRunningHeaderLabel, rightChapterLabel, rightBodyLabel, rightPageNumLabel, rightRibbon =
+		buildSinglePageColumn(pagesHost, "RightPage", true)
 
 	-- Decorative End-of-Book Leaf on final spread when total pages is odd
 	if rightPageFrame then

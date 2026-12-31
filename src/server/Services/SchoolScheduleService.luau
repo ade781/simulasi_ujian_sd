@@ -317,9 +317,7 @@ local function notifyNewspaperDayChanged(newDay: number): ()
 	if svc ~= nil and type(svc.refreshForDay) == "function" then
 		local ok, err = pcall(svc.refreshForDay, newDay)
 		if not ok then
-			warn(
-				`[SchoolScheduleService] NewspaperService.refreshForDay failed: {tostring(err)}`
-			)
+			warn(`[SchoolScheduleService] NewspaperService.refreshForDay failed: {tostring(err)}`)
 		end
 	end
 end

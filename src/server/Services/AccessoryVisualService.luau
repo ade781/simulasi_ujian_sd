@@ -134,12 +134,7 @@ local function createAccessoryPart(
 	return part
 end
 
-local function attachWeldedPart(
-	character: Model,
-	anchor: BasePart,
-	part: Part,
-	offset: CFrame
-): ()
+local function attachWeldedPart(character: Model, anchor: BasePart, part: Part, offset: CFrame): ()
 	part.CFrame = anchor.CFrame * offset
 
 	local weld = Instance.new("WeldConstraint")
@@ -250,8 +245,7 @@ local function applyHat(
 			Enum.Material.WoodPlanks,
 			Enum.PartType.Cylinder
 		)
-		local brimOffset = CFrame.new(0, headTopY + 0.06, 0)
-			* CFrame.Angles(0, 0, math.rad(90))
+		local brimOffset = CFrame.new(0, headTopY + 0.06, 0) * CFrame.Angles(0, 0, math.rad(90))
 		attachWeldedPart(character, head, brim, brimOffset)
 		partsUsed += 1
 
@@ -321,11 +315,7 @@ local function applyShoes(
 		local limb = findBasePart(character, slot.candidates)
 		if limb ~= nil then
 			local trimHeight = math.min(0.22, limb.Size.Y * 0.7)
-			local trimSize = Vector3.new(
-				limb.Size.X * 1.03,
-				trimHeight,
-				limb.Size.Z * 1.04
-			)
+			local trimSize = Vector3.new(limb.Size.X * 1.03, trimHeight, limb.Size.Z * 1.04)
 			local trimPart = createAccessoryPart(
 				slot.name,
 				trimSize,
@@ -383,11 +373,7 @@ local function applyTrail(character: Model, item: Config.CosmeticItemDef): boole
 	return true
 end
 
-local function applyPin(
-	character: Model,
-	userId: number,
-	partsUsed: number
-): (boolean, number)
+local function applyPin(character: Model, userId: number, partsUsed: number): (boolean, number)
 	if partsUsed + 1 > MAX_PARTS_PER_CHARACTER then
 		return false, partsUsed
 	end

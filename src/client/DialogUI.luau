@@ -448,15 +448,7 @@ local function renderMetaChips(meta: NpcMetaPayload?): ()
 	end
 	if meta.isSheltering == true then
 		count += 1
-		makeMetaChip(
-			row,
-			"ShelterChip",
-			"Berteduh",
-			SOFT_GOLD,
-			GOLD_TEXT,
-			Colors.Gold,
-			count
-		)
+		makeMetaChip(row, "ShelterChip", "Berteduh", SOFT_GOLD, GOLD_TEXT, Colors.Gold, count)
 	elseif meta.isRaining == true then
 		count += 1
 		makeMetaChip(
@@ -500,12 +492,8 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 	end
 
 	isBusy = true
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.DialogChoose,
-		nil,
-		nodeId,
-		choiceId
-	)
+	local ok, res =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.DialogChoose, nil, nodeId, choiceId)
 	isBusy = false
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -524,7 +512,8 @@ local function handleChoice(nodeId: string, choiceId: string): ()
 		currentMemoryMeta = res.memoryMeta :: MemoryMetaPayload
 	end
 
-	local secretMsg = if type(res.secretTriggered) == "string" and res.secretTriggered ~= ""
+	local secretMsg = if type(res.secretTriggered) == "string"
+			and res.secretTriggered ~= ""
 		then res.secretTriggered
 		else nil
 	if secretMsg ~= nil then
@@ -743,7 +732,7 @@ local function buildGui(): ScreenGui
 	local headerRow = Instance.new("Frame")
 	headerRow.Name = "HeaderRow"
 	headerRow.LayoutOrder = 1
-	headerRow.Size = UDim2.new(1, 0, 0, 0)
+	headerRow.Size = UDim2.fromScale(1, 0)
 	headerRow.AutomaticSize = Enum.AutomaticSize.Y
 	headerRow.BackgroundTransparency = 1
 	headerRow.Parent = box
@@ -823,7 +812,7 @@ local function buildGui(): ScreenGui
 	local memoryRow = Instance.new("Frame")
 	memoryRow.Name = "MemoryMetaRow"
 	memoryRow.LayoutOrder = 3
-	memoryRow.Size = UDim2.new(1, 0, 0, 0)
+	memoryRow.Size = UDim2.fromScale(1, 0)
 	memoryRow.AutomaticSize = Enum.AutomaticSize.Y
 	memoryRow.BackgroundTransparency = 1
 	memoryRow.Visible = false
@@ -859,7 +848,7 @@ local function buildGui(): ScreenGui
 	local contentScroll = Instance.new("ScrollingFrame")
 	contentScroll.Name = "ContentScroll"
 	contentScroll.LayoutOrder = 2
-	contentScroll.Size = UDim2.new(1, 0, 0, 0)
+	contentScroll.Size = UDim2.fromScale(1, 0)
 	contentScroll.BackgroundTransparency = 1
 	contentScroll.BorderSizePixel = 0
 	contentScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -883,7 +872,7 @@ local function buildGui(): ScreenGui
 	local metaRow = Instance.new("Frame")
 	metaRow.Name = "MetaChipsRow"
 	metaRow.LayoutOrder = 0
-	metaRow.Size = UDim2.new(1, 0, 0, 0)
+	metaRow.Size = UDim2.fromScale(1, 0)
 	metaRow.AutomaticSize = Enum.AutomaticSize.Y
 	metaRow.BackgroundTransparency = 1
 	metaRow.Visible = false
@@ -901,7 +890,7 @@ local function buildGui(): ScreenGui
 	local sBanner = Instance.new("Frame")
 	sBanner.Name = "SecretBanner"
 	sBanner.LayoutOrder = 1
-	sBanner.Size = UDim2.new(1, 0, 0, 0)
+	sBanner.Size = UDim2.fromScale(1, 0)
 	sBanner.AutomaticSize = Enum.AutomaticSize.Y
 	sBanner.BackgroundColor3 = SecretColors.Bg
 	sBanner.BorderSizePixel = 0
@@ -914,7 +903,7 @@ local function buildGui(): ScreenGui
 
 	local sBannerLabel = Instance.new("TextLabel")
 	sBannerLabel.Name = "Text"
-	sBannerLabel.Size = UDim2.new(1, 0, 0, 0)
+	sBannerLabel.Size = UDim2.fromScale(1, 0)
 	sBannerLabel.AutomaticSize = Enum.AutomaticSize.Y
 	sBannerLabel.BackgroundTransparency = 1
 	sBannerLabel.Font = Enum.Font.GothamBold
@@ -930,7 +919,7 @@ local function buildGui(): ScreenGui
 	local textLabel = Instance.new("TextLabel")
 	textLabel.Name = "DialogText"
 	textLabel.LayoutOrder = 2
-	textLabel.Size = UDim2.new(1, 0, 0, 0)
+	textLabel.Size = UDim2.fromScale(1, 0)
 	textLabel.AutomaticSize = Enum.AutomaticSize.Y
 	textLabel.BackgroundTransparency = 1
 	textLabel.Font = Enum.Font.Gotham
@@ -948,7 +937,7 @@ local function buildGui(): ScreenGui
 	local choices = Instance.new("Frame")
 	choices.Name = "ChoicesContainer"
 	choices.LayoutOrder = 3
-	choices.Size = UDim2.new(1, 0, 0, 0)
+	choices.Size = UDim2.fromScale(1, 0)
 	choices.AutomaticSize = Enum.AutomaticSize.Y
 	choices.BackgroundTransparency = 1
 	choices.Parent = contentScroll
@@ -1010,11 +999,7 @@ function DialogUI.open(npcId: string): ()
 	end
 
 	isBusy = true
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.DialogStart,
-		nil,
-		npcId
-	)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.DialogStart, nil, npcId)
 	isBusy = false
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -1022,7 +1007,9 @@ function DialogUI.open(npcId: string): ()
 	end
 
 	if not ok or type(res) ~= "table" or res.ok ~= true or type(res.node) ~= "table" then
-		local msg = if type(res) == "table" and type(res.message) == "string" and res.message ~= ""
+		local msg = if type(res) == "table"
+				and type(res.message) == "string"
+				and res.message ~= ""
 			then res.message
 			else "Dialog NPC tidak tersedia saat ini."
 		showRewardToast(msg)
@@ -1030,9 +1017,7 @@ function DialogUI.open(npcId: string): ()
 	end
 
 	currentNpcId = npcId
-	currentNpcMeta = if type(res.npcMeta) == "table"
-		then res.npcMeta :: NpcMetaPayload
-		else nil
+	currentNpcMeta = if type(res.npcMeta) == "table" then res.npcMeta :: NpcMetaPayload else nil
 	currentMemoryMeta = if type(res.memoryMeta) == "table"
 		then res.memoryMeta :: MemoryMetaPayload
 		else nil

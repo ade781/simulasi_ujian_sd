@@ -69,7 +69,6 @@ local started = false
 local commandsRegistered = false
 local remotesRef: any = nil
 local removingConn: RBXScriptConnection? = nil
-local commandConns: { RBXScriptConnection } = {}
 local siblingCache: { [string]: any } = {}
 local uniformLabels: { [string]: string }? = nil
 local lastCommandAt: { [number]: number } = {}
@@ -115,10 +114,7 @@ end
 
 local function getUniformLabel(uniformId: any): string
 	if uniformLabels == nil then
-		local map: { [string]: string } = {}
-		for id, label in pairs(FALLBACK_UNIFORM_LABELS) do
-			map[id] = label
-		end
+		local map: { [string]: string } = table.clone(FALLBACK_UNIFORM_LABELS)
 
 		local ok, cfg = pcall(function()
 			local shared = ReplicatedStorage:FindFirstChild("Shared")
@@ -277,7 +273,11 @@ local function handleQuestCommand(player: Player): CommandResult
 			completedCount,
 			unclaimedCount
 		)
-		else string.format("Ringkasan misi: %d aktif, %d selesai.", activeCount, completedCount)
+		else string.format(
+			"Ringkasan misi: %d aktif, %d selesai.",
+			activeCount,
+			completedCount
+		)
 
 	fireNotice(player, { kind = "chat_command", command = "/misi", message = message })
 	return { ok = true, message = message }
@@ -470,22 +470,19 @@ local function registerTextChatCommands(): ()
 				cmd = created
 			end
 
-			local conn = cmd.Triggered:Connect(
-				function(textSource: TextSource, unfilteredText: string)
-					if textSource == nil then
-						return
-					end
-					local player = Players:GetPlayerByUserId(textSource.UserId)
-					if player == nil then
-						return
-					end
-					local arg: string? = if def.name == "/emote"
-						then extractArgAfterAlias(unfilteredText)
-						else nil
-					TextChatCommandService.executeForPlayer(player, def.name, arg)
+			cmd.Triggered:Connect(function(textSource: TextSource, unfilteredText: string)
+				if textSource == nil then
+					return
 				end
-			)
-			table.insert(commandConns, conn)
+				local player = Players:GetPlayerByUserId(textSource.UserId)
+				if player == nil then
+					return
+				end
+				local arg: string? = if def.name == "/emote"
+					then extractArgAfterAlias(unfilteredText)
+					else nil
+				TextChatCommandService.executeForPlayer(player, def.name, arg)
+			end)
 		end
 
 		commandsRegistered = true

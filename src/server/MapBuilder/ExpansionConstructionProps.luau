@@ -737,12 +737,7 @@ local function gangEastX(edge: WestEdge, z: number): number
 end
 
 -- Traffic cones & yellow-black hazard tape along South (Jl. Samas Kretek) & West (Gang Masjid)
-local function buildPerimeterSafety(
-	parent: Instance,
-	S: number,
-	baseY: number,
-	edge: WestEdge
-): ()
+local function buildPerimeterSafety(parent: Instance, S: number, baseY: number, edge: WestEdge): ()
 	local model = Instance.new("Model")
 	model.Name = "PerimeterSafety"
 	model.Parent = parent
@@ -799,10 +794,8 @@ local function buildWestDitchAndBridge(
 	local p2 = Vector3.new(gangEastX(edge, zMax) + ditchOffset, 0, zMax)
 	local ditchLen = (p2 - p1).Magnitude
 	local mid = (p1 + p2) / 2
-	local baseCf = CFrame.lookAt(
-		Vector3.new(mid.X * S, 0, mid.Z * S),
-		Vector3.new(p1.X * S, 0, p1.Z * S)
-	)
+	local baseCf =
+		CFrame.lookAt(Vector3.new(mid.X * S, 0, mid.Z * S), Vector3.new(p1.X * S, 0, p1.Z * S))
 	local wallOff = (ditchW - wallT) / 2
 	local wallH = math.max(0.14, baseY - ditchFloorY + 0.16)
 

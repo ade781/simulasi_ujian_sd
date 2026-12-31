@@ -95,13 +95,8 @@ local function awardSingleFriendBonus(userId: number, friendUserId: number): (nu
 	local economy = getEconomyService()
 	if economy ~= nil and type(economy.awardActivity) == "function" then
 		local activityId = FRIEND_BONUS_ACTIVITY_PREFIX .. tostring(friendUserId)
-		local okEco, ecoResult = pcall(
-			economy.awardActivity,
-			userId,
-			activityId,
-			FRIEND_BONUS_COINS,
-			0
-		)
+		local okEco, ecoResult =
+			pcall(economy.awardActivity, userId, activityId, FRIEND_BONUS_COINS, 0)
 		if
 			okEco
 			and type(ecoResult) == "table"
@@ -115,12 +110,8 @@ local function awardSingleFriendBonus(userId: number, friendUserId: number): (nu
 	local xpGranted = 0
 	local progression = getProgressionService()
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local okProg, progResult = pcall(
-			progression.addXp,
-			userId,
-			FRIEND_BONUS_XP,
-			FRIEND_BONUS_XP_REASON
-		)
+		local okProg, progResult =
+			pcall(progression.addXp, userId, FRIEND_BONUS_XP, FRIEND_BONUS_XP_REASON)
 		if okProg and type(progResult) == "table" and progResult.ok == true then
 			if type(progResult.xpAdded) == "number" then
 				xpGranted = math.max(0, math.floor(progResult.xpAdded))

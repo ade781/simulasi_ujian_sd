@@ -293,11 +293,7 @@ local function setSummary(text: string, isSecretStyle: boolean): ()
 	end
 end
 
-local function showEmptyMessage(
-	scroll: ScrollingFrame,
-	text: string,
-	isSecretStyle: boolean
-): ()
+local function showEmptyMessage(scroll: ScrollingFrame, text: string, isSecretStyle: boolean): ()
 	local card = CompetitionUIHelpers.createCard(
 		scroll,
 		"EmptyCard",
@@ -306,7 +302,7 @@ local function showEmptyMessage(
 		10,
 		1.2
 	)
-	card.Size = UDim2.new(1, 0, 0, 0)
+	card.Size = UDim2.fromScale(1, 0)
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	CompetitionUIHelpers.addPadding(card, 14, 14, 14, 14)
 
@@ -318,7 +314,7 @@ local function showEmptyMessage(
 		Enum.Font.GothamMedium,
 		Enum.TextXAlignment.Center
 	)
-	lbl.Size = UDim2.new(1, 0, 0, 0)
+	lbl.Size = UDim2.fromScale(1, 0)
 	lbl.AutomaticSize = Enum.AutomaticSize.Y
 	lbl.TextWrapped = true
 end
@@ -338,7 +334,7 @@ local function buildNpcRow(
 		1
 	)
 	row.LayoutOrder = order
-	row.Size = UDim2.new(1, 0, 0, 0)
+	row.Size = UDim2.fromScale(1, 0)
 	row.AutomaticSize = Enum.AutomaticSize.Y
 	CompetitionUIHelpers.addPadding(row, 7, 9, 7, 9)
 
@@ -401,14 +397,14 @@ local function buildNpcRow(
 	)
 	actLbl.Name = "Activity"
 	actLbl.LayoutOrder = 2
-	actLbl.Size = UDim2.new(1, 0, 0, 0)
+	actLbl.Size = UDim2.fromScale(1, 0)
 	actLbl.AutomaticSize = Enum.AutomaticSize.Y
 	actLbl.TextWrapped = true
 
 	local badges = Instance.new("Frame")
 	badges.Name = "Badges"
 	badges.LayoutOrder = 3
-	badges.Size = UDim2.new(1, 0, 0, 0)
+	badges.Size = UDim2.fromScale(1, 0)
 	badges.AutomaticSize = Enum.AutomaticSize.Y
 	badges.BackgroundTransparency = 1
 	badges.Parent = row
@@ -419,22 +415,14 @@ local function buildNpcRow(
 	badgeLayout.Padding = UDim.new(0, 5)
 	badgeLayout.Parent = badges
 
-	makeBadge(
-		badges,
-		"NodeBadge",
-		formatNodeLabel(npc.currentNode),
-		SOFT_BLUE,
-		BLUE_TEXT,
-		1
-	)
+	makeBadge(badges, "NodeBadge", formatNodeLabel(npc.currentNode), SOFT_BLUE, BLUE_TEXT, 1)
 
 	if npc.isSheltering then
 		makeBadge(badges, "ShelterBadge", "Berteduh", SOFT_AMBER, AMBER_TEXT, 2)
 	end
 
 	if type(npc.escortTargetId) == "string" and npc.escortTargetId ~= "" then
-		local targetName = npcNameById[npc.escortTargetId]
-			or formatNodeLabel(npc.escortTargetId)
+		local targetName = npcNameById[npc.escortTargetId] or formatNodeLabel(npc.escortTargetId)
 		makeBadge(
 			badges,
 			"EscortBadge",
@@ -545,7 +533,7 @@ local function renderWargaList(payload: SnapshotPayload): ()
 			1.2
 		)
 		card.LayoutOrder = cardOrder
-		card.Size = UDim2.new(1, 0, 0, 0)
+		card.Size = UDim2.fromScale(1, 0)
 		card.AutomaticSize = Enum.AutomaticSize.Y
 		CompetitionUIHelpers.addPadding(card, 10, 10, 10, 10)
 
@@ -597,7 +585,7 @@ local function renderWargaList(payload: SnapshotPayload): ()
 			Enum.TextXAlignment.Left
 		)
 		metaLbl.LayoutOrder = 2
-		metaLbl.Size = UDim2.new(1, 0, 0, 0)
+		metaLbl.Size = UDim2.fromScale(1, 0)
 		metaLbl.AutomaticSize = Enum.AutomaticSize.Y
 		metaLbl.TextWrapped = true
 
@@ -679,7 +667,7 @@ local function renderSecretList(payload: SecretPayload): ()
 			1.5
 		)
 		card.LayoutOrder = idx
-		card.Size = UDim2.new(1, 0, 0, 0)
+		card.Size = UDim2.fromScale(1, 0)
 		card.AutomaticSize = Enum.AutomaticSize.Y
 		CompetitionUIHelpers.addPadding(card, 10, 12, 10, 12)
 
@@ -743,7 +731,7 @@ local function renderSecretList(payload: SecretPayload): ()
 				Enum.TextXAlignment.Left
 			)
 			descLbl.LayoutOrder = 2
-			descLbl.Size = UDim2.new(1, 0, 0, 0)
+			descLbl.Size = UDim2.fromScale(1, 0)
 			descLbl.AutomaticSize = Enum.AutomaticSize.Y
 			descLbl.TextWrapped = true
 		end
@@ -758,7 +746,7 @@ local function renderSecretList(payload: SecretPayload): ()
 				Enum.TextXAlignment.Left
 			)
 			hintLbl.LayoutOrder = 3
-			hintLbl.Size = UDim2.new(1, 0, 0, 0)
+			hintLbl.Size = UDim2.fromScale(1, 0)
 			hintLbl.AutomaticSize = Enum.AutomaticSize.Y
 			hintLbl.TextWrapped = true
 		end
@@ -778,10 +766,8 @@ local function fetchAndRenderWarga(): ()
 
 	isFetchingWarga = true
 	setSummary("Memuat data warga...", false)
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.GetNpcLifeSnapshot,
-		FETCH_TIMEOUT_SEC
-	)
+	local ok, res =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetNpcLifeSnapshot, FETCH_TIMEOUT_SEC)
 	isFetchingWarga = false
 
 	if screenGui == nil or screenGui.Parent == nil or activeTab ~= "warga" then
@@ -819,10 +805,8 @@ local function fetchAndRenderSecret(): ()
 
 	isFetchingSecret = true
 	setSummary("Memuat misi rahasia...", true)
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.GetSecretMissions,
-		FETCH_TIMEOUT_SEC
-	)
+	local ok, res =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetSecretMissions, FETCH_TIMEOUT_SEC)
 	isFetchingSecret = false
 
 	if screenGui == nil or screenGui.Parent == nil or activeTab ~= "rahasia" then
@@ -946,7 +930,7 @@ local function buildGui(): ScreenGui
 	)
 	tTitle.Name = "Title"
 	tTitle.LayoutOrder = 1
-	tTitle.Size = UDim2.new(1, 0, 0, 0)
+	tTitle.Size = UDim2.fromScale(1, 0)
 	tTitle.AutomaticSize = Enum.AutomaticSize.Y
 	tTitle.TextWrapped = true
 	toastTitleLabel = tTitle
@@ -961,7 +945,7 @@ local function buildGui(): ScreenGui
 	)
 	tBody.Name = "Subtitle"
 	tBody.LayoutOrder = 2
-	tBody.Size = UDim2.new(1, 0, 0, 0)
+	tBody.Size = UDim2.fromScale(1, 0)
 	tBody.AutomaticSize = Enum.AutomaticSize.Y
 	tBody.TextWrapped = true
 	toastBodyLabel = tBody
@@ -1183,9 +1167,7 @@ function NpcRoutineUI.init(remotes: any, opts: NpcRoutineUIOpts?): ()
 			then opts.playSfx
 			elseif type(opts.onSfx) == "function" then opts.onSfx
 			else nil
-		onOpenMemoryRef = if type(opts.onOpenMemory) == "function"
-			then opts.onOpenMemory
-			else nil
+		onOpenMemoryRef = if type(opts.onOpenMemory) == "function" then opts.onOpenMemory else nil
 	else
 		playSfxRef = nil
 		onOpenMemoryRef = nil

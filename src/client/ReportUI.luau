@@ -792,20 +792,10 @@ local function buildReportPanel(parent: Frame): Frame
 	statsLayout.Padding = UDim.new(0, 8)
 	statsLayout.Parent = statsRow
 
-	statTotalLabel = ReportUIHelpers.createStatCard(
-		statsRow,
-		"TotalExams",
-		1,
-		"Total Ujian",
-		Colors.Primary
-	)
-	statStickersLabel = ReportUIHelpers.createStatCard(
-		statsRow,
-		"Stickers",
-		2,
-		"Stiker Terbuka",
-		Colors.Gold
-	)
+	statTotalLabel =
+		ReportUIHelpers.createStatCard(statsRow, "TotalExams", 1, "Total Ujian", Colors.Primary)
+	statStickersLabel =
+		ReportUIHelpers.createStatCard(statsRow, "Stickers", 2, "Stiker Terbuka", Colors.Gold)
 	statAvgLabel = ReportUIHelpers.createStatCard(
 		statsRow,
 		"AvgBest",
@@ -908,13 +898,8 @@ local function buildStatsPanel(parent: Frame): Frame
 	statsLayout.Padding = UDim.new(0, 8)
 	statsLayout.Parent = statsRow
 
-	statsTotalLabel = ReportUIHelpers.createStatCard(
-		statsRow,
-		"TotalExams",
-		1,
-		"Total Ujian",
-		Colors.Primary
-	)
+	statsTotalLabel =
+		ReportUIHelpers.createStatCard(statsRow, "TotalExams", 1, "Total Ujian", Colors.Primary)
 	statsAvgLabel = ReportUIHelpers.createStatCard(
 		statsRow,
 		"AvgScore",
@@ -922,13 +907,8 @@ local function buildStatsPanel(parent: Frame): Frame
 		"Rata-rata",
 		SchoolPalette.Exterior.SignTextBlue
 	)
-	statsHighestLabel = ReportUIHelpers.createStatCard(
-		statsRow,
-		"HighestScore",
-		3,
-		"Skor Tertinggi",
-		Colors.Gold
-	)
+	statsHighestLabel =
+		ReportUIHelpers.createStatCard(statsRow, "HighestScore", 3, "Skor Tertinggi", Colors.Gold)
 
 	-- Scrollable subject horizontal bar chart
 	local barsScroll = Instance.new("ScrollingFrame")

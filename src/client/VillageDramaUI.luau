@@ -261,12 +261,11 @@ local function applyEvent(raw: any, fromBroadcast: boolean): boolean
 	local nextProgress = if type(raw.progress) == "number" and raw.progress >= 0
 		then math.floor(raw.progress)
 		else 0
-	local nextParticipants = if type(raw.participants) == "number" and raw.participants >= 0
+	local nextParticipants = if type(raw.participants) == "number"
+			and raw.participants >= 0
 		then math.floor(raw.participants)
 		else 0
-	local nextEndsAt = if type(raw.endsAt) == "number" and raw.endsAt >= 0
-		then raw.endsAt
-		else 0
+	local nextEndsAt = if type(raw.endsAt) == "number" and raw.endsAt >= 0 then raw.endsAt else 0
 	local nextContrib = if type(raw.playerContributed) == "number"
 			and raw.playerContributed >= 0
 		then math.floor(raw.playerContributed)
@@ -380,7 +379,8 @@ local function handleHelp(): ()
 		local farMsg = if currentEvent.nodeId ~= "" then formatProximityHint() else msg
 		setStatus(farMsg, "warn")
 	else
-		local kind: "warn" | "err" = if res.reason == "cooldown" or res.reason == "inactive"
+		local kind: "warn" | "err" = if res.reason == "cooldown"
+				or res.reason == "inactive"
 			then "warn"
 			else "err"
 		setStatus(msg, kind)
@@ -426,7 +426,7 @@ local function buildFloatingPill(gui: ScreenGui): ()
 		Enum.TextXAlignment.Left
 	)
 	pTitle.Name = "PillTitle"
-	pTitle.Position = UDim2.new(0, 30, 0, 4)
+	pTitle.Position = UDim2.fromOffset(30, 4)
 	pTitle.Size = UDim2.new(1, -118, 0, 20)
 	pTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	pillTitleLabel = pTitle
@@ -440,7 +440,7 @@ local function buildFloatingPill(gui: ScreenGui): ()
 		Enum.TextXAlignment.Left
 	)
 	pSub.Name = "PillHint"
-	pSub.Position = UDim2.new(0, 30, 0, 23)
+	pSub.Position = UDim2.fromOffset(30, 23)
 	pSub.Size = UDim2.new(1, -118, 0, 16)
 	pSub.TextTruncate = Enum.TextTruncate.AtEnd
 
@@ -505,14 +505,8 @@ local function buildModal(gui: ScreenGui): ()
 	addVList(scroller, 10)
 	addPadding(scroller, 2, 4, 6, 2)
 
-	local banner = createLabel(
-		scroller,
-		"",
-		12,
-		DRAMA_TEXT,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Center
-	)
+	local banner =
+		createLabel(scroller, "", 12, DRAMA_TEXT, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
 	banner.Name = "StatusBanner"
 	banner.LayoutOrder = 1
 	banner.BackgroundTransparency = 0
@@ -543,28 +537,16 @@ local function buildModal(gui: ScreenGui): ()
 	addPadding(infoCard, 12, 12, 12, 12)
 	addVList(infoCard, 6)
 
-	local scTitle = createLabel(
-		infoCard,
-		"",
-		16,
-		DRAMA_TEXT,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Left
-	)
+	local scTitle =
+		createLabel(infoCard, "", 16, DRAMA_TEXT, Enum.Font.GothamBold, Enum.TextXAlignment.Left)
 	scTitle.LayoutOrder = 1
 	scTitle.Size = UDim2.fromScale(1, 0)
 	scTitle.AutomaticSize = Enum.AutomaticSize.Y
 	scTitle.TextWrapped = true
 	titleLabel = scTitle
 
-	local scDesc = createLabel(
-		infoCard,
-		"",
-		13,
-		DRAMA_MUTED,
-		Enum.Font.GothamMedium,
-		Enum.TextXAlignment.Left
-	)
+	local scDesc =
+		createLabel(infoCard, "", 13, DRAMA_MUTED, Enum.Font.GothamMedium, Enum.TextXAlignment.Left)
 	scDesc.LayoutOrder = 2
 	scDesc.Size = UDim2.fromScale(1, 0)
 	scDesc.AutomaticSize = Enum.AutomaticSize.Y

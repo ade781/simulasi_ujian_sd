@@ -310,7 +310,8 @@ local function applyInboxData(raw: any): boolean
 				end
 				table.insert(parsedInbox, {
 					id = entry.id,
-					fromName = if type(entry.fromName) == "string" and entry.fromName ~= ""
+					fromName = if type(entry.fromName) == "string"
+							and entry.fromName ~= ""
 						then entry.fromName
 						else "Warga Dusun",
 					fromNpcId = if type(entry.fromNpcId) == "string"
@@ -449,13 +450,8 @@ local function handleSendMail(): ()
 	setStatus(string.format("Mengirim salam ke %s...", target.name), "info")
 	renderAll()
 
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		rf,
-		INVOKE_TIMEOUT,
-		targetType,
-		target.id,
-		presetId
-	)
+	local ok, res =
+		RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, targetType, target.id, presetId)
 	isBusy = false
 
 	if not ok then
@@ -581,7 +577,7 @@ local function renderInbox(container: Frame): ()
 			Enum.Font.GothamBold,
 			Enum.TextXAlignment.Left
 		)
-		senderLbl.Size = UDim2.new(0.62, 0, 1, 0)
+		senderLbl.Size = UDim2.fromScale(0.62, 1)
 		senderLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
 		local stampText = if mail.claimed then "Diklaim" else formatTimestamp(mail.sentAt)

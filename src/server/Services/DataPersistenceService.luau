@@ -211,7 +211,8 @@ local function makeDefaultFarmPlots(): {
 			watered: boolean,
 			readyAt: number?,
 		}
-	} = {}
+	} =
+		{}
 	for i = 1, MAX_FARM_PLOTS do
 		plots[i] = {
 			cropId = nil,
@@ -479,7 +480,10 @@ local function runUpdateAsyncWithRetry(
 	userId: number,
 	ownToken: string,
 	allowLockTakeoverOnLast: boolean,
-	transformEnvelope: (raw: any, forceTakeover: boolean) -> (boolean, StoredEnvelope?, any)
+	transformEnvelope: (
+		raw: any,
+		forceTakeover: boolean
+	) -> (boolean, StoredEnvelope?, any)
 ): StoreUpdateResult
 	local store = getStore(namespace)
 	if store == nil then
@@ -1358,10 +1362,7 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
 		end
 	end
 
-	local equippedCosmetics: { [string]: string } = {}
-	for category, defaultId in pairs(FREE_DEFAULT_COSMETICS) do
-		equippedCosmetics[category] = defaultId
-	end
+	local equippedCosmetics: { [string]: string } = table.clone(FREE_DEFAULT_COSMETICS)
 	if type(raw.equippedCosmetics) == "table" then
 		for category, itemId in pairs(raw.equippedCosmetics) do
 			if type(category) == "string" and type(itemId) == "string" then
@@ -1497,7 +1498,8 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
 			discoveredAt: number?,
 			completedAt: number?,
 		},
-	} = {}
+	} =
+		{}
 	local missionCount = 0
 	if type(raw.secretMissions) == "table" then
 		for missionId, entry in pairs(raw.secretMissions) do
@@ -1517,8 +1519,7 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
 	end
 
 	local rawFishing = if type(raw.fishing) == "table" then raw.fishing else {}
-	local fishBag =
-		sanitizeQuantityBag(rawFishing.fishBag, MAX_FISH_BAG_ENTRIES, MAX_FISH_BAG_QTY)
+	local fishBag = sanitizeQuantityBag(rawFishing.fishBag, MAX_FISH_BAG_ENTRIES, MAX_FISH_BAG_QTY)
 	local bestSpeciesId: string? = if isValidProfileKey(rawFishing.bestSpeciesId)
 		then rawFishing.bestSpeciesId
 		else nil
@@ -1616,9 +1617,7 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
 	local newspaperReadDays = sanitizeDayFlagMap(raw.newspaperReadDays, MAX_NEWSPAPER_DAY_KEYS)
 	local newspaperClueDays = sanitizeDayFlagMap(raw.newspaperClueDays, MAX_NEWSPAPER_DAY_KEYS)
 
-	local rawDrama = if type(raw.dramaParticipation) == "table"
-		then raw.dramaParticipation
-		else {}
+	local rawDrama = if type(raw.dramaParticipation) == "table" then raw.dramaParticipation else {}
 
 	local mailInbox: { Types.MailMessage } = {}
 	local seenMailIds: { [string]: boolean } = {}
@@ -1766,16 +1765,11 @@ local function updateProfileRecord(
 end
 
 function DataPersistenceService.getProfileV2(userId: number): Types.ProfileV2
-	local raw = DataPersistenceService.load(
-		PROFILE_V2_NAMESPACE,
-		userId,
-		function()
-			return DataPersistenceService.getDefaultProfileV5()
-		end,
-		function(legacy: any)
-			return DataPersistenceService.sanitizeProfileV2(legacy)
-		end
-	)
+	local raw = DataPersistenceService.load(PROFILE_V2_NAMESPACE, userId, function()
+		return DataPersistenceService.getDefaultProfileV5()
+	end, function(legacy: any)
+		return DataPersistenceService.sanitizeProfileV2(legacy)
+	end)
 	return DataPersistenceService.sanitizeProfileV2(raw)
 end
 

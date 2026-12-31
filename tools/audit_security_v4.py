@@ -41,7 +41,8 @@ REMOTE_HANDLER_RE = re.compile(
     r"\bremotes\.([A-Za-z_]\w*)\.(OnServerInvoke\s*=\s*function|OnServerEvent\s*:\s*Connect\s*\(\s*function)\s*\(([^)]*)\)",
     re.DOTALL,
 )
-RATE_LIMIT_CALL_RE = re.compile(r"\ballowBatchV4Invoke\s*\(")
+RATE_LIMIT_CALL_RE = re.compile(r"\b(?:allowBatchV3Invoke|allowBatchV4Invoke)\s*\(")
+STRING_LITERAL_PATTERN = r"""(?:"(?:\\.|[^"\\])+"|'(?:\\.|[^'\\])+')"""
 CORRECT_INDEX_KEY_RE = re.compile(r"\bcorrect_index\s*=")
 ANY_CORRECT_INDEX_RE = re.compile(r"\b(correct_index|correctIndex)\b")
 QUESTIONS_CONST_RE = re.compile(
@@ -164,6 +165,19 @@ def check_forbidden_apis(
     return passes, warns, fails
 
 
+def has_enum_whitelist_check(body: str, arg: str) -> bool:
+    """Return True when arg is strictly validated against a literal whitelist."""
+    escaped = re.escape(arg)
+    pattern = re.compile(
+        rf"\bif\s+(?:{escaped}\s*~=\s*nil\s+and\s+\(?\s*)?"
+        rf"{escaped}\s*~=\s*{STRING_LITERAL_PATTERN}"
+        rf"(?:\s+and\s+{escaped}\s*~=\s*{STRING_LITERAL_PATTERN})+"
+        rf"\s*\)?\s+then\s+return\b",
+        re.DOTALL,
+    )
+    return bool(pattern.search(body))
+
+
 def check_init_remotes(code: str) -> tuple[list[str], list[str], list[str]]:
     passes: list[str] = []
     warns: list[str] = []
@@ -173,6 +187,8 @@ def check_init_remotes(code: str) -> tuple[list[str], list[str], list[str]]:
     if not def_match:
         fails.append("init.server.luau missing allowBatchV4Invoke rate-limiter helper")
         return passes, warns, fails
+
+    has_v3_def = bool(re.search(r"\blocal\s+function\s+allowBatchV3Invoke\b", code))
 
     end_match = re.search(r"\bPlayers\.PlayerRemoving\s*:\s*Connect\b", code[def_match.end() :])
     section_end = def_match.end() + end_match.start() if end_match else len(code)
@@ -191,9 +207,14 @@ def check_init_remotes(code: str) -> tuple[list[str], list[str], list[str]]:
         body_end = matches[idx + 1].start() if idx + 1 < len(matches) else len(section)
         body = section[body_start:body_end]
 
-        if not RATE_LIMIT_CALL_RE.search(body):
+        rl_match = RATE_LIMIT_CALL_RE.search(body)
+        if not rl_match:
             fails.append(
-                f"init.server.luau handler '{remote_name}' does not call allowBatchV4Invoke"
+                f"init.server.luau handler '{remote_name}' does not call allowBatchV3Invoke or allowBatchV4Invoke"
+            )
+        elif rl_match.group(0).startswith("allowBatchV3Invoke") and not has_v3_def:
+            fails.append(
+                f"init.server.luau handler '{remote_name}' calls allowBatchV3Invoke but helper is missing"
             )
 
         extra_args = params[1:]
@@ -213,14 +234,14 @@ def check_init_remotes(code: str) -> tuple[list[str], list[str], list[str]]:
                 arg_re = re.compile(
                     rf"\b(?:type|typeof|isFiniteNumber)\s*\(\s*{re.escape(arg)}\s*\)"
                 )
-                if not arg_re.search(body):
+                if not arg_re.search(body) and not has_enum_whitelist_check(body, arg):
                     fails.append(
                         f"init.server.luau handler '{remote_name}' missing type check for arg '{arg}'"
                     )
 
     if not fails:
         passes.append(
-            f"All {len(matches)} Batch v4 remote handler(s) call allowBatchV4Invoke "
+            f"All {len(matches)} remote handler(s) call allowBatchV3Invoke/allowBatchV4Invoke "
             f"and validate {checked_args} argument(s)"
         )
     return passes, warns, fails

@@ -85,11 +85,7 @@ local function standUpFromSeat()
 end
 
 local function fetchCatalog(gradeFilter: number?): { Types.ExamCatalogEntry }
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotes.GetExamCatalog,
-		10,
-		gradeFilter
-	)
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(remotes.GetExamCatalog, 10, gradeFilter)
 	if ok and type(result) == "table" then
 		cachedCatalog = result :: { Types.ExamCatalogEntry }
 	else
@@ -851,12 +847,8 @@ local function buildBatchV4HudBar(): ()
 				grPill.Visible = false
 				return
 			end
-			local prog = if type(state.progress) == "number"
-				then math.floor(state.progress)
-				else 0
-			local goal = if type(state.goal) == "number"
-				then math.floor(state.goal)
-				else 0
+			local prog = if type(state.progress) == "number" then math.floor(state.progress) else 0
+			local goal = if type(state.goal) == "number" then math.floor(state.goal) else 0
 			grLabel.Text = string.format("Gotong Royong: %d/%d", prog, goal)
 			grPill.Visible = true
 		end)
@@ -1023,11 +1015,7 @@ ReportUI.init({
 		openReportModal(nil)
 	end,
 	onSavePreferences = function(prefs: Types.PlayerPreferences)
-		local ok, savedOk, savedPrefs = invokePairWithTimeout(
-			remotes.SavePreferences,
-			10,
-			prefs
-		)
+		local ok, savedOk, savedPrefs = invokePairWithTimeout(remotes.SavePreferences, 10, prefs)
 		if ok and savedOk and type(savedPrefs) == "table" then
 			local p = savedPrefs :: Types.PlayerPreferences
 			AudioController.setVolume(p.audioVolume)
@@ -1066,12 +1054,8 @@ ExamUI.init({
 		ExamUI.openSession(payload :: Types.ExamSessionPayload)
 	end,
 	onSubmitExam = function(sessionId: string, answers: { [string]: number })
-		local ok, success, result = invokePairWithTimeout(
-			remotes.SubmitExam,
-			10,
-			sessionId,
-			answers
-		)
+		local ok, success, result =
+			invokePairWithTimeout(remotes.SubmitExam, 10, sessionId, answers)
 		if not ok then
 			ExamUI.resetSubmitState()
 			ExamUI.showToast("Koneksi terputus saat mengumpulkan jawaban.", true)

@@ -388,12 +388,8 @@ local function updatePickerState(): ()
 	end
 
 	-- Matching pack for selected combo
-	local matchedEntry = findCurrentCatalogEntry(
-		selectedGrade,
-		selectedSemester,
-		selectedSubject,
-		selectedExamType
-	)
+	local matchedEntry =
+		findCurrentCatalogEntry(selectedGrade, selectedSemester, selectedSubject, selectedExamType)
 
 	-- Mode cards
 	local quick5Count = if matchedEntry ~= nil then math.min(5, matchedEntry.questionCount) else 5

@@ -377,14 +377,8 @@ local function refundCookCoins(
 	if economy == nil or type(economy.awardActivity) ~= "function" or amount <= 0 then
 		return false, nil
 	end
-	local ok, result = pcall(
-		economy.awardActivity,
-		userId,
-		"refund_kitchen_cook_" .. recipe.id,
-		amount,
-		0,
-		nil
-	)
+	local ok, result =
+		pcall(economy.awardActivity, userId, "refund_kitchen_cook_" .. recipe.id, amount, 0, nil)
 	if ok and type(result) == "table" and result.ok then
 		local ecoProfile = if type(economy.getProfile) == "function"
 			then economy.getProfile(userId)
@@ -522,12 +516,8 @@ local function notifyPostCookHooks(
 ): (boolean, boolean)
 	local progression = getProgression()
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local ok, err = pcall(
-			progression.addXp,
-			userId,
-			recipe.xpValue,
-			"kitchen_cook_" .. recipe.id
-		)
+		local ok, err =
+			pcall(progression.addXp, userId, recipe.xpValue, "kitchen_cook_" .. recipe.id)
 		if not ok then
 			warn(string.format("[KitchenService] addXp gagal: %s", tostring(err)))
 		end
@@ -682,7 +672,8 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 		local currentProfile = fetchProfileV4(dataService, userId)
 		if currentProfile ~= nil and type(currentProfile.kitchen) == "table" then
 			local dishBag = currentProfile.kitchen.dishBag
-			local ownedDish = if type(dishBag) == "table" and isFiniteNumber(dishBag[recipe.id])
+			local ownedDish = if type(dishBag) == "table"
+					and isFiniteNumber(dishBag[recipe.id])
 				then math.floor(dishBag[recipe.id])
 				else 0
 			if ownedDish >= MAX_DISH_BAG_QTY then
@@ -768,7 +759,10 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 						economy = ecoAfter,
 						message = if type(payMessage) == "string" and #payMessage > 0
 							then payMessage
-							else string.format("Koin belum cukup untuk memasak %s.", recipe.name),
+							else string.format(
+								"Koin belum cukup untuk memasak %s.",
+								recipe.name
+							),
 					}
 			end
 		end
@@ -802,7 +796,7 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 				end
 
 				local farmBag = if type(profile.farm) == "table"
-					and type(profile.farm.cropBag) == "table"
+						and type(profile.farm.cropBag) == "table"
 					then profile.farm.cropBag
 					else {}
 				local badCrop, badCropNeed, badCropOwned =
@@ -816,7 +810,7 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 				end
 
 				local fishingBag = if type(profile.fishing) == "table"
-					and type(profile.fishing.fishBag) == "table"
+						and type(profile.fishing.fishBag) == "table"
 					then profile.fishing.fishBag
 					else {}
 				local badFish, badFishNeed, badFishOwned =
@@ -848,13 +842,12 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 			local reason = failReason or "save_failed"
 			local msg = if reason == "bag_full"
 				then string.format("Stok %s penuh.", recipe.name)
-				elseif reason == "missing_crop" or reason == "missing_fish"
-					then string.format(
-						"Bahan %s tidak cukup (%d/%d).",
-						tostring(failIngredientId),
-						failOwned,
-						failNeeded
-					)
+				elseif reason == "missing_crop" or reason == "missing_fish" then string.format(
+					"Bahan %s tidak cukup (%d/%d).",
+					tostring(failIngredientId),
+					failOwned,
+					failNeeded
+				)
 				else "Gagal memasak hidangan."
 			if refunded then
 				msg = msg .. " Koin dikembalikan."
@@ -872,8 +865,7 @@ function KitchenService.cook(player: Player, recipeId: string): (boolean, any)
 				}
 		end
 
-		local badgeAwarded, titleUnlocked =
-			notifyPostCookHooks(userId, recipe, newTotalCooked)
+		local badgeAwarded, titleUnlocked = notifyPostCookHooks(userId, recipe, newTotalCooked)
 		return true,
 			{
 				ok = true,
@@ -923,7 +915,7 @@ function KitchenService.eatOrSell(
 			{
 				ok = false,
 				reason = "invalid_mode",
-				message = "Mode harus \"eat\" atau \"sell\".",
+				message = 'Mode harus "eat" atau "sell".',
 			}
 	end
 
@@ -1040,9 +1032,7 @@ function KitchenService.eatOrSell(
 					if take > 0 then
 						soldCount = take
 						remainingQty = owned - take
-						kitchen.dishBag[recipe.id] = if remainingQty > 0
-							then remainingQty
-							else nil
+						kitchen.dishBag[recipe.id] = if remainingQty > 0 then remainingQty else nil
 					end
 				end
 				return profile

@@ -213,14 +213,8 @@ local function grantRewardsAndHooks(
 	local coinsEarned = 0
 	local economy = getEconomy()
 	if economy ~= nil and type(economy.awardActivity) == "function" then
-		local ok, result = pcall(
-			economy.awardActivity,
-			userId,
-			"playground_" .. activityId,
-			REWARD_COINS,
-			0,
-			nil
-		)
+		local ok, result =
+			pcall(economy.awardActivity, userId, "playground_" .. activityId, REWARD_COINS, 0, nil)
 		if ok and type(result) == "table" and result.ok then
 			coinsEarned = if isFiniteNumber(result.coinsAdded)
 				then math.floor(result.coinsAdded)

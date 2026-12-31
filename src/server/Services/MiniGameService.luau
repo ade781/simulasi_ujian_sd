@@ -265,9 +265,7 @@ local function isValidPlayer(player: any): boolean
 end
 
 local function getUtcDayKey(nowTime: number?): string
-	local ts = if nowTime ~= nil and isFiniteNumber(nowTime)
-		then math.floor(nowTime)
-		else os.time()
+	local ts = if nowTime ~= nil and isFiniteNumber(nowTime) then math.floor(nowTime) else os.time()
 	return tostring(os.date("!%Y-%m-%d", ts))
 end
 
@@ -463,7 +461,8 @@ local function cloneStatsMap(
 				lastPlayedDay = if type(entry.lastPlayedDay) == "string"
 					then entry.lastPlayedDay
 					else "",
-				rewardsToday = if isFiniteNumber(entry.rewardsToday) and entry.rewardsToday > 0
+				rewardsToday = if isFiniteNumber(entry.rewardsToday)
+						and entry.rewardsToday > 0
 					then math.floor(entry.rewardsToday)
 					else 0,
 			}
@@ -585,9 +584,7 @@ local function persistCompletion(
 			dp.updateProfileV3,
 			userId,
 			function(profile: Types.ProfileV3): Types.ProfileV3
-				local mgMap = if type(profile.miniGames) == "table"
-					then profile.miniGames
-					else {}
+				local mgMap = if type(profile.miniGames) == "table" then profile.miniGames else {}
 				local cur = mgMap[gameId]
 				local prevBest = if type(cur) == "table" and isFiniteNumber(cur.bestScore)
 					then math.floor(cur.bestScore)
@@ -595,7 +592,8 @@ local function persistCompletion(
 				local prevPlays = if type(cur) == "table" and isFiniteNumber(cur.plays)
 					then math.floor(cur.plays)
 					else 0
-				local prevDay = if type(cur) == "table" and type(cur.lastPlayedDay) == "string"
+				local prevDay = if type(cur) == "table"
+						and type(cur.lastPlayedDay) == "string"
 					then cur.lastPlayedDay
 					else ""
 				local prevRewardsToday = if prevDay == todayKey
@@ -605,9 +603,7 @@ local function persistCompletion(
 					else 0
 
 				local eligible = prevRewardsToday < DAILY_REWARD_CAP
-				local nextRewardsToday = if eligible
-					then prevRewardsToday + 1
-					else prevRewardsToday
+				local nextRewardsToday = if eligible then prevRewardsToday + 1 else prevRewardsToday
 				local nextBest = math.max(prevBest, finalScore)
 
 				isNewBest = finalScore > prevBest
@@ -719,10 +715,7 @@ function MiniGameService.startSession(
 				ok = false,
 				reason = "cooldown",
 				cooldownRemaining = remaining,
-				message = string.format(
-					"Tunggu %d detik sebelum memulai sesi baru.",
-					remaining
-				),
+				message = string.format("Tunggu %d detik sebelum memulai sesi baru.", remaining),
 			}
 	end
 
@@ -896,12 +889,8 @@ function MiniGameService.submitAnswer(
 		if CLUB_POINTS_PER_FINISH > 0 then
 			local club = getSiblingService("ClubService", depsRef.clubService)
 			if club ~= nil and type(club.addPoints) == "function" then
-				local okClub, added = pcall(
-					club.addPoints,
-					uid,
-					CLUB_POINTS_PER_FINISH,
-					"minigame_finish"
-				)
+				local okClub, added =
+					pcall(club.addPoints, uid, CLUB_POINTS_PER_FINISH, "minigame_finish")
 				if okClub and added == true then
 					clubPointsAwarded = CLUB_POINTS_PER_FINISH
 				end
@@ -913,11 +902,7 @@ function MiniGameService.submitAnswer(
 	if totalPlays >= MASTER_BADGE_PLAYS then
 		local report = getSiblingService("ReportService", depsRef.reportService)
 		if report ~= nil and type(report.recordSchoolActivityBadge) == "function" then
-			local okBadge, awarded = pcall(
-				report.recordSchoolActivityBadge,
-				uid,
-				MASTER_BADGE_ID
-			)
+			local okBadge, awarded = pcall(report.recordSchoolActivityBadge, uid, MASTER_BADGE_ID)
 			if okBadge and awarded == true then
 				badgeUnlocked = MASTER_BADGE_ID
 			end

@@ -179,11 +179,7 @@ end
 function ExamUIHelpers.resolveQuestionImageId(q: Types.ClientQuestion): string?
 	if q.imageRef ~= nil and string.match(q.imageRef, "%S") ~= nil then
 		local assetId = AssetIds.Images[q.imageRef]
-		if
-			assetId ~= nil
-			and string.sub(assetId, 1, 13) == "rbxassetid://"
-			and #assetId > 13
-		then
+		if assetId ~= nil and string.sub(assetId, 1, 13) == "rbxassetid://" and #assetId > 13 then
 			return assetId
 		end
 		return nil
@@ -560,11 +556,7 @@ function ExamUIHelpers.buildResultSummaryCard(
 	scoreCircle.BorderSizePixel = 0
 	scoreCircle.Parent = hero
 	ExamUIHelpers.addCorner(scoreCircle, 54)
-	ExamUIHelpers.addStroke(
-		scoreCircle,
-		if result.passed then Colors.Green else Colors.Amber,
-		4
-	)
+	ExamUIHelpers.addStroke(scoreCircle, if result.passed then Colors.Green else Colors.Amber, 4)
 
 	local scoreLbl = Instance.new("TextLabel")
 	scoreLbl.Position = UDim2.fromOffset(0, 22)

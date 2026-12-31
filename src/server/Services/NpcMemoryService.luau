@@ -291,11 +291,9 @@ local function makeDefaultEntry(seedAffinity: number?): Types.NpcMemoryEntry
 	}
 end
 
-local function ensureMemoryTables(profile: Types.ProfileV5): (
-	{ [string]: Types.NpcMemoryEntry },
-	{ [string]: number },
-	{ [string]: number }
-)
+local function ensureMemoryTables(profile: Types.ProfileV5): ({ [string]: Types.NpcMemoryEntry }, { [string]: number }, {
+	[string]: number,
+})
 	if type(profile.npcMemory) ~= "table" then
 		profile.npcMemory = {}
 	end
@@ -314,9 +312,8 @@ local function normalizeEntry(
 	fallbackBirthdayCycle: any
 ): Types.NpcMemoryEntry
 	if type(rawEntry) ~= "table" then
-		local entry = makeDefaultEntry(
-			if isFiniteNumber(fallbackAffinity) then fallbackAffinity else 0
-		)
+		local entry =
+			makeDefaultEntry(if isFiniteNumber(fallbackAffinity) then fallbackAffinity else 0)
 		if isFiniteNumber(fallbackBirthdayCycle) and fallbackBirthdayCycle > 0 then
 			entry.birthdayClaimedCycle = math.floor(fallbackBirthdayCycle)
 		end
@@ -325,17 +322,22 @@ local function normalizeEntry(
 
 	local affinity = if isFiniteNumber(rawEntry.affinity)
 		then math.clamp(math.floor(rawEntry.affinity), 0, MAX_AFFINITY)
-		elseif isFiniteNumber(fallbackAffinity)
-			then math.clamp(math.floor(fallbackAffinity), 0, MAX_AFFINITY)
+		elseif isFiniteNumber(fallbackAffinity) then math.clamp(
+			math.floor(fallbackAffinity),
+			0,
+			MAX_AFFINITY
+		)
 		else 0
 	local talkCount = if isFiniteNumber(rawEntry.talkCount) and rawEntry.talkCount >= 0
 		then math.floor(rawEntry.talkCount)
 		else 0
-	local lastTalkDay = if isFiniteNumber(rawEntry.lastTalkDay) and rawEntry.lastTalkDay >= 0
+	local lastTalkDay = if isFiniteNumber(rawEntry.lastTalkDay)
+			and rawEntry.lastTalkDay >= 0
 		then math.floor(rawEntry.lastTalkDay)
 		else 0
 	local lastTopic = if type(rawEntry.lastTopic) == "string" then rawEntry.lastTopic else ""
-	local lastGiftDay = if isFiniteNumber(rawEntry.lastGiftDay) and rawEntry.lastGiftDay >= 0
+	local lastGiftDay = if isFiniteNumber(rawEntry.lastGiftDay)
+			and rawEntry.lastGiftDay >= 0
 		then math.floor(rawEntry.lastGiftDay)
 		else 0
 	local giftsGiven = if isFiniteNumber(rawEntry.giftsGiven) and rawEntry.giftsGiven >= 0
@@ -431,12 +433,7 @@ local function unlockSocialMilestone(userId: number): (boolean, boolean)
 		if ok then
 			titleUnlocked = unlocked == true
 		else
-			warn(
-				string.format(
-					"[NpcMemoryService] unlockTitle gagal: %s",
-					tostring(unlocked)
-				)
-			)
+			warn(string.format("[NpcMemoryService] unlockTitle gagal: %s", tostring(unlocked)))
 		end
 	end
 
@@ -595,11 +592,7 @@ function NpcMemoryService.getAllMemories(userId: number): { [string]: NpcMemoryV
 	return out
 end
 
-function NpcMemoryService.recordTalk(
-	userId: number,
-	npcId: string,
-	topic: string?
-): NpcMemoryView
+function NpcMemoryService.recordTalk(userId: number, npcId: string, topic: string?): NpcMemoryView
 	local safeUserId = sanitizeUserId(userId)
 	local cleanNpcId = validateId(npcId)
 	local dayNumber, dayInCycle, cycleIndex = getCurrentDayInfo()
@@ -662,11 +655,7 @@ function NpcMemoryService.recordTalk(
 	return enrichMemoryView(cleanNpcId, savedEntry, dayInCycle, cycleIndex)
 end
 
-function NpcMemoryService.addAffinityBonus(
-	userId: number,
-	npcId: string,
-	delta: number
-): boolean
+function NpcMemoryService.addAffinityBonus(userId: number, npcId: string, delta: number): boolean
 	local safeUserId = sanitizeUserId(userId)
 	local cleanNpcId = validateId(npcId)
 	if safeUserId == nil or cleanNpcId == nil or #cleanNpcId > 48 then
@@ -1057,14 +1046,8 @@ function NpcMemoryService.claimBirthday(player: Player, npcId: string): (boolean
 		local economy = getEconomy()
 		if economy ~= nil and type(economy.awardActivity) == "function" then
 			local activityKey = string.format("npc_birthday_%s_%d", cleanNpcId, cycleIndex)
-			local ecoOk, ecoResult = pcall(
-				economy.awardActivity,
-				userId,
-				activityKey,
-				BIRTHDAY_GIFT_COINS,
-				0,
-				nil
-			)
+			local ecoOk, ecoResult =
+				pcall(economy.awardActivity, userId, activityKey, BIRTHDAY_GIFT_COINS, 0, nil)
 			if ecoOk and type(ecoResult) == "table" and ecoResult.ok == true then
 				coinsAdded = if isFiniteNumber(ecoResult.coinsAdded)
 					then math.floor(ecoResult.coinsAdded)
@@ -1083,12 +1066,8 @@ function NpcMemoryService.claimBirthday(player: Player, npcId: string): (boolean
 		local xpAdded = 0
 		local progression = getProgression()
 		if progression ~= nil and type(progression.addXp) == "function" then
-			local xpOk, xpResult = pcall(
-				progression.addXp,
-				userId,
-				BIRTHDAY_GIFT_XP,
-				"npc_birthday_" .. cleanNpcId
-			)
+			local xpOk, xpResult =
+				pcall(progression.addXp, userId, BIRTHDAY_GIFT_XP, "npc_birthday_" .. cleanNpcId)
 			if xpOk and type(xpResult) == "table" and xpResult.ok == true then
 				xpAdded = if isFiniteNumber(xpResult.xpAdded)
 					then math.floor(xpResult.xpAdded)

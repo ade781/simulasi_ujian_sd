@@ -382,10 +382,7 @@ local function runWithRetry(fn: () -> any): (boolean, any, boolean)
 end
 
 local function cloneLeaderboard(snapshot: ClubLeaderboardSnapshot): ClubLeaderboardSnapshot
-	local totalsCopy: { [string]: number } = {}
-	for clubId, total in pairs(snapshot.clubTotals) do
-		totalsCopy[clubId] = total
-	end
+	local totalsCopy: { [string]: number } = table.clone(snapshot.clubTotals)
 	local entriesCopy: { Types.ClubRankEntry } = table.create(#snapshot.entries)
 	for i, entry in ipairs(snapshot.entries) do
 		entriesCopy[i] = {
@@ -700,7 +697,8 @@ function ClubService.joinClub(player: Player, clubId: string): (boolean, any)
 			}
 	end
 
-	local finalClub = if type(updatedProfile) == "table" and type(updatedProfile.club) == "table"
+	local finalClub = if type(updatedProfile) == "table"
+			and type(updatedProfile.club) == "table"
 		then normalizeClubProfile(updatedProfile.club, weekId)
 		elseif updatedClub ~= nil then updatedClub
 		else makeDefaultClubProfile(weekId)
@@ -721,10 +719,7 @@ function ClubService.joinClub(player: Player, clubId: string): (boolean, any)
 				ok = false,
 				reason = "cooldown",
 				cooldownRemaining = cooldownRemaining,
-				message = string.format(
-					"Tunggu %d detik sebelum pindah klub.",
-					cooldownRemaining
-				),
+				message = string.format("Tunggu %d detik sebelum pindah klub.", cooldownRemaining),
 				state = toPublicClubState(finalClub),
 			}
 	end
@@ -809,7 +804,8 @@ function ClubService.addPoints(userId: number, points: number, _reason: string?)
 		return false, 0
 	end
 
-	local finalClub = if type(updatedProfile) == "table" and type(updatedProfile.club) == "table"
+	local finalClub = if type(updatedProfile) == "table"
+			and type(updatedProfile.club) == "table"
 		then normalizeClubProfile(updatedProfile.club, weekId)
 		elseif updatedClub ~= nil then updatedClub
 		else makeDefaultClubProfile(weekId)

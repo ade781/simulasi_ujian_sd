@@ -373,7 +373,7 @@ local function renderSummary(): ()
 	)
 	ownedLbl.AnchorPoint = Vector2.new(1, 0)
 	ownedLbl.Position = UDim2.fromScale(1, 0)
-	ownedLbl.Size = UDim2.new(0.45, 0, 1, 0)
+	ownedLbl.Size = UDim2.fromScale(0.45, 1)
 
 	local equippedName = findItemName(koperasiState.equippedId) or "Belum ada"
 	local equippedLbl = createLabel(

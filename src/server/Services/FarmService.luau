@@ -258,7 +258,8 @@ local function buildFarmState(profile: any, now: number): Types.FarmState
 				and readyAt >= 0
 			then
 				local readyInt = math.floor(readyAt)
-				local plantedAt = if isFiniteNumber(rawPlot.plantedAt) and rawPlot.plantedAt >= 0
+				local plantedAt = if isFiniteNumber(rawPlot.plantedAt)
+						and rawPlot.plantedAt >= 0
 					then math.floor(rawPlot.plantedAt)
 					else nil
 				state.plots[i] = {
@@ -273,7 +274,8 @@ local function buildFarmState(profile: any, now: number): Types.FarmState
 		end
 	end
 	state.cropBag = cloneCropBag(farm.cropBag)
-	state.totalHarvested = if isFiniteNumber(farm.totalHarvested) and farm.totalHarvested >= 0
+	state.totalHarvested = if isFiniteNumber(farm.totalHarvested)
+			and farm.totalHarvested >= 0
 		then math.floor(farm.totalHarvested)
 		else 0
 	return state
@@ -294,14 +296,8 @@ local function refundSeedCost(economy: any, userId: number, crop: Types.CropDef)
 	if economy == nil or type(economy.awardActivity) ~= "function" then
 		return false, nil
 	end
-	local ok, result = pcall(
-		economy.awardActivity,
-		userId,
-		"refund_farm_seed_" .. crop.id,
-		crop.seedCost,
-		0,
-		nil
-	)
+	local ok, result =
+		pcall(economy.awardActivity, userId, "refund_farm_seed_" .. crop.id, crop.seedCost, 0, nil)
 	if ok and type(result) == "table" and result.ok then
 		local ecoProfile = if type(economy.getProfile) == "function"
 			then economy.getProfile(userId)
@@ -656,8 +652,10 @@ function FarmService.water(player: Player, plotIndex: number): (boolean, any)
 		if failReason ~= nil then
 			local message = if failReason == "plot_empty"
 				then string.format("Petak %d masih kosong.", idx)
-				elseif failReason == "already_watered"
-					then string.format("Petak %d sudah disiram sebelumnya.", idx)
+				elseif failReason == "already_watered" then string.format(
+					"Petak %d sudah disiram sebelumnya.",
+					idx
+				)
 				else string.format("Tanaman di petak %d sudah siap panen!", idx)
 			return false,
 				{
@@ -782,10 +780,14 @@ function FarmService.harvest(player: Player, plotIndex: number): (boolean, any)
 		if failReason ~= nil or harvestedCropId == nil then
 			local message = if failReason == "plot_empty"
 				then string.format("Petak %d masih kosong.", idx)
-				elseif failReason == "not_ready"
-					then string.format("Belum siap panen. Tunggu %d detik lagi.", remainingToReady)
-				elseif failReason == "bag_full"
-					then string.format("Tas hasil panen penuh (%d).", MAX_CROP_BAG_QTY)
+				elseif failReason == "not_ready" then string.format(
+					"Belum siap panen. Tunggu %d detik lagi.",
+					remainingToReady
+				)
+				elseif failReason == "bag_full" then string.format(
+					"Tas hasil panen penuh (%d).",
+					MAX_CROP_BAG_QTY
+				)
 				else "Tanaman tidak dapat dipanen."
 			return false,
 				{
@@ -798,8 +800,7 @@ function FarmService.harvest(player: Player, plotIndex: number): (boolean, any)
 		end
 
 		local crop = CROPS_BY_ID[harvestedCropId]
-		local badgeAwarded, titleUnlocked =
-			notifyPostHarvestHooks(userId, crop, newTotalHarvested)
+		local badgeAwarded, titleUnlocked = notifyPostHarvestHooks(userId, crop, newTotalHarvested)
 		local state = buildFarmState(updatedProfile, now)
 
 		return true,

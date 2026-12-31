@@ -315,8 +315,8 @@ local DEFAULT_QUEST_DEFS: { Types.QuestDef } = {
 	{
 		id = "story_ch2_sapa_ibu_kantin",
 		title = "Bab 2: Salam Hangat untuk Ibu Kantin",
-		description = "Saat bel istirahat berbunyi, sapa Ibu Kantin dengan sopan: \"Sugeng "
-			.. "siang, Bu, badhe tumbas jajanan.\"",
+		description = 'Saat bel istirahat berbunyi, sapa Ibu Kantin dengan sopan: "Sugeng '
+			.. 'siang, Bu, badhe tumbas jajanan."',
 		kind = "story",
 		eventType = "npc_talk",
 		target = 1,

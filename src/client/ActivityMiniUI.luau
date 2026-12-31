@@ -189,12 +189,8 @@ local function triggerActivity(activityId: string, extra: any)
 	setFeedback("Menjalankan kegiatan...", nil, nil)
 
 	task.spawn(function()
-		local ok, rawResult = RemoteInvokeHelper.invokeWithTimeout(
-			triggerRemote,
-			nil,
-			activityId,
-			extra
-		)
+		local ok, rawResult =
+			RemoteInvokeHelper.invokeWithTimeout(triggerRemote, nil, activityId, extra)
 		isBusy = false
 
 		if not activeGui or not activeGui.Parent then

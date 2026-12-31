@@ -192,8 +192,8 @@ local function buildKoperasiState(profile: any): Types.KoperasiState
 	local raw = profile.koperasi
 	local ownedList, ownedSet = sanitizeOwnedIds(raw.ownedIds)
 	local equippedId: string? = if type(raw.equippedId) == "string"
-		and ITEMS_BY_ID[raw.equippedId] ~= nil
-		and ownedSet[raw.equippedId]
+			and ITEMS_BY_ID[raw.equippedId] ~= nil
+			and ownedSet[raw.equippedId]
 		then raw.equippedId
 		else nil
 	local xpBonus, coinBonus = computeEquippedBonus(equippedId, ownedSet)
@@ -238,14 +238,8 @@ local function refundPurchase(
 	if economy == nil or type(economy.awardActivity) ~= "function" or amount <= 0 then
 		return false, nil
 	end
-	local ok, result = pcall(
-		economy.awardActivity,
-		userId,
-		"refund_koperasi_" .. item.id,
-		amount,
-		0,
-		nil
-	)
+	local ok, result =
+		pcall(economy.awardActivity, userId, "refund_koperasi_" .. item.id, amount, 0, nil)
 	if ok and type(result) == "table" and result.ok then
 		local ecoProfile = if type(economy.getProfile) == "function"
 			then economy.getProfile(userId)
@@ -599,13 +593,12 @@ function KoperasiService.equip(player: Player, itemId: string?): (boolean, any)
 		then string.format("%s sekarang dipakai!", item.name)
 		else "Alat tulis dilepas."
 
-	return true,
-		{
-			ok = true,
-			equippedId = targetId,
-			state = state,
-			message = message,
-		}
+	return true, {
+		ok = true,
+		equippedId = targetId,
+		state = state,
+		message = message,
+	}
 end
 
 function KoperasiService.getStudyBonus(userId: number): { xpBonus: number, coinBonus: number }

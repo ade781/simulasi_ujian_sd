@@ -48,9 +48,7 @@ local DEFAULT_QUESTION_COUNT = 5
 local BUTTON_MIN_HEIGHT = 44
 local OPTION_LETTERS = { "A", "B", "C", "D" }
 
-local MODE_META: {
-	{ id: AdaptiveMode, label: string, desc: string }
-} = {
+local MODE_META: { { id: AdaptiveMode, label: string, desc: string } } = {
 	{ id = "remedial", label = "Remidial", desc = "Fokus topik lemah" },
 	{ id = "enrichment", label = "Pengayaan", desc = "Tantangan lebih tinggi" },
 	{ id = "balanced", label = "Seimbang", desc = "Campuran adaptif" },
@@ -500,7 +498,9 @@ local function handleSubmitAnswer(optionIndex: number): ()
 
 	if not ok or type(res) ~= "table" or res.ok ~= true then
 		selectedAnswerIndex = nil
-		local msg = if ok and type(res) == "table" and type(res.message) == "string"
+		local msg = if ok
+				and type(res) == "table"
+				and type(res.message) == "string"
 			then res.message
 			else "Gagal mengirim jawaban. Coba lagi."
 		setStatus(msg, "err")
@@ -649,13 +649,7 @@ local function renderSetupView(scroll: ScrollingFrame): ()
 	recLayout.Parent = recRow
 
 	local recLabel = MODE_LABELS[recommendedMode] or "Seimbang"
-	makeChip(
-		recRow,
-		string.format("Rekomendasi: %s", recLabel),
-		Colors.InfoBg,
-		Colors.InfoText,
-		1
-	)
+	makeChip(recRow, string.format("Rekomendasi: %s", recLabel), Colors.InfoBg, Colors.InfoText, 1)
 	if #weakTopics > 0 then
 		makeChip(
 			recRow,
@@ -736,7 +730,7 @@ local function renderSetupView(scroll: ScrollingFrame): ()
 			headRow.Parent = barRow
 
 			local topicLbl = Instance.new("TextLabel")
-			topicLbl.Size = UDim2.new(0.68, 0, 1, 0)
+			topicLbl.Size = UDim2.fromScale(0.68, 1)
 			topicLbl.BackgroundTransparency = 1
 			topicLbl.Font = Enum.Font.GothamBold
 			topicLbl.TextSize = 12
@@ -749,7 +743,7 @@ local function renderSetupView(scroll: ScrollingFrame): ()
 			local pctLbl = Instance.new("TextLabel")
 			pctLbl.AnchorPoint = Vector2.new(1, 0)
 			pctLbl.Position = UDim2.fromScale(1, 0)
-			pctLbl.Size = UDim2.new(0.32, 0, 1, 0)
+			pctLbl.Size = UDim2.fromScale(0.32, 1)
 			pctLbl.BackgroundTransparency = 1
 			pctLbl.Font = Enum.Font.GothamMedium
 			pctLbl.TextSize = 12

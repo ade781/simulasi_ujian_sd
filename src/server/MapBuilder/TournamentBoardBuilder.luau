@@ -161,10 +161,7 @@ function TournamentBoardBuilder.build(parent: Instance): Model
 	local model = Instance.new("Model")
 	model.Name = BOARD_MODEL_NAME
 	model:SetAttribute("TournamentBoard", true)
-	model:SetAttribute(
-		"LandmarkInfo",
-		"Papan Juara & Turnamen Kelas SDN Cimpon (Ranking Mingguan)"
-	)
+	model:SetAttribute("LandmarkInfo", "Papan Juara & Turnamen Kelas SDN Cimpon (Ranking Mingguan)")
 
 	local woodColor = SchoolPalette.Exterior.WoodFrame
 	local plinthColor = SchoolPalette.Exterior.DarkCharcoalPlinth

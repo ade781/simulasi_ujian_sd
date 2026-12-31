@@ -211,9 +211,7 @@ local function performPlaygroundAction(gameType: string, timingQuality: number?)
 	isBusy = true
 	syncCooldownAndButtons()
 	setStatus(
-		if gameType == GAME_VOLI_RALLY
-			then "Memukul bola reli..."
-			else "Berayun santai...",
+		if gameType == GAME_VOLI_RALLY then "Memukul bola reli..." else "Berayun santai...",
 		Colors.GreenDark
 	)
 
@@ -257,7 +255,9 @@ local function performPlaygroundAction(gameType: string, timingQuality: number?)
 				setCooldown(rem)
 			end
 		end
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lagi."
 			else "Gagal bermain di taman."
@@ -275,16 +275,9 @@ local function buildRewardChip(
 	valColor: Color3,
 	layoutOrder: number
 ): TextLabel
-	local card = CompetitionUIHelpers.createCard(
-		parent,
-		name,
-		Colors.CardBg,
-		Colors.Border,
-		10,
-		1
-	)
+	local card = CompetitionUIHelpers.createCard(parent, name, Colors.CardBg, Colors.Border, 10, 1)
 	card.LayoutOrder = layoutOrder
-	card.Size = UDim2.new(0.24, 0, 1, 0)
+	card.Size = UDim2.fromScale(0.24, 1)
 
 	local titleLbl = CompetitionUIHelpers.createLabel(
 		card,
@@ -391,14 +384,8 @@ local function buildGui(): ()
 	coinsValLabel = buildRewardChip(statsRow, "CoinsChip", "Koin", "+0", Colors.GoldDark, 1)
 	xpValLabel = buildRewardChip(statsRow, "XpChip", "XP", "+0", Colors.GreenDark, 2)
 	clubValLabel = buildRewardChip(statsRow, "ClubChip", "Klub", "+0", Colors.Warm, 3)
-	cooldownValLabel = buildRewardChip(
-		statsRow,
-		"CooldownChip",
-		"Jeda",
-		"Siap",
-		Colors.GreenDark,
-		4
-	)
+	cooldownValLabel =
+		buildRewardChip(statsRow, "CooldownChip", "Jeda", "Siap", Colors.GreenDark, 4)
 
 	local voliCard = CompetitionUIHelpers.createCard(
 		scroll,
@@ -494,14 +481,8 @@ local function buildGui(): ()
 	end))
 	hitBtn = newHitBtn
 
-	local swingCard = CompetitionUIHelpers.createCard(
-		scroll,
-		"SwingCard",
-		Colors.CardBg,
-		Colors.Warm,
-		12,
-		1.2
-	)
+	local swingCard =
+		CompetitionUIHelpers.createCard(scroll, "SwingCard", Colors.CardBg, Colors.Warm, 12, 1.2)
 	swingCard.LayoutOrder = 3
 	swingCard.Size = UDim2.new(1, 0, 0, 88)
 	CompetitionUIHelpers.addPadding(swingCard, 10, 12, 10, 12)
@@ -534,14 +515,8 @@ local function buildGui(): ()
 	end))
 	swingBtn = newSwingBtn
 
-	local statusCard = CompetitionUIHelpers.createCard(
-		scroll,
-		"StatusCard",
-		Colors.Surface,
-		Colors.Border,
-		10,
-		1
-	)
+	local statusCard =
+		CompetitionUIHelpers.createCard(scroll, "StatusCard", Colors.Surface, Colors.Border, 10, 1)
 	statusCard.LayoutOrder = 4
 	statusCard.Size = UDim2.new(1, 0, 0, 44)
 

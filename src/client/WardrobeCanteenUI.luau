@@ -231,10 +231,7 @@ local function refreshProfile(): ()
 	if remotesRef == nil or remotesRef.GetEconomyProfile == nil then
 		return
 	end
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.GetEconomyProfile,
-		10
-	)
+	local ok, result = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetEconomyProfile, 10)
 	if ok and applyProfile(result) then
 		updateBalanceHeader()
 		if isOpen then
@@ -255,11 +252,7 @@ local function handleBuyCanteen(item: Config.CanteenItemDef): ()
 	isBusy = true
 	setStatus(string.format("Membeli %s...", item.label), "info")
 
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.BuyCanteenItem,
-		10,
-		item.id
-	)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.BuyCanteenItem, 10, item.id)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then
@@ -297,11 +290,7 @@ local function handleEquipUniform(uniform: Config.UniformDef): ()
 	isBusy = true
 	setStatus(string.format("Memproses %s...", uniform.label), "info")
 
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.EquipUniform,
-		10,
-		uniform.id
-	)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.EquipUniform, 10, uniform.id)
 	isBusy = false
 
 	if not ok or type(res) ~= "table" then

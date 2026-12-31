@@ -40,8 +40,14 @@ STASH_CLEAR_RE = re.compile(
     re.IGNORECASE,
 )
 PARENT_ASSIGN_RE = re.compile(r"\.\s*Parent\s*=")
-ON_SLOT_CHANGED_CALL_RE = re.compile(r"[.:]\s*onSlotChanged\s*\(")
-SET_ACTIVE_OWNER_CALL_RE = re.compile(r"(?<!function\s)(?:[A-Za-z_]\w*[.:])?\bsetActiveOwner\s*\(")
+ON_SLOT_CHANGED_CALL_RE = re.compile(
+    r"\bx?pcall\s*\(\s*(?:[A-Za-z_]\w*[.:])?\s*onSlotChanged\s*(?:,|\))"
+    r"|[.:]\s*onSlotChanged\s*\("
+)
+SET_ACTIVE_OWNER_CALL_RE = re.compile(
+    r"\bx?pcall\s*\(\s*(?:[A-Za-z_]\w*[.:])?\s*setActiveOwner\s*(?:,|\))"
+    r"|(?<!function\s)(?:[A-Za-z_]\w*[.:])?\bsetActiveOwner\s*\("
+)
 
 
 def strip_luau_comments(source: str) -> str:

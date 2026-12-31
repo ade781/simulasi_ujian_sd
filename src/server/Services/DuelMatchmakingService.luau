@@ -233,11 +233,7 @@ local function pruneQueue(duelService: DuelServiceLike): ()
 	end
 end
 
-local function findBestOpponent(
-	userId: number,
-	grade: number,
-	subject: string
-): (number?, Player?)
+local function findBestOpponent(userId: number, grade: number, subject: string): (number?, Player?)
 	local nearIndex: number? = nil
 	local nearPlayer: Player? = nil
 

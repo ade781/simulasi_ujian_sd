@@ -70,6 +70,39 @@ KIOSK_OPEN_OR_DONE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Clause boundary used so a conditional cue in an earlier clause does not
+# exempt a present-tense claim in a later clause.
+CLAUSE_BOUNDARY_RE = re.compile(r"[.!?;,\n]")
+
+# Conditional/future-hypothetical cues introducing the same clause before a match,
+# e.g. "Nanti kalau 6 kios Toko Mbak Sati sudah selesai dibangun, ...".
+CONDITIONAL_PREFIX_RE = re.compile(
+    r"\b("
+    r"kalau"
+    r"|jika"
+    r"|bila"
+    r"|apabila"
+    r"|andaikan"
+    r"|seandainya"
+    r"|kelak"
+    r"|saat\s+nanti"
+    r"|ketika\s+nanti"
+    r"|if"
+    r"|when"
+    r"|once"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _is_future_conditional(text: str, match_start: int) -> bool:
+    """Return True when the matched phrase sits in a future-conditional clause."""
+    clause_start = 0
+    for boundary in CLAUSE_BOUNDARY_RE.finditer(text, 0, match_start):
+        clause_start = boundary.end()
+    prefix = text[clause_start:match_start]
+    return bool(CONDITIONAL_PREFIX_RE.search(prefix))
+
 CONSTRUCTION_CUE_RE = re.compile(
     r"\b("
     r"pembangunan"
@@ -141,7 +174,11 @@ def _check_canon(
     if not (mentions_sati or is_mandor):
         return
 
-    bad_match = KIOSK_OPEN_OR_DONE_RE.search(text)
+    bad_match = None
+    for candidate in KIOSK_OPEN_OR_DONE_RE.finditer(text):
+        if not _is_future_conditional(text, candidate.start()):
+            bad_match = candidate
+            break
     if bad_match:
         errors.append(
             f"{label} violates Toko Mbak Sati canon with finished/open phrase "

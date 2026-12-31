@@ -216,13 +216,9 @@ local function updateCropSelectionVisuals(): ()
 		refs.btn.BackgroundColor3 = if selected
 			then FarmColors.CropSelectedBg
 			else FarmColors.CropUnselectedBg
-		refs.stroke.Color = if selected
-			then FarmColors.HeaderA
-			else Colors.CreamCardBorder
+		refs.stroke.Color = if selected then FarmColors.HeaderA else Colors.CreamCardBorder
 		refs.stroke.Thickness = if selected then 2.2 else 1.2
-		refs.nameLabel.TextColor3 = if selected
-			then FarmColors.HeaderB
-			else Colors.SlateText
+		refs.nameLabel.TextColor3 = if selected then FarmColors.HeaderB else Colors.SlateText
 	end
 end
 
@@ -275,9 +271,7 @@ local function renderSinglePlot(idx: number, nowClock: number): boolean
 		widget.actionBtn.BackgroundColor3 = if isBusy
 			then FarmColors.MutedBtn
 			else FarmColors.CropReady
-		widget.actionBtn.TextColor3 = if isBusy
-			then Colors.White
-			else Colors.SlateText
+		widget.actionBtn.TextColor3 = if isBusy then Colors.White else Colors.SlateText
 		widget.actionBtn.Active = not isBusy
 		return false
 	end
@@ -293,11 +287,7 @@ local function renderSinglePlot(idx: number, nowClock: number): boolean
 	widget.badgeLabel.TextColor3 = if isWatered
 		then FarmColors.StatusInfoFg
 		else FarmColors.StatusOkFg
-	widget.infoLabel.Text = string.format(
-		"%s • %s",
-		cropDef.name,
-		formatRemaining(remaining)
-	)
+	widget.infoLabel.Text = string.format("%s • %s", cropDef.name, formatRemaining(remaining))
 	local growTotal = math.max(1, plotGrowTotals[idx] or cropDef.growSec)
 	local ratio = math.clamp(1 - (remaining / growTotal), 0.04, 1)
 	CompetitionUIHelpers.setProgressBar(widget.bar, ratio, FarmColors.CropGrow)
@@ -343,9 +333,7 @@ local function updateBagSummary(): ()
 	end
 	if sellBtn ~= nil then
 		local canSell = not isBusy and totalItems > 0
-		sellBtn.BackgroundColor3 = if canSell
-			then FarmColors.SellBtn
-			else FarmColors.MutedBtn
+		sellBtn.BackgroundColor3 = if canSell then FarmColors.SellBtn else FarmColors.MutedBtn
 		sellBtn.Active = canSell
 	end
 end
@@ -402,7 +390,7 @@ local function applyServerState(state: Types.FarmState): ()
 				local def = CROPS_BY_ID[plot.cropId]
 				if def ~= nil then
 					local rem = if type(plot.remainingSec) == "number"
-						and plot.remainingSec >= 0
+							and plot.remainingSec >= 0
 						then plot.remainingSec
 						else 0
 					plotDeadlines[i] = syncClock + rem
@@ -544,13 +532,7 @@ local function handleSellAll(): ()
 		setStatus("Tas hasil panen masih kosong.", "warn")
 		return
 	end
-	invokeFarmAction(
-		"FarmSell",
-		"click",
-		"Menjual semua hasil panen...",
-		nil,
-		nil
-	)
+	invokeFarmAction("FarmSell", "click", "Menjual semua hasil panen...", nil, nil)
 end
 
 local function buildCropStrip(parent: Instance): ()
@@ -573,7 +555,7 @@ local function buildCropStrip(parent: Instance): ()
 
 	local strip = Instance.new("ScrollingFrame")
 	strip.Name = "CropStrip"
-	strip.Position = UDim2.new(0, 0, 0, 22)
+	strip.Position = UDim2.fromOffset(0, 22)
 	strip.Size = UDim2.new(1, 0, 0, 60)
 	strip.BackgroundTransparency = 1
 	strip.BorderSizePixel = 0
@@ -596,7 +578,7 @@ local function buildCropStrip(parent: Instance): ()
 		local btn = Instance.new("TextButton")
 		btn.Name = "Crop_" .. def.id
 		btn.LayoutOrder = i
-		btn.Size = UDim2.new(0, 118, 0, 50)
+		btn.Size = UDim2.fromOffset(118, 50)
 		btn.BackgroundColor3 = FarmColors.CropUnselectedBg
 		btn.BorderSizePixel = 0
 		btn.Text = ""
@@ -625,7 +607,7 @@ local function buildCropStrip(parent: Instance): ()
 			Enum.Font.GothamMedium,
 			Enum.TextXAlignment.Center
 		)
-		priceLbl.Position = UDim2.new(0, 0, 0, 21)
+		priceLbl.Position = UDim2.fromOffset(0, 21)
 		priceLbl.Size = UDim2.new(1, 0, 0, 18)
 		priceLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
@@ -652,7 +634,7 @@ local function buildPlotGrid(parent: Instance): ()
 	local section = Instance.new("Frame")
 	section.Name = "PlotSection"
 	section.LayoutOrder = 3
-	section.Size = UDim2.new(1, 0, 0, 0)
+	section.Size = UDim2.fromScale(1, 0)
 	section.AutomaticSize = Enum.AutomaticSize.Y
 	section.BackgroundTransparency = 1
 	section.Parent = parent
@@ -669,15 +651,15 @@ local function buildPlotGrid(parent: Instance): ()
 
 	local grid = Instance.new("Frame")
 	grid.Name = "PlotGrid"
-	grid.Position = UDim2.new(0, 0, 0, 22)
-	grid.Size = UDim2.new(1, 0, 0, 0)
+	grid.Position = UDim2.fromOffset(0, 22)
+	grid.Size = UDim2.fromScale(1, 0)
 	grid.AutomaticSize = Enum.AutomaticSize.Y
 	grid.BackgroundTransparency = 1
 	grid.Parent = section
 
 	local gridLayout = Instance.new("UIGridLayout")
 	gridLayout.CellSize = UDim2.new(0.5, -4, 0, 124)
-	gridLayout.CellPadding = UDim2.new(0, 8, 0, 8)
+	gridLayout.CellPadding = UDim2.fromOffset(8, 8)
 	gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	gridLayout.Parent = grid
 
@@ -703,7 +685,7 @@ local function buildPlotGrid(parent: Instance): ()
 
 		local inner = Instance.new("Frame")
 		inner.Name = "Inner"
-		inner.Position = UDim2.new(0, 0, 0, 5)
+		inner.Position = UDim2.fromOffset(0, 5)
 		inner.Size = UDim2.new(1, 0, 1, -5)
 		inner.BackgroundTransparency = 1
 		inner.Parent = card
@@ -728,7 +710,7 @@ local function buildPlotGrid(parent: Instance): ()
 			Enum.TextXAlignment.Center
 		)
 		badgeLbl.AnchorPoint = Vector2.new(1, 0)
-		badgeLbl.Position = UDim2.new(1, 0, 0, 0)
+		badgeLbl.Position = UDim2.fromScale(1, 0)
 		badgeLbl.Size = UDim2.new(0.46, 0, 0, 20)
 		badgeLbl.BackgroundTransparency = 0
 		badgeLbl.BackgroundColor3 = FarmColors.EmptyTrack
@@ -742,7 +724,7 @@ local function buildPlotGrid(parent: Instance): ()
 			Enum.Font.GothamMedium,
 			Enum.TextXAlignment.Left
 		)
-		infoLbl.Position = UDim2.new(0, 0, 0, 24)
+		infoLbl.Position = UDim2.fromOffset(0, 24)
 		infoLbl.Size = UDim2.new(1, 0, 0, 18)
 		infoLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
@@ -750,7 +732,7 @@ local function buildPlotGrid(parent: Instance): ()
 			inner,
 			"GrowBar",
 			UDim2.new(1, 0, 0, 8),
-			UDim2.new(0, 0, 0, 46),
+			UDim2.fromOffset(0, 46),
 			FarmColors.EmptyTrack,
 			FarmColors.CropGrow,
 			4,
@@ -765,7 +747,7 @@ local function buildPlotGrid(parent: Instance): ()
 			textSize = 13,
 			cornerRadius = 8,
 			anchorPoint = Vector2.new(0, 1),
-			position = UDim2.new(0, 0, 1, 0),
+			position = UDim2.fromScale(0, 1),
 			size = UDim2.new(1, 0, 0, MIN_TOUCH_HEIGHT),
 		})
 		actionBtn.AutoButtonColor = false
@@ -798,7 +780,7 @@ local function buildBagSection(parent: Instance): ()
 		1.2
 	)
 	card.LayoutOrder = 4
-	card.Size = UDim2.new(1, 0, 0, 0)
+	card.Size = UDim2.fromScale(1, 0)
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	CompetitionUIHelpers.addPadding(card, 8, 10, 10, 10)
 
@@ -822,7 +804,7 @@ local function buildBagSection(parent: Instance): ()
 		Enum.Font.GothamBold,
 		Enum.TextXAlignment.Left
 	)
-	bagTitle.Size = UDim2.new(0.45, 0, 1, 0)
+	bagTitle.Size = UDim2.fromScale(0.45, 1)
 
 	local countLbl = CompetitionUIHelpers.createLabel(
 		headerRow,
@@ -834,7 +816,7 @@ local function buildBagSection(parent: Instance): ()
 	)
 	countLbl.AnchorPoint = Vector2.new(1, 0)
 	countLbl.Position = UDim2.fromScale(1, 0)
-	countLbl.Size = UDim2.new(0.55, 0, 1, 0)
+	countLbl.Size = UDim2.fromScale(0.55, 1)
 	bagCountLabel = countLbl
 
 	local detailLbl = CompetitionUIHelpers.createLabel(
@@ -846,7 +828,7 @@ local function buildBagSection(parent: Instance): ()
 		Enum.TextXAlignment.Left
 	)
 	detailLbl.LayoutOrder = 2
-	detailLbl.Size = UDim2.new(1, 0, 0, 0)
+	detailLbl.Size = UDim2.fromScale(1, 0)
 	detailLbl.AutomaticSize = Enum.AutomaticSize.Y
 	detailLbl.TextWrapped = true
 	bagDetailLabel = detailLbl
@@ -917,10 +899,10 @@ local function buildGui(): ()
 	})
 
 	modalShell.header.Size = UDim2.new(1, 0, 0, HEADER_HEIGHT_PX)
-	modalShell.body.Position = UDim2.new(0, 0, 0, HEADER_HEIGHT_PX)
+	modalShell.body.Position = UDim2.fromOffset(0, HEADER_HEIGHT_PX)
 	modalShell.body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT_PX)
 	modalShell.titleLabel.Size = UDim2.new(1, -104, 1, 0)
-	modalShell.closeButton.Size = UDim2.new(0, 78, 0, MIN_TOUCH_HEIGHT)
+	modalShell.closeButton.Size = UDim2.fromOffset(78, MIN_TOUCH_HEIGHT)
 	modalShell.closeButton.AutoButtonColor = false
 
 	local scroller = Instance.new("ScrollingFrame")

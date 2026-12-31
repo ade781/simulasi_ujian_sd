@@ -80,8 +80,6 @@ end
 
 local started = false
 local activeMapRoot: Instance? = nil
-local playerAddedConn: RBXScriptConnection? = nil
-local playerRemovingConn: RBXScriptConnection? = nil
 
 local slotByUserId: { [number]: number } = {}
 local userIdBySlot: { [number]: number } = {}
@@ -196,8 +194,7 @@ local function getLockerRoomBuilder(): LockerRoomBuilderLike?
 end
 
 local function isCosmeticFree(item: Config.CosmeticItemDef): boolean
-	return FREE_DEFAULT_COSMETICS[item.id] == true
-		or (item.coinPrice == 0 and item.starPrice == 0)
+	return FREE_DEFAULT_COSMETICS[item.id] == true or (item.coinPrice == 0 and item.starPrice == 0)
 end
 
 local function copyStringMap(source: any): { [string]: string }
@@ -459,9 +456,7 @@ local function releaseSlot(userId: number): ()
 	end
 end
 
-local function validateDecorMap(
-	rawDecor: any
-): (boolean, string, { [string]: string }?)
+local function validateDecorMap(rawDecor: any): (boolean, string, { [string]: string }?)
 	if rawDecor == nil then
 		return true, "", {}
 	end
@@ -489,9 +484,7 @@ local function validateDecorMap(
 		if value ~= "" then
 			count += 1
 			if count > MAX_DECOR_ENTRIES then
-				return false,
-					string.format("Maksimal %d dekorasi loker.", MAX_DECOR_ENTRIES),
-					nil
+				return false, string.format("Maksimal %d dekorasi loker.", MAX_DECOR_ENTRIES), nil
 			end
 			clean[key] = value
 		end
@@ -555,11 +548,11 @@ function LockerService.start(mapRoot: Instance?): ()
 	if not started then
 		started = true
 
-		playerAddedConn = Players.PlayerAdded:Connect(function(player: Player)
+		Players.PlayerAdded:Connect(function(player: Player)
 			claimSlot(player)
 		end)
 
-		playerRemovingConn = Players.PlayerRemoving:Connect(function(player: Player)
+		Players.PlayerRemoving:Connect(function(player: Player)
 			releaseSlot(player.UserId)
 		end)
 	end
@@ -725,10 +718,7 @@ function LockerService.saveUniformPreset(
 	if #cleanPresetName < 1 or #cleanPresetName > MAX_PRESET_NAME_LEN then
 		return {
 			ok = false,
-			message = string.format(
-				"Nama preset harus 1 sampai %d karakter.",
-				MAX_PRESET_NAME_LEN
-			),
+			message = string.format("Nama preset harus 1 sampai %d karakter.", MAX_PRESET_NAME_LEN),
 			presets = nil,
 		}
 	end

@@ -566,8 +566,9 @@ local function getKoperasiXpBonus(userId: number): number
 	end
 	local rawXpBonus = if typeof(bonusRes) == "number"
 		then bonusRes
-		elseif typeof(bonusRes) == "table" and typeof(bonusRes.xpBonus) == "number"
-			then bonusRes.xpBonus
+		elseif
+			typeof(bonusRes) == "table" and typeof(bonusRes.xpBonus) == "number"
+		then bonusRes.xpBonus
 		else 0
 	if rawXpBonus ~= rawXpBonus or math.abs(rawXpBonus) == math.huge then
 		return 0
@@ -924,10 +925,7 @@ function ExamService.submitExam(
 			)
 			if not okRecord then
 				warn(
-					string.format(
-						"[ExamService] recordExamOutcome failed: %s",
-						tostring(recordErr)
-					)
+					string.format("[ExamService] recordExamOutcome failed: %s", tostring(recordErr))
 				)
 			else
 				local xpBonus = getKoperasiXpBonus(player.UserId)
@@ -977,12 +975,7 @@ function ExamService.submitExam(
 			if okRec then
 				dailyRecorded = true
 			else
-				warn(
-					string.format(
-						"[ExamService] recordCompletion failed: %s",
-						tostring(recErr)
-					)
-				)
+				warn(string.format("[ExamService] recordCompletion failed: %s", tostring(recErr)))
 			end
 		elseif not okDaily then
 			warn(
@@ -1004,13 +997,8 @@ function ExamService.submitExam(
 				and typeof(questService) == "table"
 				and typeof(questService.recordEvent) == "function"
 			then
-				local okEvt, evtErr = pcall(
-					questService.recordEvent,
-					player.UserId,
-					"exam_done",
-					session.examType,
-					1
-				)
+				local okEvt, evtErr =
+					pcall(questService.recordEvent, player.UserId, "exam_done", session.examType, 1)
 				if not okEvt then
 					warn(
 						string.format(
@@ -1035,12 +1023,8 @@ function ExamService.submitExam(
 				and typeof(clubService.addPoints) == "function"
 			then
 				local clubPoints = if score >= 85 then 20 else 10
-				local okAdd, addErr = pcall(
-					clubService.addPoints,
-					player.UserId,
-					clubPoints,
-					"exam_finish"
-				)
+				local okAdd, addErr =
+					pcall(clubService.addPoints, player.UserId, clubPoints, "exam_finish")
 				if not okAdd then
 					warn(string.format("[ExamService] addPoints failed: %s", tostring(addErr)))
 				end

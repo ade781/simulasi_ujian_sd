@@ -325,13 +325,7 @@ local function withUserLock(userId: number, action: () -> (boolean, any)): (bool
 	local callOk, okStatus, payload = pcall(action)
 	inFlightUsers[userId] = nil
 	if not callOk then
-		warn(
-			string.format(
-				"[VillageMailService] Error userId=%d: %s",
-				userId,
-				tostring(okStatus)
-			)
-		)
+		warn(string.format("[VillageMailService] Error userId=%d: %s", userId, tostring(okStatus)))
 		return false,
 			{
 				ok = false,
@@ -746,10 +740,7 @@ function VillageMailService.claimMailReward(player: Player, mailId: string): (bo
 				)
 				if not ok then
 					warn(
-						string.format(
-							"[VillageMailService] awardActivity gagal: %s",
-							tostring(err)
-						)
+						string.format("[VillageMailService] awardActivity gagal: %s", tostring(err))
 					)
 				end
 			end
@@ -758,19 +749,9 @@ function VillageMailService.claimMailReward(player: Player, mailId: string): (bo
 		if rewardXp > 0 then
 			local progression = getProgression()
 			if progression ~= nil and type(progression.addXp) == "function" then
-				local ok, err = pcall(
-					progression.addXp,
-					userId,
-					rewardXp,
-					"village_mail_claim"
-				)
+				local ok, err = pcall(progression.addXp, userId, rewardXp, "village_mail_claim")
 				if not ok then
-					warn(
-						string.format(
-							"[VillageMailService] addXp gagal: %s",
-							tostring(err)
-						)
-					)
+					warn(string.format("[VillageMailService] addXp gagal: %s", tostring(err)))
 				end
 			end
 		end

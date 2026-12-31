@@ -268,13 +268,8 @@ local function refreshNearbyPlayers(): ()
 			continue
 		end
 		count += 1
-		local row = createCard(
-			list,
-			"PlayerRow_" .. tostring(other.UserId),
-			Colors.SoftSurface,
-			nil,
-			8
-		)
+		local row =
+			createCard(list, "PlayerRow_" .. tostring(other.UserId), Colors.SoftSurface, nil, 8)
 		row.LayoutOrder = count
 		row.Size = UDim2.new(1, 0, 0, 38)
 
@@ -327,9 +322,7 @@ local function refreshNearbyPlayers(): ()
 				end
 				if ok and type(res) == "table" then
 					setLobbyStatus(
-						if type(res.message) == "string"
-							then res.message
-							else "Undangan dikirim.",
+						if type(res.message) == "string" then res.message else "Undangan dikirim.",
 						res.ok ~= true
 					)
 				else
@@ -556,11 +549,8 @@ local function renderMatch(match: Types.DuelMatch?): ()
 				roundTimerBar.badgeLabel.Text = "SUDDEN DEATH!"
 				roundTimerBar.badgeLabel.TextColor3 = Colors.CrimsonDanger
 			else
-				roundTimerBar.badgeLabel.Text = string.format(
-					"Ronde %d / %d",
-					match.roundIndex,
-					match.totalRounds
-				)
+				roundTimerBar.badgeLabel.Text =
+					string.format("Ronde %d / %d", match.roundIndex, match.totalRounds)
 				roundTimerBar.badgeLabel.TextColor3 = Colors.PrimaryIndigo
 			end
 		end
@@ -773,10 +763,7 @@ local function toggleQueue(): ()
 		playSfx("click")
 		setLobbyStatus("Keluar dari antrean...", false)
 		task.spawn(function()
-			local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-				remotesRef.DuelLeaveQueue,
-				10
-			)
+			local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.DuelLeaveQueue, 10)
 			isBusy = false
 			if not screenGui or not screenGui.Parent then
 				return
@@ -817,17 +804,13 @@ local function toggleQueue(): ()
 			elseif res.queued == true or res.ok == true then
 				isQueued = true
 				setLobbyStatus(
-					if type(res.message) == "string"
-						then res.message
-						else "Mencari lawan duel...",
+					if type(res.message) == "string" then res.message else "Mencari lawan duel...",
 					false
 				)
 			else
 				isQueued = false
 				setLobbyStatus(
-					if type(res.message) == "string"
-						then res.message
-						else "Gagal masuk antrean.",
+					if type(res.message) == "string" then res.message else "Gagal masuk antrean.",
 					true
 				)
 			end
@@ -848,12 +831,8 @@ local function respondInvite(accept: boolean): ()
 	playSfx("click")
 	local matchId = invite.matchId
 	task.spawn(function()
-		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.DuelRespond,
-			10,
-			matchId,
-			accept
-		)
+		local ok, res =
+			RemoteInvokeHelper.invokeWithTimeout(remotesRef.DuelRespond, 10, matchId, accept)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -1201,7 +1180,7 @@ function DuelUI.init(remotes: any, opts: any?): ()
 		local sBtn = createButton(subjectScroll, {
 			name = "Subj_" .. opt.code,
 			layoutOrder = i,
-			size = UDim2.new(0, 0, 0.85, 0),
+			size = UDim2.fromScale(0, 0.85),
 			automaticSize = Enum.AutomaticSize.X,
 			bgColor = Colors.SoftSurface,
 			text = opt.label,
@@ -1485,14 +1464,8 @@ function DuelUI.init(remotes: any, opts: any?): ()
 	finSub.Parent = finPanel
 	finishedSubtitleLabel = finSub
 
-	local finScores = createCard(
-		finPanel,
-		"FinishedScores",
-		Colors.White,
-		Colors.CreamCardBorder,
-		12,
-		1.5
-	)
+	local finScores =
+		createCard(finPanel, "FinishedScores", Colors.White, Colors.CreamCardBorder, 12, 1.5)
 	finScores.Position = UDim2.fromScale(0.05, 0.36)
 	finScores.Size = UDim2.fromScale(0.9, 0.26)
 

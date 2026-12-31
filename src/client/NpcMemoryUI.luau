@@ -388,13 +388,8 @@ local function handleGiveGift(npcId: string): ()
 	setStatus(string.format("Memberikan %s...", itemLabel), "info")
 	renderAll()
 
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		rf,
-		INVOKE_TIMEOUT,
-		npcId,
-		itemType,
-		itemId
-	)
+	local ok, res =
+		RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, npcId, itemType, itemId)
 	isBusy = false
 
 	if not ok then
@@ -427,9 +422,7 @@ local function handleGiveGift(npcId: string): ()
 		end
 		setStatus(msg, "ok")
 	else
-		local msg = if type(res.message) == "string"
-			then res.message
-			else "Hadiah gagal diberikan."
+		local msg = if type(res.message) == "string" then res.message else "Hadiah gagal diberikan."
 		local kind: "warn" | "err" = if res.reason == "gift_cooldown" then "warn" else "err"
 		setStatus(msg, kind)
 	end
@@ -465,11 +458,7 @@ local function renderHeaderRow(
 	badge.Position = UDim2.fromScale(1, 0.5)
 end
 
-local function renderAffinityBlock(
-	parent: Instance,
-	memory: NpcMemoryData,
-	order: number
-): ()
+local function renderAffinityBlock(parent: Instance, memory: NpcMemoryData, order: number): ()
 	local block = Instance.new("Frame")
 	block.Name = "AffinityBlock"
 	block.LayoutOrder = order
@@ -509,14 +498,8 @@ end
 local function renderGiftPicker(container: Frame, npcId: string, order: number): ()
 	ensureValidSelectedItem()
 
-	local picker = makeAutoCard(
-		container,
-		"GiftPickerCard",
-		order,
-		Colors.White,
-		Colors.CreamCardBorder,
-		1.2
-	)
+	local picker =
+		makeAutoCard(container, "GiftPickerCard", order, Colors.White, Colors.CreamCardBorder, 1.2)
 	addVList(picker, 8)
 
 	local title = createLabel(
@@ -643,7 +626,7 @@ local function renderFocusedNpc(container: Frame, npcId: string): ()
 	if openedFromList then
 		local backBtn = createButton(container, {
 			name = "BackToListBtn",
-			size = UDim2.new(0, 148, 0, MIN_TOUCH),
+			size = UDim2.fromOffset(148, MIN_TOUCH),
 			bgColor = Colors.SoftSurface,
 			text = "< Daftar Warga",
 			textColor = Colors.SlateText,
@@ -718,11 +701,8 @@ local function renderFocusedNpc(container: Frame, npcId: string): ()
 	renderHeaderRow(card, npcId, memory, 1)
 	renderAffinityBlock(card, memory, 2)
 
-	local talkText = string.format(
-		"Ngobrol: %dx  •  Hadiah: %dx",
-		memory.talkCount,
-		memory.giftsGiven
-	)
+	local talkText =
+		string.format("Ngobrol: %dx  •  Hadiah: %dx", memory.talkCount, memory.giftsGiven)
 	local statsLbl = createLabel(
 		card,
 		talkText,
@@ -813,14 +793,8 @@ local function renderMemoryList(container: Frame): ()
 	subtitle.Size = UDim2.new(1, 0, 0, 22)
 
 	if #entries == 0 and not isLoading then
-		local empty = makeAutoCard(
-			container,
-			"EmptyCard",
-			2,
-			Colors.White,
-			Colors.CreamCardBorder,
-			1.2
-		)
+		local empty =
+			makeAutoCard(container, "EmptyCard", 2, Colors.White, Colors.CreamCardBorder, 1.2)
 		local msg = createLabel(
 			empty,
 			"Belum ada kenangan warga. Sapa guru dan warga Dusun Cimpon untuk memulai!",
@@ -936,9 +910,12 @@ refreshData = function(targetNpcId: string?): ()
 		renderAll()
 	end
 
-	local ok, res = if targetNpcId ~= nil
-		then RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, targetNpcId)
-		else RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT)
+	local ok: boolean, res: any
+	if targetNpcId ~= nil then
+		ok, res = RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, targetNpcId)
+	else
+		ok, res = RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT)
+	end
 	if token ~= openToken then
 		return
 	end

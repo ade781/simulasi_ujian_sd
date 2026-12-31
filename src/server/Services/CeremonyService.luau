@@ -236,13 +236,8 @@ function CeremonyService.participate(player: Player): Types.ActivityRewardResult
 	if typedResult.ok then
 		local questService = safeRequireSibling("QuestService")
 		if questService ~= nil and type(questService.recordEvent) == "function" then
-			local qOk, qErr = pcall(
-				questService.recordEvent,
-				player.UserId,
-				"upacara",
-				"upacara",
-				1
-			)
+			local qOk, qErr =
+				pcall(questService.recordEvent, player.UserId, "upacara", "upacara", 1)
 			if not qOk then
 				warn(
 					string.format(

@@ -55,9 +55,7 @@ local Colors = table.freeze({
 	SlateMuted = if rawUi and rawUi.SlateMuted
 		then rawUi.SlateMuted
 		else Color3.fromRGB(100, 116, 139),
-	SlateText = if rawUi and rawUi.SlateText
-		then rawUi.SlateText
-		else Color3.fromRGB(30, 41, 59),
+	SlateText = if rawUi and rawUi.SlateText then rawUi.SlateText else Color3.fromRGB(30, 41, 59),
 	DarkBackdrop = if rawUi and rawUi.DarkBackdrop
 		then rawUi.DarkBackdrop
 		else Color3.fromRGB(15, 23, 42),
@@ -223,11 +221,7 @@ local function setActionMessage(text: string, isError: boolean?): ()
 	end
 end
 
-local function styleAnswerButtons(
-	locked: boolean,
-	selectedIdx: number?,
-	isCorrect: boolean?
-): ()
+local function styleAnswerButtons(locked: boolean, selectedIdx: number?, isCorrect: boolean?): ()
 	for i = 1, 4 do
 		local btn = answerButtons[i]
 		local lbl = answerLabels[i]
@@ -350,9 +344,7 @@ local function updateTimerVisuals(): ()
 	if timerLabel ~= nil then
 		if activeTimerEndsAt > now then
 			timerLabel.Text = string.format("%dd", secInt)
-			timerLabel.TextColor3 = if secInt <= 5
-				then Colors.CrimsonDanger
-				else Colors.SlateText
+			timerLabel.TextColor3 = if secInt <= 5 then Colors.CrimsonDanger else Colors.SlateText
 		else
 			timerLabel.Text = "-"
 			timerLabel.TextColor3 = Colors.SlateMuted
@@ -370,11 +362,7 @@ local function ensureTimerRunning(): ()
 	local state = currentState
 	local needsTimer = false
 	if isOpen and state ~= nil then
-		if
-			state.status == "lobby"
-			or state.status == "countdown"
-			or state.status == "playing"
-		then
+		if state.status == "lobby" or state.status == "countdown" or state.status == "playing" then
 			needsTimer = state.roundEndsAt > os.time()
 		end
 	end
@@ -463,12 +451,8 @@ local function renderTournament(state: Types.TournamentState?): ()
 			activeSection.Visible = true
 		end
 		if roundTitleLabel ~= nil then
-			roundTitleLabel.Text = string.format(
-				"Ronde %d / %d • %s",
-				state.roundIndex,
-				state.totalRounds,
-				q.topic
-			)
+			roundTitleLabel.Text =
+				string.format("Ronde %d / %d • %s", state.roundIndex, state.totalRounds, q.topic)
 		end
 		if questionPromptLabel ~= nil then
 			questionPromptLabel.Text = q.prompt
@@ -537,11 +521,7 @@ local function renderTournament(state: Types.TournamentState?): ()
 			local champ = state.standings[1]
 			if lobbyDescLabel ~= nil then
 				lobbyDescLabel.Text = if champ ~= nil
-					then string.format(
-						"Juara: %s dengan %d poin!",
-						champ.displayName,
-						champ.score
-					)
+					then string.format("Juara: %s dengan %d poin!", champ.displayName, champ.score)
 					else "Turnamen telah berakhir."
 			end
 		else
@@ -566,10 +546,7 @@ local function fetchTournamentState(): ()
 		return
 	end
 	task.spawn(function()
-		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.TournamentGetState,
-			10
-		)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.TournamentGetState, 10)
 		if not screenGui or not screenGui.Parent then
 			return
 		end
@@ -641,9 +618,7 @@ local function fetchWeeklyLeaderboard(): ()
 			rankBadge.Position = UDim2.fromScale(0.03, 0)
 			rankBadge.Size = UDim2.fromScale(0.14, 1)
 			rankBadge.Text = "#" .. tostring(rank)
-			rankBadge.TextColor3 = if rank <= 3
-				then Colors.PrimaryIndigoDark
-				else Colors.SlateMuted
+			rankBadge.TextColor3 = if rank <= 3 then Colors.PrimaryIndigoDark else Colors.SlateMuted
 			rankBadge.TextSize = 14
 			rankBadge.Font = Enum.Font.GothamBlack
 			rankBadge.Parent = row
@@ -712,10 +687,7 @@ local function joinTournament(): ()
 	playSfx("click")
 	setActionMessage("Bergabung ke turnamen...", false)
 	task.spawn(function()
-		local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.TournamentJoin,
-			10
-		)
+		local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.TournamentJoin, 10)
 		isBusy = false
 		if not screenGui or not screenGui.Parent then
 			return
@@ -797,7 +769,9 @@ local function submitAnswer(answerIndex: number): ()
 			answeredTournamentId = ""
 			answeredRoundIndex = -1
 			styleAnswerButtons(false, nil, nil)
-			answerFeedback = if ok and type(res) == "table" and type(res.message) == "string"
+			answerFeedback = if ok
+					and type(res) == "table"
+					and type(res.message) == "string"
 				then res.message
 				else "Gagal mengirim jawaban."
 			answerFeedbackColor = Colors.CrimsonDanger

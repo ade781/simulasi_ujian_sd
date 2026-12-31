@@ -114,19 +114,10 @@ local function notifyAtmosphere(brightnessDelta: number, fogEndFactor: number): 
 		cachedAtmosphere = resolveSibling("AtmosphereService")
 	end
 
-	if
-		cachedAtmosphere ~= nil
-		and type(cachedAtmosphere.setWeatherModifier) == "function"
-	then
-		local ok, err = pcall(
-			cachedAtmosphere.setWeatherModifier,
-			brightnessDelta,
-			fogEndFactor
-		)
+	if cachedAtmosphere ~= nil and type(cachedAtmosphere.setWeatherModifier) == "function" then
+		local ok, err = pcall(cachedAtmosphere.setWeatherModifier, brightnessDelta, fogEndFactor)
 		if not ok then
-			warn(
-				`[WeatherService] AtmosphereService.setWeatherModifier failed: {tostring(err)}`
-			)
+			warn(`[WeatherService] AtmosphereService.setWeatherModifier failed: {tostring(err)}`)
 		end
 	end
 end
@@ -146,9 +137,7 @@ local function notifyVillageDramaWeather(weatherId: string): ()
 	if svc ~= nil and type(svc.onWeatherChanged) == "function" then
 		local ok, err = pcall(svc.onWeatherChanged, weatherId)
 		if not ok then
-			warn(
-				`[WeatherService] VillageDramaService.onWeatherChanged failed: {tostring(err)}`
-			)
+			warn(`[WeatherService] VillageDramaService.onWeatherChanged failed: {tostring(err)}`)
 		end
 	end
 end

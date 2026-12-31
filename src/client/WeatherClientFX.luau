@@ -343,10 +343,8 @@ function WeatherClientFX.init(remotes: any, opts: WeatherFXOptions?): ()
 
 	if type(remotes) == "table" and remotes.GetWeatherState ~= nil then
 		task.spawn(function()
-			local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-				remotes.GetWeatherState,
-				timeoutSec
-			)
+			local ok, result =
+				RemoteInvokeHelper.invokeWithTimeout(remotes.GetWeatherState, timeoutSec)
 			if not initialized or myToken ~= initToken then
 				return
 			end

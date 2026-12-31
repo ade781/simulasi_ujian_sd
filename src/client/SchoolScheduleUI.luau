@@ -227,10 +227,7 @@ function SchoolScheduleUI.init(remotes: any): ()
 		local getSchedule = remotes.GetSchoolSchedule
 		if getSchedule ~= nil then
 			task.spawn(function()
-				local ok, initialState = RemoteInvokeHelper.invokeWithTimeout(
-					getSchedule,
-					10
-				)
+				local ok, initialState = RemoteInvokeHelper.invokeWithTimeout(getSchedule, 10)
 				if ok and gui.Parent ~= nil then
 					applyScheduleState(initialState, false)
 				end

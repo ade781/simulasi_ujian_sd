@@ -42,7 +42,6 @@ local OPTION_LETTERS = table.freeze({ "A", "B", "C", "D" })
 local Colors = CompetitionUIHelpers.Colors
 local UIv5 = SchoolPalette.UIv5
 local addCorner = CompetitionUIHelpers.addCorner
-local addStroke = CompetitionUIHelpers.addStroke
 local addPadding = CompetitionUIHelpers.addPadding
 local clearGuiChildren = CompetitionUIHelpers.clearGuiChildren
 local createCard = CompetitionUIHelpers.createCard
@@ -226,9 +225,7 @@ local function parseQuestion(raw: any): Types.MiniGameQuestionClient?
 	if type(raw.gameId) == "string" and GAME_BY_ID[raw.gameId] ~= nil then
 		gid = raw.gameId :: Types.MiniGameId
 	end
-	local hintStr: string? = if type(raw.hint) == "string" and raw.hint ~= ""
-		then raw.hint
-		else nil
+	local hintStr: string? = if type(raw.hint) == "string" and raw.hint ~= "" then raw.hint else nil
 	return {
 		id = if type(raw.id) == "string" then raw.id else "",
 		gameId = gid,
@@ -256,16 +253,13 @@ local function extractSummary(res: any): SummaryInfo
 		"clubPointsAwarded",
 		"clubPoints",
 		"rewardClubPoints"
-	)
-		or numField(res, "clubPointsEarned", "clubPointsAwarded", "clubPoints")
-		or 0
+	) or numField(res, "clubPointsEarned", "clubPointsAwarded", "clubPoints") or 0
 	local finalCorrect = numField(src, "correctCount") or correctCount
 	local finalTotal = numField(src, "totalQuestions", "totalCount") or totalQuestions
 	local finalScore = numField(src, "score", "totalScore") or currentScore
 	local finalMaxCombo = numField(src, "maxCombo") or maxCombo
 	local capFlag = (
-		type(src) == "table"
-		and (src.capReached == true or src.rewardEligible == false)
+		type(src) == "table" and (src.capReached == true or src.rewardEligible == false)
 	)
 		or res.capReached == true
 		or res.dailyCapReached == true
@@ -335,8 +329,7 @@ local function startGame(gameId: Types.MiniGameId, grade: number): ()
 	activeGameId = gameId
 	activeGrade = grade
 	questionIndex = numField(sess, "questionIndex") or 1
-	totalQuestions = numField(sess, "totalQuestions")
-		or Config.MINIGAME_CONFIG.questionsPerSession
+	totalQuestions = numField(sess, "totalQuestions") or Config.MINIGAME_CONFIG.questionsPerSession
 	currentScore = numField(sess, "score") or 0
 	currentCombo = numField(sess, "combo") or 0
 	maxCombo = currentCombo
@@ -492,14 +485,8 @@ end
 local function renderPicker(container: Frame): ()
 	addVList(container, 10)
 
-	local gradeCard = makeAutoCard(
-		container,
-		"GradeCard",
-		1,
-		Colors.White,
-		Colors.CreamCardBorder,
-		1.2
-	)
+	local gradeCard =
+		makeAutoCard(container, "GradeCard", 1, Colors.White, Colors.CreamCardBorder, 1.2)
 	addVList(gradeCard, 8)
 
 	local gradeLbl = createLabel(
@@ -580,7 +567,7 @@ local function renderPicker(container: Frame): ()
 
 		local strip = Instance.new("Frame")
 		strip.Size = UDim2.new(0, 6, 1, 20)
-		strip.Position = UDim2.new(0, -12, 0, -10)
+		strip.Position = UDim2.fromOffset(-12, -10)
 		strip.BackgroundColor3 = color
 		strip.BorderSizePixel = 0
 		strip.Parent = card
@@ -594,14 +581,8 @@ local function renderPicker(container: Frame): ()
 		col.Parent = card
 		addVList(col, 4)
 
-		local titleLbl = createLabel(
-			col,
-			def.name,
-			15,
-			color,
-			Enum.Font.GothamBold,
-			Enum.TextXAlignment.Left
-		)
+		local titleLbl =
+			createLabel(col, def.name, 15, color, Enum.Font.GothamBold, Enum.TextXAlignment.Left)
 		titleLbl.LayoutOrder = 1
 		titleLbl.Size = UDim2.new(1, 0, 0, 20)
 		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -681,15 +662,9 @@ local function renderPlay(container: Frame): ()
 		math.min(questionIndex, totalQuestions),
 		totalQuestions
 	)
-	local progLbl = createLabel(
-		topBar,
-		progText,
-		13,
-		accent,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Left
-	)
-	progLbl.Size = UDim2.new(0.62, 0, 1, 0)
+	local progLbl =
+		createLabel(topBar, progText, 13, accent, Enum.Font.GothamBold, Enum.TextXAlignment.Left)
+	progLbl.Size = UDim2.fromScale(0.62, 1)
 	progLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local comboBg = if currentCombo >= 2 then UIv5.ComboFire else Colors.SoftSurface
@@ -747,14 +722,8 @@ local function renderPlay(container: Frame): ()
 	promptLbl.TextWrapped = true
 
 	if q.hint ~= nil and q.hint ~= "" then
-		local hintBox = createCard(
-			qCard,
-			"HintBox",
-			Color3.fromRGB(254, 249, 195),
-			UIv5.SecretBorder,
-			8,
-			1
-		)
+		local hintBox =
+			createCard(qCard, "HintBox", Color3.fromRGB(254, 249, 195), UIv5.SecretBorder, 8, 1)
 		hintBox.LayoutOrder = 2
 		hintBox.Size = UDim2.fromScale(1, 0)
 		hintBox.AutomaticSize = Enum.AutomaticSize.Y

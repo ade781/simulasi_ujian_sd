@@ -181,14 +181,8 @@ local function refundCosmeticPurchase(
 	if awardFn == nil then
 		return false, nil
 	end
-	local ok, refundResult = pcall(
-		awardFn,
-		userId,
-		"refund_cosmetic_" .. item.id,
-		item.coinPrice,
-		item.starPrice,
-		nil
-	)
+	local ok, refundResult =
+		pcall(awardFn, userId, "refund_cosmetic_" .. item.id, item.coinPrice, item.starPrice, nil)
 	if ok and type(refundResult) == "table" and refundResult.ok then
 		return true, economy.getProfile(userId)
 	end
@@ -220,9 +214,7 @@ function CosmeticCatalogService.start(): ()
 	end
 
 	if Config.LIVE_ROBUX_ENABLED ~= false then
-		warn(
-			"[CosmeticCatalogService] LIVE_ROBUX_ENABLED harus false; transaksi Robux ditolak."
-		)
+		warn("[CosmeticCatalogService] LIVE_ROBUX_ENABLED harus false; transaksi Robux ditolak.")
 	end
 
 	print(
@@ -249,10 +241,7 @@ function CosmeticCatalogService.getItem(cosmeticId: string): Config.CosmeticItem
 	return CATALOG_BY_ID[cleanId]
 end
 
-function CosmeticCatalogService.buyCosmetic(
-	userId: number,
-	cosmeticId: string
-): BuyCosmeticResult
+function CosmeticCatalogService.buyCosmetic(userId: number, cosmeticId: string): BuyCosmeticResult
 	local safeUserId = sanitizeUserId(userId)
 	if safeUserId == nil then
 		return {
@@ -548,10 +537,7 @@ function CosmeticCatalogService.equipCosmetic(
 end
 
 function CosmeticCatalogService.getEquippedCosmetics(userId: number): { [string]: string }
-	local result: { [string]: string } = {}
-	for category, defaultId in pairs(DEFAULT_BY_CATEGORY) do
-		result[category] = defaultId
-	end
+	local result: { [string]: string } = table.clone(DEFAULT_BY_CATEGORY)
 
 	local safeUserId = sanitizeUserId(userId)
 	if safeUserId == nil then

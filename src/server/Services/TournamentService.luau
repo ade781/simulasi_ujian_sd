@@ -60,7 +60,6 @@ end
 
 local started = false
 local activeRemotes: any = nil
-local removingConn: RBXScriptConnection? = nil
 local tournamentCounter = 0
 local loadedDeps: { [string]: any } = {}
 
@@ -158,10 +157,7 @@ local function cloneClientQuestion(q: Types.DuelQuestionClient?): Types.DuelQues
 	if q == nil then
 		return nil
 	end
-	local optionsCopy: { string } = {}
-	for i, opt in ipairs(q.options) do
-		optionsCopy[i] = opt
-	end
+	local optionsCopy: { string } = table.clone(q.options)
 	return {
 		index = q.index,
 		prompt = q.prompt,
@@ -529,7 +525,7 @@ local function beginRound(): Types.TournamentState
 		)
 	end)
 
-	local picked = if ok then (pickedAny :: PickedQuestion?) else nil
+	local picked = if ok then pickedAny :: PickedQuestion? else nil
 	if picked == nil or type(picked) ~= "table" or picked.client == nil then
 		warn("[TournamentService] Gagal memilih soal turnamen; menyelesaikan turnamen.")
 		return finishTournament()
@@ -632,7 +628,7 @@ function TournamentService.start(remotes: any?): ()
 	end
 	started = true
 
-	removingConn = Players.PlayerRemoving:Connect(handlePlayerRemoving)
+	Players.PlayerRemoving:Connect(handlePlayerRemoving)
 end
 
 function TournamentService.startLobby(grade: number?, subject: string?): ActionResult

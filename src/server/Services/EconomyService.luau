@@ -132,11 +132,7 @@ local function getCanteenService(): CanteenServiceLike?
 	end
 
 	local ok, loaded = pcall(require, moduleScript)
-	if
-		ok
-		and type(loaded) == "table"
-		and type((loaded :: any).getEffectivePrice) == "function"
-	then
+	if ok and type(loaded) == "table" and type((loaded :: any).getEffectivePrice) == "function" then
 		canteenService = loaded :: CanteenServiceLike
 		return canteenService
 	end

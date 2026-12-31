@@ -296,11 +296,7 @@ function ReportUIHelpers.addCorner(parent: GuiObject, radiusPx: number): UICorne
 	return corner
 end
 
-function ReportUIHelpers.addStroke(
-	parent: GuiObject,
-	color: Color3,
-	thickness: number?
-): UIStroke
+function ReportUIHelpers.addStroke(parent: GuiObject, color: Color3, thickness: number?): UIStroke
 	local stroke = Instance.new("UIStroke")
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Color = color
@@ -443,9 +439,7 @@ function ReportUIHelpers.countUnlockedAchievements(data: Types.PlayerSaveData): 
 	return unlocked
 end
 
-function ReportUIHelpers.collectSortedScores(
-	data: Types.PlayerSaveData
-): { Types.BestScoreEntry }
+function ReportUIHelpers.collectSortedScores(data: Types.PlayerSaveData): { Types.BestScoreEntry }
 	local list: { Types.BestScoreEntry } = {}
 	if type(data.bestScores) == "table" then
 		for _, entry in pairs(data.bestScores) do
@@ -499,11 +493,7 @@ function ReportUIHelpers.parseExplorationBadges(raw: any): { Types.BadgeProgress
 	return parsed
 end
 
-function ReportUIHelpers.drawGearIcon(
-	parent: GuiObject,
-	iconColor: Color3,
-	holeColor: Color3
-): ()
+function ReportUIHelpers.drawGearIcon(parent: GuiObject, iconColor: Color3, holeColor: Color3): ()
 	local iconRoot = Instance.new("Frame")
 	iconRoot.Name = "GearIcon"
 	iconRoot.AnchorPoint = Vector2.new(0.5, 0.5)

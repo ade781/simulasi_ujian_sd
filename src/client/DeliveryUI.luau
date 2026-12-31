@@ -142,11 +142,10 @@ end
 
 local function syncActionButtons(): ()
 	local hasActive = activeJob ~= nil
-	local hasOffer = offeredJob ~= nil
 	local cdLeft = getCooldownRemaining()
 
 	if acceptBtn ~= nil then
-		local canAccept = (not isBusy) and (not hasActive) and cdLeft == 0
+		local canAccept = (not isBusy) and not hasActive and cdLeft == 0
 		acceptBtn.Active = canAccept
 		acceptBtn.BackgroundColor3 = if canAccept then Colors.Primary else Colors.Disabled
 		acceptBtn.Text = if not hasActive and cdLeft > 0
@@ -348,10 +347,8 @@ fetchJob = function(): ()
 	loadToken += 1
 	local myToken = loadToken
 	task.spawn(function()
-		local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.DeliveryGetJob,
-			invokeTimeoutSec
-		)
+		local ok, result =
+			RemoteInvokeHelper.invokeWithTimeout(remotesRef.DeliveryGetJob, invokeTimeoutSec)
 		if myToken ~= loadToken then
 			return
 		end
@@ -392,11 +389,8 @@ local function handleAccept(): ()
 	setStatus("Mengambil tugas pengantaran...", Colors.Primary)
 
 	local jobId = if offeredJob ~= nil then offeredJob.jobId else nil
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.DeliveryAccept,
-		invokeTimeoutSec,
-		jobId
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.DeliveryAccept, invokeTimeoutSec, jobId)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -416,7 +410,9 @@ local function handleAccept(): ()
 		if ok and type(result) == "table" and type(result.state) == "table" then
 			applyStateTable(result.state, false)
 		end
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lagi."
 			else "Gagal mengambil tugas pengantaran."
@@ -439,10 +435,8 @@ local function handleComplete(): ()
 	syncActionButtons()
 	setStatus("Memverifikasi pengantaran...", Colors.Primary)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.DeliveryComplete,
-		invokeTimeoutSec
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.DeliveryComplete, invokeTimeoutSec)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -466,7 +460,9 @@ local function handleComplete(): ()
 		if ok and type(result) == "table" and type(result.state) == "table" then
 			applyStateTable(result.state, false)
 		end
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lagi."
 			else "Belum bisa menyelesaikan pengantaran."
@@ -489,10 +485,8 @@ local function handleCancel(): ()
 	syncActionButtons()
 	setStatus("Membatalkan pengantaran...", Colors.Muted)
 
-	local ok, result = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.DeliveryCancel,
-		invokeTimeoutSec
-	)
+	local ok, result =
+		RemoteInvokeHelper.invokeWithTimeout(remotesRef.DeliveryCancel, invokeTimeoutSec)
 	isBusy = false
 
 	if ok and type(result) == "table" and result.ok == true then
@@ -508,7 +502,9 @@ local function handleCancel(): ()
 			else "Pengantaran dibatalkan."
 		setStatus(msg, Colors.Muted)
 	else
-		local msg = if ok and type(result) == "table" and type(result.message) == "string"
+		local msg = if ok
+				and type(result) == "table"
+				and type(result.message) == "string"
 			then result.message
 			elseif not ok and result == "timeout" then "Koneksi lambat, coba lagi."
 			else "Gagal membatalkan pengantaran."
@@ -525,16 +521,9 @@ local function buildStatChip(
 	valColor: Color3,
 	layoutOrder: number
 ): TextLabel
-	local card = CompetitionUIHelpers.createCard(
-		parent,
-		name,
-		Colors.CardBg,
-		Colors.Border,
-		10,
-		1
-	)
+	local card = CompetitionUIHelpers.createCard(parent, name, Colors.CardBg, Colors.Border, 10, 1)
 	card.LayoutOrder = layoutOrder
-	card.Size = UDim2.new(0.32, 0, 1, 0)
+	card.Size = UDim2.fromScale(0.32, 1)
 
 	local titleLbl = CompetitionUIHelpers.createLabel(
 		card,
@@ -666,14 +655,8 @@ local function buildGui(): ()
 	comboValLabel = buildStatChip(statsRow, "ComboChip", "Combo", "x0", Colors.Primary, 2)
 	cooldownValLabel = buildStatChip(statsRow, "CooldownChip", "Status", "Siap", Colors.Success, 3)
 
-	local jobCard = CompetitionUIHelpers.createCard(
-		scroll,
-		"JobCard",
-		Colors.CardBg,
-		Colors.Border,
-		12,
-		1.2
-	)
+	local jobCard =
+		CompetitionUIHelpers.createCard(scroll, "JobCard", Colors.CardBg, Colors.Border, 12, 1.2)
 	jobCard.LayoutOrder = 2
 	jobCard.Size = UDim2.new(1, 0, 0, 148)
 	CompetitionUIHelpers.addPadding(jobCard, 10, 12, 10, 12)
@@ -770,14 +753,8 @@ local function buildGui(): ()
 	newTimerLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	timerLabel = newTimerLbl
 
-	local statusCard = CompetitionUIHelpers.createCard(
-		scroll,
-		"StatusCard",
-		Colors.Surface,
-		Colors.Border,
-		10,
-		1
-	)
+	local statusCard =
+		CompetitionUIHelpers.createCard(scroll, "StatusCard", Colors.Surface, Colors.Border, 10, 1)
 	statusCard.LayoutOrder = 3
 	statusCard.Size = UDim2.new(1, 0, 0, 44)
 
@@ -814,7 +791,7 @@ local function buildGui(): ()
 		bgColor = Colors.Primary,
 		textColor = Colors.White,
 		textSize = 13,
-		size = UDim2.new(0.34, 0, 1, 0),
+		size = UDim2.fromScale(0.34, 1),
 		layoutOrder = 1,
 		cornerRadius = 10,
 	})
@@ -828,7 +805,7 @@ local function buildGui(): ()
 		bgColor = Colors.Success,
 		textColor = Colors.White,
 		textSize = 13,
-		size = UDim2.new(0.36, 0, 1, 0),
+		size = UDim2.fromScale(0.36, 1),
 		layoutOrder = 2,
 		cornerRadius = 10,
 	})
@@ -842,7 +819,7 @@ local function buildGui(): ()
 		bgColor = Colors.Urgent,
 		textColor = Colors.White,
 		textSize = 13,
-		size = UDim2.new(0.24, 0, 1, 0),
+		size = UDim2.fromScale(0.24, 1),
 		layoutOrder = 3,
 		cornerRadius = 10,
 	})

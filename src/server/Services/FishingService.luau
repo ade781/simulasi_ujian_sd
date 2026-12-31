@@ -390,10 +390,7 @@ local function pickSpecies(rod: Types.FishingRodDef): Types.FishingSpeciesDef
 	return candidates[#candidates]
 end
 
-local function isBetterSpecies(
-	candidate: Types.FishingSpeciesDef,
-	currentBestId: string?
-): boolean
+local function isBetterSpecies(candidate: Types.FishingSpeciesDef, currentBestId: string?): boolean
 	if currentBestId == nil then
 		return true
 	end
@@ -422,12 +419,7 @@ local function notifyPostCatchHooks(
 ): boolean
 	local progression = getProgression()
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local ok, err = pcall(
-			progression.addXp,
-			userId,
-			species.xpValue,
-			"fishing_" .. species.id
-		)
+		local ok, err = pcall(progression.addXp, userId, species.xpValue, "fishing_" .. species.id)
 		if not ok then
 			warn(`[FishingService] ProgressionService.addXp failed: {tostring(err)}`)
 		end
@@ -456,17 +448,11 @@ local function notifyPostCatchHooks(
 	if newTotalCaught >= BADGE_MIN_CAUGHT then
 		local report = getReportService()
 		if report ~= nil and type(report.recordSchoolActivityBadge) == "function" then
-			local ok, awarded = pcall(
-				report.recordSchoolActivityBadge,
-				userId,
-				BADGE_PEMANCING_ID
-			)
+			local ok, awarded = pcall(report.recordSchoolActivityBadge, userId, BADGE_PEMANCING_ID)
 			if ok then
 				badgeAwarded = awarded == true
 			else
-				warn(
-					`[FishingService] recordSchoolActivityBadge failed: {tostring(awarded)}`
-				)
+				warn(`[FishingService] recordSchoolActivityBadge failed: {tostring(awarded)}`)
 			end
 		end
 	end
@@ -482,14 +468,8 @@ local function refundRodPurchase(
 	if economy == nil or type(economy.awardActivity) ~= "function" then
 		return false, nil
 	end
-	local ok, result = pcall(
-		economy.awardActivity,
-		userId,
-		"refund_fishing_rod_" .. rod.id,
-		rod.coinPrice,
-		0,
-		nil
-	)
+	local ok, result =
+		pcall(economy.awardActivity, userId, "refund_fishing_rod_" .. rod.id, rod.coinPrice, 0, nil)
 	if ok and type(result) == "table" and result.ok then
 		local profile = if type(economy.getProfile) == "function"
 			then economy.getProfile(userId)
@@ -587,7 +567,7 @@ function FishingService.getState(userId: number): any
 		else 0
 	state.fishBag = cloneFishBag(fishing.fishBag)
 	state.bestSpeciesId = if type(fishing.bestSpeciesId) == "string"
-		and #fishing.bestSpeciesId > 0
+			and #fishing.bestSpeciesId > 0
 		then fishing.bestSpeciesId
 		else nil
 
@@ -597,32 +577,35 @@ end
 function FishingService.cast(player: Player): (boolean, any)
 	local userId = validatePlayer(player)
 	if userId == nil then
-		return false, {
-			ok = false,
-			reason = "invalid_player",
-			message = "Pemain tidak valid.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "invalid_player",
+				message = "Pemain tidak valid.",
+			}
 	end
 
 	local now = os.clock()
 	local existing = castStates[userId]
 	if existing ~= nil and existing.activeCast then
 		if now <= existing.biteExpiresAt then
-			return false, {
-				ok = false,
-				reason = "already_cast",
-				message = "Kailmu masih terlempar di air! Tunggu ikan menggigit.",
-			}
+			return false,
+				{
+					ok = false,
+					reason = "already_cast",
+					message = "Kailmu masih terlempar di air! Tunggu ikan menggigit.",
+				}
 		end
 		castStates[userId] = nil
 	end
 
 	if not isWithinSpotProximity(player) then
-		return false, {
-			ok = false,
-			reason = "too_far",
-			message = "Dekati spot memancing Nana Pancing terlebih dahulu.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "too_far",
+				message = "Dekati spot memancing Nana Pancing terlebih dahulu.",
+			}
 	end
 
 	local dataService = getDataPersistence()
@@ -641,59 +624,65 @@ function FishingService.cast(player: Player): (boolean, any)
 		rolledSpeciesId = nil,
 	}
 
-	return true, {
-		ok = true,
-		biteWaitSec = biteWaitSec,
-		message = "Kail dilempar! Tunggu pelampung bergoyang lalu tarik.",
-	}
+	return true,
+		{
+			ok = true,
+			biteWaitSec = biteWaitSec,
+			message = "Kail dilempar! Tunggu pelampung bergoyang lalu tarik.",
+		}
 end
 
 function FishingService.reel(player: Player): (boolean, any)
 	local userId = validatePlayer(player)
 	if userId == nil then
-		return false, {
-			ok = false,
-			reason = "invalid_player",
-			message = "Pemain tidak valid.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "invalid_player",
+				message = "Pemain tidak valid.",
+			}
 	end
 
 	local castState = castStates[userId]
 	if castState == nil or not castState.activeCast then
-		return false, {
-			ok = false,
-			reason = "no_active_cast",
-			message = "Lempar kail terlebih dahulu sebelum menarik.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "no_active_cast",
+				message = "Lempar kail terlebih dahulu sebelum menarik.",
+			}
 	end
 
 	local now = os.clock()
 	if now < castState.biteReadyAt then
 		castStates[userId] = nil
-		return false, {
-			ok = false,
-			reason = "too_early",
-			message = "Terlalu cepat! Ikan belum menggigit kail.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "too_early",
+				message = "Terlalu cepat! Ikan belum menggigit kail.",
+			}
 	end
 
 	if now > castState.biteExpiresAt then
 		castStates[userId] = nil
-		return false, {
-			ok = false,
-			reason = "too_late",
-			message = "Terlambat! Ikan sudah lepas dari kail.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "too_late",
+				message = "Terlambat! Ikan sudah lepas dari kail.",
+			}
 	end
 
 	local dataService = getDataPersistence()
 	if dataService == nil or type(dataService.updateProfileV3) ~= "function" then
 		castStates[userId] = nil
-		return false, {
-			ok = false,
-			reason = "service_unavailable",
-			message = "Layanan data memancing belum siap. Coba sebentar lagi.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "service_unavailable",
+				message = "Layanan data memancing belum siap. Coba sebentar lagi.",
+			}
 	end
 
 	-- Consume the cast immediately before persistence to prevent double-reel.
@@ -723,9 +712,9 @@ function FishingService.reel(player: Player): (boolean, any)
 				return profile
 			end
 
-			bag[species.id] = (if isFiniteNumber(bag[species.id])
-				then math.floor(bag[species.id])
-				else 0) + 1
+			bag[species.id] = (
+				if isFiniteNumber(bag[species.id]) then math.floor(bag[species.id]) else 0
+			) + 1
 			fishing.totalCaught += 1
 			if isBetterSpecies(species, fishing.bestSpeciesId) then
 				fishing.bestSpeciesId = species.id
@@ -739,58 +728,62 @@ function FishingService.reel(player: Player): (boolean, any)
 	)
 
 	if bagFull then
-		return false, {
-			ok = false,
-			reason = "bag_full",
-			message = string.format(
-				"Tas ikan penuh (%d/%d). Jual ikanmu dulu!",
-				MAX_BAG_TOTAL,
-				MAX_BAG_TOTAL
-			),
-		}
+		return false,
+			{
+				ok = false,
+				reason = "bag_full",
+				message = string.format(
+					"Tas ikan penuh (%d/%d). Jual ikanmu dulu!",
+					MAX_BAG_TOTAL,
+					MAX_BAG_TOTAL
+				),
+			}
 	end
 
 	if not savedOk then
-		return false, {
-			ok = false,
-			reason = "save_failed",
-			message = "Gagal menyimpan hasil tangkapan. Coba lempar ulang.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "save_failed",
+				message = "Gagal menyimpan hasil tangkapan. Coba lempar ulang.",
+			}
 	end
 
 	local badgeAwarded = notifyPostCatchHooks(userId, species, newTotalCaught)
 
-	return true, {
-		ok = true,
-		speciesId = species.id,
-		speciesName = species.name,
-		rarity = species.rarity,
-		coinValue = species.coinValue,
-		xpAdded = species.xpValue,
-		totalCaught = newTotalCaught,
-		bagTotal = newBagTotal,
-		isNewBest = isNewBest,
-		badgeAwarded = badgeAwarded,
-		bestSpeciesId = if type(updatedProfile) == "table"
-			and type(updatedProfile.fishing) == "table"
-			then updatedProfile.fishing.bestSpeciesId
-			else nil,
-		message = string.format(
-			"Mantap! Kamu menangkap %s (+%d XP).",
-			species.name,
-			species.xpValue
-		),
-	}
+	return true,
+		{
+			ok = true,
+			speciesId = species.id,
+			speciesName = species.name,
+			rarity = species.rarity,
+			coinValue = species.coinValue,
+			xpAdded = species.xpValue,
+			totalCaught = newTotalCaught,
+			bagTotal = newBagTotal,
+			isNewBest = isNewBest,
+			badgeAwarded = badgeAwarded,
+			bestSpeciesId = if type(updatedProfile) == "table"
+					and type(updatedProfile.fishing) == "table"
+				then updatedProfile.fishing.bestSpeciesId
+				else nil,
+			message = string.format(
+				"Mantap! Kamu menangkap %s (+%d XP).",
+				species.name,
+				species.xpValue
+			),
+		}
 end
 
 function FishingService.sellAll(player: Player): (boolean, any)
 	local userId = validatePlayer(player)
 	if userId == nil then
-		return false, {
-			ok = false,
-			reason = "invalid_player",
-			message = "Pemain tidak valid.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "invalid_player",
+				message = "Pemain tidak valid.",
+			}
 	end
 
 	local dataService = getDataPersistence()
@@ -801,19 +794,21 @@ function FishingService.sellAll(player: Player): (boolean, any)
 		or economy == nil
 		or type(economy.awardActivity) ~= "function"
 	then
-		return false, {
-			ok = false,
-			reason = "service_unavailable",
-			message = "Layanan penjualan ikan belum siap. Coba sebentar lagi.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "service_unavailable",
+				message = "Layanan penjualan ikan belum siap. Coba sebentar lagi.",
+			}
 	end
 
 	if inFlightSell[userId] then
-		return false, {
-			ok = false,
-			reason = "in_flight",
-			message = "Penjualan sebelumnya sedang diproses. Tunggu sebentar.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "in_flight",
+				message = "Penjualan sebelumnya sedang diproses. Tunggu sebentar.",
+			}
 	end
 	inFlightSell[userId] = true
 
@@ -852,33 +847,29 @@ function FishingService.sellAll(player: Player): (boolean, any)
 		)
 
 		if not savedOk then
-			return false, {
-				ok = false,
-				reason = "save_failed",
-				soldCount = 0,
-				coinsEarned = 0,
-				message = "Gagal memproses penjualan ikan. Coba ulangi sebentar lagi.",
-			}
+			return false,
+				{
+					ok = false,
+					reason = "save_failed",
+					soldCount = 0,
+					coinsEarned = 0,
+					message = "Gagal memproses penjualan ikan. Coba ulangi sebentar lagi.",
+				}
 		end
 
 		if soldCount == 0 then
-			return false, {
-				ok = false,
-				reason = "empty_bag",
-				soldCount = 0,
-				coinsEarned = 0,
-				message = "Tas ikan masih kosong. Pancing ikan dulu di Nana Pancing!",
-			}
+			return false,
+				{
+					ok = false,
+					reason = "empty_bag",
+					soldCount = 0,
+					coinsEarned = 0,
+					message = "Tas ikan masih kosong. Pancing ikan dulu di Nana Pancing!",
+				}
 		end
 
-		local rewardOk, rewardResult = pcall(
-			economy.awardActivity,
-			userId,
-			"fishing_sell_all",
-			coinsEarned,
-			0,
-			nil
-		)
+		local rewardOk, rewardResult =
+			pcall(economy.awardActivity, userId, "fishing_sell_all", coinsEarned, 0, nil)
 		if not rewardOk or type(rewardResult) ~= "table" or not rewardResult.ok then
 			local restoreOk = dataService.updateProfileV3(
 				userId,
@@ -901,40 +892,43 @@ function FishingService.sellAll(player: Player): (boolean, any)
 					tostring(restoreOk)
 				)
 			)
-			return false, {
-				ok = false,
-				reason = "reward_failed",
-				soldCount = 0,
-				coinsEarned = 0,
-				message = if restoreOk
-					then "Gagal menambahkan koin. Ikanmu dikembalikan ke tas."
-					else "Gagal menambahkan koin hasil jual ikan. Hubungi admin.",
-			}
+			return false,
+				{
+					ok = false,
+					reason = "reward_failed",
+					soldCount = 0,
+					coinsEarned = 0,
+					message = if restoreOk
+						then "Gagal menambahkan koin. Ikanmu dikembalikan ke tas."
+						else "Gagal menambahkan koin hasil jual ikan. Hubungi admin.",
+				}
 		end
 
-		return true, {
-			ok = true,
-			soldCount = soldCount,
-			coinsEarned = coinsEarned,
-			totalCoins = rewardResult.totalCoins,
-			message = string.format(
-				"Berhasil menjual %d ikan seharga %d Koin!",
-				soldCount,
-				coinsEarned
-			),
-		}
+		return true,
+			{
+				ok = true,
+				soldCount = soldCount,
+				coinsEarned = coinsEarned,
+				totalCoins = rewardResult.totalCoins,
+				message = string.format(
+					"Berhasil menjual %d ikan seharga %d Koin!",
+					soldCount,
+					coinsEarned
+				),
+			}
 	end)
 	inFlightSell[userId] = nil
 
 	if not flowOk then
 		warn(`[FishingService] Error sellAll userId={userId}: {tostring(okStatus)}`)
-		return false, {
-			ok = false,
-			reason = "internal_error",
-			soldCount = 0,
-			coinsEarned = 0,
-			message = "Terjadi kesalahan saat menjual ikan. Coba sebentar lagi.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "internal_error",
+				soldCount = 0,
+				coinsEarned = 0,
+				message = "Terjadi kesalahan saat menjual ikan. Coba sebentar lagi.",
+			}
 	end
 
 	return okStatus, payload
@@ -943,47 +937,52 @@ end
 function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 	local userId = validatePlayer(player)
 	if userId == nil then
-		return false, {
-			ok = false,
-			reason = "invalid_player",
-			message = "Pemain tidak valid.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "invalid_player",
+				message = "Pemain tidak valid.",
+			}
 	end
 
 	local cleanId = validateRodId(rodId)
 	if cleanId == nil then
-		return false, {
-			ok = false,
-			reason = "invalid_rod",
-			message = "ID joran tidak valid.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "invalid_rod",
+				message = "ID joran tidak valid.",
+			}
 	end
 
 	local rod = RODS_BY_ID[cleanId]
 	if rod == nil then
-		return false, {
-			ok = false,
-			reason = "unknown_rod",
-			message = "Joran tidak ditemukan di toko Nana Pancing.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "unknown_rod",
+				message = "Joran tidak ditemukan di toko Nana Pancing.",
+			}
 	end
 
 	if not isWithinSpotProximity(player, BUY_ROD_RADIUS_STUDS_SQ) then
-		return false, {
-			ok = false,
-			reason = "too_far",
-			rodId = rod.id,
-			message = "Dekati toko Nana Pancing terlebih dahulu untuk membeli joran.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "too_far",
+				rodId = rod.id,
+				message = "Dekati toko Nana Pancing terlebih dahulu untuk membeli joran.",
+			}
 	end
 
 	if Config.LIVE_ROBUX_ENABLED ~= false or rod.coinPrice < 0 then
-		return false, {
-			ok = false,
-			reason = "robux_disabled",
-			rodId = rod.id,
-			message = "Pembelian Robux tidak aktif. Semua joran hanya memakai Koin.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "robux_disabled",
+				rodId = rod.id,
+				message = "Pembelian Robux tidak aktif. Semua joran hanya memakai Koin.",
+			}
 	end
 
 	local dataService = getDataPersistence()
@@ -994,21 +993,23 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 		or economy == nil
 		or type(economy.spendCurrency) ~= "function"
 	then
-		return false, {
-			ok = false,
-			reason = "service_unavailable",
-			rodId = rod.id,
-			message = "Layanan toko joran sedang disiapkan. Coba sebentar lagi.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "service_unavailable",
+				rodId = rod.id,
+				message = "Layanan toko joran sedang disiapkan. Coba sebentar lagi.",
+			}
 	end
 
 	if inFlightBuy[userId] then
-		return false, {
-			ok = false,
-			reason = "in_flight",
-			rodId = rod.id,
-			message = "Pembelian sebelumnya sedang diproses. Tunggu sebentar.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "in_flight",
+				rodId = rod.id,
+				message = "Pembelian sebelumnya sedang diproses. Tunggu sebentar.",
+			}
 	end
 	inFlightBuy[userId] = true
 
@@ -1016,13 +1017,14 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 		local currentProfile = fetchProfileV3(dataService, userId)
 		local currentFishing = if currentProfile ~= nil then currentProfile.fishing else nil
 		if isRodOwned(currentFishing, rod) then
-			return true, {
-				ok = true,
-				alreadyOwned = true,
-				rodId = rod.id,
-				rodTier = getEffectiveRod(currentFishing).tier,
-				message = string.format("%s sudah kamu miliki!", rod.name),
-			}
+			return true,
+				{
+					ok = true,
+					alreadyOwned = true,
+					rodId = rod.id,
+					rodTier = getEffectiveRod(currentFishing).tier,
+					message = string.format("%s sudah kamu miliki!", rod.name),
+				}
 		end
 
 		if rod.coinPrice == 0 then
@@ -1039,34 +1041,32 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 					return profile
 				end
 			)
-			return savedOk, {
-				ok = savedOk,
-				rodId = rod.id,
-				rodTier = if savedOk
-					then getEffectiveRod(updatedProfile.fishing).tier
-					else DEFAULT_ROD.tier,
-				message = if savedOk
-					then string.format("%s gratis dan sudah masuk ke tasmu!", rod.name)
-					else "Gagal menyimpan joran gratis. Coba sebentar lagi.",
-			}
+			return savedOk,
+				{
+					ok = savedOk,
+					rodId = rod.id,
+					rodTier = if savedOk
+						then getEffectiveRod(updatedProfile.fishing).tier
+						else DEFAULT_ROD.tier,
+					message = if savedOk
+						then string.format("%s gratis dan sudah masuk ke tasmu!", rod.name)
+						else "Gagal menyimpan joran gratis. Coba sebentar lagi.",
+				}
 		end
 
-		local paidOk, payMessage, updatedEconomy = economy.spendCurrency(
-			userId,
-			rod.coinPrice,
-			0,
-			"fishing_rod_" .. rod.id
-		)
+		local paidOk, payMessage, updatedEconomy =
+			economy.spendCurrency(userId, rod.coinPrice, 0, "fishing_rod_" .. rod.id)
 		if not paidOk then
-			return false, {
-				ok = false,
-				reason = "insufficient_coins",
-				rodId = rod.id,
-				message = if type(payMessage) == "string" and #payMessage > 0
-					then payMessage
-					else string.format("Koin belum cukup untuk membeli %s.", rod.name),
-				economy = updatedEconomy,
-			}
+			return false,
+				{
+					ok = false,
+					reason = "insufficient_coins",
+					rodId = rod.id,
+					message = if type(payMessage) == "string" and #payMessage > 0
+						then payMessage
+						else string.format("Koin belum cukup untuk membeli %s.", rod.name),
+					economy = updatedEconomy,
+				}
 		end
 
 		local alreadyOwnedDuringUpdate = false
@@ -1090,53 +1090,60 @@ function FishingService.buyRod(player: Player, rodId: string): (boolean, any)
 
 		if not callOk or not savedOk then
 			local refunded, refundedEconomy = refundRodPurchase(economy, userId, rod)
-			return false, {
-				ok = false,
-				reason = "save_failed",
-				rodId = rod.id,
-				economy = refundedEconomy or updatedEconomy,
-				message = if refunded
-					then "Gagal menyimpan joran. Koinmu sudah dikembalikan."
-					else "Pembayaran diterima, tetapi gagal menyimpan joran.",
-			}
+			return false,
+				{
+					ok = false,
+					reason = "save_failed",
+					rodId = rod.id,
+					economy = refundedEconomy or updatedEconomy,
+					message = if refunded
+						then "Gagal menyimpan joran. Koinmu sudah dikembalikan."
+						else "Pembayaran diterima, tetapi gagal menyimpan joran.",
+				}
 		end
 
 		if alreadyOwnedDuringUpdate then
 			local refunded, refundedEconomy = refundRodPurchase(economy, userId, rod)
-			return refunded, {
-				ok = refunded,
-				alreadyOwned = true,
-				rodId = rod.id,
-				economy = refundedEconomy or updatedEconomy,
-				message = if refunded
-					then string.format("%s sudah kamu miliki! Koin telah dikembalikan.", rod.name)
-					else string.format(
-						"%s sudah kamu miliki, tetapi pengembalian koin gagal.",
-						rod.name
-					),
-			}
+			return refunded,
+				{
+					ok = refunded,
+					alreadyOwned = true,
+					rodId = rod.id,
+					economy = refundedEconomy or updatedEconomy,
+					message = if refunded
+						then string.format(
+							"%s sudah kamu miliki! Koin telah dikembalikan.",
+							rod.name
+						)
+						else string.format(
+							"%s sudah kamu miliki, tetapi pengembalian koin gagal.",
+							rod.name
+						),
+				}
 		end
 
-		return true, {
-			ok = true,
-			rodId = rod.id,
-			rodName = rod.name,
-			rodTier = getEffectiveRod(updatedProfile.fishing).tier,
-			ownedRods = ensureOwnedRodsList(updatedProfile.fishing.ownedRods),
-			economy = updatedEconomy,
-			message = string.format("Hore! Kamu berhasil membeli %s!", rod.name),
-		}
+		return true,
+			{
+				ok = true,
+				rodId = rod.id,
+				rodName = rod.name,
+				rodTier = getEffectiveRod(updatedProfile.fishing).tier,
+				ownedRods = ensureOwnedRodsList(updatedProfile.fishing.ownedRods),
+				economy = updatedEconomy,
+				message = string.format("Hore! Kamu berhasil membeli %s!", rod.name),
+			}
 	end)
 	inFlightBuy[userId] = nil
 
 	if not flowOk then
 		warn(`[FishingService] Error buyRod userId={userId} rod={rod.id}: {tostring(okStatus)}`)
-		return false, {
-			ok = false,
-			reason = "internal_error",
-			rodId = rod.id,
-			message = "Terjadi kesalahan saat membeli joran. Coba sebentar lagi.",
-		}
+		return false,
+			{
+				ok = false,
+				reason = "internal_error",
+				rodId = rod.id,
+				message = "Terjadi kesalahan saat membeli joran. Coba sebentar lagi.",
+			}
 	end
 
 	return okStatus, payload

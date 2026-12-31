@@ -76,11 +76,8 @@ local NODES_M: { [string]: Vector3 } = table.freeze({
 
 local nodesStuds: { [string]: Vector3 } = {}
 for id, posM in pairs(NODES_M) do
-	nodesStuds[id] = Vector3.new(
-		posM.X * STUDS_PER_METER,
-		posM.Y * STUDS_PER_METER,
-		posM.Z * STUDS_PER_METER
-	)
+	nodesStuds[id] =
+		Vector3.new(posM.X * STUDS_PER_METER, posM.Y * STUDS_PER_METER, posM.Z * STUDS_PER_METER)
 end
 local NODES: { [string]: Vector3 } = table.freeze(nodesStuds)
 

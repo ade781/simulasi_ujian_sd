@@ -611,9 +611,7 @@ function MinimapUI.init(remotes: any?)
 	end)
 
 	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
-	local dramaRemote: any = if type(remotes) == "table"
-		then remotes.VillageDramaUpdated
-		else nil
+	local dramaRemote: any = if type(remotes) == "table" then remotes.VillageDramaUpdated else nil
 	if dramaRemote == nil and remotesFolder ~= nil then
 		-- Fallback when init() is called without remotes (after Remotes.waitForAll).
 		dramaRemote = remotesFolder:FindFirstChild("VillageDramaUpdated")
@@ -626,9 +624,7 @@ function MinimapUI.init(remotes: any?)
 		end)
 	end
 
-	local getDramaRemote: any = if type(remotes) == "table"
-		then remotes.GetVillageDrama
-		else nil
+	local getDramaRemote: any = if type(remotes) == "table" then remotes.GetVillageDrama else nil
 	if getDramaRemote == nil and remotesFolder ~= nil then
 		getDramaRemote = remotesFolder:FindFirstChild("GetVillageDrama")
 	end

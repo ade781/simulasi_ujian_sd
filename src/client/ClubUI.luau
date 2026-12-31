@@ -411,15 +411,9 @@ local function renderProfileSection(): ()
 	statsRow.BackgroundTransparency = 1
 	statsRow.Parent = card
 
-	local totalBox = createCard(
-		statsRow,
-		"TotalPointsBox",
-		Colors.SoftSurface,
-		Colors.SoftBorder,
-		8,
-		1
-	)
-	totalBox.Size = UDim2.new(0.485, 0, 1, 0)
+	local totalBox =
+		createCard(statsRow, "TotalPointsBox", Colors.SoftSurface, Colors.SoftBorder, 8, 1)
+	totalBox.Size = UDim2.fromScale(0.485, 1)
 	local totalLbl = createLabel(
 		totalBox,
 		string.format("Poin Total\n%d", clubState.totalPoints),
@@ -430,17 +424,11 @@ local function renderProfileSection(): ()
 	)
 	totalLbl.Size = UDim2.fromScale(1, 1)
 
-	local weeklyBox = createCard(
-		statsRow,
-		"WeeklyPointsBox",
-		Colors.SoftSurface,
-		Colors.SoftBorder,
-		8,
-		1
-	)
+	local weeklyBox =
+		createCard(statsRow, "WeeklyPointsBox", Colors.SoftSurface, Colors.SoftBorder, 8, 1)
 	weeklyBox.AnchorPoint = Vector2.new(1, 0)
 	weeklyBox.Position = UDim2.fromScale(1, 0)
-	weeklyBox.Size = UDim2.new(0.485, 0, 1, 0)
+	weeklyBox.Size = UDim2.fromScale(0.485, 1)
 	local weeklyLbl = createLabel(
 		weeklyBox,
 		string.format("Poin Minggu Ini\n%d", clubState.weeklyPoints),
@@ -576,18 +564,12 @@ local function renderClubsSection(): ()
 			then Color3.fromRGB(255, 251, 235)
 			else Colors.White
 
-		local card = makeAutoCard(
-			container,
-			"ClubCard_" .. def.id,
-			idx + 1,
-			bgColor,
-			color,
-			strokeThick
-		)
+		local card =
+			makeAutoCard(container, "ClubCard_" .. def.id, idx + 1, bgColor, color, strokeThick)
 
 		local strip = Instance.new("Frame")
 		strip.Size = UDim2.new(0, 6, 1, 20)
-		strip.Position = UDim2.new(0, -12, 0, -10)
+		strip.Position = UDim2.fromOffset(-12, -10)
 		strip.BackgroundColor3 = color
 		strip.BorderSizePixel = 0
 		strip.Parent = card
@@ -678,14 +660,8 @@ local function renderLeaderboardSection(): ()
 	end
 	clearGuiChildren(container)
 
-	local card = makeAutoCard(
-		container,
-		"LeaderboardCard",
-		1,
-		Colors.White,
-		Colors.CreamCardBorder,
-		1.2
-	)
+	local card =
+		makeAutoCard(container, "LeaderboardCard", 1, Colors.White, Colors.CreamCardBorder, 1.2)
 	addVList(card, 8)
 
 	local topRow = Instance.new("Frame")
@@ -1085,7 +1061,8 @@ function ClubUI.open(highlightClubId: string?): ()
 	if not initialized then
 		return
 	end
-	highlightedClubId = if type(highlightClubId) == "string" and CLUB_BY_ID[highlightClubId] ~= nil
+	highlightedClubId = if type(highlightClubId) == "string"
+			and CLUB_BY_ID[highlightClubId] ~= nil
 		then highlightClubId
 		else nil
 	panelOpen = true

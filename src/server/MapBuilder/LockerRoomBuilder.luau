@@ -286,7 +286,7 @@ function LockerRoomBuilder.updateLockerDisplay(
 	if gui and gui:IsA("SurfaceGui") then
 		local ownerLabel = gui:FindFirstChild("OwnerLabel", true)
 		if ownerLabel and ownerLabel:IsA("TextLabel") then
-			ownerLabel.Text = if isVacant then DEFAULT_OWNER_TEXT else (ownerName :: string)
+			ownerLabel.Text = if isVacant then DEFAULT_OWNER_TEXT else ownerName :: string
 		end
 
 		local trophyLabel = gui:FindFirstChild("TrophyLabel", true)

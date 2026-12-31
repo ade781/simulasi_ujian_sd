@@ -197,9 +197,7 @@ local function parseEdition(raw: any): Types.NewspaperEdition?
 		editionTitle = if type(raw.editionTitle) == "string" and raw.editionTitle ~= ""
 			then raw.editionTitle
 			else string.format("Koran Dusun Cimpon — Hari %d", dayNumber),
-		weatherSummary = if type(raw.weatherSummary) == "string"
-			then raw.weatherSummary
-			else "",
+		weatherSummary = if type(raw.weatherSummary) == "string" then raw.weatherSummary else "",
 		marketNote = if type(raw.marketNote) == "string" then raw.marketNote else "",
 		articles = articles,
 		readToday = raw.readToday == true,
@@ -225,10 +223,8 @@ local function updateHeaderTitle(): ()
 		return
 	end
 	if currentEdition ~= nil then
-		modalShell.titleLabel.Text = string.format(
-			"Koran Dusun Cimpon — Hari %d",
-			currentEdition.dayNumber
-		)
+		modalShell.titleLabel.Text =
+			string.format("Koran Dusun Cimpon — Hari %d", currentEdition.dayNumber)
 	else
 		modalShell.titleLabel.Text = "Koran Dusun Cimpon"
 	end
@@ -407,14 +403,8 @@ local function renderMetaStrip(): ()
 	local weatherText = if edition.weatherSummary ~= ""
 		then "Cuaca: " .. edition.weatherSummary
 		else "Cuaca: -"
-	local weatherLbl = createLabel(
-		strip,
-		weatherText,
-		12,
-		INK,
-		Enum.Font.GothamMedium,
-		Enum.TextXAlignment.Left
-	)
+	local weatherLbl =
+		createLabel(strip, weatherText, 12, INK, Enum.Font.GothamMedium, Enum.TextXAlignment.Left)
 	weatherLbl.LayoutOrder = 3
 	weatherLbl.Size = UDim2.fromScale(1, 0)
 	weatherLbl.AutomaticSize = Enum.AutomaticSize.Y
@@ -520,14 +510,8 @@ local function renderArticles(): ()
 		local cardBorder = if hasClue then ACCENT else BORDER
 		local strokeW = if hasClue then 2.0 else 1.2
 
-		local card = makeAutoCard(
-			container,
-			"Article_" .. article.id,
-			idx + 1,
-			cardBg,
-			cardBorder,
-			strokeW
-		)
+		local card =
+			makeAutoCard(container, "Article_" .. article.id, idx + 1, cardBg, cardBorder, strokeW)
 		addVList(card, 6)
 
 		local chip = Instance.new("Frame")
@@ -580,9 +564,7 @@ local function renderArticles(): ()
 
 		if hasClue then
 			local claimed = edition.clueClaimedToday
-			local btnText = if claimed
-				then "Sudah Diklaim"
-				else "Klaim Petunjuk (+20 Koin)"
+			local btnText = if claimed then "Sudah Diklaim" else "Klaim Petunjuk (+20 Koin)"
 			local btnBg = if claimed then BORDER else ACCENT
 			local clueBtn = createButton(card, {
 				name = "ClaimClueBtn_" .. article.id,
@@ -595,7 +577,7 @@ local function renderArticles(): ()
 				font = Enum.Font.GothamBold,
 				cornerRadius = 8,
 			})
-			local enabled = (not claimed) and (not isBusy)
+			local enabled = (not claimed) and not isBusy
 			clueBtn.Active = enabled
 			clueBtn.AutoButtonColor = enabled
 			local articleCopy = article
@@ -701,14 +683,8 @@ local function buildGui(): ()
 	modalShell.body.Position = UDim2.fromOffset(0, HEADER_HEIGHT)
 	modalShell.body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT)
 
-	local banner = createLabel(
-		modalShell.body,
-		"",
-		12,
-		INK,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Center
-	)
+	local banner =
+		createLabel(modalShell.body, "", 12, INK, Enum.Font.GothamBold, Enum.TextXAlignment.Center)
 	banner.Name = "StatusBanner"
 	banner.BackgroundTransparency = 0
 	banner.BackgroundColor3 = STATUS_STYLES.info.bg

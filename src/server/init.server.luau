@@ -279,26 +279,8 @@ remotes.GetExplorationBadges.OnServerInvoke = function(player: Player)
 end
 
 -- 4c. Wire Batch v3 remotes (School Schedule, Economy, Canteen, Uniforms)
-local BATCH_V3_COOLDOWN = 0.4
-local lastBatchV3InvokeAt: { [number]: { [string]: number } } = {}
-
-local function allowBatchV3Invoke(userId: number, actionKey: string): boolean
-	local now = os.clock()
-	local userMap = lastBatchV3InvokeAt[userId]
-	if userMap == nil then
-		userMap = {}
-		lastBatchV3InvokeAt[userId] = userMap
-	end
-	local lastAt = userMap[actionKey]
-	if lastAt ~= nil and (now - lastAt) < BATCH_V3_COOLDOWN then
-		return false
-	end
-	userMap[actionKey] = now
-	return true
-end
-
 remotes.GetSchoolSchedule.OnServerInvoke = function(player: Player)
-	if not allowBatchV3Invoke(player.UserId, "GetSchoolSchedule") then
+	if not allowBatchV4Invoke(player.UserId, "GetSchoolSchedule") then
 		return nil
 	end
 	if schoolScheduleService ~= nil and type(schoolScheduleService.getState) == "function" then
@@ -308,7 +290,7 @@ remotes.GetSchoolSchedule.OnServerInvoke = function(player: Player)
 end
 
 remotes.GetEconomyProfile.OnServerInvoke = function(player: Player)
-	if not allowBatchV3Invoke(player.UserId, "GetEconomyProfile") then
+	if not allowBatchV4Invoke(player.UserId, "GetEconomyProfile") then
 		return nil
 	end
 	if economyService ~= nil and type(economyService.getProfile) == "function" then
@@ -327,7 +309,7 @@ remotes.BuyCanteenItem.OnServerInvoke = function(player: Player, itemId: any)
 	if type(itemId) ~= "string" or #itemId == 0 or #itemId > 64 then
 		return { ok = false, message = "Item tidak valid." }
 	end
-	if not allowBatchV3Invoke(player.UserId, "BuyCanteenItem") then
+	if not allowBatchV4Invoke(player.UserId, "BuyCanteenItem") then
 		return { ok = false, message = "Tunggu sebentar sebelum membeli lagi." }
 	end
 	if economyService == nil or type(economyService.purchaseCanteenItem) ~= "function" then
@@ -348,7 +330,7 @@ remotes.EquipUniform.OnServerInvoke = function(player: Player, uniformId: any)
 	if type(uniformId) ~= "string" or #uniformId == 0 or #uniformId > 64 then
 		return { ok = false, message = "Seragam tidak valid." }
 	end
-	if not allowBatchV3Invoke(player.UserId, "EquipUniform") then
+	if not allowBatchV4Invoke(player.UserId, "EquipUniform") then
 		return { ok = false, message = "Tunggu sebentar sebelum mengganti seragam." }
 	end
 	if economyService == nil or type(economyService.unlockOrEquipUniform) ~= "function" then
@@ -361,11 +343,31 @@ remotes.EquipUniform.OnServerInvoke = function(player: Player, uniformId: any)
 	return { ok = ok == true, message = message, profile = profile }
 end
 
+local function validatePramukaExtraTable(extra: { [any]: any }): (boolean, { [string]: string }?)
+	local sanitized: { [string]: string } = {}
+	local count = 0
+	for k, v in pairs(extra) do
+		count += 1
+		if count > 3 then
+			return false, nil
+		end
+		if
+			(k ~= "answer" and k ~= "morseAnswer" and k ~= "code")
+			or type(v) ~= "string"
+			or #v > 64
+		then
+			return false, nil
+		end
+		sanitized[k] = v
+	end
+	return true, sanitized
+end
+
 remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activityId: any, extra: any)
 	if type(activityId) ~= "string" or #activityId == 0 or #activityId > 64 then
 		return { ok = false, message = "Aktivitas tidak valid." }
 	end
-	if not allowBatchV3Invoke(player.UserId, "TriggerSchoolActivity") then
+	if not allowBatchV4Invoke(player.UserId, "TriggerSchoolActivity") then
 		return { ok = false, message = "Tunggu sebentar sebelum melakukan aktivitas lagi." }
 	end
 
@@ -380,15 +382,35 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 		end
 		return worshipService.perform(player, activityId)
 	elseif activityId == "perpustakaan" then
+		if extra ~= nil and (type(extra) ~= "string" or #extra > 64) then
+			return { ok = false, message = "Parameter aktivitas tidak valid." }
+		end
 		if libraryService == nil or type(libraryService.borrowOrRead) ~= "function" then
 			return { ok = false, message = "Layanan perpustakaan belum tersedia." }
 		end
 		return libraryService.borrowOrRead(player, extra)
 	elseif activityId == "olahraga" or activityId == "pramuka" then
+		local validatedExtra: any = nil
+		if extra ~= nil then
+			if type(extra) == "string" then
+				if #extra > 64 then
+					return { ok = false, message = "Parameter aktivitas tidak valid." }
+				end
+				validatedExtra = extra
+			elseif activityId == "pramuka" and type(extra) == "table" then
+				local okExtra, sanitized = validatePramukaExtraTable(extra)
+				if not okExtra then
+					return { ok = false, message = "Parameter aktivitas tidak valid." }
+				end
+				validatedExtra = sanitized
+			else
+				return { ok = false, message = "Parameter aktivitas tidak valid." }
+			end
+		end
 		if scoutSportService == nil or type(scoutSportService.participate) ~= "function" then
 			return { ok = false, message = "Layanan olahraga & pramuka belum tersedia." }
 		end
-		return scoutSportService.participate(player, activityId, extra)
+		return scoutSportService.participate(player, activityId, validatedExtra)
 	elseif activityId == "advance_slot" then
 		if not isAdminOrStudio(player) then
 			return { ok = false, message = "Aksi ini hanya untuk pengujian/admin." }
@@ -425,10 +447,7 @@ remotes.BuyCosmetic.OnServerInvoke = function(player: Player, cosmeticId: any)
 	if not allowBatchV4Invoke(player.UserId, "BuyCosmetic") then
 		return { ok = false, message = "Tunggu sebentar sebelum membeli kosmetik lagi." }
 	end
-	if
-		cosmeticCatalogService == nil
-		or type(cosmeticCatalogService.buyCosmetic) ~= "function"
-	then
+	if cosmeticCatalogService == nil or type(cosmeticCatalogService.buyCosmetic) ~= "function" then
 		return { ok = false, message = "Layanan kosmetik belum tersedia." }
 	end
 	return cosmeticCatalogService.buyCosmetic(player.UserId, cosmeticId)
@@ -463,10 +482,7 @@ remotes.ClaimDailyLogin.OnServerInvoke = function(player: Player)
 	if not allowBatchV4Invoke(player.UserId, "ClaimDailyLogin") then
 		return { ok = false, message = "Tunggu sebentar sebelum klaim lagi." }
 	end
-	if
-		progressionService == nil
-		or type(progressionService.claimDailyLogin) ~= "function"
-	then
+	if progressionService == nil or type(progressionService.claimDailyLogin) ~= "function" then
 		return { ok = false, message = "Layanan progres belum tersedia." }
 	end
 	return progressionService.claimDailyLogin(player.UserId)
@@ -645,10 +661,7 @@ remotes.RecordSocialInvite.OnServerEvent:Connect(function(player: Player)
 	if not allowBatchV4Invoke(player.UserId, "RecordSocialInvite") then
 		return
 	end
-	if
-		socialInviteService == nil
-		or type(socialInviteService.recordInvitePrompt) ~= "function"
-	then
+	if socialInviteService == nil or type(socialInviteService.recordInvitePrompt) ~= "function" then
 		return
 	end
 	socialInviteService.recordInvitePrompt(player)
@@ -840,10 +853,7 @@ remotes.AdaptiveGetStats.OnServerInvoke = function(player: Player, grade: any, s
 	if not allowBatchV4Invoke(player.UserId, "AdaptiveGetStats") then
 		return nil
 	end
-	if
-		adaptivePracticeService == nil
-		or type(adaptivePracticeService.getStats) ~= "function"
-	then
+	if adaptivePracticeService == nil or type(adaptivePracticeService.getStats) ~= "function" then
 		return nil
 	end
 	return adaptivePracticeService.getStats(player, grade, subject)
@@ -866,10 +876,7 @@ then
 			local ok, err = pcall(npcLifeService.setSchoolHour, hour)
 			if not ok then
 				warn(
-					string.format(
-						"[Server] NpcLifeService.setSchoolHour failed: %s",
-						tostring(err)
-					)
+					string.format("[Server] NpcLifeService.setSchoolHour failed: %s", tostring(err))
 				)
 			end
 		end
@@ -955,10 +962,7 @@ remotes.InspectSecretClue.OnServerInvoke = function(player: Player, clueId: any)
 	if not allowBatchV4Invoke(player.UserId, "InspectSecretClue", 0.5) then
 		return { ok = false, message = "Tunggu sebentar sebelum memeriksa petunjuk lagi." }
 	end
-	if
-		secretMissionService == nil
-		or type(secretMissionService.inspectClue) ~= "function"
-	then
+	if secretMissionService == nil or type(secretMissionService.inspectClue) ~= "function" then
 		return { ok = false, message = "Layanan misi rahasia belum tersedia." }
 	end
 	return secretMissionService.inspectClue(player, clueId)
@@ -1127,11 +1131,7 @@ remotes.MiniGameStart.OnServerInvoke = function(player: Player, gameId: any, gra
 	return unwrapOkPayload(ok, payload)
 end
 
-remotes.MiniGameSubmit.OnServerInvoke = function(
-	player: Player,
-	sessionId: any,
-	optionIndex: any
-)
+remotes.MiniGameSubmit.OnServerInvoke = function(player: Player, sessionId: any, optionIndex: any)
 	if type(sessionId) ~= "string" or #sessionId == 0 or #sessionId > 64 then
 		return { ok = false, message = "ID sesi mini-game tidak valid." }
 	end
@@ -1234,8 +1234,7 @@ remotes.FarmSell.OnServerInvoke = function(player: Player, cropId: any, qty: any
 		return { ok = false, message = "ID tanaman tidak valid." }
 	end
 	if
-		qty ~= nil
-		and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
+		qty ~= nil and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
 	then
 		return { ok = false, message = "Jumlah jual harus bilangan bulat antara 1 sampai 200." }
 	end
@@ -1326,8 +1325,7 @@ remotes.KitchenEatOrSell.OnServerInvoke = function(
 		return { ok = false, message = "Mode aksi tidak valid." }
 	end
 	if
-		qty ~= nil
-		and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
+		qty ~= nil and (not isFiniteNumber(qty) or qty < 1 or qty > 200 or qty ~= math.floor(qty))
 	then
 		return { ok = false, message = "Jumlah harus bilangan bulat antara 1 sampai 200." }
 	end
@@ -1393,10 +1391,7 @@ remotes.VillageHallGetInfo.OnServerInvoke = function(player: Player)
 		return nil
 	end
 	local scheduleHint = ""
-	if
-		schoolScheduleService ~= nil
-		and type(schoolScheduleService.getState) == "function"
-	then
+	if schoolScheduleService ~= nil and type(schoolScheduleService.getState) == "function" then
 		local ok, sched = pcall(schoolScheduleService.getState)
 		if ok and type(sched) == "table" and type(sched.slotLabel) == "string" then
 			scheduleHint = if type(sched.clockText) == "string" and sched.clockText ~= ""
@@ -1451,10 +1446,7 @@ remotes.PlaygroundAction.OnServerInvoke = function(
 	if not allowBatchV4Invoke(player.UserId, "PlaygroundAction", 0.5) then
 		return { ok = false, message = "Tunggu sebentar sebelum bermain lagi." }
 	end
-	if
-		playgroundService == nil
-		or type(playgroundService.performAction) ~= "function"
-	then
+	if playgroundService == nil or type(playgroundService.performAction) ~= "function" then
 		return { ok = false, message = "Layanan taman bermain belum tersedia." }
 	end
 	local ok, payload = playgroundService.performAction(player, gameType, timingQuality)
@@ -1626,10 +1618,7 @@ remotes.ClaimMailReward.OnServerInvoke = function(player: Player, mailId: any)
 	if not allowBatchV4Invoke(player.UserId, "ClaimMailReward", 0.6) then
 		return { ok = false, message = "Tunggu sebentar sebelum mengklaim hadiah lagi." }
 	end
-	if
-		villageMailService == nil
-		or type(villageMailService.claimMailReward) ~= "function"
-	then
+	if villageMailService == nil or type(villageMailService.claimMailReward) ~= "function" then
 		return { ok = false, message = "Layanan surat dusun belum tersedia." }
 	end
 	local ok, payload = villageMailService.claimMailReward(player, mailId)
@@ -1702,7 +1691,6 @@ end
 
 Players.PlayerRemoving:Connect(function(player: Player)
 	lastLandmarkVisitAt[player.UserId] = nil
-	lastBatchV3InvokeAt[player.UserId] = nil
 	lastBatchV4InvokeAt[player.UserId] = nil
 end)
 

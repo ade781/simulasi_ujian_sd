@@ -301,13 +301,8 @@ local function parsePack(
 	end
 
 	for idx = 1, #rawQuestions do
-		local normalized = parseQuestion(
-			rawQuestions[idx],
-			packId,
-			grade :: number,
-			subject :: string,
-			idx
-		)
+		local normalized =
+			parseQuestion(rawQuestions[idx], packId, grade :: number, subject :: string, idx)
 		if normalized ~= nil and not seenIds[normalized.id] then
 			seenIds[normalized.id] = true
 			table.insert(out, normalized)
@@ -364,8 +359,8 @@ local function selectNormalizedQuestion(
 		then grade
 		else nil
 	local wantedSubject: string? = if isNonEmptyString(subject)
-		and subject ~= "all"
-		and subject ~= "*"
+			and subject ~= "all"
+			and subject ~= "*"
 		then subject
 		else nil
 

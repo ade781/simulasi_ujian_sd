@@ -694,8 +694,7 @@ local function buildCampfire(parent: Instance, cx: number, cz: number, baseY: nu
 			fire,
 			"RingStone_" .. tostring(i),
 			Vector3.new(0.24 * STUDS, 0.16 * STUDS, 0.20 * STUDS),
-			CFrame.new(sx * STUDS, (baseY + 0.08) * STUDS, sz * STUDS)
-				* CFrame.Angles(0, -angle, 0),
+			CFrame.new(sx * STUDS, (baseY + 0.08) * STUDS, sz * STUDS) * CFrame.Angles(0, -angle, 0),
 			stoneCol,
 			Enum.Material.Slate,
 			true

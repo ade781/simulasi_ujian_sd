@@ -726,11 +726,7 @@ local function getPlayerPositionM(player: any): Vector3?
 		return nil
 	end
 	local posM = posStuds / STUDS_PER_METER
-	if
-		not isFiniteNumber(posM.X)
-		or not isFiniteNumber(posM.Y)
-		or not isFiniteNumber(posM.Z)
-	then
+	if not isFiniteNumber(posM.X) or not isFiniteNumber(posM.Y) or not isFiniteNumber(posM.Z) then
 		return nil
 	end
 	return posM
@@ -768,12 +764,8 @@ local function notifyPostDeliveryHooks(
 ): (boolean, boolean)
 	local progression = getProgression()
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local ok, err = pcall(
-			progression.addXp,
-			userId,
-			rewardXp,
-			"delivery_complete_" .. dropoffNode
-		)
+		local ok, err =
+			pcall(progression.addXp, userId, rewardXp, "delivery_complete_" .. dropoffNode)
 		if not ok then
 			warn(string.format("[DeliveryService] addXp gagal: %s", tostring(err)))
 		end
@@ -789,12 +781,7 @@ local function notifyPostDeliveryHooks(
 
 	local club = getClub()
 	if club ~= nil and type(club.addPoints) == "function" then
-		local ok, err = pcall(
-			club.addPoints,
-			userId,
-			CLUB_POINTS_PER_DELIVERY,
-			"delivery_complete"
-		)
+		local ok, err = pcall(club.addPoints, userId, CLUB_POINTS_PER_DELIVERY, "delivery_complete")
 		if not ok then
 			warn(string.format("[DeliveryService] addPoints gagal: %s", tostring(err)))
 		end
@@ -1146,12 +1133,7 @@ function DeliveryService.complete(player: Player): (boolean, any)
 			if not callOk or savedOk ~= true then
 				activeJobs[userId] = active
 				cooldownUntilClock[userId] = prevCooldown
-				warn(
-					string.format(
-						"[DeliveryService] Gagal simpan profil userId=%d",
-						userId
-					)
-				)
+				warn(string.format("[DeliveryService] Gagal simpan profil userId=%d", userId))
 				return false,
 					{
 						ok = false,
@@ -1169,14 +1151,8 @@ function DeliveryService.complete(player: Player): (boolean, any)
 		local totalCoins: number? = nil
 		local economy = getEconomy()
 		if economy ~= nil and type(economy.awardActivity) == "function" then
-			local ok, result = pcall(
-				economy.awardActivity,
-				userId,
-				"delivery_complete",
-				rewardCoins,
-				0,
-				nil
-			)
+			local ok, result =
+				pcall(economy.awardActivity, userId, "delivery_complete", rewardCoins, 0, nil)
 			if ok and type(result) == "table" and result.ok then
 				totalCoins = result.totalCoins
 			else
@@ -1247,12 +1223,11 @@ function DeliveryService.cancel(player: Player): (boolean, any)
 		local state = buildState(userId)
 		emitDeliveryUpdated(player, state)
 
-		return true,
-			{
-				ok = true,
-				state = state,
-				message = "Pengantaran dibatalkan.",
-			}
+		return true, {
+			ok = true,
+			state = state,
+			message = "Pengantaran dibatalkan.",
+		}
 	end)
 end
 

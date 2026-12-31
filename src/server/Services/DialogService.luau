@@ -1312,10 +1312,8 @@ local function interpolateDialogText(
 	local safeWeather = if hasCtx then getWeatherLabel(ctx.weatherId) else "Cerah"
 	local safeTime = if hasCtx then formatDialogHour(ctx.hour) else "pagi ini"
 	local safeStatusAkrab = resolveTierLabel(memory)
-	local safeLastTopic = nonEmptyString(
-		if hasMem then memory.lastTopic else nil,
-		DEFAULT_TOPIC_SUMMARY
-	)
+	local safeLastTopic =
+		nonEmptyString(if hasMem then memory.lastTopic else nil, DEFAULT_TOPIC_SUMMARY)
 
 	local tokens: { [string]: string } = {
 		nama_npc = safeName,
@@ -1553,12 +1551,7 @@ local function sanitizeChoice(raw: any): Types.DialogChoice?
 	if type(raw) ~= "table" then
 		return nil
 	end
-	if
-		type(raw.id) ~= "string"
-		or #raw.id == 0
-		or type(raw.text) ~= "string"
-		or #raw.text == 0
-	then
+	if type(raw.id) ~= "string" or #raw.id == 0 or type(raw.text) ~= "string" or #raw.text == 0 then
 		return nil
 	end
 
@@ -1572,14 +1565,16 @@ local function sanitizeChoice(raw: any): Types.DialogChoice?
 		actionArg = if type(raw.actionArg) == "string" and #raw.actionArg > 0
 			then raw.actionArg
 			else nil,
-		requireQuestId = if type(raw.requireQuestId) == "string" and #raw.requireQuestId > 0
+		requireQuestId = if type(raw.requireQuestId) == "string"
+				and #raw.requireQuestId > 0
 			then raw.requireQuestId
 			else nil,
 		requireUniformId = if type(raw.requireUniformId) == "string"
 				and #raw.requireUniformId > 0
 			then raw.requireUniformId
 			else nil,
-		requireMinLevel = if isFiniteNumber(raw.requireMinLevel) and raw.requireMinLevel > 0
+		requireMinLevel = if isFiniteNumber(raw.requireMinLevel)
+				and raw.requireMinLevel > 0
 			then math.floor(raw.requireMinLevel)
 			else nil,
 	}
@@ -1946,12 +1941,8 @@ local function grantTriviaReward(userId: number, triviaKey: string): boolean
 	local progression = getSiblingService("ProgressionService")
 	local xpGranted = false
 	if progression ~= nil and type(progression.addXp) == "function" then
-		local ok, result = pcall(
-			progression.addXp,
-			userId,
-			TRIVIA_REWARD_XP,
-			"dialog_" .. triviaKey
-		)
+		local ok, result =
+			pcall(progression.addXp, userId, TRIVIA_REWARD_XP, "dialog_" .. triviaKey)
 		if ok and type(result) == "table" and result.ok == true then
 			xpGranted = true
 		elseif not ok then
@@ -2110,12 +2101,7 @@ function DialogService.chooseOption(
 		}
 	end
 
-	if
-		type(nodeId) ~= "string"
-		or #nodeId == 0
-		or type(choiceId) ~= "string"
-		or #choiceId == 0
-	then
+	if type(nodeId) ~= "string" or #nodeId == 0 or type(choiceId) ~= "string" or #choiceId == 0 then
 		return {
 			ok = false,
 			message = "Pilihan dialog tidak valid.",

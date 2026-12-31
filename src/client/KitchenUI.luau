@@ -198,7 +198,8 @@ local function applyState(raw: any): boolean
 		totalCooked = if type(raw.totalCooked) == "number"
 			then math.max(0, math.floor(raw.totalCooked))
 			else 0,
-		activeBuffName = if type(raw.activeBuffName) == "string" and raw.activeBuffName ~= ""
+		activeBuffName = if type(raw.activeBuffName) == "string"
+				and raw.activeBuffName ~= ""
 			then raw.activeBuffName
 			else nil,
 		buffRemainingSec = if type(raw.buffRemainingSec) == "number"
@@ -306,12 +307,10 @@ local function handleCook(recipe: Types.RecipeDef): ()
 		return
 	end
 
-	local msg = if type(res.message) == "string"
-		then res.message
-		else "Gagal memasak hidangan."
+	local msg = if type(res.message) == "string" then res.message else "Gagal memasak hidangan."
 	local kind: "warn" | "err" = if res.reason == "missing_crop"
-		or res.reason == "missing_fish"
-		or res.reason == "insufficient_coins"
+			or res.reason == "missing_fish"
+			or res.reason == "insufficient_coins"
 		then "warn"
 		else "err"
 	setStatus(msg, kind)
@@ -337,9 +336,12 @@ local function handleEatOrSell(recipe: Types.RecipeDef, mode: "eat" | "sell"): (
 	setStatus(actionMsg, "info")
 	renderAll()
 
-	local ok, res = if mode == "sell"
-		then RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, recipe.id, mode, 1)
-		else RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, recipe.id, mode)
+	local ok: boolean, res: any
+	if mode == "sell" then
+		ok, res = RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, recipe.id, mode, 1)
+	else
+		ok, res = RemoteInvokeHelper.invokeWithTimeout(rf, INVOKE_TIMEOUT, recipe.id, mode)
+	end
 	isBusy = false
 
 	if not ok then
@@ -504,7 +506,7 @@ local function renderSummary(): ()
 	)
 	cookedLbl.AnchorPoint = Vector2.new(1, 0)
 	cookedLbl.Position = UDim2.fromScale(1, 0)
-	cookedLbl.Size = UDim2.new(0.45, 0, 1, 0)
+	cookedLbl.Size = UDim2.fromScale(0.45, 1)
 
 	if rainWarmBonusActive then
 		local bonusBadge = Instance.new("Frame")
@@ -587,14 +589,8 @@ local function renderDishBag(): ()
 
 	local dishKeys = sortedKeys(kitchenState.dishBag)
 	if #dishKeys == 0 then
-		local emptyCard = makeAutoCard(
-			container,
-			"EmptyDishCard",
-			2,
-			Colors.White,
-			Colors.CreamCardBorder,
-			1.2
-		)
+		local emptyCard =
+			makeAutoCard(container, "EmptyDishCard", 2, Colors.White, Colors.CreamCardBorder, 1.2)
 		local emptyLbl = createLabel(
 			emptyCard,
 			"Belum ada masakan di tas. Masak resep di bawah!",
@@ -666,7 +662,7 @@ local function renderDishBag(): ()
 
 			local eatBtn = createButton(btnRow, {
 				name = "EatBtn_" .. recipeId,
-				size = UDim2.new(0.485, 0, 1, 0),
+				size = UDim2.fromScale(0.485, 1),
 				bgColor = UIv6.KitchenWarm,
 				text = "Makan",
 				textColor = Colors.White,
@@ -681,7 +677,7 @@ local function renderDishBag(): ()
 				name = "SellBtn_" .. recipeId,
 				anchorPoint = Vector2.new(1, 0),
 				position = UDim2.fromScale(1, 0),
-				size = UDim2.new(0.485, 0, 1, 0),
+				size = UDim2.fromScale(0.485, 1),
 				bgColor = UIv6.KoperasiTeal,
 				text = string.format("Jual (+%d)", sellPrice),
 				textColor = Colors.White,
@@ -749,7 +745,7 @@ local function renderRecipes(): ()
 			Enum.Font.GothamBold,
 			Enum.TextXAlignment.Left
 		)
-		nameLbl.Size = UDim2.new(if recipe.isWarm then 0.66 else 1, 0, 1, 0)
+		nameLbl.Size = UDim2.fromScale(if recipe.isWarm then 0.66 else 1, 1)
 		nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
 		if recipe.isWarm then

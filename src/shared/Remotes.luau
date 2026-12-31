@@ -582,11 +582,7 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		NpcBirthdayClaim = waitForRemoteFunction(folderInst, NAMES.NpcBirthdayClaim, timeout),
 		-- Newspaper (Batch v7)
 		GetNewspaper = waitForRemoteFunction(folderInst, NAMES.GetNewspaper, timeout),
-		ClaimNewspaperClue = waitForRemoteFunction(
-			folderInst,
-			NAMES.ClaimNewspaperClue,
-			timeout
-		),
+		ClaimNewspaperClue = waitForRemoteFunction(folderInst, NAMES.ClaimNewspaperClue, timeout),
 		NewspaperUpdated = waitForRemoteEvent(folderInst, NAMES.NewspaperUpdated, timeout),
 		-- Drama (Batch v7)
 		GetVillageDrama = waitForRemoteFunction(folderInst, NAMES.GetVillageDrama, timeout),
@@ -596,11 +592,7 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		GetVillageMail = waitForRemoteFunction(folderInst, NAMES.GetVillageMail, timeout),
 		SendVillageMail = waitForRemoteFunction(folderInst, NAMES.SendVillageMail, timeout),
 		ClaimMailReward = waitForRemoteFunction(folderInst, NAMES.ClaimMailReward, timeout),
-		GetVillageHallState = waitForRemoteFunction(
-			folderInst,
-			NAMES.GetVillageHallState,
-			timeout
-		),
+		GetVillageHallState = waitForRemoteFunction(folderInst, NAMES.GetVillageHallState, timeout),
 		SecretV7Sync = waitForRemoteFunction(folderInst, NAMES.SecretV7Sync, timeout),
 	}
 end

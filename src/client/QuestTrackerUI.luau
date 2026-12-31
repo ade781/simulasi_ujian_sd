@@ -297,12 +297,8 @@ local function updateCompactPill(): ()
 			local total = if type(storyState.totalQuests) == "number"
 				then storyState.totalQuests
 				else 0
-			toggleSubtitle.Text = string.format(
-				"Bab %d • %d/%d",
-				storyState.currentChapter,
-				done,
-				total
-			)
+			toggleSubtitle.Text =
+				string.format("Bab %d • %d/%d", storyState.currentChapter, done, total)
 			toggleSubtitle.TextColor3 = Color3.fromRGB(203, 213, 225)
 		else
 			toggleSubtitle.Text = "Ketuk untuk buka"
@@ -328,10 +324,7 @@ local function fetchSecretCount(): ()
 		return
 	end
 	isFetchingSecret = true
-	local ok, payload = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.GetSecretMissions,
-		8
-	)
+	local ok, payload = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetSecretMissions, 8)
 	isFetchingSecret = false
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -471,11 +464,7 @@ local function handleClaim(def: Types.QuestDef): ()
 	showStatus(string.format("Mengklaim %s...", def.title), "info")
 	renderQuestList()
 
-	local ok, res = RemoteInvokeHelper.invokeWithTimeout(
-		remotesRef.ClaimQuestReward,
-		nil,
-		def.id
-	)
+	local ok, res = RemoteInvokeHelper.invokeWithTimeout(remotesRef.ClaimQuestReward, nil, def.id)
 	claimingById[def.id] = nil
 
 	if screenGui == nil or screenGui.Parent == nil then
@@ -538,11 +527,15 @@ local function getFilteredDefs(): { Types.QuestDef }
 	table.sort(list, function(a: Types.QuestDef, b: Types.QuestDef): boolean
 		local stA = questStates[a.id]
 		local stB = questStates[b.id]
-		local scoreA = if stA ~= nil and stA.completed and not stA.claimed
+		local scoreA = if stA ~= nil
+				and stA.completed
+				and not stA.claimed
 			then 0
 			elseif stA ~= nil and stA.claimed then 2
 			else 1
-		local scoreB = if stB ~= nil and stB.completed and not stB.claimed
+		local scoreB = if stB ~= nil
+				and stB.completed
+				and not stB.claimed
 			then 0
 			elseif stB ~= nil and stB.claimed then 2
 			else 1
@@ -569,7 +562,7 @@ local function createQuestCard(scroll: ScrollingFrame, def: Types.QuestDef, orde
 	local card = Instance.new("Frame")
 	card.Name = "Quest_" .. def.id
 	card.LayoutOrder = order
-	card.Size = UDim2.new(1, 0, 0, 0)
+	card.Size = UDim2.fromScale(1, 0)
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	card.BackgroundColor3 = WHITE
 	card.BorderSizePixel = 0
@@ -592,7 +585,7 @@ local function createQuestCard(scroll: ScrollingFrame, def: Types.QuestDef, orde
 	local titleRow = Instance.new("Frame")
 	titleRow.Name = "TitleRow"
 	titleRow.LayoutOrder = 1
-	titleRow.Size = UDim2.new(1, 0, 0, 0)
+	titleRow.Size = UDim2.fromScale(1, 0)
 	titleRow.AutomaticSize = Enum.AutomaticSize.Y
 	titleRow.BackgroundTransparency = 1
 	titleRow.Parent = card
@@ -627,7 +620,7 @@ local function createQuestCard(scroll: ScrollingFrame, def: Types.QuestDef, orde
 	local descLabel = Instance.new("TextLabel")
 	descLabel.Name = "Description"
 	descLabel.LayoutOrder = 2
-	descLabel.Size = UDim2.new(1, 0, 0, 0)
+	descLabel.Size = UDim2.fromScale(1, 0)
 	descLabel.AutomaticSize = Enum.AutomaticSize.Y
 	descLabel.BackgroundTransparency = 1
 	descLabel.Font = Enum.Font.Gotham
@@ -1138,20 +1131,14 @@ function QuestTrackerUI.refresh(): ()
 	isRefreshing = true
 
 	if remotesRef.GetQuests ~= nil then
-		local ok, payload = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.GetQuests,
-			10
-		)
+		local ok, payload = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetQuests, 10)
 		if ok and screenGui ~= nil and screenGui.Parent ~= nil then
 			applyQuestPayload(payload)
 		end
 	end
 
 	if remotesRef.GetStoryState ~= nil then
-		local ok, story = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.GetStoryState,
-			10
-		)
+		local ok, story = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetStoryState, 10)
 		if ok and type(story) == "table" and screenGui ~= nil and screenGui.Parent ~= nil then
 			storyState = story :: StoryStatePayload
 		end
@@ -1224,9 +1211,7 @@ function QuestTrackerUI.init(remotes: any, opts: any?): ()
 		return
 	end
 	remotesRef = remotes
-	onSfxRef = if type(opts) == "table" and type(opts.onSfx) == "function"
-		then opts.onSfx
-		else nil
+	onSfxRef = if type(opts) == "table" and type(opts.onSfx) == "function" then opts.onSfx else nil
 
 	initialized = true
 	screenGui = buildGui()

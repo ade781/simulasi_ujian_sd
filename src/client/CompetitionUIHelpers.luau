@@ -101,9 +101,7 @@ local Colors = table.freeze({
 	SlateMuted = if rawUi and rawUi.SlateMuted
 		then rawUi.SlateMuted
 		else Color3.fromRGB(100, 116, 139),
-	SlateText = if rawUi and rawUi.SlateText
-		then rawUi.SlateText
-		else Color3.fromRGB(30, 41, 59),
+	SlateText = if rawUi and rawUi.SlateText then rawUi.SlateText else Color3.fromRGB(30, 41, 59),
 	DarkBackdrop = if rawUi and rawUi.DarkBackdrop
 		then rawUi.DarkBackdrop
 		else Color3.fromRGB(15, 23, 42),
@@ -222,10 +220,7 @@ function CompetitionUIHelpers.createCard(
 	return card
 end
 
-function CompetitionUIHelpers.createButton(
-	parent: Instance,
-	opts: ButtonOptions
-): TextButton
+function CompetitionUIHelpers.createButton(parent: Instance, opts: ButtonOptions): TextButton
 	local btn = Instance.new("TextButton")
 	if opts.name ~= nil then
 		btn.Name = opts.name
@@ -259,10 +254,7 @@ function CompetitionUIHelpers.createButton(
 	return btn
 end
 
-function CompetitionUIHelpers.createModalShell(
-	parent: Instance,
-	opts: ModalOptions
-): ModalShell
+function CompetitionUIHelpers.createModalShell(parent: Instance, opts: ModalOptions): ModalShell
 	local backdrop = Instance.new("Frame")
 	backdrop.Name = opts.backdropName or "CompetitionBackdrop"
 	backdrop.Size = UDim2.fromScale(1, 1)

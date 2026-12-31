@@ -346,7 +346,8 @@ local function applyLockerSnapshot(raw: any, resetDraft: boolean): boolean
 			else DEFAULT_THEME_ID,
 		decor = decorCopy,
 		trophyIds = trophies,
-		equippedUniform = if type(raw.equippedUniform) == "string" and raw.equippedUniform ~= ""
+		equippedUniform = if type(raw.equippedUniform) == "string"
+				and raw.equippedUniform ~= ""
 			then raw.equippedUniform
 			else DEFAULT_UNIFORM_ID,
 		equippedCosmetics = equippedCopy,
@@ -383,26 +384,17 @@ local function fetchAllState(resetDraft: boolean): ()
 
 	local lockerOk, lockerRes = false, nil
 	if remotesRef.GetLockerState ~= nil then
-		lockerOk, lockerRes = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.GetLockerState,
-			10
-		)
+		lockerOk, lockerRes = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetLockerState, 10)
 	end
 
 	local profOk, profRes = false, nil
 	if remotesRef.GetProfileV2 ~= nil then
-		profOk, profRes = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.GetProfileV2,
-			10
-		)
+		profOk, profRes = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetProfileV2, 10)
 	end
 
 	local ecoOk, ecoRes = false, nil
 	if remotesRef.GetEconomyProfile ~= nil then
-		ecoOk, ecoRes = RemoteInvokeHelper.invokeWithTimeout(
-			remotesRef.GetEconomyProfile,
-			10
-		)
+		ecoOk, ecoRes = RemoteInvokeHelper.invokeWithTimeout(remotesRef.GetEconomyProfile, 10)
 	end
 
 	if myToken ~= loadToken then
@@ -658,10 +650,8 @@ local function renderLokerTab(scroll: ScrollingFrame): ()
 	uniformInfo.TextSize = 13
 	uniformInfo.TextColor3 = Colors.Muted
 	uniformInfo.TextXAlignment = Enum.TextXAlignment.Left
-	uniformInfo.Text = string.format(
-		"Seragam aktif: %s",
-		getUniformLabel(lockerState.equippedUniform)
-	)
+	uniformInfo.Text =
+		string.format("Seragam aktif: %s", getUniformLabel(lockerState.equippedUniform))
 	uniformInfo.Parent = infoCard
 
 	local trophyWrap = Instance.new("Frame")

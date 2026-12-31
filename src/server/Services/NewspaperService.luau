@@ -337,8 +337,7 @@ local function sanitizeArticle(raw: any, fallbackCategory: string?): Types.Newsp
 	end
 	local category = if type(raw.category) == "string" and #raw.category > 0
 		then raw.category
-		elseif type(fallbackCategory) == "string" and #fallbackCategory > 0
-			then fallbackCategory
+		elseif type(fallbackCategory) == "string" and #fallbackCategory > 0 then fallbackCategory
 		else "kabar_dusun"
 	local relatedNpcId: string? = if type(raw.relatedNpcId) == "string"
 			and #raw.relatedNpcId > 0
@@ -611,12 +610,8 @@ local function syncBoardHeadline(edition: Types.NewspaperEdition): ()
 	local topHeadline = if #edition.articles > 0
 		then edition.articles[1].headline
 		else edition.editionTitle
-	label.Text = string.format(
-		"%s\n%s\n%s",
-		edition.editionTitle,
-		topHeadline,
-		edition.weatherSummary
-	)
+	label.Text =
+		string.format("%s\n%s\n%s", edition.editionTitle, topHeadline, edition.weatherSummary)
 end
 
 local function broadcastEdition(edition: Types.NewspaperEdition): ()
@@ -626,11 +621,7 @@ local function broadcastEdition(edition: Types.NewspaperEdition): ()
 	end
 	local event = remotes.NewspaperUpdated
 	if event ~= nil and typeof(event) == "Instance" and event:IsA("RemoteEvent") then
-		local ok, err = pcall(
-			event.FireAllClients,
-			event,
-			copyEdition(edition, false, false)
-		)
+		local ok, err = pcall(event.FireAllClients, event, copyEdition(edition, false, false))
 		if not ok then
 			warn(
 				string.format(
@@ -745,9 +736,7 @@ local function grantRewards(
 	if xp > 0 and progression ~= nil and type(progression.addXp) == "function" then
 		local ok, result = pcall(progression.addXp, userId, xp, xpReason)
 		if ok and type(result) == "table" and result.ok == true then
-			xpAdded = if isFiniteNumber(result.xpAdded)
-				then math.floor(result.xpAdded)
-				else xp
+			xpAdded = if isFiniteNumber(result.xpAdded) then math.floor(result.xpAdded) else xp
 		end
 	end
 

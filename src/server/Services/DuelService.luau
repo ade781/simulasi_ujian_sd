@@ -64,7 +64,6 @@ end
 
 local started = false
 local activeRemotes: any = nil
-local removingConn: RBXScriptConnection? = nil
 local matchCounter = 0
 
 local matches: { [string]: InternalMatch } = {}
@@ -136,10 +135,7 @@ local function cloneClientQuestion(q: Types.DuelQuestionClient?): Types.DuelQues
 	if q == nil then
 		return nil
 	end
-	local optionsCopy: { string } = {}
-	for i, opt in ipairs(q.options) do
-		optionsCopy[i] = opt
-	end
+	local optionsCopy: { string } = table.clone(q.options)
 	return {
 		index = q.index,
 		prompt = q.prompt,
@@ -356,13 +352,7 @@ local function grantMatchRewards(
 		and type(matchmaking.recordMatchFinished) == "function"
 	then
 		pcall(function()
-			matchmaking.recordMatchFinished(
-				winnerUserId,
-				p1.userId,
-				p1.score,
-				p2.userId,
-				p2.score
-			)
+			matchmaking.recordMatchFinished(winnerUserId, p1.userId, p1.score, p2.userId, p2.score)
 		end)
 	end
 end
@@ -439,7 +429,7 @@ local function beginRound(match: InternalMatch, isSuddenDeath: boolean): Types.D
 		)
 	end)
 
-	local picked = if ok then (pickedAny :: PickedQuestion?) else nil
+	local picked = if ok then pickedAny :: PickedQuestion? else nil
 	if picked == nil or type(picked) ~= "table" or picked.client == nil then
 		warn("[DuelService] Gagal memilih soal duel; menyelesaikan pertandingan.")
 		local p1 = match.players[1]
@@ -890,7 +880,7 @@ function DuelService.start(remotes: any?): ()
 	end
 	started = true
 
-	removingConn = Players.PlayerRemoving:Connect(function(player: Player)
+	Players.PlayerRemoving:Connect(function(player: Player)
 		inviteCooldowns[player.UserId] = nil
 		DuelService.leaveOrForfeit(player)
 	end)

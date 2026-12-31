@@ -213,11 +213,8 @@ local function applyLightingForClockTime(clockTime: number): ()
 
 	local atm = getOrCreateAtmosphere()
 	local densityDelta = math.clamp((1 - weatherFogEndFactor) * 0.25, -0.05, 0.2)
-	atm.Density = math.clamp(
-		lerpNumber(fromKey.density, toKey.density, localAlpha) + densityDelta,
-		0.1,
-		0.7
-	)
+	atm.Density =
+		math.clamp(lerpNumber(fromKey.density, toKey.density, localAlpha) + densityDelta, 0.1, 0.7)
 	atm.Offset = lerpNumber(fromKey.offset, toKey.offset, localAlpha)
 	atm.Haze = lerpNumber(fromKey.haze, toKey.haze, localAlpha)
 
@@ -307,10 +304,7 @@ function AtmosphereService.syncSchoolClock(clockHour: number): ()
 	accumulatedDt = 0
 end
 
-function AtmosphereService.setWeatherModifier(
-	brightnessDelta: number,
-	fogEndFactor: number
-): ()
+function AtmosphereService.setWeatherModifier(brightnessDelta: number, fogEndFactor: number): ()
 	if brightnessDelta ~= brightnessDelta or fogEndFactor ~= fogEndFactor then
 		return
 	end

@@ -353,13 +353,7 @@ local function getSiblingService(moduleName: string): any?
 	end
 
 	serviceLookupFailed[moduleName] = true
-	warn(
-		string.format(
-			"[AdaptivePracticeService] Gagal memuat %s: %s",
-			moduleName,
-			tostring(mod)
-		)
-	)
+	warn(string.format("[AdaptivePracticeService] Gagal memuat %s: %s", moduleName, tostring(mod)))
 	return nil
 end
 
@@ -675,13 +669,8 @@ local function ensureUserStats(userId: number): StatsMap
 	local dp = getSiblingService("DataPersistenceService")
 	if dp ~= nil and type(dp.load) == "function" and not loadedUsers[userId] then
 		loadedUsers[userId] = true
-		local ok, raw = pcall(
-			dp.load,
-			PERSISTENCE_NAMESPACE,
-			userId,
-			createDefaultStatsMap,
-			sanitizeStatsMap
-		)
+		local ok, raw =
+			pcall(dp.load, PERSISTENCE_NAMESPACE, userId, createDefaultStatsMap, sanitizeStatsMap)
 		if ok and type(raw) == "table" then
 			local sanitized = sanitizeStatsMap(raw)
 			statsCache[userId] = sanitized
@@ -1058,8 +1047,7 @@ local function getKoperasiXpBonus(userId: number): number
 	end
 	local rawXpBonus = if type(res) == "number"
 		then res
-		elseif type(res) == "table" and type(res.xpBonus) == "number"
-			then res.xpBonus
+		elseif type(res) == "table" and type(res.xpBonus) == "number" then res.xpBonus
 		else 0
 	if not isFiniteNumber(rawXpBonus) then
 		return 0
@@ -1199,13 +1187,8 @@ function AdaptivePracticeService.startSession(
 
 	ensureQuestionBank()
 	local stats = ensureUserStats(userId)
-	local selected = pickAdaptiveQuestions(
-		grade :: number,
-		cleanSubject,
-		resolvedMode,
-		requestedCount,
-		stats
-	)
+	local selected =
+		pickAdaptiveQuestions(grade :: number, cleanSubject, resolvedMode, requestedCount, stats)
 	if #selected == 0 then
 		return {
 			ok = false,
