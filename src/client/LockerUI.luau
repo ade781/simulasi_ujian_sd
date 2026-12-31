@@ -1279,7 +1279,7 @@ local function buildGui(): ScreenGui
 	addStroke(panel, Colors.CardBorder, 1.5, 0.1)
 
 	local constraint = Instance.new("UISizeConstraint")
-	constraint.MinSize = Vector2.new(300, 360)
+	constraint.MinSize = Vector2.new(300, 290)
 	constraint.MaxSize = Vector2.new(680, 620)
 	constraint.Parent = panel
 

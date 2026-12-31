@@ -96,6 +96,7 @@ local ACTION_COOLDOWN_SEC = 1.0
 local HEARTBEAT_INTERVAL_SEC = 1.0
 local PROMPT_MAX_DISTANCE_STUDS = 12
 local PROXIMITY_MAX_STUDS = 18
+local MODAL_PROXIMITY_MAX_STUDS = 14 * Config.STUDS_PER_METER
 local TAG_INTERACTIVE = "CimponInteractive"
 local PROPS_FOLDER_NAME = "VillageDramaProps"
 
@@ -839,7 +840,13 @@ end
 local function recordHelpInProfile(userId: number): (boolean, number, number)
 	local dp = getDataPersistence()
 	if dp == nil or type(dp.updateProfileV5) ~= "function" then
-		return true, 0, 0
+		warn(
+			string.format(
+				"[VillageDramaService] DataPersistence tidak tersedia userId=%d",
+				userId
+			)
+		)
+		return false, 0, 0
 	end
 	local helpedAfter = 0
 	local completedAfter = 0
@@ -867,29 +874,33 @@ local function awardParticipant(userId: number, snap: CompletionSnapshot): ()
 	if rewardClaimedByUser[userId] then
 		return
 	end
-	rewardClaimedByUser[userId] = true
+
+	local dp = getDataPersistence()
+	if dp == nil or type(dp.updateProfileV5) ~= "function" then
+		warn(string.format("[VillageDramaService] Gagal simpan selesai userId=%d", userId))
+		return
+	end
 
 	local helpedAfter = 0
 	local completedAfter = 0
-	local dp = getDataPersistence()
-	if dp ~= nil and type(dp.updateProfileV5) == "function" then
-		local callOk, savedOk = pcall(
-			dp.updateProfileV5,
-			userId,
-			function(profile: Types.ProfileV5): Types.ProfileV5
-				helpedAfter = 0
-				completedAfter = 0
-				local stats = ensureDramaStats(profile)
-				stats.eventsCompleted = math.floor(stats.eventsCompleted) + 1
-				helpedAfter = math.floor(stats.helpedCount)
-				completedAfter = stats.eventsCompleted
-				return profile
-			end
-		)
-		if not callOk or savedOk ~= true then
-			warn(string.format("[VillageDramaService] Gagal simpan selesai userId=%d", userId))
+	local callOk, savedOk = pcall(
+		dp.updateProfileV5,
+		userId,
+		function(profile: Types.ProfileV5): Types.ProfileV5
+			helpedAfter = 0
+			completedAfter = 0
+			local stats = ensureDramaStats(profile)
+			stats.eventsCompleted = math.floor(stats.eventsCompleted) + 1
+			helpedAfter = math.floor(stats.helpedCount)
+			completedAfter = stats.eventsCompleted
+			return profile
 		end
+	)
+	if not callOk or savedOk ~= true then
+		warn(string.format("[VillageDramaService] Gagal simpan selesai userId=%d", userId))
+		return
 	end
+	rewardClaimedByUser[userId] = true
 
 	local activityKey = "drama_" .. snap.eventId
 	local economy = getEconomy()
@@ -1117,7 +1128,8 @@ function VillageDramaService.joinDrama(player: Player, propId: string?): (boolea
 			}
 	end
 
-	-- Fail-closed proximity validation when triggered from a world prop.
+	local activeScenario = currentScenario
+	-- Fail-closed proximity validation for both world props and modal actions.
 	if propId ~= nil and propId ~= "" then
 		if type(propId) ~= "string" then
 			return false,
@@ -1148,12 +1160,27 @@ function VillageDramaService.joinDrama(player: Player, propId: string?): (boolea
 					message = "Dekati lokasi kegiatan warga terlebih dahulu.",
 				}
 		end
+	else
+		local nodePos = getNodeWorldPosition(activeScenario.nodeId)
+		local rootPos = getPlayerRootPosition(player)
+		if
+			nodePos == nil
+			or rootPos == nil
+			or (nodePos - rootPos).Magnitude > MODAL_PROXIMITY_MAX_STUDS
+		then
+			return false,
+				{
+					ok = false,
+					reason = "too_far",
+					event = VillageDramaService.getState(userId),
+					message = "Dekati lokasi kegiatan warga untuk membantu.",
+				}
+		end
 	end
 
 	lastActionAt[userId] = nowClock
 	inFlightUsers[userId] = true
 
-	local activeScenario = currentScenario
 	local scenarioId = activeScenario.id
 	local savedOk = false
 	local callOk = pcall(function()

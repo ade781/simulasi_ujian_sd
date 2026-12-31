@@ -62,7 +62,8 @@ local function makeBox(
 	color: Color3,
 	material: Enum.Material,
 	canCollide: boolean?,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local sx = math.max(0.05, math.abs(x2 - x1) * S)
 	local sy = math.max(0.05, math.abs(y2 - y1) * S)
@@ -82,6 +83,7 @@ local function makeBox(
 	p.Material = material
 	p.CanCollide = if canCollide == nil then true else canCollide
 	p.Transparency = transparency or 0
+	p.CastShadow = if castShadow ~= nil then castShadow else true
 	p.Parent = parent
 	return p
 end
@@ -132,7 +134,8 @@ local function makeWindow(
 				color,
 				material,
 				canCollide,
-				transparency
+				transparency,
+				false
 			)
 		else
 			makeBox(
@@ -147,7 +150,8 @@ local function makeWindow(
 				color,
 				material,
 				canCollide,
-				transparency
+				transparency,
+				false
 			)
 		end
 	end
@@ -285,7 +289,8 @@ local function makeDoubleDoor(
 		dHalf: number,
 		color: Color3,
 		material: Enum.Material,
-		canCollide: boolean
+		canCollide: boolean,
+		castShadow: boolean?
 	)
 		if alongZ then
 			makeBox(
@@ -299,7 +304,9 @@ local function makeDoubleDoor(
 				y2,
 				color,
 				material,
-				canCollide
+				canCollide,
+				nil,
+				castShadow
 			)
 		else
 			makeBox(
@@ -313,7 +320,9 @@ local function makeDoubleDoor(
 				y2,
 				color,
 				material,
-				canCollide
+				canCollide,
+				nil,
+				castShadow
 			)
 		end
 	end
@@ -350,6 +359,7 @@ local function makeDoubleDoor(
 		halfD,
 		COLORS.TeakDark,
 		Enum.Material.Wood,
+		false,
 		false
 	)
 	-- Green-gold decorative header panel (ornamen kaligrafi/rooster)
@@ -362,6 +372,7 @@ local function makeDoubleDoor(
 		halfD * 0.65,
 		COLORS.OrnamenGreen,
 		Enum.Material.SmoothPlastic,
+		false,
 		false
 	)
 	spanBox(
@@ -373,6 +384,7 @@ local function makeDoubleDoor(
 		halfD * 0.72,
 		COLORS.GoldAccent,
 		Enum.Material.Metal,
+		false,
 		false
 	)
 	-- Open-ish double teak door leaves
@@ -635,6 +647,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 			FLOOR_Y_M + 0.025,
 			COLORS.CarpetGreen,
 			Enum.Material.Fabric,
+			false,
+			nil,
 			false
 		)
 	end
@@ -649,6 +663,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		FLOOR_Y_M + 0.03,
 		COLORS.CarpetImam,
 		Enum.Material.Fabric,
+		false,
+		nil,
 		false
 	)
 
@@ -697,6 +713,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 			wallTop,
 			COLORS.GoldAccent,
 			Enum.Material.Metal,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1059,6 +1077,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		FLOOR_Y_M + 0.72,
 		COLORS.WallDadoGreenGrey,
 		Enum.Material.Concrete,
+		false,
+		nil,
 		false
 	)
 	makeBox(
@@ -1072,6 +1092,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		FLOOR_Y_M + 0.72,
 		COLORS.WallDadoGreenGrey,
 		Enum.Material.Concrete,
+		false,
+		nil,
 		false
 	)
 	makeBox(
@@ -1085,6 +1107,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		FLOOR_Y_M + 0.72,
 		COLORS.WallDadoGreenGrey,
 		Enum.Material.Concrete,
+		false,
+		nil,
 		false
 	)
 
@@ -1171,6 +1195,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		mhTop + 0.02,
 		COLORS.OrnamenGreen,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 	makeBox(
@@ -1184,6 +1210,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		mhTop - 0.20,
 		COLORS.GoldAccent,
 		Enum.Material.Metal,
+		false,
+		nil,
 		false
 	)
 
@@ -1238,6 +1266,8 @@ function ExpansionMosque.build(parent: Folder, _expandedDenah: any): Model?
 		FLOOR_Y_M + 1.33,
 		COLORS.GoldAccent,
 		Enum.Material.Wood,
+		false,
+		nil,
 		false
 	)
 

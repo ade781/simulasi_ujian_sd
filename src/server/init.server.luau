@@ -1640,22 +1640,34 @@ remotes.GetVillageHallState.OnServerInvoke = function(player: Player)
 	if not allowBatchV4Invoke(player.UserId, "GetVillageHallState", 0.5) then
 		return { ok = false, message = "Tunggu sebentar sebelum memuat balai dusun lagi." }
 	end
-	local newspaper = if newspaperService ~= nil
-			and type(newspaperService.getEditionSummary) == "function"
-		then newspaperService.getEditionSummary()
-		else nil
-	local drama = if villageDramaService ~= nil
-			and type(villageDramaService.getSummary) == "function"
-		then villageDramaService.getSummary()
-		else nil
-	local mail = if villageMailService ~= nil
-			and type(villageMailService.getSummary) == "function"
-		then villageMailService.getSummary(player.UserId)
-		else nil
-	local secret = if secretMissionService ~= nil
-			and type(secretMissionService.syncV7Progress) == "function"
-		then secretMissionService.syncV7Progress(player.UserId)
-		else nil
+	local newspaper: any = nil
+	if newspaperService ~= nil and type(newspaperService.getEditionSummary) == "function" then
+		local ok, res = pcall(newspaperService.getEditionSummary)
+		if ok then
+			newspaper = res
+		end
+	end
+	local drama: any = nil
+	if villageDramaService ~= nil and type(villageDramaService.getSummary) == "function" then
+		local ok, res = pcall(villageDramaService.getSummary)
+		if ok then
+			drama = res
+		end
+	end
+	local mail: any = nil
+	if villageMailService ~= nil and type(villageMailService.getSummary) == "function" then
+		local ok, res = pcall(villageMailService.getSummary, player.UserId)
+		if ok then
+			mail = res
+		end
+	end
+	local secret: any = nil
+	if secretMissionService ~= nil and type(secretMissionService.syncV7Progress) == "function" then
+		local ok, res = pcall(secretMissionService.syncV7Progress, player.UserId)
+		if ok then
+			secret = res
+		end
+	end
 	return {
 		ok = true,
 		newspaper = newspaper,

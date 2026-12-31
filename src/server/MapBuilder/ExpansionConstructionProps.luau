@@ -705,7 +705,7 @@ end
 local DEFAULT_GANG_Z_SOUTH = 95.5
 local DEFAULT_GANG_Z_NORTH = 55.0
 local DEFAULT_GANG_EAST_SOUTH = 63.4
-local DEFAULT_GANG_EAST_NORTH = 66.65
+local DEFAULT_GANG_EAST_NORTH = 66.50
 local DEFAULT_WEST_FENCE_OFFSET = 0.60
 
 type WestEdge = {
@@ -804,13 +804,13 @@ local function buildWestDitchAndBridge(
 		Vector3.new(p1.X * S, 0, p1.Z * S)
 	)
 	local wallOff = (ditchW - wallT) / 2
-	local wallH = baseY - ditchFloorY + 0.06
+	local wallH = math.max(0.14, baseY - ditchFloorY + 0.16)
 
 	makePart(
 		model,
 		"DitchFloor",
-		Vector3.new(ditchW * S, 0.08 * S, ditchLen * S),
-		baseCf * CFrame.new(0, (ditchFloorY + 0.04) * S, 0),
+		Vector3.new(ditchW * S, 0.06 * S, ditchLen * S),
+		baseCf * CFrame.new(0, (ditchFloorY + 0.03) * S, 0),
 		COLORS.DitchConcrete,
 		Enum.Material.Concrete,
 		true,
@@ -839,8 +839,8 @@ local function buildWestDitchAndBridge(
 	makePart(
 		model,
 		"DitchWater",
-		Vector3.new((ditchW - wallT * 2) * S, 0.12 * S, math.max(0.1, ditchLen - 0.1) * S),
-		baseCf * CFrame.new(0, (ditchFloorY + 0.14) * S, 0),
+		Vector3.new((ditchW - wallT * 2) * S, 0.05 * S, math.max(0.1, ditchLen - 0.1) * S),
+		baseCf * CFrame.new(0, (ditchFloorY + 0.085) * S, 0),
 		COLORS.DitchWater,
 		Enum.Material.Water,
 		false,
@@ -978,7 +978,9 @@ end
 
 function ExpansionConstructionProps.build(parent: Instance, ctx: any): Model
 	local S: number = (ctx and ctx.S) or Config.STUDS_PER_METER
-	local baseY: number = (ctx and ctx.groundY) or Config.ROAD_ELEVATION_M or 0.40
+	local lot = ctx and ctx.lot
+	local slabY: number = (lot and lot.floorY) or 0.55
+	local ditchBaseY: number = (lot and lot.groundY) or 0.0
 
 	local root = Instance.new("Model")
 	root.Name = "TokoSatiConstructionProps"
@@ -986,15 +988,15 @@ function ExpansionConstructionProps.build(parent: Instance, ctx: any): Model
 	root:SetAttribute("UnderConstruction", true)
 	root.Parent = parent
 
-	buildScaffolding(root, S, baseY)
-	buildBrickStack(root, S, baseY)
+	buildScaffolding(root, S, slabY)
+	buildBrickStack(root, S, slabY)
 	buildMound(
 		root,
 		"SandMound",
 		S,
 		68.2,
 		88.6,
-		baseY,
+		slabY,
 		1.85,
 		1.6,
 		1.25,
@@ -1007,20 +1009,20 @@ function ExpansionConstructionProps.build(parent: Instance, ctx: any): Model
 		S,
 		72.1,
 		89.0,
-		baseY,
+		slabY,
 		1.45,
 		1.25,
 		0.95,
 		COLORS.GravelGrey,
 		Enum.Material.Slate
 	)
-	buildCementStack(root, S, baseY)
-	buildWheelbarrow(root, S, baseY)
-	buildConcreteMixer(root, S, baseY)
+	buildCementStack(root, S, slabY)
+	buildWheelbarrow(root, S, slabY)
+	buildConcreteMixer(root, S, slabY)
 	local westEdge = makeWestEdge(ctx)
-	buildPerimeterSafety(root, S, baseY, westEdge)
-	buildWestDitchAndBridge(root, S, baseY, westEdge)
-	buildFloodlightPole(root, S, baseY)
+	buildPerimeterSafety(root, S, ditchBaseY, westEdge)
+	buildWestDitchAndBridge(root, S, ditchBaseY, westEdge)
+	buildFloodlightPole(root, S, slabY)
 
 	return root
 end

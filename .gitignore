@@ -14,6 +14,9 @@ docs/references/rencana_map_cimpon/*.png
 # Raw unsplit Gemini image sheets (keep only compressed outputs in assets/generated_2d/)
 assets/incoming_gemini/
 
+# Store listing raw reference images
+assets/store_listing/raw_references/
+
 # Tooling & OS junk
 .DS_Store
 Thumbs.db

@@ -369,8 +369,10 @@ local v4UiOptions = {
 	end,
 	onUiHint = function(hint: string, arg: any?)
 		if hint == "duel" then
+			closeCompetingModals()
 			openOptionalModule(duelUI)
 		elseif hint == "tournament" then
+			closeCompetingModals()
 			openOptionalModule(tournamentUI)
 		elseif hint == "club" then
 			closeCompetingModals()
@@ -388,24 +390,16 @@ local v4UiOptions = {
 			closeCompetingModals()
 			openOptionalModule(villageDramaUI)
 		elseif hint == "wardrobe" then
-			closeOptionalModule(dialogUI)
-			ReportUI.close()
-			PosterViewerUI.close()
+			closeCompetingModals()
 			openOptionalModule(wardrobeCanteenUI, "uniform")
 		elseif hint == "locker" then
-			closeOptionalModule(dialogUI)
-			ReportUI.close()
-			PosterViewerUI.close()
+			closeCompetingModals()
 			openOptionalModule(lockerUI)
 		elseif hint == "canteen" then
-			closeOptionalModule(dialogUI)
-			ReportUI.close()
-			PosterViewerUI.close()
+			closeCompetingModals()
 			openOptionalModule(wardrobeCanteenUI, "canteen")
 		elseif hint == "library" then
-			closeOptionalModule(dialogUI)
-			ReportUI.close()
-			PosterViewerUI.close()
+			closeCompetingModals()
 			setAllHudVisible(false)
 			BookReaderUI.open(nil)
 		end
@@ -524,8 +518,8 @@ local function buildBatchV4HudBar(): ()
 	bar.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(280, 44)
-	sizeConstraint.MaxSize = Vector2.new(440, 44)
+	sizeConstraint.MinSize = Vector2.new(280, 52)
+	sizeConstraint.MaxSize = Vector2.new(440, 52)
 	sizeConstraint.Parent = bar
 
 	local barCorner = Instance.new("UICorner")
@@ -539,8 +533,8 @@ local function buildBatchV4HudBar(): ()
 	barStroke.Parent = bar
 
 	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0.08, 0)
-	pad.PaddingBottom = UDim.new(0.08, 0)
+	pad.PaddingTop = UDim.new(0, 4)
+	pad.PaddingBottom = UDim.new(0, 4)
 	pad.PaddingLeft = UDim.new(0.015, 0)
 	pad.PaddingRight = UDim.new(0.015, 0)
 	pad.Parent = bar
@@ -634,7 +628,7 @@ local function buildBatchV4HudBar(): ()
 	local v5Bar = Instance.new("Frame")
 	v5Bar.Name = "QuickActionBarV5"
 	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
-	v5Bar.Position = UDim2.new(0.5, 0, 1, -60)
+	v5Bar.Position = UDim2.new(0.5, 0, 1, -68)
 	v5Bar.Size = UDim2.fromScale(0.94, 0.048)
 	v5Bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
 	v5Bar.BackgroundTransparency = 0.28
@@ -642,8 +636,8 @@ local function buildBatchV4HudBar(): ()
 	v5Bar.Parent = gui
 
 	local v5SizeConstraint = Instance.new("UISizeConstraint")
-	v5SizeConstraint.MinSize = Vector2.new(300, 44)
-	v5SizeConstraint.MaxSize = Vector2.new(560, 44)
+	v5SizeConstraint.MinSize = Vector2.new(300, 52)
+	v5SizeConstraint.MaxSize = Vector2.new(560, 52)
 	v5SizeConstraint.Parent = v5Bar
 
 	local v5Corner = Instance.new("UICorner")
@@ -1245,8 +1239,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "ReportPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				BookReaderUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				openReportModal("report")
 			end
 			return
@@ -1255,8 +1248,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "BookReaderPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				setAllHudVisible(false)
 				local shelfAttr = prompt:GetAttribute("ShelfCategory")
 				local category = if type(shelfAttr) == "string" and shelfAttr ~= ""
@@ -1270,8 +1262,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "GuestbookPrompt" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				setAllHudVisible(false)
 				BookReaderUI.openGuestbook()
 			end
@@ -1281,9 +1272,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt:GetAttribute("OpenUI") == "Canteen" then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				BookReaderUI.close()
-				PosterViewerUI.close()
+				closeCompetingModals()
 				if
 					type(wardrobeCanteenUI) == "table"
 					and type(wardrobeCanteenUI.open) == "function"
@@ -1305,8 +1294,7 @@ ProximityPromptService.PromptTriggered:Connect(
 		if prompt.Name == "MadingPrompt" or madingId ~= nil then
 			if not isExamActive then
 				AudioController.playSfx("ui_click")
-				ReportUI.close()
-				BookReaderUI.close()
+				closeCompetingModals()
 				setAllHudVisible(false)
 				PosterViewerUI.open(if madingId ~= nil then tostring(madingId) else "mading_perpus")
 			end

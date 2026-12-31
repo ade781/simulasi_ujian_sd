@@ -60,9 +60,6 @@ local NPC_REPLY_BY_PRESET: { [string]: string } = table.freeze({
 	selamat_hari_ini = "Matur nuwun dongane, mugi tansah pinaringan rahayu lan bungah.",
 })
 
-local MBAK_SATI_REPLY =
-	"Matur nuwun surate! Toko Mbak Sati isih dibangun, mampir maneh yen wis rampung."
-
 local started = false
 local removingConn: RBXScriptConnection? = nil
 local depsRef: VillageMailDeps = {}
@@ -520,9 +517,7 @@ function VillageMailService.sendMail(
 					}
 			end
 
-			local replyBody = if cleanTargetId == "mbak_sati"
-				then MBAK_SATI_REPLY
-				else (NPC_REPLY_BY_PRESET[cleanPresetId] or preset.body)
+			local replyBody = NPC_REPLY_BY_PRESET[cleanPresetId] or preset.body
 
 			local replyMail: Types.MailMessage = {
 				id = mailId,

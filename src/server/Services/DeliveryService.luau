@@ -1121,6 +1121,7 @@ function DeliveryService.complete(player: Player): (boolean, any)
 
 		-- Atomically clear activeJobs BEFORE granting any reward (anti-double-claim).
 		local job = active.job
+		local prevCooldown = cooldownUntilClock[userId]
 		activeJobs[userId] = nil
 		cooldownUntilClock[userId] = os.clock() + JOB_COOLDOWN_SEC
 
@@ -1142,13 +1143,21 @@ function DeliveryService.complete(player: Player): (boolean, any)
 					return profile
 				end
 			)
-			if not callOk or savedOk == false then
+			if not callOk or savedOk ~= true then
+				activeJobs[userId] = active
+				cooldownUntilClock[userId] = prevCooldown
 				warn(
 					string.format(
 						"[DeliveryService] Gagal simpan profil userId=%d",
 						userId
 					)
 				)
+				return false,
+					{
+						ok = false,
+						reason = "save_failed",
+						message = "Gagal menyimpan progres pengantaran. Silakan coba lagi.",
+					}
 			end
 		end
 

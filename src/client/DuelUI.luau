@@ -1083,6 +1083,13 @@ function DuelUI.init(remotes: any, opts: any?): ()
 		closeText = "Tutup",
 	})
 	backdropFrame = shell.backdrop
+	shell.header.Size = UDim2.new(1, 0, 0, 56)
+	shell.body.Position = UDim2.fromOffset(0, 56)
+	shell.body.Size = UDim2.new(1, 0, 1, -56)
+	shell.titleLabel.Position = UDim2.fromOffset(14, 0)
+	shell.titleLabel.Size = UDim2.new(1, -112, 1, 0)
+	shell.closeButton.Position = UDim2.new(1, -10, 0.5, 0)
+	shell.closeButton.Size = UDim2.fromOffset(78, 44)
 	trackConn(shell.closeButton.Activated:Connect(function()
 		DuelUI.close()
 	end))

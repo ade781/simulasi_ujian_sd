@@ -506,6 +506,7 @@ function ProgressionService.unlockTitle(
 	local ok, updatedProfile = updateProfileV2(
 		safeUserId,
 		function(profile: Types.ProfileV2): Types.ProfileV2
+			alreadyUnlocked = false
 			if type(profile.unlockedTitles) ~= "table" then
 				profile.unlockedTitles = {}
 			end

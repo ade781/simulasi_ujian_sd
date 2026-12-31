@@ -13,8 +13,11 @@
   "total_simulated_npcs": 54,
   "current_phase": 10,
   "completed": true,
-  "last_run_at": "2026-12-31T06:25:00+07:00",
-  "last_commit": "48e8407",
+  "last_run_at": "2026-12-31T11:12:00+07:00",
+  "last_commit": "cb20d97",
+  "audit_wave_3_completed": true,
+  "audit_wave_3_report": "docs/audit_batch_v7_final.md",
+  "node_gates_passed": "20/20",
   "phases": [
     { "phase": 1, "title": "v7 F1: Fondasi v7, Remotes, Badges & Persistence v5", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-31T05:35:00+07:00", "note": "Added v7 Config (NPC_TOTAL_TARGET=54, MAX_ACTIVE_NPC_RIGS=18, NPC_MEMORY/NEWSPAPER/RANDOM_EVENT/VILLAGE_MAIL/SECRET_V7, +4 titles), Types/ProfileV5 +4 QuestEventTypes, 14 v7 remotes (total 100: 83 RF + 17 RE), SchoolPalette.UIv7, v4->v5 migration in DataPersistenceService, +5 v7 badges (total 26). audit_deep_v5 0 critical." },
     { "phase": 2, "title": "v7 F2: Ekspansi 54 NPC / 15 Keluarga (LOD <=18)", "status": "done", "attempts": 1, "last_error": null, "completed_at": "2026-12-31T05:41:00+07:00", "note": "Expanded npc_families_v5.json to schema_version=7 (15 families, 54 NPCs, 22 escort pairs, 54 favoriteGifts, 54 birthdays, 56/56 nodes, 0 fence violations). Upgraded NpcLifeService (drama focus priority, hard cap <=18), DeliveryService (+5 v7 routes synced to canonical IDs), check_npc_families_v5.js PASS 0 errors. audit_deep_v5 0 critical." },

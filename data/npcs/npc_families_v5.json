@@ -377,7 +377,7 @@
           "dialogTag": "pulang_sekolah"
         }
       ],
-      "favoriteGiftId": "map_ujian_rapi",
+      "favoriteGiftId": "nasi_pecel",
       "birthdayDay": 9
     },
     {
@@ -444,7 +444,7 @@
           "dialogTag": "tunggu_jemput"
         }
       ],
-      "favoriteGiftId": "buku_gambar",
+      "favoriteGiftId": "thiwul",
       "birthdayDay": 12
     },
     {
@@ -712,7 +712,7 @@
           "dialogTag": "tunggu_jemput"
         }
       ],
-      "favoriteGiftId": "stiker_cimpon",
+      "favoriteGiftId": "peyek_bayam",
       "birthdayDay": 14
     },
     {
@@ -980,7 +980,7 @@
           "dialogTag": "tunggu_jemput"
         }
       ],
-      "favoriteGiftId": "penghapus_pelangi",
+      "favoriteGiftId": "wader",
       "birthdayDay": 13
     },
     {
@@ -1181,7 +1181,7 @@
           "dialogTag": "pulang_sekolah"
         }
       ],
-      "favoriteGiftId": "kamus_jawa_mini",
+      "favoriteGiftId": "soto_ayam",
       "birthdayDay": 1
     },
     {
@@ -1248,7 +1248,7 @@
           "dialogTag": "tunggu_jemput"
         }
       ],
-      "favoriteGiftId": "rautan_kucing",
+      "favoriteGiftId": "tomat",
       "birthdayDay": 4
     },
     {
@@ -1315,7 +1315,7 @@
           "dialogTag": "jemput_pulang_rini"
         }
       ],
-      "favoriteGiftId": "pulpen_gel",
+      "favoriteGiftId": "ikan_goreng_lele",
       "birthdayDay": 6
     },
     {
@@ -1382,7 +1382,7 @@
           "dialogTag": "istirahat_rumah"
         }
       ],
-      "favoriteGiftId": "penggaris_bambu",
+      "favoriteGiftId": "cabai",
       "birthdayDay": 9
     },
     {
@@ -1449,7 +1449,7 @@
           "dialogTag": "pulang_sekolah"
         }
       ],
-      "favoriteGiftId": "stabilo_warna",
+      "favoriteGiftId": "jagung",
       "birthdayDay": 12
     },
     {
@@ -1717,7 +1717,7 @@
           "dialogTag": "pulang_sekolah"
         }
       ],
-      "favoriteGiftId": "pensil_kayu",
+      "favoriteGiftId": "lele",
       "birthdayDay": 11
     },
     {
@@ -1784,7 +1784,7 @@
           "dialogTag": "jemput_pulang_lestari"
         }
       ],
-      "favoriteGiftId": "buku_catatan_batik",
+      "favoriteGiftId": "kangkung",
       "birthdayDay": 3
     },
     {
@@ -1851,7 +1851,7 @@
           "dialogTag": "jemput_pulang_hendro"
         }
       ],
-      "favoriteGiftId": "set_alat_tulis_emas",
+      "favoriteGiftId": "gurame",
       "birthdayDay": 7
     },
     {
@@ -1918,7 +1918,7 @@
           "dialogTag": "pulang_sekolah"
         }
       ],
-      "favoriteGiftId": "tempat_pensil_kain",
+      "favoriteGiftId": "bayam",
       "birthdayDay": 10
     },
     {
@@ -2497,7 +2497,7 @@
           "dialogTag": "tunggu_jemput"
         }
       ],
-      "favoriteGiftId": "jangka_logam",
+      "favoriteGiftId": "terong",
       "birthdayDay": 5
     },
     {
@@ -3385,7 +3385,7 @@
       "shirtColor": "#0f766e",
       "pantsColor": "#334155",
       "skinColor": "#d2a27c",
-      "favoriteGiftId": "buku_catatan_batik",
+      "favoriteGiftId": "padi",
       "birthdayDay": 6,
       "schedule": [
         {
@@ -3452,7 +3452,7 @@
       "shirtColor": "#4338ca",
       "pantsColor": "#1e293b",
       "skinColor": "#c38e63",
-      "favoriteGiftId": "kamus_jawa_mini",
+      "favoriteGiftId": "nila",
       "birthdayDay": 11,
       "schedule": [
         {
@@ -3519,7 +3519,7 @@
       "shirtColor": "#ffffff",
       "pantsColor": "#991b1b",
       "skinColor": "#c9976f",
-      "favoriteGiftId": "pulpen_gel",
+      "favoriteGiftId": "mujaer",
       "birthdayDay": 14,
       "schedule": [
         {
@@ -3720,7 +3720,7 @@
       "shirtColor": "#f8fafc",
       "pantsColor": "#dc2626",
       "skinColor": "#c9976f",
-      "favoriteGiftId": "pensil_kayu",
+      "favoriteGiftId": "tawes",
       "birthdayDay": 13,
       "schedule": [
         {

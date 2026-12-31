@@ -820,6 +820,7 @@ function LockerService.saveUniformPreset(
 	local savedOk, updatedProfile = dataService.updateProfileV2(
 		userId,
 		function(profile: Types.ProfileV2): Types.ProfileV2
+			limitExceeded = false
 			if type(profile.uniformPresets) ~= "table" then
 				profile.uniformPresets = {}
 			end

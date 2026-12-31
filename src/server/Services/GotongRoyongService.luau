@@ -454,6 +454,7 @@ local function awardParticipant(
 		)
 		if not callOk or saveOk ~= true then
 			warn(string.format("[GotongRoyongService] Gagal update profile userId=%d", userId))
+			return
 		end
 	end
 

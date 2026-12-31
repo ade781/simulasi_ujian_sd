@@ -451,16 +451,7 @@ local function applyAtomicUpdate(
 				tostring(if pcallOk then updatedVal else updateOk)
 			)
 		)
-		if evaluated and not didMutate then
-			return false, current
-		end
-		local fallback = cloneProfile(current)
-		if not mutateFn(fallback) then
-			return false, current
-		end
-		profiles[userId] = fallback
-		dirtyUsers[userId] = true
-		return true, fallback
+		return false, current
 	end
 
 	local working = cloneProfile(current)
@@ -703,6 +694,7 @@ function EconomyService.spendCurrency(
 	local shortageMessage: string? = nil
 
 	local applied, updated = applyAtomicUpdate(safeUserId, function(working: Types.EconomyProfile)
+		shortageMessage = nil
 		if working.coins < coinsNeeded then
 			shortageMessage = string.format(
 				"Koin tidak cukup (butuh %d koin, punya %d).",

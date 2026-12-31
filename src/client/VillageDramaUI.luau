@@ -129,6 +129,13 @@ local function formatLocation(nodeId: string): string
 	return NODE_LABELS[nodeId] or nodeId
 end
 
+local function formatProximityHint(): string
+	if currentEvent.nodeId ~= "" then
+		return string.format("Dekati %s untuk membantu.", formatLocation(currentEvent.nodeId))
+	end
+	return "Dekati lokasi kegiatan warga untuk membantu."
+end
+
 local function getRemainingSec(): number
 	if not currentEvent.active or currentEvent.endsAt <= 0 then
 		return 0
@@ -369,6 +376,9 @@ local function handleHelp(): ()
 
 	if res.ok == true then
 		setStatus(msg, "ok")
+	elseif res.reason == "too_far" then
+		local farMsg = if currentEvent.nodeId ~= "" then formatProximityHint() else msg
+		setStatus(farMsg, "warn")
 	else
 		local kind: "warn" | "err" = if res.reason == "cooldown" or res.reason == "inactive"
 			then "warn"
@@ -824,7 +834,11 @@ function VillageDramaUI.open(): ()
 		return
 	end
 	panelOpen = true
-	setStatus("", "info")
+	if currentEvent.active and currentEvent.nodeId ~= "" then
+		setStatus(formatProximityHint(), "info")
+	else
+		setStatus("", "info")
+	end
 	renderView()
 	task.spawn(refreshData)
 end

@@ -26,6 +26,7 @@ local MAX_PROFILE_STRING_LENGTH = 64
 local MAX_LOCKER_DECOR_ENTRIES = 6
 local MAX_TROPHY_IDS = 24
 local MAX_UNIFORM_PRESETS = 4
+local MAX_COMPLETED_QUESTS = 128
 local MAX_SECRET_MISSIONS = 32
 local MAX_OWNED_RODS = 8
 local MAX_FISH_BAG_ENTRIES = 24
@@ -939,7 +940,7 @@ function DataPersistenceService.load(
 		end
 
 		local fallbackData = defaultFactory()
-		setCachedInternal(namespace, uid, fallbackData, true)
+		setCachedInternal(namespace, uid, fallbackData, false)
 		return deepClone(fallbackData)
 	end)
 	loadingBucket[uid] = nil
@@ -1025,19 +1026,19 @@ function DataPersistenceService.update(
 	end
 
 	local localBase = if cachedBucket[uid] ~= nil then cachedBucket[uid] else {}
-	local nextValue = applyTransform(localBase)
-	local schemaVersion = inferSchemaVersion(nextValue, DEFAULT_SCHEMA_VERSION)
-	if result.apiDisabled then
-		setMemoryEnvelope(namespace, uid, {
-			data = nextValue,
-			schemaVersion = schemaVersion,
-			lock = makeLock(ownToken, os.time()),
-		})
-		setCachedInternal(namespace, uid, nextValue, false)
-		return true, deepClone(nextValue)
+	if not result.apiDisabled then
+		return false, deepClone(localBase)
 	end
 
-	return false, deepClone(localBase)
+	local nextValue = applyTransform(localBase)
+	local schemaVersion = inferSchemaVersion(nextValue, DEFAULT_SCHEMA_VERSION)
+	setMemoryEnvelope(namespace, uid, {
+		data = nextValue,
+		schemaVersion = schemaVersion,
+		lock = makeLock(ownToken, os.time()),
+	})
+	setCachedInternal(namespace, uid, nextValue, false)
+	return true, deepClone(nextValue)
 end
 
 function DataPersistenceService.save(namespace: string, userId: number, value: any): boolean
@@ -1476,10 +1477,15 @@ function DataPersistenceService.sanitizeProfileV2(raw: any): Types.ProfileV5
 	end
 
 	local completedQuests: { [string]: boolean } = {}
+	local completedQuestCount = 0
 	if type(raw.completedQuests) == "table" then
 		for questId, completed in pairs(raw.completedQuests) do
+			if completedQuestCount >= MAX_COMPLETED_QUESTS then
+				break
+			end
 			if type(questId) == "string" and questId ~= "" and completed == true then
 				completedQuests[questId] = true
+				completedQuestCount += 1
 			end
 		end
 	end

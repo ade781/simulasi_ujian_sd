@@ -267,6 +267,7 @@ local function grantMatchRewards(
 	local duelCfg = Config.DUEL_CONFIG
 	local xpCfg = Config.XP_LEVEL_CONFIG
 	local isDraw = winnerUserId == nil
+	local winnerProfileSaved = false
 
 	for _, pState in ipairs(match.players) do
 		local userId = pState.userId
@@ -274,8 +275,9 @@ local function grantMatchRewards(
 		local isForfeiter = forfeitUserId ~= nil and userId == forfeitUserId
 
 		local currentStreak = 0
+		local profileSaved = true
 		if persistence ~= nil and type(persistence.updateProfileV2) == "function" then
-			local ok, _, updated = pcall(function()
+			local callOk, savedOk, updated = pcall(function()
 				return persistence.updateProfileV2(
 					userId,
 					function(profile: Types.ProfileV2): Types.ProfileV2
@@ -292,12 +294,23 @@ local function grantMatchRewards(
 					end
 				)
 			end)
-			if ok and type(updated) == "table" and isFiniteNumber(updated.duelStreak) then
-				currentStreak = updated.duelStreak
+			profileSaved = callOk and savedOk == true
+			if profileSaved then
+				if type(updated) == "table" and isFiniteNumber(updated.duelStreak) then
+					currentStreak = updated.duelStreak
+				end
+			else
+				warn(
+					string.format(
+						"[DuelService] Gagal simpan profil duel userId=%d: %s",
+						userId,
+						tostring(savedOk)
+					)
+				)
 			end
 		end
 
-		if not isForfeiter then
+		if profileSaved and not isForfeiter then
 			local coins = if isWinner then duelCfg.winCoins else duelCfg.loseCoins
 			local stars = if isWinner then duelCfg.winStars else 0
 			local xp = if isWinner then xpCfg.duelWinXp else xpCfg.duelLoseXp
@@ -315,14 +328,19 @@ local function grantMatchRewards(
 			end
 		end
 
-		if not isDraw and report ~= nil and type(report.recordDuelOutcome) == "function" then
-			pcall(function()
-				report.recordDuelOutcome(userId, isWinner, currentStreak)
-			end)
+		if profileSaved and isWinner then
+			winnerProfileSaved = true
+		end
+		if profileSaved and not isDraw and report ~= nil then
+			if type(report.recordDuelOutcome) == "function" then
+				pcall(function()
+					report.recordDuelOutcome(userId, isWinner, currentStreak)
+				end)
+			end
 		end
 	end
 
-	if not isDraw and winnerUserId ~= nil then
+	if not isDraw and winnerUserId ~= nil and winnerProfileSaved then
 		local quest = getDependency("QuestService")
 		if quest ~= nil and type(quest.recordEvent) == "function" then
 			pcall(quest.recordEvent, winnerUserId, "duel_win", "duel", 1)

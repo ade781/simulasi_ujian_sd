@@ -653,6 +653,10 @@ function ClubService.joinClub(player: Player, clubId: string): (boolean, any)
 		dp.updateProfileV3,
 		uid,
 		function(profile: Types.ProfileV3): Types.ProfileV3
+			rejectedReason = nil
+			cooldownRemaining = 0
+			unlockedPin = nil
+			updatedClub = nil
 			local club = normalizeClubProfile(profile.club, weekId)
 			if club.clubId == targetClubId then
 				rejectedReason = "already_joined"
@@ -725,7 +729,13 @@ function ClubService.joinClub(player: Player, clubId: string): (boolean, any)
 			}
 	end
 	if saveOk ~= true then
-		warn(string.format("[ClubService] updateProfileV3 warning (userId=%d)", uid))
+		warn(string.format("[ClubService] updateProfileV3 failed (userId=%d)", uid))
+		return false,
+			{
+				ok = false,
+				reason = "save_failed",
+				message = "Gagal menyimpan pilihan klub. Silakan coba lagi.",
+			}
 	end
 
 	return true,
@@ -794,7 +804,7 @@ function ClubService.addPoints(userId: number, points: number, _reason: string?)
 		end
 	)
 
-	if not callOk then
+	if not callOk or saveOk ~= true then
 		warn(string.format("[ClubService] addPoints gagal (userId=%d): %s", uid, tostring(saveOk)))
 		return false, 0
 	end
@@ -807,9 +817,6 @@ function ClubService.addPoints(userId: number, points: number, _reason: string?)
 
 	if activeClubId == nil then
 		return false, 0
-	end
-	if saveOk ~= true then
-		warn(string.format("[ClubService] addPoints persist warning (userId=%d)", uid))
 	end
 
 	updateOrderedScore(weekId, activeClubId, uid, delta)

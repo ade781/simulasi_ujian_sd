@@ -287,7 +287,7 @@ function CompetitionUIHelpers.createModalShell(
 
 	local constraint = Instance.new("UISizeConstraint")
 	constraint.MaxSize = opts.maxSize or Vector2.new(540, 560)
-	constraint.MinSize = opts.minSize or Vector2.new(280, 380)
+	constraint.MinSize = opts.minSize or Vector2.new(280, 280)
 	constraint.Parent = modal
 
 	local headerScale = opts.headerHeightScale or 0.11

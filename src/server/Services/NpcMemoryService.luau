@@ -23,6 +23,7 @@ export type NpcMemoryDeps = {
 export type NpcMemoryView = Types.NpcMemoryEntry & {
 	favoriteGiftId: string?,
 	isBirthdayToday: boolean,
+	birthdayClaimedToday: boolean,
 }
 
 local MEMORY_CONFIG = Config.NPC_MEMORY_CONFIG
@@ -192,6 +193,24 @@ local function getFishing(): any?
 	return resolveService("FishingService", depsRef.fishingService)
 end
 
+local function getSecretMission(): any?
+	return resolveService("SecretMissionService", nil)
+end
+
+local function notifySecretAffinityTalk(userId: number, npcId: string, affinity: number): ()
+	local secret = getSecretMission()
+	if secret ~= nil and type(secret.recordAffinityTalk) == "function" then
+		pcall(secret.recordAffinityTalk, userId, npcId, affinity)
+	end
+end
+
+local function notifySecretCookGift(userId: number, npcId: string): ()
+	local secret = getSecretMission()
+	if secret ~= nil and type(secret.recordCookGift) == "function" then
+		pcall(secret.recordCookGift, userId, npcId)
+	end
+end
+
 local function resolveTier(affinity: number): Types.NpcAffinityTier
 	local clamped = math.clamp(math.floor(affinity), 0, MAX_AFFINITY)
 	local bestTier: Types.NpcAffinityTier = "kenal"
@@ -346,7 +365,8 @@ end
 local function enrichMemoryView(
 	npcId: string,
 	entry: Types.NpcMemoryEntry,
-	dayInCycle: number
+	dayInCycle: number,
+	cycleIndex: number
 ): NpcMemoryView
 	local npcDef = fetchNpcDef(npcId)
 	local favoriteGiftId: string? = if npcDef ~= nil
@@ -357,6 +377,7 @@ local function enrichMemoryView(
 	local isBirthdayToday = if npcDef ~= nil
 		then isBirthdayOnDay(npcDef.birthdayDay, dayInCycle)
 		else false
+	local birthdayClaimedToday = isBirthdayToday and entry.birthdayClaimedCycle == cycleIndex
 
 	return {
 		affinity = entry.affinity,
@@ -369,6 +390,7 @@ local function enrichMemoryView(
 		birthdayClaimedCycle = entry.birthdayClaimedCycle,
 		favoriteGiftId = favoriteGiftId,
 		isBirthdayToday = isBirthdayToday,
+		birthdayClaimedToday = birthdayClaimedToday,
 	}
 end
 
@@ -516,9 +538,9 @@ end
 function NpcMemoryService.getMemory(userId: number, npcId: string): NpcMemoryView
 	local safeUserId = sanitizeUserId(userId)
 	local cleanNpcId = validateId(npcId) or ""
-	local _, dayInCycle = getCurrentDayInfo()
+	local _, dayInCycle, cycleIndex = getCurrentDayInfo()
 	if safeUserId == nil or cleanNpcId == "" then
-		return enrichMemoryView(cleanNpcId, makeDefaultEntry(0), dayInCycle)
+		return enrichMemoryView(cleanNpcId, makeDefaultEntry(0), dayInCycle, cycleIndex)
 	end
 
 	local profile = fetchProfileV5(getDataPersistence(), safeUserId)
@@ -533,7 +555,7 @@ function NpcMemoryService.getMemory(userId: number, npcId: string): NpcMemoryVie
 		else nil
 
 	local entry = normalizeEntry(rawEntry, fallbackAffinity, fallbackCycle)
-	return enrichMemoryView(cleanNpcId, entry, dayInCycle)
+	return enrichMemoryView(cleanNpcId, entry, dayInCycle, cycleIndex)
 end
 
 function NpcMemoryService.getAllMemories(userId: number): { [string]: NpcMemoryView }
@@ -548,7 +570,7 @@ function NpcMemoryService.getAllMemories(userId: number): { [string]: NpcMemoryV
 		return out
 	end
 
-	local _, dayInCycle = getCurrentDayInfo()
+	local _, dayInCycle, cycleIndex = getCurrentDayInfo()
 	local seen: { [string]: boolean } = {}
 	local npcMemory = if type(profile.npcMemory) == "table" then profile.npcMemory else {}
 	local npcAffinity = if type(profile.npcAffinity) == "table" then profile.npcAffinity else {}
@@ -558,7 +580,7 @@ function NpcMemoryService.getAllMemories(userId: number): { [string]: NpcMemoryV
 		if type(npcId) == "string" and #npcId > 0 then
 			seen[npcId] = true
 			local entry = normalizeEntry(rawEntry, npcAffinity[npcId], claims[npcId])
-			out[npcId] = enrichMemoryView(npcId, entry, dayInCycle)
+			out[npcId] = enrichMemoryView(npcId, entry, dayInCycle, cycleIndex)
 		end
 	end
 
@@ -566,7 +588,7 @@ function NpcMemoryService.getAllMemories(userId: number): { [string]: NpcMemoryV
 		if type(npcId) == "string" and #npcId > 0 and not seen[npcId] then
 			seen[npcId] = true
 			local entry = normalizeEntry(nil, rawAff, claims[npcId])
-			out[npcId] = enrichMemoryView(npcId, entry, dayInCycle)
+			out[npcId] = enrichMemoryView(npcId, entry, dayInCycle, cycleIndex)
 		end
 	end
 
@@ -580,9 +602,9 @@ function NpcMemoryService.recordTalk(
 ): NpcMemoryView
 	local safeUserId = sanitizeUserId(userId)
 	local cleanNpcId = validateId(npcId)
-	local dayNumber, dayInCycle = getCurrentDayInfo()
+	local dayNumber, dayInCycle, cycleIndex = getCurrentDayInfo()
 	if safeUserId == nil or cleanNpcId == nil then
-		return enrichMemoryView(cleanNpcId or "", makeDefaultEntry(0), dayInCycle)
+		return enrichMemoryView(cleanNpcId or "", makeDefaultEntry(0), dayInCycle, cycleIndex)
 	end
 
 	local cleanTopic = sanitizeTopic(topic)
@@ -635,8 +657,9 @@ function NpcMemoryService.recordTalk(
 	if gained and akrabCount >= SOCIAL_MILESTONE_COUNT then
 		unlockSocialMilestone(safeUserId)
 	end
+	notifySecretAffinityTalk(safeUserId, cleanNpcId, savedEntry.affinity)
 
-	return enrichMemoryView(cleanNpcId, savedEntry, dayInCycle)
+	return enrichMemoryView(cleanNpcId, savedEntry, dayInCycle, cycleIndex)
 end
 
 function NpcMemoryService.addAffinityBonus(
@@ -664,6 +687,7 @@ function NpcMemoryService.addAffinityBonus(
 
 	local gained = false
 	local akrabCount = 0
+	local savedEntry: Types.NpcMemoryEntry? = nil
 
 	local callOk, savedOk = pcall(
 		dataService.updateProfileV5,
@@ -684,6 +708,7 @@ function NpcMemoryService.addAffinityBonus(
 
 			memories[cleanNpcId] = entry
 			affinities[cleanNpcId] = entry.affinity
+			savedEntry = entry
 			akrabCount = countAkrabOrHigher(memories)
 			return profile
 		end
@@ -696,6 +721,9 @@ function NpcMemoryService.addAffinityBonus(
 	-- Unlock milestone outside updateProfileV5 to avoid nested profile updates.
 	if gained and akrabCount >= SOCIAL_MILESTONE_COUNT then
 		unlockSocialMilestone(safeUserId)
+	end
+	if savedEntry ~= nil then
+		notifySecretAffinityTalk(safeUserId, cleanNpcId, savedEntry.affinity)
 	end
 
 	return true
@@ -754,7 +782,7 @@ function NpcMemoryService.giveGift(
 	end
 
 	return withUserLock(userId, function(): (boolean, any)
-		local dayNumber, dayInCycle = getCurrentDayInfo()
+		local dayNumber, dayInCycle, cycleIndex = getCurrentDayInfo()
 		local currentProfile = fetchProfileV5(dataService, userId)
 		if currentProfile ~= nil and type(currentProfile.npcMemory) == "table" then
 			local existing = currentProfile.npcMemory[cleanNpcId]
@@ -900,7 +928,12 @@ function NpcMemoryService.giveGift(
 			badgeAwarded, titleUnlocked = unlockSocialMilestone(userId)
 		end
 
-		local view = enrichMemoryView(cleanNpcId, savedEntry, dayInCycle)
+		notifySecretAffinityTalk(userId, cleanNpcId, savedEntry.affinity)
+		if itemType == "dish" then
+			notifySecretCookGift(userId, cleanNpcId)
+		end
+
+		local view = enrichMemoryView(cleanNpcId, savedEntry, dayInCycle, cycleIndex)
 		local npcName = if npcDef ~= nil and type(npcDef.name) == "string"
 			then npcDef.name
 			else cleanNpcId
@@ -1079,7 +1112,7 @@ function NpcMemoryService.claimBirthday(player: Player, npcId: string): (boolean
 				cycleIndex = cycleIndex,
 				coinsAdded = coinsAdded,
 				xpAdded = xpAdded,
-				memory = enrichMemoryView(cleanNpcId, savedEntry, dayInCycle),
+				memory = enrichMemoryView(cleanNpcId, savedEntry, dayInCycle, cycleIndex),
 				message = string.format(
 					"Selamat ulang tahun, %s! (+%d Koin, +%d XP)",
 					npcName,

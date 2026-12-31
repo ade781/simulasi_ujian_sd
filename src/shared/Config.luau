@@ -303,21 +303,29 @@ local Config = {
 	SEMESTERS = table.freeze({ 1, 2 }),
 
 	EXAM_TYPES = table.freeze({
-		{ code = "sts", label = "UTS / STS" },
-		{ code = "sas", label = "UAS / SAS" },
-		{ code = "aspd_tka", label = "Try Out / TKA / TKAD (ASPD)", onlyGrade = 6 },
+		table.freeze({ code = "sts", label = "UTS / STS" }),
+		table.freeze({ code = "sas", label = "UAS / SAS" }),
+		table.freeze({ code = "aspd_tka", label = "Try Out / TKA / TKAD (ASPD)", onlyGrade = 6 }),
 	}) :: { ExamTypeDef },
 
 	SUBJECTS = table.freeze({
-		{ code = "matematika", label = "Matematika" },
-		{ code = "bahasa_indonesia", label = "Bahasa Indonesia" },
-		{ code = "ipas", label = "IPAS", note = "Kelas 1-2 pengenalan sekitar/tematik" },
-		{ code = "pendidikan_pancasila", label = "Pendidikan Pancasila" },
-		{ code = "bahasa_inggris", label = "Bahasa Inggris" },
-		{ code = "bahasa_jawa", label = "Bahasa Jawa", note = "Muatan Lokal DIY/Bantul" },
-		{ code = "pai", label = "PAI", note = "Pendidikan Agama Islam" },
-		{ code = "sbdp", label = "SBdP / Seni Budaya" },
-		{ code = "pjok", label = "PJOK / Penjas" },
+		table.freeze({ code = "matematika", label = "Matematika" }),
+		table.freeze({ code = "bahasa_indonesia", label = "Bahasa Indonesia" }),
+		table.freeze({
+			code = "ipas",
+			label = "IPAS",
+			note = "Kelas 1-2 pengenalan sekitar/tematik",
+		}),
+		table.freeze({ code = "pendidikan_pancasila", label = "Pendidikan Pancasila" }),
+		table.freeze({ code = "bahasa_inggris", label = "Bahasa Inggris" }),
+		table.freeze({
+			code = "bahasa_jawa",
+			label = "Bahasa Jawa",
+			note = "Muatan Lokal DIY/Bantul",
+		}),
+		table.freeze({ code = "pai", label = "PAI", note = "Pendidikan Agama Islam" }),
+		table.freeze({ code = "sbdp", label = "SBdP / Seni Budaya" }),
+		table.freeze({ code = "pjok", label = "PJOK / Penjas" }),
 	}) :: { SubjectDef },
 
 	QUICK_MODE = table.freeze({
@@ -357,51 +365,51 @@ local Config = {
 	}) :: Types.PlayerPreferences,
 
 	ACHIEVEMENTS = table.freeze({
-		{
+		table.freeze({
 			id = "first_exam",
 			title = "Ujian Pertama",
 			description = "Menyelesaikan simulasi ujian pertama di SD Negeri Cimpon.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "perfect_score",
 			title = "Nilai Sempurna",
 			description = "Meraih skor 100 pada sebuah paket ujian.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_1_master",
 			title = "Juara Kelas 1",
 			description = "Meraih skor minimal 80 pada ujian Kelas 1.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_2_master",
 			title = "Juara Kelas 2",
 			description = "Meraih skor minimal 80 pada ujian Kelas 2.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_3_master",
 			title = "Juara Kelas 3",
 			description = "Meraih skor minimal 80 pada ujian Kelas 3.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_4_master",
 			title = "Juara Kelas 4",
 			description = "Meraih skor minimal 80 pada ujian Kelas 4.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_5_master",
 			title = "Juara Kelas 5",
 			description = "Meraih skor minimal 80 pada ujian Kelas 5.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "grade_6_master",
 			title = "Juara Kelas 6",
 			description = "Meraih skor minimal 80 pada ujian Kelas 6.",
-		},
-		{
+		}),
+		table.freeze({
 			id = "aspd_fighter",
 			title = "Pejuang ASPD",
 			description = "Menyelesaikan Try Out / TKA / TKAD (ASPD) Kelas 6.",
-		},
+		}),
 	}) :: { Types.AchievementDef },
 
 	-- Explicitly keep cross-server APIs and live Robux disabled in Batch v4.

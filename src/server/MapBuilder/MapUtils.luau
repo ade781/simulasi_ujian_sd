@@ -99,7 +99,8 @@ function MapUtils.makeBoxM(
 	color: Color3,
 	material: Enum.Material,
 	canCollide: boolean?,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local sx = math.max(0.05, math.abs(x2 - x1) * STUDS)
 	local sz = math.max(0.05, math.abs(z2 - z1) * STUDS)
@@ -115,7 +116,8 @@ function MapUtils.makeBoxM(
 		color,
 		material,
 		canCollide,
-		transparency
+		transparency,
+		castShadow
 	)
 end
 

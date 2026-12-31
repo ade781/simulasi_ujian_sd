@@ -1288,15 +1288,18 @@ local function buildSettingsPanel(parent: Frame): Frame
 	knob.Parent = trackHit
 	sliderKnobFrame = knob
 
-	trackHit.InputBegan:Connect(function(input: InputObject)
-		if
-			input.UserInputType == Enum.UserInputType.MouseButton1
-			or input.UserInputType == Enum.UserInputType.Touch
-		then
-			isDraggingSlider = true
-			updateSliderFromInputPosition(input.Position.X)
-		end
-	end)
+	table.insert(
+		connections,
+		trackHit.InputBegan:Connect(function(input: InputObject)
+			if
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			then
+				isDraggingSlider = true
+				updateSliderFromInputPosition(input.Position.X)
+			end
+		end)
+	)
 
 	table.insert(
 		connections,

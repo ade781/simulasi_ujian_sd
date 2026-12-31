@@ -25,11 +25,11 @@ local FRONT_Z2 = LOT_Z2
 local BACK_Z1 = LOT_Z1
 local BACK_Z2 = FRONT_Z1
 
--- Post-fix Gang Masjid diagonal east edge: (63.4, 95.5) south -> (66.65, 55.0) north
+-- Post-fix Gang Masjid diagonal east edge: (63.4, 95.5) south -> (66.50, 55.0) north
 local GANG_Z_SOUTH = 95.5
 local GANG_Z_NORTH = 55.0
 local GANG_EAST_SOUTH = 63.4
-local GANG_EAST_NORTH = 66.65
+local GANG_EAST_NORTH = 66.50
 -- Centerline offset east of gang_masjid east edge (0.60 m => >= 0.54 m outer post clearance)
 local GANG_FENCE_OFFSET = 0.60
 
@@ -159,6 +159,8 @@ local function buildFenceSegment(
 			0.06,
 			frame,
 			Enum.Material.Metal,
+			false,
+			nil,
 			false
 		)
 	else
@@ -173,6 +175,8 @@ local function buildFenceSegment(
 			0.06,
 			frame,
 			Enum.Material.Metal,
+			false,
+			nil,
 			false
 		)
 	end
@@ -246,6 +250,8 @@ local function buildDiagonalFenceSegment(
 		railCf,
 		frame,
 		Enum.Material.Metal,
+		false,
+		nil,
 		false
 	)
 end
@@ -296,6 +302,8 @@ local function buildProjectFence(parent: Instance)
 		leftCf * CFrame.new(0, (FENCE_H * 0.25) * STUDS, 0),
 		frame,
 		Enum.Material.Metal,
+		false,
+		nil,
 		false
 	)
 
@@ -320,6 +328,8 @@ local function buildProjectFence(parent: Instance)
 		rightCf * CFrame.new(0, (FENCE_H * 0.25) * STUDS, 0),
 		frame,
 		Enum.Material.Metal,
+		false,
+		nil,
 		false
 	)
 end
@@ -462,6 +472,8 @@ local function buildFrontFoundation(parent: Instance): { number }
 					rodH,
 					rebarColor,
 					Enum.Material.Metal,
+					false,
+					nil,
 					false
 				)
 			end
@@ -486,6 +498,8 @@ local function buildFrontFoundation(parent: Instance): { number }
 			0.75,
 			woodColor,
 			Enum.Material.WoodPlanks,
+			false,
+			nil,
 			false
 		)
 		MapUtils.makeBoxM(
@@ -499,6 +513,8 @@ local function buildFrontFoundation(parent: Instance): { number }
 			0.75,
 			woodColor,
 			Enum.Material.WoodPlanks,
+			false,
+			nil,
 			false
 		)
 		MapUtils.makeBoxM(
@@ -512,6 +528,8 @@ local function buildFrontFoundation(parent: Instance): { number }
 			0.75,
 			woodColor,
 			Enum.Material.WoodPlanks,
+			false,
+			nil,
 			false
 		)
 		MapUtils.makeBoxM(
@@ -525,6 +543,8 @@ local function buildFrontFoundation(parent: Instance): { number }
 			0.75,
 			woodColor,
 			Enum.Material.WoodPlanks,
+			false,
+			nil,
 			false
 		)
 	end
@@ -565,7 +585,9 @@ local function buildBatterBoardOutline(
 			stakeH,
 			wood,
 			Enum.Material.Wood,
-			true
+			true,
+			nil,
+			false
 		)
 		-- Cross-board (patok galian)
 		MapUtils.makeBoxM(
@@ -579,6 +601,8 @@ local function buildBatterBoardOutline(
 			0.10,
 			wood,
 			Enum.Material.WoodPlanks,
+			false,
+			nil,
 			false
 		)
 	end
@@ -595,6 +619,8 @@ local function buildBatterBoardOutline(
 		0.03,
 		stringColor,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeBoxM(
@@ -608,6 +634,8 @@ local function buildBatterBoardOutline(
 		0.03,
 		stringColor,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeBoxM(
@@ -621,6 +649,8 @@ local function buildBatterBoardOutline(
 		0.03,
 		stringColor,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeBoxM(
@@ -634,6 +664,8 @@ local function buildBatterBoardOutline(
 		0.03,
 		stringColor,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 end
@@ -691,6 +723,8 @@ local function buildBackyardPrep(parent: Instance)
 		0.08,
 		SchoolPalette.Surroundings.BlueTarp,
 		Enum.Material.Fabric,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeBoxM(
@@ -704,6 +738,8 @@ local function buildBackyardPrep(parent: Instance)
 		0.48,
 		SchoolPalette.Surroundings.BlueTarp,
 		Enum.Material.Fabric,
+		false,
+		nil,
 		false
 	)
 

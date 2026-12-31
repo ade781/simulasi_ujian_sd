@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
+local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
 
 local MinimapUI = {}
 
@@ -382,6 +383,10 @@ local function updateDramaMarker(payload: any)
 	dramaDot.Visible = true
 end
 
+function MinimapUI.setDramaMarker(payload: any): ()
+	updateDramaMarker(payload)
+end
+
 function MinimapUI.setWeatherBadge(label: string, isRaining: boolean?)
 	weatherText = if label ~= "" then label else "Cerah"
 	weatherIsRaining = isRaining == true
@@ -605,18 +610,42 @@ function MinimapUI.init(remotes: any?)
 		updatePlayerDot()
 	end)
 
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
 	local dramaRemote: any = if type(remotes) == "table"
 		then remotes.VillageDramaUpdated
 		else nil
-	if dramaRemote == nil then
+	if dramaRemote == nil and remotesFolder ~= nil then
 		-- Fallback when init() is called without remotes (after Remotes.waitForAll).
-		local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
-		if remotesFolder then
-			dramaRemote = remotesFolder:FindFirstChild("VillageDramaUpdated")
-		end
+		dramaRemote = remotesFolder:FindFirstChild("VillageDramaUpdated")
 	end
+	local receivedDramaPush = false
 	if dramaRemote and dramaRemote:IsA("RemoteEvent") then
-		dramaConn = dramaRemote.OnClientEvent:Connect(updateDramaMarker)
+		dramaConn = dramaRemote.OnClientEvent:Connect(function(payload: any)
+			receivedDramaPush = true
+			updateDramaMarker(payload)
+		end)
+	end
+
+	local getDramaRemote: any = if type(remotes) == "table"
+		then remotes.GetVillageDrama
+		else nil
+	if getDramaRemote == nil and remotesFolder ~= nil then
+		getDramaRemote = remotesFolder:FindFirstChild("GetVillageDrama")
+	end
+	if getDramaRemote and getDramaRemote:IsA("RemoteFunction") then
+		task.spawn(function()
+			local ok, res = RemoteInvokeHelper.invokeWithTimeout(getDramaRemote, 8)
+			if
+				gui.Parent ~= nil
+				and not receivedDramaPush
+				and ok
+				and type(res) == "table"
+				and res.ok == true
+				and type(res.event) == "table"
+			then
+				updateDramaMarker(res.event)
+			end
+		end)
 	end
 
 	gui.Destroying:Connect(function()

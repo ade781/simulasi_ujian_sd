@@ -35,10 +35,11 @@ type NpcMemoryData = {
 	birthdayClaimedCycle: number,
 	favoriteGiftId: string?,
 	isBirthdayToday: boolean,
+	birthdayClaimedToday: boolean,
 }
 
 local GUI_NAME = "NpcMemoryGui"
-local DISPLAY_ORDER = 26
+local DISPLAY_ORDER = 29
 local MIN_TOUCH = 44
 local HEADER_HEIGHT = 56
 local INVOKE_TIMEOUT = 10
@@ -282,6 +283,7 @@ local function parseMemory(raw: any): NpcMemoryData?
 		birthdayClaimedCycle = birthdayClaimedCycle,
 		favoriteGiftId = favoriteGiftId,
 		isBirthdayToday = raw.isBirthdayToday == true,
+		birthdayClaimedToday = raw.birthdayClaimedToday == true,
 	}
 end
 
@@ -297,6 +299,7 @@ local function makeFallbackMemory(): NpcMemoryData
 		birthdayClaimedCycle = 0,
 		favoriteGiftId = nil,
 		isBirthdayToday = false,
+		birthdayClaimedToday = false,
 	}
 end
 
@@ -689,7 +692,7 @@ local function renderFocusedNpc(container: Frame, npcId: string): ()
 		bdayText.AutomaticSize = Enum.AutomaticSize.Y
 		bdayText.TextWrapped = true
 
-		local claimed = claimedInSession[npcId] == true
+		local claimed = claimedInSession[npcId] == true or memory.birthdayClaimedToday == true
 		local claimBtn = createButton(bdayCard, {
 			name = "ClaimBirthdayBtn",
 			size = UDim2.new(1, 0, 0, MIN_TOUCH),

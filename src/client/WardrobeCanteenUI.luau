@@ -630,7 +630,7 @@ local function buildGui(): ScreenGui
 
 	local panelConstraint = Instance.new("UISizeConstraint")
 	panelConstraint.MaxSize = Vector2.new(620, 560)
-	panelConstraint.MinSize = Vector2.new(300, 340)
+	panelConstraint.MinSize = Vector2.new(300, 290)
 	panelConstraint.Parent = panel
 
 	-- Header

@@ -934,15 +934,16 @@ function TournamentUI.init(remotes: any, opts: any?): ()
 	-- Header
 	local header = Instance.new("Frame")
 	header.Name = "Header"
-	header.Size = UDim2.fromScale(1, 0.105)
+	header.Size = UDim2.new(1, 0, 0, 56)
 	header.BackgroundColor3 = Colors.PrimaryTeal
 	header.BorderSizePixel = 0
 	header.Parent = modal
 	addGradient(header, Colors.PrimaryTeal, Colors.PrimaryIndigoDark, 0)
 
 	local headerTitle = Instance.new("TextLabel")
-	headerTitle.Position = UDim2.fromScale(0.04, 0)
-	headerTitle.Size = UDim2.fromScale(0.72, 1)
+	headerTitle.Position = UDim2.fromOffset(14, 0)
+	headerTitle.Size = UDim2.new(1, -112, 1, 0)
+	headerTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	headerTitle.BackgroundTransparency = 1
 	headerTitle.Text = "Turnamen & Ranking"
 	headerTitle.TextColor3 = Colors.White
@@ -954,8 +955,8 @@ function TournamentUI.init(remotes: any, opts: any?): ()
 	local closeBtn = Instance.new("TextButton")
 	closeBtn.Name = "CloseButton"
 	closeBtn.AnchorPoint = Vector2.new(1, 0.5)
-	closeBtn.Position = UDim2.fromScale(0.97, 0.5)
-	closeBtn.Size = UDim2.fromScale(0.18, 0.68)
+	closeBtn.Position = UDim2.new(1, -10, 0.5, 0)
+	closeBtn.Size = UDim2.fromOffset(78, 44)
 	closeBtn.BackgroundColor3 = Colors.White
 	closeBtn.BorderSizePixel = 0
 	closeBtn.Text = "Tutup"
@@ -970,8 +971,8 @@ function TournamentUI.init(remotes: any, opts: any?): ()
 
 	local body = Instance.new("Frame")
 	body.Name = "Body"
-	body.Position = UDim2.fromScale(0, 0.105)
-	body.Size = UDim2.fromScale(1, 0.895)
+	body.Position = UDim2.fromOffset(0, 56)
+	body.Size = UDim2.new(1, 0, 1, -56)
 	body.BackgroundTransparency = 1
 	body.Parent = modal
 	addPadding(body, 10, 14, 10, 14)

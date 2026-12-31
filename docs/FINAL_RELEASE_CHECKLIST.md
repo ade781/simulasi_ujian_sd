@@ -481,3 +481,57 @@ Setelah `rojo serve` tersambung, `MapBuilder.buildAll(true)` selesai, dan Playte
 - [ ] **Drama Warga (`VillageDramaService`)**: uji salah satu dari **6** skenario kooperatif di luar area WIP Toko Mbak Sati (`<= 6` prop, target **10** aksi bersama), verifikasi event `VillageDramaUpdated`, lencana `pahlawan_dusun`, dan gelar `penjaga_dusun_pro`.
 - [ ] **Surat Aman (`VillageMailService`)**: pastikan hanya **6** preset aman yang tersedia (**0** `TextBox` free-text), uji kirim & klaim hadiah surat, serta verifikasi lencana `pengirim_surat`.
 - [ ] **26 Misi Rahasia & Regresi**: verifikasi misi anti-spoiler (`7/12` `clue_inspect`), lencana **`master_rahasia_26`**, gelar `detektif_legenda_cimpon`, **+5** alias SFX v7, **100** remotes (`83` RF + `17` RE), `Toko Mbak Sati` tetap **`UNDER CONSTRUCTION`**, **0** Robux live, **0** `MemoryStoreService`/`MessagingService`, dan Output Studio bebas error merah.
+
+---
+
+## 13. Audit Total & Hardening Akhir v1–v7 (Wave 3)
+
+Bagian ini menutup rangkaian audit total **v1–v7** dan hardening akhir pada **Wave 3**.
+
+### 13.1 Cakupan Perbaikan Kritis & Tinggi
+
+- **DataStore & Konsistensi Sesi:**
+  - Perbaikan dirty-cache DataStore agar perubahan state yang gagal tersimpan tidak hilang atau tertimpa snapshot lama.
+  - Reset closure pada perpindahan sesi/pemain serta reward gating fail-closed agar hadiah tidak bisa diklaim ganda atau saat state belum valid.
+- **Keamanan & Sinkronisasi Server Sosial:**
+  - `JoinVillageDrama`: validasi jarak (proximity) fail-closed sebelum menerima aksi peserta drama warga.
+  - Sinkronisasi `DialogService` → `NpcMemoryService` sehingga interaksi dialog langsung tercatat pada memori & afinitas NPC.
+  - `recordAffinityTalk` dan `recordCookGift` telah terhubung penuh sehingga seluruh **`26/26`** misi rahasia/pencapaian dapat dicapai (*reachable*).
+- **Konten NPC & Integritas Konfigurasi:**
+  - Remap `favoriteGiftId` untuk **`18/54`** NPC agar seluruh referensi hadiah sesuai dengan katalog item aktif.
+  - `Config.luau`: **`21`** *inner freeze* (`table.freeze`) diterapkan untuk mencegah mutasi runtime pada tabel konfigurasi bersarang.
+- **Properti Map, Rendering & Repositori:**
+  - Perbaikan elevasi `ExpansionConstructionProps` agar properti konstruksi menapak benar di permukaan tanah.
+  - `CastShadow = false` diterapkan pada **5** modul `MapBuilder` untuk efisiensi rendering.
+  - `.gitignore`: penambahan pola `assets/store_listing/raw_references/` agar berkas referensi mentah tidak ikut ter-commit.
+- **UI, Aksesibilitas & Tata Letak Layar Sempit:**
+  - `NpcMemoryUI`: penyesuaian `DisplayOrder = 29` dan pelacakan status `birthdayClaimedToday`.
+  - `QuickActionBar` / HUD `V5`: tinggi/ukuran kontrol distandarkan ke **`52px`**.
+  - `DuelUI` & `TournamentUI`: tombol tutup diperbesar ke **`78×44`** untuk kenyamanan sentuh.
+  - Batas tinggi minimum modal **`MinSize.Y <= 290`** untuk mencegah terpotong di layar pendek.
+  - Mutual exclusion **`closeCompetingModals()`** diterapkan agar panel/modal yang saling bersaing tidak menumpuk bersamaan.
+
+### 13.2 Referensi Laporan & Suite Stress Test
+
+- **Laporan Audit Akhir:** `docs/audit_batch_v7_final.md`.
+- **Suite Stress Test Terpadu:** `tools/stress_test_all_v7.js` — mengeksekusi total **20/20** gerbang validasi Node.js.
+- [ ] Jalankan suite stress test penuh dan pastikan **20/20** gerbang Node.js lulus:
+  ```bash
+  node tools/stress_test_all_v7.js
+  ```
+
+### 13.3 Gate Wajib Linux VPS / CI & Playtest Studio
+
+> [!NOTE]
+> `stylua`, `selene`, `rojo build`, dan **Python 3.7+** belum tersedia di host Windows ini, sehingga seluruh gerbang CLI tersebut tetap wajib lulus di **VPS Linux / CI** sebelum rilis final (lihat perintah lengkap pada Bagian 10.2).
+
+- [ ] **CLI Lint, Build & Validator Python (VPS Linux / CI):** jalankan dan pastikan exit code `0`:
+  ```bash
+  stylua --check src
+  selene src
+  rojo build
+  # jalankan seluruh skrip validate_*.py dan check_*.py dengan Python 3.7+
+  ```
+- [ ] **Cek Visual `Cone_W_*` & WIP Toko Mbak Sati (Studio):** inspeksi elevasi & bayangan kerucut/properti `Cone_W_*` (`ExpansionConstructionProps` / 5 modul `MapBuilder` `CastShadow = false`) serta pastikan area **`Toko Mbak Sati`** tetap **`UNDER CONSTRUCTION`**.
+- [ ] **Uji Layar `360px` & Mutual Exclusion Modal:** uji pada viewport sempit **`360px`** (`QuickActionBar`/`V5` `52px`, tombol tutup `DuelUI`/`TournamentUI` `78×44`, `MinSize.Y <= 290`, dan `closeCompetingModals()` menutup panel kompetitor tanpa tumpang tindih).
+- [ ] **Uji Rejoin Ulang Tahun NPC (`birthdayClaimedToday`):** klaim hadiah ulang tahun NPC lewat `NpcMemoryUI` (`DisplayOrder = 29`), lakukan rejoin, dan pastikan hadiah tidak dapat diklaim dua kali pada hari yang sama.

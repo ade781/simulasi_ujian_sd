@@ -245,7 +245,8 @@ local function makeWedge(
 	cframe: CFrame,
 	color: Color3,
 	material: Enum.Material,
-	canCollide: boolean
+	canCollide: boolean,
+	castShadow: boolean?
 ): WedgePart
 	local w = Instance.new("WedgePart")
 	w.Name = name
@@ -257,6 +258,7 @@ local function makeWedge(
 	w.Material = material
 	w.TopSurface = Enum.SurfaceType.Smooth
 	w.BottomSurface = Enum.SurfaceType.Smooth
+	w.CastShadow = if castShadow ~= nil then castShadow else true
 	w.Parent = parent
 	return w
 end
@@ -270,7 +272,8 @@ local function makeCylinder(
 	color: Color3,
 	material: Enum.Material,
 	canCollide: boolean,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -284,6 +287,7 @@ local function makeCylinder(
 	p.Transparency = transparency or 0
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CastShadow = if castShadow ~= nil then castShadow else true
 	p.Parent = parent
 	return p
 end
@@ -296,7 +300,8 @@ local function makeBall(
 	color: Color3,
 	material: Enum.Material,
 	canCollide: boolean,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -310,6 +315,7 @@ local function makeBall(
 	p.Transparency = transparency or 0
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CastShadow = if castShadow ~= nil then castShadow else true
 	p.Parent = parent
 	return p
 end
@@ -332,6 +338,8 @@ local function makeSimpleWindow(
 		cframe,
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -342,7 +350,8 @@ local function makeSimpleWindow(
 		SchoolPalette.Exterior.WindowGlass,
 		SchoolPalette.Materials.Glass,
 		false,
-		0.4
+		0.4,
+		false
 	)
 	MapUtils.makePart(
 		parent,
@@ -351,6 +360,8 @@ local function makeSimpleWindow(
 		cframe,
 		SchoolPalette.Exterior.WoodFrame,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 end
@@ -584,6 +595,8 @@ local function makeCableSpan(
 			CFrame.lookAt(mid, nextPt),
 			PALETTE_EXTRA.PowerCable,
 			Enum.Material.Metal,
+			false,
+			nil,
 			false
 		)
 		prev = nextPt
@@ -614,6 +627,8 @@ local function makePottedPlant(
 		CFrame.new(xM * STUDS, (baseYM + potH / 2) * STUDS, zM * STUDS),
 		potColor,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 	local foliageY = baseYM + potH + 0.14 * scale
@@ -624,6 +639,8 @@ local function makePottedPlant(
 		CFrame.new(xM * STUDS, foliageY * STUDS, zM * STUDS),
 		SchoolPalette.Courtyard.TreeFoliage,
 		SchoolPalette.Materials.Grass,
+		false,
+		nil,
 		false
 	)
 	if flowerColor then
@@ -642,6 +659,8 @@ local function makePottedPlant(
 				),
 				flowerColor,
 				Enum.Material.SmoothPlastic,
+				false,
+				nil,
 				false
 			)
 		end
@@ -668,6 +687,8 @@ local function makeBougainvilleaShrub(
 		CFrame.new(xM * STUDS, (baseYM + 0.17 * scale) * STUDS, zM * STUDS),
 		PALETTE_EXTRA.PotTerracotta,
 		SchoolPalette.Materials.Plinth,
+		false,
+		nil,
 		false
 	)
 	for i, lo in ipairs({
@@ -685,6 +706,8 @@ local function makeBougainvilleaShrub(
 			),
 			lo.col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -705,6 +728,8 @@ local function makeBougainvilleaShrub(
 			),
 			SchoolPalette.Surroundings.BougainvilleaPink,
 			Enum.Material.SmoothPlastic,
+			false,
+			nil,
 			false
 		)
 	end
@@ -935,6 +960,8 @@ local function makeClothesline(
 			CFrame.new(pt.X * STUDS, (baseYM + h / 2) * STUDS, pt.Z * STUDS),
 			SchoolPalette.Surroundings.BambooFence,
 			SchoolPalette.Materials.Wood,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1011,6 +1038,8 @@ local function makeBananaCluster(
 			stemCf,
 			PALETTE_EXTRA.BananaStem,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 
@@ -1038,6 +1067,8 @@ local function makeBananaCluster(
 				CFrame.lookAt(innerMid, innerEnd),
 				leafCol,
 				SchoolPalette.Materials.Grass,
+				false,
+				nil,
 				false
 			)
 			local droopPitch = -0.56
@@ -1052,6 +1083,8 @@ local function makeBananaCluster(
 				CFrame.lookAt(outerMid, outerEnd),
 				SchoolPalette.Surroundings.BananaLeafGreen,
 				SchoolPalette.Materials.Grass,
+				false,
+				nil,
 				false
 			)
 		end
@@ -1079,7 +1112,9 @@ local function makeOrnamentalPalm(
 		CFrame.new(xM * STUDS, (baseYM + 0.09) * STUDS, zM * STUDS),
 		SchoolPalette.Exterior.StairConcreteRiser,
 		SchoolPalette.Materials.Plinth,
-		true
+		true,
+		nil,
+		false
 	)
 
 	local trunkH = heightM - 0.65
@@ -1106,6 +1141,8 @@ local function makeOrnamentalPalm(
 			CFrame.new(xM * STUDS, (yBase + segH) * STUDS, zM * STUDS),
 			PALETTE_EXTRA.PalmRingDark,
 			SchoolPalette.Materials.Wood,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1118,6 +1155,8 @@ local function makeOrnamentalPalm(
 		CFrame.new(xM * STUDS, (baseYM + trunkH + 0.325) * STUDS, zM * STUDS),
 		PALETTE_EXTRA.PalmCrownGreen,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 
@@ -1143,6 +1182,8 @@ local function makeOrnamentalPalm(
 			CFrame.lookAt(innerMid, innerEnd),
 			col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 
@@ -1157,6 +1198,8 @@ local function makeOrnamentalPalm(
 			CFrame.lookAt(outerMid, outerEnd),
 			SchoolPalette.Surroundings.CoconutFrond,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1213,6 +1256,8 @@ local function makeShadeTree(
 			CFrame.new(pos),
 			b.col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1239,7 +1284,9 @@ local function makeGlodokanTree(
 		CFrame.new(xM * STUDS, (baseYM + 0.09) * STUDS, zM * STUDS),
 		SchoolPalette.Exterior.StairConcreteRiser,
 		SchoolPalette.Materials.Plinth,
-		true
+		true,
+		nil,
+		false
 	)
 	makeCylinder(
 		tree,
@@ -1249,6 +1296,8 @@ local function makeGlodokanTree(
 		CFrame.new(xM * STUDS, (baseYM + 0.105) * STUDS, zM * STUDS),
 		PALETTE_EXTRA.BundEarth,
 		SchoolPalette.Materials.Earth,
+		false,
+		nil,
 		false
 	)
 
@@ -1285,6 +1334,7 @@ local function makeGlodokanTree(
 		core.CFrame = CFrame.new(xM * STUDS, cy, zM * STUDS)
 		core.Anchored = true
 		core.CanCollide = false
+		core.CastShadow = false
 		core.Color = tier.col
 		core.Material = SchoolPalette.Materials.Grass
 		core.Parent = tree
@@ -1310,6 +1360,7 @@ local function makeGlodokanTree(
 				* CFrame.Angles(0, -yaw, math.rad(14))
 			spray.Anchored = true
 			spray.CanCollide = false
+			spray.CastShadow = false
 			spray.Color = sprayCol
 			spray.Material = SchoolPalette.Materials.Grass
 			spray.Parent = tree
@@ -1373,6 +1424,8 @@ local function makeCoconutPalm(
 			CFrame.new(curPos + offset),
 			PALETTE_EXTRA.CoconutColor,
 			Enum.Material.SmoothPlastic,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1398,6 +1451,8 @@ local function makeCoconutPalm(
 			CFrame.lookAt(innerMid, innerEnd),
 			col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 
@@ -1412,6 +1467,8 @@ local function makeCoconutPalm(
 			CFrame.lookAt(outerMid, outerEnd),
 			SchoolPalette.Surroundings.CoconutFrond,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1446,6 +1503,8 @@ local function makeBushCluster(
 			),
 			b.col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -1665,6 +1724,8 @@ local function buildUtilityPole(
 				CFrame.new(poleX * STUDS, (baseYM + bandOffset) * STUDS, poleZ * STUDS),
 				PALETTE_EXTRA.PoleBandWhite,
 				Enum.Material.SmoothPlastic,
+				false,
+				nil,
 				false
 			)
 		end
@@ -1694,6 +1755,8 @@ local function buildUtilityPole(
 				CFrame.new((poleX + ox) * STUDS, (topY + 0.10) * STUDS, poleZ * STUDS),
 				PALETTE_EXTRA.InsulatorWhite,
 				Enum.Material.SmoothPlastic,
+				false,
+				nil,
 				false
 			)
 		end
@@ -2950,6 +3013,8 @@ local function buildLahanKosongSelatan(
 			CFrame.new(cl.x * STUDS, (GROUND_Y + 0.14) * STUDS, cl.z * STUDS),
 			SchoolPalette.Surroundings.DryStraw,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -2978,6 +3043,8 @@ local function buildLahanKosongSelatan(
 			CFrame.new(sh.x * STUDS, (GROUND_Y + sh.d * 0.30) * STUDS, sh.z * STUDS),
 			sh.col,
 			SchoolPalette.Materials.Grass,
+			false,
+			nil,
 			false
 		)
 	end
@@ -3200,6 +3267,8 @@ local function buildKanopiGalvalumHouse(
 		CFrame.new((fenceX + 2.95) * STUDS, (baseY + 0.33) * STUDS, (z1 + 5.6) * STUDS),
 		PALETTE_EXTRA.BucketYellow,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 
@@ -3343,6 +3412,8 @@ local function buildBalusterHouse(
 				CFrame.new(fenceX * STUDS, (baseY + 0.79) * STUDS, balZ * STUDS),
 				SchoolPalette.Surroundings.TerracottaBaluster,
 				SchoolPalette.Materials.Plinth,
+				false,
+				nil,
 				false
 			)
 			makeBall(
@@ -3352,6 +3423,8 @@ local function buildBalusterHouse(
 				CFrame.new(fenceX * STUDS, (baseY + 0.74) * STUDS, balZ * STUDS),
 				SchoolPalette.Surroundings.TerracottaBaluster,
 				SchoolPalette.Materials.Plinth,
+				false,
+				nil,
 				false
 			)
 		end
@@ -3802,6 +3875,7 @@ local function buildMaroonDoorShopHouse(
 			vCf,
 			PALETTE_EXTRA.VentDark,
 			Enum.Material.SmoothPlastic,
+			false,
 			false
 		)
 	end
@@ -4018,6 +4092,8 @@ local function buildSuroGarage(
 			),
 			PALETTE_EXTRA.TireDark,
 			Enum.Material.Plastic,
+			false,
+			nil,
 			false
 		)
 	end
@@ -4214,6 +4290,8 @@ local function buildBengkelLasElektronik(
 			CFrame.new((shopX1 - 0.35) * STUDS, (padY + gc.h / 2) * STUDS, gc.z * STUDS),
 			gc.col,
 			Enum.Material.Metal,
+			false,
+			nil,
 			false
 		)
 	end
@@ -5046,6 +5124,8 @@ local function buildVegetation(parent: Folder, bounds: LayoutBounds): ()
 				CFrame.new(sx * STUDS, 0.32 * STUDS, (sz + k * 0.40) * STUDS),
 				if k == 0 then SchoolPalette.Courtyard.TreeFoliage else PALETTE_EXTRA.FoliageLight,
 				SchoolPalette.Materials.Grass,
+				false,
+				nil,
 				false
 			)
 		end
@@ -5056,6 +5136,8 @@ local function buildVegetation(parent: Folder, bounds: LayoutBounds): ()
 			CFrame.new((sx - 0.05) * STUDS, 0.50 * STUDS, sz * STUDS),
 			bedFlowers[i],
 			Enum.Material.SmoothPlastic,
+			false,
+			nil,
 			false
 		)
 	end

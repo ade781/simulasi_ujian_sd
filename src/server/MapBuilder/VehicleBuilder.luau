@@ -84,7 +84,8 @@ local function makeRigPart(
 	cframe: CFrame,
 	color: Color3,
 	material: Enum.Material,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -98,6 +99,7 @@ local function makeRigPart(
 	p.CanCollide = false
 	p.Massless = true
 	p.Anchored = false
+	p.CastShadow = if castShadow ~= nil then castShadow else false
 	p.Parent = model
 	weldTo(chassis, p)
 	return p
@@ -111,9 +113,11 @@ local function makeRigCylinder(
 	cframe: CFrame,
 	color: Color3,
 	material: Enum.Material,
-	transparency: number?
+	transparency: number?,
+	castShadow: boolean?
 ): Part
-	local p = makeRigPart(model, chassis, name, size, cframe, color, material, transparency)
+	local p =
+		makeRigPart(model, chassis, name, size, cframe, color, material, transparency, castShadow)
 	p.Shape = Enum.PartType.Cylinder
 	return p
 end
@@ -292,7 +296,9 @@ local function buildWheelAssembly(
 		Vector3.new(tireW * STUDS, wheelR * 2 * STUDS, wheelR * 2 * STUDS),
 		wheelCF,
 		TIRE_COLOR,
-		Enum.Material.Plastic
+		Enum.Material.Plastic,
+		nil,
+		true
 	)
 
 	if whiteWall then
@@ -601,7 +607,9 @@ local function buildMotorbike(parent: Instance, spec: MotorSpec): Model
 		Vector3.new(bodyW * STUDS, 0.30 * STUDS, bodyLen * STUDS),
 		localCF(origin, 0, 0.52, rearZ - 0.20),
 		spec.primary,
-		Enum.Material.SmoothPlastic
+		Enum.Material.SmoothPlastic,
+		nil,
+		true
 	)
 	for _, side in ipairs({ -1, 1 }) do
 		local tag = if side < 0 then "L" else "R"
@@ -653,7 +661,9 @@ local function buildMotorbike(parent: Instance, spec: MotorSpec): Model
 		Vector3.new(shieldW * STUDS, 0.58 * STUDS, 0.24 * STUDS),
 		localCF(origin, 0, 0.58, shieldZ) * CFrame.Angles(math.rad(14), 0, 0),
 		spec.primary,
-		Enum.Material.SmoothPlastic
+		Enum.Material.SmoothPlastic,
+		nil,
+		true
 	)
 	if isBebek then
 		for _, side in ipairs({ -1, 1 }) do
@@ -724,7 +734,9 @@ local function buildMotorbike(parent: Instance, spec: MotorSpec): Model
 		Vector3.new(seatW * STUDS, 0.10 * STUDS, seatLen * STUDS),
 		localCF(origin, 0, 0.70, rearZ - 0.24),
 		spec.seatColor,
-		Enum.Material.SmoothPlastic
+		Enum.Material.SmoothPlastic,
+		nil,
+		true
 	)
 	if isMaxi then
 		makeRigPart(

@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
 local SchoolPalette = require(Shared:WaitForChild("SchoolPalette"))
 local Types = require(Shared:WaitForChild("Types"))
 local RemoteInvokeHelper = require(script.Parent:WaitForChild("RemoteInvokeHelper"))
@@ -108,6 +109,37 @@ local TIER_DISPLAY: { [string]: { label: string, color: Color3 } } = table.freez
 	}),
 })
 local BIRTHDAY_PINK = v7Color("BirthdayPink", Color3.fromRGB(236, 72, 153))
+
+local GIFT_NAME_BY_ID: { [string]: string } = {}
+
+local function registerGiftNames(source: { any }): ()
+	for _, item in ipairs(source) do
+		if type(item) == "table" and type(item.id) == "string" and type(item.name) == "string" then
+			GIFT_NAME_BY_ID[item.id] = item.name
+		end
+	end
+end
+
+registerGiftNames(Config.FARM_CONFIG.crops)
+registerGiftNames(Config.KITCHEN_CONFIG.recipes)
+registerGiftNames(Config.FISHING_CONFIG.species)
+
+local function formatGiftName(giftId: string): string
+	local mapped = GIFT_NAME_BY_ID[giftId]
+	if mapped ~= nil then
+		return mapped
+	end
+	local words: { string } = {}
+	for part in string.gmatch(giftId, "[^_]+") do
+		local first = string.upper(string.sub(part, 1, 1))
+		local rest = string.sub(part, 2)
+		table.insert(words, first .. rest)
+	end
+	if #words == 0 then
+		return giftId
+	end
+	return table.concat(words, " ")
+end
 
 local SecretColors = table.freeze({
 	Gold = v5Color("SecretGold", Color3.fromRGB(250, 204, 21)),
@@ -348,7 +380,7 @@ local function renderMemoryMeta(meta: MemoryMetaPayload?): ()
 	end
 	if type(meta.favoriteGiftId) == "string" and meta.favoriteGiftId ~= "" then
 		count += 1
-		local giftLabel = string.gsub(meta.favoriteGiftId, "_", " ")
+		local giftLabel = formatGiftName(meta.favoriteGiftId)
 		makeMetaChip(
 			row,
 			"FavoriteGiftChip",

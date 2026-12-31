@@ -158,7 +158,9 @@ local function buildFlagpole(parent: Instance, fpX: number, fpZ: number): Model
 		0.06,
 		SchoolPalette.Courtyard.FlagpoleBaseBlack,
 		SchoolPalette.Materials.Plinth,
-		true
+		true,
+		nil,
+		false
 	)
 
 	makeVerticalCylinderM(
@@ -238,6 +240,8 @@ local function buildFlagpole(parent: Instance, fpX: number, fpZ: number): Model
 			CFrame.new(segCX * STUDS, (flagTopY - flagHalfH / 2) * STUDS, segCZ * STUDS) * rot,
 			SchoolPalette.Courtyard.FlagRed,
 			Enum.Material.Fabric,
+			false,
+			nil,
 			false
 		)
 		MapUtils.makePart(
@@ -247,6 +251,8 @@ local function buildFlagpole(parent: Instance, fpX: number, fpZ: number): Model
 			CFrame.new(segCX * STUDS, (flagTopY - flagHalfH * 1.5) * STUDS, segCZ * STUDS) * rot,
 			SchoolPalette.Courtyard.FlagWhite,
 			Enum.Material.Fabric,
+			false,
+			nil,
 			false
 		)
 		curX = curX + math.cos(ang) * w
@@ -555,7 +561,8 @@ local function buildHandWashingStation(
 		Color3.fromRGB(168, 214, 232),
 		Enum.Material.Glass,
 		false,
-		0.45
+		0.45,
+		false
 	)
 
 	MapUtils.makePart(
@@ -586,6 +593,8 @@ local function buildHandWashingStation(
 			localCF(origin, fx, basinY + 0.18, d / 2 - 0.09),
 			faucetSilver,
 			SchoolPalette.Materials.Silver,
+			false,
+			nil,
 			false
 		)
 		MapUtils.makePart(
@@ -595,6 +604,8 @@ local function buildHandWashingStation(
 			localCF(origin, fx, basinY + 0.25, d / 2 - 0.15),
 			faucetSilver,
 			SchoolPalette.Materials.Silver,
+			false,
+			nil,
 			false
 		)
 	end
@@ -669,6 +680,8 @@ local function buildOctagonalGazebo(
 				0.04,
 				greenTrim,
 				SchoolPalette.Materials.Iron,
+				false,
+				nil,
 				false
 			)
 			MapUtils.makePart(
@@ -695,6 +708,8 @@ local function buildOctagonalGazebo(
 				* CFrame.Angles(0, -edgeAng, 0),
 			green,
 			SchoolPalette.Materials.Iron,
+			false,
+			nil,
 			false
 		)
 
@@ -709,6 +724,8 @@ local function buildOctagonalGazebo(
 				* CFrame.Angles(0, -edgeAng, 0),
 			greenTrim,
 			Enum.Material.SmoothPlastic,
+			false,
+			nil,
 			false
 		)
 	end
@@ -852,7 +869,8 @@ local function buildSouthIrrigationDitch(
 			waterCol,
 			Enum.Material.Glass,
 			false,
-			0.25
+			0.25,
+			false
 		)
 	end
 
@@ -881,7 +899,9 @@ local function buildSouthIrrigationDitch(
 		0.05,
 		capCol,
 		SchoolPalette.Materials.Plinth,
-		true
+		true,
+		nil,
+		false
 	)
 
 	MapUtils.makeBoxM(
@@ -908,7 +928,9 @@ local function buildSouthIrrigationDitch(
 		0.05,
 		capCol,
 		SchoolPalette.Materials.Plinth,
-		true
+		true,
+		nil,
+		false
 	)
 
 	-- Dark culvert mouths under road bridge
@@ -923,6 +945,8 @@ local function buildSouthIrrigationDitch(
 		0.24,
 		SchoolPalette.Exterior.DarkCharcoalPlinth,
 		SchoolPalette.Materials.Plinth,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeBoxM(
@@ -936,6 +960,8 @@ local function buildSouthIrrigationDitch(
 		0.24,
 		SchoolPalette.Exterior.DarkCharcoalPlinth,
 		SchoolPalette.Materials.Plinth,
+		false,
+		nil,
 		false
 	)
 
@@ -969,6 +995,8 @@ local function buildTrafficCone(
 		0.05,
 		baseCol,
 		Enum.Material.Plastic,
+		false,
+		nil,
 		false
 	)
 
@@ -1049,6 +1077,8 @@ local function buildAde7LibraryMonument(parent: Instance, sayapSelatan: MapUtils
 		localCF(origin, 0, boardBottomY + 0.01, 0),
 		goldCol,
 		SchoolPalette.Materials.Iron,
+		false,
+		nil,
 		false
 	)
 
@@ -1105,6 +1135,8 @@ local function buildAde7LibraryMonument(parent: Instance, sayapSelatan: MapUtils
 		localCF(origin, 0, boardBottomY + boardH + 0.055, 0),
 		goldCol,
 		SchoolPalette.Materials.Iron,
+		false,
+		nil,
 		false
 	)
 
@@ -1217,6 +1249,8 @@ local function buildBulletinBoard(parent: Instance, gerbang: MapUtils.ZoneDef): 
 		localCF(origin, 0, 1.89, -0.055),
 		SchoolPalette.Gate.TurquoiseFinial,
 		Enum.Material.SmoothPlastic,
+		false,
+		nil,
 		false
 	)
 
@@ -1312,6 +1346,8 @@ local function buildSchoolBell(parent: Instance, ruangGuru: MapUtils.ZoneDef): M
 			* CFrame.Angles(0, 0, math.rad(-45)),
 		ironColor,
 		SchoolPalette.Materials.Iron,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makePart(
@@ -1321,6 +1357,8 @@ local function buildSchoolBell(parent: Instance, ruangGuru: MapUtils.ZoneDef): M
 		CFrame.new(bellX * STUDS, 2.42 * STUDS, postZ * STUDS),
 		ironColor,
 		SchoolPalette.Materials.Iron,
+		false,
+		nil,
 		false
 	)
 
@@ -1449,6 +1487,8 @@ local function buildBikeParking(parent: Instance, parkiran: MapUtils.ZoneDef): M
 				CFrame.new((bx + off) * STUDS, (baseY + 0.22) * STUDS, rackZ * STUDS),
 				rackColor,
 				SchoolPalette.Materials.Iron,
+				false,
+				nil,
 				false
 			)
 		end
@@ -1509,6 +1549,8 @@ local function buildJunctionSignpost(
 		localCF(origin, 0, 2.58, 0),
 		woodCol,
 		SchoolPalette.Materials.Wood,
+		false,
+		nil,
 		false
 	)
 	MapUtils.makeSign(

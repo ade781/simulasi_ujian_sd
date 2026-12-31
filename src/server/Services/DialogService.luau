@@ -1443,6 +1443,32 @@ local function tryIncrementAffinity(userId: number, npcId: string): (boolean, nu
 		return false, nil, string.format("Tunggu %d detik sebelum menyapa akrab lagi.", remain)
 	end
 
+	local npcMemory = getNpcMemoryService()
+	if npcMemory ~= nil and type(npcMemory.addAffinityBonus) == "function" then
+		-- Reserve cooldown before yielding into persistence to prevent spam double-increments.
+		bucket[npcId] = now
+		local ok, added = pcall(npcMemory.addAffinityBonus, userId, npcId, AFFINITY_GAIN_AMOUNT)
+		if not ok or added ~= true then
+			bucket[npcId] = prevAt
+			return false, nil, "Gagal menyimpan kedekatan NPC saat ini."
+		end
+		local mem = getNpcMemorySafe(userId, npcId)
+		local nextValue: number? = if mem ~= nil and isFiniteNumber(mem.affinity)
+			then math.clamp(math.floor(mem.affinity), AFFINITY_MIN, AFFINITY_MAX)
+			else nil
+		if nextValue ~= nil then
+			return true,
+				nextValue,
+				string.format(
+					"Kedekatan bertambah +%d (%d/%d).",
+					AFFINITY_GAIN_AMOUNT,
+					nextValue,
+					AFFINITY_MAX
+				)
+		end
+		return true, nil, string.format("Kedekatan bertambah +%d.", AFFINITY_GAIN_AMOUNT)
+	end
+
 	local dp = getPersistenceService()
 	if dp == nil or type(dp.updateProfileV3) ~= "function" then
 		return false, nil, "Layanan kedekatan NPC belum tersedia."
