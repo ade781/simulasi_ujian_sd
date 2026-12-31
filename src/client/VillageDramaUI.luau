@@ -168,6 +168,20 @@ local function setStatus(msg: string, kind: "info" | "ok" | "err" | "warn"): ()
 	banner.Visible = true
 end
 
+local function updatePillSlotPosition(): ()
+	local pill = pillButton
+	if pill == nil then
+		return
+	end
+	local localPlayer = Players.LocalPlayer
+	local activeToast = if localPlayer ~= nil
+		then localPlayer:GetAttribute("ActiveTopToast")
+		else nil
+	-- Row 2 (Y=58) by default; shift to Y=98 if GotongRoyong occupies Row 2 so pills never overlap.
+	local targetY = if activeToast == "gotong_royong" then 98 else 58
+	pill.Position = UDim2.new(0.5, 0, 0, targetY)
+end
+
 local function syncVisibility(): ()
 	local gui = screenGui
 	local pill = pillButton
@@ -177,7 +191,19 @@ local function syncVisibility(): ()
 	end
 	local showPill = currentEvent.active and not panelOpen
 	if pill ~= nil then
+		updatePillSlotPosition()
 		pill.Visible = showPill
+	end
+	local localPlayer = Players.LocalPlayer
+	if localPlayer ~= nil then
+		local currentOwner = localPlayer:GetAttribute("ActiveTopToast")
+		if showPill then
+			if currentOwner == nil or currentOwner == "" then
+				localPlayer:SetAttribute("ActiveTopToast", "village_drama")
+			end
+		elseif currentOwner == "village_drama" then
+			localPlayer:SetAttribute("ActiveTopToast", "")
+		end
 	end
 	if modalShell ~= nil then
 		modalShell.backdrop.Visible = panelOpen
@@ -392,19 +418,20 @@ local function buildFloatingPill(gui: ScreenGui): ()
 	local pill = createButton(gui, {
 		name = "DramaFloatingPill",
 		anchorPoint = Vector2.new(0.5, 0),
-		position = UDim2.new(0.5, 0, 0, 10),
-		size = UDim2.new(0.88, 0, 0, 46),
-		bgColor = DRAMA_BG,
+		position = UDim2.new(0.5, 0, 0, 58),
+		size = UDim2.new(0.88, 0, 0, 44),
+		bgColor = Color3.fromRGB(17, 24, 28),
 		text = "",
-		cornerRadius = 23,
+		cornerRadius = 22,
 		strokeColor = DRAMA_ORANGE,
-		strokeThickness = 1.6,
+		strokeThickness = 1.2,
 	})
+	pill.BackgroundTransparency = 0.2
 	pill.Visible = false
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
 	sizeConstraint.MinSize = Vector2.new(210, MIN_TOUCH)
-	sizeConstraint.MaxSize = Vector2.new(336, 52)
+	sizeConstraint.MaxSize = Vector2.new(336, 46)
 	sizeConstraint.Parent = pill
 
 	local dot = Instance.new("Frame")
@@ -726,6 +753,16 @@ local function connectEvents(gui: ScreenGui): ()
 			updateDynamicLabels()
 		end)
 	)
+
+	local localPlayer = Players.LocalPlayer
+	if localPlayer ~= nil then
+		table.insert(
+			connections,
+			localPlayer:GetAttributeChangedSignal("ActiveTopToast"):Connect(function()
+				updatePillSlotPosition()
+			end)
+		)
+	end
 
 	table.insert(
 		connections,

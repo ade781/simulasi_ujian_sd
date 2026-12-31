@@ -760,17 +760,18 @@ local function buildGui(): ScreenGui
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = playerGui
 
-	-- Compact expandable toggle pill below MinimapAnchor toggle (y=62, h=44)
+	-- Compact expandable toggle pill (hidden by default; opened via bottom dock "Misi" button)
 	local pillBtn = Instance.new("TextButton")
 	pillBtn.Name = "TrackerPill"
 	pillBtn.AnchorPoint = Vector2.new(1, 0)
-	pillBtn.Position = UDim2.new(1, -12, 0, 114)
+	pillBtn.Position = UDim2.new(1, -12, 0, 62)
 	pillBtn.Size = UDim2.fromScale(0.18, 0.08)
 	pillBtn.BackgroundColor3 = Colors.DarkBackdrop
-	pillBtn.BackgroundTransparency = 0.08
+	pillBtn.BackgroundTransparency = 0.2
 	pillBtn.BorderSizePixel = 0
 	pillBtn.Text = ""
 	pillBtn.AutoButtonColor = true
+	pillBtn.Visible = false
 	pillBtn.Parent = gui
 	addCorner(pillBtn, 12)
 	addStroke(pillBtn, Colors.Indigo, 1.5, 0.15)
@@ -825,12 +826,12 @@ local function buildGui(): ScreenGui
 		QuestTrackerUI.toggle()
 	end))
 
-	-- Expanded compact tracker panel
+	-- Expanded compact tracker panel (cleanly below top-right controls & above bottom dock)
 	local panel = Instance.new("Frame")
 	panel.Name = "TrackerPanel"
 	panel.AnchorPoint = Vector2.new(1, 0)
-	panel.Position = UDim2.new(1, -12, 0, 176)
-	panel.Size = UDim2.new(0.32, 0, 1, -188)
+	panel.Position = UDim2.new(1, -12, 0, 62)
+	panel.Size = UDim2.new(0.32, 0, 1, -134)
 	panel.BackgroundColor3 = Colors.Cream
 	panel.BorderSizePixel = 0
 	panel.ClipsDescendants = true

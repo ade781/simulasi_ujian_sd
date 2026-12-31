@@ -32,7 +32,7 @@ type RoadSegment = {
 
 local GUI_NAME = "MinimapGui"
 local MIN_TOUCH_SIZE = 44
-local TOGGLE_WIDTH = 74
+local TOGGLE_WIDTH = 66
 local MAP_WIDTH_PX = 240
 local MAP_HEIGHT_PX = 236
 local UPDATE_INTERVAL_SEC = 1 / 6
@@ -43,16 +43,16 @@ local X_SPAN = BOUNDS.xMax - BOUNDS.xMin
 local Z_SPAN = BOUNDS.zMax - BOUNDS.zMin
 
 local Colors = table.freeze({
-	PanelBg = Color3.fromRGB(26, 38, 32),
-	PanelBorder = Color3.fromRGB(116, 174, 136),
-	ButtonOpenBg = Color3.fromRGB(38, 118, 72),
-	ButtonCloseBg = Color3.fromRGB(156, 46, 46),
-	ButtonText = Color3.fromRGB(255, 255, 255),
+	PanelBg = Color3.fromRGB(17, 24, 28),
+	PanelBorder = Color3.fromRGB(30, 41, 59),
+	ButtonOpenBg = Color3.fromRGB(17, 24, 28),
+	ButtonCloseBg = Color3.fromRGB(15, 118, 110),
+	ButtonText = Color3.fromRGB(248, 250, 252),
 	MapGround = Color3.fromRGB(220, 232, 210),
 	RoadAsphalt = Color3.fromRGB(82, 86, 90),
 	RoadAlley = Color3.fromRGB(124, 126, 122),
 	RoadMarking = Color3.fromRGB(238, 224, 152),
-	TitleText = Color3.fromRGB(238, 246, 240),
+	TitleText = Color3.fromRGB(241, 245, 249),
 	LabelText = Color3.fromRGB(24, 32, 28),
 	LabelStroke = Color3.fromRGB(248, 250, 246),
 	PlayerDot = Color3.fromRGB(37, 99, 235),
@@ -358,9 +358,7 @@ local function applyWeatherBadgeVisual()
 		weatherBadgeDot.BackgroundColor3 = accent
 	end
 	if weatherBadgeFrame then
-		weatherBadgeFrame.BackgroundColor3 = if weatherIsRaining
-			then Color3.fromRGB(22, 42, 74)
-			else Colors.PanelBg
+		weatherBadgeFrame.BackgroundColor3 = Colors.PanelBg
 	end
 end
 
@@ -403,6 +401,14 @@ function MinimapUI.setVisible(visible: boolean)
 	end
 end
 
+function MinimapUI.toggle()
+	isExpanded = not isExpanded
+	refreshToggleVisual()
+	if isExpanded then
+		updatePlayerDot()
+	end
+end
+
 function MinimapUI.init(remotes: any?)
 	if screenGui and screenGui.Parent then
 		return
@@ -420,11 +426,11 @@ function MinimapUI.init(remotes: any?)
 	gui.Parent = playerGui
 	screenGui = gui
 
-	-- Positioned directly beneath ReportUI's top-right bar (y=10, h=44)
+	-- Aligned in top-right row at Y=8, directly left of ReportUI's Gear button (44px + 12px + 8px gap = 64px)
 	local anchor = Instance.new("Frame")
 	anchor.Name = "MinimapAnchor"
 	anchor.AnchorPoint = Vector2.new(1, 0)
-	anchor.Position = UDim2.new(1, -12, 0, 62)
+	anchor.Position = UDim2.new(1, -64, 0, 8)
 	anchor.Size = UDim2.fromOffset(MAP_WIDTH_PX + 16, 0)
 	anchor.AutomaticSize = Enum.AutomaticSize.Y
 	anchor.BackgroundTransparency = 1
@@ -450,37 +456,26 @@ function MinimapUI.init(remotes: any?)
 	topRowLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	topRowLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 	topRowLayout.SortOrder = Enum.SortOrder.LayoutOrder
-	topRowLayout.Padding = UDim.new(0, 6)
+	topRowLayout.Padding = UDim.new(0, 8)
 	topRowLayout.Parent = topRow
 
 	local weatherPill = Instance.new("Frame")
 	weatherPill.Name = "WeatherBadge"
 	weatherPill.LayoutOrder = 1
-	weatherPill.AutomaticSize = Enum.AutomaticSize.X
-	weatherPill.Size = UDim2.fromOffset(0, 26)
+	weatherPill.Size = UDim2.fromOffset(26, 26)
 	weatherPill.BackgroundColor3 = Colors.PanelBg
-	weatherPill.BackgroundTransparency = 0.14
+	weatherPill.BackgroundTransparency = 0.22
 	weatherPill.BorderSizePixel = 0
 	addCorner(weatherPill, 13)
-	addStroke(weatherPill, Colors.PanelBorder, 1, 0.3)
+	addStroke(weatherPill, Colors.PanelBorder, 1, 0.2)
 	weatherPill.Parent = topRow
 	weatherBadgeFrame = weatherPill
 
-	local weatherPad = Instance.new("UIPadding")
-	weatherPad.PaddingLeft = UDim.new(0, 8)
-	weatherPad.PaddingRight = UDim.new(0, 8)
-	weatherPad.Parent = weatherPill
-
-	local weatherLayout = Instance.new("UIListLayout")
-	weatherLayout.FillDirection = Enum.FillDirection.Horizontal
-	weatherLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	weatherLayout.Padding = UDim.new(0, 5)
-	weatherLayout.Parent = weatherPill
-
 	local weatherDot = Instance.new("Frame")
 	weatherDot.Name = "Dot"
-	weatherDot.LayoutOrder = 1
-	weatherDot.Size = UDim2.fromOffset(7, 7)
+	weatherDot.AnchorPoint = Vector2.new(0.5, 0.5)
+	weatherDot.Position = UDim2.fromScale(0.5, 0.5)
+	weatherDot.Size = UDim2.fromOffset(10, 10)
 	weatherDot.BackgroundColor3 = SchoolPalette.UIv5.WeatherCerah
 	weatherDot.BorderSizePixel = 0
 	addCorner(weatherDot, 99)
@@ -489,9 +484,8 @@ function MinimapUI.init(remotes: any?)
 
 	local weatherLabel = Instance.new("TextLabel")
 	weatherLabel.Name = "Label"
-	weatherLabel.LayoutOrder = 2
-	weatherLabel.AutomaticSize = Enum.AutomaticSize.X
-	weatherLabel.Size = UDim2.fromScale(0, 1)
+	weatherLabel.Visible = false
+	weatherLabel.Size = UDim2.fromOffset(0, 0)
 	weatherLabel.BackgroundTransparency = 1
 	weatherLabel.Text = weatherText
 	weatherLabel.TextColor3 = Colors.TitleText
@@ -506,13 +500,14 @@ function MinimapUI.init(remotes: any?)
 	btn.LayoutOrder = 2
 	btn.Size = UDim2.fromOffset(TOGGLE_WIDTH, MIN_TOUCH_SIZE)
 	btn.BackgroundColor3 = Colors.ButtonOpenBg
+	btn.BackgroundTransparency = 0.22
 	btn.Text = "Peta"
 	btn.TextColor3 = Colors.ButtonText
-	btn.TextSize = 14
+	btn.TextSize = 13
 	btn.Font = Enum.Font.GothamBold
 	btn.AutoButtonColor = true
 	addCorner(btn, 10)
-	addStroke(btn, Colors.PanelBorder, 1.5, 0.2)
+	addStroke(btn, Colors.PanelBorder, 1, 0.2)
 	btn.Parent = topRow
 	toggleBtn = btn
 

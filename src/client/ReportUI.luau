@@ -640,84 +640,25 @@ local function buildHud(gui: ScreenGui): ()
 	root.Parent = gui
 	hudContainer = root
 
-	-- Top-left school pill
-	local schoolPill = Instance.new("Frame")
-	schoolPill.Name = "SchoolPill"
-	schoolPill.Position = UDim2.fromOffset(12, 12)
-	schoolPill.Size = UDim2.fromOffset(0, 34)
-	schoolPill.AutomaticSize = Enum.AutomaticSize.X
-	schoolPill.BackgroundColor3 = Colors.HudChipBg
-	schoolPill.BackgroundTransparency = 0.22
-	schoolPill.BorderSizePixel = 0
-	addCorner(schoolPill, 17)
-	addStroke(schoolPill, Colors.HudChipBorder, 1.2)
-	addPadding(schoolPill, 0, 14, 0, 12)
-	schoolPill.Parent = root
-
-	local pillLayout = Instance.new("UIListLayout")
-	pillLayout.FillDirection = Enum.FillDirection.Horizontal
-	pillLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	pillLayout.Padding = UDim.new(0, 8)
-	pillLayout.Parent = schoolPill
-
-	local dot = Instance.new("Frame")
-	dot.Name = "MintDot"
-	dot.Size = UDim2.fromOffset(8, 8)
-	dot.BackgroundColor3 = Colors.AccentMint
-	dot.BorderSizePixel = 0
-	addCorner(dot, 4)
-	dot.Parent = schoolPill
-
-	local pillLabel = makeLabel(
-		schoolPill,
-		"SDN Cimpon — Kelas 1–6",
-		13,
-		Colors.White,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Left
-	)
-	pillLabel.AutomaticSize = Enum.AutomaticSize.X
-	pillLabel.Size = UDim2.fromScale(0, 1)
-
-	-- Top-right action bar
+	-- Top-left intentionally kept 100% clear for Roblox core icons & Chat.
+	-- Top-right gear settings button (aligned at Y=8 beside MinimapUI's Peta & weather dot)
 	local topRight = Instance.new("Frame")
 	topRight.Name = "TopRightBar"
 	topRight.AnchorPoint = Vector2.new(1, 0)
-	topRight.Position = UDim2.new(1, -12, 0, 10)
-	topRight.Size = UDim2.fromOffset(0, MIN_TOUCH_SIZE)
-	topRight.AutomaticSize = Enum.AutomaticSize.X
+	topRight.Position = UDim2.new(1, -12, 0, 8)
+	topRight.Size = UDim2.fromOffset(MIN_TOUCH_SIZE, MIN_TOUCH_SIZE)
 	topRight.BackgroundTransparency = 1
 	topRight.Parent = root
 
-	local barLayout = Instance.new("UIListLayout")
-	barLayout.FillDirection = Enum.FillDirection.Horizontal
-	barLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
-	barLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-	barLayout.Padding = UDim.new(0, 8)
-	barLayout.Parent = topRight
-
-	local raporBtn = makeButton(topRight, "Rapor", Colors.Primary, Colors.White, 15)
-	raporBtn.Name = "RaporButton"
-	raporBtn.LayoutOrder = 1
-	raporBtn.Size = UDim2.fromOffset(98, MIN_TOUCH_SIZE)
-	addCorner(raporBtn, 12)
-	addStroke(raporBtn, Colors.AccentMint, 1.5)
-
-	raporBtn.Activated:Connect(function()
-		playClick()
-		pendingTab = "report"
-		if currentCallbacks ~= nil then
-			currentCallbacks.onOpenReport()
-		end
-	end)
-
-	local settingsBtn = makeButton(topRight, "", Colors.HudGearBg, Colors.TextPrimary, 14)
+	local settingsBg = Color3.fromRGB(17, 24, 28)
+	local settingsBtn = makeButton(topRight, "", settingsBg, Color3.fromRGB(241, 245, 249), 14)
 	settingsBtn.Name = "SettingsButton"
-	settingsBtn.LayoutOrder = 2
 	settingsBtn.Size = UDim2.fromOffset(MIN_TOUCH_SIZE, MIN_TOUCH_SIZE)
-	addCorner(settingsBtn, 12)
-	addStroke(settingsBtn, Colors.BorderStrong, 1.5)
-	drawGearIcon(settingsBtn, Colors.HeaderBg, Colors.HudGearBg)
+	settingsBtn.BackgroundTransparency = 0.22
+	addCorner(settingsBtn, 10)
+	local settingsStroke = addStroke(settingsBtn, Color3.fromRGB(30, 41, 59), 1)
+	settingsStroke.Transparency = 0.2
+	drawGearIcon(settingsBtn, Color3.fromRGB(226, 232, 240), settingsBg)
 
 	settingsBtn.Activated:Connect(function()
 		playClick()
@@ -731,38 +672,23 @@ local function buildHud(gui: ScreenGui): ()
 		end
 	end)
 
-	-- Persistent subtle creator watermark pill in bottom-left corner
-	local creditPill = Instance.new("Frame")
-	creditPill.Name = "CreatorCreditPill"
-	creditPill.AnchorPoint = Vector2.new(0, 1)
-	creditPill.Position = UDim2.new(0, 10, 1, -10)
-	creditPill.Size = UDim2.fromOffset(0, 24)
-	creditPill.AutomaticSize = Enum.AutomaticSize.X
-	creditPill.BackgroundColor3 = Colors.HudChipBg
-	creditPill.BackgroundTransparency = 0.34
-	creditPill.BorderSizePixel = 0
-	creditPill.Active = false
-	creditPill.Selectable = false
-	creditPill.ZIndex = 5
-	addCorner(creditPill, 12)
-	local creditStroke = addStroke(creditPill, Colors.HudChipBorder, 1)
-	creditStroke.Transparency = 0.35
-	addPadding(creditPill, 0, 10, 0, 10)
-	creditPill.Parent = root
-
+	-- Subtle bare creator credit in bottom-left corner (no box/background)
 	local creditLabel = makeLabel(
-		creditPill,
+		root,
 		Config.CREATOR_CREDIT,
 		10,
-		Colors.HeaderSubtitle,
-		Enum.Font.GothamBold,
-		Enum.TextXAlignment.Center
+		Color3.fromRGB(241, 245, 249),
+		Enum.Font.GothamMedium,
+		Enum.TextXAlignment.Left
 	)
 	creditLabel.Name = "CreditLabel"
-	creditLabel.AutomaticSize = Enum.AutomaticSize.X
-	creditLabel.Size = UDim2.fromScale(0, 1)
+	creditLabel.AnchorPoint = Vector2.new(0, 1)
+	creditLabel.Position = UDim2.new(0, 12, 1, -8)
+	creditLabel.AutomaticSize = Enum.AutomaticSize.XY
+	creditLabel.Size = UDim2.fromOffset(0, 0)
+	creditLabel.TextTransparency = 0.55
 	creditLabel.Active = false
-	creditLabel.ZIndex = 6
+	creditLabel.ZIndex = 5
 end
 
 local function buildReportPanel(parent: Frame): Frame

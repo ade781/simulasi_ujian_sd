@@ -14,12 +14,13 @@ local TournamentBoardBuilder = {}
 local STUDS_PER_METER = Config.STUDS_PER_METER
 local BOARD_MODEL_NAME = "TournamentBoard"
 
--- Courtyard placement north of main gate ramp & open north leaf, symmetric with PapanPengumuman.
--- Keeps clear of PlanterEastNorthNear (x>=-0.88, z<=-5.24), GateLeafNorth (z=-2.52),
--- CeremonyPodium (x<=-9.34), and TiangBendera (x=-10.74, z=1.58).
-local BOARD_X_M = -2.15
-local BOARD_Z_M = -4.35
-local BOARD_YAW_RAD = math.rad(160)
+-- Tucked cleanly against the east fence north of the main gate, facing West (-X)
+-- toward players entering the courtyard. Footprint: X = -0.85..-0.35, Z = -4.93..-2.83.
+-- Clear of PlanterEastNorthNear (Z<=-5.20), GateLeafNorth (Z=-2.52), WingWallNorth (X>=0.14),
+-- and open courtyard (X<=-1.80).
+local BOARD_X_M = -0.60
+local BOARD_Z_M = -3.88
+local BOARD_YAW_RAD = math.pi / 2
 
 -- Dimensions in meters; board bottom references Config.FLOOR_ELEVATION_M for clean eye-line.
 local BOARD_W_M = 1.68
@@ -246,6 +247,7 @@ function TournamentBoardBuilder.build(parent: Instance): Model
 		false
 	)
 	canopyFront.CFrame *= CFrame.Angles(math.rad(-16), 0, 0)
+	canopyFront.CastShadow = false
 
 	local canopyBack = MapUtils.makeBoxM(
 		model,
@@ -261,6 +263,7 @@ function TournamentBoardBuilder.build(parent: Instance): Model
 		false
 	)
 	canopyBack.CFrame *= CFrame.Angles(math.rad(16), 0, 0)
+	canopyBack.CastShadow = false
 
 	-- Part 9: Teal top trim strip above display frame
 	local headerStrip = MapUtils.makeBoxM(

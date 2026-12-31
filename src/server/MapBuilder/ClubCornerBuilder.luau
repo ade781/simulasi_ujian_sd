@@ -18,9 +18,11 @@ local GUI_NAME = "ClubBoardGui"
 local PROMPT_NAME = "ClubBoardPrompt"
 local TAG_INTERACTIVE = "CimponInteractive"
 
--- Verified Fase 1 SA-4 placement facing west (-X) toward the SDN Cimpon courtyard.
--- Local X (2.80 m) rotates onto world Z; local Z (0.60 m) rotates onto world X.
-local CENTER_M = Vector3.new(-1.48, 0.0, -15.70)
+-- Aligned neatly along the east-north edge beside PlanterEastNorthFar (X >= -1.02),
+-- facing West (-X) toward the courtyard. Local X (2.80 m) rotates onto world Z;
+-- local Z (0.60 m) rotates onto world X. Footprint: X = -1.70..-1.10, Z = -16.90..-14.10.
+-- Clear of StudentLockers (Z <= -19.67), TournamentBoard (Z >= -4.93), and open courtyard.
+local CENTER_M = Vector3.new(-1.40, 0.0, -15.50)
 local YAW_RAD = math.pi / 2
 
 local PLINTH_W_M = 2.80

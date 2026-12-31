@@ -14,15 +14,15 @@ local STUDS_PER_METER = Config.STUDS_PER_METER
 local MODEL_NAME = "StudentLockers"
 local LOCKER_COUNT = 6
 
--- South courtyard corridor placement facing North (-Z) toward players arriving from main gate.
--- Footprints: X = -7.54..-4.46, Z = 5.57..6.11 (base Y = 0.00..1.79 m).
--- Clear of CeremonyPodium (Z<=-4.55), ceremony rows (Z<=3.2), GateConcreteApron (Z<=2.17),
--- PapanPengumuman (X>=-3.35, Z<=4.69), PlanterEastSouth (X>=-1.03), GazeboPerpus (Z>=7.42),
--- CreatorMonument_Perpustakaan (X=-9.30, Z=7.75), Perpustakaan (Z>=10.29),
--- TiangBendera (X=-10.74, Z=1.58), and Ruang Guru / Kelas 6 stairs (X<=-11.0).
-local BANK_CENTER_X_M = -6.00
-local BANK_CENTER_Z_M = 5.85
-local BANK_YAW_RAD = 0
+-- North courtyard edge snug against Mushola south plinth wall (Z = -20.29),
+-- centered in the 4.70 m clear gap between StairsSouthMain (X <= -6.93) and
+-- StairsSouthVeranda (X >= -2.24), facing South (+Z) toward the courtyard.
+-- Footprints: X = -6.14..-3.06, Z = -20.21..-19.67 (base Y = 0.00..1.79 m).
+-- Completely clear of open courtyard (X = -10.5..-1.8, Z = -15.0..5.0),
+-- ClubCorner (X = -1.70..-1.10, Z = -16.90..-14.10), and Mushola stairs.
+local BANK_CENTER_X_M = -4.60
+local BANK_CENTER_Z_M = -19.95
+local BANK_YAW_RAD = math.pi
 
 local SLOT_W_M = 0.48
 local SLOT_GAP_M = 0.02

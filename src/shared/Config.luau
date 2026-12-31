@@ -708,8 +708,10 @@ local Config = {
 	NPC_LIFE_V5_ENABLED = true,
 	MAX_ACTIVE_NPC_RIGS = 18,
 	NPC_LOD_SPAWN_RADIUS_M = 52,
-	NPC_LOD_DESPAWN_RADIUS_M = 64,
-	NPC_SIM_TICK_SEC = 0.75,
+	NPC_LOD_DESPAWN_RADIUS_M = 70,
+	NPC_LOD_MIN_DWELL_SEC = 12.0,
+	NPC_SIM_TICK_SEC = 0.50,
+	NPC_RENDER_INTERVAL_SEC = 0.05,
 
 	WEATHER_CONFIG = table.freeze({
 		cycle = table.freeze({
@@ -1013,7 +1015,7 @@ local Config = {
 		taman_bermain = table.freeze({ x = 136.0, y = 0.37, z = 122.0, w = 22.0, d = 16.0 }),
 		sawah_besar = table.freeze({ x = 150.0, y = 0.15, z = 76.0, w = 36.0, d = 32.0 }),
 		kebun_sekolah = table.freeze({ x = 12.5, y = 0.43, z = 30.2, w = 6.0, d = 4.0 }),
-		koperasi_booth = table.freeze({ x = -9.5, y = 0.0, z = 8.2, w = 2.4, d = 1.4 }),
+		koperasi_booth = table.freeze({ x = 7.6, y = 0.43, z = 20.6, w = 2.4, d = 1.4 }),
 	}) :: { [string]: LandmarkBoundsDef },
 
 	FARM_CONFIG = table.freeze({

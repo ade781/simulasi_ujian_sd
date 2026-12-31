@@ -228,6 +228,9 @@ PosterViewerUI.init()
 
 -- Safely require & initialize MinimapUI (optional module in Phase 9)
 local minimapUiRef: any = nil
+local schoolScheduleUiRef: any = nil
+local activityMiniUI: any = nil
+local mainMenuUI: any = nil
 local batchV4HudGui: ScreenGui? = nil
 local fishingUI: any = nil
 local clubUI: any = nil
@@ -258,6 +261,8 @@ local function closeV5Modals(): ()
 		newspaperUI,
 		villageDramaUI,
 		villageMailUI,
+		activityMiniUI,
+		mainMenuUI,
 	}) do
 		if type(mod) == "table" and type(mod.close) == "function" then
 			pcall(mod.close)
@@ -269,6 +274,12 @@ local function setAllHudVisible(visible: boolean): ()
 	ReportUI.setHudVisible(visible)
 	if type(minimapUiRef) == "table" and type(minimapUiRef.setVisible) == "function" then
 		pcall(minimapUiRef.setVisible, visible)
+	end
+	if
+		type(schoolScheduleUiRef) == "table"
+		and type(schoolScheduleUiRef.setVisible) == "function"
+	then
+		pcall(schoolScheduleUiRef.setVisible, visible)
 	end
 	if batchV4HudGui and batchV4HudGui.Parent then
 		batchV4HudGui.Enabled = visible
@@ -315,9 +326,9 @@ local function initOptionalBatchV3UI(moduleName: string): any?
 	return nil
 end
 
-initOptionalBatchV3UI("SchoolScheduleUI")
+schoolScheduleUiRef = initOptionalBatchV3UI("SchoolScheduleUI")
 local wardrobeCanteenUI: any = initOptionalBatchV3UI("WardrobeCanteenUI")
-initOptionalBatchV3UI("ActivityMiniUI")
+activityMiniUI = initOptionalBatchV3UI("ActivityMiniUI")
 
 -- Safely require & initialize Batch v4 UI modules (Phase 9)
 local function openOptionalModule(mod: any, ...: any): ()
@@ -343,6 +354,8 @@ local lockerUI: any = nil
 local adaptivePracticeUI: any = nil
 
 local function closeCompetingModals(): ()
+	closeOptionalModule(mainMenuUI)
+	closeOptionalModule(activityMiniUI)
 	closeOptionalModule(dialogUI)
 	closeOptionalModule(duelUI)
 	closeOptionalModule(tournamentUI)
@@ -487,7 +500,88 @@ newspaperUI = loadOptionalModule("NewspaperUI", v4UiOptions)
 villageDramaUI = loadOptionalModule("VillageDramaUI", v4UiOptions)
 villageMailUI = loadOptionalModule("VillageMailUI", v4UiOptions)
 
--- Compact mobile-friendly bottom-center quick-action bar (Batch v4)
+-- Optional ActivityRundownHUD (owned by SA-5)
+loadOptionalModule("ActivityRundownHUD", {
+	onActivityOpen = function(activityId: string?)
+		if isExamActive then
+			return
+		end
+		AudioController.playSfx("ui_click")
+		closeCompetingModals()
+		openOptionalModule(activityMiniUI, activityId)
+	end,
+})
+
+-- MainMenuUI tabbed drawer (replaces legacy QuickActionBarV5 rainbow row)
+local function dispatchMenuAction(actionId: string): ()
+	if isExamActive then
+		return
+	end
+	closeCompetingModals()
+	if actionId == "adaptive_practice" then
+		openOptionalModule(adaptivePracticeUI)
+	elseif actionId == "duel" then
+		openOptionalModule(duelUI)
+	elseif actionId == "tournament" then
+		openOptionalModule(tournamentUI)
+	elseif actionId == "club" then
+		openOptionalModule(clubUI)
+	elseif actionId == "minigame" then
+		openOptionalModule(miniGameUI)
+	elseif actionId == "npc_routine" then
+		openOptionalModule(npcRoutineUI)
+	elseif actionId == "npc_memory" then
+		openOptionalModule(npcMemoryUI)
+	elseif actionId == "newspaper" then
+		openOptionalModule(newspaperUI)
+	elseif actionId == "village_mail" then
+		openOptionalModule(villageMailUI)
+	elseif actionId == "village_drama" then
+		openOptionalModule(villageDramaUI)
+	elseif actionId == "farm" then
+		openOptionalModule(farmUI)
+	elseif actionId == "koperasi" then
+		openOptionalModule(koperasiUI)
+	elseif actionId == "kitchen" then
+		openOptionalModule(kitchenUI)
+	elseif actionId == "delivery" then
+		openOptionalModule(deliveryUI)
+	elseif actionId == "locker" then
+		openOptionalModule(lockerUI)
+	elseif actionId == "report" then
+		openReportModal("report")
+	elseif actionId == "minimap" then
+		if type(minimapUiRef) == "table" and type(minimapUiRef.toggle) == "function" then
+			pcall(minimapUiRef.toggle)
+		end
+	elseif actionId == "canteen_uniform" then
+		openOptionalModule(wardrobeCanteenUI, "canteen")
+	elseif actionId == "activity" then
+		openOptionalModule(activityMiniUI)
+	elseif actionId == "settings" then
+		openReportModal("settings")
+	end
+end
+
+local mainMenuModule = script:FindFirstChild("MainMenuUI")
+if mainMenuModule and mainMenuModule:IsA("ModuleScript") then
+	local ok, loaded = pcall(require, mainMenuModule)
+	if ok and type(loaded) == "table" and type((loaded :: any).init) == "function" then
+		local initOk, initErr = pcall((loaded :: any).init, {
+			onSelectAction = dispatchMenuAction,
+			onSfx = AudioController.playSfx,
+		})
+		if initOk then
+			mainMenuUI = loaded
+		else
+			warn("[Client] Failed to initialize MainMenuUI: " .. tostring(initErr))
+		end
+	elseif not ok then
+		warn("[Client] Failed to require MainMenuUI: " .. tostring(loaded))
+	end
+end
+
+-- Clean monochrome 5-button bottom dock (single row, emerald #0F766E Menu accent)
 local function buildBatchV4HudBar(): ()
 	local playerGui = player:WaitForChild("PlayerGui")
 	local existing = playerGui:FindFirstChild("BatchV4HudGui")
@@ -503,84 +597,101 @@ local function buildBatchV4HudBar(): ()
 	gui.Parent = playerGui
 	batchV4HudGui = gui
 
+	local dockBg = Color3.fromRGB(17, 24, 28)
+	local dockBorder = Color3.fromRGB(30, 41, 59)
+	local btnNeutralBg = Color3.fromRGB(30, 41, 59)
+	local btnAccentBg = Color3.fromRGB(15, 118, 110)
+	local btnTextColor = Color3.fromRGB(241, 245, 249)
+
 	local bar = Instance.new("Frame")
 	bar.Name = "QuickActionBar"
 	bar.AnchorPoint = Vector2.new(0.5, 1)
-	bar.Position = UDim2.new(0.5, 0, 1, -10)
-	bar.Size = UDim2.fromScale(0.92, 0.06)
-	bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
-	bar.BackgroundTransparency = 0.28
+	bar.Position = UDim2.new(0.5, 0, 1, -12)
+	bar.Size = UDim2.new(0.94, 0, 0, 48)
+	bar.BackgroundColor3 = dockBg
+	bar.BackgroundTransparency = 0.16
 	bar.BorderSizePixel = 0
 	bar.Parent = gui
 
 	local sizeConstraint = Instance.new("UISizeConstraint")
-	sizeConstraint.MinSize = Vector2.new(280, 52)
-	sizeConstraint.MaxSize = Vector2.new(440, 52)
+	sizeConstraint.MinSize = Vector2.new(300, 48)
+	sizeConstraint.MaxSize = Vector2.new(470, 48)
 	sizeConstraint.Parent = bar
 
 	local barCorner = Instance.new("UICorner")
-	barCorner.CornerRadius = UDim.new(1, 0)
+	barCorner.CornerRadius = UDim.new(0, 14)
 	barCorner.Parent = bar
 
 	local barStroke = Instance.new("UIStroke")
-	barStroke.Color = SchoolPalette.UIv4.SlateMuted
-	barStroke.Transparency = 0.55
+	barStroke.Color = dockBorder
+	barStroke.Transparency = 0.2
 	barStroke.Thickness = 1
 	barStroke.Parent = bar
 
 	local pad = Instance.new("UIPadding")
-	pad.PaddingTop = UDim.new(0, 4)
-	pad.PaddingBottom = UDim.new(0, 4)
-	pad.PaddingLeft = UDim.new(0.015, 0)
-	pad.PaddingRight = UDim.new(0.015, 0)
+	pad.PaddingTop = UDim.new(0, 2)
+	pad.PaddingBottom = UDim.new(0, 2)
+	pad.PaddingLeft = UDim.new(0, 4)
+	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = bar
 
 	local layout = Instance.new("UIListLayout")
 	layout.FillDirection = Enum.FillDirection.Horizontal
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	layout.VerticalAlignment = Enum.VerticalAlignment.Center
-	layout.Padding = UDim.new(0.012, 0)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 4)
 	layout.Parent = bar
 
-	local actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
+	local actions: { { name: string, label: string, isAccent: boolean, onClick: () -> () } } = {
 		{
-			name = "DuelBtn",
-			label = "Duel",
-			color = SchoolPalette.UIv4.PrimaryIndigo,
+			name = "KegiatanBtn",
+			label = "Kegiatan",
+			isAccent = false,
 			onClick = function()
-				openOptionalModule(duelUI)
-			end,
-		},
-		{
-			name = "TurnamenBtn",
-			label = "Turnamen",
-			color = SchoolPalette.UIv4.GoldTrophy,
-			onClick = function()
-				openOptionalModule(tournamentUI)
+				closeCompetingModals()
+				openOptionalModule(activityMiniUI)
 			end,
 		},
 		{
 			name = "MisiBtn",
 			label = "Misi",
-			color = SchoolPalette.UIv4.QuestStory,
+			isAccent = false,
 			onClick = function()
+				closeCompetingModals()
 				openOptionalModule(questTrackerUI)
 			end,
 		},
 		{
-			name = "LokerBtn",
-			label = "Loker",
-			color = SchoolPalette.UIv4.PrimaryTeal,
+			name = "KantinBtn",
+			label = "Kantin",
+			isAccent = false,
 			onClick = function()
-				openOptionalModule(lockerUI)
+				closeCompetingModals()
+				openOptionalModule(wardrobeCanteenUI, "canteen")
 			end,
 		},
 		{
-			name = "AdaptifBtn",
-			label = "Adaptif",
-			color = SchoolPalette.UIv4.EmeraldSuccessDark,
+			name = "RaporBtn",
+			label = "Rapor",
+			isAccent = false,
 			onClick = function()
-				openOptionalModule(adaptivePracticeUI)
+				closeCompetingModals()
+				openReportModal("report")
+			end,
+		},
+		{
+			name = "MenuBtn",
+			label = "Menu ⊞",
+			isAccent = true,
+			onClick = function()
+				local wasOpen = type(mainMenuUI) == "table"
+					and type(mainMenuUI.isOpen) == "function"
+					and mainMenuUI.isOpen() == true
+				closeCompetingModals()
+				if not wasOpen then
+					openOptionalModule(mainMenuUI)
+				end
 			end,
 		},
 	}
@@ -589,20 +700,19 @@ local function buildBatchV4HudBar(): ()
 		local btn = Instance.new("TextButton")
 		btn.Name = action.name
 		btn.LayoutOrder = index
-		btn.Size = UDim2.fromScale(0.188, 1)
-		btn.BackgroundColor3 = action.color
+		btn.Size = UDim2.new(0.2, -3.2, 0, 44)
+		btn.BackgroundColor3 = if action.isAccent then btnAccentBg else btnNeutralBg
+		btn.BackgroundTransparency = if action.isAccent then 0 else 0.35
 		btn.BorderSizePixel = 0
 		btn.AutoButtonColor = true
 		btn.Font = Enum.Font.GothamBold
 		btn.Text = action.label
-		btn.TextColor3 = if action.color == SchoolPalette.UIv4.GoldTrophy
-			then SchoolPalette.UIv4.SlateText
-			else Color3.fromRGB(255, 255, 255)
+		btn.TextColor3 = if action.isAccent then Color3.fromRGB(255, 255, 255) else btnTextColor
 		btn.TextScaled = true
 		btn.Parent = bar
 
 		local btnCorner = Instance.new("UICorner")
-		btnCorner.CornerRadius = UDim.new(1, 0)
+		btnCorner.CornerRadius = UDim.new(0, 10)
 		btnCorner.Parent = btn
 
 		local textLimit = Instance.new("UITextSizeConstraint")
@@ -615,200 +725,18 @@ local function buildBatchV4HudBar(): ()
 				return
 			end
 			AudioController.playSfx("ui_click")
-			closeCompetingModals()
 			action.onClick()
 		end)
 	end
 
-	-- Slim secondary row above QuickActionBar for Batch v5/v6/v7 quick actions
-	local v5Bar = Instance.new("Frame")
-	v5Bar.Name = "QuickActionBarV5"
-	v5Bar.AnchorPoint = Vector2.new(0.5, 1)
-	v5Bar.Position = UDim2.new(0.5, 0, 1, -68)
-	v5Bar.Size = UDim2.fromScale(0.94, 0.048)
-	v5Bar.BackgroundColor3 = SchoolPalette.UIv4.DarkBackdrop
-	v5Bar.BackgroundTransparency = 0.28
-	v5Bar.BorderSizePixel = 0
-	v5Bar.Parent = gui
-
-	local v5SizeConstraint = Instance.new("UISizeConstraint")
-	v5SizeConstraint.MinSize = Vector2.new(300, 52)
-	v5SizeConstraint.MaxSize = Vector2.new(560, 52)
-	v5SizeConstraint.Parent = v5Bar
-
-	local v5Corner = Instance.new("UICorner")
-	v5Corner.CornerRadius = UDim.new(1, 0)
-	v5Corner.Parent = v5Bar
-
-	local v5Stroke = Instance.new("UIStroke")
-	v5Stroke.Color = SchoolPalette.UIv4.SlateMuted
-	v5Stroke.Transparency = 0.55
-	v5Stroke.Thickness = 1
-	v5Stroke.Parent = v5Bar
-
-	local v5Pad = Instance.new("UIPadding")
-	v5Pad.PaddingTop = UDim.new(0, 4)
-	v5Pad.PaddingBottom = UDim.new(0, 4)
-	v5Pad.PaddingLeft = UDim.new(0, 12)
-	v5Pad.PaddingRight = UDim.new(0, 12)
-	v5Pad.Parent = v5Bar
-
-	local v5Scroll = Instance.new("ScrollingFrame")
-	v5Scroll.Name = "ActionsScroll"
-	v5Scroll.Size = UDim2.fromScale(1, 1)
-	v5Scroll.BackgroundTransparency = 1
-	v5Scroll.BorderSizePixel = 0
-	v5Scroll.ClipsDescendants = true
-	v5Scroll.ScrollingDirection = Enum.ScrollingDirection.X
-	v5Scroll.AutomaticCanvasSize = Enum.AutomaticSize.X
-	v5Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-	v5Scroll.ScrollBarThickness = 2
-	v5Scroll.ScrollBarImageColor3 = SchoolPalette.UIv4.SlateMuted
-	v5Scroll.ScrollBarImageTransparency = 0.4
-	v5Scroll.Parent = v5Bar
-
-	local v5Layout = Instance.new("UIListLayout")
-	v5Layout.FillDirection = Enum.FillDirection.Horizontal
-	v5Layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
-	v5Layout.VerticalAlignment = Enum.VerticalAlignment.Center
-	v5Layout.SortOrder = Enum.SortOrder.LayoutOrder
-	v5Layout.Padding = UDim.new(0, 6)
-	v5Layout.Parent = v5Scroll
-
-	local v5Actions: { { name: string, label: string, color: Color3, onClick: () -> () } } = {
-		{
-			name = "KlubBtn",
-			label = "Klub",
-			color = SchoolPalette.UIv5.ClubSains,
-			onClick = function()
-				openOptionalModule(clubUI)
-			end,
-		},
-		{
-			name = "GameBtn",
-			label = "Game",
-			color = SchoolPalette.UIv5.ClubSeni,
-			onClick = function()
-				openOptionalModule(miniGameUI)
-			end,
-		},
-		{
-			name = "WargaBtn",
-			label = "Warga",
-			color = SchoolPalette.UIv5.GotongGreen,
-			onClick = function()
-				openOptionalModule(npcRoutineUI)
-			end,
-		},
-		{
-			name = "KebunBtn",
-			label = "Kebun",
-			color = SchoolPalette.UIv6.CropGrow,
-			onClick = function()
-				openOptionalModule(farmUI)
-			end,
-		},
-		{
-			name = "KoperasiBtn",
-			label = "Koperasi",
-			color = SchoolPalette.UIv6.KoperasiTeal,
-			onClick = function()
-				openOptionalModule(koperasiUI)
-			end,
-		},
-		{
-			name = "DapurBtn",
-			label = "Dapur",
-			color = SchoolPalette.UIv6.KitchenWarm,
-			onClick = function()
-				openOptionalModule(kitchenUI)
-			end,
-		},
-		{
-			name = "AntarBtn",
-			label = "Antar",
-			color = SchoolPalette.UIv6.DeliveryBlue,
-			onClick = function()
-				openOptionalModule(deliveryUI)
-			end,
-		},
-		{
-			name = "KoranBtn",
-			label = "Koran",
-			color = SchoolPalette.UIv7.NewsAccent,
-			onClick = function()
-				openOptionalModule(newspaperUI)
-			end,
-		},
-		{
-			name = "SuratBtn",
-			label = "Surat",
-			color = SchoolPalette.UIv7.MailTeal,
-			onClick = function()
-				openOptionalModule(villageMailUI)
-			end,
-		},
-		{
-			name = "DramaBtn",
-			label = "Drama",
-			color = SchoolPalette.UIv7.DramaOrange,
-			onClick = function()
-				openOptionalModule(villageDramaUI)
-			end,
-		},
-		{
-			name = "MemoriBtn",
-			label = "Memori",
-			color = SchoolPalette.UIv7.BirthdayPink,
-			onClick = function()
-				openOptionalModule(npcMemoryUI)
-			end,
-		},
-	}
-
-	for index, action in ipairs(v5Actions) do
-		local btn = Instance.new("TextButton")
-		btn.Name = action.name
-		btn.LayoutOrder = index
-		btn.Size = UDim2.new(0, 64, 1, 0)
-		btn.BackgroundColor3 = action.color
-		btn.BorderSizePixel = 0
-		btn.AutoButtonColor = true
-		btn.Font = Enum.Font.GothamBold
-		btn.Text = action.label
-		btn.TextColor3 = if action.color == SchoolPalette.UIv6.CropGrow
-			then SchoolPalette.UIv4.SlateText
-			else Color3.fromRGB(255, 255, 255)
-		btn.TextScaled = true
-		btn.Parent = v5Scroll
-
-		local btnCorner = Instance.new("UICorner")
-		btnCorner.CornerRadius = UDim.new(1, 0)
-		btnCorner.Parent = btn
-
-		local textLimit = Instance.new("UITextSizeConstraint")
-		textLimit.MinTextSize = 10
-		textLimit.MaxTextSize = 12
-		textLimit.Parent = btn
-
-		btn.Activated:Connect(function()
-			if isExamActive then
-				return
-			end
-			AudioController.playSfx("ui_click")
-			closeCompetingModals()
-			action.onClick()
-		end)
-	end
-
-	-- Compact auto-hiding Gotong Royong progress pill (top-center, 0 BlurEffect)
+	-- Compact auto-hiding Gotong Royong progress pill (Row 2 at Y=58, never overlaps SchoolScheduleUI)
 	local grPill = Instance.new("Frame")
 	grPill.Name = "GotongRoyongPill"
 	grPill.AnchorPoint = Vector2.new(0.5, 0)
-	grPill.Position = UDim2.new(0.5, 0, 0, 10)
+	grPill.Position = UDim2.new(0.5, 0, 0, 58)
 	grPill.Size = UDim2.fromOffset(220, 34)
-	grPill.BackgroundColor3 = SchoolPalette.UIv5.PanelDark
-	grPill.BackgroundTransparency = 0.14
+	grPill.BackgroundColor3 = dockBg
+	grPill.BackgroundTransparency = 0.2
 	grPill.BorderSizePixel = 0
 	grPill.Visible = false
 	grPill.Parent = gui
@@ -824,7 +752,7 @@ local function buildBatchV4HudBar(): ()
 
 	local grStroke = Instance.new("UIStroke")
 	grStroke.Color = SchoolPalette.UIv5.GotongGreen
-	grStroke.Thickness = 1.5
+	grStroke.Thickness = 1.2
 	grStroke.Parent = grPill
 
 	local grLabel = Instance.new("TextLabel")
@@ -832,8 +760,8 @@ local function buildBatchV4HudBar(): ()
 	grLabel.Size = UDim2.fromScale(1, 1)
 	grLabel.BackgroundTransparency = 1
 	grLabel.Font = Enum.Font.GothamBold
-	grLabel.TextSize = 13
-	grLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	grLabel.TextSize = 12
+	grLabel.TextColor3 = Color3.fromRGB(248, 250, 252)
 	grLabel.Text = "Gotong Royong: 0/0"
 	grLabel.Parent = grPill
 
@@ -845,16 +773,23 @@ local function buildBatchV4HudBar(): ()
 			end
 			if type(state) ~= "table" or state.active ~= true then
 				grPill.Visible = false
+				if player:GetAttribute("ActiveTopToast") == "gotong_royong" then
+					player:SetAttribute("ActiveTopToast", "")
+				end
 				return
 			end
 			local prog = if type(state.progress) == "number" then math.floor(state.progress) else 0
 			local goal = if type(state.goal) == "number" then math.floor(state.goal) else 0
 			grLabel.Text = string.format("Gotong Royong: %d/%d", prog, goal)
 			grPill.Visible = true
+			player:SetAttribute("ActiveTopToast", "gotong_royong")
 		end)
 		gui.Destroying:Connect(function()
 			if grConn.Connected then
 				grConn:Disconnect()
+			end
+			if player:GetAttribute("ActiveTopToast") == "gotong_royong" then
+				player:SetAttribute("ActiveTopToast", "")
 			end
 		end)
 	end

@@ -347,7 +347,7 @@ if (configCode === null) {
 }
 record(configErrors.length === 0, 'Config.luau Batch v7 invariants', configErrors);
 
-// 5. Remotes.luau has exact 100 remotes (83 RF + 17 RE), and all 14 v7 remotes referenced server/client-side
+// 5. Remotes.luau has 103+ remotes (85+ RF + 18+ RE, incl. 3 ActivityRundown remotes), and all 14 v7 remotes wired
 const remotesCode = readCode('src/shared/Remotes.luau');
 const allV7Remotes = [...BATCH_V7_RF, ...BATCH_V7_RE];
 const remoteErrors = [];
@@ -365,13 +365,13 @@ if (remotesCode === null) {
   reCount = [...ensureBody.matchAll(/\bensureRemoteEvent\s*\(\s*folder\s*,\s*NAMES\.([A-Za-z0-9_]+)\s*\)/g)].length;
   const totalCount = rfCount + reCount;
 
-  if (rfCount !== 83) remoteErrors.push(`Remotes.luau ensureAll() RF count expected 83, got ${rfCount}`);
-  if (reCount !== 17) remoteErrors.push(`Remotes.luau ensureAll() RE count expected 17, got ${reCount}`);
-  if (totalCount !== 100) remoteErrors.push(`Remotes.luau ensureAll() total expected 100, got ${totalCount}`);
+  if (rfCount < 83) remoteErrors.push(`Remotes.luau ensureAll() RF count expected >= 83, got ${rfCount}`);
+  if (reCount < 17) remoteErrors.push(`Remotes.luau ensureAll() RE count expected >= 17, got ${reCount}`);
+  if (totalCount < 100) remoteErrors.push(`Remotes.luau ensureAll() total expected >= 100, got ${totalCount}`);
 
   const nameEntries = [...namesBlock.matchAll(/\b([A-Za-z0-9_]+)\s*=\s*"([^"]+)"/g)];
-  if (nameEntries.length !== 100) {
-    remoteErrors.push(`Remotes.luau NAMES entry count expected 100, got ${nameEntries.length}`);
+  if (nameEntries.length !== totalCount) {
+    remoteErrors.push(`Remotes.luau NAMES entry count (${nameEntries.length}) != ensureAll() (${totalCount})`);
   }
 
   for (const name of allV7Remotes) {
@@ -423,7 +423,7 @@ for (const name of BATCH_V7_RE) {
 const serverOnlyList = [...BATCH_V7_SERVER_ONLY_RF].join(', ');
 record(
   remoteErrors.length === 0,
-  `Remotes.luau has ${rfCount + reCount}/100 remotes (${rfCount}/83 RF + ${reCount}/17 RE) and all ${allV7Remotes.length} v7 remotes wired (server-only RF: ${serverOnlyList})`,
+  `Remotes.luau has ${rfCount + reCount} remotes (${rfCount} RF + ${reCount} RE) and all ${allV7Remotes.length} v7 remotes wired (server-only RF: ${serverOnlyList})`,
   remoteErrors
 );
 

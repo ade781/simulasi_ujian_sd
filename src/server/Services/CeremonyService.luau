@@ -47,6 +47,7 @@ local cachedEconomyService: EconomyServiceLike? = nil
 local isRaising = false
 local raiseElapsed = 0
 local raiseAccumulator = 0
+local activeRaiseDuration = FLAG_RAISE_DURATION
 
 local function safeRequireSibling(moduleName: string): any
 	local parent = script.Parent
@@ -131,6 +132,7 @@ local function stopRaiseAnimation(restoreToTop: boolean): ()
 	isRaising = false
 	raiseElapsed = 0
 	raiseAccumulator = 0
+	activeRaiseDuration = FLAG_RAISE_DURATION
 
 	if restoreToTop then
 		applyFlagProgress(1)
@@ -152,14 +154,25 @@ local function connectCeremonyPrompts(mapRoot: Folder): ()
 	end
 end
 
-function CeremonyService.triggerFlagRaise(): ()
+function CeremonyService.triggerFlagRaise(durationSec: number?): ()
 	if isRaising or #flagParts == 0 then
 		return
+	end
+
+	local resolvedDuration = FLAG_RAISE_DURATION
+	if
+		type(durationSec) == "number"
+		and durationSec == durationSec
+		and math.abs(durationSec) < math.huge
+		and durationSec > 0
+	then
+		resolvedDuration = math.clamp(durationSec, 2.0, 120.0)
 	end
 
 	isRaising = true
 	raiseElapsed = 0
 	raiseAccumulator = 0
+	activeRaiseDuration = resolvedDuration
 	if tiangBenderaModel ~= nil and tiangBenderaModel.Parent ~= nil then
 		tiangBenderaModel:SetAttribute("IsFlagRaising", true)
 	end
@@ -169,12 +182,12 @@ function CeremonyService.triggerFlagRaise(): ()
 		raiseElapsed += dt
 		raiseAccumulator += dt
 
-		if raiseAccumulator < FLAG_UPDATE_INTERVAL and raiseElapsed < FLAG_RAISE_DURATION then
+		if raiseAccumulator < FLAG_UPDATE_INTERVAL and raiseElapsed < activeRaiseDuration then
 			return
 		end
 		raiseAccumulator = 0
 
-		local t = math.clamp(raiseElapsed / FLAG_RAISE_DURATION, 0, 1)
+		local t = math.clamp(raiseElapsed / activeRaiseDuration, 0, 1)
 		local smoothAlpha = t * t * (3 - 2 * t)
 		applyFlagProgress(smoothAlpha)
 
@@ -184,7 +197,10 @@ function CeremonyService.triggerFlagRaise(): ()
 	end)
 end
 
-function CeremonyService.participate(player: Player): Types.ActivityRewardResult
+function CeremonyService.participate(
+	player: Player,
+	skipFlagRaise: boolean?
+): Types.ActivityRewardResult
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return {
 			ok = false,
@@ -196,7 +212,7 @@ function CeremonyService.participate(player: Player): Types.ActivityRewardResult
 		}
 	end
 
-	if not isRaising then
+	if not skipFlagRaise and not isRaising then
 		CeremonyService.triggerFlagRaise()
 	end
 

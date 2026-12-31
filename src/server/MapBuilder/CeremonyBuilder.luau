@@ -580,28 +580,52 @@ local function buildPancasilaBoard(parent: Folder, bx: number, bz: number): Mode
 	return model
 end
 
--- Subtle painted white line-up markers for Kelas 1-6 ceremony rows (X = -8..-2.5, Z = -14..4)
-local function buildLineupMarkers(parent: Folder): Folder
+type RoleMarkerSpec = {
+	name: string,
+	role: string,
+	xM: number,
+	yM: number,
+	zM: number,
+	sizeM: number,
+	color: Color3,
+}
+
+-- Clean, symmetric ceremony lineup & officer markers inside open courtyard
+-- (X = -10.0..-2.2, Z = -14.0..4.5). All strips are flat, CanCollide=false, CastShadow=false.
+local function buildLineupMarkers(
+	parent: Folder,
+	podCX: number,
+	podCZ: number,
+	podTopY: number
+): Folder
 	local folder = MapUtils.ensureFolder(parent, "LineupMarkers")
 
 	local lineCol = SchoolPalette.Courtyard.CourtLineWhite
+	local goldCol = SchoolPalette.UIv6.KoperasiGold
+	local redCol = SchoolPalette.Courtyard.FlagRed
+	local tealCol = SchoolPalette.UIv4.PrimaryTeal
+	local indigoCol = SchoolPalette.UIv4.PrimaryIndigo
 	local lineMat = Enum.Material.SmoothPlastic
 	local lineY = 0.006
 	local lineH = 0.008
 	local lineTransp = 0.24
-	local xStart = -8.0
-	local xEnd = -2.5
-	local zMin = -13.2
-	local zMax = 3.2
 
-	-- Subtle front leader guide strip along X = -8.0
+	-- 6 Kelas 1-6 row lines centered symmetrically on ceremony podium axis (Z = -5.55),
+	-- completely clear of GateConcreteApron toe (X >= -4.09), PapanPengumuman (Z >= 3.56),
+	-- ClubCorner (Z <= -14.10), and TournamentBoard (X >= -0.85).
+	local xStart = -7.80
+	local xEnd = -4.15
+	local zMin = -12.80
+	local zMax = 1.70
+
+	-- Front leader alignment strip along X = -7.80
 	makeBoxTrimM(
 		folder,
 		"FrontLeaderLine",
 		xStart - 0.04,
-		zMin - 0.3,
+		zMin - 0.25,
 		xStart + 0.04,
-		zMax + 0.3,
+		zMax + 0.25,
 		lineY,
 		lineH,
 		lineCol,
@@ -610,15 +634,11 @@ local function buildLineupMarkers(parent: Folder): Folder
 		lineTransp
 	)
 
-	-- 6 evenly spaced ceremony row lines for Kelas 1-6 inside Z = -14..4
 	local rowCount = 6
 	local zStep = (zMax - zMin) / (rowCount - 1)
-	-- Column ticks matching NpcWaypointGraph "upacara" formation columns (X = -7.4, -5.6, -3.8)
-	local colXs = { -7.4, -5.6, -3.8 }
-
 	for row = 1, rowCount do
 		local rowZ = zMin + (row - 1) * zStep
-		makeBoxTrimM(
+		local rowStrip = makeBoxTrimM(
 			folder,
 			"KelasRow_" .. tostring(row),
 			xStart,
@@ -632,23 +652,121 @@ local function buildLineupMarkers(parent: Folder): Folder
 			false,
 			lineTransp
 		)
+		rowStrip:SetAttribute("CeremonyRole", "Kelas" .. tostring(row))
+	end
 
-		for colIdx, colX in ipairs(colXs) do
-			makeBoxTrimM(
-				folder,
-				"KelasRow_" .. tostring(row) .. "_Tick_" .. tostring(colIdx),
-				colX - 0.03,
-				rowZ - 0.16,
-				colX + 0.03,
-				rowZ + 0.16,
-				lineY,
-				lineH,
-				lineCol,
-				lineMat,
-				false,
-				lineTransp
-			)
-		end
+	-- Compact role pads: Pembina (on podium), Pemimpin (front center), 3 Pengibar Bendera
+	-- (east side of TiangBendera -10.74, 1.58), and 5 Petugas Upacara flanking podium.
+	local roleMarkers: { RoleMarkerSpec } = {
+		{
+			name = "PembinaUpacaraMark",
+			role = "PembinaUpacara",
+			xM = podCX - 0.30,
+			yM = podTopY + 0.002,
+			zM = podCZ,
+			sizeM = 0.40,
+			color = goldCol,
+		},
+		{
+			name = "PemimpinUpacaraMark",
+			role = "PemimpinUpacara",
+			xM = -8.65,
+			yM = lineY,
+			zM = podCZ,
+			sizeM = 0.40,
+			color = redCol,
+		},
+		{
+			name = "PengibarBendera_1",
+			role = "PengibarBendera",
+			xM = -9.75,
+			yM = lineY,
+			zM = 1.58,
+			sizeM = 0.32,
+			color = redCol,
+		},
+		{
+			name = "PengibarBendera_2",
+			role = "PengibarBendera",
+			xM = -9.75,
+			yM = lineY,
+			zM = 0.90,
+			sizeM = 0.32,
+			color = lineCol,
+		},
+		{
+			name = "PengibarBendera_3",
+			role = "PengibarBendera",
+			xM = -9.75,
+			yM = lineY,
+			zM = 2.26,
+			sizeM = 0.32,
+			color = lineCol,
+		},
+		{
+			name = "Petugas_MC",
+			role = "MC_Protokol",
+			xM = -9.95,
+			yM = lineY,
+			zM = -3.70,
+			sizeM = 0.32,
+			color = tealCol,
+		},
+		{
+			name = "Petugas_Dirigen",
+			role = "Dirigen",
+			xM = -9.95,
+			yM = lineY,
+			zM = -2.75,
+			sizeM = 0.32,
+			color = indigoCol,
+		},
+		{
+			name = "Petugas_Pancasila",
+			role = "PembacaPancasila",
+			xM = -9.95,
+			yM = lineY,
+			zM = -7.40,
+			sizeM = 0.32,
+			color = tealCol,
+		},
+		{
+			name = "Petugas_UUD1945",
+			role = "PembacaUUD1945",
+			xM = -9.95,
+			yM = lineY,
+			zM = -8.25,
+			sizeM = 0.32,
+			color = indigoCol,
+		},
+		{
+			name = "Petugas_Doa",
+			role = "PembacaDoa",
+			xM = -9.95,
+			yM = lineY,
+			zM = -9.10,
+			sizeM = 0.32,
+			color = tealCol,
+		},
+	}
+
+	for _, spec in ipairs(roleMarkers) do
+		local hs = spec.sizeM / 2
+		local pad = makeBoxTrimM(
+			folder,
+			spec.name,
+			spec.xM - hs,
+			spec.zM - hs,
+			spec.xM + hs,
+			spec.zM + hs,
+			spec.yM,
+			lineH,
+			spec.color,
+			lineMat,
+			false,
+			lineTransp
+		)
+		pad:SetAttribute("CeremonyRole", spec.role)
 	end
 
 	return folder
@@ -680,8 +798,8 @@ function CeremonyBuilder.build(parent: Folder, denah: any): Folder
 	local boardZ = podCZ - podWidthZ / 2 - 2.35
 	buildPancasilaBoard(folder, boardX, boardZ)
 
-	-- Subtle painted white line-up strips for Kelas 1-6 ceremony rows
-	buildLineupMarkers(folder)
+	-- Subtle painted white line-up strips & role pads for ceremony formation
+	buildLineupMarkers(folder, podCX, podCZ, podTopY)
 
 	return folder
 end

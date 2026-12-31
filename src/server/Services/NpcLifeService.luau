@@ -57,10 +57,21 @@ export type NpcLifeDeps = {
 	remotes: any?,
 }
 
+export type ActivityOverride = {
+	pos: Vector3,
+	yaw: number,
+	pose: string?,
+	label: string?,
+}
+
 type SimState = {
 	def: NpcLifeDef,
 	pos: Vector3,
 	yaw: number,
+	renderPos: Vector3,
+	renderYaw: number,
+	boundAtClock: number,
+	idleOffset: Vector3,
 	currentNode: string,
 	targetNode: string,
 	activity: string,
@@ -71,11 +82,17 @@ type SimState = {
 	waypointNodes: { string },
 	waypointIndex: number,
 	walkPhase: number,
+	posePhase: number,
 	walkSpeedStuds: number,
 	rigIndex: number?,
 	shirtColor: Color3,
 	pantsColor: Color3,
 	skinColor: Color3,
+	isFemale: boolean,
+	hasHijab: boolean,
+	hasPeci: boolean,
+	hairColor: Color3,
+	hijabColor: Color3,
 	scale: number,
 }
 
@@ -88,10 +105,24 @@ type RigSlot = {
 	rightArm: Part,
 	leftLeg: Part,
 	rightLeg: Part,
+	leftShoe: Part,
+	rightShoe: Part,
+	eyeL: Part,
+	eyeR: Part,
+	smile: Part,
+	hairTop: Part,
+	hairBack: Part,
+	hijabCap: Part,
+	hijabBack: Part,
+	hijabDrape: Part,
+	peci: Part,
 	umbrellaHandle: Part,
 	umbrellaCanopy: Part,
 	prompt: ProximityPrompt,
 	npcId: string?,
+	dirty: boolean,
+	lastPoseKey: string,
+	lastShowUmbrella: boolean,
 }
 
 type WaypointGraphLike = {
@@ -109,15 +140,21 @@ local DATA_ITEM_NAME = "npc_families_v5"
 local DIALOG_TAG = "CimponDialogNpc"
 
 local STUDS_PER_METER = Config.STUDS_PER_METER
-local DEFAULT_SIM_TICK_SEC = 0.75
+local DEFAULT_SIM_TICK_SEC = 0.50
+local DEFAULT_RENDER_INTERVAL_SEC = 0.05
 local DEFAULT_MAX_RIGS = 18
 local DEFAULT_SPAWN_RADIUS_M = 52
-local DEFAULT_DESPAWN_RADIUS_M = 64
+local DEFAULT_DESPAWN_RADIUS_M = 70
+local DEFAULT_MIN_DWELL_SEC = 12.0
+local DESPAWN_FORCE_MULTIPLIER = 1.35
 local DEFAULT_WALK_SPEED_MS = 2.4
 local ESCORT_OFFSET_STUDS = 0.9 * STUDS_PER_METER
 local ESCORT_DIRECT_RADIUS_STUDS = 6.0 * STUDS_PER_METER
 local WAYPOINT_REACH_EPSILON = 0.35 * STUDS_PER_METER
+local SNAP_TELEPORT_DIST_STUDS = 12.0 * STUDS_PER_METER
 local ROAD_Y_M = Config.ROAD_ELEVATION_M
+local PARKED_CFRAME = CFrame.new(0, -500, 0)
+local TWO_PI = math.pi * 2
 
 local VALID_WEATHER: { [string]: boolean } = {
 	cerah = true,
@@ -146,8 +183,59 @@ local SHELTERED_NODES: { [string]: boolean } = table.freeze({
 local DEFAULT_SHIRT = Color3.fromRGB(240, 240, 238)
 local DEFAULT_PANTS = Color3.fromRGB(64, 72, 86)
 local DEFAULT_SKIN = Color3.fromRGB(216, 174, 138)
+local SHOE_COLOR = Color3.fromRGB(36, 36, 38)
+local EYE_COLOR = Color3.fromRGB(28, 26, 28)
+local SMILE_COLOR = Color3.fromRGB(128, 72, 66)
+local PECI_COLOR = Color3.fromRGB(28, 28, 30)
 local UMBRELLA_HANDLE_COLOR = Color3.fromRGB(52, 54, 58)
 local UMBRELLA_CANOPY_COLOR = Color3.fromRGB(28, 128, 168)
+
+local HAIR_PALETTE: { Color3 } = table.freeze({
+	Color3.fromRGB(28, 24, 22),
+	Color3.fromRGB(40, 32, 28),
+	Color3.fromRGB(54, 40, 30),
+})
+
+local HIJAB_PALETTE: { Color3 } = table.freeze({
+	Color3.fromRGB(198, 176, 136), -- khaki
+	Color3.fromRGB(124, 48, 58), -- maroon
+	Color3.fromRGB(52, 74, 108), -- slate navy
+	Color3.fromRGB(92, 118, 96), -- sage
+	Color3.fromRGB(214, 198, 178), -- warm cream
+})
+
+local FEMALE_FIRST_NAMES: { [string]: boolean } = table.freeze({
+	nadia = true,
+	ratna = true,
+	putri = true,
+	alya = true,
+	citra = true,
+	kirana = true,
+	nisa = true,
+	tari = true,
+	sinta = true,
+	rere = true,
+	dewi = true,
+	sari = true,
+	wati = true,
+	endang = true,
+	rini = true,
+	sumi = true,
+	lestari = true,
+	ratih = true,
+	maya = true,
+	marni = true,
+	wulan = true,
+	lilis = true,
+	yanti = true,
+	hasanah = true,
+})
+
+local ANIMATED_POSES: { [string]: boolean } = table.freeze({
+	exercise = true,
+	flag_pull = true,
+	sweep = true,
+})
 
 local FALLBACK_NODES_M: { [string]: Vector3 } = table.freeze({
 	gerbang = Vector3.new(-1.5, ROAD_Y_M, -0.3),
@@ -491,6 +579,7 @@ local waypointGraph: WaypointGraphLike? = nil
 local simStates: { SimState } = {}
 local simById: { [string]: SimState } = {}
 local dramaFocusSet: { [string]: boolean } = {}
+local activityOverrides: { [string]: ActivityOverride } = {}
 local families: { Types.NpcFamilyDef } = {}
 local familyById: { [string]: Types.NpcFamilyDef } = {}
 
@@ -501,11 +590,88 @@ local moveCFrames: { CFrame } = {}
 local currentHour = Config.SCHOOL_DAY_START_HOUR
 local currentWeatherId: Types.WeatherId = "cerah"
 local isRaining = false
-local accumulator = 0
+local simAccumulator = 0
+local renderAccumulator = 0
 local activeRigCount = 0
 local remotesRef: any? = nil
 local lastBroadcastAt = -math.huge
 local NPC_LIFE_BROADCAST_INTERVAL_SEC = 2.0
+
+local function computeStableHash(str: string): number
+	local h = 5381
+	for i = 1, #str do
+		h = (h * 33 + string.byte(str, i)) % 2147483647
+	end
+	return h
+end
+
+local function computeIdleOffsetStuds(npcId: string): Vector3
+	local h = computeStableHash(npcId)
+	local angle = ((h % 360) / 360) * TWO_PI
+	local radiusFrac = ((math.floor(h / 360)) % 1000) / 999
+	local radiusM = 0.85 + radiusFrac * (1.9 - 0.85)
+	local rStuds = radiusM * STUDS_PER_METER
+	return Vector3.new(math.cos(angle) * rStuds, 0, math.sin(angle) * rStuds)
+end
+
+local function lerpAngle(fromYaw: number, toYaw: number, alpha: number): number
+	local diff = ((toYaw - fromYaw + math.pi) % TWO_PI) - math.pi
+	return fromYaw + diff * alpha
+end
+
+local function inferAppearance(def: NpcLifeDef): (boolean, boolean, boolean, Color3, Color3)
+	local h = computeStableHash(def.id)
+	local nameLower = string.lower(def.name)
+	local roleLower = string.lower(def.role)
+	local relLower = string.lower(def.relation)
+	local firstWord = string.match(nameLower, "^(%a+)") or ""
+
+	local isFemale = relLower == "ibu"
+		or relLower == "istri"
+		or relLower == "nenek"
+		or firstWord == "bu"
+		or firstWord == "ibu"
+		or firstWord == "mbak"
+		or firstWord == "nyai"
+		or FEMALE_FIRST_NAMES[firstWord] == true
+		or string.find(roleLower, "ibu ", 1, true) ~= nil
+		or string.find(roleLower, "siswi", 1, true) ~= nil
+
+	local isTeacherOrStaff = string.find(roleLower, "guru", 1, true) ~= nil
+		or string.find(roleLower, "kepala sekolah", 1, true) ~= nil
+		or string.find(roleLower, "pustakawan", 1, true) ~= nil
+		or string.find(roleLower, "koperasi", 1, true) ~= nil
+
+	local hasHijab = false
+	if isFemale then
+		if def.isChild then
+			hasHijab = (h % 2) == 0
+		else
+			hasHijab = true
+		end
+	end
+
+	local hasPeci = false
+	if not isFemale then
+		hasPeci = relLower == "kakek"
+			or string.find(roleLower, "takmir", 1, true) ~= nil
+			or string.find(roleLower, "marbot", 1, true) ~= nil
+			or string.find(roleLower, "masjid", 1, true) ~= nil
+			or string.find(roleLower, "kepala dusun", 1, true) ~= nil
+			or string.find(roleLower, "ustadz", 1, true) ~= nil
+	end
+
+	local hairColor = HAIR_PALETTE[(h % #HAIR_PALETTE) + 1]
+	local hijabColor = if isTeacherOrStaff
+		then HIJAB_PALETTE[1]
+		else HIJAB_PALETTE[((math.floor(h / 7)) % #HIJAB_PALETTE) + 1]
+
+	return isFemale, hasHijab, hasPeci, hairColor, hijabColor
+end
+
+local function isNpcFocused(npcId: string): boolean
+	return dramaFocusSet[npcId] == true or activityOverrides[npcId] ~= nil
+end
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -889,9 +1055,11 @@ end
 
 local function assignTargetNode(state: SimState, targetNode: string, snap: boolean): ()
 	state.targetNode = targetNode
+	local targetPos = getNodePosStuds(targetNode) + state.idleOffset
 	if snap then
-		local pos = getNodePosStuds(targetNode)
-		state.pos = pos
+		state.pos = targetPos
+		state.renderPos = targetPos
+		state.renderYaw = state.yaw
 		state.currentNode = targetNode
 		state.isMoving = false
 		table.clear(state.waypoints)
@@ -903,26 +1071,56 @@ local function assignTargetNode(state: SimState, targetNode: string, snap: boole
 		return
 	end
 	local path, nodeIds = findGraphPath(state.currentNode, targetNode)
+	if #path > 0 then
+		path[#path] = targetPos
+	end
 	state.waypoints = path
 	state.waypointNodes = nodeIds
 	state.waypointIndex = 1
 	state.isMoving = #path > 0
 end
 
+local function refreshStateTarget(state: SimState, snap: boolean): ()
+	local override = activityOverrides[state.def.id]
+	if override ~= nil then
+		state.isSheltering = false
+		state.activeEscortTargetId = nil
+		if override.label ~= nil and #override.label > 0 then
+			state.activity = override.label
+		end
+		table.clear(state.waypoints)
+		table.clear(state.waypointNodes)
+		state.waypointIndex = 1
+		if snap then
+			state.pos = override.pos
+			state.yaw = override.yaw
+			state.renderPos = override.pos
+			state.renderYaw = override.yaw
+			state.isMoving = false
+		else
+			local flatDist =
+				Vector3.new(override.pos.X - state.pos.X, 0, override.pos.Z - state.pos.Z).Magnitude
+			state.isMoving = flatDist > WAYPOINT_REACH_EPSILON
+		end
+		return
+	end
+	if isRaining then
+		state.isSheltering = true
+		state.activity = "Berteduh dari hujan"
+		state.activeEscortTargetId = nil
+		assignTargetNode(state, state.def.rainOverrideNode, snap)
+	else
+		state.isSheltering = false
+		local slot = getActiveSlot(state.def, currentHour)
+		state.activity = slot.activity
+		state.activeEscortTargetId = slot.escortTargetId
+		assignTargetNode(state, slot.nodeId, snap)
+	end
+end
+
 local function refreshAllTargets(snap: boolean): ()
 	for _, state in ipairs(simStates) do
-		if isRaining then
-			state.isSheltering = true
-			state.activity = "Berteduh dari hujan"
-			state.activeEscortTargetId = nil
-			assignTargetNode(state, state.def.rainOverrideNode, snap)
-		else
-			state.isSheltering = false
-			local slot = getActiveSlot(state.def, currentHour)
-			state.activity = slot.activity
-			state.activeEscortTargetId = slot.escortTargetId
-			assignTargetNode(state, slot.nodeId, snap)
-		end
+		refreshStateTarget(state, snap)
 	end
 end
 
@@ -947,12 +1145,39 @@ local function createRigSlot(index: number): RigSlot
 	local model = Instance.new("Model")
 	model.Name = string.format("NpcRig_%02d", index)
 
-	local torso = makeRigPart(model, "Torso", Vector3.new(1.5, 1.8, 0.8), DEFAULT_SHIRT)
-	local head = makeRigPart(model, "Head", Vector3.new(1.0, 1.0, 1.0), DEFAULT_SKIN)
-	local leftArm = makeRigPart(model, "LeftArm", Vector3.new(0.55, 1.6, 0.55), DEFAULT_SHIRT)
-	local rightArm = makeRigPart(model, "RightArm", Vector3.new(0.55, 1.6, 0.55), DEFAULT_SHIRT)
-	local leftLeg = makeRigPart(model, "LeftLeg", Vector3.new(0.62, 1.6, 0.62), DEFAULT_PANTS)
-	local rightLeg = makeRigPart(model, "RightLeg", Vector3.new(0.62, 1.6, 0.62), DEFAULT_PANTS)
+	local torso = makeRigPart(model, "Torso", Vector3.new(1.28, 1.48, 0.64), DEFAULT_SHIRT)
+	local head = makeRigPart(model, "Head", Vector3.new(0.88, 0.88, 0.88), DEFAULT_SKIN)
+	local headMesh = Instance.new("SpecialMesh")
+	headMesh.MeshType = Enum.MeshType.Head
+	headMesh.Scale = Vector3.new(1.12, 1.12, 1.12)
+	headMesh.Parent = head
+
+	local leftArm = makeRigPart(model, "LeftArm", Vector3.new(0.42, 1.24, 0.42), DEFAULT_SHIRT)
+	local rightArm = makeRigPart(model, "RightArm", Vector3.new(0.42, 1.24, 0.42), DEFAULT_SHIRT)
+	local leftLeg = makeRigPart(model, "LeftLeg", Vector3.new(0.48, 1.48, 0.50), DEFAULT_PANTS)
+	local rightLeg = makeRigPart(model, "RightLeg", Vector3.new(0.48, 1.48, 0.50), DEFAULT_PANTS)
+	local leftShoe = makeRigPart(model, "LeftShoe", Vector3.new(0.46, 0.24, 0.66), SHOE_COLOR)
+	local rightShoe = makeRigPart(model, "RightShoe", Vector3.new(0.46, 0.24, 0.66), SHOE_COLOR)
+
+	-- Face details (eyes & smile, all CastShadow = false)
+	local eyeL = makeRigPart(model, "EyeL", Vector3.new(0.11, 0.13, 0.04), EYE_COLOR)
+	local eyeR = makeRigPart(model, "EyeR", Vector3.new(0.11, 0.13, 0.04), EYE_COLOR)
+	local smile = makeRigPart(model, "Smile", Vector3.new(0.24, 0.05, 0.04), SMILE_COLOR)
+
+	-- Reusable headwear/hair accessories (visibility toggled per NPC in bindRigToNpc)
+	local hairTop = makeRigPart(model, "HairTop", Vector3.new(0.94, 0.34, 0.94), HAIR_PALETTE[1])
+	local hairBack = makeRigPart(model, "HairBack", Vector3.new(0.92, 0.46, 0.28), HAIR_PALETTE[1])
+	local hijabCap = makeRigPart(model, "HijabCap", Vector3.new(0.98, 0.88, 0.94), HIJAB_PALETTE[1])
+	local hijabBack =
+		makeRigPart(model, "HijabBack", Vector3.new(1.00, 0.78, 0.62), HIJAB_PALETTE[1])
+	local hijabDrape =
+		makeRigPart(model, "HijabDrape", Vector3.new(0.88, 0.34, 0.44), HIJAB_PALETTE[1])
+	local peci = makeRigPart(model, "Peci", Vector3.new(0.94, 0.32, 0.96), PECI_COLOR)
+
+	hijabCap.Transparency = 1
+	hijabBack.Transparency = 1
+	hijabDrape.Transparency = 1
+	peci.Transparency = 1
 
 	-- 2-part lightweight umbrella (hidden when dry)
 	local umbrellaHandle =
@@ -985,10 +1210,24 @@ local function createRigSlot(index: number): RigSlot
 		rightArm = rightArm,
 		leftLeg = leftLeg,
 		rightLeg = rightLeg,
+		leftShoe = leftShoe,
+		rightShoe = rightShoe,
+		eyeL = eyeL,
+		eyeR = eyeR,
+		smile = smile,
+		hairTop = hairTop,
+		hairBack = hairBack,
+		hijabCap = hijabCap,
+		hijabBack = hijabBack,
+		hijabDrape = hijabDrape,
+		peci = peci,
 		umbrellaHandle = umbrellaHandle,
 		umbrellaCanopy = umbrellaCanopy,
 		prompt = prompt,
 		npcId = nil,
+		dirty = true,
+		lastPoseKey = "stand",
+		lastShowUmbrella = false,
 	}
 end
 
@@ -999,14 +1238,30 @@ local function bindRigToNpc(slot: RigSlot, state: SimState): ()
 	end
 	slot.npcId = state.def.id
 	state.rigIndex = slot.index
+	state.boundAtClock = os.clock()
+	-- Snap render state immediately so spawning never slides across the map.
+	state.renderPos = state.pos
+	state.renderYaw = state.yaw
+	slot.dirty = true
 
 	local s = state.scale
-	slot.torso.Size = Vector3.new(1.5, 1.8, 0.8) * s
-	slot.head.Size = Vector3.new(1.0, 1.0, 1.0) * s
-	slot.leftArm.Size = Vector3.new(0.55, 1.6, 0.55) * s
-	slot.rightArm.Size = Vector3.new(0.55, 1.6, 0.55) * s
-	slot.leftLeg.Size = Vector3.new(0.62, 1.6, 0.62) * s
-	slot.rightLeg.Size = Vector3.new(0.62, 1.6, 0.62) * s
+	slot.torso.Size = Vector3.new(1.28, 1.48, 0.64) * s
+	slot.head.Size = Vector3.new(0.88, 0.88, 0.88) * s
+	slot.leftArm.Size = Vector3.new(0.42, 1.24, 0.42) * s
+	slot.rightArm.Size = Vector3.new(0.42, 1.24, 0.42) * s
+	slot.leftLeg.Size = Vector3.new(0.48, 1.48, 0.50) * s
+	slot.rightLeg.Size = Vector3.new(0.48, 1.48, 0.50) * s
+	slot.leftShoe.Size = Vector3.new(0.46, 0.24, 0.66) * s
+	slot.rightShoe.Size = Vector3.new(0.46, 0.24, 0.66) * s
+	slot.eyeL.Size = Vector3.new(0.11, 0.13, 0.04) * s
+	slot.eyeR.Size = Vector3.new(0.11, 0.13, 0.04) * s
+	slot.smile.Size = Vector3.new(0.24, 0.05, 0.04) * s
+	slot.hairTop.Size = Vector3.new(0.94, 0.34, 0.94) * s
+	slot.hairBack.Size = Vector3.new(0.92, if state.isFemale then 0.68 else 0.46, 0.28) * s
+	slot.hijabCap.Size = Vector3.new(0.98, 0.88, 0.94) * s
+	slot.hijabBack.Size = Vector3.new(1.00, 0.78, 0.62) * s
+	slot.hijabDrape.Size = Vector3.new(0.88, 0.34, 0.44) * s
+	slot.peci.Size = Vector3.new(0.94, 0.32, 0.96) * s
 
 	slot.torso.Color = state.shirtColor
 	slot.leftArm.Color = state.shirtColor
@@ -1014,6 +1269,21 @@ local function bindRigToNpc(slot: RigSlot, state: SimState): ()
 	slot.leftLeg.Color = state.pantsColor
 	slot.rightLeg.Color = state.pantsColor
 	slot.head.Color = state.skinColor
+	slot.hairTop.Color = state.hairColor
+	slot.hairBack.Color = state.hairColor
+	slot.hijabCap.Color = state.hijabColor
+	slot.hijabBack.Color = state.hijabColor
+	slot.hijabDrape.Color = state.hijabColor
+
+	local hijabTrans = if state.hasHijab then 0 else 1
+	local hairTrans = if state.hasHijab then 1 else 0
+	local peciTrans = if not state.hasHijab and state.hasPeci then 0 else 1
+	slot.hijabCap.Transparency = hijabTrans
+	slot.hijabBack.Transparency = hijabTrans
+	slot.hijabDrape.Transparency = hijabTrans
+	slot.hairTop.Transparency = hairTrans
+	slot.hairBack.Transparency = hairTrans
+	slot.peci.Transparency = peciTrans
 
 	slot.model.Name = state.def.id
 	slot.model:SetAttribute("NpcId", state.def.id)
@@ -1026,9 +1296,12 @@ local function bindRigToNpc(slot: RigSlot, state: SimState): ()
 	slot.prompt.ObjectText = state.def.name
 	slot.prompt.Enabled = true
 
-	local umbrellaTrans = if isRaining and state.isSheltering then 0 else 1
+	local showUmbrella = isRaining and state.isSheltering
+	local umbrellaTrans = if showUmbrella then 0 else 1
 	slot.umbrellaHandle.Transparency = umbrellaTrans
 	slot.umbrellaCanopy.Transparency = umbrellaTrans
+	slot.lastShowUmbrella = showUmbrella
+	slot.lastPoseKey = "bind"
 
 	slot.model.Parent = folder
 end
@@ -1045,6 +1318,9 @@ local function unbindRig(slot: RigSlot): ()
 	slot.prompt:SetAttribute("NpcId", nil)
 	slot.umbrellaHandle.Transparency = 1
 	slot.umbrellaCanopy.Transparency = 1
+	slot.lastShowUmbrella = false
+	slot.dirty = false
+	slot.torso.CFrame = PARKED_CFRAME
 	slot.model.Parent = nil
 end
 
@@ -1062,6 +1338,22 @@ local function getSimTickSec(): number
 		return cfg
 	end
 	return DEFAULT_SIM_TICK_SEC
+end
+
+local function getRenderIntervalSec(): number
+	local cfg = (Config :: any).NPC_RENDER_INTERVAL_SEC
+	if isFiniteNumber(cfg) and cfg >= 0.016 then
+		return cfg
+	end
+	return DEFAULT_RENDER_INTERVAL_SEC
+end
+
+local function getLodMinDwellSec(): number
+	local cfg = (Config :: any).NPC_LOD_MIN_DWELL_SEC
+	if isFiniteNumber(cfg) and cfg >= 0 then
+		return cfg
+	end
+	return DEFAULT_MIN_DWELL_SEC
 end
 
 local function getLodRadiiStuds(): (number, number)
@@ -1105,22 +1397,33 @@ local function nearestDistanceTo(pos: Vector3, playerPositions: { Vector3 }): nu
 end
 
 local function updateLodPool(playerPositions: { Vector3 }): ()
+	local now = os.clock()
 	local maxRigs = getMaxActiveRigs()
 	local spawnRadius, despawnRadius = getLodRadiiStuds()
+	local forceEvictRadius = despawnRadius * DESPAWN_FORCE_MULTIPLIER
+	local minDwellSec = getLodMinDwellSec()
 
 	local activeCount = 0
 	for _, slot in ipairs(rigPool) do
 		local npcId = slot.npcId
 		if npcId ~= nil then
 			local state = simById[npcId]
-			local isFocus = dramaFocusSet[npcId] == true
-			if
-				state == nil
-				or (not isFocus and nearestDistanceTo(state.pos, playerPositions) > despawnRadius)
-			then
+			if state == nil then
 				unbindRig(slot)
 			else
-				activeCount += 1
+				local isFocus = isNpcFocused(npcId)
+				local dist = nearestDistanceTo(state.pos, playerPositions)
+				local dwellElapsed = now - state.boundAtClock
+				local shouldEvict = not isFocus
+					and (
+						dist > forceEvictRadius
+						or (dist > despawnRadius and dwellElapsed >= minDwellSec)
+					)
+				if shouldEvict then
+					unbindRig(slot)
+				else
+					activeCount += 1
+				end
 			end
 		end
 	end
@@ -1128,7 +1431,7 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 	local candidates: { { state: SimState, dist: number, isFocus: boolean } } = {}
 	for _, state in ipairs(simStates) do
 		if state.rigIndex == nil then
-			local isFocus = dramaFocusSet[state.def.id] == true
+			local isFocus = isNpcFocused(state.def.id)
 			local dist = nearestDistanceTo(state.pos, playerPositions)
 			if isFocus or dist <= spawnRadius then
 				table.insert(candidates, {
@@ -1170,28 +1473,36 @@ local function updateLodPool(playerPositions: { Vector3 }): ()
 		candidateIdx += 1
 	end
 
-	-- Evict farthest non-focus rigs so active drama NPCs get priority inside cap.
+	-- Evict farthest non-focus rigs (preferring those past minDwell) so focus/activity NPCs fit.
 	while candidateIdx <= #candidates and candidates[candidateIdx].isFocus do
 		local evictSlot: RigSlot? = nil
 		local farthestDist = -1
+		local evictPastDwell: RigSlot? = nil
+		local farthestPastDwellDist = -1
 		for _, slot in ipairs(rigPool) do
 			local npcId = slot.npcId
-			if npcId ~= nil and dramaFocusSet[npcId] ~= true then
+			if npcId ~= nil and not isNpcFocused(npcId) then
 				local state = simById[npcId]
 				local dist = if state ~= nil
 					then nearestDistanceTo(state.pos, playerPositions)
 					else math.huge
+				local dwellElapsed = if state ~= nil then (now - state.boundAtClock) else math.huge
 				if dist > farthestDist then
 					farthestDist = dist
 					evictSlot = slot
 				end
+				if dwellElapsed >= minDwellSec and dist > farthestPastDwellDist then
+					farthestPastDwellDist = dist
+					evictPastDwell = slot
+				end
 			end
 		end
-		if evictSlot == nil then
+		local chosen = evictPastDwell or evictSlot
+		if chosen == nil then
 			break
 		end
-		unbindRig(evictSlot)
-		bindRigToNpc(evictSlot, candidates[candidateIdx].state)
+		unbindRig(chosen)
+		bindRigToNpc(chosen, candidates[candidateIdx].state)
 		candidateIdx += 1
 	end
 
@@ -1215,6 +1526,18 @@ end
 local function stepSimulation(dt: number): ()
 	for _, state in ipairs(simStates) do
 		local maxStep = state.walkSpeedStuds * dt
+		local override = activityOverrides[state.def.id]
+		if override ~= nil then
+			state.isSheltering = false
+			state.activeEscortTargetId = nil
+			local arrived = advanceToward(state, override.pos, maxStep)
+			state.isMoving = not arrived
+			if arrived then
+				state.yaw = override.yaw
+			end
+			continue
+		end
+
 		local escortId = state.activeEscortTargetId
 		if escortId ~= nil and not state.isSheltering then
 			local child = simById[escortId]
@@ -1228,8 +1551,6 @@ local function stepSimulation(dt: number): ()
 					state.currentNode = child.currentNode
 					if arrived then
 						state.yaw = child.yaw
-					else
-						state.walkPhase += dt * 6.5
 					end
 					continue
 				elseif state.targetNode ~= child.currentNode then
@@ -1250,7 +1571,6 @@ local function stepSimulation(dt: number): ()
 					end
 					state.waypointIndex += 1
 				end
-				state.walkPhase += dt * 6.5
 			end
 			if state.waypointIndex > wpCount then
 				state.currentNode = state.targetNode
@@ -1263,30 +1583,151 @@ local function stepSimulation(dt: number): ()
 	end
 end
 
-local function flushRigTransforms(): ()
+local function computePoseAngles(
+	pose: string,
+	isMoving: boolean,
+	walkPhase: number,
+	posePhase: number,
+	showUmbrella: boolean
+): (number, number, number, number, number, number, number, number)
+	-- Returns: torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX
+	if isMoving then
+		local swing = math.sin(walkPhase) * 0.42
+		return 0, 0, -swing, -0.08, if showUmbrella then 0.45 else swing, 0.08, swing, -swing
+	end
+	if pose == "salute" then
+		return 0, 0, 0.04, -0.06, 2.35, -0.35, 0, 0
+	elseif pose == "bow" then
+		return -0.22, -0.30, 0.05, -0.06, 0.05, 0.06, 0, 0
+	elseif pose == "pray" then
+		return -0.05, -0.08, 1.05, 0.22, 1.05, -0.22, 0, 0
+	elseif pose == "exercise" then
+		local lift = 1.65 + math.sin(posePhase * 2.2) * 0.85
+		local sway = math.sin(posePhase * 1.1) * 0.22
+		return 0, 0, lift, -0.18 - sway, lift, 0.18 - sway, 0, 0
+	elseif pose == "flag_pull" then
+		local pull = math.sin(posePhase * 2.0) * 0.42
+		return 0, 0.16, 1.55 + pull, 0.08, 1.55 - pull, -0.08, 0, 0
+	elseif pose == "sweep" then
+		local sweep = math.sin(posePhase * 2.4) * 0.38
+		return -0.08, -0.12, 0.95 + sweep, 0.18, 0.72 - sweep, -0.12, 0, 0
+	end
+	-- "stand" / idle
+	return 0, 0, 0.06, -0.08, if showUmbrella then 0.45 else 0.06, 0.08, 0, 0
+end
+
+local function flushRigTransforms(renderDt: number): ()
+	local alpha = if renderDt > 0 then (1 - math.exp(-renderDt * 8.0)) else 1
 	local idx = 0
+
 	for _, slot in ipairs(rigPool) do
 		local npcId = slot.npcId
 		if npcId ~= nil then
 			local state = simById[npcId]
 			if state ~= nil then
-				local s = state.scale
-				local swing = if state.isMoving then math.sin(state.walkPhase) * 0.42 else 0
-				local baseCF = CFrame.new(state.pos) * CFrame.Angles(0, state.yaw, 0)
-				local torsoCF = baseCF * CFrame.new(0, 2.5 * s, 0)
-				local headCF = torsoCF * CFrame.new(0, 1.45 * s, 0)
-				local legY = -1.7 * s
-				local armY = 0.0
-				local showUmbrella = isRaining and state.isSheltering
-				local uTrans = if showUmbrella then 0 else 1
+				local posDelta = state.pos - state.renderPos
+				local posDist = posDelta.Magnitude
+				local posChanged = false
 
-				if slot.umbrellaHandle.Transparency ~= uTrans then
+				if posDist > SNAP_TELEPORT_DIST_STUDS then
+					state.renderPos = state.pos
+					state.renderYaw = state.yaw
+					posChanged = true
+				elseif posDist > 0.005 then
+					if posDist <= 0.02 and not state.isMoving then
+						state.renderPos = state.pos
+					else
+						state.renderPos = state.renderPos:Lerp(state.pos, alpha)
+					end
+					posChanged = true
+				end
+
+				local yawDiff = ((state.yaw - state.renderYaw + math.pi) % TWO_PI) - math.pi
+				local yawChanged = false
+				if math.abs(yawDiff) > 0.005 then
+					state.renderYaw = lerpAngle(state.renderYaw, state.yaw, alpha)
+					yawChanged = true
+				end
+
+				local override = activityOverrides[npcId]
+				local pose = if override ~= nil and override.pose ~= nil
+					then override.pose
+					else "stand"
+				local showUmbrella = isRaining and state.isSheltering
+				local isPoseAnimated = (not state.isMoving) and ANIMATED_POSES[pose] == true
+				local poseKey = if state.isMoving then "walk" else pose
+
+				if state.isMoving or posDist > 0.12 then
+					state.walkPhase += renderDt * 6.5
+				end
+				if isPoseAnimated then
+					state.posePhase += renderDt * 4.0
+				end
+
+				local umbrellaChanged = slot.lastShowUmbrella ~= showUmbrella
+				if umbrellaChanged then
+					local uTrans = if showUmbrella then 0 else 1
 					slot.umbrellaHandle.Transparency = uTrans
 					slot.umbrellaCanopy.Transparency = uTrans
 					slot.model:SetAttribute("IsSheltering", state.isSheltering)
+					slot.lastShowUmbrella = showUmbrella
 				end
 
-				local handleCF = torsoCF * CFrame.new(0.85 * s, 1.65 * s, -0.35 * s)
+				local shouldMove = slot.dirty
+					or posChanged
+					or yawChanged
+					or state.isMoving
+					or isPoseAnimated
+					or umbrellaChanged
+					or slot.lastPoseKey ~= poseKey
+
+				if not shouldMove then
+					continue
+				end
+				slot.dirty = false
+				slot.lastPoseKey = poseKey
+
+				local s = state.scale
+				local torsoPitch, headPitch, leftArmX, leftArmZ, rightArmX, rightArmZ, leftLegX, rightLegX =
+					computePoseAngles(
+						pose,
+						state.isMoving or posDist > 0.12,
+						state.walkPhase,
+						state.posePhase,
+						showUmbrella
+					)
+
+				local baseCF = CFrame.new(state.renderPos) * CFrame.Angles(0, state.renderYaw, 0)
+				local torsoCF = baseCF
+					* CFrame.new(0, 2.44 * s, 0)
+					* CFrame.Angles(torsoPitch, 0, 0)
+				local headCF = torsoCF * CFrame.new(0, 1.24 * s, 0) * CFrame.Angles(headPitch, 0, 0)
+
+				local frontZ = -0.45 * s
+				local eyeY = 0.08 * s
+				local eyeX = 0.19 * s
+
+				local leftArmCF = torsoCF
+					* CFrame.new(-0.85 * s, 0.60 * s, 0)
+					* CFrame.Angles(leftArmX, 0, leftArmZ)
+					* CFrame.new(0, -0.52 * s, 0)
+				local rightArmCF = torsoCF
+					* CFrame.new(0.85 * s, 0.60 * s, 0)
+					* CFrame.Angles(rightArmX, 0, rightArmZ)
+					* CFrame.new(0, -0.52 * s, 0)
+
+				local leftLegCF = baseCF
+					* CFrame.new(-0.28 * s, 1.70 * s, 0)
+					* CFrame.Angles(leftLegX, 0, 0)
+					* CFrame.new(0, -0.74 * s, 0)
+				local rightLegCF = baseCF
+					* CFrame.new(0.28 * s, 1.70 * s, 0)
+					* CFrame.Angles(rightLegX, 0, 0)
+					* CFrame.new(0, -0.74 * s, 0)
+				local leftShoeCF = leftLegCF * CFrame.new(0, -0.84 * s, -0.08 * s)
+				local rightShoeCF = rightLegCF * CFrame.new(0, -0.84 * s, -0.08 * s)
+
+				local handleCF = torsoCF * CFrame.new(0.85 * s, 1.55 * s, -0.35 * s)
 				local canopyCF = handleCF * CFrame.new(0, 1.15, 0)
 
 				idx += 1
@@ -1299,27 +1740,63 @@ local function flushRigTransforms(): ()
 
 				idx += 1
 				moveParts[idx] = slot.leftArm
-				moveCFrames[idx] = torsoCF
-					* CFrame.new(-1.05 * s, armY, 0)
-					* CFrame.Angles(-swing, 0, 0)
+				moveCFrames[idx] = leftArmCF
 
 				idx += 1
 				moveParts[idx] = slot.rightArm
-				moveCFrames[idx] = torsoCF
-					* CFrame.new(1.05 * s, armY, 0)
-					* CFrame.Angles(if showUmbrella then 0.35 else swing, 0, 0)
+				moveCFrames[idx] = rightArmCF
 
 				idx += 1
 				moveParts[idx] = slot.leftLeg
-				moveCFrames[idx] = torsoCF
-					* CFrame.new(-0.38 * s, legY, 0)
-					* CFrame.Angles(swing, 0, 0)
+				moveCFrames[idx] = leftLegCF
 
 				idx += 1
 				moveParts[idx] = slot.rightLeg
-				moveCFrames[idx] = torsoCF
-					* CFrame.new(0.38 * s, legY, 0)
-					* CFrame.Angles(-swing, 0, 0)
+				moveCFrames[idx] = rightLegCF
+
+				idx += 1
+				moveParts[idx] = slot.leftShoe
+				moveCFrames[idx] = leftShoeCF
+
+				idx += 1
+				moveParts[idx] = slot.rightShoe
+				moveCFrames[idx] = rightShoeCF
+
+				idx += 1
+				moveParts[idx] = slot.eyeL
+				moveCFrames[idx] = headCF * CFrame.new(-eyeX, eyeY, frontZ)
+
+				idx += 1
+				moveParts[idx] = slot.eyeR
+				moveCFrames[idx] = headCF * CFrame.new(eyeX, eyeY, frontZ)
+
+				idx += 1
+				moveParts[idx] = slot.smile
+				moveCFrames[idx] = headCF * CFrame.new(0, -0.18 * s, frontZ)
+
+				idx += 1
+				moveParts[idx] = slot.hairTop
+				moveCFrames[idx] = headCF * CFrame.new(0, 0.32 * s, 0.02 * s)
+
+				idx += 1
+				moveParts[idx] = slot.hairBack
+				moveCFrames[idx] = headCF * CFrame.new(0, 0.04 * s, 0.32 * s)
+
+				idx += 1
+				moveParts[idx] = slot.hijabCap
+				moveCFrames[idx] = headCF * CFrame.new(0, 0.12 * s, 0.06 * s)
+
+				idx += 1
+				moveParts[idx] = slot.hijabBack
+				moveCFrames[idx] = headCF * CFrame.new(0, -0.06 * s, 0.18 * s)
+
+				idx += 1
+				moveParts[idx] = slot.hijabDrape
+				moveCFrames[idx] = headCF * CFrame.new(0, -0.44 * s, -0.14 * s)
+
+				idx += 1
+				moveParts[idx] = slot.peci
+				moveCFrames[idx] = headCF * CFrame.new(0, 0.44 * s, -0.02 * s)
 
 				idx += 1
 				moveParts[idx] = slot.umbrellaHandle
@@ -1364,12 +1841,6 @@ local function broadcastNpcLife(): ()
 	})
 end
 
-local function stepOnce(dt: number): ()
-	stepSimulation(dt)
-	updateLodPool(collectPlayerPositions())
-	flushRigTransforms()
-end
-
 function NpcLifeService.setSchoolHour(hour: number): ()
 	if not isFiniteNumber(hour) then
 		return
@@ -1392,7 +1863,7 @@ function NpcLifeService.setWeather(weatherId: Types.WeatherId, raining: boolean)
 	currentWeatherId = nextWeather
 	isRaining = nextRaining
 	refreshAllTargets(false)
-	flushRigTransforms()
+	flushRigTransforms(0)
 	if changed then
 		broadcastNpcLife()
 	end
@@ -1409,8 +1880,73 @@ function NpcLifeService.setDramaFocusNpcIds(npcIds: { string }): ()
 	end
 	if started then
 		updateLodPool(collectPlayerPositions())
-		flushRigTransforms()
+		flushRigTransforms(0)
 	end
+end
+
+function NpcLifeService.setActivityOverrides(overrides: { [string]: ActivityOverride }?): ()
+	local prevIds: { [string]: boolean } = {}
+	for npcId in pairs(activityOverrides) do
+		prevIds[npcId] = true
+	end
+	table.clear(activityOverrides)
+
+	if type(overrides) == "table" then
+		for npcId, ov in pairs(overrides) do
+			if
+				type(npcId) == "string"
+				and #npcId > 0
+				and type(ov) == "table"
+				and typeof(ov.pos) == "Vector3"
+				and isFiniteNumber(ov.yaw)
+			then
+				activityOverrides[npcId] = {
+					pos = ov.pos,
+					yaw = ov.yaw,
+					pose = if type(ov.pose) == "string" then ov.pose else "stand",
+					label = if type(ov.label) == "string" then ov.label else nil,
+				}
+				local state = simById[npcId]
+				if state ~= nil then
+					refreshStateTarget(state, false)
+				end
+				prevIds[npcId] = nil
+			end
+		end
+	end
+
+	for removedId in pairs(prevIds) do
+		local state = simById[removedId]
+		if state ~= nil then
+			refreshStateTarget(state, false)
+		end
+	end
+
+	if started then
+		updateLodPool(collectPlayerPositions())
+		flushRigTransforms(0)
+	end
+end
+
+function NpcLifeService.clearActivityOverrides(): ()
+	if next(activityOverrides) == nil then
+		return
+	end
+	table.clear(activityOverrides)
+	refreshAllTargets(false)
+	if started then
+		updateLodPool(collectPlayerPositions())
+		flushRigTransforms(0)
+	end
+end
+
+function NpcLifeService.getRosterIds(): { string }
+	local out: { string } = table.create(#simStates)
+	for _, state in ipairs(simStates) do
+		table.insert(out, state.def.id)
+	end
+	table.sort(out)
+	return out
 end
 
 function NpcLifeService.getNpcDef(npcId: string): NpcLifeDef?
@@ -1545,6 +2081,7 @@ function NpcLifeService.stop(): ()
 	table.clear(simStates)
 	table.clear(simById)
 	table.clear(dramaFocusSet)
+	table.clear(activityOverrides)
 	table.clear(families)
 	table.clear(familyById)
 	table.clear(moveParts)
@@ -1553,7 +2090,8 @@ function NpcLifeService.stop(): ()
 	remotesRef = nil
 	lastBroadcastAt = -math.huge
 	activeRigCount = 0
-	accumulator = 0
+	simAccumulator = 0
+	renderAccumulator = 0
 end
 
 function NpcLifeService.start(deps: any?): Folder
@@ -1598,10 +2136,17 @@ function NpcLifeService.start(deps: any?): Folder
 	for _, def in ipairs(loadedNpcs) do
 		local slot = getActiveSlot(def, currentHour)
 		local startNode = slot.nodeId
+		local idleOffset = computeIdleOffsetStuds(def.id)
+		local startPos = getNodePosStuds(startNode) + idleOffset
+		local isFemale, hasHijab, hasPeci, hairColor, hijabColor = inferAppearance(def)
 		local state: SimState = {
 			def = def,
-			pos = getNodePosStuds(startNode),
+			pos = startPos,
 			yaw = 0,
+			renderPos = startPos,
+			renderYaw = 0,
+			boundAtClock = 0,
+			idleOffset = idleOffset,
 			currentNode = startNode,
 			targetNode = startNode,
 			activity = slot.activity,
@@ -1612,11 +2157,17 @@ function NpcLifeService.start(deps: any?): Folder
 			waypointNodes = {},
 			waypointIndex = 1,
 			walkPhase = 0,
+			posePhase = 0,
 			walkSpeedStuds = def.walkSpeed * STUDS_PER_METER,
 			rigIndex = nil,
 			shirtColor = parseHexColor(def.shirtColor, DEFAULT_SHIRT),
 			pantsColor = parseHexColor(def.pantsColor, DEFAULT_PANTS),
 			skinColor = parseHexColor(def.skinColor, DEFAULT_SKIN),
+			isFemale = isFemale,
+			hasHijab = hasHijab,
+			hasPeci = hasPeci,
+			hairColor = hairColor,
+			hijabColor = hijabColor,
 			scale = if def.isChild then 0.80 else 1.0,
 		}
 		table.insert(simStates, state)
@@ -1668,17 +2219,29 @@ function NpcLifeService.start(deps: any?): Folder
 
 	refreshAllTargets(true)
 	updateLodPool(collectPlayerPositions())
-	flushRigTransforms()
+	flushRigTransforms(0)
 
 	local tickSec = getSimTickSec()
+	local renderIntervalSec = getRenderIntervalSec()
 	heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
-		accumulator += dt
-		if accumulator < tickSec then
-			return
+		local clampedDt = math.min(dt, 0.25)
+		simAccumulator += clampedDt
+		renderAccumulator += clampedDt
+
+		local didSim = false
+		if simAccumulator >= tickSec then
+			local stepDt = simAccumulator
+			simAccumulator = 0
+			stepSimulation(stepDt)
+			updateLodPool(collectPlayerPositions())
+			didSim = true
 		end
-		local stepDt = accumulator
-		accumulator = 0
-		stepOnce(stepDt)
+
+		if renderAccumulator >= renderIntervalSec or didSim then
+			local renderDt = renderAccumulator
+			renderAccumulator = 0
+			flushRigTransforms(renderDt)
+		end
 	end)
 
 	return folder

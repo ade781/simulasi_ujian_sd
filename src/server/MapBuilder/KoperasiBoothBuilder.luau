@@ -17,9 +17,17 @@ local MODEL_NAME = "KoperasiBoothModel"
 local PROMPT_NAME = "KoperasiPrompt"
 local TAG_INTERACTIVE = "CimponInteractive"
 
-local DEFAULT_CENTER_M = Vector3.new(-9.5, 0.0, 8.2)
+-- Relocated out of CreatorMonument_Perpustakaan overlap (-9.5, 8.2) to the clean west
+-- entry of lahan_kosong_selatan (NorthGrassLot top Y = 0.43 m), facing West (-X) toward
+-- jalan_depan and Perpustakaan. World AABB: X = 6.84..8.30, Z = 19.40..21.80, Y = 0.43..2.85 m.
+-- Clear of NorthBoundaryWall (Z<=18.18), GangTimur (Z>=23.25), EastPole_6 (5.62, 22.8),
+-- PohonPisang_5 (11.4, 20.6), and Kebun Sekolah (X=9.5..15.5, Z=28.2..32.2).
+local DEFAULT_CENTER_M = Vector3.new(7.6, 0.43, 20.6)
 local DEFAULT_FOOTPRINT_W_M = 2.4
 local DEFAULT_FOOTPRINT_D_M = 1.4
+local DEFAULT_YAW_RAD = math.pi / 2
+local LEGACY_OVERLAP_X_M = -9.5
+local LEGACY_OVERLAP_Z_M = 8.2
 
 local PLINTH_H_M = 0.10
 local BODY_H_M = 0.84
@@ -36,7 +44,13 @@ local HIGHLIGHT_COLOR_HEX = "#0F766E"
 local function getBoothBounds(): (Vector3, number, number)
 	local landmarks = Config.V6_LANDMARKS
 	local cfg = if landmarks then landmarks.koperasi_booth else nil
-	if cfg then
+	if
+		cfg
+		and (
+			math.abs(cfg.x - LEGACY_OVERLAP_X_M) > 0.05
+			or math.abs(cfg.z - LEGACY_OVERLAP_Z_M) > 0.05
+		)
+	then
 		return Vector3.new(cfg.x, cfg.y, cfg.z), cfg.w, cfg.d
 	end
 	return DEFAULT_CENTER_M, DEFAULT_FOOTPRINT_W_M, DEFAULT_FOOTPRINT_D_M
@@ -45,7 +59,7 @@ end
 local function makeBoxLocal(
 	parent: Instance,
 	name: string,
-	centerM: Vector3,
+	baseCf: CFrame,
 	x1: number,
 	z1: number,
 	x2: number,
@@ -60,14 +74,12 @@ local function makeBoxLocal(
 	local sx = math.abs(x2 - x1) * STUDS_PER_METER
 	local sz = math.abs(z2 - z1) * STUDS_PER_METER
 	local sy = heightM * STUDS_PER_METER
-	local cx = (centerM.X + (x1 + x2) / 2) * STUDS_PER_METER
-	local cz = (centerM.Z + (z1 + z2) / 2) * STUDS_PER_METER
-	local cy = (centerM.Y + baseY + heightM / 2) * STUDS_PER_METER
+	local localPos = Vector3.new((x1 + x2) / 2, baseY + heightM / 2, (z1 + z2) / 2)
 	return MapUtils.makePart(
 		parent,
 		name,
 		Vector3.new(sx, sy, sz),
-		CFrame.new(cx, cy, cz),
+		baseCf * CFrame.new(localPos * STUDS_PER_METER),
 		color,
 		material,
 		canCollide,
@@ -115,7 +127,7 @@ local function buildSignGui(board: Part): SurfaceGui
 	return gui
 end
 
--- Builds Koperasi SDN Cimpon booth (11 Parts total, 2.4 x 1.4 m, facing North -Z).
+-- Builds Koperasi SDN Cimpon booth (11 Parts total, 2.4 x 1.4 m, facing West -X toward road).
 function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	local existing = mapRoot:FindFirstChild(FOLDER_NAME)
 	if existing ~= nil then
@@ -134,6 +146,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	model.Parent = folder
 
 	local centerM, widthM, depthM = getBoothBounds()
+	local baseCf = CFrame.new(centerM * STUDS_PER_METER) * CFrame.Angles(0, DEFAULT_YAW_RAD, 0)
 	local hw = widthM / 2
 	local hd = depthM / 2
 
@@ -141,7 +154,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"CounterPlinth",
-		centerM,
+		baseCf,
 		-(hw - 0.04),
 		-0.38,
 		hw - 0.04,
@@ -156,7 +169,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	local counterBody = makeBoxLocal(
 		model,
 		"CounterBody",
-		centerM,
+		baseCf,
 		-(hw - 0.06),
 		-0.36,
 		hw - 0.06,
@@ -171,7 +184,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"FrontAccentPanel",
-		centerM,
+		baseCf,
 		-(hw - 0.26),
 		-0.40,
 		hw - 0.26,
@@ -186,7 +199,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"CounterTop",
-		centerM,
+		baseCf,
 		-hw,
 		-0.46,
 		hw,
@@ -211,7 +224,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"AwningPostWest",
-		centerM,
+		baseCf,
 		-postX - POST_W_M / 2,
 		postZ - POST_W_M / 2,
 		-postX + POST_W_M / 2,
@@ -226,7 +239,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"AwningPostEast",
-		centerM,
+		baseCf,
 		postX - POST_W_M / 2,
 		postZ - POST_W_M / 2,
 		postX + POST_W_M / 2,
@@ -239,7 +252,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 		true
 	)
 
-	-- Parts 7-8: Slanted canopy roof (lower toward North -Z) and gold front fascia trim
+	-- Parts 7-8: Slanted canopy roof (lower toward front / West -X) and gold front fascia trim
 	local slopeLen = math.sqrt(depthM * depthM + roofRise * roofRise)
 	MapUtils.makePart(
 		model,
@@ -249,11 +262,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 			CANOPY_THICK_M * STUDS_PER_METER,
 			slopeLen * STUDS_PER_METER
 		),
-		CFrame.new(
-			centerM.X * STUDS_PER_METER,
-			(centerM.Y + canopyCenterY) * STUDS_PER_METER,
-			centerM.Z * STUDS_PER_METER
-		) * CFrame.Angles(-roofAngle, 0, 0),
+		baseCf * CFrame.new(0, canopyCenterY * STUDS_PER_METER, 0) * CFrame.Angles(-roofAngle, 0, 0),
 		SchoolPalette.UIv6.KoperasiTeal,
 		SchoolPalette.Materials.Roof,
 		true,
@@ -263,7 +272,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"CanopyFasciaTrim",
-		centerM,
+		baseCf,
 		-hw,
 		-hd,
 		hw,
@@ -280,7 +289,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"StationeryDisplayBox",
-		centerM,
+		baseCf,
 		-0.88,
 		-0.30,
 		-0.22,
@@ -295,7 +304,7 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 	makeBoxLocal(
 		model,
 		"NotebookStack",
-		centerM,
+		baseCf,
 		0.34,
 		-0.26,
 		0.72,
@@ -308,11 +317,11 @@ function KoperasiBoothBuilder.build(mapRoot: Folder): Folder?
 		false
 	)
 
-	-- Part 11: Signboard facing North (-Z) toward courtyard
+	-- Part 11: Signboard facing front (West -X toward jalan_depan & school)
 	local signBoard = makeBoxLocal(
 		model,
 		"SignBoard",
-		centerM,
+		baseCf,
 		-0.88,
 		-hd - 0.06,
 		0.88,

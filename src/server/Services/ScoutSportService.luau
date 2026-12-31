@@ -101,6 +101,7 @@ local unsubscribeSchedule: (() -> ())? = nil
 local cachedEconomyService: EconomyServiceLike? = nil
 local cachedReportService: ReportServiceLike? = nil
 local cachedPropsBuilder: ActivityPropsBuilderLike? = nil
+local cachedActivityFolder: Instance? = nil
 
 local function makeErrorResult(message: string): Types.ActivityRewardResult
 	return {
@@ -457,6 +458,13 @@ function ScoutSportService.participate(
 	return result
 end
 
+function ScoutSportService.triggerPropsSwap(owner: Types.CourtyardOwner): ()
+	if owner ~= "none" and owner ~= "upacara" and owner ~= "olahraga" and owner ~= "pramuka" then
+		return
+	end
+	applyCourtyardOwner(cachedActivityFolder, owner)
+end
+
 function ScoutSportService.stop(): ()
 	for _, conn in ipairs(promptConns) do
 		conn:Disconnect()
@@ -469,6 +477,8 @@ function ScoutSportService.stop(): ()
 		unsubscribeSchedule = nil
 		pcall(unsub)
 	end
+
+	cachedActivityFolder = nil
 end
 
 function ScoutSportService.start(mapRoot: Folder): ()
@@ -479,6 +489,7 @@ function ScoutSportService.start(mapRoot: Folder): ()
 	end
 
 	local activityFolder = mapRoot:FindFirstChild(ACTIVITY_SLOT_PROPS_NAME)
+	cachedActivityFolder = activityFolder
 	local scheduleService = safeRequireSibling("SchoolScheduleService") :: ScheduleServiceLike?
 
 	if scheduleService ~= nil then

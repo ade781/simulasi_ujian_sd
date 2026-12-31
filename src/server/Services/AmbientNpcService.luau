@@ -12,11 +12,17 @@ local STUDS_PER_METER = Config.STUDS_PER_METER
 local ROAD_Y = Config.ROAD_ELEVATION_M * STUDS_PER_METER
 local FOLDER_NAME = "AmbientNPCs"
 
--- Unlinked background citizens replaced by NpcLifeService when v5 is enabled.
--- Dialog/prompt-anchored role NPCs stay active for InteractiveHighlightService.
+-- Static NPCs replaced by living NpcLifeService counterparts when v5 is enabled,
+-- preventing exact-coordinate overlap, Z-fighting, and duplicate shadow glitches.
 local V5_GATED_CITIZENS: { [string]: boolean } = table.freeze({
 	Warga_SuroGarage = true,
 	Warga_MieAyamMerapi = true,
+	GuruPiket = true,
+	Ibu_Kantin = true,
+	Pekerja_Proyek_01 = true,
+	Pekerja_Proyek_02 = true,
+	Warga_NanaPancing = true,
+	Marbot_MasjidDarussalam = true,
 })
 
 local SKIN_TONES = {

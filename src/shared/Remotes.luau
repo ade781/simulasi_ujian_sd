@@ -128,6 +128,10 @@ local NAMES = table.freeze({
 	ClaimMailReward = "ClaimMailReward",
 	GetVillageHallState = "GetVillageHallState",
 	SecretV7Sync = "SecretV7Sync",
+	-- Dynamic Activity Rundown (RF C->S, RE S->C)
+	StartActivityRundown = "StartActivityRundown",
+	ControlActivityRundown = "ControlActivityRundown",
+	ActivityRundownUpdated = "ActivityRundownUpdated",
 })
 
 export type RemoteSet = {
@@ -252,6 +256,10 @@ export type RemoteSet = {
 	ClaimMailReward: RemoteFunction,
 	GetVillageHallState: RemoteFunction,
 	SecretV7Sync: RemoteFunction,
+	-- Dynamic Activity Rundown
+	StartActivityRundown: RemoteFunction,
+	ControlActivityRundown: RemoteFunction,
+	ActivityRundownUpdated: RemoteEvent,
 }
 
 local function ensureFolder(): Folder
@@ -433,6 +441,10 @@ local function ensureAll(): RemoteSet
 		ClaimMailReward = ensureRemoteFunction(folder, NAMES.ClaimMailReward),
 		GetVillageHallState = ensureRemoteFunction(folder, NAMES.GetVillageHallState),
 		SecretV7Sync = ensureRemoteFunction(folder, NAMES.SecretV7Sync),
+		-- Dynamic Activity Rundown
+		StartActivityRundown = ensureRemoteFunction(folder, NAMES.StartActivityRundown),
+		ControlActivityRundown = ensureRemoteFunction(folder, NAMES.ControlActivityRundown),
+		ActivityRundownUpdated = ensureRemoteEvent(folder, NAMES.ActivityRundownUpdated),
 	}
 end
 
@@ -594,6 +606,22 @@ local function waitForAll(timeoutSeconds: number?): RemoteSet
 		ClaimMailReward = waitForRemoteFunction(folderInst, NAMES.ClaimMailReward, timeout),
 		GetVillageHallState = waitForRemoteFunction(folderInst, NAMES.GetVillageHallState, timeout),
 		SecretV7Sync = waitForRemoteFunction(folderInst, NAMES.SecretV7Sync, timeout),
+		-- Dynamic Activity Rundown
+		StartActivityRundown = waitForRemoteFunction(
+			folderInst,
+			NAMES.StartActivityRundown,
+			timeout
+		),
+		ControlActivityRundown = waitForRemoteFunction(
+			folderInst,
+			NAMES.ControlActivityRundown,
+			timeout
+		),
+		ActivityRundownUpdated = waitForRemoteEvent(
+			folderInst,
+			NAMES.ActivityRundownUpdated,
+			timeout
+		),
 	}
 end
 

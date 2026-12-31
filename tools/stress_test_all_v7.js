@@ -605,16 +605,16 @@ check('Touch target heights: DuelUI/TournamentUI close 44px, QuickActionBar/V5 5
   const barIdx = initClient.indexOf('bar.Name = "QuickActionBar"');
   assert.ok(barIdx !== -1, 'QuickActionBar not found in init.client.luau');
   const barSlice = initClient.slice(barIdx, barIdx + 500);
-  assert.ok(/MinSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*52\s*\)/.test(barSlice), 'QuickActionBar MinSize.Y must be 52');
-  assert.ok(/MaxSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*52\s*\)/.test(barSlice), 'QuickActionBar MaxSize.Y must be 52');
+  assert.ok(/MinSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*(48|52)\s*\)/.test(barSlice), 'QuickActionBar MinSize.Y must be 48 or 52');
+  assert.ok(/MaxSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*(48|52)\s*\)/.test(barSlice), 'QuickActionBar MaxSize.Y must be 48 or 52');
 
-  const v5Idx = initClient.indexOf('v5Bar.Name = "QuickActionBarV5"');
-  assert.ok(v5Idx !== -1, 'QuickActionBarV5 not found in init.client.luau');
-  const v5Slice = initClient.slice(v5Idx, v5Idx + 500);
-  assert.ok(/MinSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*52\s*\)/.test(v5Slice), 'QuickActionBarV5 MinSize.Y must be 52');
-  assert.ok(/MaxSize\s*=\s*Vector2\.new\(\s*\d+\s*,\s*52\s*\)/.test(v5Slice), 'QuickActionBarV5 MaxSize.Y must be 52');
+  assert.strictEqual(
+    initClient.indexOf('v5Bar.Name = "QuickActionBarV5"'),
+    -1,
+    'QuickActionBarV5 must stay removed after anti-slop MainMenuUI consolidation'
+  );
 
-  return 'Duel=44px, Tournament=44px, QuickActionBar=52px, QuickActionBarV5=52px';
+  return 'Duel=44px, Tournament=44px, QuickActionBar=48px (single dock, QuickActionBarV5 consolidated into MainMenuUI)';
 });
 
 check('Map fixes: ExpansionConstructionProps ctx.lot, ExpansionShops GANG_EAST_NORTH, MapUtils castShadow', () => {

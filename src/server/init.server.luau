@@ -151,6 +151,16 @@ local villageMailService = startOptionalService("VillageMailService", {
 startOptionalService("FarmVisualService", {
 	mapRoot = mapRoot,
 })
+local activityDirectorService = startOptionalService("ActivityDirectorService", {
+	remotes = remotes,
+	mapRoot = mapRoot,
+	ceremonyService = ceremonyService,
+	scoutSportService = scoutSportService,
+	npcLifeService = npcLifeService,
+	economyService = economyService,
+	schoolScheduleService = schoolScheduleService,
+	questService = questService,
+})
 
 -- 4b. Wire Batch v2 remotes (Daily Challenge & Exploration Badges)
 local LANDMARK_VISIT_COOLDOWN = 0.5
@@ -372,10 +382,27 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 	end
 
 	if activityId == "upacara" then
+		local rundownStarted = false
+		if
+			activityDirectorService ~= nil
+			and type(activityDirectorService.startActivity) == "function"
+		then
+			local requestedMode = "lengkap"
+			if extra == "ringkas" or extra == "lengkap" then
+				requestedMode = extra
+			elseif type(extra) == "table" then
+				if extra.mode == "ringkas" or extra.mode == "lengkap" then
+					requestedMode = extra.mode
+				end
+			end
+			local okStart, startRes =
+				pcall(activityDirectorService.startActivity, player, "upacara", requestedMode)
+			rundownStarted = okStart and type(startRes) == "table" and startRes.ok == true
+		end
 		if ceremonyService == nil or type(ceremonyService.participate) ~= "function" then
 			return { ok = false, message = "Layanan upacara belum tersedia." }
 		end
-		return ceremonyService.participate(player)
+		return ceremonyService.participate(player, rundownStarted)
 	elseif activityId == "wudhu" or activityId == "shalat" then
 		if worshipService == nil or type(worshipService.perform) ~= "function" then
 			return { ok = false, message = "Layanan ibadah belum tersedia." }
@@ -426,6 +453,66 @@ remotes.TriggerSchoolActivity.OnServerInvoke = function(player: Player, activity
 	end
 
 	return { ok = false, message = "Aktivitas sekolah tidak dikenal." }
+end
+
+local ALLOWED_RUNDOWN_ACTIVITIES: { [string]: boolean } = table.freeze({
+	upacara = true,
+	olahraga = true,
+	pramuka = true,
+	kantin = true,
+	istirahat = true,
+	shalat = true,
+	perpustakaan = true,
+	gotong_royong = true,
+})
+
+local ALLOWED_RUNDOWN_MODES: { [string]: boolean } = table.freeze({
+	lengkap = true,
+	ringkas = true,
+})
+
+local ALLOWED_RUNDOWN_ACTIONS: { [string]: boolean } = table.freeze({
+	next = true,
+	speed = true,
+	toggle_speed = true,
+	skip = true,
+	stop = true,
+})
+
+remotes.StartActivityRundown.OnServerInvoke = function(player: Player, activityId: any, mode: any)
+	if type(activityId) ~= "string" or not ALLOWED_RUNDOWN_ACTIVITIES[activityId] then
+		return { ok = false, message = "Kegiatan rundown tidak valid." }
+	end
+	local safeMode: string? = nil
+	if mode ~= nil then
+		if type(mode) ~= "string" or not ALLOWED_RUNDOWN_MODES[mode] then
+			return { ok = false, message = "Mode rundown tidak valid." }
+		end
+		safeMode = mode
+	end
+	if not allowBatchV4Invoke(player.UserId, "StartActivityRundown", 0.6) then
+		return { ok = false, message = "Tunggu sebentar sebelum memulai kegiatan lagi." }
+	end
+	if
+		activityDirectorService == nil
+		or type(activityDirectorService.startActivity) ~= "function"
+	then
+		return { ok = false, message = "Layanan rundown kegiatan belum tersedia." }
+	end
+	return activityDirectorService.startActivity(player, activityId, safeMode)
+end
+
+remotes.ControlActivityRundown.OnServerInvoke = function(player: Player, action: any)
+	if type(action) ~= "string" or not ALLOWED_RUNDOWN_ACTIONS[action] then
+		return { ok = false, message = "Kontrol rundown tidak valid." }
+	end
+	if not allowBatchV4Invoke(player.UserId, "ControlActivityRundown", 0.35) then
+		return { ok = false, message = "Tunggu sebentar sebelum menekan kontrol lagi." }
+	end
+	if activityDirectorService == nil or type(activityDirectorService.control) ~= "function" then
+		return { ok = false, message = "Layanan rundown kegiatan belum tersedia." }
+	end
+	return activityDirectorService.control(player, action)
 end
 
 -- 4d. Wire Batch v4 Phase 2 remotes (Progression, Daily Login, Cosmetics)
